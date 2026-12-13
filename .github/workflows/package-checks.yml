@@ -1,6 +1,12 @@
 name: Test preview package managers
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      attest:
+        description: Sign packages for a GitHub preview
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -83,7 +89,7 @@ jobs:
 
   attest:
     needs: [windows, linux, vscode]
-    if: github.repository == 'zenDevNomad/lina-lang' && github.ref == 'refs/heads/main'
+    if: inputs.attest && github.repository == 'zenDevNomad/lina-lang' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -94,6 +100,7 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           path: packages
+          pattern: '!winget'
           merge-multiple: true
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:

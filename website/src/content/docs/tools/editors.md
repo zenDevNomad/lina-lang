@@ -9,7 +9,11 @@ The [VS Code extension](#vs-code) lets you run and debug Lina scripts. In other 
 
 ## VS Code
 
-The extension, in `editors/vscode` of the repository, gives `.lina` files:
+Download the `.vsix` for your platform from the [GitHub release](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc1) and [verify its signature](/lina/getting-started/installation/#linux-packages-and-chocolatey). Choose `darwin` for macOS, `win32` for Windows, `alpine` for Alpine Linux or `linux` for other Linux distributions. Match `x64` or `arm64` to your VS Code installation.
+
+In the Command Palette, run **Extensions: Install from VSIX…** and select the file. The extension includes the CLI and language server. Open a `.lina` file to activate it.
+
+The extension provides these features for `.lina` files.
 
 - syntax highlighting, comment toggling, bracket matching and auto-closing pairs;
 - diagnostics as you type, across the modules a script imports;

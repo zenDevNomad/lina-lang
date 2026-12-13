@@ -16,6 +16,7 @@ const options=downloads.map(item=>({...item,...installer(item)}));
         <span class="eyebrow"><Icon name="package" weight="duotone" size={20}/> Developer preview</span>
         <h1>Download Lina</h1>
         <p>Run a transformation from your terminal. Each archive includes the <code>lina</code> command, the <code>lina-lsp</code> language server, two examples and license notices.</p>
+        <p><a href={withBase("/getting-started/installation/#package-managers")}>Install with a package manager</a> or <a href={withBase("/getting-started/installation/#run-the-cli-with-docker")}>run with Docker</a>.</p>
         <p class="note">For third-party scripts, use <code>--untrusted</code> and <a href={withBase("/tools/cli/#limits-and-time")}>set resource limits</a>.</p>
       </div>
       <img src={withBase("/parcel.webp")} width="900" height="714" alt="A ribboned parcel with a stamped letter."/>

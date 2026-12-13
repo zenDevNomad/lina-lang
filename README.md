@@ -21,7 +21,22 @@ For local development, start with the [quickstart](website/src/content/docs/gett
 
 ## Installing
 
-This checkout contains a prerelease of Lina. To build the CLI with Rust 1.95 or newer, run these commands from the repository root.
+[Lina 0.1.0-rc1](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc1) includes the CLI and language server. On macOS or Linux, install both with Homebrew.
+
+```sh
+brew install zendevnomad/tap/lina
+```
+
+On Windows x64, run these commands in PowerShell with Scoop installed.
+
+```powershell
+scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket
+scoop install zendevnomad/lina
+```
+
+To try Lina with Docker, run `docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0-rc1 run '6 * 7'`. The result is `42`.
+
+To build the CLI from this checkout with Rust 1.95 or newer, run these commands from the repository root.
 
 ```sh
 cargo install --locked --path crates/lina-cli
@@ -29,6 +44,8 @@ lina --version
 ```
 
 To try the CLI without installing it, use `cargo run --locked -p lina-cli -- run '6 * 7'`. See [Installation](website/src/content/docs/getting-started/installation.md) for platform and release options.
+
+For in-process use, install the [Python binding from Git](bindings/python/README.md#install-the-preview) or [build a local npm package](bindings/node/README.md#install-from-a-checkout).
 
 ## A quick example
 

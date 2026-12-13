@@ -16,6 +16,17 @@ result.text   # '{\n  "total": 3.5\n}'
 result.bytes  # the same as bytes
 ```
 
+## Install the preview
+
+With Git, Rust and Python 3.9 or newer, run this command in a virtual environment. pip builds the native module from the public Git tag.
+
+```sh
+python -m pip install 'git+https://github.com/zenDevNomad/lina-lang.git@cli-0.1.0-rc1#subdirectory=bindings/python'
+python -c "import lina; print(lina.compile('6 * 7').run({}).text)"
+```
+
+The second command prints `42`.
+
 ## API
 
 | Name | Purpose |

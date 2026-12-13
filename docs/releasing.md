@@ -2,6 +2,15 @@
 
 This page covers what the maintainer has to set up once (accounts, secrets, repository settings), how a release is cut, and what can be checked locally before tagging. The gates a release must pass (the repo gate, the blocker review, the changelog entry) are in the [release checklist](release-checklist.md), which also describes each job of the release workflow.
 
+## CLI previews
+
+The [0.1.0-rc1 preview](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc1) uses a `cli-*` tag. The [website release procedure](../website/README.md) records the signed inputs. Attach those same archives to the GitHub prerelease before running the package workflows on `main`.
+
+1. Update the [Homebrew formula](https://github.com/zenDevNomad/homebrew-tap) and [Scoop manifest](https://github.com/zenDevNomad/scoop-bucket) with the reviewed archive URLs and SHA-256 digests. The Nix flake reads the download manifest directly.
+2. Run [package checks](../.github/workflows/package-checks.yml). Enable **Sign packages for a GitHub preview** for a publication run. Check the Windows install log before submitting the three YAML files from the WinGet artifact. Keep that submission separate from the Chocolatey package.
+3. Run [the image workflow](../.github/workflows/preview-image.yml) to test Nix and publish the versioned Linux images to GHCR. This workflow writes to the registry.
+4. Download the tested packages with `gh run download RUN_ID`. Verify each package against the workflow that produced it with `gh attestation verify FILE --repo zenDevNomad/lina-lang --cert-identity https://github.com/zenDevNomad/lina-lang/.github/workflows/package-checks.yml@refs/heads/main --source-digest COMMIT`. Use `preview-image.yml` for Docker archives. Upload verified packages to the matching prerelease with `gh release upload`. Keep previously published assets immutable.
+
 ## What a release produces
 
 Pushing a `v*` tag runs `.github/workflows/release.yml`. A manual run or a tag that already has a GitHub release rebuilds the artifacts without publishing. For a new tag the workflow publishes the following artifacts.

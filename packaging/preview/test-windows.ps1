@@ -31,6 +31,9 @@ switch ($Manager) {
     "scoop" {
         $installer = "https://raw.githubusercontent.com/ScoopInstaller/Install/e983215f03f87e63e341337fe106fb5fc9c35bd1/install.ps1"
         Invoke-WebRequest $installer -OutFile install.ps1
+        if ((Get-FileHash install.ps1).Hash -ne "4d2e09ddc6deba5268dc8125f5234c16327cc3f39b104172e91fe3838ac9c639") {
+            throw "Incorrect Scoop installer digest"
+        }
         pwsh -NoProfile -File ./install.ps1 -RunAsAdmin
         $bin = "$HOME/scoop/shims"
         & "$bin/scoop.cmd" bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket

@@ -10,6 +10,23 @@ const result = script.run({ payload: lina.input('{"items": [{"price": 2}, {"pric
 result.text; // '{\n  "total": 5.5\n}'
 ```
 
+## Install from a checkout
+
+With Node.js 18 or newer and Rust installed, run these commands from the repository root. The resulting npm package contains a native module for the machine that built it.
+
+```sh
+cd bindings/node
+npm run build
+npm test
+npm pack
+```
+
+In your application directory, run `npm install /path/to/ralsr-lina-0.1.0-rc1.tgz` with the path printed by `npm pack`. Then check that the binding prints `42`.
+
+```sh
+node -e "console.log(require('@ralsr/lina').compile('6 * 7').run({}).text)"
+```
+
 ## Building and testing
 
 You need Rust (the toolchain in `rust-toolchain.toml`) and Node.js 18 or later.

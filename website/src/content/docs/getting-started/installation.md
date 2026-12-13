@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install the Lina CLI and language server from a preview archive or build them from a checkout.
+description: Install Lina with Homebrew, Scoop, Nix or Cargo, download a Linux or Windows package, or run the CLI with Docker.
 sidebar:
   order: 1
 ---
@@ -12,6 +12,63 @@ sidebar:
 For scripts from other people, use [`--untrusted`](/lina/tools/cli/#what-a-script-may-reach) and [set resource limits](/lina/tools/cli/#limits-and-time).
 
 You can also [run Lina in the browser](/lina/playground/) without installing anything.
+
+## Package managers
+
+These commands install the **0.1.0-rc1** preview. Choose one method to keep both tools on the same version.
+
+### Homebrew on macOS and Linux
+
+The [Lina tap](https://github.com/zenDevNomad/homebrew-tap) supports ARM64 and x86-64. The Mac binaries have Apple Developer ID signatures and have not been notarized.
+
+```sh
+brew install zendevnomad/tap/lina
+```
+
+### Scoop on Windows x64
+
+Add the [Lina bucket](https://github.com/zenDevNomad/scoop-bucket) once, then install the package in PowerShell.
+
+```powershell
+scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket
+scoop install zendevnomad/lina
+```
+
+### Nix on Linux and macOS
+
+With flakes enabled, run the CLI once or install both tools in your profile.
+
+```sh
+nix run github:zenDevNomad/lina-lang -- --version
+nix profile install github:zenDevNomad/lina-lang
+```
+
+### Linux packages and Chocolatey
+
+Download the file for your system from the [GitHub release](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc1). On Linux, select `amd64` for x86-64 or `arm64` for AArch64. These are individual packages. To update, download and install a newer version.
+
+Before installing, verify the package in the download directory with the [GitHub CLI](https://cli.github.com/). Replace the example filename with your download. The same check works for a VS Code extension or Chocolatey package.
+
+```sh
+gh attestation verify lina-lang-0.1.0-rc1-amd64.deb --repo zenDevNomad/lina-lang --cert-identity https://github.com/zenDevNomad/lina-lang/.github/workflows/package-checks.yml@refs/heads/main
+```
+
+Run the command for your system. The Linux examples use x86-64. For Chocolatey, open an administrator PowerShell in a directory containing only the verified `.nupkg`.
+
+| System | Install from the download directory |
+| --- | --- |
+| Debian or Ubuntu | `sudo apt install ./lina-lang-0.1.0-rc1-amd64.deb` |
+| Fedora | `sudo dnf install ./lina-lang-0.1.0-rc1-amd64.rpm` |
+| Arch Linux | `sudo pacman -U ./lina-lang-0.1.0-rc1-amd64.pkg.tar.zst` |
+| Windows x64 | `choco install lina-lang --pre --source "$PWD"` |
+
+## Run the CLI with Docker
+
+The Linux image includes the CLI for AMD64 and ARM64. This command runs a calculation and removes the container after it prints `42`.
+
+```sh
+docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0-rc1 run '6 * 7'
+```
 
 ## Verify a download
 
@@ -25,7 +82,13 @@ On macOS, the install command also checks the Apple Developer ID on both program
 
 ## From source with Cargo
 
-Clone the [Lina repository](https://github.com/zenDevNomad/lina-lang) and use Rust 1.95 or newer. From the repository root, install the `lina` command and check that it runs.
+With Rust 1.95 or newer, install both programs from the public Git tag. A source build reports the Git tag’s commit. The prebuilt archives report their original build revision.
+
+```sh
+cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-0.1.0-rc1 lina-cli lina-lsp
+```
+
+If you already have a checkout, you can install just the CLI from its root.
 
 ```sh
 cargo install --locked --path crates/lina-cli
@@ -47,7 +110,7 @@ The second command prints `15`. If a new terminal cannot find `lina`, follow the
 
 ## Editor support
 
-All preview archives include `lina-lsp`. Run `lina-lsp --version` and compare the commit with `lina --version`. The two should match the revision on the download page. Configure your editor to launch `lina-lsp` over standard input and output. See [Editor support](/lina/tools/editors/) for setup and the VS Code extension.
+All preview archives include `lina-lsp`. Run `lina-lsp --version` and compare the commit with `lina --version`. For the same build, the two commands should report the same commit. Configure your editor to launch `lina-lsp` over standard input and output. See [Editor support](/lina/tools/editors/) for setup and the VS Code extension.
 
 ## Next steps
 

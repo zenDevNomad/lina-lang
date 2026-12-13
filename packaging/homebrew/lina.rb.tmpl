@@ -33,14 +33,15 @@ class Lina < Formula
   end
 
   def install
-    bin.install "lina"
+    bin.install "lina", "lina-lsp"
     doc.install "LICENSE", "NOTICE", "README.md", "THIRD-PARTY-LICENSES.html",
-                "COPYRIGHT-library.html", "LLVM-exception.txt"
+                "THIRD-PARTY-LICENSES-lina-lsp.html", "COPYRIGHT-library.html", "LLVM-exception.txt"
     doc.install "MUSL-COPYRIGHT.txt" if OS.linux?
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/lina --version")
+    assert_match version.to_s, shell_output("#{bin}/lina-lsp --version")
     output = pipe_output("#{bin}/lina run -i payload=- 'output application/json indent=false --- payload.a'", '{"a": [1, 2]}')
     assert_equal "[1,2]", output
   end

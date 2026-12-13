@@ -237,7 +237,7 @@ try {
   }
 } finally {
   rmSync(scratch, { recursive: true, force: true });
-  if (touchesServer && plan.targets.length > 1) {
+  if (touchesServer) {
     rmSync(serverDir, { recursive: true, force: true });
   }
 }
