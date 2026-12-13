@@ -7,11 +7,13 @@ sidebar:
 
 The starter configures Lina in a Spring Boot 4 application: an engine, run options from your configuration, a script cache, and optional metrics and health.
 
+[Build the JVM bindings locally](/lina/embedding/java/#install-the-jvm-bindings) before adding this dependency to your application.
+
 ```xml title="pom.xml"
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-spring-boot-starter</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.0-rc1-SNAPSHOT</version>
 </dependency>
 ```
 

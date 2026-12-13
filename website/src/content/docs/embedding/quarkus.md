@@ -7,11 +7,13 @@ sidebar:
 
 `quarkus-lina` runs Lina scripts in any Quarkus application. Its main feature is that the build compiles your scripts: a broken script fails the build, and the application loads the compiled programs at start-up instead of compiling them again.
 
+[Build the JVM bindings locally](/lina/embedding/java/#install-the-jvm-bindings) before adding this dependency to your application.
+
 ```xml title="pom.xml"
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>quarkus-lina</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.0-rc1-SNAPSHOT</version>
 </dependency>
 ```
 

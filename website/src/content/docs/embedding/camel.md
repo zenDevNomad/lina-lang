@@ -7,11 +7,13 @@ sidebar:
 
 `camel-lina` adds a `lina:` component and a `lina` expression language to Apache Camel 4. For Camel Quarkus, use `camel-quarkus-lina`, which adds build-time compilation and the configuration of [Quarkus](/lina/embedding/quarkus/).
 
+[Build the JVM bindings locally](/lina/embedding/java/#install-the-jvm-bindings) before adding this dependency to your application.
+
 ```xml title="pom.xml"
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>camel-lina</artifactId>          <!-- or camel-quarkus-lina -->
-  <version>0.1.0</version>
+  <version>0.1.0-rc1-SNAPSHOT</version>
 </dependency>
 ```
 

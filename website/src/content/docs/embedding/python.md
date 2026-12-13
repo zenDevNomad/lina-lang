@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-Use CPython 3.9 or newer with Git and Rust installed. In a virtual environment, build the native extension from the public Git tag. The package is not published on PyPI.
+Use CPython 3.9 or newer with Git and Rust 1.95 or newer installed. In a virtual environment, build the native extension from the public Git tag. The package is not published on PyPI.
 
 ```sh
 python -m pip install 'git+https://github.com/zenDevNomad/lina-lang.git@cli-0.1.0-rc1#subdirectory=bindings/python'

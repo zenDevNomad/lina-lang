@@ -13,35 +13,51 @@ sidebar:
 | WebAssembly | `de.ralsr.lina:lina-java-wasm` | the engine compiled to JVM bytecode | native code is not allowed or not available for your platform |
 | Worker processes | `de.ralsr.lina:lina-java` (`de.ralsr.lina.serve`) | `lina serve` processes beside the JVM | a crash or runaway script must never touch the host |
 
+## Install the JVM bindings
+
+The preview is available from source. You need Git, JDK 25 or newer, Maven 3.9 and Rust 1.95 or newer. Check that `mvn --version` reports the intended JDK. Maven uses Cargo to build both the native library and the WebAssembly module, which requires the `wasm32-wasip1` target.
+
+With Rust installed through rustup, run these commands to build the preview and install the artifacts in your local Maven repository.
+
+```sh
+git clone --branch cli-0.1.0-rc1 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+cd lina-lang
+rustup target add wasm32-wasip1
+mvn install -f bindings/pom.xml
+```
+
+The build also installs the Spring Boot, Quarkus and Apache Camel integrations. Maven Central does not host this preview. Use the local snapshot version in your application’s dependencies.
+
 ```xml title="pom.xml"
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.0-rc1-SNAPSHOT</version>
 </dependency>
 ```
 
-The artifacts are not on Maven Central yet; `mvn install -f bindings/pom.xml` in a checkout, with JDK 25 or newer, installs them into your local repository.
-
 ## A first run
+
+Save this example as `src/main/java/Example.java` in a Java 25 project. Run `Example` with the project dependencies on the classpath.
 
 ```java
 import de.ralsr.lina.*;
 
-try (LinaEngine engine = Lina.engine();
-     LinaScript script = engine.compile("""
-         %lina 0.1
-         output application/json indent=false
-         ---
-         { total: sum(payload.items map (item) -> item.price) }""")) {
+void main() {
+    try (LinaEngine engine = Lina.engine();
+         LinaScript script = engine.compile("""
+             %lina 0.1
+             output application/json indent=false
+             ---
+             { total: sum(payload.items map (item) -> item.price) }""")) {
 
-    LinaResult result = script.run(LinaInput.json("{\"items\": [{\"price\": 1}, {\"price\": 2.5}]}"));
-    result.mediaType();   // "application/json"
-    result.text();        // {"total": 3.5}
+        LinaResult result = script.run(LinaInput.json("{\"items\": [{\"price\": 1}, {\"price\": 2.5}]}"));
+        System.out.println(result.text());
+    }
 }
 ```
 
-The binding needs Java 25 or newer. Start the JVM with `--enable-native-access=ALL-UNNAMED`; without it, current JVMs print a warning on the first native call. The jar's manifest sets this for `java -jar`.
+The script prints `{"total":3.5}`. When using the native backend, start the JVM with `--enable-native-access=ALL-UNNAMED` to allow calls to the native library.
 
 `LinaEngine` and `LinaScript` are thread-safe and `AutoCloseable`. One script can serve many threads, virtual threads included; `close()` waits for runs in progress.
 
@@ -120,7 +136,7 @@ LinaEngine engine = LinaEngine.builder()
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-java-wasm</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.0-rc1-SNAPSHOT</version>
 </dependency>
 ```
 

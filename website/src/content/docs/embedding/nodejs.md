@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-The Node.js binding requires Node.js 18 or newer, Git and Rust. Build the native addon from the public Git tag. The resulting npm package works on the platform where you built it.
+The Node.js binding requires Node.js 18 or newer, Git and Rust 1.95 or newer. Build the native addon from the public Git tag. The resulting npm package works on the platform where you built it.
 
 ```sh
 git clone --branch cli-0.1.0-rc1 --depth 1 https://github.com/zenDevNomad/lina-lang.git

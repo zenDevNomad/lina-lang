@@ -51,10 +51,10 @@ Choose the package for your processor. These are individual downloads from the [
 
 | System | x86-64 | ARM64 |
 | --- | --- | --- |
-| Debian or Ubuntu | [Download DEB](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.deb) | [Download DEB](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.deb) |
-| Fedora | [Download RPM](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.rpm) | [Download RPM](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.rpm) |
-| Arch Linux | [Download PKG](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.pkg.tar.zst) | [Download PKG](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.pkg.tar.zst) |
-| Windows with Chocolatey | [Download NUPKG](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang.0.1.0-rc1.nupkg) | — |
+| Debian or Ubuntu | [DEB for x86-64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.deb) | [DEB for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.deb) |
+| Fedora | [RPM for x86-64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.rpm) | [RPM for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.rpm) |
+| Arch Linux | [PKG for x86-64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.pkg.tar.zst) | [PKG for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.pkg.tar.zst) |
+| Windows with Chocolatey | [NUPKG for x86-64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang.0.1.0-rc1.nupkg) | — |
 
 Before installing, verify the package in the download directory with the [GitHub CLI](https://cli.github.com/). Replace the example filename with your download. The same check works for a VS Code extension or Chocolatey package.
 
