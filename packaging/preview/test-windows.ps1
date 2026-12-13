@@ -14,7 +14,14 @@ switch ($Manager) {
         if ((Get-FileHash $bundle).Hash -ne "b2e5161a4e767b18965712a709ddb1b9c01e277a315deb0e125637fa2e627a3c") {
             throw "Incorrect App Installer digest"
         }
-        Add-AppxPackage -Path $bundle -ForceApplicationShutdown
+        $deps = "DesktopAppInstaller_Dependencies.zip"
+        Invoke-WebRequest "$release/$deps" -OutFile $deps
+        if ((Get-FileHash $deps).Hash -ne "30201a7a84d2204ec2f22729794f86f726cde5c6f33437d1e54a2bc113b500a0") {
+            throw "Incorrect App Installer dependencies digest"
+        }
+        Expand-Archive $deps -DestinationPath dependencies
+        $frameworks = (Get-ChildItem dependencies/x64/*.appx).FullName
+        Add-AppxPackage -Path $bundle -DependencyPath $frameworks -ForceApplicationShutdown
         winget --version
         winget validate --manifest target/windows/winget
         winget settings --enable LocalManifestFiles
@@ -22,13 +29,12 @@ switch ($Manager) {
         $bin = "$env:LOCALAPPDATA/Microsoft/WinGet/Links"
     }
     "scoop" {
-        $scoop = "$HOME/scoop/apps/scoop/current"
-        New-Item -ItemType Directory -Force "$HOME/scoop/shims" | Out-Null
-        git clone --quiet https://github.com/ScoopInstaller/Scoop.git $scoop
-        git -C $scoop checkout --quiet fdd8f6a77e42e9650a53b0a6f033b92f263e6dc5
-        & "$scoop/bin/scoop.ps1" bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket
-        & "$scoop/bin/scoop.ps1" install zendevnomad/lina
+        $installer = "https://raw.githubusercontent.com/ScoopInstaller/Install/e983215f03f87e63e341337fe106fb5fc9c35bd1/install.ps1"
+        Invoke-WebRequest $installer -OutFile install.ps1
+        pwsh -NoProfile -File ./install.ps1 -RunAsAdmin
         $bin = "$HOME/scoop/shims"
+        & "$bin/scoop.cmd" bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket
+        & "$bin/scoop.cmd" install zendevnomad/lina
     }
     "chocolatey" {
         $packages = New-Item -ItemType Directory packages

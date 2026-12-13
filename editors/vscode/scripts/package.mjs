@@ -157,6 +157,7 @@ function binariesFor(target, scratch) {
 const NOTICES = [
   "NOTICE", "THIRD-PARTY-LICENSES.html", "THIRD-PARTY-LICENSES-lina-lsp.html",
   "COPYRIGHT-library.html", "LLVM-exception.txt", "MUSL-COPYRIGHT.txt",
+  "COPYING.MinGW-w64-runtime.txt", "GCC-exception-3.1.txt", "GPL-3.0-or-later.txt",
 ];
 
 function bundle(target, binaries) {
