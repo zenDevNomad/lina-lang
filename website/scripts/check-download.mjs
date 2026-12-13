@@ -18,7 +18,7 @@ const item = manifest.downloads.find(entry => entry.target === target);
 assert.ok(item, `No preview for ${target}`);
 const windows = process.platform === "win32";
 const revision = manifest.revision.slice(0, 12);
-const name = `lina-${manifest.version}-${revision}-${target}`;
+const name = `lina-${manifest.version}-${revision}-${target}-signed`;
 
 // The installer interpolates the archive name and digest into shell commands.
 assert.match(manifest.version, /^[0-9A-Za-z.-]+$/);
@@ -78,6 +78,8 @@ try {
   const bin = windows ? join(home, "Programs", "Lina") : join(home, ".local", "bin");
   const executable = tool => join(bin, tool + (windows ? ".exe" : ""));
   for (const tool of ["lina", "lina-lsp"]) {
+    const digest = createHash("sha256").update(readFileSync(executable(tool))).digest("hex");
+    assert.equal(digest, item.binaries[tool + (windows ? ".exe" : "")], tool);
     const version = execFileSync(executable(tool), ["--version"], options).trim();
     assert.equal(version, `${tool} ${manifest.version} (commit ${revision})`);
     console.log(version);

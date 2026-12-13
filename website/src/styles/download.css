@@ -29,6 +29,10 @@
 .archive-info,.build-version { font-size:.875rem; color:var(--dim); text-align:center; }
 .archive-info { margin-block:12px 20px; }
 aside details { border-block:1px solid var(--line); padding-block:14px; font-size:.88rem; font-weight:600; }
+.select-build details + details { border-top:0; }
+.select-build details p,.select-build .note + .note { margin-top:10px; }
+.select-build p + details { margin-top:14px; }
+.select-build .note a { color:var(--link); text-decoration:underline; }
 aside summary { color:var(--link); }
 aside details div { display:flex; align-items:center; gap:12px; margin-top:12px; }
 aside details code { display:block; font-size:.83rem; font-weight:400; overflow-wrap:anywhere; min-width:0; }

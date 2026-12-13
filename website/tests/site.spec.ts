@@ -1,6 +1,6 @@
 import { test, expect, url, noOverflow, done } from "./site";
 import builds from "../src/generated/downloads.json" with { type:"json" };
-import { installer } from "../src/lib/install.mjs";
+import { installer, verifyArgs } from "../src/lib/install.mjs";
 import { production } from "../src/site.mjs";
 
 test("the homepage stays light, plays the film on request and opens its real example",async({page})=>{
@@ -98,6 +98,11 @@ test("download selectors always agree with the digest, archive and commands",asy
     const chip=page.locator(`[data-choice="${item.target}"]`);
     if (await chip.isVisible()) await chip.click();
     const archive=page.locator("a[download]:visible");
+    const signature = page.locator(".build-card:visible details").first();
+    await signature.locator("summary").click();
+    await expect(signature.locator("code")).toHaveText(["gh", ...verifyArgs(item.file)].join(" "));
+    await expect(page.locator('[data-system-note="mac"]')).toBeVisible({visible:os==="mac"});
+    await expect(page.locator('[data-system-note="windows"]')).toBeVisible({visible:os==="windows"});
     await expect(archive).toHaveAttribute("href",production+"/cli/"+item.file);
     await expect(page.locator("pre:visible")).toContainText(item.sha256);
     await expect(page.locator("pre:visible")).toContainText(item.file);

@@ -3,10 +3,12 @@
 This folder includes the Lina command, the Lina language server, two
 examples with their input files, and license notices.
 
-Check the SHA-256 digest and follow the instructions for your platform on
-the [download page](https://lina-lang.up.railway.app/download/). These preview
-builds have no publisher signature. Open a terminal in this extracted
-folder and try the examples below.
+[Verify the signature](https://lina-lang.up.railway.app/getting-started/installation/#verify-a-download)
+before running either tool. The Lina project signs the archive and each
+executable with GitHub artifact attestations. The macOS executables also
+carry Maximilian Ralser’s Apple Developer ID signature. See the
+[download page](https://lina-lang.up.railway.app/download/) for platform
+instructions. Open a terminal in this extracted folder to try the examples.
 
 `lina --version` and `lina-lsp --version` report the same source revision.
 Compare it with the first 12 characters of the commit on the download page.

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Stage the public site in a new directory. No repository files, compilers,
 // package managers or credentials are needed in the serving container.
+import { execFileSync } from "node:child_process";
+import { verifyArgs } from "../src/lib/install.mjs";
 import { createHash } from "node:crypto";
 import { copyFileSync, cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
@@ -44,6 +46,15 @@ for (const item of archives) {
     throw new Error(`Archive does not match the download page: ${path}`);
   }
   writeFileSync(join(downloads,item.file),bytes);
+}
+
+// Fail before deployment if the release workflow has not signed these bytes.
+const engine = join(site, "playground", "lina.wasm");
+if (createHash("sha256").update(readFileSync(engine)).digest("hex") !== manifest.engine.sha256) {
+  throw new Error("The browser engine differs from the signed manifest");
+}
+for (const path of [engine, ...archives.map(item => join(downloads, item.file))]) {
+  execFileSync("gh", verifyArgs(path), { stdio: "inherit" });
 }
 
 // Compress once on the build machine. Keep originals for clients that

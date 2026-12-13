@@ -1,7 +1,7 @@
 """Build the website's CLI previews from a clean Lina tree and index their bytes.
 
-Build all targets here or use --build-only on separate hosts, then assemble
-their binaries with --package-only at the same commit. See website/README.md.
+Build with --build-only, sign the Mac executables, then assemble all five
+targets with --package-only at the same commit. See website/README.md.
 """
 
 import argparse
@@ -28,6 +28,8 @@ TARGETS = (
 VERSION = tomllib.loads(Path("Cargo.toml").read_text())["workspace"]["package"]["version"]
 DEST = ROOT / "target" / "downloads"
 INDEX = ROOT / "website" / "src" / "generated" / "downloads.json"
+DEVELOPER_ID = ('anchor apple generic and certificate leaf[subject.OU] = "H5URHZH4HJ" '
+                'and certificate leaf[field.1.2.840.113635.100.6.1.13] exists')
 
 
 def read(*cmd):
@@ -87,7 +89,10 @@ def binaries(target, revision):
 
 
 def package(target, bins, revision, timestamp, extras, directory):
-    name = f"lina-{VERSION}-{revision[:12]}-{target}"
+    if target.endswith("-apple-darwin"):
+        for binary in bins:
+            subprocess.run(["codesign", "--verify", "--strict", "-R=" + DEVELOPER_ID, binary], check=True)
+    name = f"lina-{VERSION}-{revision[:12]}-{target}-signed"
     runtime = directory / target
     runtime.mkdir()
     subprocess.run(["python3", "packaging/native.py", "--notices", target, runtime], check=True)
@@ -106,7 +111,8 @@ def package(target, bins, revision, timestamp, extras, directory):
                 info.mode = 0o755 if file in bins else 0o644
                 info.mtime, info.size = timestamp, file.stat().st_size
                 bundle.addfile(info, io.BytesIO(file.read_bytes()))
-    return dict(target=target, **metadata(archive))
+    tools = {binary.name: hashlib.sha256(binary.read_bytes()).hexdigest() for binary in bins}
+    return dict(target=target, **metadata(archive), binaries=tools)
 
 
 def source_archive(revision, directory):
@@ -117,7 +123,7 @@ def source_archive(revision, directory):
         "git", "archive", "--format=tar.gz", f"--prefix={name}/", "-o", archive, revision,
         "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates", "xtask", "tree-sitter-lina",
         "fuzz/rust-toolchain.toml", "LICENSE", "NOTICE", "about.toml", "packaging/native.py",
-        "packaging/notices",
+        "packaging/notices", "packaging/about.hbs",
     ], check=True)
     return metadata(archive)
 
@@ -147,22 +153,22 @@ def clean_revision():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group()
+    mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--build-only", metavar="TARGET", nargs="+", choices=TARGETS,
                       help="Build just these target pairs: " + ", ".join(TARGETS))
     mode.add_argument("--package-only", action="store_true", help="Use existing binaries built at HEAD")
     args = parser.parse_args()
     revision = clean_revision()
-    pairs = {}
-    for target in args.build_only or TARGETS:
-        if not args.package_only:
-            build(target, revision)
-        pairs[target] = binaries(target, revision)
     if args.build_only:
+        for target in args.build_only:
+            build(target, revision)
+            binaries(target, revision)
         if clean_revision() != revision:
             raise SystemExit("HEAD changed while building previews")
         return
 
+    engine = metadata(ROOT / "playground/lina.wasm")
+    pairs = {target: binaries(target, revision) for target in TARGETS}
     timestamp = int(read("git", "show", "-s", "--format=%ct", revision))
     DEST.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=DEST) as tmp:
@@ -178,7 +184,9 @@ def main():
     (DEST / "SHA256SUMS").write_text("".join(
         f"{item['sha256']}  {item['file']}\n" for item in [*downloads, source]
     ))
-    INDEX.write_text(json.dumps(dict(version=VERSION, revision=revision, source=source, downloads=downloads), indent=2) + "\n")
+    manifest = dict(version=VERSION, revision=revision, source=source, downloads=downloads,
+                    engine=engine)
+    INDEX.write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 if __name__ == "__main__":

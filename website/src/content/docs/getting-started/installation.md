@@ -13,6 +13,16 @@ For scripts from other people, use [`--untrusted`](/lina/tools/cli/#what-a-scrip
 
 You can also [run Lina in the browser](/lina/playground/) without installing anything.
 
+## Verify a download
+
+On the [download page](/lina/download/), choose your platform and open **Verify signature**. Run the command in the download folder before extracting the archive. It requires the [GitHub CLI](https://cli.github.com/) with `gh auth login`.
+
+The command checks a signed statement from [Lina’s signing workflow](https://github.com/zenDevNomad/lina-lang/blob/main/.github/workflows/sign-downloads.yml) on `main`. It confirms that the project approved the exact bytes you downloaded. The tools are built separately. The [manifest](https://github.com/zenDevNomad/lina-lang/blob/main/website/src/generated/downloads.json) records their build revision and checksums.
+
+To check the Rust source archive, either extracted executable or the [browser engine](https://lina-lang.up.railway.app/playground/lina.wasm), replace the archive filename in the command with the path to that file. Stop if verification fails.
+
+On macOS, the install command also checks the Apple Developer ID on both programs. Windows may show an unknown publisher warning because the executables have no Authenticode signature.
+
 ## From source with Cargo
 
 Clone the [Lina repository](https://github.com/zenDevNomad/lina-lang) and use Rust 1.95 or newer. From the repository root, install the `lina` command and check that it runs.

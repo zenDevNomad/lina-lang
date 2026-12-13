@@ -62,7 +62,7 @@ railway up --environment production --service lina --ci
 railway service status
 ```
 
-For a web-only update, `--published` fetches the five preview archives and their Rust source archive. For a new release, omit it to use `../target/downloads/`. Staging verifies every size and SHA-256 digest against `src/generated/downloads.json` and precompresses text, JavaScript and WebAssembly. The page and the archives deploy together. The manifest records the full source commit. The filename and `lina --version` use the first 12 characters.
+For a web-only update, `--published` fetches the five preview archives and their Rust source archive. For a new release, omit it to use `../target/downloads/`. Staging checks the hashes in `src/generated/downloads.json` and uses an authenticated GitHub CLI to verify the signatures on the archives and browser engine. Use the same signed `playground/lina.wasm` for website-only updates. Stage a new engine only after updating the manifest and signing its digest. The page and the archives deploy together. The manifest records the full source commit. The filename and `lina --version` use the first 12 characters.
 
 Staging hashes the inline scripts in the built HTML and writes the content security policy into the staged Caddyfile. The policy permits local scripts, those exact inline scripts and WebAssembly compilation. The standalone preview tests use the same policy. If the HTML or scripts change, stage the site again.
 
@@ -85,8 +85,22 @@ python3 website/scripts/package-downloads.py --build-only \
   x86_64-unknown-linux-musl aarch64-unknown-linux-musl x86_64-pc-windows-gnu
 ```
 
+On the Mac, set `APPLE_SIGNING_IDENTITY` to the Developer ID Application
+identity for team `H5URHZH4HJ`. Sign the binaries before packaging. The
+private key stays in the local Keychain.
+
+```sh
+for target in aarch64-apple-darwin x86_64-apple-darwin; do
+  for tool in lina lina-lsp; do
+    codesign --force --options runtime --timestamp --identifier "me.ralser.$tool" \
+      --sign "$APPLE_SIGNING_IDENTITY" "target/$target/dist/$tool"
+  done
+done
+```
+
+Build the playground engine and its notices with `cargo run -p xtask -- playground --engine-only`.
 Copy the verified `lina` and `lina-lsp` pairs (with `.exe` on Windows)
-to the packaging host, keeping the `target/<target>/dist/` paths. Check the
+to the Mac, keeping the `target/<target>/dist/` paths. Check the
 file hashes against the build host before packaging. The script checks
 both version markers against the checkout and includes the examples, crate
 licenses and [native runtime notices](../packaging/notices/README.md).
@@ -96,15 +110,31 @@ python3 website/scripts/package-downloads.py --package-only
 (cd target/downloads && shasum -a 256 -c SHA256SUMS)
 ```
 
-Without flags the script builds all five pairs and packages them in one
-checkout. Test the archives and commit `src/generated/downloads.json`
+Test the archives and commit `src/generated/downloads.json`
 with any download or installation page changes. Keep the archives under
 `target/downloads/`. The source archive contains the Rust workspace from the same commit, without Git history.
 To rebuild the tools from the extracted directory, run `cargo build --locked --profile dist -p lina-cli -p lina-lsp`.
 Set `LINA_GIT_COMMIT` to the manifest revision to include the original version stamp.
 
-Each new build needs a new revision because production
-caches versioned archives as immutable.
+Use a new revision for each build. Production caches versioned archives as immutable.
+
+### Sign a preview
+
+Review the manifest against the files you tested. On `main`, run
+[Sign reviewed Lina downloads](../.github/workflows/sign-downloads.yml)
+before staging. This workflow signs the six archive hashes, the ten
+individual program hashes and the browser engine hash in one GitHub
+artifact attestation. Its custom predicate records the approved manifest.
+The signing job accepts no files or digests as workflow inputs.
+
+```sh
+gh workflow run sign-downloads.yml --ref main
+```
+
+After the run succeeds, follow [Publish the site](#publish-the-site).
+The [verification instructions](src/content/docs/getting-started/installation.md#verify-a-download)
+apply to both archived and extracted files. Check the notarization and
+Authenticode status on the download page for each release.
 
 Run `node website/scripts/check-download.mjs target/downloads` on a matching
 host to test the install commands in a temporary home. After deployment,
