@@ -1,0 +1,3855 @@
+{
+  "module": "lina::util::Diff",
+  "function": "diff",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([], \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"[]\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([null, 1, \"x\"], \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"[\\n  null,\\n  1,\\n  \\\"x\\\"\\n]\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([[1], [2, 3]], \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"[\\n  [\\n    1\\n  ],\\n  [\\n    2,\\n    3\\n  ]\\n]\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([3, 1, 2], \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"[\\n  3,\\n  1,\\n  2\\n]\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"[\\n  {\\n    a: 1\\n  },\\n  {\\n    a: 2,\\n    b: \\\"x\\\"\\n  }\\n]\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"[\\n  \\\"b\\\",\\n  \\\"a\\\",\\n  \\\"c\\\"\\n]\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\" as Binary, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"YWJj\\\" as Binary {base: \\\"64\\\"}\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-02-29|, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"|2024-02-29|\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"|2024-02-29T10:20:30Z|\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"|2024-03-10T02:30:00.5-05:00|\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(1.5, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"1.5\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|PT1H30M|, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"|PT1H30M|\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(false, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"false\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(upper, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"(text:String) -> ???\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff((x) -> x, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"(x:Any) -> ???\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff((x, y) -> x, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"(x:Any, y:Any) -> ???\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(123456789012345678901234567890, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"123456789012345678901234567890\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(2, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"2\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"k\" as Key, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"k\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-02-29T10:20:30|, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"|2024-02-29T10:20:30|\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|10:20:30|, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"|10:20:30|\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(-3, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"-3\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(-2.5, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"-2.5\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(-0, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"0\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(null, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"null\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff({ a: 1, b: \"x\" }, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"{\\n  a: 1,\\n  b: \\\"x\\\"\\n}\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff({}, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"{}\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"{\\n  a: {\\n    b: [\\n      1,\\n      null\\n    ]\\n  },\\n  c: null\\n}\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|P1Y2M3D|, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"|P1Y2M3D|\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(to(1, 3), \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"1 to 3\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(/a(b)?/, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"/a(b)?/\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"a😀b\", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"a😀b\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"é\", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"é\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"2024-02-29\", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"2024-02-29\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"-1.5\", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"-1.5\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"123\", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"123\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"İı\", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"İı\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"\", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"Straße\", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"Straße\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"  a b  \", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"  a b  \\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"hello World\", \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"\\\"hello World\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|10:20:30+01:00|, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"|10:20:30+01:00|\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|-05:00|, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"|-05:00|\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(0.000001, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"0.000001\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(true, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"true\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(0, \"abc\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"0\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [])\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"a value of type Array\",\n      actual: \"a value of type String\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [null, 1, \"x\"])\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"a value of type Array\",\n      actual: \"a value of type String\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [[1], [2, 3]])\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"a value of type Array\",\n      actual: \"a value of type String\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [3, 1, 2])\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"a value of type Array\",\n      actual: \"a value of type String\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"a value of type Array\",\n      actual: \"a value of type String\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [\"b\", \"a\", \"c\"])\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"a value of type Array\",\n      actual: \"a value of type String\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\" as Binary)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"YWJj\\\" as Binary {base: \\\"64\\\"}\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-02-29|)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"|2024-02-29|\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-02-29T10:20:30Z|)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"|2024-02-29T10:20:30Z|\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"|2024-03-10T02:30:00.5-05:00|\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 1.5)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"1.5\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |PT1H30M|)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"|PT1H30M|\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", false)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"false\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", upper)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"(text:String) -> ???\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", (x) -> x)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"(x:Any) -> ???\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", (x, y) -> x)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"(x:Any, y:Any) -> ???\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 123456789012345678901234567890)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"123456789012345678901234567890\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 2)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"2\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"k\" as Key)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"k\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-02-29T10:20:30|)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"|2024-02-29T10:20:30|\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |10:20:30|)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"|10:20:30|\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", -3)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"-3\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", -2.5)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"-2.5\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", -0)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"0\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", null)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"null\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", { a: 1, b: \"x\" })\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"a value of type Object\",\n      actual: \"a value of type String\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", {})\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"a value of type Object\",\n      actual: \"a value of type String\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", { a: { b: [1, null] }, c: null })\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"a value of type Object\",\n      actual: \"a value of type String\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |P1Y2M3D|)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"|P1Y2M3D|\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", to(1, 3))\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"1 to 3\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", /a(b)?/)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"/a(b)?/\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"a😀b\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"a😀b\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"é\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"é\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"2024-02-29\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"2024-02-29\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"-1.5\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"-1.5\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"123\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"123\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"İı\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"İı\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"Straße\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"Straße\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"  a b  \")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"  a b  \\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"hello World\")\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"hello World\\\"\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |10:20:30+01:00|)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"|10:20:30+01:00|\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |-05:00|)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"|-05:00|\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 0.000001)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"0.000001\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", true)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"true\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 0)\n",
+      "out": "{\n  matches: false,\n  diffs: [\n    {\n      expected: \"0\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(null, null)\n",
+      "out": "{\n  matches: true,\n  diffs: []\n}"
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\")\n",
+      "out": "{\n  matches: true,\n  diffs: []\n}"
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([null, 1, \"x\"], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([[1], [2, 3]], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([3, 1, 2], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([\"b\", \"a\", \"c\"], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\" as Binary, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-02-29|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-02-29T10:20:30Z|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-03-10T02:30:00.5-05:00|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(1.5, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|PT1H30M|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(false, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(upper, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff((x) -> x, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff((x, y) -> x, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(123456789012345678901234567890, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(2, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"k\" as Key, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-02-29T10:20:30|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|10:20:30|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(-3, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(-2.5, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(-0, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(null, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff({ a: 1, b: \"x\" }, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff({}, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff({ a: { b: [1, null] }, c: null }, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|P1Y2M3D|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(to(1, 3), \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(/a(b)?/, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"a😀b\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"é\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"2024-02-29\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"-1.5\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"123\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"İı\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"Straße\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"  a b  \", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"hello World\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|10:20:30+01:00|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|-05:00|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(0.000001, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(true, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(0, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [], { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [null, 1, \"x\"], { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [[1], [2, 3]], { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [3, 1, 2], { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }], { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [\"b\", \"a\", \"c\"], { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\" as Binary, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-02-29|, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-02-29T10:20:30Z|, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-03-10T02:30:00.5-05:00|, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 1.5, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |PT1H30M|, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", false, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", upper, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", (x) -> x, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", (x, y) -> x, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 123456789012345678901234567890, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 2, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"k\" as Key, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-02-29T10:20:30|, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |10:20:30|, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", -3, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", -2.5, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", -0, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", null, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", { a: 1, b: \"x\" }, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", {}, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", { a: { b: [1, null] }, c: null }, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |P1Y2M3D|, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", to(1, 3), { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", /a(b)?/, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"a😀b\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"é\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"2024-02-29\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"-1.5\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"123\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"İı\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"Straße\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"  a b  \", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"hello World\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |10:20:30+01:00|, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |-05:00|, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 0.000001, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", true, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 0, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a2-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `{unordered?: Boolean}`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a2-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a2-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a2-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a2-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a2-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a2-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o1-a2-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean} | Null`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a2-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean} | Null`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a2-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a2-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `2`"
+      }
+    },
+    {
+      "id": "o1-a2-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `{unordered?: Boolean}`, got `Key`"
+      }
+    },
+    {
+      "id": "o1-a2-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a2-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a2-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a2-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a2-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `0`"
+      }
+    },
+    {
+      "id": "o1-a2-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", null)\n",
+      "out": "{\n  matches: true,\n  diffs: []\n}"
+    },
+    {
+      "id": "o1-a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", {})\n",
+      "out": "{\n  matches: true,\n  diffs: []\n}"
+    },
+    {
+      "id": "o1-a2-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: { b: [1, null] }, c: null })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a2-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a2-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a2-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a2-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"é\"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"123\"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"\"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o1-a2-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o1-a2-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a2-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a2-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a2-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a2-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `0`"
+      }
+    },
+    {
+      "id": "o1-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(null, null, null)\n",
+      "out": "{\n  matches: true,\n  diffs: []\n}"
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([], \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([null, 1, \"x\"], \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([[1], [2, 3]], \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([3, 1, 2], \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff([\"b\", \"a\", \"c\"], \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\" as Binary, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-02-29|, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-02-29T10:20:30Z|, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-03-10T02:30:00.5-05:00|, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(1.5, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|PT1H30M|, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(false, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(upper, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff((x) -> x, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff((x, y) -> x, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(123456789012345678901234567890, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(2, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"k\" as Key, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|2024-02-29T10:20:30|, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|10:20:30|, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(-3, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(-2.5, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(-0, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(null, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff({ a: 1, b: \"x\" }, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff({}, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff({ a: { b: [1, null] }, c: null }, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|P1Y2M3D|, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(to(1, 3), \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(/a(b)?/, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"a😀b\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"é\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"2024-02-29\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"-1.5\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"123\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"İı\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"Straße\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"  a b  \", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"hello World\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|10:20:30+01:00|, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(|-05:00|, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(0.000001, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(true, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(0, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [], { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [null, 1, \"x\"], { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [[1], [2, 3]], { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [3, 1, 2], { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }], { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", [\"b\", \"a\", \"c\"], { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\" as Binary, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-02-29|, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-02-29T10:20:30Z|, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-03-10T02:30:00.5-05:00|, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 1.5, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |PT1H30M|, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", false, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", upper, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", (x) -> x, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", (x, y) -> x, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 123456789012345678901234567890, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 2, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"k\" as Key, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |2024-02-29T10:20:30|, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |10:20:30|, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", -3, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", -2.5, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", -0, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", null, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", { a: 1, b: \"x\" }, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", {}, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", { a: { b: [1, null] }, c: null }, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |P1Y2M3D|, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", to(1, 3), { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", /a(b)?/, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"a😀b\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"é\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"2024-02-29\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"-1.5\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"123\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"İı\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"Straße\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"  a b  \", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"hello World\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |10:20:30+01:00|, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", |-05:00|, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 0.000001, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", true, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", 0, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", [\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o2-a2-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `{unordered?: Boolean}`, got `Binary`"
+      }
+    },
+    {
+      "id": "o2-a2-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o2-a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o2-a2-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a2-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `1.5`"
+      }
+    },
+    {
+      "id": "o2-a2-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o2-a2-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Boolean `false`"
+      }
+    },
+    {
+      "id": "o2-a2-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o2-a2-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", (x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean} | Null`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o2-a2-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", (x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean} | Null`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o2-a2-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o2-a2-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `2`"
+      }
+    },
+    {
+      "id": "o2-a2-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `{unordered?: Boolean}`, got `Key`"
+      }
+    },
+    {
+      "id": "o2-a2-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a2-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a2-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", -3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `-3`"
+      }
+    },
+    {
+      "id": "o2-a2-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", -2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "o2-a2-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", -0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `0`"
+      }
+    },
+    {
+      "id": "o2-a2-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", null, \"abc\")\n",
+      "out": "{\n  matches: true,\n  diffs: []\n}"
+    },
+    {
+      "id": "o2-a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", {}, \"abc\")\n",
+      "out": "{\n  matches: true,\n  diffs: []\n}"
+    },
+    {
+      "id": "o2-a2-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a2-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o2-a2-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o2-a2-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", /a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o2-a2-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"a😀b\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"é\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"é\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"2024-02-29\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"-1.5\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"123\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"123\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"İı\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"Straße\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"  a b  \", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", \"hello World\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o2-a2-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o2-a2-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", |-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a2-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "o2-a2-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Boolean `true`"
+      }
+    },
+    {
+      "id": "o2-a2-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", 0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Number `0`"
+      }
+    },
+    {
+      "id": "o2-a3-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o2-a3-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"k\" as Key)\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"a😀b\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"é\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"2024-02-29\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"-1.5\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"123\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"İı\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"Straße\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"  a b  \")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"hello World\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a3-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(null, null, null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got null"
+      }
+    },
+    {
+      "id": "o2-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\nns ns0 http://example.com/ns0\n---\nDiff.diff(ns0, \"abc\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  matches: false,\n  diffs: [\n    {\n      expected: \"\\\"abc\\\"\",\n      actual: \"{\\n  uri: \\\"http://example.com/ns0\\\",\\n  prefix: \\\"ns0\\\"\\n} as Namespace\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\nns ns0 http://example.com/ns0\n---\nDiff.diff(\"abc\", ns0)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  matches: false,\n  diffs: [\n    {\n      expected: \"{\\n  uri: \\\"http://example.com/ns0\\\",\\n  prefix: \\\"ns0\\\"\\n} as Namespace\",\n      actual: \"\\\"abc\\\"\",\n      path: \"(root)\"\n    }\n  ]\n}"
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\nns ns0 http://example.com/ns0\n---\nDiff.diff(ns0, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\nns ns0 http://example.com/ns0\n---\nDiff.diff(\"abc\", ns0, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o1-a2-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\nns ns0 http://example.com/ns0\n---\nDiff.diff(\"abc\", \"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\nns ns0 http://example.com/ns0\n---\nDiff.diff(ns0, \"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\nns ns0 http://example.com/ns0\n---\nDiff.diff(\"abc\", ns0, { a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    },
+    {
+      "id": "o2-a2-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\nns ns0 http://example.com/ns0\n---\nDiff.diff(\"abc\", \"abc\", ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{unordered?: Boolean}`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an options Object `{unordered?: Boolean}`, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a3-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Diff from \"lina::util::Diff\"\nns ns0 http://example.com/ns0\n---\nDiff.diff(\"abc\", \"abc\", { a: 1, b: \"x\" }, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "a diff configuration has no field `a`"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "var",
+    "types",
+    "array",
+    "error"
+  ],
+  "notes": "A declared var type is checked into the array items before the script runs."
+}

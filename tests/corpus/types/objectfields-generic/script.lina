@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+type Envelope<T> = { body: T, sentAt: DateTime }
+type TextEnvelope = Envelope<String>
+import Types from "lina::core::Types"
+---
+{
+  name: Types.nameOf(TextEnvelope),
+  fields: Types.objectFields(TextEnvelope)
+    map { k: $.key.name.localName, v: Types.nameOf($.value) }
+}

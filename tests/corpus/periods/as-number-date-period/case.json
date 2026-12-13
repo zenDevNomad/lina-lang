@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "period",
+    "as-number",
+    "coercion"
+  ],
+  "notes": "A date period converts to its total number of months; one of days only to its days."
+}

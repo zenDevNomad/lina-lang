@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:acc="urn:ledgerline:accounts:v5">
+  <soap:Header>
+    <acc:RequestId>a7f3-11-xq</acc:RequestId>
+  </soap:Header>
+  <soap:Body>
+    <acc:GetBalancesResponse>
+      <acc:CustomerNo>CU-2201876</acc:CustomerNo>
+      <acc:AsOf>2026-10-18</acc:AsOf>
+      <acc:Accounts>
+        <acc:Account iban="DE89370400440532013000" kind="current">
+          <acc:Balance currency="EUR">-125.40</acc:Balance>
+          <acc:Overdraft>1500.00</acc:Overdraft>
+        </acc:Account>
+        <acc:Account iban="DE02120300000000202051" kind="savings">
+          <acc:Balance currency="EUR">8200.00</acc:Balance>
+        </acc:Account>
+        <acc:Account iban="CH9300762011623852957" kind="current">
+          <acc:Balance currency="CHF">310.05</acc:Balance>
+        </acc:Account>
+      </acc:Accounts>
+    </acc:GetBalancesResponse>
+  </soap:Body>
+</soap:Envelope>

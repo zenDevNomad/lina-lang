@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "order",
+    "status",
+    "groupBy",
+    "orderBy",
+    "match",
+    "mapObject",
+    "date-format",
+    "pluck"
+  ]
+}

@@ -1,0 +1,41 @@
+%lina 0.1
+output application/json
+input payload: { date: String, nextDate: String, time: String, timestamp: String, later: String }
+var date = toDate(payload.date)
+var nextDate = toDate(payload.nextDate)
+var time = toLocalTime(payload.time)
+var timestamp = toDateTime(payload.timestamp)
+var later = toDateTime(payload.later)
+---
+{
+  leapYear: isLeapYear(date),
+  daysInMonth: daysInMonth(date),
+  quarter: quarter(date),
+  dayOfWeek: dayOfWeek(date),
+  dayOfYear: dayOfYear(date),
+  offsetSeconds: offsetSeconds(timestamp),
+  endOfDay: atEndOfDay(timestamp),
+  endOfHour: atEndOfHour(timestamp),
+  endOfMonthDate: atEndOfMonth(date),
+  endOfMonthTimestamp: atEndOfMonth(timestamp),
+  endOfWeekDate: atEndOfWeek(date),
+  endOfWeekTimestamp: atEndOfWeek(timestamp),
+  endOfYearDate: atEndOfYear(date),
+  endOfYearTimestamp: atEndOfYear(timestamp),
+  beginningOfDay: atBeginningOfDay(timestamp),
+  beginningOfHour: atBeginningOfHour(timestamp),
+  beginningOfMonthDate: atBeginningOfMonth(date),
+  beginningOfMonthTimestamp: atBeginningOfMonth(timestamp),
+  beginningOfWeekDate: atBeginningOfWeek(date),
+  beginningOfWeekTimestamp: atBeginningOfWeek(timestamp),
+  beginningOfYearDate: atBeginningOfYear(date),
+  beginningOfYearTimestamp: atBeginningOfYear(timestamp),
+  laterTime: addMinutes(time, 15),
+  laterTimestamp: addMinutes(timestamp, 90),
+  laterBySeconds: addSeconds(time, 30),
+  laterTimestampBySeconds: addSeconds(timestamp, 30),
+  dayDelta: daysBetween(date, nextDate),
+  minuteDelta: minutesBetween(timestamp, later),
+  hourDelta: hoursBetween(timestamp, later),
+  secondDelta: secondsBetween(timestamp, later)
+}

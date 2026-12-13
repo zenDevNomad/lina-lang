@@ -1,0 +1,98 @@
+[package]
+name = "lina-fuzz"
+version = "0.0.0"
+publish = false
+license = "Apache-2.0"
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.lina-formatter]
+path = "../crates/lina-formatter"
+
+[dependencies.lina-parser]
+path = "../crates/lina-parser"
+
+[dependencies.lina-lower]
+path = "../crates/lina-lower"
+
+[dependencies.lina-runtime]
+path = "../crates/lina-runtime"
+
+[dependencies.lina-value]
+path = "../crates/lina-value"
+
+[dependencies.lina-formats]
+path = "../crates/lina-formats"
+features = ["xlsx", "avro", "protobuf"]
+
+# Use independent workspace for fuzzers
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "parser"
+path = "fuzz_targets/parser.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "formatter"
+path = "fuzz_targets/formatter.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "check"
+path = "fuzz_targets/check.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "runtime"
+path = "fuzz_targets/runtime.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "formats"
+path = "fuzz_targets/formats.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "flatfile"
+path = "fuzz_targets/flatfile.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "binary_formats"
+path = "fuzz_targets/binary_formats.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "roundtrip"
+path = "fuzz_targets/roundtrip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "streaming"
+path = "fuzz_targets/streaming.rs"
+test = false
+doc = false
+bench = false

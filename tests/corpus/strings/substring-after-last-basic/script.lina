@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  ext: Strings.substringAfterLast("statement.2024.final.pdf", "."),
+  path: Strings.substringAfterLast("/var/inbox/batch/file.csv", "/"),
+  notFound: Strings.substringAfterLast("plain", "."),
+  atEnd: Strings.substringAfterLast("ends.", "."),
+  multi: Strings.substringAfterLast("x--y--z", "--")
+}

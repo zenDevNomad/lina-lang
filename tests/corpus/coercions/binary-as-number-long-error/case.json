@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "binary",
+    "error"
+  ],
+  "notes": "A Binary of more (or fewer) than one byte does not convert to a Number."
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join(payload.depot.*truck, payload.depot.*driver, (t) -> t.@driver, (d) -> d.@id)
+  map { plate: $.l.@plate, driver: $.r }

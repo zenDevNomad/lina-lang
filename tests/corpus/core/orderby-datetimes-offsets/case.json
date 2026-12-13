@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "orderBy",
+    "dates"
+  ],
+  "notes": "date-times with offsets are ordered by instant, not by local clock time."
+}

@@ -1,0 +1,5 @@
+tables:
+  - name: CustomerAddresses
+  - name: MeterReadings
+  - name: PolicyHolders
+  - name: Categories

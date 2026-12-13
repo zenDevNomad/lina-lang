@@ -1,0 +1,10 @@
+{
+  "intVsDecimal": {
+    "matches": true,
+    "diffs": []
+  },
+  "trailingZero": {
+    "matches": true,
+    "diffs": []
+  }
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output multipart/form-data boundary="binpart"
+import Multipart from "lina::module::Multipart"
+import { fromHex } from "lina::core::Binaries"
+---
+Multipart.form([Multipart.field("blob", fromHex("48692100"), "application/octet-stream", "blob.bin")])

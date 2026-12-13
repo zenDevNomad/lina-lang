@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  add: 7 + 5,
+  sub: 7 - 5,
+  mul: 7 * 5,
+  div: 7 / 2,
+  exact: 8 / 2,
+  negResult: 5 - 9
+}

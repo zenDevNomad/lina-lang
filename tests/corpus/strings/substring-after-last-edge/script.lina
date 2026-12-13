@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  emptySep: Strings.substringAfterLast("route", ""),
+  emptyText: Strings.substringAfterLast("", "."),
+  nullInput: Strings.substringAfterLast(null, ".")
+}

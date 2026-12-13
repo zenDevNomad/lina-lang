@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  plusOne: |2024-06-15| + |P1M|,
+  plusTwelve: |2024-06-15| + |P12M|,
+  minusSeven: |2024-06-15| - |P7M|
+}

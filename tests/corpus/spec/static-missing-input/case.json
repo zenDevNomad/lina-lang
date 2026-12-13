@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.names",
+  "claim": "a script that uses an input it is not given fails when it runs (`LR004`)."
+}

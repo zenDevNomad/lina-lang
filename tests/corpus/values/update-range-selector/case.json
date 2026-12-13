@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "update",
+    "range",
+    "error"
+  ],
+  "notes": "A range selects nothing, so it fails instead of leaving the value unchanged."
+}

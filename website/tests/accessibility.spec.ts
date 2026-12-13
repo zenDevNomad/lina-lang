@@ -1,0 +1,25 @@
+import { AxeBuilder } from "@axe-core/playwright";
+import { test, expect, url, done, noOverflow } from "./site";
+
+for (const path of ["","playground/","tutorial/","reference/","download/","docs/","licenses/"]) {
+  test(`WCAG checks on /${path}`,async({page})=>{
+    await page.goto(url(path));
+    if (path === "playground/") await done(page);
+    if (path === "tutorial/") await expect(page.locator("#live")).toContainText("Live");
+    for (const [width,height] of [[1360,852],[390,844],[320,660]]) {
+      await page.setViewportSize({width,height});
+      await noOverflow(page);
+    }
+    await page.setViewportSize({width:1360,height:852});
+    const issues = [];
+    for (const theme of ["light","dark"]) {
+      if (theme === "dark") await page.getByLabel("Toggle dark mode").click();
+      const {violations} = await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+      for (const rule of violations) issues.push({
+        theme,rule:rule.id, count:rule.nodes.length,
+        nodes:rule.nodes.slice(0,3).map(n=>({element:n.target,message:n.failureSummary})),
+      });
+    }
+    expect(issues).toEqual([]);
+  });
+}

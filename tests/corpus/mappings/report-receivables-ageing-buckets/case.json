@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "mapping",
+    "report",
+    "ageing",
+    "dates",
+    "daysBetween",
+    "filter",
+    "mapObject",
+    "as-string-format"
+  ],
+  "notes": "ageing relative to an explicit reporting date taken from the payload, never today()."
+}

@@ -1,0 +1,8 @@
+{
+  "name": null,
+  "regions": {
+    "eu": true,
+    "us": true
+  },
+  "tags": ["silver", "gold"]
+}

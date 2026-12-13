@@ -1,0 +1,6 @@
+input payload: { a?: Number }
+---
+if (payload.a != null)
+  payload.a + 1
+else
+  0

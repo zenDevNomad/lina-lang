@@ -1,0 +1,21 @@
+%lina 0.1
+output application/json
+---
+{
+  ceil: [
+    1.1,
+    -1.1,
+    -0.5,
+    2.0,
+    0.0001
+  ]
+    map ceil($),
+  floor: [
+    1.9,
+    -1.1,
+    -0.5,
+    2.0,
+    -0.0001
+  ]
+    map floor($)
+}

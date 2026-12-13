@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.keywords",
+  "claim": "after an operand: a transform operator, like the keywords `map`, `flatMap`, `filter`, `groupBy`, `orderBy`"
+}

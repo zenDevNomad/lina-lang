@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.binary",
+  "claim": "Indexing a Binary (`b[0]`) gives a one-byte Binary, and a range selector (`b[0 to 1]`) gives a Binary"
+}

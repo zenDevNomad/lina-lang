@@ -1,0 +1,10 @@
+command: eval
+module: null_narrowing_eval.lina
+payload:
+  json: {}
+expect:
+  json: null_narrowing_absent_eval.expected.json
+tags:
+- narrowing
+covers:
+- analysis

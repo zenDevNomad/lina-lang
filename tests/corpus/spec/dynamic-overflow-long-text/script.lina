@@ -1,0 +1,2 @@
+(((1 to 100001
+  map ((i) -> "1"))) joinBy "") as Number

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "orderby",
+    "null",
+    "error"
+  ],
+  "notes": "Every sort key needs an order, also that of a single item, so one ticket without a priority fails as two do."
+}

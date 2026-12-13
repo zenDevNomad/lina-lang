@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "A `var` bound to a lambda without a declared type is a local function: it may call itself and the block's other functions, so local recursion and mutual recursion work."
+}

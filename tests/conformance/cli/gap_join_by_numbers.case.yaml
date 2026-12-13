@@ -1,0 +1,8 @@
+command: eval
+module: gap_join_by_numbers.lina
+expect:
+  error_contains: "cannot join Number `1`: `joinBy` joins Strings"
+tags:
+- strings
+covers:
+- strings

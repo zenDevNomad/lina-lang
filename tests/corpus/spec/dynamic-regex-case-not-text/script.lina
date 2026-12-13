@@ -1,0 +1,4 @@
+match (payload) {
+  matches /1/ -> "matched",
+  _ -> "other"
+}

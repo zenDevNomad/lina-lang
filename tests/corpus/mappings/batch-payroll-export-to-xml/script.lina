@@ -1,0 +1,28 @@
+%lina 0.1
+output application/xml
+var runDate = "2026-09-25"
+var net = (r) -> r.Gross as Number - r.Tax as Number - r.Social as Number
+---
+{
+  PayrollRun @(date: runDate, company: "Harbourline Logistics Ltd"): {
+    Employees: {
+      (payload
+        orderBy $.EmployeeId
+        map ((r) -> {
+          Employee @(id: r.EmployeeId, costCenter: r.CostCenter): {
+            Name: r.LastName ++ ", " ++ r.FirstName,
+            Gross: r.Gross as Number,
+            Deductions: { Tax: r.Tax as Number, Social: r.Social as Number },
+            Net: net(r) as String { format: "0.00" },
+            (Bonus: r.Bonus as Number) if !isEmpty(r.Bonus)
+          }
+        }))
+    },
+    Summary @(headcount: sizeOf(payload)): {
+      TotalGross: sum(payload
+        map $.Gross as Number),
+      TotalNet: sum(payload
+        map net($)) as String { format: "0.00" }
+    }
+  }
+}

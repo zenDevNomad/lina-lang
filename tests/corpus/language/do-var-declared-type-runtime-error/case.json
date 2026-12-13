@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "var",
+    "do",
+    "types",
+    "error"
+  ],
+  "notes": "a do block var checks its declared type when it runs, as a top-level var does."
+}

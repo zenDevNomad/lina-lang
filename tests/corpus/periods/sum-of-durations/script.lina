@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+Periods.seconds(payload.legs reduce ((leg, acc = 0) -> acc + (leg.time as Period) as Number { unit: "seconds" }))

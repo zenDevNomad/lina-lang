@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "onnull",
+    "infix",
+    "callbacks"
+  ],
+  "notes": "A value on the right of an infix call is wrapped in a function and evaluated only when needed."
+}

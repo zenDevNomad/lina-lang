@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "take",
+    "edge"
+  ],
+  "notes": "A fractional count is rejected rather than rounded."
+}

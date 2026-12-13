@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "A document type declaration is always checked for well-formedness and reported as the `docType` metadata of the document (`rootName`, `publicId`, `systemId`, and `internalSubset` when not blank)."
+}

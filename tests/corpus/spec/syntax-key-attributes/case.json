@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`key @(id: 1, (draft: true) if c, (more)): value` gives a key XML attributes. An attribute is any field: a spread `(more)` adds the entries of an object as attributes. A dynamic key takes attributes too: `(name) @(id: 1): value`."
+}

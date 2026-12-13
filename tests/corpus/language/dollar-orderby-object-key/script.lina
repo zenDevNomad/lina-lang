@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  cherry: 3,
+  apple: 9,
+  banana: 1
+}
+  orderBy $$

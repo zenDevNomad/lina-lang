@@ -1,0 +1,40 @@
+%lina 0.1
+output text/plain
+import { leftPad, rightPad, repeat } from "lina::core::Strings"
+var depts = ((payload
+  groupBy $.department)) pluck ((rows, d) -> {
+  name: d as String,
+  fte: sum(rows.fte),
+  heads: sizeOf(rows),
+  avgSalary: avg(rows.salary)
+})
+  orderBy $.name
+var totalFte = sum(depts.fte)
+var row = (cols: Array<String>) -> rightPad(cols[(0)], 14, " ") ++ leftPad(cols[(1)], 6, " ") ++ leftPad(cols[(2)], 8, " ") ++ leftPad(cols[(3)], 12, " ") ++ leftPad(cols[(4)], 8, " ")
+---
+[
+  row([
+    "Department",
+    "Heads",
+    "FTE",
+    "Avg salary",
+    "Share"
+  ]),
+  repeat("-", 48)
+] ++ ((depts
+  map ((d) -> row([
+    d.name,
+    d.heads as String,
+    d.fte as String { format: "0.0" },
+    d.avgSalary as String { format: "#,##0" },
+    (d.fte / totalFte) as String { format: "0%" }
+  ])))) ++ [
+  repeat("-", 48),
+  row([
+    "Total",
+    sizeOf(payload) as String,
+    totalFte as String { format: "0.0" },
+    "",
+    "100%"
+  ])
+] joinBy "\n"

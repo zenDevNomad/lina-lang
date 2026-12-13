@@ -1,0 +1,29 @@
+{
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        }
+      },
+      content: "aGVsbG8=" as Binary {base: "64", raw: "aGVsbG8=" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    j: {
+      headers: {
+        "Content-Disposition": {
+          name: "j",
+          filename: "x.json",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/json"
+      },
+      content: {
+        k: [
+          1,
+          2
+        ]
+      } as Object {raw: "eyJrIjogWzEsIDJdfQ==" as Binary {base: "64"}, mediaType: "application/json", mimeType: "application/json"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

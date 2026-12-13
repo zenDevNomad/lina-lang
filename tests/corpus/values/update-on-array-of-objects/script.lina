@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+payload
+  map (Values.update($, "qty") with ((it, index) -> it + 1))

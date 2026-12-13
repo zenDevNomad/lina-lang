@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.reader",
+  "claim": "Commas between items and entries are required; a trailing comma, an unclosed container, a number with a leading zero (`01`) and any text after the value are errors"
+}

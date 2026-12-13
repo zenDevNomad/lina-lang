@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "orderby",
+    "null",
+    "checker"
+  ],
+  "notes": "On null, orderBy returns null without calling the criteria, and its null overload takes a criteria with any result, as map's does."
+}

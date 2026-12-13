@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "the hour is 0 to 23 (`|24:00|` is rejected)"
+}

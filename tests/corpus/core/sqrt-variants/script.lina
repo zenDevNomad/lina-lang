@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  perfect: sqrt(81),
+  irrational: sqrt(2),
+  zero: sqrt(0),
+  dec: sqrt(2.25),
+  big: sqrt(1000000)
+}

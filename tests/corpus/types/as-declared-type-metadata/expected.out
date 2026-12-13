@@ -1,0 +1,4 @@
+{
+  coerced: 3 as Number {format: "#.00", currency: "EUR"},
+  asText: "3"
+}

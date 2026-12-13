@@ -1,0 +1,10 @@
+{
+  "status": 504,
+  "body": {
+    "errorCode": "DOWNSTREAM_HTTP",
+    "message": "HTTP GET on resource 'http://inventory-sys:8081/stock' failed: Timeout exceeded.",
+    "flow": "get-stock-flow",
+    "transactionId": "TX-88123",
+    "timestamp": "2026-10-19T12:02:11.25Z"
+  }
+}

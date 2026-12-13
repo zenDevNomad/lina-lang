@@ -1,0 +1,10 @@
+{
+  "colours": [
+    "amber",
+    "teal"
+  ],
+  "stock": {
+    "amber": 12,
+    "teal": 4
+  }
+}

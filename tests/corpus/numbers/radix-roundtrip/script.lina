@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+to(2, 36)
+  map ((r) -> Numbers.fromRadixNumber(Numbers.toRadixNumber(123456, r), r))

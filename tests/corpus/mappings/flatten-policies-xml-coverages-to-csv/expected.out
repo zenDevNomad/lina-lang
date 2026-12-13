@@ -1,0 +1,4 @@
+broker,policyNo,holder,coverage,coverageName,sumInsured,deductible,premium,ratePerMille
+"Thistle & Crane Brokers","HH-449120","Ewa Kaminska","FIRE","Fire and lightning","350000","500","212.4","0.607"
+"Thistle & Crane Brokers","HH-449120","Ewa Kaminska","THEFT","Burglary and theft","40000","0","66","1.650"
+"Thistle & Crane Brokers","HH-449131","Jonas Feldmann","NONE","","0","0","0",""

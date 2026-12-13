@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.objects",
+  "claim": "Any other value, or an item that is neither an Object nor null, fails with `LR001`."
+}

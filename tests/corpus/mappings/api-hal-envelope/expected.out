@@ -1,0 +1,50 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://api.citybikes-graz.example/stations?district=Lend"
+    },
+    "curies": [
+      {
+        "name": "cb",
+        "href": "https://api.citybikes-graz.example/docs/rels/{rel}",
+        "templated": true
+      }
+    ]
+  },
+  "_embedded": {
+    "stations": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://api.citybikes-graz.example/stations/ST-14"
+          },
+          "bikes": {
+            "href": "https://api.citybikes-graz.example/stations/ST-14/bikes"
+          }
+        },
+        "id": "ST-14",
+        "name": "Südtiroler Platz",
+        "freeBikes": 7,
+        "occupancy": "65.0%"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://api.citybikes-graz.example/stations/ST-15"
+          },
+          "bikes": {
+            "href": "https://api.citybikes-graz.example/stations/ST-15/bikes"
+          },
+          "maintenance": {
+            "href": "https://api.citybikes-graz.example/tickets?station=ST-15"
+          }
+        },
+        "id": "ST-15",
+        "name": "Mariahilfer Platz",
+        "freeBikes": 8,
+        "occupancy": "33.3%"
+      }
+    ]
+  },
+  "total": 2
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  dayOfYear: |2024-12-31| as String { format: "DDD" },
+  quarter: |2024-08-01| as String { format: "QQQ" },
+  quarterNum: |2024-08-01| as String { format: "Q" },
+  era: |2024-08-01| as String { format: "G" }
+}

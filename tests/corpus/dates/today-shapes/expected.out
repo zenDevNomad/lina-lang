@@ -1,0 +1,8 @@
+{
+  todayType: Date,
+  tomorrowType: Date,
+  yesterdayType: Date,
+  tomorrowAfter: true,
+  yesterdayBefore: true,
+  span: "P2D"
+}

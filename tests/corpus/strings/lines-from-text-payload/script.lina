@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { lines } from "lina::core::Strings"
+---
+lines(payload)
+  map ((l, i) -> { lineNo: i + 1, text: l })

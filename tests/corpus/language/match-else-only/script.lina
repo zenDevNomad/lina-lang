@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match ("ZZ9") {
+  "AA1" -> "first",
+  _ -> "fallback"
+}

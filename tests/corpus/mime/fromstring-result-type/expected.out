@@ -1,0 +1,10 @@
+{
+  success: true,
+  result: {
+    "type": "text",
+    subtype: "xml",
+    parameters: {
+      charset: "UTF-8"
+    }
+  }
+}

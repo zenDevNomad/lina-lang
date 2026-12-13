@@ -1,0 +1,11 @@
+command: eval
+module: string_encodings.lina
+payload:
+  file: string_encodings.payload.json
+expect:
+  json: string_encodings.expected.json
+tags:
+- stdlib
+- strings
+covers:
+- strings

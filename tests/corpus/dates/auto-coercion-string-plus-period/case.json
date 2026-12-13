@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "coercion",
+    "arithmetic"
+  ],
+  "notes": "A date-shaped string is coerced to Date when a Period is added."
+}

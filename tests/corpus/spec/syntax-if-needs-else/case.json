@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`if` MUST have an `else`; `else if` chains."
+}

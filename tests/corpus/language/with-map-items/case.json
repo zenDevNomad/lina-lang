@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "with",
+    "map",
+    "null"
+  ],
+  "notes": "`map` sets a path in every item; `with` replaces a null on its path with an object."
+}

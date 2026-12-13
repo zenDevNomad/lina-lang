@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "leftPad",
+    "coercion"
+  ],
+  "notes": "A Number is not text: leftPad rejects it."
+}

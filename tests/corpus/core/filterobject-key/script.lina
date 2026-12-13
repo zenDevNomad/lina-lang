@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  id: 1,
+  _rev: "3-a",
+  name: "x",
+  _deleted: false
+}
+  filterObject ((v, k) -> !(k as String startsWith "_"))

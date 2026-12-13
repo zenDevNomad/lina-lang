@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  dayHour: |P1DT2H|,
+  dayMinute: |P3DT45M|,
+  twoDays: |P2DT0S|
+}

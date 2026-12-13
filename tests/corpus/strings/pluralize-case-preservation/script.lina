@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  upper: Strings.pluralize("INVOICE"),
+  title: Strings.pluralize("Person"),
+  upperIrregular: Strings.pluralize("CHILD"),
+  mixed: Strings.pluralize("PaLLet"),
+  titleY: Strings.pluralize("Category")
+}

@@ -1,0 +1,4 @@
+{
+  "patients": [{"mrn": "100", "insurer": "AOK"}, {"mrn": "101", "insurer": "NONE"}, {"mrn": "102", "insurer": "TK"}],
+  "insurers": [{"code": "TK", "name": "Techniker"}, {"code": "AOK", "name": "AOK Bayern"}]
+}

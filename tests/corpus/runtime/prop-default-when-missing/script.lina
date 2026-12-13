@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { prop } from "lina::Runtime"
+---
+prop("lina.corpus.missing") ?? "fallback"

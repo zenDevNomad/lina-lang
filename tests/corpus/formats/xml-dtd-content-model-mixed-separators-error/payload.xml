@@ -1,0 +1,2 @@
+<!DOCTYPE contact [<!ELEMENT contact (name, phone | email)>]>
+<contact/>

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  dt: |2024-05-01T09:30Z|,
+  ldt: |2024-05-01T09:30|,
+  t: |09:30|
+}

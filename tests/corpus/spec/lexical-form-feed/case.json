@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.whitespace",
+  "claim": "Form feed and other control characters are errors, which name the character by its code point (`unexpected character U+000C`)."
+}

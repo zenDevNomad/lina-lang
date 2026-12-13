@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+---
+{
+  one: [
+    1,
+    2,
+    3,
+    2
+  ] -- [2],
+  many: ["a", "b", "c"] -- ["a", "c"],
+  absent: [1] -- [9],
+  objs: [{ id: 1 }, { id: 2 }] -- [{ id: 1 }]
+}

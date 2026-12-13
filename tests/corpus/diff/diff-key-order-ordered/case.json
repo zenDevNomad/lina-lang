@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "diff",
+    "edge"
+  ],
+  "notes": "Without unordered, every reordered key is reported as out of place, naming the key found in its place."
+}

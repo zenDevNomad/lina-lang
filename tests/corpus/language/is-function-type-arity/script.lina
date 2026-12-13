@@ -1,0 +1,30 @@
+%lina 0.1
+output application/json
+type Formatter = (Number) -> String
+var both = (a, b) -> a
+var withDefault = (a, b = 1) -> a
+---
+{
+  sameArity: ((n: Number) -> "x") is Formatter,
+  paramTypesIgnored: ((s: String) -> s) is Formatter,
+  tooMany: ((a, b) -> a) is (Number) -> String,
+  tooFew: ((a) -> a) is (Number, Number) -> String,
+  none: (() -> 1) is () -> String,
+  noneVsOne: (() -> 1) is (Number) -> String,
+  notAFunction: 1 is Formatter,
+  funTwo: both is (Any) -> Any,
+  funTwoExact: both is (Any, Any) -> Any,
+  defaultOne: withDefault is (Any) -> Any,
+  defaultTwo: withDefault is (Any, Any) -> Any,
+  defaultThree: withDefault is (Any, Any, Any) -> Any,
+  lambdaDefault: ((a, b = 2) -> a) is (Any) -> Any,
+  builtinTooMany: sizeOf is (Any, Any) -> Any,
+  builtinOne: upper is (Number) -> Number,
+  builtinTwo: joinBy is (Any) -> Any,
+  inField: {
+    f: (x) -> x
+  } is { f: (Any, Any) -> Any },
+  inArray: [
+    (x, y) -> x
+  ] is Array<(Any) -> Any>
+}

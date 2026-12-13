@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+type Priority = 1 | 2 | 3
+---
+{
+  one: 1 is Priority,
+  onePointZero: 1.0 is Priority,
+  four: 4 is Priority,
+  str: "1" is Priority
+}

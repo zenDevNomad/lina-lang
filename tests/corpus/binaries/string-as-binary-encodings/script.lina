@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  utf8: Binaries.toHex("Ré" as Binary),
+  utf8Size: sizeOf("Ré" as Binary),
+  latin1: Binaries.toHex("Ré" as Binary { encoding: "ISO-8859-1" }),
+  utf16be: Binaries.toHex("Ré" as Binary { encoding: "UTF-16BE" }),
+  utf16le: Binaries.toHex("Ré" as Binary { encoding: "UTF-16LE" })
+}

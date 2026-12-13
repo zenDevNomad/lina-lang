@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "match"
+  ],
+  "notes": "else may carry a binding name for the matched value."
+}

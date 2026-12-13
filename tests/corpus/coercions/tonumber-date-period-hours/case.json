@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toNumber",
+    "period"
+  ],
+  "notes": "A period of days only converts to hours, a day being 24 hours."
+}

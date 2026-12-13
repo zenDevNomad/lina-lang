@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.keys",
+  "claim": "When a value is selected by a key that has attributes, the attributes travel with the value for `.@`: `{b: x.a}.b.@id` reads the `id` of `a`. A writer writes the attributes of the key a value is written under, so `{b: x.a}` written as XML gives `b` none; `b @((x.a.@)): x.a` copies them."
+}

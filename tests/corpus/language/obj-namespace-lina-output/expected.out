@@ -1,0 +1,6 @@
+%lina 0.1
+ns tr http://travel.example.org
+---
+{
+  tr#itinerary: "LIS-NRT"
+}

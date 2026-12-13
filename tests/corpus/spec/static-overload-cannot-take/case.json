@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "An argument that fits no overload is `LC017`, with the message \"expected `E`, got `S`\" naming the members that do not fit, or \"`f` cannot take `S`\" when several overloads are involved."
+}

@@ -1,0 +1,3 @@
+output application/xml inlineCloseOn="empty"
+---
+payload

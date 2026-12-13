@@ -1,0 +1,24 @@
+{
+  "source": "bundle-ward-int-20261019",
+  "total": 2,
+  "patients": [
+    {
+      "id": "pat-1001",
+      "displayName": "Theresa Maria Wagner",
+      "gender": "female",
+      "birthDate": "1978-05-23",
+      "ssn": "1234230578",
+      "phone": "+43 2732 55501",
+      "deceased": false
+    },
+    {
+      "id": "pat-1002",
+      "displayName": "Alois Kraus",
+      "gender": "unknown",
+      "birthDate": "1941-11-02",
+      "ssn": null,
+      "phone": null,
+      "deceased": true
+    }
+  ]
+}

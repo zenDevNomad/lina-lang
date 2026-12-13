@@ -1,0 +1,6 @@
+{
+  "phrase": "purchase order",
+  "snake": "line_item",
+  "camel": "salesPerson",
+  "unicode": "café"
+}

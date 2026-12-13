@@ -1,0 +1,21 @@
+{
+  "success": false,
+  "httpStatus": 400,
+  "error": {
+    "source": "https://ws.polaris-insure.example/PolicyService",
+    "code": "Client",
+    "message": "Policy request failed validation",
+    "details": [
+      {
+        "field": "insured.birthDate",
+        "rule": "AGE_MIN_18",
+        "text": "Insured person must be at least 18"
+      },
+      {
+        "field": "vehicle.vin",
+        "rule": "FORMAT",
+        "text": "VIN must have 17 characters"
+      }
+    ]
+  }
+}

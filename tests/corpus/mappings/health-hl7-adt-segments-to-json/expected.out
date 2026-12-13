@@ -1,0 +1,20 @@
+{
+  "messageType": "ADT_A01",
+  "controlId": "MSG000781",
+  "sentAt": "2026-10-19T08:15:30",
+  "patient": {
+    "mrn": "00451277",
+    "assigningAuthority": "LKHN",
+    "familyName": "Wagner",
+    "givenName": "Theresa",
+    "birthDate": "19780523",
+    "sex": "female"
+  },
+  "visit": {
+    "patientClass": "I",
+    "ward": "INT",
+    "room": "204",
+    "bed": "B",
+    "attending": "Clemens Huber"
+  }
+}

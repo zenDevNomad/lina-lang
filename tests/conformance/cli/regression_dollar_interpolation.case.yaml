@@ -1,0 +1,11 @@
+command: eval
+module: regression_dollar_interpolation.lina
+payload:
+  file: regression_dollar_interpolation.payload.json
+expect:
+  json: regression_dollar_interpolation.expected.json
+tags:
+- regression
+- strings
+covers:
+- strings

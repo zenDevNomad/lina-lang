@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+type Amount = Number { format: "#.00", unit: "EUR" }
+type BigAmount = Amount { precision: 12 }
+import Types from "lina::core::Types"
+---
+{
+  meta: Types.metadataOf(BigAmount),
+  base: Types.baseTypeOf(BigAmount),
+  baseName: Types.nameOf(Types.baseTypeOf(BigAmount))
+}

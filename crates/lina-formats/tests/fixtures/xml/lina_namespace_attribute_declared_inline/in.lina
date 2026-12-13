@@ -1,0 +1,5 @@
+%lina 0.1
+ns p http://p
+ns p2 http://p2
+---
+{a @(p#x: 1, p2#y: 2): {p#b: 3}}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "edge"
+  ],
+  "notes": "scientific input keeps its exponent form when written to JSON."
+}

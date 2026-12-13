@@ -1,0 +1,26 @@
+openapi: 3.1.0
+info:
+  title: Lina Customer API
+  version: "1.0"
+components:
+  schemas:
+    Tag:
+      type: string
+    Customer:
+      type: object
+      required:
+        - id
+        - name
+        - tags
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        alias:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'

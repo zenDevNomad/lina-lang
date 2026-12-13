@@ -1,0 +1,21 @@
+%lina 0.1
+output application/json
+var ok = true
+var order = { status: "pending", items: [{ price: 1 }, { price: 5 }], qty: -2 }
+---
+{
+  updated: order update {
+    s at .status if s == "pending" -> "queued",
+    p at .items[1].price -> p * 2,
+    q at .qty if ok -> 0,
+    .note! -> "new"
+  },
+  guard: match (3) {
+    n if ok -> n + 1,
+    _ -> 0
+  },
+  digits: match ("ab12") {
+    m matches toRegex("([a-z]+)([0-9]+)") -> m[2],
+    _ -> null
+  }
+}

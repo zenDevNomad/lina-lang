@@ -1,0 +1,6 @@
+%lina 0.1
+output application/xml
+ns a urn:one
+ns a urn:two
+---
+{ a#x: 1 }

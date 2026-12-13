@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+{ meter: 42 }
+  mapObject ((v, k) -> { kType: typeOf(k), vType: typeOf(v) })

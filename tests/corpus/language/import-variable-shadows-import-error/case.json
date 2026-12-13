@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "import",
+    "var",
+    "error"
+  ],
+  "notes": "a header var with the same name as an imported function shadows it, so calling it fails."
+}

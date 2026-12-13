@@ -1,0 +1,10 @@
+command: eval
+module: array_join_eval.lina
+payload:
+  file: array_join_eval.payload.json
+expect:
+  json: array_join_eval.expected.json
+tags:
+- collections
+covers:
+- collections

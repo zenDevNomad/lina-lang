@@ -1,0 +1,11 @@
+{
+  "kind": true,
+  "suffix": true,
+  "names": {
+    "type": "text",
+    "subtype": "csv",
+    "parameters": {
+      "charset": "UTF-8"
+    }
+  }
+}

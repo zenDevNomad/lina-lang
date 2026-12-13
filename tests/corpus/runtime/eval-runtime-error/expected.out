@@ -1,0 +1,5 @@
+{
+  "success": false,
+  "kind": "UserFailure",
+  "firstLine": "rate table empty"
+}

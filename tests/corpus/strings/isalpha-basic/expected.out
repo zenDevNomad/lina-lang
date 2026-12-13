@@ -1,0 +1,8 @@
+{
+  "letters": true,
+  "withDigit": false,
+  "withSpace": false,
+  "accented": true,
+  "empty": false,
+  "nullInput": false
+}

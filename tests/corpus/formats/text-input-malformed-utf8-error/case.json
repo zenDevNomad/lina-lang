@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "text",
+    "encoding",
+    "errors"
+  ],
+  "notes": "Plain text that is not UTF-8 is an error at the bad byte, instead of being cut off there."
+}

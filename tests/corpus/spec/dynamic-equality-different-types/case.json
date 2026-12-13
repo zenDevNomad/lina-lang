@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.rules",
+  "claim": "Values of different types are not equal, except as listed here: `1 == \"1\"` is `false`, `|2024-01-01| == \"2024-01-01\"` is `false`. A `Key` with no namespace or attributes equals a String of its local name (`keysOf({a: 1})[0] == \"a\"` is `true`)."
+}

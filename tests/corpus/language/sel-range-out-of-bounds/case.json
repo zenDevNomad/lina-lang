@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "range",
+    "edge"
+  ],
+  "notes": "A range that runs past the end of an array yields null rather than a truncated slice."
+}

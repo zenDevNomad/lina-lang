@@ -1,0 +1,29 @@
+%lina 0.1
+output application/json
+var events = payload.trackingEvents
+  orderBy $.occurredAt as DateTime
+var milestone = (code: String) -> match (code) {
+  "PU" -> "Picked up",
+  "AR" -> "Arrived at hub",
+  "DP" -> "Departed hub",
+  "OD" -> "Out for delivery",
+  "DL" -> "Delivered",
+  c if c startsWith "X" -> "Exception",
+  _ -> "Status update"
+}
+var lastEvent = events[(-1)]
+---
+{
+  trackingNumber: payload.awb,
+  currentStatus: milestone(lastEvent.code),
+  delivered: lastEvent.code == "DL",
+  transitHours: (lastEvent.occurredAt as DateTime - events[(0)].occurredAt as DateTime) as Number { unit: "hours" },
+  timeline: events
+    map ((e) -> {
+      step: milestone(e.code),
+      location: e.location.city ++ ", " ++ e.location.country,
+      utc: (e.occurredAt as DateTime >> "UTC") as String { format: "yyyy-MM-dd HH:mm'Z'" },
+      local: (e.occurredAt as DateTime) as String { format: "EEE dd MMM HH:mm xxx" },
+      (exception: e.remark) if e.code startsWith "X"
+    })
+}

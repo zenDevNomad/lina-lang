@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+do {
+  var inner = Runtime.try(() -> Runtime.fail("inner"))
+  ---
+  Runtime.try(() -> if (inner.success)
+    "fine"
+  else
+    "recovered: " ++ inner.error.message)
+}

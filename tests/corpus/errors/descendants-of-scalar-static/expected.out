@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "error": {
+    "kind": "TypeMismatch",
+    "message": "cannot select `..` from Period `|PT26H|`",
+    "location": "\n5| Runtime.try(() -> |P1DT2H|..*)\n                     ^^^^^^^^^^^",
+    "stack": [
+      "main (script:5:19)"
+    ]
+  }
+}

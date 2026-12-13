@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  added: Strings.appendIfMissing("https://api.example/v1", "/"),
+  present: Strings.appendIfMissing("https://api.example/v1/", "/"),
+  multi: Strings.appendIfMissing("report", ".csv"),
+  partial: Strings.appendIfMissing("report.cs", ".csv"),
+  caseSensitive: Strings.appendIfMissing("REPORT.CSV", ".csv")
+}

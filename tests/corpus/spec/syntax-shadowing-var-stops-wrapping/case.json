@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "another `var` of a function's name turns its wrapping off"
+}

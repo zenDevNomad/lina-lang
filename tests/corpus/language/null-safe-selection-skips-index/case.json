@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selectors",
+    "null",
+    "dynamic"
+  ],
+  "notes": "A selector on the null result of a selection is null and does not evaluate its index."
+}

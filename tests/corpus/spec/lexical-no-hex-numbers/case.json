@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.number",
+  "claim": "There are no hex, octal or binary forms, no digit separators, and no leading `.`."
+}

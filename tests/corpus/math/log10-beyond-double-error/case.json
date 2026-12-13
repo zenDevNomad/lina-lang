@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "log10",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "an argument outside the range of a double fails rather than giving null."
+}

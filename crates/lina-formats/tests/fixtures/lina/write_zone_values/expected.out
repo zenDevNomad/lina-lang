@@ -1,0 +1,6 @@
+[
+  |+02:00|,
+  |-05:30|,
+  |Z|,
+  |Z|
+] as Array {encoding: "UTF-8", mediaType: "application/lina"}

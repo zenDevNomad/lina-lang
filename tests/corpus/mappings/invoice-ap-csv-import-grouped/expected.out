@@ -1,0 +1,55 @@
+[
+  {
+    "invoiceNumber": "4711-A",
+    "vendor": "Hoffmann Druckerei",
+    "invoiceDate": "2026-09-02",
+    "costCenters": [
+      "CC-200",
+      "CC-210"
+    ],
+    "lines": [
+      {
+        "lineNo": 1,
+        "glAccount": "640100",
+        "glName": "Advertising",
+        "text": "Flyer print run",
+        "amount": 1250
+      },
+      {
+        "lineNo": 2,
+        "glAccount": "640100",
+        "glName": "Advertising",
+        "text": "Poster A1",
+        "amount": 318.4
+      },
+      {
+        "lineNo": 3,
+        "glAccount": "680500",
+        "glName": "Freight",
+        "text": "Delivery",
+        "amount": 45
+      }
+    ],
+    "total": 1613.4,
+    "approvalLevel": "MANAGER"
+  },
+  {
+    "invoiceNumber": "9920",
+    "vendor": "Elektro Sauer KG",
+    "invoiceDate": "2026-09-15",
+    "costCenters": [
+      "CC-500"
+    ],
+    "lines": [
+      {
+        "lineNo": 1,
+        "glAccount": "620300",
+        "glName": "Maintenance",
+        "text": "Cable trays",
+        "amount": 912.75
+      }
+    ],
+    "total": 912.75,
+    "approvalLevel": "CLERK"
+  }
+]

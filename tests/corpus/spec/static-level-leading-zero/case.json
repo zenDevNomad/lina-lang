@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.levels",
+  "claim": "where `<level>` is `major.minor` written as two integers (no leading zero in the minor part)"
+}

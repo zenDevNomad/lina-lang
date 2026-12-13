@@ -1,0 +1,6 @@
+{
+  "op": "u",
+  "source": {"schema": "crm", "table": "contacts", "lsn": 2219034},
+  "before": {"id": 5521, "first_name": "Anja", "last_name": "Kofler", "email": "anja.kofler@example.org", "tier": "silver", "phone": null},
+  "after": {"id": 5521, "first_name": "Anja", "last_name": "Kofler-Lind", "email": "anja.kofler@example.org", "tier": "gold", "phone": "+43 664 1234567"}
+}

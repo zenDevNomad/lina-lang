@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "period",
+    "arithmetic",
+    "coercion"
+  ],
+  "notes": "Two periods add up as periods; days next to a time part count as 24 hours."
+}

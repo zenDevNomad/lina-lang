@@ -1,0 +1,10 @@
+{
+  "int": "1",
+  "trailingZero": "1",
+  "decimals": "1.5",
+  "exp": "1E+3",
+  "huge": "100000000000000000000",
+  "tiny": "1E-7",
+  "negZero": "0",
+  "negDecimal": "0"
+}

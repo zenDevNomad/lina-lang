@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload
+  groupBy $.region
+  mapObject ((rows, region) -> {
+    (region): sum(rows
+      map $.revenue as Number)
+  })

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.regex",
+  "claim": "Successive matches are found from left to right, `\\G` matches where the previous match ended, and `matches` needs the whole text to match"
+}

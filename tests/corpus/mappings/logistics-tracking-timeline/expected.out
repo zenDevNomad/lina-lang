@@ -1,0 +1,45 @@
+{
+  "trackingNumber": "4471 2290 8813",
+  "currentStatus": "Delivered",
+  "delivered": true,
+  "transitHours": 42,
+  "timeline": [
+    {
+      "step": "Picked up",
+      "location": "Coventry, GB",
+      "utc": "2026-10-17 14:40Z",
+      "local": "Sat 17 Oct 15:40 +01:00"
+    },
+    {
+      "step": "Arrived at hub",
+      "location": "Leipzig, DE",
+      "utc": "2026-10-17 20:05Z",
+      "local": "Sat 17 Oct 22:05 +02:00"
+    },
+    {
+      "step": "Exception",
+      "location": "Leipzig, DE",
+      "utc": "2026-10-18 07:12Z",
+      "local": "Sun 18 Oct 09:12 +02:00",
+      "exception": "Customs documents incomplete"
+    },
+    {
+      "step": "Departed hub",
+      "location": "Leipzig, DE",
+      "utc": "2026-10-18 14:30Z",
+      "local": "Sun 18 Oct 16:30 +02:00"
+    },
+    {
+      "step": "Out for delivery",
+      "location": "Wien, AT",
+      "utc": "2026-10-19 05:55Z",
+      "local": "Mon 19 Oct 07:55 +02:00"
+    },
+    {
+      "step": "Delivered",
+      "location": "Wien, AT",
+      "utc": "2026-10-19 09:20Z",
+      "local": "Mon 19 Oct 11:20 +02:00"
+    }
+  ]
+}

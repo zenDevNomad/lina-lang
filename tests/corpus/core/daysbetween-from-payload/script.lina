@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload
+  map { id: $.id, nights: daysBetween($.checkIn as Date, $.checkOut as Date) }

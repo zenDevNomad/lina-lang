@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+---
+{
+  valueDiffers: {
+    a: 1,
+    b: 2,
+    c: 3
+  } -- { b: 99 },
+  valueMatches: {
+    a: 1,
+    b: 2,
+    c: 3
+  } -- { b: 2 }
+}

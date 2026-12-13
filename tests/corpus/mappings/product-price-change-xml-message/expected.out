@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pr:PriceChangeBatch xmlns:pr="http://pim.saltmarsh-retail.example/pricechange/1" effective="2026-11-01" store="ST-014">
+  <pr:Change sku="KAYAK-SIT-ON" direction="DOWN">
+    <pr:Old>549.00</pr:Old>
+    <pr:New>449.00</pr:New>
+    <pr:DeltaPct>-18.2</pr:DeltaPct>
+    <pr:ApprovalRequired>true</pr:ApprovalRequired>
+  </pr:Change>
+  <pr:Change sku="PADDLE-ALU" direction="UP">
+    <pr:Old>59.90</pr:Old>
+    <pr:New>64.90</pr:New>
+    <pr:DeltaPct>8.3</pr:DeltaPct>
+  </pr:Change>
+  <pr:Change sku="DRYBAG-20L" direction="UP">
+    <pr:Old>19.50</pr:Old>
+    <pr:New>24.95</pr:New>
+    <pr:DeltaPct>27.9</pr:DeltaPct>
+    <pr:ApprovalRequired>true</pr:ApprovalRequired>
+  </pr:Change>
+  <pr:Summary up="2" down="1">
+    <pr:Unchanged>1</pr:Unchanged>
+    <pr:NetChange>-89.55</pr:NetChange>
+  </pr:Summary>
+</pr:PriceChangeBatch>

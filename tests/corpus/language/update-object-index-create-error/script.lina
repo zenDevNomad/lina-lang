@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{ north: 1 } update {
+  [1]! -> 5
+}

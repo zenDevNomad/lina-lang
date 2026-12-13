@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  delayed: Arrays.countBy(payload.flights, (f) -> f.status == "DELAYED"),
+  longHaul: Arrays.countBy(payload.flights, (f) -> f.distanceKm >= 4000)
+}

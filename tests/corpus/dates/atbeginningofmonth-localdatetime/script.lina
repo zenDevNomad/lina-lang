@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+Dates.atBeginningOfMonth(|2021-06-30T22:10:05|)

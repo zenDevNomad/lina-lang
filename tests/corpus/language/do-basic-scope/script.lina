@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+do {
+  var rate = 0.19
+  var net = 250
+  ---
+  { net: net, gross: net * (1 + rate) }
+}

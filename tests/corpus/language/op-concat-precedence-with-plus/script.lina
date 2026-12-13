@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ a: "n" ++ (1 + 2), b: 1 + 2 ++ "x" }

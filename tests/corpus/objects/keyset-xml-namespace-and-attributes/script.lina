@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  names: Objects.keySet(payload.shipment)
+    map $ as String,
+  namespaces: Objects.keySet(payload.shipment)
+    map $.#,
+  attributes: Objects.keySet(payload.shipment)
+    map $.@
+}

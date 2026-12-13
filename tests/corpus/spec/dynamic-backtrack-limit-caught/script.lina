@@ -1,0 +1,8 @@
+import try, orElse from lina::Runtime
+var text = ((1 to 30
+  map ((i) -> "a"))) joinBy ""
+---
+[
+  try(() -> text matches /(a|aa)+(?=c)/).error.kind,
+  try(() -> text matches /(a|aa)+(?=c)/) orElse (() -> "fallback")
+]

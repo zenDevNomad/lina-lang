@@ -1,0 +1,9 @@
+do {
+  var g = () -> 1
+  var x = 13
+  var f = () -> x + g()
+  var y = f() + 1
+  var h = () -> [y, f()]
+  ---
+  h()
+}

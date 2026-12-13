@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.string",
+  "claim": "The expression ends at the `}` that matches the opening brace, skipping braces inside nested quoted strings and nested templates."
+}

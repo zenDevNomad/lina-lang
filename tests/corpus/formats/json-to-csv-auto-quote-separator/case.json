@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "csv",
+    "quote"
+  ],
+  "notes": "by default the writer quotes a value that holds the separator."
+}

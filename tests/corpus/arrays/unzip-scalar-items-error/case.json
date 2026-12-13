@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "unzip",
+    "checker",
+    "error"
+  ],
+  "notes": "unzip names the first item that is not an array."
+}

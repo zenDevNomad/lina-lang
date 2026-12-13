@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  repeated: "banana" lastIndexOf "an",
+  missing: "banana" lastIndexOf "x",
+  once: "pallet" lastIndexOf "p",
+  empty: "abc" lastIndexOf ""
+}

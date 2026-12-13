@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+---
+[
+  typeOf(1),
+  typeOf("a"),
+  typeOf(null),
+  typeOf([]),
+  typeOf({}),
+  typeOf(|2024-01-01|),
+  typeOf(|P1D|),
+  typeOf(true),
+  typeOf(to(1, 2))
+]

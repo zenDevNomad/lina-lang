@@ -1,0 +1,8 @@
+{
+  ym: |P1Y2M|,
+  days: |P10D|,
+  weeks: |P14D|,
+  hours: |PT36H|,
+  fraction: |PT0.25S|,
+  negative: |P-1D|
+}

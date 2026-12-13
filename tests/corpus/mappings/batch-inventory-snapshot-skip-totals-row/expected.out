@@ -1,0 +1,40 @@
+{
+  "warehouse": "WH-ROT",
+  "snapshotDate": "2026-10-01",
+  "items": [
+    {
+      "sku": "BLT-M8-40",
+      "description": "Hex bolt M8x40, zinc",
+      "onHand": 1200,
+      "stockValue": 84,
+      "status": "OK"
+    },
+    {
+      "sku": "NUT-M8",
+      "description": "Hex nut M8",
+      "onHand": 340,
+      "stockValue": 6.8,
+      "status": "REORDER"
+    },
+    {
+      "sku": "WSH-8",
+      "description": "Washer 8mm \"heavy\"",
+      "onHand": 0,
+      "stockValue": 0,
+      "status": "OUT_OF_STOCK"
+    },
+    {
+      "sku": "BRK-L50",
+      "description": "Angle bracket 50mm",
+      "onHand": 75,
+      "stockValue": 86.25,
+      "status": "OK"
+    }
+  ],
+  "reconciliation": {
+    "trailerQty": 1615,
+    "computedQty": 1615,
+    "qtyMatches": true,
+    "computedValue": 177.05
+  }
+}

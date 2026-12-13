@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  letters: "naïve" contains /\p{L}{5}/,
+  greek: "λόγος" contains /ό/
+}

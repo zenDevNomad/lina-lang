@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+ns inv http://example.org/invoice
+---
+{ inv#invoice: { inv#id: "I-77" } }

@@ -1,0 +1,10 @@
+.DS_Store
+/target
+
+/.lina-install/
+node_modules/
+/playground/lina.wasm
+/playground/THIRD-PARTY-LICENSES.html
+/playground/node_modules
+/playground/vendor
+__pycache__/

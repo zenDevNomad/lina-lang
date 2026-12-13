@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "isBinaryType",
+    "isKeyType",
+    "isRegexType",
+    "isUriType"
+  ]
+}

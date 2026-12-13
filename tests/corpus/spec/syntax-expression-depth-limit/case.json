@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.limits",
+  "claim": "The expression tree is at most 2,000 levels deep (\"expression nested too deeply\"). A chain of binary operators (`1 + 2 + 3`), selectors (`a.b.c`), calls (`f(1)(2)`), transform operators (`xs map f map g`), `as` coercions and `else if` branches counts one level per link"
+}

@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "xml",
+    "capitalize",
+    "substringBefore",
+    "leftPad",
+    "wrapWith"
+  ],
+  "notes": "capitalize keeps accented letters inside words (Tomás) and substringBefore returns empty when the separator is absent."
+}

@@ -1,0 +1,15 @@
+{
+  "matches": false,
+  "diffs": [
+    {
+      "expected": "\"Nice\"",
+      "actual": "\"Lyon\"",
+      "path": "(root).order.ship.city"
+    },
+    {
+      "expected": "3",
+      "actual": "2",
+      "path": "(root).order.lines[1].qty"
+    }
+  ]
+}

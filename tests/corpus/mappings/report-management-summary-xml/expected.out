@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ServiceDeskSummary month="2026-09" team="Service Desk Rotterdam">
+  <Volume>
+    <Opened>7</Opened>
+    <Resolved>6</Resolved>
+    <Backlog>1</Backlog>
+  </Volume>
+  <SLA targetHours="8">
+    <MetPct>66.7%</MetPct>
+    <AvgResolutionHours>7.83</AvgResolutionHours>
+    <Alert>SLA attainment below 80%</Alert>
+  </SLA>
+  <TopCategories>
+    <Category name="access" share="43%">3</Category>
+    <Category name="hardware" share="29%">2</Category>
+  </TopCategories>
+</ServiceDeskSummary>

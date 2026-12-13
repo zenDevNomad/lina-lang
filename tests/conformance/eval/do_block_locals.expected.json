@@ -1,0 +1,16 @@
+[
+  {
+    "id": "A1",
+    "total": 6,
+    "ways": 6,
+    "even": false,
+    "nested": 2
+  },
+  {
+    "id": "B2",
+    "total": 20,
+    "ways": 24,
+    "even": true,
+    "nested": 5
+  }
+]

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  obj: Arrays.indexOf([{ a: 1 }, { a: 2 }], { a: 2 }),
+  arr: Arrays.indexOf([[1, 2], [3]], [3]),
+  nullElem: Arrays.indexOf([1, null, 2], null)
+}

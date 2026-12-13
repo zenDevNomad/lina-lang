@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  decimal: [1, 2, 3] contains 2.0,
+  stringNum: [1, 2, 3] contains "2"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "isHandledBy",
+    "edge"
+  ],
+  "notes": "isHandledBy compares type names ignoring ASCII case."
+}

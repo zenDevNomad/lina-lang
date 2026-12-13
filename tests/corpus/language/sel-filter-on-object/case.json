@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "filter",
+    "object"
+  ],
+  "notes": "The filter selector on an object keeps the entries whose value satisfies the condition."
+}

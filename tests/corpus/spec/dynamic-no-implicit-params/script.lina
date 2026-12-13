@@ -1,0 +1,11 @@
+import try from lina::Runtime
+---
+[
+  try(() -> abs(payload.n)).success,
+  try(() -> sqrt(payload.s)).success,
+  try(() -> ((x: Number) -> x)(payload.t)).success,
+  try(() -> isLeapYear(payload.one)).success,
+  try(() -> toBase64(payload.two)).success,
+  try(() -> daysBetween(payload.d1, payload.d2)).success,
+  try(() -> onNull(null, payload.zero)).success
+]

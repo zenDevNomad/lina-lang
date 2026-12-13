@@ -1,0 +1,13 @@
+<portfolio broker="Thistle &amp; Crane Brokers">
+  <policy no="HH-449120">
+    <holder><name>Ewa Kaminska</name></holder>
+    <coverages>
+      <coverage code="FIRE"><sumInsured>350000</sumInsured><deductible>500</deductible><premium>212.40</premium></coverage>
+      <coverage code="THEFT"><sumInsured>40000</sumInsured><premium>66.00</premium></coverage>
+    </coverages>
+  </policy>
+  <policy no="HH-449131">
+    <holder><name>Jonas Feldmann</name></holder>
+    <coverages/>
+  </policy>
+</portfolio>

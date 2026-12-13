@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  five: Numbers.fromBinary("101"),
+  padded: Numbers.fromBinary("00001111"),
+  zero: Numbers.fromBinary("0"),
+  negative: Numbers.fromBinary("-110")
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "the items are not converted (`[1, \"a\"] as Array<Number>` fails with `LR002`)"
+}

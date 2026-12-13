@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+{
+  missing: Runtime.prop("lina.corpus.not.set"),
+  viaProps: Runtime.props()[("lina.corpus.not.set")],
+  propsType: typeOf(Runtime.props())
+}

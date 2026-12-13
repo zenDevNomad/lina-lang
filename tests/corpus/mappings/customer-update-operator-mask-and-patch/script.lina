@@ -1,0 +1,24 @@
+%lina 0.1
+output application/json
+import { repeat } from "lina::core::Strings"
+var maskIban = (iban: String) -> iban[0 to 3] ++ repeat("*", sizeOf(iban) - 8) ++ iban[-4 to -1]
+var maskEmail = (e: String) -> do {
+  var parts = lower(e) splitBy "@"
+  ---
+  parts[(0)][(0)] ++ repeat("*", sizeOf(parts[(0)]) - 1) ++ "@" ++ parts[(1)]
+}
+var isClosed = payload.customer.closedOn != null
+---
+payload update {
+  it at .customer.email -> if (isClosed)
+    maskEmail(it)
+  else
+    lower(it),
+  it at .customer.birthDate -> (it as Date) as String { format: "yyyy" },
+  iban at .bank.iban -> maskIban(iban replace " " with ((it, index) -> "")),
+  it at .bank.bic! -> it ?? "UNKNOWN",
+  it at .tags -> (it ?? []) ++ ["synced-to-erp"],
+  .customer.status if isClosed -> "INACTIVE",
+  .customer.name if isClosed -> "[redacted]",
+  .meta! -> { source: "crm", redacted: isClosed }
+}

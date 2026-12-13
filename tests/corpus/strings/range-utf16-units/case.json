@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "strings",
+    "range",
+    "utf16",
+    "unicode"
+  ],
+  "notes": "String ranges count characters; a range past the end selects nothing."
+}

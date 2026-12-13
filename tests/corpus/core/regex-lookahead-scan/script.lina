@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  amounts: "price 100usd, fee 20eur, tip 5usd" scan /\d+(?=usd)/,
+  notFollowed: "a1 a2b a3" scan /a\d(?!b)/,
+  contains: "report.pdf" contains /\w+(?=\.pdf$)/,
+  split: "camelCaseWords" splitBy /(?=[A-Z])/
+}

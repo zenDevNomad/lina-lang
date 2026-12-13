@@ -1,0 +1,8 @@
+import try, fail, orElse from lina::Runtime
+var f = () -> fail("no")
+var x = null
+---
+[
+  try(f) orElse (() -> 0),
+  x ?? "n/a"
+]

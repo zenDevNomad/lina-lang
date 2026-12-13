@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "default",
+    "empty"
+  ],
+  "notes": "Only null triggers the default; empty strings, arrays and objects are kept."
+}

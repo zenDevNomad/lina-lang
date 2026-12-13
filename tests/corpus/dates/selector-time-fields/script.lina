@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+var t = |18:30:15+03:00|
+---
+{
+  hour: t.hour,
+  minutes: t.minutes,
+  seconds: t.seconds,
+  offsetSeconds: t.offsetSeconds,
+  timezone: t.timezone
+}

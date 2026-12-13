@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+var idoc = payload.ORDERS05.IDOC
+var partner = (role) -> ((idoc.*E1EDKA1
+  filter $.PARVW == role))[(0)]
+---
+{
+  docNumber: idoc.EDI_DC40.DOCNUM as Number,
+  orderRef: trim(idoc.E1EDK01.BELNR),
+  orderDate: ((idoc.*E1EDK03
+    filter $.IDDAT == "012"))[(0)].DATUM as Date { format: "yyyyMMdd" },
+  soldTo: partner("AG").PARTN,
+  shipTo: {
+    id: partner("WE").PARTN,
+    name: partner("WE").NAME1,
+    city: partner("WE").ORT01
+  },
+  items: idoc.*E1EDP01
+    map ((p) -> {
+      position: p.POSEX as Number,
+      material: p.E1EDP19.IDTNR,
+      qty: p.MENGE as Number,
+      unit: p.MENEE
+    })
+}

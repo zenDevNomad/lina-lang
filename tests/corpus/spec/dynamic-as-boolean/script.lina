@@ -1,0 +1,8 @@
+import try from lina::Runtime
+---
+[
+  "TRUE" as Boolean,
+  "fAlSe" as Boolean,
+  try(() -> " true" as Boolean).success,
+  try(() -> 1 as Boolean).success
+]

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "if",
+    "checker",
+    "error"
+  ],
+  "notes": "A condition known not to be a Boolean is rejected before the script runs."
+}

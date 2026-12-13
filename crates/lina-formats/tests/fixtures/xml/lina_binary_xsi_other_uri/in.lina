@@ -1,0 +1,4 @@
+%lina 0.1
+ns xsi http://other
+---
+{xsi#a: {b: "hi" as Binary}}

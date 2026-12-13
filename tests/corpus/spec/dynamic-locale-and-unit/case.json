@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "`locale`: a language tag for formatting and parsing (`1234.5 as String {format: \"#,##0.00\", locale: \"de\"}` is `\"1.234,50\"`). Without it, English data is used. … `unit`: `\"seconds\"` or `\"milliseconds\"` for epoch and duration conversions."
+}

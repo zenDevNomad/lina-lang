@@ -1,0 +1,16 @@
+base: &b
+  kind: box
+  size: 2
+copy: *b
+literal: |
+  line one
+  line two
+folded: >
+  folded
+  text
+nothing: ~
+also: null
+flag: true
+quoted: '1.50'
+tagged: !!str 42
+list: [1, two, 3.0]

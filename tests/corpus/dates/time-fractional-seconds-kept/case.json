@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "time",
+    "edge"
+  ],
+  "notes": "time keeps fractional seconds, like the other constructors."
+}

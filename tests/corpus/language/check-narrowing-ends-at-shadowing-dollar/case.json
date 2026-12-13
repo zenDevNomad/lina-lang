@@ -1,0 +1,4 @@
+{
+  "tags": ["types", "checker", "narrowing", "implicit-lambda"],
+  "notes": "The fact that the outer $ is no null says nothing about the inner $, a Number."
+}

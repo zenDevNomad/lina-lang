@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+---
+{
+  date: |2024-02-29| as String,
+  dateTime: |2024-06-01T08:15:30Z| as String,
+  frac: |2024-06-01T08:15:30.100+02:00| as String,
+  local: |2023-12-24T19:00:00| as String,
+  localTime: |07:30:00| as String,
+  time: |07:30:00-04:00| as String,
+  zone: |+05:30| as String
+}

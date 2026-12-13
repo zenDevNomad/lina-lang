@@ -1,0 +1,9 @@
+{
+  "unit": "Contact Centre Leeds",
+  "kpis": {
+    "firstContactResolution": {"actual": 0.71, "target": 0.75},
+    "avgHandleTimeSec": {"actual": 312, "target": 300, "higherIsBetter": false},
+    "csat": {"actual": 4.6, "target": 4.4},
+    "abandonRate": {"actual": 0.09, "target": 0.05, "higherIsBetter": false}
+  }
+}

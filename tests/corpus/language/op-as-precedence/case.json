@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "operator",
+    "precedence",
+    "as"
+  ],
+  "notes": "as binds tighter than + and ++, so only the operand next to it is converted: the sum of a converted String and a Number stays a Number."
+}

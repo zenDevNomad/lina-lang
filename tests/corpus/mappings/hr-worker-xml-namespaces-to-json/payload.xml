@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wd:Get_Workers_Response xmlns:wd="urn:com.peoplecore.example/bsvc">
+  <wd:Response_Data>
+    <wd:Worker>
+      <wd:Worker_Reference>
+        <wd:ID wd:type="WID">9f2c11d0aa</wd:ID>
+        <wd:ID wd:type="Employee_ID">21044</wd:ID>
+      </wd:Worker_Reference>
+      <wd:Worker_Data>
+        <wd:Personal_Data>
+          <wd:Name_Data><wd:Legal_Name><wd:First_Name>Noah</wd:First_Name><wd:Last_Name>Haslinger</wd:Last_Name></wd:Legal_Name></wd:Name_Data>
+          <wd:Contact_Data>
+            <wd:Email_Address wd:Primary="1"><wd:Email_Address>noah.haslinger@peoplecore.example</wd:Email_Address></wd:Email_Address>
+            <wd:Email_Address wd:Primary="0"><wd:Email_Address>n.haslinger@mail.example</wd:Email_Address></wd:Email_Address>
+          </wd:Contact_Data>
+        </wd:Personal_Data>
+        <wd:Employment_Data>
+          <wd:Hire_Date>2024-04-15</wd:Hire_Date>
+          <wd:Organization wd:Descriptor="Platform Engineering"/>
+        </wd:Employment_Data>
+      </wd:Worker_Data>
+    </wd:Worker>
+    <wd:Worker>
+      <wd:Worker_Reference>
+        <wd:ID wd:type="Employee_ID">21107</wd:ID>
+      </wd:Worker_Reference>
+      <wd:Worker_Data>
+        <wd:Personal_Data>
+          <wd:Name_Data><wd:Legal_Name><wd:First_Name>Elif</wd:First_Name><wd:Last_Name>Demir</wd:Last_Name></wd:Legal_Name></wd:Name_Data>
+          <wd:Contact_Data/>
+        </wd:Personal_Data>
+        <wd:Employment_Data>
+          <wd:Hire_Date>2026-09-01</wd:Hire_Date>
+        </wd:Employment_Data>
+      </wd:Worker_Data>
+    </wd:Worker>
+  </wd:Response_Data>
+</wd:Get_Workers_Response>

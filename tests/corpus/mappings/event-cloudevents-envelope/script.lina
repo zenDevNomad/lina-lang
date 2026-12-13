@@ -1,0 +1,22 @@
+%lina 0.1
+output application/cloudevents+json
+var order = payload
+var createdUtc = order.createdAt as DateTime >> "Z"
+---
+{
+  specversion: "1.0",
+  id: "evt-" ++ order.orderNumber ++ "-" ++ order.revision as String,
+  source: "/" ++ params.env ++ "/shop/orders",
+  type: "com.bergland-outdoor.order." ++ lower(order.state),
+  subject: order.orderNumber,
+  time: createdUtc as String { format: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX" },
+  datacontenttype: "application/json",
+  (traceparent: order.trace) if order.trace != null,
+  data: {
+    orderNumber: order.orderNumber,
+    customerRef: order.customer.ref,
+    totalGross: order.lines reduce ((l, acc = 0) -> acc + l.qty * l.unitPrice),
+    lineCount: sizeOf(order.lines),
+    localTime: (order.createdAt as DateTime) as String { format: "dd.MM.yyyy HH:mm Z" }
+  }
+}

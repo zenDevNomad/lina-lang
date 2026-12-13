@@ -1,0 +1,24 @@
+{
+  "simple": [
+    "roaming",
+    "data",
+    "voice"
+  ],
+  "multiSpace": [
+    "roaming",
+    "data"
+  ],
+  "tabs": [
+    "a",
+    "b",
+    "c"
+  ],
+  "single": [
+    "solo"
+  ],
+  "punctuation": [
+    "hello,",
+    "world!",
+    "ok."
+  ]
+}

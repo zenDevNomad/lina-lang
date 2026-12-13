@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "text is not a date for a selector (`\"2024-02-29\".year` fails; `(\"2024-02-29\" as Date).year` is `2024`)"
+}

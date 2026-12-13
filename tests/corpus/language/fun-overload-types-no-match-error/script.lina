@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var describe = (v: String) -> "text"
+var describe = (v: Number) -> "number"
+---
+describe({ k: 1 })

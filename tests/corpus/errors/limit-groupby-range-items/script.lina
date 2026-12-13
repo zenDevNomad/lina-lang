@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+sizeOf(1 to 1e12
+  groupBy ((x) -> "k$(x)"))

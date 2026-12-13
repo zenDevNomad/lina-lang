@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+var any = (v: Any) -> v
+---
+{
+  number: any(1)[0 to 1],
+  boolean: any(true)[0 to 1],
+  value: any(1).a
+}

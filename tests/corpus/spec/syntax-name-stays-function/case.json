@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "A name stays a function value (`xs map f` passes `f`; a value that is not a function fails when the call runs) and a lambda is passed as it is."
+}

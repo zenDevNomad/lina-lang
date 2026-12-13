@@ -1,0 +1,13 @@
+%lina 0.1
+// The format metadata of a declared type is honoured, as `as` honours it.
+type DeDate = Date { format: "dd.MM.yyyy" }
+type Amount = Number { format: "#,##0.00", locale: "en" }
+input payload: Array<{ booked: DeDate, amount: Amount }> format application/csv
+output application/json
+---
+payload map (row) -> {
+  booked: row.booked,
+  month: row.booked.month,
+  format: row.booked.^format,
+  doubled: row.amount * 2
+}

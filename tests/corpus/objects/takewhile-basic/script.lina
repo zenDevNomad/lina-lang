@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.takeWhile({
+  step1: "done",
+  step2: "done",
+  step3: "pending",
+  step4: "done"
+}, (v, k) -> v == "done")

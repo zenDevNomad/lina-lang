@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{ utf16: Binaries.toHex(Binaries.writeLinesWith(["ab", "c"], "UTF-16")), le: Binaries.toHex(Binaries.writeLinesWith(["ab", "c"], "UTF-16LE")) }

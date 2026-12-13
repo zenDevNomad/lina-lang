@@ -1,0 +1,146 @@
+name: nightly
+
+# Long fuzzing runs, the oracles on unseen cases, the release deadline
+# tests, the corpus through every embedding host, and Miri and the
+# sanitizers. Actions minutes are
+# limited, so the schedule only runs when the repository variable NIGHTLY
+# is `true`; it can always be started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Seconds per fuzz target
+        default: "400"
+  schedule:
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fuzz:
+    name: fuzz (about one hour)
+    if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: rustup toolchain install
+        working-directory: fuzz
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            .
+            fuzz
+      - run: cargo install --locked --version 0.13.1 cargo-fuzz
+      - run: cargo run --locked -q -p xtask -- fuzz-seed
+      # Nine targets at 400 s each.
+      - run: cargo run --locked -q -p xtask -- fuzz-smoke "${SECONDS_PER_TARGET}"
+        env:
+          SECONDS_PER_TARGET: ${{ inputs.seconds || '400' }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure()
+        with:
+          name: fuzz-artifacts
+          path: fuzz/artifacts
+          if-no-files-found: ignore
+
+  oracles:
+    name: oracles on unseen cases
+    if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      # PyYAML: the formats oracle reads the YAML writer's output with it.
+      - run: python -m pip install pyyaml
+      # A new seed every night: cases no run has seen before. The log names
+      # the seed, so a failure can be repeated with `--seed N`.
+      - run: cargo run --locked -q -p xtask -- oracles --seed random
+
+  stops:
+    name: prompt stops in a release build
+    if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # The deadline and cancellation tests hold release builds to the
+      # bound of spec 4.10; `cargo test` in the ci workflow runs them in
+      # a debug build, whose bound is five times looser.
+      - run: cargo test --release --locked -q -p ralsr-lina --test concurrency
+
+  hosts:
+    name: corpus through every embedding host
+    if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      # The playground's engine builds for wasm32-unknown-unknown;
+      # rust-toolchain.toml adds wasm32-wasip1 for lina-java-wasm.
+      - run: rustup toolchain install && rustup target add wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            .
+            bindings/node
+            bindings/python
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      # Every host must give the CLI's results, apart from the design
+      # limits listed in tests/hosts/<host>.txt. Naming every host makes a
+      # missing tool fail the job instead of skipping the host.
+      - run: >-
+          cargo run --locked -q -p xtask -- hosts
+          --host node --host python --host wasm --host java --host java-wasm
+
+  memcheck:
+    name: Miri, AddressSanitizer and LeakSanitizer
+    if: github.event_name == 'workflow_dispatch' || vars.NIGHTLY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: rustup toolchain install nightly --profile minimal --component miri,rust-src
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            .
+            bindings/python
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: cargo run --locked -q -p xtask -- memcheck

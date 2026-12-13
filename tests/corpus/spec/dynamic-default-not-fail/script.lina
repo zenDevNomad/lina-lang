@@ -1,0 +1,3 @@
+import fail from lina::Runtime
+---
+fail("boom") ?? 1

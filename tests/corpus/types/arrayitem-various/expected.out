@@ -1,0 +1,7 @@
+{
+  "skus": "String",
+  "matrixRow": "Array",
+  "matrixCell": "Number",
+  "pallets": "Pallet",
+  "palletIsObject": true
+}

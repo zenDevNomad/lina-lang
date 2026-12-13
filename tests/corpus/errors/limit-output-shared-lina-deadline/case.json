@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "output",
+    "timeout"
+  ],
+  "notes": "the writer checks the run's deadline as it builds its text",
+  "flags": [
+    "--timeout=20ms",
+    "--max-string-size=1G"
+  ]
+}

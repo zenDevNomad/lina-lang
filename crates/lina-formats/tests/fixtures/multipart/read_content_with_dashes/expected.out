@@ -1,0 +1,13 @@
+{
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        }
+      },
+      content: "eA0KLS1YQm5vdA0KLS1Y" as Binary {base: "64", raw: "eA0KLS1YQm5vdA0KLS1Y" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

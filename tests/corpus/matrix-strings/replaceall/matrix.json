@@ -1,0 +1,2781 @@
+{
+  "module": "lina::core::Strings",
+  "function": "replaceAll",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll([], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Array `[]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll([null, 1, \"x\"], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Array `[null, 1, \"x\"]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll([[1], [2, 3]], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Array `[[1], [2, 3]]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll([3, 1, 2], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Array `[3, 1, 2]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll([\"b\", \"a\", \"c\"], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Array `[\"b\", \"a\", \"c\"]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\" as Binary, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(|2024-02-29|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Date `|2024-02-29|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(|2024-02-29T10:20:30Z|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take DateTime `|2024-02-29T10:20:30Z|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(|2024-03-10T02:30:00.5-05:00|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(1.5, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Number `1.5`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(|PT1H30M|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Period `|PT1H30M|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(false, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Boolean `false`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(upper, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Function `(text:String) -> …`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll((x) -> x, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Function `(x:Any) -> …`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll((x, y) -> x, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Function `(x:Any, y:Any) -> …`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(123456789012345678901234567890, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Number `123456789012345678901234567890`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(2, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Number `2`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"k\" as Key, \"abc\", \"abc\")\n",
+      "out": "\"k\""
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(|2024-02-29T10:20:30|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take LocalDateTime `|2024-02-29T10:20:30|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(|10:20:30|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take LocalTime `|10:20:30|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(-3, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Number `-3`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(-2.5, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Number `-2.5`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(-0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Number `0`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll({ a: 1, b: \"x\" }, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Object `{a: 1, b: \"x\"}`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll({}, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Object `{}`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll({ a: { b: [1, null] }, c: null }, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Object `{a: {b: [1, null]}, c: null}`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(|P1Y2M3D|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Period `|P1Y2M3D|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(to(1, 3), \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Range `[1, 2, 3]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(/a(b)?/, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Regex `/a(b)?/`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"a😀b\", \"abc\", \"abc\")\n",
+      "out": "\"a😀b\""
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"é\", \"abc\", \"abc\")\n",
+      "out": "\"é\""
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"2024-02-29\", \"abc\", \"abc\")\n",
+      "out": "\"2024-02-29\""
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"-1.5\", \"abc\", \"abc\")\n",
+      "out": "\"-1.5\""
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"123\", \"abc\", \"abc\")\n",
+      "out": "\"123\""
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"İı\", \"abc\", \"abc\")\n",
+      "out": "\"İı\""
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"\", \"abc\", \"abc\")\n",
+      "out": "\"\""
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"Straße\", \"abc\", \"abc\")\n",
+      "out": "\"Straße\""
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"  a b  \", \"abc\", \"abc\")\n",
+      "out": "\"  a b  \""
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"hello World\", \"abc\", \"abc\")\n",
+      "out": "\"hello World\""
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(|10:20:30+01:00|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Time `|10:20:30+01:00|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(|-05:00|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take TimeZone `|-05:00|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(0.000001, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Number `0.000001`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(true, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Boolean `true`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Number `0`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", [], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", [null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", [[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", [3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", [\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", |2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", |2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, DateTime `|2024-02-29T10:20:30Z|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", |2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, DateTime `|2024-03-10T02:30:00.5-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", 1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Number `1.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", |PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Period `|PT1H30M|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", (x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Function `(x:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", (x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Function `(x:Any, y:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", 123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Number `123456789012345678901234567890` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"k\" as Key, \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", |2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", |10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", -3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Number `-3` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", -2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Number `-2.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", -0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", {}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", { a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", |P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Period `|P1Y2M3D|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", /a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"a😀b\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"é\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"2024-02-29\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"-1.5\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"123\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"İı\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"\", \"abc\")\n",
+      "out": "\"abcaabcbabccabc\""
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"Straße\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"  a b  \", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"hello World\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", |10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", |-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", 0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Number `0.000001` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", 0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a2-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a2-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a2-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a2-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a2-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a2-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a2-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a2-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a2-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a2-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a2-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a2-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a2-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a2-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a2-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a2-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a2-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"k\" as Key)\n",
+      "out": "\"k\""
+    },
+    {
+      "id": "o0-a2-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a2-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a2-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a2-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a2-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-a2-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and null"
+      }
+    },
+    {
+      "id": "o0-a2-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a2-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a2-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a2-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a2-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a2-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"a😀b\")\n",
+      "out": "\"a😀b\""
+    },
+    {
+      "id": "o0-a2-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"é\")\n",
+      "out": "\"é\""
+    },
+    {
+      "id": "o0-a2-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"2024-02-29\")\n",
+      "out": "\"2024-02-29\""
+    },
+    {
+      "id": "o0-a2-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"-1.5\")\n",
+      "out": "\"-1.5\""
+    },
+    {
+      "id": "o0-a2-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"123\")\n",
+      "out": "\"123\""
+    },
+    {
+      "id": "o0-a2-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"İı\")\n",
+      "out": "\"İı\""
+    },
+    {
+      "id": "o0-a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"\")\n",
+      "out": "\"\""
+    },
+    {
+      "id": "o0-a2-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"Straße\")\n",
+      "out": "\"Straße\""
+    },
+    {
+      "id": "o0-a2-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"  a b  \")\n",
+      "out": "\"  a b  \""
+    },
+    {
+      "id": "o0-a2-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"hello World\")\n",
+      "out": "\"hello World\""
+    },
+    {
+      "id": "o0-a2-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a2-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a2-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a2-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a2-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the 2nd and 3rd arguments: expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, null and null"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(\"abc\", \"abc\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, [], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, [null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, [[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, [3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, [{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, [\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, |2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, |2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, DateTime `|2024-02-29T10:20:30Z|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, |2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, DateTime `|2024-03-10T02:30:00.5-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, 1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Number `1.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, |PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Period `|PT1H30M|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, (x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Function `(x:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, (x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Function `(x:Any, y:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, 123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Number `123456789012345678901234567890` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"k\" as Key, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, |2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, |10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, -3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Number `-3` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, -2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Number `-2.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, -0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, { a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, {}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, { a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, |P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Period `|P1Y2M3D|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, /a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"a😀b\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"é\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"2024-02-29\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"-1.5\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"123\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"İı\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"Straße\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"  a b  \", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"hello World\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, |10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, |-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, 0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Number `0.000001` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, 0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a2-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a2-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a2-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a2-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a2-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a2-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a2-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o1-a2-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a2-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a2-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a2-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Number `2`"
+      }
+    },
+    {
+      "id": "o1-a2-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"k\" as Key)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a2-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a2-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a2-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a2-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o1-a2-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and null"
+      }
+    },
+    {
+      "id": "o1-a2-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o1-a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Object `{}`"
+      }
+    },
+    {
+      "id": "o1-a2-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o1-a2-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a2-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a2-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a2-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"a😀b\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"é\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"2024-02-29\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"-1.5\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"123\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"İı\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"Straße\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"  a b  \")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", \"hello World\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a2-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a2-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a2-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a2-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a2-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.replaceAll(null, \"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.replaceAll(ns0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.replaceAll(\"abc\", ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a2-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.replaceAll(\"abc\", \"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take String `\"abc\"`, String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.replaceAll(null, ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a2-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.replaceAll(null, \"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`replaceAll` cannot take null, String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

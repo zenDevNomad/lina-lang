@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "`.#` is the namespace selector when no name follows the `#` directly; `.#name` selects `name` in any namespace."
+}

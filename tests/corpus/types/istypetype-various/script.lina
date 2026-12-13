@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+type Meta = Type
+import Types from "lina::core::Types"
+---
+{
+  builtin: Types.isTypeType(Type),
+  alias: Types.isTypeType(Meta),
+  ofTypeValue: Types.isTypeType(typeOf(String)),
+  plain: Types.isTypeType(String)
+}

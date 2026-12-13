@@ -1,0 +1,93 @@
+{
+  "format": "text/plain",
+  "cases": [
+    {
+      "id": "default-string",
+      "script": "%lina 0.1\noutput text/plain\n---\n\"line1\\nline2 ü\"\n",
+      "out": "line1\nline2 ü"
+    },
+    {
+      "id": "default-number",
+      "script": "%lina 0.1\noutput text/plain\n---\n1.50\n",
+      "out": "1.5"
+    },
+    {
+      "id": "encoding-utf-8-string",
+      "script": "%lina 0.1\noutput text/plain encoding=\"UTF-8\"\n---\n\"line1\\nline2 ü\"\n",
+      "out": "line1\nline2 ü"
+    },
+    {
+      "id": "encoding-utf-8-number",
+      "script": "%lina 0.1\noutput text/plain encoding=\"UTF-8\"\n---\n1.50\n",
+      "out": "1.5"
+    },
+    {
+      "id": "encoding-utf-16-string",
+      "script": "%lina 0.1\noutput text/plain encoding=\"UTF-16\"\n---\n\"line1\\nline2 ü\"\n",
+      "out_b64": "/v8AbABpAG4AZQAxAAoAbABpAG4AZQAyACAA/A=="
+    },
+    {
+      "id": "encoding-utf-16-number",
+      "script": "%lina 0.1\noutput text/plain encoding=\"UTF-16\"\n---\n1.50\n",
+      "out_b64": "/v8AMQAuADU="
+    },
+    {
+      "id": "encoding-iso-8859-1-string",
+      "script": "%lina 0.1\noutput text/plain encoding=\"ISO-8859-1\"\n---\n\"line1\\nline2 ü\"\n",
+      "out_b64": "bGluZTEKbGluZTIg/A=="
+    },
+    {
+      "id": "encoding-iso-8859-1-number",
+      "script": "%lina 0.1\noutput text/plain encoding=\"ISO-8859-1\"\n---\n1.50\n",
+      "out": "1.5"
+    },
+    {
+      "id": "encoding-bogus-string",
+      "script": "%lina 0.1\noutput text/plain encoding=\"bogus\"\n---\n\"line1\\nline2 ü\"\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "encoding-bogus-number",
+      "script": "%lina 0.1\noutput text/plain encoding=\"bogus\"\n---\n1.50\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "deferred-true-string",
+      "script": "%lina 0.1\noutput text/plain deferred=true\n---\n\"line1\\nline2 ü\"\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for text; known properties are `encoding`"
+      }
+    },
+    {
+      "id": "deferred-true-number",
+      "script": "%lina 0.1\noutput text/plain deferred=true\n---\n1.50\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for text; known properties are `encoding`"
+      }
+    },
+    {
+      "id": "deferred-false-string",
+      "script": "%lina 0.1\noutput text/plain deferred=false\n---\n\"line1\\nline2 ü\"\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for text; known properties are `encoding`"
+      }
+    },
+    {
+      "id": "deferred-false-number",
+      "script": "%lina 0.1\noutput text/plain deferred=false\n---\n1.50\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for text; known properties are `encoding`"
+      }
+    }
+  ]
+}

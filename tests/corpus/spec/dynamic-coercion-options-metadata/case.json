@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.metadata",
+  "claim": "`as T {format: …, locale: …}` records its options as metadata on the result"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "max",
+    "error"
+  ],
+  "notes": "comparing a String with a Number coerces the String to Number, which fails for non-numeric text."
+}

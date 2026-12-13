@@ -1,0 +1,21 @@
+%lina 0.1
+output application/json
+ns wd urn:com.peoplecore.example/bsvc
+var w = payload.wd#Get_Workers_Response.wd#Response_Data.*wd#Worker
+---
+w
+  map ((worker) -> do {
+    var pd = worker.wd#Worker_Data.wd#Personal_Data
+    ---
+    {
+      workerId: ((worker.wd#Worker_Reference.*wd#ID
+        filter ((id) -> id.@wd#type == "Employee_ID")))[(0)],
+      legalName: pd.wd#Name_Data.wd#Legal_Name.wd#First_Name ++ " " ++ pd.wd#Name_Data.wd#Legal_Name.wd#Last_Name,
+      emails: pd.wd#Contact_Data.*wd#Email_Address
+        map { address: $.wd#Email_Address, primary: $.@wd#Primary == "1" },
+      hireDate: worker.wd#Worker_Data.wd#Employment_Data.wd#Hire_Date as Date,
+      probation: worker.wd#Worker_Data.wd#Employment_Data.wd#Hire_Date as Date > |2026-04-01|,
+      supervisoryOrg: worker.wd#Worker_Data.wd#Employment_Data.wd#Organization.@wd#Descriptor ?? "UNASSIGNED",
+      referenceIds: worker.wd#Worker_Reference.*wd#ID reduce ((id, acc = {}) -> acc ++ { (id.@wd#type): id as String })
+    }
+  })

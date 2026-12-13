@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+payload reduce ((r, sum = 0) -> sum + r.kwh as Number)

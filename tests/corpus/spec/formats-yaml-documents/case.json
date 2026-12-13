@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.reader",
+  "claim": "A stream with one document reads as that document; with several, as an array of them with the metadata `documents: true`."
+}

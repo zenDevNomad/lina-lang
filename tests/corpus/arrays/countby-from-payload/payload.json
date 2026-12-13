@@ -1,0 +1,6 @@
+{"flights": [
+  {"code": "LH400", "status": "ON_TIME", "distanceKm": 6200},
+  {"code": "BA117", "status": "DELAYED", "distanceKm": 5570},
+  {"code": "AF1234", "status": "DELAYED", "distanceKm": 860},
+  {"code": "KL1001", "status": "CANCELLED", "distanceKm": 370}
+]}

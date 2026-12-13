@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.mapping",
+  "claim": "array | one element per item, each with the key's attributes; `[]` is one empty element … null, `\"\"` | an empty element … binary | base64 text with `xsi:type=\"xsd:base64Binary\"` (declaring `xsd` and `xsi`) … other scalar | its Lina text (`1E+30`, `2020-01-02`)"
+}

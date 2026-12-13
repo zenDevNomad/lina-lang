@@ -1,0 +1,6 @@
+{
+  "invoice": {
+    "total": ".inv#invoice.inv#total ns=urn:billing",
+    "memo": ".inv#invoice.memo ns="
+  }
+}

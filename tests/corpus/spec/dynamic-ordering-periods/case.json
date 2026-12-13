@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "`null < 1`, `null < null`, Arrays, Objects and Periods fail too (\"cannot compare Period `|P1D|` with Period `|P2D|`: Period values have no order\")."
+}

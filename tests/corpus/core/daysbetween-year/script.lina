@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ y2025: daysBetween(|2025-01-01|, |2026-01-01|), y2024: daysBetween(|2024-01-01|, |2025-01-01|) }

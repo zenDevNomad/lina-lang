@@ -1,0 +1,10 @@
+{
+  "format": "application/x-www-form-urlencoded",
+  "cases": [
+    {
+      "id": "default-flat",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a=1+2&b=%C3%BC&a=3&c\", \"application/x-www-form-urlencoded\")\n",
+      "out": "{\n  a: \"1 2\",\n  b: \"ü\",\n  a: \"3\",\n  c: null\n}"
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "module": "lina::Prelude",
+  "function": "hoursBetween",
+  "cases": [
+    {
+      "id": "typical",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, |2024-03-15T17:30:00|)\n",
+      "out": "9"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(null, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take null and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(\"A1\", |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take String `\"A1\"` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(\"\", |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take String `\"\"` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(42, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `42`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Number `42` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(2.5, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Number `2.5` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(-3, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Number `-3` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(true, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Boolean `true` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween([], |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Array `[]` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween([\"A1\", \"B2\", \"A1\"], |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Array `[\"A1\", \"B2\", \"A1\"]` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween({}, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Object `{}` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween({sku: \"A1\", qty: 2}, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Object `{sku: \"A1\", qty: 2}` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-02-29|, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Date `|2024-02-29|` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T09:30:00+01:00|, |2024-03-15T17:30:00|)\n",
+      "out": "9"
+    },
+    {
+      "id": "a0-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T23:59:30|, |2024-03-15T17:30:00|)\n",
+      "out": "-6"
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|09:30:00|, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalTime `|09:30:00|` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a0-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween((x) -> x, |2024-03-15T17:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take Function `(x:Any) -> …` and LocalDateTime `|2024-03-15T17:30:00|`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and null"
+      }
+    },
+    {
+      "id": "a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, \"A1\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and String `\"A1\"`"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and String `\"\"`"
+      }
+    },
+    {
+      "id": "a1-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, 42)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `42`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Number `42`"
+      }
+    },
+    {
+      "id": "a1-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, 2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Number `2.5`"
+      }
+    },
+    {
+      "id": "a1-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Number `-3`"
+      }
+    },
+    {
+      "id": "a1-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Array `[]`"
+      }
+    },
+    {
+      "id": "a1-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, [\"A1\", \"B2\", \"A1\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, {sku: \"A1\", qty: 2})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, |2024-03-15T09:30:00+01:00|)\n",
+      "out": "0"
+    },
+    {
+      "id": "a1-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, |2024-03-15T23:59:30|)\n",
+      "out": "15"
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, |09:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a1-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\nhoursBetween(|2024-03-15T08:00:00|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`hoursBetween` cannot take LocalDateTime `|2024-03-15T08:00:00|` and Function `(x:Any) -> …`"
+      }
+    }
+  ]
+}

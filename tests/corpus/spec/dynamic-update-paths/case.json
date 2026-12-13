@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.update",
+  "claim": "`.name` selects the first field of that name, `.*name` every field of that name, `.@name` an attribute, `[n]` an item of an array or the n-th member of an object, as `o[n]` selects it (negative counts from the end), and `[\"name\"]` a field, `[*]` every item of an array or every value of an object, and `[?(condition)]` the items for which the condition holds, with `$` the item and `$$` its index."
+}

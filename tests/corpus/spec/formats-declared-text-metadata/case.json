@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "with `type DeDate = Date {format: \"dd.MM.yyyy\"}` the text `24.12.2024` reads as that date, and with `Number {format: \"#,##0.00\"}` the text `1,250.50` reads as `1250.5`."
+}

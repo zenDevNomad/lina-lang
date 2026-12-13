@@ -1,0 +1,4 @@
+{
+  "ledger": [{"ref": "INV-1", "amt": 100}, {"ref": "INV-2", "amt": 50}],
+  "bank": [{"ref": "INV-2", "amt": 50}, {"ref": "INV-7", "amt": 20}]
+}

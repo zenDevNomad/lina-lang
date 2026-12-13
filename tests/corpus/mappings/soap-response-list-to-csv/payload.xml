@@ -1,0 +1,9 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:inv="http://stock.harbourline.example/ws">
+  <soap:Body>
+    <inv:StockLevelsResponse>
+      <inv:Item sku="ROPE-NYL-12" min="20"><inv:Location>Bay 4</inv:Location><inv:OnHand>35</inv:OnHand><inv:Reserved>18</inv:Reserved></inv:Item>
+      <inv:Item sku="ANCHOR-DAN-8"><inv:Location>Bay 1</inv:Location><inv:OnHand>12</inv:OnHand></inv:Item>
+      <inv:Item sku="BUOY-ORG-30" min="5"><inv:Location>Yard</inv:Location><inv:OnHand>9</inv:OnHand><inv:Reserved>1</inv:Reserved></inv:Item>
+    </inv:StockLevelsResponse>
+  </soap:Body>
+</soap:Envelope>

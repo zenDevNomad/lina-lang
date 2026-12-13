@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload
+  map {
+    code: $.code,
+    text: $.text,
+    size: sizeOf($.text)
+  }

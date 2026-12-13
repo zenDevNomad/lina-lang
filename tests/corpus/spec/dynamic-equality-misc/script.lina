@@ -1,0 +1,7 @@
+[
+  typeOf(1) == Number,
+  null == null,
+  null == 0,
+  null == "",
+  (1 <~ { a: 1 }) == 1
+]

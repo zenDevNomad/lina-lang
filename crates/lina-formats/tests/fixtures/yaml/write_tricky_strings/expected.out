@@ -1,0 +1,104 @@
+%YAML 1.2
+---
+- "true"
+- "false"
+- "True"
+- "TRUE"
+- "yes"
+- "no"
+- "on"
+- "null"
+- "Null"
+- "~"
+- ""
+- " "
+- "123"
+- "-1.5"
+- "1e3"
+- "0x1F"
+- 0X1F
+- "0o17"
+- ".inf"
+- "-.inf"
+- ".NaN"
+- ".nan"
+- "1_000"
+- "+1"
+- "+1.5"
+- ".5"
+- "00"
+- "1."
+- "2020-01-01"
+- "10:20"
+- a:b
+- "a: b"
+- a :b
+- "a:"
+- ":"
+- "::"
+- :a
+- ": a"
+- "a #b"
+- a#b
+- "#a"
+- "-"
+- -a
+- "- a"
+- --
+- "---"
+- "..."
+- "?"
+- ?a
+- "? a"
+- "?:"
+- "[a"
+- a]
+- "]"
+- "{a"
+- "}"
+- a{b}
+- ","
+- a,b
+- "&a"
+- "*a"
+- "!a"
+- "|"
+- ">a"
+- "'a"
+- "\"a"
+- a'b
+- a"b
+- "%a"
+- "@a"
+- "`a"
+- ~a
+- "="
+- "<<"
+- " lead"
+- "trail "
+- in  ner
+- "\tx"
+- "a\tb"
+- a\b
+- \
+- it's
+- say "hi"
+- café
+- 日本語
+- 😀
+- " é"
+-  nbsp
+- "a\x85b"
+- "a\u2028b"
+- "\uFEFFbom"
+- ­
+- "\x01"
+- "\x1F"
+- "\x7F"
+- "\x80"
+- "\x9F"
+- "\uFFFE"
+- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+- word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end
+- "a\rb"
+- "a\r\nb"

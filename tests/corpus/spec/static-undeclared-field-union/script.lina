@@ -1,0 +1,3 @@
+var f = (x: { id: Number } | { name: String }) -> x.name
+---
+f({ name: "a" })

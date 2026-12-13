@@ -1,0 +1,6 @@
+[
+  write(1 <~ { k: "v" }, "lina"),
+  write(1 <~ { k: "v" }, "lina", { ignoreSchema: true }),
+  write("hi" as Binary <~ { base: "16" }, "lina"),
+  write(1 to 3 <~ { k: 1 }, "lina")
+]

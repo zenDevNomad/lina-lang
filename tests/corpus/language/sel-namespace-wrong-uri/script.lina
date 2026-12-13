@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+ns other http://other.example.com
+---
+payload.other#ticket

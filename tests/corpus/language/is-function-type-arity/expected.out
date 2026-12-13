@@ -1,0 +1,20 @@
+{
+  "sameArity": true,
+  "paramTypesIgnored": true,
+  "tooMany": false,
+  "tooFew": false,
+  "none": true,
+  "noneVsOne": false,
+  "notAFunction": false,
+  "funTwo": false,
+  "funTwoExact": true,
+  "defaultOne": true,
+  "defaultTwo": true,
+  "defaultThree": false,
+  "lambdaDefault": true,
+  "builtinTooMany": false,
+  "builtinOne": true,
+  "builtinTwo": false,
+  "inField": false,
+  "inArray": false
+}

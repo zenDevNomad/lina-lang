@@ -1,0 +1,5 @@
+%lina 0.1
+input payload application/flatfile schemaPath="resources/orders.ffd", keepEmptyStrings=true
+output application/json
+---
+payload

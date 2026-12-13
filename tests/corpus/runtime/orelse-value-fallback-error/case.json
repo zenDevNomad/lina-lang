@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "orElse",
+    "error",
+    "function"
+  ],
+  "notes": "The fallback of orElse is a function without parameters, checked also when the try succeeded."
+}

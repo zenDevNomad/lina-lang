@@ -1,0 +1,24 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  onePointFive: Arrays.take([
+    1,
+    2,
+    3,
+    4
+  ], 1.5),
+  twoPointNine: Arrays.take([
+    1,
+    2,
+    3,
+    4
+  ], 2.9),
+  pointOne: Arrays.take([
+    1,
+    2,
+    3,
+    4
+  ], 0.1)
+}

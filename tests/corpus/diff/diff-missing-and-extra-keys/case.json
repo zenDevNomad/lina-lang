@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "diff"
+  ],
+  "notes": "With equal object sizes the expected key missing from the actual value is reported with the key found in its place."
+}

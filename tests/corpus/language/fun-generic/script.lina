@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+var firstOr = <T>(xs: Array<T>, fallback: T): T -> if (isEmpty(xs))
+  fallback
+else
+  xs[(0)]
+---
+{ a: firstOr([9, 8], 0), b: firstOr([], "none") }

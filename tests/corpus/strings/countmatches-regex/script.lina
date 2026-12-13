@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  digits: Strings.countMatches("Call 030-1234 or 040-9876", /\d+/),
+  words: Strings.countMatches("data plan voice plan", /\bplan\b/),
+  caseInsensitive: Strings.countMatches("SIM sim Sim", /(?i)sim/),
+  emptyMatch: Strings.countMatches("abc", /x*/)
+}

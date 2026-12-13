@@ -1,0 +1,15 @@
+{
+  "closed": true,
+  "textAfter": {
+    "success": false,
+    "error": {
+      "message": "`text/plain; charset=\"utf-8\"junk` is not a MIME type: text follows a quoted parameter value"
+    }
+  },
+  "unclosed": {
+    "success": false,
+    "error": {
+      "message": "`text/plain; charset=\"utf-8` is not a MIME type: a quoted parameter value is not closed"
+    }
+  }
+}

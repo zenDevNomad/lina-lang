@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("[19.99, 5.5]", "application/json", null)

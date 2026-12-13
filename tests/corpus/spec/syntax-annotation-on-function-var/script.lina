@@ -1,0 +1,9 @@
+@AnnotationTarget(targets = ["Function"])
+annotation Pure()
+@AnnotationTarget(targets = ["Variable"])
+annotation Setting()
+@Pure
+@Setting
+var twice = (n) -> n * 2
+---
+twice(2)

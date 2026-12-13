@@ -1,0 +1,10 @@
+%lina 0.1
+ns acme http://example.com/acme
+---
+do {
+  ns xsi http://www.w3.org/2001/XMLSchema-instance
+  ---
+  {
+    xsi#"type": "acme:person" as String {nsPrefix: "acme", nsUri: "http://example.com/acme"}
+  }
+}

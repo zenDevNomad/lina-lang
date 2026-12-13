@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+{
+  accents: URL.encodeURIComponent("São Paulo"),
+  euro: URL.encodeURIComponent("€5"),
+  emoji: URL.encodeURIComponent("✈️ gate")
+}

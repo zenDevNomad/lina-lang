@@ -1,0 +1,3 @@
+import camelize from "lina::core::Strings"
+---
+camelize.capitalize("x")

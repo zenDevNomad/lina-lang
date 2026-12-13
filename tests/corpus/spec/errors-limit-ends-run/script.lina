@@ -1,0 +1,7 @@
+import try, orElse from lina::Runtime
+var d = (n) -> if (n == 0)
+  0
+else
+  1 + d(n - 1)
+---
+try(() -> d(100)) orElse (() -> "caught")

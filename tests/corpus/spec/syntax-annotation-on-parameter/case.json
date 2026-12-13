@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "A lambda parameter MAY carry annotations: `(@Unit(name = \"cm\") length) -> …`."
+}

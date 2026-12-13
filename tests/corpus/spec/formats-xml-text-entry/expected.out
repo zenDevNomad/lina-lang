@@ -1,0 +1,5 @@
+[
+  "<p>a <b>x</b> z</p>",
+  "<p><__text/></p>",
+  "<p xmlns=\"urn:d\"><__text>t</__text></p>"
+]

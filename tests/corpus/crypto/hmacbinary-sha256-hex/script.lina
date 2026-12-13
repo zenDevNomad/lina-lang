@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+{ hex: toHex(Crypto.HMACBinary("webhook-key" as Binary, "ping" as Binary, "HmacSHA256")), b64: toBase64(Crypto.HMACBinary("webhook-key" as Binary, "ping" as Binary, "HmacSHA256")) }

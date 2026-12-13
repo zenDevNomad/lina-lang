@@ -1,0 +1,20 @@
+[
+  {
+    "flag": "H",
+    "unparenthesised": true,
+    "parenthesised": true,
+    "bang": true
+  },
+  {
+    "flag": "N",
+    "unparenthesised": true,
+    "parenthesised": false,
+    "bang": false
+  },
+  {
+    "flag": "",
+    "unparenthesised": false,
+    "parenthesised": false,
+    "bang": false
+  }
+]

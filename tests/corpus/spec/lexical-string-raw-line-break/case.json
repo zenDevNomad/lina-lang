@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.string",
+  "claim": "Double- and single-quoted strings MUST NOT contain a raw line break; a line break before the closing quote makes the string unterminated."
+}

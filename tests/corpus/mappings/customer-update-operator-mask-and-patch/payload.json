@@ -1,0 +1,12 @@
+{
+  "customer": {
+    "id": "K-77812",
+    "name": "Valentina Rossi",
+    "email": "Valentina.ROSSI@Trattoria-Sole.example",
+    "birthDate": "1984-11-02",
+    "status": "ACTIVE",
+    "closedOn": "2026-09-30"
+  },
+  "bank": {"iban": "IT60 X054 2811 1010 0000 0123 456"},
+  "tags": ["b2b", "horeca"]
+}

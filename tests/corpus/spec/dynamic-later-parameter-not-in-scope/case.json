@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.scoping",
+  "claim": "A later parameter is not in scope there; the name refers to whatever it names outside the function."
+}

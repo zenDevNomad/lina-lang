@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+((payload
+  groupBy $.city)) pluck ((rows, city) -> { city: city, residents: rows.name })

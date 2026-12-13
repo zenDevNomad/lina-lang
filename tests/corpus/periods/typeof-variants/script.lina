@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  dateBased: typeOf(|P1Y|),
+  timeBased: typeOf(|PT1S|),
+  fromString: typeOf("P3M" as Period),
+  fromFunction: typeOf(Periods.days(2))
+}

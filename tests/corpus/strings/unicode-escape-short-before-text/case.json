@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "strings",
+    "escape",
+    "unicode",
+    "error"
+  ],
+  "notes": "A \\u escape needs four hex digits unless the string ends right after it."
+}

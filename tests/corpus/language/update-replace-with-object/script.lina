@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{ customer: "C-1", total: 9 } update {
+  c at .customer -> { id: c, vip: false }
+}

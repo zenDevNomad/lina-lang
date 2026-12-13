@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  div: 10 / 4,
+  exact: 10 / 5,
+  third: 2 / 3,
+  neg: -7 / 2
+}

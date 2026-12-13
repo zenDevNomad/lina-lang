@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+do {
+  var fee = 12
+  ---
+  {
+    v: Runtime.locationString(fee),
+    lit: Runtime.locationString("abc"),
+    arr: Runtime.locationString([1, 2])
+  }
+}

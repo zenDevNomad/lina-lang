@@ -1,0 +1,12 @@
+{
+  "label": "ADA-eu",
+  "tags": [
+    "vip",
+    "eu"
+  ],
+  "publicMeta": {
+    "region": "eu",
+    "tier": "gold"
+  },
+  "allowed": true
+}

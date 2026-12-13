@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload.carrier.*code
+  map lower($)

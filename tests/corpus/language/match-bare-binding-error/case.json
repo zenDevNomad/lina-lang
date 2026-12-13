@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "match",
+    "error"
+  ],
+  "notes": "a bare name without guard, type or literal is not a valid case pattern."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.overloads",
+  "claim": "Two declarations with the same parameter list are allowed; the first one is the one called. An overloaded function used as a value (`xs map f`) is called with as many arguments as its longest parameter list."
+}

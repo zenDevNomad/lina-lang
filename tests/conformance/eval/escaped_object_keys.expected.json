@@ -1,0 +1,12 @@
+{
+  "x\"y": 1,
+  "it's": 2,
+  "back\\slash": 3,
+  "tick": 4,
+  "日本": 5,
+  "fromPayload": "quoted",
+  "updated": {
+    "a\"b": 1
+  },
+  "matched": "quoted"
+}

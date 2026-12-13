@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.rules",
+  "claim": "Strings compare by their characters (no normalization)."
+}

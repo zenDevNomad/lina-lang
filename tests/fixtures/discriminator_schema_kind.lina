@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import contracts from "./discriminator_schema_contracts.lina"
+input payload schema contracts.Pet
+---
+{
+  kind: payload.kind
+}

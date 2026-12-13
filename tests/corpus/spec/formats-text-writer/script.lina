@@ -1,0 +1,9 @@
+[
+  write(1.50, "text/plain"),
+  write(|+00:00|, "text/plain"),
+  write(/a+/, "text/plain"),
+  write(null, "text/plain"),
+  write("hi" as Binary, "text/plain"),
+  write("hi" as Binary <~ { base: "16" }, "text/plain"),
+  write("hi" as Binary <~ { base: "64" }, "text/plain")
+]

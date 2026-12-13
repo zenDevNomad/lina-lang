@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.arrays",
+  "claim": "An item whose field holds `null` gives that `null`: `[{k: null}, {k: 1}].k` is `[null, 1]`."
+}

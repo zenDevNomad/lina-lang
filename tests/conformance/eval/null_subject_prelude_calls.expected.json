@@ -1,0 +1,18 @@
+{
+  "takeWhileCall": null,
+  "takeWhileInfix": null,
+  "takeWhileQualified": null,
+  "takeWhileItems": [
+    {
+      "active": true
+    }
+  ],
+  "dropWhileCall": null,
+  "dropWhileQualified": null,
+  "someCall": false,
+  "someQualified": false,
+  "everyCall": true,
+  "everyQualified": true,
+  "distinctByCall": null,
+  "distinctByInfix": null
+}

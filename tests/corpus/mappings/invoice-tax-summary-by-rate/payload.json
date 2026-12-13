@@ -1,0 +1,16 @@
+{
+  "id": "FV-24/0517",
+  "taxCodes": [
+    {"code": "S", "rate": 21, "label": "Standard rate"},
+    {"code": "R", "rate": 9, "label": "Reduced rate"},
+    {"code": "Z", "rate": 0, "label": "Zero rated export"}
+  ],
+  "items": [
+    {"sku": "COFFEE-BEANS-1KG", "net": 18.35, "taxCode": "R"},
+    {"sku": "ESPRESSO-MACHINE", "net": 399, "taxCode": "S"},
+    {"sku": "DESCALER-500", "net": 7.99, "taxCode": "S"},
+    {"sku": "MILK-JUG-SS", "net": 14.2, "taxCode": "S"},
+    {"sku": "SHIPPING-INTL", "net": 25, "taxCode": "Z"},
+    {"sku": "COCOA-POWDER", "net": 6.45, "taxCode": "R"}
+  ]
+}

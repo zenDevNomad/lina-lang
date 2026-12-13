@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  potato: Strings.pluralize("potato"),
+  tomato: Strings.pluralize("tomato"),
+  hero: Strings.pluralize("hero"),
+  photo: Strings.pluralize("photo"),
+  radio: Strings.pluralize("radio"),
+  video: Strings.pluralize("video"),
+  echo: Strings.pluralize("echo")
+}

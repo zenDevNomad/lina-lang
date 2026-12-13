@@ -1,0 +1,16 @@
+{
+  "number": {
+    "success": true,
+    "result": 42
+  },
+  "obj": {
+    "success": true,
+    "result": {
+      "tariff": "T2"
+    }
+  },
+  "nullResult": {
+    "success": true,
+    "result": null
+  }
+}

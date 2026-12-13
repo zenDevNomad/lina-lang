@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lina: third-party licenses</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.15rem; margin-top: 2.5rem; }
+    ul.used-by { columns: 3; font-size: 0.9rem; }
+    pre { white-space: pre-wrap; background: #f6f6f6; padding: 1rem; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>Third-party licenses</h1>
+  <p>Lina is licensed under the Apache License 2.0 (see <code>LICENSE</code> and <code>NOTICE</code>).
+     The compiled code it comes with (the executable, library, module or extension beside this file) includes the following open-source crates, under these licenses.</p>
+
+  <h2>Overview</h2>
+  <ul>
+    {{#each overview}}
+    <li><a href="#{{id}}">{{name}}</a> ({{count}})</li>
+    {{/each}}
+  </ul>
+
+  {{#each licenses}}
+  <h2 id="{{id}}">{{name}}</h2>
+  <p>Used by:</p>
+  <ul class="used-by">
+    {{#each used_by}}
+    <li><a href="{{#if crate.repository}}{{crate.repository}}{{else}}https://crates.io/crates/{{crate.name}}{{/if}}">{{crate.name}} {{crate.version}}</a></li>
+    {{/each}}
+  </ul>
+  <pre>{{text}}</pre>
+  {{/each}}
+</body>
+</html>

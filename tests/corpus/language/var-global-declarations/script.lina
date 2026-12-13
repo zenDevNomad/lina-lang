@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+var vatRate = 0.2
+var shipping = 4.95
+var greeting = "Thanks " ++ "for ordering"
+---
+{
+  vatRate: vatRate,
+  shipping: shipping,
+  greeting: greeting
+}

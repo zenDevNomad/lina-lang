@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "is",
+    "types",
+    "functions",
+    "arity"
+  ],
+  "notes": "A function type tests only the number of parameters a function takes, counting defaulted ones as optional; array items are tested too."
+}

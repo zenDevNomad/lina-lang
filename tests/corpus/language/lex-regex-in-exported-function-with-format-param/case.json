@@ -1,0 +1,4 @@
+{
+  "tags": ["literal", "regex", "export"],
+  "notes": "Only a schema declaration reads the text after format as a format."
+}

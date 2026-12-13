@@ -1,0 +1,11 @@
+{
+  "valueDiffers": {
+    "a": 1,
+    "b": 2,
+    "c": 3
+  },
+  "valueMatches": {
+    "a": 1,
+    "c": 3
+  }
+}

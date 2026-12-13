@@ -1,0 +1,2062 @@
+{
+  "module": "lina::core::Arrays",
+  "function": "divideBy",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([], 2)\n",
+      "out": "[]"
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([null, 1, \"x\"], 2)\n",
+      "out": "[\n  [\n    null,\n    1\n  ],\n  [\n    \"x\"\n  ]\n]"
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([[1], [2, 3]], 2)\n",
+      "out": "[\n  [\n    [\n      1\n    ],\n    [\n      2,\n      3\n    ]\n  ]\n]"
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([{ a: 1 }, { a: 2, b: \"x\" }], 2)\n",
+      "out": "[\n  [\n    {\n      a: 1\n    },\n    {\n      a: 2,\n      b: \"x\"\n    }\n  ]\n]"
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([\"b\", \"a\", \"c\"], 2)\n",
+      "out": "[\n  [\n    \"b\",\n    \"a\"\n  ],\n  [\n    \"c\"\n  ]\n]"
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"abc\" as Binary, 2)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|2024-02-29|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|2024-02-29T10:20:30Z|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|2024-03-10T02:30:00.5-05:00|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(1.5, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|PT1H30M|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(false, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(upper, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy((x) -> x, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy((x, y) -> x, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(123456789012345678901234567890, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(2, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"k\" as Key, 2)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|2024-02-29T10:20:30|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|10:20:30|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(-3, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(-2.5, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(-0, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `0`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, 2)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy({ a: 1, b: \"x\" }, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy({}, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy({ a: { b: [1, null] }, c: null }, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|P1Y2M3D|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(to(1, 3), 2)\n",
+      "out": "[\n  [\n    1,\n    2\n  ],\n  [\n    3\n  ]\n]"
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(/a(b)?/, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"a😀b\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"é\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"2024-02-29\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"-1.5\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"123\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"İı\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"Straße\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"  a b  \", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"hello World\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|10:20:30+01:00|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|-05:00|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(0.000001, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(true, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(0, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `0`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], 1.5)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be a whole number, got 1.5"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], 123456789012345678901234567890)\n",
+      "out": "[\n  [\n    3,\n    1,\n    2\n  ]\n]"
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], -3)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be at least 1, got -3"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], -2.5)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be a whole number, got -2.5"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], -0)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be at least 1, got 0"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got null"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], 0.000001)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be a whole number, got 0.000001"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], 0)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be at least 1, got 0"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, null)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([3, 1, 2], 2)\n",
+      "out": "[\n  [\n    3,\n    1\n  ],\n  [\n    2\n  ]\n]"
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Binary`; expected `Number`, got `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Date`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `1.5`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `false`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(text: String | Null) -> String | Null`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy((x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`divideBy` cannot take `(x) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy((x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`divideBy` cannot take `(x, y) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `123456789012345678901234567890`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `2`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Key`; expected `Number`, got `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalDateTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(-3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-3`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(-2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-2.5`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(-0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-0`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: 1, b: \"x\"|}`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy({}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Object`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(/a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Regex`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"abc\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"a😀b\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"a😀b\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"é\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"e\\u0301\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"2024-02-29\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"2024-02-29\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"-1.5\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"-1.5\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"123\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"123\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"İı\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"İı\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"Straße\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"Straße\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"  a b  \", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"  a b  \"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(\"hello World\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"hello World\"`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Time`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(|-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `TimeZone`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0.000001`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `true`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, [])\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, [null, 1, \"x\"])\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, [[1], [2, 3]])\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, [3, 1, 2])\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, [\"b\", \"a\", \"c\"])\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"abc\" as Binary)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, |2024-02-29|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, |2024-02-29T10:20:30Z|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, |2024-03-10T02:30:00.5-05:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, 1.5)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, |PT1H30M|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, false)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, upper)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, (x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, (x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, 123456789012345678901234567890)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"k\" as Key)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, |2024-02-29T10:20:30|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, |10:20:30|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, -3)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, -2.5)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, -0)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, { a: 1, b: \"x\" })\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, {})\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, { a: { b: [1, null] }, c: null })\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, |P1Y2M3D|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, to(1, 3))\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, /a(b)?/)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"a😀b\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"é\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"2024-02-29\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"-1.5\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"123\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"İı\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"Straße\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"  a b  \")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"hello World\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, |10:20:30+01:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, |-05:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, 0.000001)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, true)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, 0)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\n---\nArrays.divideBy(null, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\nns ns0 http://example.com/ns0\n---\nArrays.divideBy(ns0, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\nns ns0 http://example.com/ns0\n---\nArrays.divideBy([3, 1, 2], ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\nns ns0 http://example.com/ns0\n---\nArrays.divideBy(ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Namespace`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Arrays from \"lina::core::Arrays\"\nns ns0 http://example.com/ns0\n---\nArrays.divideBy(null, ns0)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\nnull"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  quotes: Strings.unwrap("\"Madrid\"", "\""),
+  single: Strings.unwrap("'Madrid'", "'"),
+  notWrapped: Strings.unwrap("Madrid", "'"),
+  onlyStart: Strings.unwrap("'Madrid", "'"),
+  onlyEnd: Strings.unwrap("Madrid'", "'"),
+  multi: Strings.unwrap("##tag##", "##")
+}

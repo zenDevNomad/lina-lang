@@ -1,0 +1,35 @@
+%lina 0.1
+output application/json
+import { partition } from "lina::core::Arrays"
+var problems = (c) -> [
+  ("missing name") if isBlank(c.name),
+  ("invalid email") if !(c.email ?? "" matches /[^@\s]+@[^@\s]+\.[a-z]{2,}/),
+  ("invalid country") if !(c.country ?? "" matches /[A-Z]{2}/)
+]
+var split = payload partition ((c) -> isEmpty(problems(c)))
+var nordics = [
+  "DK",
+  "FI",
+  "NO",
+  "SE",
+  "IS"
+]
+var region = (cc: String): String -> if (nordics contains cc)
+  "NORDICS"
+else if (cc == "MX")
+  "LATAM"
+else
+  "OTHER"
+---
+{
+  accepted: split.success
+    map ((c) -> c ++ { region: region(c.country), syncStatus: "QUEUED" }),
+  rejected: split.failure
+    map ((c) -> {
+      id: c.id,
+      errors: problems(c),
+      errorCount: sizeOf(problems(c))
+    }),
+  summary: "$(sizeOf((split.success))) accepted, $(sizeOf((split.failure))) rejected",
+  rejectRate: sizeOf(split.failure) / sizeOf(payload)
+}

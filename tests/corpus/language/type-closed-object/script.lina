@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Exact = {| id: Number |}
+---
+{ exact: { id: 1 } is Exact, extra: { id: 1, x: 2 } is Exact }

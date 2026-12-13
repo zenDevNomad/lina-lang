@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"IBAN DE44 5001" match /IBAN (?<country>[A-Z]{2})(?<check>\d{2}) (?<bank>\d+)/

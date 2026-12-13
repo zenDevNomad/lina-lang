@@ -1,0 +1,11 @@
+[
+  {"orderNo": "M-7701", "created": "2026-06-11T10:00:00+02:00", "channel": "mobile",
+   "lines": [
+     {"sku": "SOFA-3S-GRY", "title": "Sofa \"Nordby\" 3-seater", "qty": 1, "unitNet": 1249.5},
+     {"sku": "CUSH-45-OCH", "title": "Cushion; ochre", "qty": 4, "unitNet": 19.99}
+   ]},
+  {"orderNo": "M-7702", "created": "2026-06-12T18:30:00+02:00", "channel": "web",
+   "lines": [
+     {"sku": "LAMP-ARC-BRS", "title": "Arc floor lamp", "qty": 2, "unitNet": 189}
+   ]}
+]

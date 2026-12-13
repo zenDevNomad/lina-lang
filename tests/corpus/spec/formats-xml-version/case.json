@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "The reader accepts `version=\"1.0\"` and any other `1.x`, such as `1.1`, which it reads as XML 1.0, as XML 1.0 Fifth Edition requires (§2.8). Other versions are errors."
+}

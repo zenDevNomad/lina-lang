@@ -1,0 +1,35 @@
+%lina 0.1
+output application/json
+var ch = params.channel ?? "web"
+var normalise = (o) -> match (ch) {
+  "amazon" -> {
+    externalId: o.AmazonOrderId,
+    buyerEmail: o.BuyerInfo.BuyerEmail,
+    total: o.OrderTotal.Amount as Number,
+    currency: o.OrderTotal.CurrencyCode,
+    fulfilledBy: if (o.FulfillmentChannel == "AFN")
+      "MARKETPLACE"
+    else
+      "MERCHANT"
+  },
+  "ebay" -> {
+    externalId: o.orderId,
+    buyerEmail: o.buyer.email,
+    total: o.pricingSummary.total.value as Number,
+    currency: o.pricingSummary.total.currency,
+    fulfilledBy: "MERCHANT"
+  },
+  _ -> {
+    externalId: o.id,
+    total: o.total,
+    currency: o.currency,
+    fulfilledBy: "MERCHANT"
+  }
+}
+---
+payload
+  map ((o) -> normalise(o) ++ {
+    channel: upper(ch),
+    internalRef: upper(ch[0 to 1]) ++ "-" ++ (normalise(o).externalId replace /[^0-9]/ with ((it, index) -> "")),
+    (giftWrap: true) if o.IsGift == "true"
+  })

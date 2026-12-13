@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"0x1F" as Number

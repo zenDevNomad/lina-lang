@@ -1,0 +1,4 @@
+input payload application/csv bogus=1
+output application/json indent=false
+---
+payload

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  yy: |2009-01-02| as String { format: "yy" },
+  y: |2009-01-02| as String { format: "y" },
+  yyyy: |0987-01-02| as String { format: "yyyy" },
+  uuuu: |2009-01-02| as String { format: "uuuu" }
+}

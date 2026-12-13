@@ -1,0 +1,9 @@
+{
+  "down": 1,
+  "up": 2,
+  "half": 3,
+  "halfOdd": 4,
+  "negHalf": -3,
+  "negHalfOdd": -2,
+  "int": 9
+}

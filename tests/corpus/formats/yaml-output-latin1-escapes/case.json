@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "yaml",
+    "encoding"
+  ],
+  "notes": "Characters the output encoding lacks are escaped in double quotes."
+}

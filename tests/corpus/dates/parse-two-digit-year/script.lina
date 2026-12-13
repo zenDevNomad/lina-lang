@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ early: "01-02-30" as Date { format: "dd-MM-yy" }, late: "01-02-99" as Date { format: "dd-MM-yy" } }

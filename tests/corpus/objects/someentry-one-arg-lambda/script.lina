@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.someEntry({ a: 1 }, (v) -> true)

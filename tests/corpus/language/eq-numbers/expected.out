@@ -1,0 +1,7 @@
+{
+  "intDec": true,
+  "decDec": true,
+  "floaty": true,
+  "negZero": true,
+  "big": true
+}

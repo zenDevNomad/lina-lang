@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "hours",
+    "seconds",
+    "days",
+    "Periods",
+    "edge"
+  ],
+  "notes": "Fractional days are converted into hours."
+}

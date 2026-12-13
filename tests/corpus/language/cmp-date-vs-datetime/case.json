@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "compare",
+    "date",
+    "edge"
+  ],
+  "notes": "A Date and a DateTime can be ordered against each other, although they are never equal."
+}

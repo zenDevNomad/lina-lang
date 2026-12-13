@@ -1,0 +1,2 @@
+LR001
+`daysBetween` cannot take DateTime `|2024-06-01T23:00:00Z|` and DateTime `|2024-06-03T01:00:00Z|`

@@ -1,0 +1,61 @@
+{
+  "orderRef": "OD-30419",
+  "shipmentCount": 3,
+  "shipments": [
+    {
+      "warehouse": "DROPSHIP",
+      "carrier": "VENDOR",
+      "shipmentRef": "OD-30419-DROPSHIP",
+      "items": [
+        {
+          "sku": "LADDER-ALU-6",
+          "qty": 1,
+          "backorder": false
+        }
+      ],
+      "totalUnits": 1,
+      "firstLineIndex": 3
+    },
+    {
+      "warehouse": "WH-ANTWERP",
+      "carrier": "BPOST",
+      "shipmentRef": "OD-30419-WH-ANTWERP",
+      "items": [
+        {
+          "sku": "ROLLER-25",
+          "qty": 3,
+          "backorder": true
+        },
+        {
+          "sku": "TAPE-MASK-50",
+          "qty": 6,
+          "backorder": false
+        }
+      ],
+      "totalUnits": 9,
+      "firstLineIndex": 2
+    },
+    {
+      "warehouse": "WH-ROTTERDAM",
+      "carrier": "DHL-NL",
+      "shipmentRef": "OD-30419-WH-ROTTERDAM",
+      "items": [
+        {
+          "sku": "PAINT-WHT-10L",
+          "qty": 2,
+          "backorder": false
+        },
+        {
+          "sku": "BRUSH-SET-5",
+          "qty": 1,
+          "backorder": false
+        }
+      ],
+      "totalUnits": 3,
+      "firstLineIndex": 0
+    }
+  ],
+  "unknownSkus": [
+    "LADDER-ALU-6"
+  ]
+}

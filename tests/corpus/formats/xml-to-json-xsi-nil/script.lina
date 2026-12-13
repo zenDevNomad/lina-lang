@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  middle: payload.person.middleName,
+  isNull: payload.person.middleName == null,
+  last: payload.person.lastName
+}

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<slots>
+  <slot start="09:00:00" day="2024-10-01">Atlas</slot>
+  <slot start="13:30:00" day="2024-10-02">Borealis</slot>
+</slots>

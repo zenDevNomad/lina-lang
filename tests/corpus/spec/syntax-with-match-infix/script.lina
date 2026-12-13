@@ -1,0 +1,8 @@
+var text = "a-b"
+---
+[
+  text replace /-/ with "+",
+  lina::Core::with(lina::Core::replace(text, /-/), "+"),
+  "abc" match /b/,
+  lina::Core::match("abc", /a(b)c/)
+]

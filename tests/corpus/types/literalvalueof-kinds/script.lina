@@ -1,0 +1,14 @@
+%lina 0.1
+output application/lina
+type Hub = "VIE"
+type MaxKg = 30
+type Rate = 0.25
+type Off = false
+import Types from "lina::core::Types"
+---
+{
+  string: Types.literalValueOf(Hub),
+  number: Types.literalValueOf(MaxKg),
+  decimal: Types.literalValueOf(Rate),
+  boolean: Types.literalValueOf(Off)
+}

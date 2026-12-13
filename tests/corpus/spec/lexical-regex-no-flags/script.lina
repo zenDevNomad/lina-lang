@@ -1,0 +1,6 @@
+var i = (a, b) -> [a, b]
+---
+[
+  "ABC" matches /(?i)abc/,
+  "abc" matches /abc/ i "x"
+]

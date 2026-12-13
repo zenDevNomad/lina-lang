@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  upperA: Strings.charCode("A"),
+  lowerZ: Strings.charCode("z"),
+  digit: Strings.charCode("0"),
+  space: Strings.charCode(" "),
+  multi: Strings.charCode("Hello"),
+  accent: Strings.charCode("é"),
+  euro: Strings.charCode("€")
+}

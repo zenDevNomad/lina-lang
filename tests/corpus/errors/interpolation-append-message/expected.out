@@ -1,0 +1,9 @@
+[
+  "cannot interpolate Array `[]` into a string",
+  "cannot interpolate Array `[]` into a string",
+  "cannot interpolate Object `{}` into a string",
+  "cannot interpolate Object `{}` into a string",
+  null,
+  "unknown location",
+  "\n14|   e(() -> \"$(any([]))\").location\n              ^^^^^^^^^^^^"
+]

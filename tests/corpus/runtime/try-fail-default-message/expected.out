@@ -1,0 +1,5 @@
+{
+  "fail": "",
+  "failIf": "the check failed",
+  "emptyGiven": ""
+}

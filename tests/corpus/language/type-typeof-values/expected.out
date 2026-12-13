@@ -1,0 +1,11 @@
+[
+  "Number",
+  "String",
+  "Null",
+  "Array",
+  "Object",
+  "Date",
+  "Period",
+  "Boolean",
+  "Range"
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "then",
+    "null"
+  ],
+  "notes": "A null value gives null without calling the callback."
+}

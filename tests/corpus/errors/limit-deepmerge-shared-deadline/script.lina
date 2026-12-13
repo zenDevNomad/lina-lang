@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var a = 1 to 60 reduce ((i, acc = { x: 1 }) -> { l: acc, r: acc })
+var b = 1 to 60 reduce ((i, acc = { x: 1 }) -> { l: acc, r: acc })
+---
+deepMerge(a, b).x

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.levels",
+  "claim": "A level the implementation does not know MUST be rejected with `LC021`, whether it is newer than the current level (`%lina 0.2`, `%lina 1.0`), an unknown older level (`%lina 0.0`) or not a level at all (`%lina latest`)."
+}

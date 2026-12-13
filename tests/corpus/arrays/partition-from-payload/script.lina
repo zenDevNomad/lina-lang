@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.partition(payload.calls, (c) -> c.durationSec > 0)
+  mapObject ((v, k) -> { (k): v.id })

@@ -1,0 +1,10 @@
+{
+  headers: {
+    "Content-Type": "text/csv",
+    "Content-Disposition": {
+      name: "manifest",
+      filename: "manifest-0193.csv"
+    }
+  },
+  content: "line1\nline2"
+}

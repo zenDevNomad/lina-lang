@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "Without `supportDtd`, the message says whether the internal subset declares the entity (\"the entity `&foo;` is declared in the DTD, but the DTD is not applied: set `supportDtd=true` to use it\") or not (\"the entity `&foo;` is not declared\")."
+}

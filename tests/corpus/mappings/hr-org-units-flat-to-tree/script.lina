@@ -1,0 +1,35 @@
+%lina 0.1
+output application/json
+import { firstWith, some } from "lina::core::Arrays"
+var children = (parentId) -> payload
+  filter $.parent == parentId
+  orderBy $.code
+  map ((u) -> {
+    code: u.code,
+    name: u.name,
+    head: u.manager ?? null,
+    headcount: u.headcount,
+    totalHeadcount: totalHeads(u.code),
+    (units: children(u.code)) if payload
+      some ((it) -> it.parent == u.code)
+  })
+var totalHeads = (code) -> (payload firstWith ((it, index) -> it.code == code)).headcount + sum(payload
+  filter $.parent == code
+  map totalHeads($.code))
+var outline = (code, level: Number, path: String) -> payload
+  filter $.parent == code
+  orderBy $.code
+  flatMap ((u) -> [
+    {
+      code: u.code,
+      level: level,
+      path: path ++ "/" ++ u.code
+    }
+  ] ++ outline(u.code, level + 1, path ++ "/" ++ u.code))
+---
+{
+  tree: children(null),
+  flat: outline(null, 0, ""),
+  vacantHeads: ((payload
+    filter $.manager == null)).code
+}

@@ -1,0 +1,7 @@
+{
+  "strict": false,
+  "similar": true,
+  "similarDec": true,
+  "reverse": true,
+  "notNum": false
+}

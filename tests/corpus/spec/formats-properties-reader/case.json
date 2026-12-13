@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.properties.reader",
+  "claim": "`#` and `!` start comment lines; a key ends at the first unescaped `=`, `:` or whitespace; a backslash at the end of a line continues it on the next, whose leading whitespace is dropped; `\\uXXXX`, `\\t`, `\\n`, `\\r` and `\\f` are escapes … All values are strings; a repeated key keeps its last value. … Keys come out in the order of the file; a repeated key keeps the place of its first occurrence."
+}

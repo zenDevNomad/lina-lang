@@ -1,0 +1,19 @@
+{
+  "hints": [
+    {
+      "name": "lina.backend",
+      "values": [
+        { "value": "ffm", "description": "The native library through the Foreign Function and Memory API." },
+        { "value": "wasm", "description": "WebAssembly in Chicory; needs de.ralsr.lina:lina-java-wasm." }
+      ]
+    },
+    {
+      "name": "lina.time-zone",
+      "values": [
+        { "value": "UTC", "description": "Coordinated Universal Time, the default." },
+        { "value": "system", "description": "The JVM's default time zone." }
+      ],
+      "providers": [ { "name": "any" } ]
+    }
+  ]
+}

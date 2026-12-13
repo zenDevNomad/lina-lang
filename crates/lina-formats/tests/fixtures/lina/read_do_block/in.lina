@@ -1,0 +1,5 @@
+{a: do {
+  ns p urn:p
+  ---
+  {p#x: do { ns p urn:other --- {p#y: 1} }}
+}}

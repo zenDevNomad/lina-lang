@@ -1,0 +1,5 @@
+{
+  de: |2024-03-05| as Date {format: "d. MMMM yyyy", locale: "de"},
+  es: |2024-03-05| as Date {format: "d 'de' MMMM 'de' yyyy", locale: "es"},
+  en: |2024-03-05| as Date {format: "MMM d, yyyy", locale: "en"}
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  lower: "true" as Boolean,
+  upper: "TRUE" as Boolean,
+  title: "False" as Boolean,
+  back: true as String,
+  backFalse: false as String
+}

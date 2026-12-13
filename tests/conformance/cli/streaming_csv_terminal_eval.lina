@@ -1,0 +1,5 @@
+%lina 0.1
+input payload: Array<{ id: Number, active: Boolean, score: Number }> format text/csv
+output application/json
+---
+sumBy(payload filter ((item) -> item.active), (item) -> item.score)

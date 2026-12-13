@@ -1,0 +1,14 @@
+input payload: {
+  meta: { region: String, tier: String, secret: String },
+  empty: {},
+  none: Null
+}
+---
+{
+  anySecret: someEntry(payload.meta, (value, key) -> key == "secret"),
+  anyEu: someEntry(payload.meta, (value, key) -> value == "eu"),
+  allPublic: everyEntry(payload.meta, (value, key) -> key != "secret"),
+  emptyEvery: everyEntry(payload.empty, (value, key) -> false),
+  nullSome: someEntry(payload.none, (value, key) -> true),
+  nullEvery: everyEntry(payload.none, (value, key) -> true)
+}

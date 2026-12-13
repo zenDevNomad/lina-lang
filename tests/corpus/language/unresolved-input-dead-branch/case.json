@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "reference"
+  ],
+  "notes": "An unresolved name in the main script is an input, looked up only when the branch runs."
+}

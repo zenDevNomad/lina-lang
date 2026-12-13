@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "generateBoundary",
+    "edge",
+    "error"
+  ],
+  "notes": "A boundary has at least one character, so a length below 1 is rejected."
+}

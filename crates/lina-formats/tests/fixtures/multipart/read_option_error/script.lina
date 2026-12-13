@@ -1,0 +1,4 @@
+input payload multipart/form-data encoding="UTF-8"
+output application/lina
+---
+payload

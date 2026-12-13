@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.flatfile.schema",
+  "claim": "With this schema, `00042Ann       00001250` reads as `{id: 42, customer: \"Ann\", total: 12.5}`."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.text.writer",
+  "claim": "Arrays, objects, ranges and functions are errors (\"cannot write an Array as text\")."
+}

@@ -1,0 +1,3 @@
+LC017 expected `String`, got `Array`
+LC017 `--` cannot take `1` and `Any`
+LC017 expected `String`, got `{|id: Any|}`

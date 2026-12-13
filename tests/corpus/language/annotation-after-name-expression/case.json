@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "annotation",
+    "tailrec",
+    "edge"
+  ],
+  "notes": "An annotation after a declaration that ends in a name starts the next declaration; it is not key attributes."
+}

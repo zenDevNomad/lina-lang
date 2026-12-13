@@ -1,0 +1,7 @@
+{
+  y: |P3Y|,
+  m: |P14M|,
+  d: |P10D|,
+  zeroDays: |P0D|,
+  negDays: |P-7D|
+}

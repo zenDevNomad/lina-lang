@@ -1,0 +1,4 @@
+%lina 0.1
+output application/csv
+---
+[{ "﻿sku": "﻿A-1", qty: 3 }]

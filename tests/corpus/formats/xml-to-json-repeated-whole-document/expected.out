@@ -1,0 +1,8 @@
+{
+  "cart": {
+    "item": "SKU-1",
+    "item": "SKU-2",
+    "coupon": "WELCOME10",
+    "item": "SKU-3"
+  }
+}

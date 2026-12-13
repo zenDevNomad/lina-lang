@@ -1,0 +1,11 @@
+{
+  "account": {"clientId": "VC-883021"},
+  "orderId": "RET-44012",
+  "service": "express",
+  "shipAt": "2026-11-03T16:30:00+01:00",
+  "to": {"name": "Ilse Verhoeven", "street": "Bloemgracht 77", "zip": "1016 KJ", "city": "Amsterdam", "country": "NL"},
+  "parcels": [
+    {"weightGrams": 2350, "l": 40, "w": 30, "h": 20},
+    {"weightGrams": 800, "l": 25, "w": 20, "h": 10}
+  ]
+}

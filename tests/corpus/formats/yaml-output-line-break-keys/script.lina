@@ -1,0 +1,4 @@
+%lina 0.1
+output application/yaml writeDeclaration=false
+---
+{ "street\nline 2": "Mill Lane", "notes\n": ["first", "second\nline"] }

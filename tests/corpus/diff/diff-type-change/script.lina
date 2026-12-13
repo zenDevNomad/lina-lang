@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Diff from "lina::util::Diff"
+---
+{
+  numVsString: Diff.diff({ n: 1 }, { n: "1" }),
+  objVsArray: Diff.diff({ x: {} }, { x: [] }),
+  nullVsValue: Diff.diff({ x: null }, { x: 0 }),
+  boolVsString: Diff.diff(true, "true")
+}

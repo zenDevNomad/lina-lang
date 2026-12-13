@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  int: isInteger(42),
+  neg: isInteger(-7),
+  dec: isInteger(4.5),
+  wholeDec: isInteger(4.0),
+  zero: isInteger(0),
+  huge: isInteger(123456789012345678901234567890)
+}

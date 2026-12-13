@@ -1,0 +1,8 @@
+[
+  "latin1",
+  "cp819",
+  "ISO8859_1",
+  "cp1252",
+  "utf-16le"
+]
+  map toHex("é" as Binary { encoding: $ })

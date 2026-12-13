@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+input payload: Array<{ name: String, address: { city: String } }> format application/csv
+---
+payload
+  map $.address.city

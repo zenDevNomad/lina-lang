@@ -1,0 +1,3 @@
+input payload json
+---
+payload.^mediaType

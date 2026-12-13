@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ tagged: "42" as Number { origin: "erp" }, plain: "42" as Number }

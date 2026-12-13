@@ -1,0 +1,7 @@
+%lina 0.1
+ns wh http://warehouse.example/schema
+---
+{
+  nsValue: Namespace,
+  qualifiedKey: Key
+}

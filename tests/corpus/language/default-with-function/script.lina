@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  size: sizeOf(payload.list ?? []),
+  joined: payload.tags ?? [] joinBy ","
+}

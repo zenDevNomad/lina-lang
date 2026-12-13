@@ -1,0 +1,4 @@
+{
+  "tags": ["literal", "regex", "array"],
+  "notes": "The parentheses after the if of a conditional item are an operand, so the slash divides."
+}

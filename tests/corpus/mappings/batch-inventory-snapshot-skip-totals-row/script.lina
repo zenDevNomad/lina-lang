@@ -1,0 +1,35 @@
+%lina 0.1
+output application/json
+input payload application/csv separator=";"
+var isTrailer = (r) -> upper(r.SKU ?? "") == "TOTAL"
+var items = payload
+  filter ((r) -> !isTrailer(r))
+var trailer = ((payload
+  filter isTrailer($)))[(0)]
+var computedQty = sum(items
+  map $.OnHand as Number)
+var computedValue = sum(items
+  map $.OnHand as Number * $.UnitCost as Number)
+---
+{
+  warehouse: items[(0)].Site,
+  snapshotDate: items[(0)].SnapshotDate,
+  items: items
+    map ((r) -> {
+      sku: r.SKU,
+      description: r.Description,
+      onHand: r.OnHand as Number,
+      stockValue: r.OnHand as Number * r.UnitCost as Number,
+      status: match (r.OnHand as Number) {
+        0 -> "OUT_OF_STOCK",
+        q if q < r.ReorderPoint as Number -> "REORDER",
+        _ -> "OK"
+      }
+    }),
+  reconciliation: {
+    trailerQty: trailer.OnHand as Number,
+    computedQty: computedQty,
+    qtyMatches: trailer.OnHand as Number == computedQty,
+    computedValue: computedValue
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "groups": [
+    {
+      "region": "eu",
+      "tier": "gold"
+    },
+    {
+      "active": true,
+      "code": "A1"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  "banana" find "an",
+  [1, 2, 3]
+    find ((x) -> x > 1),
+  [1, 2, 1] find 1
+]

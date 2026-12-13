@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.mapLeafValues(payload, (v, p) -> if (v is String)
+  upper(v)
+else
+  v)

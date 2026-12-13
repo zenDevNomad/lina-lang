@@ -1,0 +1,1 @@
+{"tags": ["function", "equality", "do"], "notes": "A function read by its name several times is one function: a do-block function, a header function and a builtin equal themselves."}

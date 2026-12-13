@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[{ sku: "A1" }] minBy ((item) -> item.sku as Number)

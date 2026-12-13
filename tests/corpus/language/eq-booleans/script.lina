@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  tt: true == true,
+  tf: true != false,
+  boolStr: true == "true",
+  boolNum: false == 0
+}

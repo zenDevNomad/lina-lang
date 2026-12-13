@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+var book = {
+  Orders: [
+    {
+      id: 1,
+      name: "Ann",
+      paid: true,
+      total: 12.5,
+      day: |2024-03-05|,
+      at: |2024-03-05T10:30:00|,
+      time: |08:15:00|
+    },
+    {
+      id: 2,
+      name: "Bo & <Co>",
+      paid: false,
+      total: -3,
+      note: "late"
+    }
+  ],
+  Empty: []
+}
+---
+read(write(book, "application/xlsx"), "application/xlsx")

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "mergeWith",
+    "null",
+    "error"
+  ],
+  "notes": "nulls that are only known at runtime fail with a different message than literal nulls (mergewith-both-null-error)"
+}

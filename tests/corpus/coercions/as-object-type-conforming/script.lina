@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+type Address = { street: String, city: String }
+---
+{
+  extra: {
+    street: "1 Main St",
+    city: "Graz",
+    floor: 2
+  } as Address,
+  repeated: { a: 1, a: 2 } as { a*: Number },
+  items: { tags: [1, "x"] } as { tags: Array<String> },
+  dictionary: { a: 1, b: 2 } as Dictionary<Number>
+}

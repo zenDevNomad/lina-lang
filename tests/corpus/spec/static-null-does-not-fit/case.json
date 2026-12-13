@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.assignability",
+  "claim": "`Null` fits only types that accept `null` (`Null`, a union with `Null`, `Any`, a type variable). A type with a `Null` member therefore does not fit a parameter that does not take `Null`, even when its other members do."
+}

@@ -1,0 +1,5 @@
+---
+sumBy(
+  payload filter ((item) -> item.active),
+  (item) -> item.meta.score
+)

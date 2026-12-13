@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match ({ amount: 1200, currency: "EUR" }) {
+  o if o.amount > 1000 -> "review " ++ o.currency,
+  _ -> "auto"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "errors.kinds",
+  "claim": "`LR001` | type | yes … `LR002` | coercion | yes | yes … `LR003` | arithmetic | yes … `LR004` | unresolved reference | yes … `LR005` | missing value | yes … `LR006` | user (`fail`, `failIf`) | yes"
+}

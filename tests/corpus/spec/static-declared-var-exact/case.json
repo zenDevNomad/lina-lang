@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.declared",
+  "claim": "A `var` with a declared type and a function with a declared result type are checked in exact mode: a value that cannot have the declared type is `LC017` (\"expected `String` for the variable, got `1`\")."
+}

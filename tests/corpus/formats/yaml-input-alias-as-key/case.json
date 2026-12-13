@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "yaml",
+    "alias",
+    "anchor"
+  ],
+  "notes": "An alias that names a scalar can be a mapping key; the key is the scalar's text."
+}

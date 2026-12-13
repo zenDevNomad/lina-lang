@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.binary.mapping",
+  "claim": "Every other value, a Number included, is an error (\"cannot convert Number `300` to Binary\")."
+}

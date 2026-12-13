@@ -1,0 +1,5 @@
+@AnnotationTarget(targets = ["Parameter"])
+annotation Unit(name: String)
+var double = (@Unit(name = "cm") length) -> length * 2
+---
+double(4)

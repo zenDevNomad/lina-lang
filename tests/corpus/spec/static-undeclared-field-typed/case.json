@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.gating.lina",
+  "claim": "The warning for a field not declared on an open object type ([3.4.7](#static.check.selectors)) stays a warning in typed code; strict mode makes it an error."
+}

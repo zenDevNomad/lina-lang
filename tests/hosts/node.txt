@@ -1,0 +1,3 @@
+# Known differences of the Node binding (bindings/node) from the CLI's corpus results.
+# One `<case id> <reason>` per line; `cargo run -p xtask -- hosts --host node`.
+spec/static-host-outputs-left the binding returns `application/java` output as a native value, where `lina run` fails with LR007 (docs/hosts.md, Native values)

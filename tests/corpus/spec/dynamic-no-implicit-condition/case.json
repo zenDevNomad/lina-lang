@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "`if`, `&&`, `\\|\\|`, `!`, filter selectors `[?( )]` and criteria results (`filter`, `every`, `some`, …) | a Boolean | `if (\"true\") 1 else 2`, `!\"FALSE\"`, `\"TRUE\" && true`, `[1] filter (x) -> \"true\"`"
+}

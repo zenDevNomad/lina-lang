@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "timezone",
+    "dates"
+  ],
+  "notes": "Text of a date-time or a time with an offset gives its offset as a zone."
+}

@@ -1,0 +1,8 @@
+{
+  t: true,
+  f: false,
+  n: null,
+  s: String,
+  num: Number,
+  b: Boolean
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

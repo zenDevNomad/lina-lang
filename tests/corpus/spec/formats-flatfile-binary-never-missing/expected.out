@@ -1,0 +1,11 @@
+[
+  {
+    "HITS": 0,
+    "MISSES": 7,
+    "LABEL": "OK"
+  },
+  {
+    "HITS": -2,
+    "MISSES": 0
+  }
+]

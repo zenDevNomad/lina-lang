@@ -1,0 +1,10 @@
+command: eval
+module: merge_with_eval.lina
+payload:
+  file: merge_with_eval.payload.json
+expect:
+  json: merge_with_eval.expected.json
+tags:
+- objects
+covers:
+- objects

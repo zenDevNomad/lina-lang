@@ -1,0 +1,27 @@
+{
+  "page": 3,
+  "size": 4,
+  "total": 10,
+  "pages": 3,
+  "data": [
+    {
+      "code": "VIE",
+      "name": "Vienna"
+    },
+    {
+      "code": "ZRH",
+      "name": "Zurich"
+    }
+  ],
+  "navigation": {
+    "previousPage": 2,
+    "isLast": true
+  },
+  "beyondEnd": [],
+  "firstPageNames": [
+    "Athens",
+    "Berlin",
+    "Dublin",
+    "Helsinki"
+  ]
+}

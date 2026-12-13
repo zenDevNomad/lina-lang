@@ -1,0 +1,9 @@
+{
+  "id": "Number",
+  "name": "String",
+  "open": "Boolean",
+  "beds": "Array",
+  "head": "Object",
+  "closed": "Null",
+  "rate": "Number"
+}

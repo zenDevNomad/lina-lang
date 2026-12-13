@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+input payload application/flatfile schemaPath="counts.cpy", recordParsing="noTerminator", encoding="IBM037"
+---
+payload

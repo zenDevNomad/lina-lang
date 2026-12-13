@@ -1,0 +1,2 @@
+LR001
+the `namespace` of a path element must be a Namespace or null, got String `"urn:retail:v2"`

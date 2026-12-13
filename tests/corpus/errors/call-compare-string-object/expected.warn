@@ -1,0 +1,1 @@
+LC017 `>` cannot compare `"abc"` with `{|a: 1|}`: they have different types

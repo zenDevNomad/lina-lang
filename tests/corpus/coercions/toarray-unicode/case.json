@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toArray",
+    "unicode",
+    "edge"
+  ],
+  "notes": "The string is split into characters, so a supplementary character stays one item."
+}

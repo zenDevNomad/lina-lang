@@ -1,0 +1,32 @@
+{
+  "ordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "1",
+        "actual": "2",
+        "path": "(root).k"
+      },
+      {
+        "expected": "2",
+        "actual": "1",
+        "path": "(root).k"
+      }
+    ]
+  },
+  "unordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "1",
+        "actual": "2",
+        "path": "(root).k"
+      },
+      {
+        "expected": "2",
+        "actual": "1",
+        "path": "(root).k"
+      }
+    ]
+  }
+}

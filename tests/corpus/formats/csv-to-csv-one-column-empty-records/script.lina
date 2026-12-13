@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json indent=false
+---
+do {
+  var rows = [
+    { email: "a@x" },
+    { email: null },
+    { email: "" },
+    { email: " " },
+    { email: "d@x" }
+  ]
+  var text = write(rows, "application/csv")
+  ---
+  { text: text, back: read(text, "application/csv") }
+}

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<invoice>
+  <line sku="A" qty="2">10.00</line>
+  <line sku="B" qty="1">4.50</line>
+</invoice>

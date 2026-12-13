@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+var key = keysOf({ sku: 1 })[0]
+---
+{
+  equals: key == "sku",
+  reversed: "sku" == key,
+  other: key == "qty",
+  contains: keysOf({ sku: 1, qty: 2 }) contains "qty",
+  indexOf: keysOf({ sku: 1, qty: 2 }) indexOf "qty"
+}

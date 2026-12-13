@@ -1,0 +1,5 @@
+{
+  space: |2024-03-07T10:20:30+01:00| as DateTime {format: "yyyy-MM-dd HH:mm:ss Z"},
+  colon: |2024-03-07T10:20:00+01:00| as DateTime {format: "dd/MM/yyyy HH:mm xxx"},
+  ampm: |2024-03-07T22:20:00-05:00| as DateTime {format: "MMM d, yyyy hh:mm a Z"}
+}

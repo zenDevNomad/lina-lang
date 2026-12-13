@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.mapLeafValues({"unit price": 1, "a-b": [2], ok: {"x\"y": 3}, "1st": 4}, (v, p) -> Tree.asExpressionString(p))

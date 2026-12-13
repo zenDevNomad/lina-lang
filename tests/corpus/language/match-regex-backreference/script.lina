@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+["abab", "abcd", "xyxy"]
+  map ((s) -> match (s) {
+    m matches /(\w\w)\1/ -> { repeated: m[(1)] },
+    _ -> { plain: s }
+  })

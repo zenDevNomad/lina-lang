@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "fail"
+  ],
+  "notes": "fail in an untaken branch is never evaluated."
+}

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+{
+  missingMiddle: Values.update({ a: { b: 1 } }, ["a", "x", "c"]) with ((it, index) -> 5),
+  missingIndex: Values.update({ a: [1] }, ["a", 3]) with ((it, index) -> 5)
+}

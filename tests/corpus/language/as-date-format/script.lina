@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  dmy: "05/03/2024" as Date { format: "dd/MM/yyyy" },
+  iso: "2024-03-05" as Date,
+  dt: "2024-03-05T08:15:00+01:00" as DateTime,
+  lt: "08:15" as LocalTime { format: "HH:mm" }
+}

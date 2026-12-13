@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.similar",
+  "claim": "A Regex equals only itself: `/a+/ == /a+/` is `false`, and a variable holding a Regex equals itself"
+}

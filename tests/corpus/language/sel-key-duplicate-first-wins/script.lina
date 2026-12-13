@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+---
+{
+  first: {
+    sku: "A1",
+    sku: "B2",
+    qty: 3
+  }.sku,
+  all: {
+    sku: "A1",
+    sku: "B2",
+    qty: 3
+  }.*sku
+}

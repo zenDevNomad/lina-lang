@@ -1,0 +1,29 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+var codeTable = lookup reduce ((row, acc = {}) -> acc ++ { (row.code): row.label })
+var parseCodes = (raw) -> raw ?? "" splitBy ","
+  map trim($)
+  filter !isEmpty($)
+var allergyEntry = (code: String) -> { code: code, label: codeTable[(code)] ?? "unmapped" }
+var unmapped = payload.patients
+  flatMap parseCodes($.allergies)
+  filter codeTable[($)] == null
+---
+((payload update {
+  pats at .patients -> pats
+    map ((pt) -> pt update {
+      a at .allergies -> parseCodes(a)
+        map allergyEntry($),
+      .mrn -> "MRN-" ++ Strings.leftPad(pt.mrn as String, 8, "0"),
+      .ward! -> pt.ward ?? "ADMISSIONS"
+    }),
+  .source -> "HIS-EXPORT/enriched"
+})) ++ {
+  quality: {
+    unmappedCodes: unmapped
+      distinctBy $,
+    patientsWithoutAllergies: ((payload.patients
+      filter isEmpty(parseCodes($.allergies)))).name
+  }
+}

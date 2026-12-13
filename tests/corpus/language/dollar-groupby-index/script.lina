@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+[
+  "a",
+  "b",
+  "c",
+  "d",
+  "e"
+]
+  groupBy $$ % 2

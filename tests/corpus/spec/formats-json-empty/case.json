@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.reader",
+  "claim": "An empty input is an error (\"unexpected end of the input, expected a value\")."
+}

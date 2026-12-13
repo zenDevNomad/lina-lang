@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.propagate",
+  "claim": "`n.x`, `n.x.y`, `n[0]`, `n.*x`, `n..x`, `n[?(…)]`, `n[0 to 1]`, `n.@x`, `n.^x` are `null`."
+}

@@ -1,0 +1,14 @@
+{
+  "items": [
+    "http://example.com/invoice",
+    "http://example.com/invoice"
+  ],
+  "values": {
+    "line": "http://example.com/invoice",
+    "line": "http://example.com/invoice",
+    "note": null
+  },
+  "single": "http://example.com/invoice",
+  "several": null,
+  "descendants": null
+}

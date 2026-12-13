@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"Køb: 3 æbler, 5 pærer" scan /(\d) (\p{L}+)/

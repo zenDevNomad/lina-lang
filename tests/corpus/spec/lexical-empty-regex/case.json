@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.comments",
+  "claim": "`//` always starts a comment, so the empty regex cannot be written."
+}

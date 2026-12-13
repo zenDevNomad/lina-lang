@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.keywords",
+  "claim": "Where an expression starts, `map`, `flatMap`, `filter`, `groupBy` and `orderBy` followed by `(` call the function of that name: `map(xs, (x) -> x + 1)` is `xs map (x) -> x + 1`."
+}

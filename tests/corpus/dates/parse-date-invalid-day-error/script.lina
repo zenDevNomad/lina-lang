@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+"31.04.2024" as Date { format: "dd.MM.yyyy" }

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.limits",
+  "claim": "A number of more than 100,000 significant digits, or beyond the other bounds of [4.6.3](dynamic.md#dyn.numbers.overflow), is an `LR007` error when the JSON, YAML or Lina reader reads it"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.lina",
+  "claim": "`input name: T` declares an input's type, which a host checks the input against before running (`LI006`)"
+}

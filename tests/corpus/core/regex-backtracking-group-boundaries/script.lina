@@ -1,0 +1,5 @@
+[
+  "xx" contains /(?=x|(x))\1x/,
+  "aBC" contains /(?=a)(a(?i)b)c/,
+  "aBc" contains /(?=a)(a(?i)b)c/
+]

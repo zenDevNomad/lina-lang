@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`update` is read this way only when `{` and a case (`.`, `[`, `name at`, `(`) follow, so `update(x, y)` and `x update y` still call a function named `update`."
+}

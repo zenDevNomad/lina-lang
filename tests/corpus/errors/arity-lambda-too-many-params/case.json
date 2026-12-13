@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "error",
+    "arity",
+    "lambda"
+  ],
+  "notes": "map checks that its function can take the item and the index before it calls it, so the error names the call, as the checker's LC017 does."
+}

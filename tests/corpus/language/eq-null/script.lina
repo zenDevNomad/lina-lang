@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  nulls: null == null,
+  emptyStr: null == "",
+  zero: null == 0,
+  notFalse: null != false,
+  emptyArr: null == [],
+  missing: payload.nope == null
+}

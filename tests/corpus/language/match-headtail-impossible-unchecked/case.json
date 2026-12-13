@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "checker",
+    "array"
+  ],
+  "notes": "The body of a `[head ~ tail]` case on a value that cannot be an array is not checked."
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+reduce(payload filter ((item) -> item > 1), (item, acc) -> acc + item)

@@ -1,0 +1,5 @@
+%lina 0.1
+output multipart/form-data boundary="u8"
+import Multipart from "lina::module::Multipart"
+---
+Multipart.form([Multipart.field("city", "Kraków – Łódź", "text/plain")])

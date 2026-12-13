@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+type Consignment = {
+  ref: String,
+  note?: String,
+  label*: String,
+  weight: Number
+}
+import Types from "lina::core::Types"
+---
+Types.objectFields(Consignment)
+  map {
+    name: $.key.name.localName,
+    required: $.required,
+    repeated: $.repeated,
+    value: Types.nameOf($.value)
+  }

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "replace",
+    "with",
+    "null",
+    "error"
+  ],
+  "notes": "The replacement is checked also for a null text, which gives null otherwise."
+}

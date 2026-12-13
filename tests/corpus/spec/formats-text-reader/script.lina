@@ -1,0 +1,1 @@
+read(lina::core::Binaries::fromHex("616263FF"), "text/plain")

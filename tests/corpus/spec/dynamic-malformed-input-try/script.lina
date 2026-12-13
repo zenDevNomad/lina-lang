@@ -1,0 +1,3 @@
+import try from lina::Runtime
+---
+try(() -> vars.a).error.kind

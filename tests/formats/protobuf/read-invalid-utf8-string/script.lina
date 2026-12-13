@@ -1,0 +1,5 @@
+%lina 0.1
+input payload application/protobuf descriptorUrl="resources/shop.desc", messageType="shop.Order"
+output application/json
+---
+payload

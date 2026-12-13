@@ -1,0 +1,10 @@
+command: eval
+module: join_by_null_eval.lina
+payload:
+  file: join_by_null_eval.payload.json
+expect:
+  json: join_by_null_eval.expected.json
+tags:
+- strings
+covers:
+- strings

@@ -1,0 +1,16 @@
+[
+  {
+    key: "stop",
+    value: "Hub",
+    attributes: {
+      seq: "1"
+    }
+  },
+  {
+    key: "stop",
+    value: "Store",
+    attributes: {
+      seq: "2"
+    }
+  }
+]

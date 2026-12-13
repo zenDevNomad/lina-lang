@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "object",
+    "attribute"
+  ],
+  "notes": "Attributes are dropped when writing JSON."
+}

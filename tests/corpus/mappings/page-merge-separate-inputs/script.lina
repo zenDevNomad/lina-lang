@@ -1,0 +1,24 @@
+%lina 0.1
+output application/json
+var pages = [page1, page2, page3]
+var allItems = flatten(pages
+  map $.results)
+var unique = allItems
+  distinctBy $.sku
+---
+{
+  source: "catalog-sync",
+  pagesFetched: sizeOf(pages),
+  reportedTotal: page1.meta.total,
+  receivedRaw: sizeOf(allItems),
+  receivedUnique: sizeOf(unique),
+  complete: sizeOf(unique) == page1.meta.total,
+  products: unique
+    orderBy $.sku
+    map ((p) -> {
+      sku: p.sku,
+      title: p.title,
+      priceCents: (p.price * 100) as Number,
+      inStock: (p.stock ?? 0) > 0
+    })
+}

@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+[1, 2, 3, 4] match {
+  case [a ~ [b ~ rest]] -> { a: a, b: b, rest: rest }
+  else -> "short"
+}

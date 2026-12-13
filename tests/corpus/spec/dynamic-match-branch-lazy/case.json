@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "**`if`/`else`, `match` and its guards** evaluate only the taken branch."
+}

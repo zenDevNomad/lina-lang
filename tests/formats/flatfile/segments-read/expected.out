@@ -1,0 +1,30 @@
+[
+  {
+    "HDR": {
+      "batch": 7,
+      "source": "ERP"
+    }
+  },
+  {
+    "ITM": {
+      "sku": "ABC123",
+      "qty": 5
+    }
+  },
+  {
+    "NTE": {
+      "text": "fragile"
+    }
+  },
+  {
+    "ITM": {
+      "sku": "XYZ999",
+      "qty": -2
+    }
+  },
+  {
+    "TRL": {
+      "count": 2
+    }
+  }
+]

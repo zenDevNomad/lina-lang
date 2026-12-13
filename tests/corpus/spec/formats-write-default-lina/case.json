@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.outputs",
+  "claim": "The `write` function takes the MIME type as its second argument (default `application/lina`, so `write({a: 1})` is `\"{\\n  a: 1\\n}\"`) and writer properties as an optional third argument, an object."
+}

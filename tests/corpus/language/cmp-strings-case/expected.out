@@ -1,0 +1,8 @@
+{
+  "alpha": true,
+  "upperFirst": true,
+  "prefix": true,
+  "empty": true,
+  "numericText": true,
+  "same": true
+}

@@ -1,0 +1,9 @@
+{
+  "invoiceNo": "RE-2026-01877",
+  "currency": "CHF",
+  "lines": [
+    {"pos": 1, "item": "Consulting hours", "qty": 7.5, "unitPrice": 165, "vat": 8.1},
+    {"pos": 2, "item": "Travel flat rate", "qty": 1, "unitPrice": 120, "vat": 8.1, "discountPct": 50},
+    {"pos": 3, "item": "Training manual", "qty": 3, "unitPrice": 42.35, "vat": 2.6, "discountPct": 12.5}
+  ]
+}

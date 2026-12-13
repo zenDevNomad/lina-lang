@@ -1,0 +1,5 @@
+{
+  "rootNs": "http://www.w3.org/2005/Atom",
+  "entryNs": "urn:rates",
+  "plain": "http://www.w3.org/2005/Atom"
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/xml
+---
+{
+  customer: {
+    "@id": payload.customer["@id"],
+    name: upper(payload.customer.name),
+    active: payload.customer.active,
+    region: payload.customer.region
+  }
+}

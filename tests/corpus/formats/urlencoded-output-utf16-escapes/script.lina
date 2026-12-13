@@ -1,0 +1,8 @@
+%lina 0.1
+output application/x-www-form-urlencoded encoding="UTF-16"
+---
+{
+  city: "Zürich",
+  note: "a b",
+  icon: "☕"
+}

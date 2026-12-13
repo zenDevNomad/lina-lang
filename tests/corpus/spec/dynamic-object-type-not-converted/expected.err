@@ -1,0 +1,2 @@
+LR002
+cannot convert Object `{city: 5}` to {city: String}

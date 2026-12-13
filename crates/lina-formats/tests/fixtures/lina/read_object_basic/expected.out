@@ -1,0 +1,11 @@
+{
+  "a": 1,
+  "quoted key": "x",
+  "b": [
+    true,
+    false,
+    null
+  ],
+  "c": {},
+  "d": []
+}

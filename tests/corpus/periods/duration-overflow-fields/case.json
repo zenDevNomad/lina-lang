@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "duration",
+    "Periods",
+    "edge"
+  ],
+  "notes": "Fields are summed, so a negative hour plus positive minutes nets out."
+}

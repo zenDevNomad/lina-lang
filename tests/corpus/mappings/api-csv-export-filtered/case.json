@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "rest-facade",
+    "csv",
+    "filter",
+    "params",
+    "orderBy",
+    "format-number"
+  ],
+  "params": {
+    "minBalance": "100",
+    "separator": ";"
+  }
+}

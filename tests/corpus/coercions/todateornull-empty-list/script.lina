@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{ noFormatters: Coercions.toDateOrNull("2024-07-01", []), emptyString: Coercions.toDateOrNull("", [{}]) }

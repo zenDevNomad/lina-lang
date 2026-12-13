@@ -1,0 +1,32 @@
+%lina 0.1
+output application/json
+var rates = fxRates.rates
+var rateFor = (ccy: String) -> if (ccy == fxRates.base)
+  1
+else
+  rates[(ccy)]
+var toEur = (amount: Number, ccy: String) -> if (rateFor(ccy) == null)
+  null
+else
+  round(amount / rateFor(ccy) * 100) / 100
+---
+do {
+  var converted = payload
+    map ((inv) -> {
+      invoice: inv.number,
+      currency: inv.currency,
+      amount: inv.amount,
+      rate: rateFor(inv.currency),
+      amountEur: toEur(inv.amount, inv.currency),
+      (warning: "no rate for " ++ inv.currency) if rateFor(inv.currency) == null
+    })
+  ---
+  {
+    rateDate: fxRates.date,
+    invoices: converted,
+    totalEur: sum(converted.amountEur
+      filter $ != null) as String { format: "#,##0.00" },
+    unconverted: sizeOf(converted
+      filter $.amountEur == null)
+  }
+}

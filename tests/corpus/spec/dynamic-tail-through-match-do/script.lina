@@ -1,0 +1,10 @@
+var count = (n) -> match (n) {
+  0 -> "done",
+  _ -> do {
+    var m = n - 1
+    ---
+    count(m)
+  }
+}
+---
+count(50000)

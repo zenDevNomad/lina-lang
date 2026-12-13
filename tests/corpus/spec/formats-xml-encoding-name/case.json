@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "Malformed input in the chosen encoding is an error, and so is an encoding name that is not a letter followed by letters, digits, `.`, `_` and `-` (XML 1.0 §4.3.3)."
+}

@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "flatMap"
+  ],
+  "notes": "The function of flatMap must return an array, at run time as when the checker sees a literal."
+}

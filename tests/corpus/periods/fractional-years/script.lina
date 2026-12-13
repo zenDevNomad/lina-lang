@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+Periods.years(1.5)

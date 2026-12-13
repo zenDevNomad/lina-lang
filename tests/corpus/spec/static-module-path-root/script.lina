@@ -1,0 +1,3 @@
+import acme::text::Helpers
+---
+Helpers::shout("hi")

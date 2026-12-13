@@ -1,0 +1,2 @@
+LR001
+`every` cannot take Array `[1, 2]` and Function `(item, idx) -> …`

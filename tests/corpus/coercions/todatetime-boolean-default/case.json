@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "dates",
+    "default"
+  ],
+  "notes": "A Boolean is not text, so the call fails with a type mismatch."
+}

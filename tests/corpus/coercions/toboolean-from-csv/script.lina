@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+payload
+  map { id: $.id, active: Coercions.toBoolean($.active) }

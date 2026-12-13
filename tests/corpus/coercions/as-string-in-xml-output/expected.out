@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<invoice currency="EUR">
+  <net>1,500.00</net>
+  <vat>300.00</vat>
+  <issued>30.04.2024</issued>
+</invoice>

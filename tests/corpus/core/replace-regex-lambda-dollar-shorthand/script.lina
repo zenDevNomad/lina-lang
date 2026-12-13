@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"ab12cd34" replace /[a-z]+/ with ((it, index) -> upper(it[(0)]))

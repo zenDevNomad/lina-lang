@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "diff",
+    "error"
+  ],
+  "notes": "A misspelt option fails instead of comparing in order."
+}

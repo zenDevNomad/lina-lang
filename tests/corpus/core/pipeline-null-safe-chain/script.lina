@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  missing: payload.items
+    filter $.active
+    map $.id,
+  present: payload.list
+    filter $.active
+    map $.id
+}

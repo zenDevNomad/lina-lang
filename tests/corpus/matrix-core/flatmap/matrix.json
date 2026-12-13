@@ -1,0 +1,1777 @@
+{
+  "module": "lina::Core",
+  "function": "flatMap",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[]\n  flatMap ((x, y) -> x)\n",
+      "out": "[]"
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n[null, 1, \"x\"]\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `flatMap` must return `Array`, but returns `Null | 1 | \"x\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an Array from the function of `flatMap`, got null"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[[1], [2, 3]]\n  flatMap ((x, y) -> x)\n",
+      "out": "[\n  1,\n  2,\n  3\n]"
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[{ a: 1 }, { a: 2, b: \"x\" }]\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `flatMap` must return `Array`, but returns `{|a: 1|} | {|a: 2, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an Array from the function of `flatMap`, got Object `{a: 1}`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[\"b\", \"a\", \"c\"]\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `flatMap` must return `Array`, but returns `\"b\" | \"a\" | \"c\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an Array from the function of `flatMap`, got String `\"b\"`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\" as Binary\n  flatMap ((x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29|\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Date `|2024-02-29|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30Z|\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take DateTime `|2024-02-29T10:20:30Z|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-03-10T02:30:00.5-05:00|\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n1.5\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Number `1.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n|PT1H30M|\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Period `|PT1H30M|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nfalse\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Boolean `false` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nupper\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Function `(text:String) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x) -> x\n  flatMap ((x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x, y) -> x\n  flatMap ((x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n123456789012345678901234567890\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Number `123456789012345678901234567890` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n2\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Number `2` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"k\" as Key\n  flatMap ((x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30|\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30|\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take LocalTime `|10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n-3\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Number `-3` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n-2.5\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Number `-2.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n-0\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap ((x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Object `{a: 1, b: \"x\"}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n{}\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Object `{}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: { b: [1, null] }, c: null }\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Object `{a: {b: [1, null]}, c: null}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n|P1Y2M3D|\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Period `|P1Y2M3D|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nto(1, 3)\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `flatMap` must return `Array`, but returns `Number`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an Array from the function of `flatMap`, got Number `1`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n/a(b)?/\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Regex `/a(b)?/` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"abc\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"a😀b\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"a😀b\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"é\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"é\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"2024-02-29\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"2024-02-29\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"-1.5\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"-1.5\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"123\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"123\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"İı\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"İı\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"Straße\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"Straße\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"  a b  \"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"  a b  \"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"hello World\"\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take String `\"hello World\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30+01:00|\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Time `|10:20:30+01:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|-05:00|\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take TimeZone `|-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n0.000001\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Number `0.000001` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ntrue\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Boolean `true` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n0\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap []\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap [null, 1, \"x\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap [[1], [2, 3]]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap [3, 1, 2]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap [{ a: 1 }, { a: 2, b: \"x\" }]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap [\"b\", \"a\", \"c\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"abc\" as Binary\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap |2024-02-29|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap |2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap |2024-03-10T02:30:00.5-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap 1.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap |PT1H30M|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap false\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap upper\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Array<R>, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`upper` cannot take Number `3`"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap ((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `flatMap` must return `Array`, but returns `3 | 1 | 2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an Array from the function of `flatMap`, got Number `3`"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap 123456789012345678901234567890\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap 2\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"k\" as Key\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap |2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap |10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap -3\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap -2.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap -0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap null\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap { a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap {}\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap { a: { b: [1, null] }, c: null }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap |P1Y2M3D|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap to(1, 3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Array<R>, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Array `[3, 1, 2]` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap /a(b)?/\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"a😀b\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"é\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"2024-02-29\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"-1.5\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"123\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"İı\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"Straße\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"  a b  \"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap \"hello World\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap |10:20:30+01:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap |-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap 0.000001\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap true\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap 0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap null\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `flatMap` must return `Array`, but returns `3 | 1 | 2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an Array from the function of `flatMap`, got Number `3`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[]\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n[null, 1, \"x\"]\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[[1], [2, 3]]\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[{ a: 1 }, { a: 2, b: \"x\" }]\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[\"b\", \"a\", \"c\"]\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\" as Binary\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29|\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30Z|\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-03-10T02:30:00.5-05:00|\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n1.5\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n|PT1H30M|\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nfalse\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nupper\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x) -> x\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x, y) -> x\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n123456789012345678901234567890\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n2\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"k\" as Key\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30|\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30|\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n-3\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n-2.5\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n-0\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n{}\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: { b: [1, null] }, c: null }\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n|P1Y2M3D|\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nto(1, 3)\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n/a(b)?/\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"a😀b\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"é\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"2024-02-29\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"-1.5\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"123\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"İı\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"Straße\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"  a b  \"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"hello World\"\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30+01:00|\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|-05:00|\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n0.000001\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ntrue\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n0\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap []\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap [null, 1, \"x\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap [[1], [2, 3]]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap [3, 1, 2]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap [{ a: 1 }, { a: 2, b: \"x\" }]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap [\"b\", \"a\", \"c\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"abc\" as Binary\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap |2024-02-29|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap |2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap |2024-03-10T02:30:00.5-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap 1.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap |PT1H30M|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap false\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap upper\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap ((x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap 123456789012345678901234567890\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap 2\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"k\" as Key\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap |2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap |10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap -3\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap -2.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap -0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap { a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap {}\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap { a: { b: [1, null] }, c: null }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap |P1Y2M3D|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap to(1, 3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take null and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap /a(b)?/\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"a😀b\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"é\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"2024-02-29\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"-1.5\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"123\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"İı\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"Straße\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"  a b  \"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"hello World\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap |10:20:30+01:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap |-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap 0.000001\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap true\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap 0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nns0\n  flatMap ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\n[3, 1, 2]\n  flatMap ns0\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Array<R>, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take Array `[3, 1, 2]` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nns0\n  flatMap \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`flatMap` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nnull\n  flatMap ns0\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatMap` cannot take null and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+%lina 0.1
+// A use of a declared annotation names only its parameters.
+annotation Unit(name: String, scale: Number = 1)
+@Unit(nme = "cm")
+var length = 250
+---
+length

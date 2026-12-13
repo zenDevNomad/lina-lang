@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "mapObject",
+    "xml"
+  ],
+  "notes": "a key without a namespace yields an empty string namespace when cast, not null."
+}

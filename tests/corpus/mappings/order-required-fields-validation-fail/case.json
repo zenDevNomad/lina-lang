@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "order",
+    "error",
+    "validation",
+    "fail",
+    "Runtime",
+    "filter",
+    "joinBy"
+  ],
+  "notes": "a mapping that aborts with a custom message when mandatory fields are missing."
+}

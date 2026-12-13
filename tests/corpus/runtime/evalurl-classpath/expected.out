@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "result": {
+    "value": {
+      "orders": 3,
+      "total": 42
+    },
+    "logs": []
+  }
+}

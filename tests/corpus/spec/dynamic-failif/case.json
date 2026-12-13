@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.fail",
+  "claim": "`value failIf ((v) -> cond)` returns `value` when the condition is false and otherwise raises `LR006` with the message given as third argument, by default `\"the check failed\"`."
+}

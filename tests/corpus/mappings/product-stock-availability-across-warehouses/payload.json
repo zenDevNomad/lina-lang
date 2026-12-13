@@ -1,0 +1,12 @@
+{
+  "takenAt": "2026-10-19T05:00:00+02:00",
+  "safetyStock": {"FILTER-H13": 40, "BELT-V-A42": 10, "BEARING-6204": 100},
+  "stock": [
+    {"sku": "FILTER-H13", "wh": "GDANSK", "qty": 12},
+    {"sku": "FILTER-H13", "wh": "POZNAN", "qty": 19},
+    {"sku": "BELT-V-A42", "wh": "GDANSK", "qty": 30},
+    {"sku": "BEARING-6204", "wh": "POZNAN", "qty": 64},
+    {"sku": "BEARING-6204", "wh": "WROCLAW", "qty": 80},
+    {"sku": "BEARING-6204", "wh": "GDANSK", "qty": 0}
+  ]
+}

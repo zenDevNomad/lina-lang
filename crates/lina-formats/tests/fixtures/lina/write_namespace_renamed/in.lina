@@ -1,0 +1,1 @@
+{r: do { ns p urn:a --- {p#a: 1, b: do { ns p urn:b --- {c: 1} }} }}

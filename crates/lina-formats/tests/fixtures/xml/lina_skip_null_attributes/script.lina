@@ -1,0 +1,3 @@
+output application/xml skipNullOn="attributes"
+---
+payload

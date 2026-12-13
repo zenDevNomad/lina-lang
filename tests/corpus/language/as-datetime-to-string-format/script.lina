@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  short: |2024-03-05T08:15:30Z| as String { format: "yyyy-MM-dd HH:mm" },
+  us: |2024-12-25| as String { format: "MM/dd/yyyy" },
+  month: |2024-07-01| as String { format: "MMMM" }
+}

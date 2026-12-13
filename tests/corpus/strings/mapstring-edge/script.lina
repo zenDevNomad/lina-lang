@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.mapString("", (c, i) -> "x"),
+  nullInput: Strings.mapString(null, (c, i) -> "x"),
+  indexes: Strings.mapString("abcd", (c, i) -> i as String)
+}

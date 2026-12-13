@@ -1,0 +1,4 @@
+%lina 0.1
+output text/x-java-properties
+---
+{ db: { host: "h1" } }

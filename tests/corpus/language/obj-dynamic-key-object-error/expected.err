@@ -1,0 +1,2 @@
+LR001
+cannot use Object `{a: 1}` as a key: a key must be a String

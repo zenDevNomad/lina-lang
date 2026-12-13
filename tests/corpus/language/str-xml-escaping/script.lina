@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml
+---
+{ note: "a < b & c > d \"q\" 'apos'" }

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+match ({ region: "EU", tier: "gold" }) {
+  o if o.region == "EU" -> match (o.tier) {
+    "gold" -> 0.2,
+    "silver" -> 0.1,
+    _ -> 0
+  },
+  _ -> -1
+}

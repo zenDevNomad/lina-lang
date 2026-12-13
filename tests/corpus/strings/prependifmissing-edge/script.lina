@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  emptyText: Strings.prependIfMissing("", "+"),
+  emptyPrefix: Strings.prependIfMissing("abc", ""),
+  nullInput: Strings.prependIfMissing(null, "+"),
+  phone: Strings.prependIfMissing("4930123456", "+")
+}

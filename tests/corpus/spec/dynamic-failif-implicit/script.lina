@@ -1,0 +1,3 @@
+import failIf from lina::Runtime
+---
+5 failIf $ > 1

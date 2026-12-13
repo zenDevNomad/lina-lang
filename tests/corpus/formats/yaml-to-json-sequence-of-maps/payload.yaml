@@ -1,0 +1,6 @@
+routes:
+  - from: Hamburg
+    to: Rotterdam
+    stops: [Bremen, Groningen]
+  - from: Antwerp
+    to: Le Havre

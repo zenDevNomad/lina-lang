@@ -1,0 +1,8 @@
+%lina 0.1
+output application/protobuf descriptorUrl="resources/shop.desc" messageType="shop.Order"
+---
+{
+  id: 150,
+  customer: "A",
+  codes: [1, 2, 3]
+}

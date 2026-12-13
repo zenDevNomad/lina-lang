@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  alpha: "apple" < "banana",
+  upperFirst: "Zebra" < "apple",
+  prefix: "a" < "aa",
+  empty: "" < "a",
+  numericText: "10" < "9",
+  same: "abc" >= "abc"
+}

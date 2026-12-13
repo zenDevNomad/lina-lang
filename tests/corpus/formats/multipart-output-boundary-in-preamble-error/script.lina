@@ -1,0 +1,4 @@
+%lina 0.1
+output multipart/form-data boundary="B"
+---
+{ preamble: "intro\r\n--B", parts: { t: { content: "x" } } }

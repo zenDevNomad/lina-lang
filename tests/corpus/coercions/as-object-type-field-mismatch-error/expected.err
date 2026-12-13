@@ -1,0 +1,2 @@
+LR002
+cannot convert Object `{street: "1 Main St", city: 8010}` to {street: String, city: String}

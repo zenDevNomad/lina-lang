@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.readings
+  map ((r) -> {
+    sensor: r.sensor,
+    at: (r.ts as DateTime { unit: "milliseconds" }) as String { format: "yyyy-MM-dd HH:mm:ss.SSS" },
+    day: (r.ts as DateTime { unit: "milliseconds" }) as Date
+  })

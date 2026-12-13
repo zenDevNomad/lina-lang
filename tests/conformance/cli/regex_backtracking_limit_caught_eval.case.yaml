@@ -1,0 +1,9 @@
+command: eval
+module: regex_backtracking_limit_caught_eval.lina
+expect:
+  json: regex_backtracking_limit_caught_eval.expected.json
+tags:
+- regression
+- strings
+covers:
+- strings

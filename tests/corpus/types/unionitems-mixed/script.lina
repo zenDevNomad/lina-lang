@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+type Ref = String | Number | Null
+import Types from "lina::core::Types"
+---
+{
+  items: Types.unionItems(Ref),
+  names: Types.unionItems(Ref)
+    map Types.nameOf($),
+  checks: Types.unionItems(Ref)
+    map Types.isNullType($)
+}

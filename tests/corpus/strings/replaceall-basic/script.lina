@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  simple: Strings.replaceAll("2024/06/30", "/", "-"),
+  word: Strings.replaceAll("old plan, old rate", "old", "new"),
+  notFound: Strings.replaceAll("tariff", "x", "y"),
+  toEmpty: Strings.replaceAll("a b c", " ", ""),
+  overlap: Strings.replaceAll("aaaa", "aa", "b")
+}

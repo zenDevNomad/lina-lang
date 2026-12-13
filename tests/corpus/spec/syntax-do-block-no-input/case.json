@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`input`, `output`, `schema` and `export` MUST NOT appear in a block."
+}

@@ -1,0 +1,12 @@
+command: eval
+module: streaming_sum_eval.lina
+payload:
+  file: "../../fixtures/streaming_numbers.ndjson"
+expect:
+  json: streaming_sum_eval.expected.json
+tags:
+- numeric
+- streaming
+covers:
+- numeric
+- streaming

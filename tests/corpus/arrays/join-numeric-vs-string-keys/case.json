@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "join",
+    "coercion"
+  ],
+  "notes": "numeric keys are coerced to String, so 1 matches \"1\""
+}

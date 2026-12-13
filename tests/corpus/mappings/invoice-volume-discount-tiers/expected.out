@@ -1,0 +1,28 @@
+{
+  "customer": "Okonkwo Builders Ltd",
+  "lines": [
+    {
+      "sku": "CEMENT-25KG",
+      "qty": 240,
+      "tier": "SILVER",
+      "discountPct": 7,
+      "net": 1528.92
+    },
+    {
+      "sku": "REBAR-12MM-6M",
+      "qty": 35,
+      "tier": "NONE",
+      "discountPct": 0,
+      "net": 399
+    },
+    {
+      "sku": "SAND-BULK-T",
+      "qty": 520,
+      "tier": "GOLD",
+      "discountPct": 12,
+      "net": 892.32
+    }
+  ],
+  "bestTierReached": "GOLD",
+  "savings": 236.76
+}

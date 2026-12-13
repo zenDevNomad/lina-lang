@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ grouped: "1,234.50" as Number { format: "#,##0.00" }, plain: "0099" as Number { format: "0000" } }

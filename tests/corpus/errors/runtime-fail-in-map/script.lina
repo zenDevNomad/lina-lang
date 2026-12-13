@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import { fail } from "lina::Runtime"
+---
+payload
+  map ((p) -> if (p.qty > 0)
+    p
+  else
+    fail("Line " ++ p.sku ++ " has no quantity"))

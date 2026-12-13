@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.lina.writer",
+  "claim": "A Function has no literal form: writing one is an error (\"cannot write a Function as Lina: a function has no literal form\")."
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.playground/
+public/playground/lina.wasm
+.tmp/
+public/playground/THIRD-PARTY-LICENSES.html
+
+/test-results/
+/playwright-report/

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  numericText: "12" as Number | String,
+  text: "ab" as Number | String,
+  num: 12 as String | Number
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.overflow",
+  "claim": "and so does text of more than 100,000 significant digits, which is refused before it is parsed"
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{ items: [1, 2] } update {
+  .items[0] -> "first"
+}

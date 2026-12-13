@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "sizeOf",
+    "coercion"
+  ],
+  "notes": "A Number is not text: sizeOf rejects it."
+}

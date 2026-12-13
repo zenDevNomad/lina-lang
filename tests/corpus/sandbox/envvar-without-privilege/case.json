@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "envVar",
+    "privilege",
+    "sandbox",
+    "error"
+  ],
+  "notes": "Environment is not granted by default."
+}

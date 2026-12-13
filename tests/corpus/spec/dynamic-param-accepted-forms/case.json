@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "a value of the type; a Range for an Array; text (a String or a Key) for a String, a Key or a Regex; a String for a Binary, as its UTF-8 bytes; for a function type, a function that can be called with its parameters"
+}

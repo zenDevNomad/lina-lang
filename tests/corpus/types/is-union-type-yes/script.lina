@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Probe = String | Null
+import Types from "lina::core::Types"
+---
+Types.isUnionType(Probe)

@@ -1,0 +1,3 @@
+type Euro = Number { format: "#.00" }
+---
+[(3 as Euro).^, ("3.00" as Number { format: "#.00" }).^, (3 as (Number { format: "#.00" })).^]

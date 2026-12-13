@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.writer",
+  "claim": "Null is an empty field; other scalars use their `as String` text (numbers canonically, temporal values in their `format` metadata), and a Binary its Base64 text (hexadecimal with `base: \"16\"`), as in JSON."
+}

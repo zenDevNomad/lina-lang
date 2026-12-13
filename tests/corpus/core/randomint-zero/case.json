@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "randomInt",
+    "edge"
+  ],
+  "notes": "no integer lies from 0 below a bound of zero, so it fails."
+}

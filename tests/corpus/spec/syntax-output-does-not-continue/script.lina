@@ -1,0 +1,4 @@
+output application/json
+  indent=false
+---
+1

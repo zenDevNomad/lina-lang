@@ -1,0 +1,12 @@
+command: eval
+module: hybrid_streaming_eval.lina
+payload:
+  file: "../../fixtures/streaming_customers.ndjson"
+expect:
+  json: hybrid_streaming_eval.expected.json
+tags:
+- streaming
+- transforms
+covers:
+- streaming
+- transforms

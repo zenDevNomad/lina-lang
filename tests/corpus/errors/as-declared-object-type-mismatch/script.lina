@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Order = { id: Number }
+---
+"ORD-1" as Order

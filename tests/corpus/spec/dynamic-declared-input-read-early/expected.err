@@ -1,0 +1,2 @@
+LI006
+the input `payload` failed input validation: at `.a`: expected Number, got "x"

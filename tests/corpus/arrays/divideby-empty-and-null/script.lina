@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{ empty: Arrays.divideBy([], 3), nullInput: Arrays.divideBy(null, 3) }

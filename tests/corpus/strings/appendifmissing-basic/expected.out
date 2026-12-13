@@ -1,0 +1,7 @@
+{
+  "added": "https://api.example/v1/",
+  "present": "https://api.example/v1/",
+  "multi": "report.csv",
+  "partial": "report.cs.csv",
+  "caseSensitive": "REPORT.CSV.csv"
+}

@@ -1,0 +1,23 @@
+%lina 0.1
+output application/json
+var obs = payload.entry.resource
+  filter $.resourceType == "Observation" && $.status == "final"
+var byCode = obs
+  groupBy $.code.coding[(0)].code
+---
+{
+  patient: obs[(0)].subject.reference,
+  latest: byCode pluck ((list, code) -> do {
+    var newest = list maxBy $.effectiveDateTime as DateTime
+    ---
+    {
+      code: code as String,
+      display: newest.code.coding[(0)].display,
+      value: newest.valueQuantity.value,
+      unit: newest.valueQuantity.unit,
+      at: newest.effectiveDateTime as DateTime >> "Z",
+      samples: sizeOf(list)
+    }
+  })
+    orderBy $.code
+}

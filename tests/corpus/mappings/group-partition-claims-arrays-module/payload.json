@@ -1,0 +1,10 @@
+{
+  "autoApproveLimit": 250,
+  "claims": [
+    {"claimId": "CLM-55801", "provider": "Praxis Dr. Hagen", "amount": 84.3, "icd10": "J06.9", "country": "DE"},
+    {"claimId": "CLM-55802", "provider": "Klinikum Weserbergland", "amount": 1620.0, "icd10": "S82.6", "country": "DE"},
+    {"claimId": "CLM-55803", "provider": "Apotheke am Markt", "amount": 23.95, "icd10": "", "country": "DE"},
+    {"claimId": "CLM-55804", "provider": "Hospital da Luz", "amount": 410.0, "icd10": "K35.8", "country": "PT"},
+    {"claimId": "CLM-55805", "provider": "Physio Lindner", "amount": 249.99, "icd10": "M54.5", "country": "DE"}
+  ]
+}

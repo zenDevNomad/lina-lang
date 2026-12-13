@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.lines(""),
+  justNewline: Strings.lines("\n"),
+  leading: Strings.lines("\nx"),
+  spaces: Strings.lines("  \n  ")
+}

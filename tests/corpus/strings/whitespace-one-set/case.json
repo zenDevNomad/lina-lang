@@ -1,0 +1,4 @@
+{
+  "tags": ["trim", "isBlank", "isWhitespace", "words", "whitespace", "unicode"],
+  "notes": "trim, isBlank and words use the whitespace of isWhitespace: Unicode spaces and U+001C..U+001F count, controls such as U+0001, the no-break spaces and U+0085 do not."
+}

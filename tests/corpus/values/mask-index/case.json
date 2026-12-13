@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "mask",
+    "overload"
+  ],
+  "notes": "A numeric mask applies to that index in every nested array as well."
+}

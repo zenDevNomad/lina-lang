@@ -1,0 +1,7 @@
+{
+  seconds: 1704067200,
+  millis: 1704067200000 as Number {unit: "milliseconds"},
+  dropMillis: 1704067200,
+  offsetMillis: 1704063600999 as Number {unit: "milliseconds"},
+  beforeEpoch: -1
+}

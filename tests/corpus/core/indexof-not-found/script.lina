@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  first: [1, 2] indexOf 3,
+  last: [1, 2] lastIndexOf 3,
+  emptyArr: [] indexOf 1
+}

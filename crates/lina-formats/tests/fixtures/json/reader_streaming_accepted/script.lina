@@ -1,0 +1,4 @@
+input payload application/json streaming=true
+output application/json
+---
+payload

@@ -1,0 +1,14 @@
+%lina 0.1
+output application/lina
+type Category = { name: String, sub?: Array<Category> }
+type Subs = Array<Category>
+import Types from "lina::core::Types"
+---
+{
+  fieldTypes: Types.objectFields(Category)
+    map Types.isReferenceType($.value),
+  item: Types.arrayItem(Subs) as String,
+  itemIsRef: Types.isReferenceType(Types.arrayItem(Subs)),
+  nestedIsRef: Types.isReferenceType(Types.arrayItem(Types.objectFields(Category)[(1)].value)),
+  plain: Types.isReferenceType(String)
+}

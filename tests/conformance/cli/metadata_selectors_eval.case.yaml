@@ -1,0 +1,10 @@
+command: eval
+module: metadata_selectors_eval.lina
+payload:
+  file: metadata_selectors_eval.payload.json
+expect:
+  json: metadata_selectors_eval.expected.json
+tags:
+- selectors
+covers:
+- selectors

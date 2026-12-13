@@ -1,0 +1,29 @@
+%lina 0.1
+output application/json
+var taken = sum(payload.requests
+  filter $.state == "APPROVED"
+  map $.days)
+var leave = payload.employee.leave
+var pending = payload.requests
+  filter $.state == "PENDING"
+var yearEnd = |2026-12-31|
+var workingDaysLeft = (from_: Date) -> do {
+  var days = (yearEnd - from_) as Number { unit: "days" }
+  ---
+  floor(days * 5 / 7)
+}
+---
+{
+  employee: payload.employee update {
+    .leave.taken -> taken,
+    .leave.remaining -> leave.entitlement + (leave.carryOver ?? 0) - taken,
+    .leave.carryOver! -> 0,
+    lastChange at .audit.lastChange -> lastChange ++ { by: "leave-sync", reason: "approved requests" },
+    s at .status if taken >= 15 -> "REVIEW"
+  },
+  forecast: {
+    pendingDays: sum(pending.days),
+    remainingAfterPending: leave.entitlement + (leave.carryOver ?? 0) - taken - sum(pending.days),
+    workingDaysLeftFromLastRequest: workingDaysLeft(payload.requests[(-1)].from as Date)
+  }
+}

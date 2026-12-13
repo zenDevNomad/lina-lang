@@ -1,0 +1,23 @@
+[
+  "Null",
+  "Boolean",
+  "Number",
+  "String",
+  "Array",
+  "Object",
+  "Range",
+  "Date",
+  "Time",
+  "LocalTime",
+  "DateTime",
+  "LocalDateTime",
+  "TimeZone",
+  "Period",
+  "Binary",
+  "Regex",
+  "Key",
+  "Namespace",
+  "Uri",
+  "Type",
+  "Function"
+]

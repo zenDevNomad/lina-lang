@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { failIf } from "lina::Runtime"
+---
+failIf(payload.tracking, (t) -> isEmpty(t), "Tracking number is required")

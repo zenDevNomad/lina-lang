@@ -1,0 +1,10 @@
+%lina 0.1
+var vip = true
+var blocked = false
+---
+{
+  id: "C-9",
+  (discount: 0.15) if vip,
+  (reason: "fraud") if blocked,
+  name: "Kim"
+}

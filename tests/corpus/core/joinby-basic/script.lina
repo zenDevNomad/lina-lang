@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  comma: ["red", "green", "blue"] joinBy ", ",
+  none: ["a", "b"] joinBy "",
+  single: ["only"] joinBy "-",
+  empty: [] joinBy ","
+}

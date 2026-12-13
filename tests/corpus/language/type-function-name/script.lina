@@ -1,0 +1,11 @@
+output application/json indent=false
+type Handler = { run: Function }
+var f = (x) -> x
+---
+[
+  f is Function,
+  sizeOf is Function,
+  1 is Function,
+  { run: f } is Handler,
+  { run: 1 } is Handler
+]

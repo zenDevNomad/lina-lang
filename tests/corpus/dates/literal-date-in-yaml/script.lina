@@ -1,0 +1,8 @@
+%lina 0.1
+output application/yaml
+---
+{
+  checkIn: |2024-08-15|,
+  flight: |2024-08-15T06:40:00+02:00|,
+  layover: |PT2H15M|
+}

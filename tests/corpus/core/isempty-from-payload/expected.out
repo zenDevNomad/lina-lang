@@ -1,0 +1,7 @@
+{
+  "name": true,
+  "tags": true,
+  "address": true,
+  "notes": true,
+  "qty": false
+}

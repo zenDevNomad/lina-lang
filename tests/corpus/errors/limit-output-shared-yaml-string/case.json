@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "output",
+    "yaml"
+  ],
+  "notes": "the YAML writer builds its whole output as one string, so the string size limit bounds it",
+  "flags": [
+    "--max-string-size=1M"
+  ]
+}

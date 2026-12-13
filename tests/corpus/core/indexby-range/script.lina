@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import indexBy from lina::Prelude
+---
+indexBy(1 to 3, (n) -> "n$(n)")

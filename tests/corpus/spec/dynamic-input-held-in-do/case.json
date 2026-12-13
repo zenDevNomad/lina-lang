@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "(`var x = vars` in a `do` block"
+}

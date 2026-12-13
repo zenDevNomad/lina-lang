@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.collections",
+  "claim": "`{a: 1} -- [null]` fail"
+}

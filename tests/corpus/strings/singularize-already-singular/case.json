@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "singularize",
+    "edge"
+  ],
+  "notes": "singular words ending in s keep it (bus, glass)"
+}

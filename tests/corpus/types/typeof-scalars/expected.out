@@ -1,0 +1,7 @@
+{
+  "text": "String",
+  "count": "Number",
+  "price": "Number",
+  "express": "Boolean",
+  "missing": "Null"
+}

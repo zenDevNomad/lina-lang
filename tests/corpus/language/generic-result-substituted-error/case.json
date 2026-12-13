@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "generics",
+    "checker",
+    "error"
+  ],
+  "notes": "the result type T of a generic function is bound from the argument."
+}

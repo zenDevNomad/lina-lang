@@ -1,0 +1,2 @@
+LR001
+`mask` cannot take Object `{patient: {name: "J. Doe", dob: "1980-04-02"}, dob: "keep"}` and Array `["patient", "dob"]`

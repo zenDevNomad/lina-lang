@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.levels",
+  "claim": "A quoted level (`%lina \"0.1\"`) is accepted with a deprecation warning `LC022` that suggests the unquoted form."
+}

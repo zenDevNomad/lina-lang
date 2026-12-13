@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+type Status = "open" | "closed"
+---
+{
+  open: "open" is Status,
+  other: "pending" is Status,
+  upper: "OPEN" is Status,
+  num: 1 is Status
+}

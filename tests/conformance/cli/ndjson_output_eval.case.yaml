@@ -1,0 +1,12 @@
+command: eval
+module: ndjson_output_eval.lina
+payload:
+  file: ndjson_output_eval.payload.json
+expect:
+  text: ndjson_output_eval.expected.ndjson
+tags:
+- formats
+- streaming
+covers:
+- formats
+- streaming

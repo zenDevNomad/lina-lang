@@ -1,0 +1,24 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{
+  east: Dates.time({
+    hour: 10,
+    minutes: 5,
+    seconds: 3,
+    timeZone: |+09:00|
+  }),
+  west: Dates.time({
+    hour: 18,
+    minutes: 45,
+    seconds: 0,
+    timeZone: |-05:00|
+  }),
+  zulu: Dates.time({
+    hour: 0,
+    minutes: 0,
+    seconds: 0,
+    timeZone: |Z|
+  })
+}

@@ -1,0 +1,22 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{
+  a: Dates.localDateTime({
+    year: 2024,
+    month: 2,
+    day: 29,
+    hour: 10,
+    minutes: 5,
+    seconds: 3
+  }),
+  b: Dates.localDateTime({
+    year: 1970,
+    month: 1,
+    day: 1,
+    hour: 0,
+    minutes: 0,
+    seconds: 0
+  })
+}

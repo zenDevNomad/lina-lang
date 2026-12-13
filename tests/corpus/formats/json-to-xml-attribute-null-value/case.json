@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "json",
+    "xml",
+    "attributes",
+    "null"
+  ],
+  "notes": "a null attribute value is written as the text null."
+}

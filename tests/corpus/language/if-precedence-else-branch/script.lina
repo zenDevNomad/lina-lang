@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+---
+{
+  a: if (true)
+    1
+  else
+    2 + 10,
+  b: ((if (false)
+    1
+  else
+    2)) + 10,
+  c: if (false)
+    1
+  else
+    2 + 10
+}

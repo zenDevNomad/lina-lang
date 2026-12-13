@@ -1,0 +1,9 @@
+{
+  "str": true,
+  "space": false,
+  "arr": true,
+  "arrNull": false,
+  "obj": true,
+  "nul": true,
+  "full": false
+}

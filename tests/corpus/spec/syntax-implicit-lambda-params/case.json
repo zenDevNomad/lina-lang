@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`$`, `$$` and `$$$` in the right operand of a transform operator or an infix call are the parameters of an implicit lambda: `xs map $.name` is `xs map ($, $$) -> $.name`, `[1, 2] reduce ($$ + $)` adds the item `$` to the accumulator `$$`, and in `mapObject`, `filterObject` and `pluck` `$` is the value, `$$` the key and `$$$` the index."
+}

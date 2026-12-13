@@ -1,0 +1,5 @@
+%lina 0.1
+input payload: { id: Number }
+var shape: { id: String } = payload
+---
+shape

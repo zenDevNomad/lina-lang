@@ -1,0 +1,35 @@
+{
+  "requestId": "a7f3-11-xq",
+  "customer": "CU-2201876",
+  "asOf": "2026-10-18",
+  "accounts": [
+    {
+      "iban": "DE89370400440532013000",
+      "kind": "current",
+      "currency": "EUR",
+      "balance": -125.4,
+      "overdraftLimit": 1500,
+      "available": 1374.6
+    },
+    {
+      "iban": "DE02120300000000202051",
+      "kind": "savings",
+      "currency": "EUR",
+      "balance": 8200,
+      "overdraftLimit": 0,
+      "available": 8200
+    },
+    {
+      "iban": "CH9300762011623852957",
+      "kind": "current",
+      "currency": "CHF",
+      "balance": 310.05,
+      "overdraftLimit": 0,
+      "available": 310.05
+    }
+  ],
+  "totalByCurrency": {
+    "EUR": 8074.6,
+    "CHF": 310.05
+  }
+}

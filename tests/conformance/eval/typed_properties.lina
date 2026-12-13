@@ -1,0 +1,18 @@
+%lina 0.1
+// Java properties are text; a declared type reads them as its types.
+input payload: {
+  "server.port": Number,
+  "server.secure": Boolean,
+  "server.host": String,
+  "cache.ttl": Period,
+  "cache.size"?: Number | Null
+} format text/x-java-properties
+output application/json
+---
+{
+  nextPort: payload."server.port" + 1,
+  secure: payload."server.secure",
+  host: payload."server.host",
+  ttlHours: payload."cache.ttl".hours,
+  size: payload."cache.size"
+}

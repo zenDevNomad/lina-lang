@@ -1,0 +1,11 @@
+command: eval
+module: deep_merge.lina
+payload:
+  file: deep_merge.payload.json
+expect:
+  json: deep_merge.expected.json
+tags:
+- shaping
+- stdlib
+covers:
+- transforms

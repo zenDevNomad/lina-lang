@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "divideBy",
+    "edge"
+  ],
+  "notes": "A chunk size below one is rejected."
+}

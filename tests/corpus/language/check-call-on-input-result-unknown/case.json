@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "checker",
+    "input",
+    "timer"
+  ],
+  "notes": "A call with an argument read from an input has no known type, so its result is not checked where a function is expected."
+}

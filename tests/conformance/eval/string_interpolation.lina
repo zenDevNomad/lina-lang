@@ -1,0 +1,12 @@
+var n = 2
+---
+{
+  double: "Hi $(payload.name), $(sizeOf(payload.tags)) tags",
+  single: 'n=$n, next $(n + 1)',
+  name: "$n$n",
+  nested: "list: $(payload.tags joinBy ", ")",
+  escaped: "cost \$5, \$(not code)",
+  template: `${payload.name} and $(payload.price)`,
+  lambda: payload.tags map "$$=$",
+  keys: { "k$(n)": 1, "plain\$": 2 }
+}

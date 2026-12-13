@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+write({
+  a: null,
+  b: [null, 1],
+  c: { d: null },
+  e: "x"
+}, "application/json", { skipNullOn: "everywhere", indent: false })

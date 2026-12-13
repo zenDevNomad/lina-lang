@@ -1,0 +1,7 @@
+match (payload update { s at .status -> 1 }) {
+// <- keyword
+//             ^ keyword
+//                        ^ keyword
+  s matches /a/ -> s
+//  ^ keyword
+}

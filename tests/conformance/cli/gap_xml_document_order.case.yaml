@@ -1,0 +1,10 @@
+command: eval
+module: gap_xml_document_order.lina
+payload:
+  file: gap_xml_document_order.payload.xml
+expect:
+  text: gap_xml_document_order.expected.txt
+tags:
+- xml
+covers:
+- xml

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var fmt = (v, unit = "kg") -> v as String ++ " " ++ unit
+---
+[fmt(5), fmt(5, "lb")]

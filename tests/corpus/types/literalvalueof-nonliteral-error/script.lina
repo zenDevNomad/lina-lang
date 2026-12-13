@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Code = String
+import Types from "lina::core::Types"
+---
+Types.literalValueOf(Code)

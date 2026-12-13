@@ -1,0 +1,5 @@
+form: FIXEDWIDTH
+values:
+  - { name: id, type: Integer, length: 5 }
+  - { name: customer, length: 10 }
+  - { name: total, type: Decimal, length: 8, format: { implicit: 2 } }

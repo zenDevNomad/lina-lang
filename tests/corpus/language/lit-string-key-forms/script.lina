@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  plain: 1,
+  "quoted key": 2,
+  "single key": 3,
+  "with-dash": 4
+}

@@ -1,0 +1,10 @@
+{
+  "value": "bat",
+  "alreadySuffixed": "bat!",
+  "alreadyPrefixed": "#bat",
+  "alreadyWrapped": "'bat'",
+  "suffix": "!",
+  "prefix": "#",
+  "wrapper": "'",
+  "empty": null
+}

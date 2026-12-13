@@ -1,0 +1,9 @@
+output application/csv neutralizeFormulas=true
+---
+[
+  {
+    "=h": "=SUM(A1)",
+    n: -1,
+    s: "@x"
+  }
+]

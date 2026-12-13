@@ -1,0 +1,33 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{
+  withOffset: Dates.dateTime({
+    year: 2024,
+    month: 2,
+    day: 29,
+    hour: 10,
+    minutes: 5,
+    seconds: 3,
+    timeZone: |+03:00|
+  }),
+  utc: Dates.dateTime({
+    year: 2024,
+    month: 8,
+    day: 1,
+    hour: 0,
+    minutes: 0,
+    seconds: 0,
+    timeZone: |Z|
+  }),
+  fractional: Dates.dateTime({
+    year: 2024,
+    month: 8,
+    day: 1,
+    hour: 23,
+    minutes: 59,
+    seconds: 30.5,
+    timeZone: |-07:00|
+  })
+}

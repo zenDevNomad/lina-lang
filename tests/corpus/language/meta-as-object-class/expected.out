@@ -1,0 +1,3 @@
+{
+  name: "Iris"
+} as Object {class: "com.acme.Customer"}

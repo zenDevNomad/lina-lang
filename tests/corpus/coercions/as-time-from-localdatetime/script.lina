@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ t: |2024-02-29T10:20:30| as Time, s: (|2024-02-29T10:20:30| as Time) as String }

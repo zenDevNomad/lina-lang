@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "readUrl",
+    "memory",
+    "xml"
+  ],
+  "notes": "`readUrl` parses within the run's memory limit: entities that expand to 1 GB stop at it",
+  "flags": [
+    "--max-memory=64M"
+  ]
+}

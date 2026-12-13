@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "operator",
+    "logical",
+    "not",
+    "error"
+  ],
+  "notes": "Two adjacent bang prefixes do not parse; nesting needs parentheses."
+}

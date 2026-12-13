@@ -1,0 +1,224 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+import Tool from "../components/Tool.astro";
+import { library } from "../../scripts/library.mjs";
+import { withBase } from "../site.mjs";
+import formats from "../generated/formats.json";
+import "../styles/editor.css";
+import "../styles/playground.css";
+
+const examples = library();
+const categories = [...new Set(examples.map(e => e.category))];
+const shortcuts = [
+  ["Enter","Run the script"],["Space","Suggest names and functions"],["F","Find text in the current editor"],
+  ["S","Save this project on this device"],["Z","Undo the last change"],
+];
+---
+<Site app title="Playground" current="Playground" description="Write and run Lina with a payload, variables, attributes, and local files. Try an example or share your project with a link.">
+  <h1 class="sr-only">Lina playground</h1>
+  <div class="lab" id="lab" data-pane="script">
+    <div class="lab-bar">
+      <button id="examples" type="button" aria-haspopup="dialog">
+        <Icon name="books" weight="duotone" size={23}/>Examples<Icon name="caret-down" size={14} weight="bold"/>
+      </button>
+      <button id="projects" aria-haspopup="dialog" type="button" title="Save, open or create a project">
+        <span class="sr-only">Projects</span>
+        <Icon name="folder-open" size={20}/><span id="project-name">Untitled</span><Icon name="caret-down" size={14} weight="bold"/>
+      </button>
+      <div class="run-tools">
+        <Tool id="explain" label="Show explanation" icon="lightbulb" size={21} pressed={true}/>
+        <Tool id="wrap" label="Wrap lines" icon="text-align-left" size={20} pressed={true}/>
+        <button id="auto" type="button" role="switch" aria-checked="true" aria-label="Auto-run">
+          <span class="switch"></span><span>Auto-run</span>
+        </button>
+        <button type="button" class="action" id="share" aria-label="Share" aria-haspopup="dialog">
+          <Icon name="share-network" size={18}/><span>Share</span>
+        </button>
+        <button type="button" id="run" class="action" title="Run script (Ctrl or ⌘ + Enter)">
+          <Icon name="play" weight="fill" size={16}/> <span>Run</span><kbd class="run-key">⌘ ↵</kbd>
+        </button>
+      </div>
+    </div>
+
+    <div class="choose-pane" role="group" aria-label="Visible panel">
+      <button data-switch="inputs" aria-pressed="false"><Icon name="tray-arrow-down" size={18}/> Inputs</button>
+      <button data-switch="script" aria-pressed="true"><Icon name="code" size={18}/> Script</button>
+      <button data-switch="output" aria-pressed="false"><Icon name="tray-arrow-up" size={18}/> Output</button>
+    </div>
+
+    <div class="panels" id="panels">
+      <section class="pane" id="inputs" aria-label="Inputs">
+        <div class="pane-head">
+          <h2><Icon name="tray-arrow-down" weight="duotone" size={22}/> Inputs</h2>
+          <Tool id="upload-input" icon="upload-simple" label="Load input from a file"/>
+          <Tool id="add-input" icon="plus" label="Add named input"/>
+          <Tool id="focus-inputs" icon="corners-out" label="Expand inputs" pressed={false}/>
+        </div>
+        <div class="strip" id="input-tabs" role="group" aria-label="Inputs"></div>
+        <div class="editor" id="input-editor"></div>
+        <div class="pane-foot">
+          <button type="button" id="format" aria-haspopup="dialog" title="Change input format">
+            <span>JSON</span><Icon name="caret-down" size={13} weight="bold"/>
+          </button>
+          <span id="input-name">payload</span><span class="spacer"></span><span id="input-size"></span>
+          <Tool id="input-options" label="Input settings" icon="sliders-horizontal" size={16}/>
+        </div>
+      </section>
+
+      <div class="divider" role="separator" aria-label="Resize inputs" aria-orientation="vertical" aria-valuenow="31" tabindex="0" data-side="left"></div>
+
+      <section class="pane" id="script" aria-label="Script and files">
+        <div class="pane-head">
+          <h2><Icon name="code" weight="bold" size={22}/> Script</h2>
+          <Tool id="upload-file" icon="upload-simple" label="Import script or resource"/>
+          <Tool id="add-file" icon="file-plus" label="Add project file"/>
+          <Tool id="copy-script" icon="copy" label="Copy current file"/>
+          <Tool id="download-script" icon="download-simple" label="Download current file"/>
+          <Tool id="focus-script" icon="corners-out" label="Expand script" pressed={false}/>
+        </div>
+        <div class="strip" id="file-tabs" role="group" aria-label="Files"></div>
+        <div class="editor" id="script-editor"></div>
+        <div class="pane-foot">
+          <button type="button" id="file-options" title="File settings"><Icon name="folder" size={16}/>Files<Icon name="caret-down" size={13}/></button>
+          <span id="script-kind">Lina</span><span class="spacer"></span>
+          <span id="cursor"></span>
+        </div>
+      </section>
+
+      <div class="divider" role="separator" aria-label="Resize output" aria-orientation="vertical" aria-valuenow="30" tabindex="0" data-side="right"></div>
+
+      <section class="pane" id="output" aria-label="Output">
+        <div class="pane-head">
+          <h2><Icon name="tray-arrow-up" weight="duotone" size={22}/> Output</h2>
+          <Tool id="pin-output" icon="push-pin" label="Pin result for comparison" pressed={false} disabled/>
+          <Tool id="copy-output" icon="copy" label="Copy output" disabled/>
+          <Tool id="download-output" icon="download-simple" label="Download output" disabled/>
+          <Tool id="focus-output" icon="corners-out" label="Expand output" pressed={false}/>
+        </div>
+        <div class="strip" id="output-tabs" role="group" aria-label="Output views">
+          <button id="view-result" aria-pressed="true">Result</button>
+          <button id="view-changes" aria-pressed="false" hidden>Changes</button>
+          <button id="view-tree" aria-pressed="false" disabled>Tree</button>
+          <button id="view-console" aria-pressed="false">Console <span id="log-count"></span></button>
+        </div>
+        <div class="editor" id="result-editor"></div>
+        <div id="changes" role="region" aria-label="Changes from the pinned result" tabindex="0" hidden></div>
+        <div id="tree" tabindex="0" hidden></div>
+        <pre id="console" tabindex="0" hidden></pre>
+        <div class="issue" id="issue" hidden>
+          <strong id="issue-title"></strong>
+          <pre id="diagnostic" tabindex="0"></pre>
+          <button class="inline-link" id="jump" type="button"></button>
+          <a class="inline-link" href={withBase("/reference/error-codes/")} target="_blank" rel="noopener">Error codes <Icon name="arrow-up-right" size={15}/></a>
+        </div>
+        <div class="pane-foot">
+          <span id="output-format"></span><span id="output-size"></span><span class="spacer"></span>
+          <span id="status" role="status">Loading engine…</span>
+        </div>
+      </section>
+    </div>
+
+    <aside id="walkthrough" hidden aria-labelledby="sample-title">
+      <div class="guide-column">
+        <h2 id="sample-title"></h2>
+        <p id="sample-intro"></p>
+        <div class="guide-links">
+          <a id="sample-link" target="_blank" rel="noopener" class="inline-link">Read the guide <Icon name="arrow-up-right" size={15}/></a>
+          <button id="reset-sample" type="button"><Icon name="arrow-counter-clockwise" size={15}/> Reset</button>
+        </div>
+      </div>
+      <div class="guide-column">
+        <h3><Icon name="lightbulb" weight="duotone"/>How it works</h3><p id="sample-why"></p>
+      </div>
+      <div class="guide-column">
+        <h3><Icon name="pencil-simple" weight="duotone"/>Your turn</h3><p id="sample-try"></p>
+        <button class="inline-link" type="button" id="next-sample">Next example<Icon name="arrow-right" size={16}/></button>
+      </div>
+      <Tool id="hide-guide" label="Hide explanation" icon="x"/>
+    </aside>
+    <div class="lab-bottom">
+      <span class="local"><Icon name="cpu" size={16}/> Runs in your browser</span>
+      <a href={withBase("/playground/THIRD-PARTY-LICENSES.html")} target="_blank" rel="noopener">Engine licenses</a>
+      <span class="spacer"></span>
+      <button id="keys" type="button"><Icon name="keyboard" size={18}/>Shortcuts</button>
+      <a href={withBase("/tools/playground/")} target="_blank" rel="noopener">Playground guide <Icon name="arrow-up-right" size={14}/></a>
+    </div>
+  </div>
+  <input type="file" id="picker" hidden/>
+  <script type="application/json" id="example-data" set:html={JSON.stringify(examples).replaceAll("<","\\u003c")}/>
+  <dialog id="library" class="lab-dialog" aria-labelledby="example-heading">
+    <div class="dialog-top">
+      <h2 id="example-heading">Explore examples</h2>
+      <Tool id="close-library" label="Close examples" icon="x" class="close"/>
+    </div>
+    <label class="find"><Icon name="magnifying-glass" size={20}/><input id="query" type="search" aria-label="Find an example" placeholder="Search examples, functions or formats" autofocus/></label>
+    <div class="categories" role="group" aria-label="Example category">
+      {["All", ...categories].map(name=><button type="button" aria-pressed={name==="All"?"true":"false"}>{name}</button>)}
+    </div>
+    <div id="sample-list">
+      {examples.map((item, index)=>
+        <button data-id={item.id} type="button">
+          <span class="item-num">{String(index+1).padStart(2,"0")}</span>
+          <span><strong>{item.title}</strong>{item.intro}</span>
+          <Icon name="arrow-up-right" size={18}/>
+        </button>
+      )}
+      <p class="empty" hidden>No matching examples. Try another word or choose All.</p>
+    </div>
+  </dialog>
+  <dialog id="project-dialog" class="lab-dialog" aria-labelledby="project-heading">
+    <div class="dialog-top"><h2 id="project-heading">Your projects</h2><Tool id="close-projects" class="close" label="Close projects" icon="x"/></div>
+    <form id="save-form">
+      <label class="field">Project name<input type="text" id="save-name" required maxlength="72" autocomplete="off"/></label>
+      <button class="action primary" type="submit"><Icon name="floppy-disk" size={18}/> Save</button>
+    </form>
+    <p>Saved projects stay in this browser. Export a copy to keep it on disk.</p>
+    <div class="project-actions">
+      <button class="action" id="new" type="button"><Icon name="plus" size={17}/>New</button>
+      <button class="action" id="open" type="button"><Icon name="folder-open" size={17}/>Import</button>
+      <button class="action" id="export" type="button"><Icon name="download-simple" size={17}/>Export</button>
+    </div>
+    <div id="saved-items"></div>
+    <button class="inline-link" id="restore" type="button" hidden><Icon name="arrow-counter-clockwise"/>Restore previous workspace</button>
+  </dialog>
+  <dialog id="resource-dialog" class="lab-dialog" aria-labelledby="resource-heading">
+    <div class="dialog-top"><h2 id="resource-heading">Add an input</h2><Tool id="close-resource" class="close" icon="x" label="Cancel"/></div>
+    <form id="resource-form">
+      <label class="field" id="resource-label"><span>Name</span><input id="resource-name" required autocomplete="off" spellcheck="false" autofocus/></label>
+      <label class="field" id="format-field">Data format
+        <select id="format-list">
+          {formats.map(item=><option value={item.mimeType}>{item.name.toUpperCase()} · {item.mimeType}</option>)}
+          <option value="custom">Other media type</option>
+        </select>
+      </label>
+      <label class="field" id="custom-field" hidden>Media type<input id="custom-mime" type="text" maxlength="512" placeholder="application/json"/></label>
+      <label id="base64-field"><input type="checkbox" id="binary"/> Editor contains Base64 bytes</label>
+      <p id="resource-help"></p>
+      <div class="project-actions">
+        <button class="action" type="button" id="delete-resource">Remove</button>
+        <span class="spacer"></span><button class="action primary" type="submit" id="commit-resource">Add</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="share-dialog" class="lab-dialog" aria-labelledby="share-heading">
+    <div class="dialog-top"><h2 id="share-heading">Share a project</h2><Tool id="close-share" label="Close sharing" icon="x" class="close"/></div>
+    <p>The link contains your script, inputs and files. Anyone with the link can read them. Share only data you mean to send.</p>
+    <input id="link" aria-label="Project link" type="text" readonly/>
+    <p id="link-note"></p>
+    <div class="project-actions">
+      <button class="action" id="share-export" type="button">Export project</button>
+      <button class="action primary" id="copy-link" type="button"><Icon name="link" size={17}/>Copy link</button>
+    </div>
+  </dialog>
+  <dialog id="shortcuts" class="lab-dialog" aria-labelledby="shortcut-heading">
+    <div class="dialog-top"><h2 id="shortcut-heading">Keyboard shortcuts</h2><Tool id="close-keys" icon="x" label="Close shortcuts" class="close"/></div>
+    <dl>{shortcuts.map(([key, action])=><div><dt>{action}</dt><dd><kbd>{key==="Space" ? "Ctrl" : "Ctrl / ⌘"}</kbd> + <kbd>{key}</kbd></dd></div>)}
+      <div><dt>Move focus out of an editor</dt><dd><kbd>Esc</kbd> then <kbd>Tab</kbd></dd></div>
+    </dl>
+  </dialog>
+</Site>
+
+<script>
+  import "../client/playground";
+</script>

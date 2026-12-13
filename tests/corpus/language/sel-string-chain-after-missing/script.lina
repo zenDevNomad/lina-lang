@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  a: payload.x[(0)],
+  b: payload.x[1 to 2],
+  c: payload.x..y,
+  d: payload.x.*y,
+  e: payload.x.@y
+}

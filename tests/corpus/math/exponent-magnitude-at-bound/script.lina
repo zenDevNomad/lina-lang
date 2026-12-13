@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[(1E+99998 * 9) > 0, (1E+99999 + 1) > 0]

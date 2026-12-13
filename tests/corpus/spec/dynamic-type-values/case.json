@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.other",
+  "claim": "Type values (`String`, `typeOf(x)`, declared `type` names) compare equal to the builtin type they name and are written as their name: `typeOf(1) as String` is `\"Number\"`, and `\"kind:$(typeOf(1))\"` is `\"kind:Number\"`."
+}

@@ -1,0 +1,16 @@
+{
+  "tags": [
+    "mapping",
+    "group",
+    "aggregation",
+    "telco",
+    "xml",
+    "groupBy",
+    "datetime",
+    "pluck",
+    "sum",
+    "attributes",
+    "orderBy",
+    "maxBy"
+  ]
+}

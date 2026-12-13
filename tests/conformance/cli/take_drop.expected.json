@@ -1,0 +1,12 @@
+{
+  "prefix": "vip",
+  "suffix": "customer",
+  "firstTwo": [
+    "a",
+    "b"
+  ],
+  "afterFirst": [
+    "b",
+    "c"
+  ]
+}

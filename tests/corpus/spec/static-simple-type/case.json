@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.builtin",
+  "claim": "`SimpleType` | `String \\| Boolean \\| Number \\| DateTime \\| LocalDateTime \\| Date \\| LocalTime \\| Time \\| TimeZone \\| Period`"
+}

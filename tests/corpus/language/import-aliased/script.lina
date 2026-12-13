@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { camelize as cml } from "lina::core::Strings"
+---
+cml("ship_to_party")

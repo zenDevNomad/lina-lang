@@ -1,0 +1,5 @@
+{
+  root: Object,
+  leaf: String,
+  attr: String
+}

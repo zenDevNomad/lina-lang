@@ -1,0 +1,5 @@
+{
+  "retries": 3,
+  "currency": "CHF",
+  "timeoutMs": 2500
+}

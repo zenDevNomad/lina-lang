@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+import Binaries from "lina::core::Binaries"
+var any = (v: Any) -> v
+---
+Runtime.try(() -> Binaries.concatWith(any(null), any(null))).error.message

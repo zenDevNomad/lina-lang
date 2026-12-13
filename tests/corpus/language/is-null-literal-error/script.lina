@@ -1,0 +1,3 @@
+var x = null
+---
+if (true) 1 else (x is null)

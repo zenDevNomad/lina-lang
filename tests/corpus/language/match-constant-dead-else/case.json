@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "match"
+  ],
+  "notes": "A case that does not run is not evaluated; in untyped code the checker only warns about it."
+}

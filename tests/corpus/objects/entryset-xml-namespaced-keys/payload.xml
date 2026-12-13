@@ -1,0 +1,4 @@
+<envelope xmlns:h="urn:example:header" xmlns:b="urn:example:body">
+  <h:msgId priority="1">M-1</h:msgId>
+  <b:payload>data</b:payload>
+</envelope>

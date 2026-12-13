@@ -1,0 +1,4 @@
+{
+  "tags": ["json", "typed-input", "null", "error"],
+  "notes": "A field whose type takes null must still be present, as for is and a parameter of that type; a?: T may be missing."
+}

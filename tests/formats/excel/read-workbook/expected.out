@@ -1,0 +1,41 @@
+{
+  "People": [
+    {
+      "name": "Ann",
+      "age": 34,
+      "score": 1.5,
+      "member": true,
+      "joined": "2020-05-17",
+      "seen": "2024-03-05T10:30:15"
+    },
+    {
+      "name": "Bo",
+      "age": null,
+      "score": -2,
+      "member": false,
+      "joined": null,
+      "seen": null
+    },
+    {
+      "name": "Cy",
+      "age": 7,
+      "score": 100000000000000000000,
+      "member": null,
+      "joined": "1999-12-31",
+      "seen": "1900-03-01T00:00:00"
+    }
+  ],
+  "Offset": [
+    {
+      "code": "x-1",
+      "qty": 3,
+      "E": null
+    },
+    {
+      "code": "x-2",
+      "qty": null,
+      "E": "extra"
+    }
+  ],
+  "Blank": []
+}

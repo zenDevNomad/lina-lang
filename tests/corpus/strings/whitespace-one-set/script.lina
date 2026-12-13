@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+import isWhitespace, words from lina::core::Strings
+---
+{
+  trimSpaces: trim("　 Lagerhalle Nord  "),
+  trimSeparators: trim("\u001cKiste\u001f"),
+  trimKeepsControls: trim("\u0001\u0007Kiste 4\u001b"),
+  trimKeepsNoBreak: trim(" Kiste\u0085"),
+  blankIdeographic: isBlank(" 　\t"),
+  blankNextLine: isBlank("\u0085"),
+  blankControl: isBlank("\u0007"),
+  whitespaceNextLine: isWhitespace("\u0085"),
+  words: words("Regal　3 Fach 7\u0001B")
+}

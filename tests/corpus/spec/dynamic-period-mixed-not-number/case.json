@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "A period with both months and days, or both date and time parts, fails without a unit that fits it"
+}

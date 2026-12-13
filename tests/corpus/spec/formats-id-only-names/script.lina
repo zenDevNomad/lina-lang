@@ -1,0 +1,1 @@
+[read("a: 1", "yaml"), read("{\"a\": 1}", "json"), read("a,b\n1,2", "csv")]

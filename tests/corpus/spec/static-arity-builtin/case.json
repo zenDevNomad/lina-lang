@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "A call with a number of arguments that no definition of the function takes is `LC018` (\"`upper` takes 1 argument, but was called with 2\")."
+}

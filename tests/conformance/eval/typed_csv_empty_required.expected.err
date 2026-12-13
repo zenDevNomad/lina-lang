@@ -1,0 +1,4 @@
+LI006
+the value is empty, and Number does not take null
+data path: payload[0].qty
+`Number | Null`

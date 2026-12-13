@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var root = (v: Any) -> sqrt(v)
+---
+root({ a: 1, b: [true, null] })

@@ -1,0 +1,4 @@
+var key = ((1 to 1025
+  map ((i) -> "k"))) joinBy ""
+---
+write({ (key): 1 }, "yaml", { writeDeclaration: false }) as String startsWith "? kkk"

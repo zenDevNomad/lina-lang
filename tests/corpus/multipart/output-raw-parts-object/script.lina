@@ -1,0 +1,4 @@
+%lina 0.1
+output multipart/form-data boundary="b-77"
+---
+{ parts: { route: { headers: { "Content-Type": "text/plain" }, content: "FRA-JFK" }, pax: { headers: { "Content-Disposition": { name: "passengers" }, "Content-Type": "application/json" }, content: [{ name: "Ito" }, { name: "Reyes" }] } } }

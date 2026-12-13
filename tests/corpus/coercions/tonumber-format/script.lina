@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  grouped: Coercions.toNumber("1,234.5", "#,##0.0"),
+  de: Coercions.toNumber("1.234,5", "#,##0.0", "de"),
+  percent: Coercions.toNumber("12%", "0%"),
+  nullFormat: Coercions.toNumber("8", null, null)
+}

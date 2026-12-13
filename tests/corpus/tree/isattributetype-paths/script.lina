@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+{
+  attr: Tree.isAttributeType([
+    {
+      kind: Tree.OBJECT_TYPE,
+      selector: "meter",
+      namespace: null
+    },
+    {
+      kind: Tree.ATTRIBUTE_TYPE,
+      selector: "unit",
+      namespace: null
+    }
+  ]),
+  notAttr: Tree.isAttributeType([
+    {
+      kind: Tree.OBJECT_TYPE,
+      selector: "meter",
+      namespace: null
+    }
+  ]),
+  empty: Tree.isAttributeType([])
+}

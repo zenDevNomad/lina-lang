@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "compare",
+    "default",
+    "null",
+    "error"
+  ],
+  "notes": "Comparing null with a Number is not replaced by default."
+}

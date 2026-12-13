@@ -1,0 +1,44 @@
+{
+  "s": "12",
+  "s2": "true",
+  "s3": "",
+  "i": 12,
+  "i2": 1.5,
+  "i3": 1,
+  "f": 12,
+  "f2": 0.5,
+  "f3": 1.5,
+  "b": true,
+  "b2": true,
+  "b3": false,
+  "nl": null,
+  "nl2": null,
+  "ts": "2020-01-01",
+  "bin": "aGVsbG8=",
+  "bin2": 12,
+  "custom": "bar",
+  "custom_num": 12,
+  "custom_quoted": "12",
+  "nonspecific": "12",
+  "local": "x",
+  "verbatim": "5",
+  "verbatim_custom": 7,
+  "set": {
+    "a": null,
+    "b": null
+  },
+  "omap": [
+    {
+      "a": 1
+    },
+    {
+      "b": 2
+    }
+  ],
+  "seq_as_str": [
+    1
+  ],
+  "map": {
+    "k": "v"
+  }
+}

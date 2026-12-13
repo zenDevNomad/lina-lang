@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "match",
+    "coercion"
+  ],
+  "notes": "a numeric literal case against a string value; checks whether coercion happens."
+}

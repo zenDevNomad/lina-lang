@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "fromString",
+    "edge"
+  ],
+  "notes": "A missing slash, an empty type and an empty subtype are failure results."
+}

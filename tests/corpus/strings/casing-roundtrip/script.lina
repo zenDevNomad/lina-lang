@@ -1,0 +1,19 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+var keys = [
+  "roamingCharges",
+  "sim_card_status",
+  "data-plan-tier",
+  "Contract End Date"
+]
+---
+keys
+  map {
+    original: $,
+    camel: Strings.camelize($),
+    under: Strings.underscore($),
+    dash: Strings.dasherize($),
+    cap: Strings.capitalize($),
+    camelOfUnder: Strings.camelize(Strings.underscore($))
+  }

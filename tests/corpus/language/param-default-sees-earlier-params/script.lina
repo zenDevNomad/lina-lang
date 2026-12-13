@@ -1,0 +1,11 @@
+output application/json indent=false
+var b = 100
+var f = (a, b = a + 1, c = a + b) -> [a, b, c]
+var g = (x = b, b) -> [x, b]
+---
+[
+  f(1),
+  f(1, 5),
+  f(1, 2, 3),
+  g(7)
+]

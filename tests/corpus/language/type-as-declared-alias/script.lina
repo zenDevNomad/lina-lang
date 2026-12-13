@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Amount = Number
+---
+"12.5" as Amount

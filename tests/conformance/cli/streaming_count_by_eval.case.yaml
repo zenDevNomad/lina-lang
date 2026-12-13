@@ -1,0 +1,12 @@
+command: eval
+module: streaming_count_by_eval.lina
+payload:
+  file: "../../fixtures/streaming_customers.ndjson"
+expect:
+  json: streaming_count_by_eval.expected.json
+tags:
+- shaping
+- streaming
+covers:
+- streaming
+- transforms

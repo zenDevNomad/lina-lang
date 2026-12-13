@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+Values.update("plain text", "field") with ((it, index) -> 1)

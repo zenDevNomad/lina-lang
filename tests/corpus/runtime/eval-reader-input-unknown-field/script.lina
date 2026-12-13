@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+Runtime.eval("main.lina", { "main.lina": "payload" }, { payload: { value: "a;b" as Binary, mimeType: "application/csv", props: { separator: ";" } } })

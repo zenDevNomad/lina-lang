@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "sum",
+    "coercion",
+    "error"
+  ],
+  "notes": "unlike abs or isInteger, sum does not coerce numeric strings."
+}

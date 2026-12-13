@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{
+  mid: Dates.atBeginningOfHour(|2024-05-17T13:45:12.345+02:00|),
+  exact: Dates.atBeginningOfHour(|2024-05-17T09:00:00Z|),
+  lateNight: Dates.atBeginningOfHour(|2024-12-31T23:59:59.999-03:30|)
+}

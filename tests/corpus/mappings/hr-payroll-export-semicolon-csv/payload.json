@@ -1,0 +1,7 @@
+{
+  "payslips": [
+    {"personnelNo": "P004217", "firstName": "Katharina", "lastName": "Steinberger", "period": "2026-11", "gross": 3900, "deductions": 1187.42, "allowances": [{"type": "commute", "amount": 58.5}]},
+    {"personnelNo": "P001003", "firstName": "Lukas", "lastName": "Czerny", "period": "2026-11", "gross": 2842.86, "deductions": 731.1, "allowances": []},
+    {"personnelNo": "P002210", "firstName": "Ana", "lastName": "Petrović", "period": "2026-11", "gross": 4410, "deductions": 1402.95, "allowances": [{"type": "night", "amount": 210}, {"type": "meal", "amount": 44}]}
+  ]
+}

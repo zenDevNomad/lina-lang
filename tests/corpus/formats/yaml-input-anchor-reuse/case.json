@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "yaml",
+    "alias",
+    "anchor"
+  ],
+  "notes": "An anchor may be reused as often as needed under the default maxEntityCount."
+}

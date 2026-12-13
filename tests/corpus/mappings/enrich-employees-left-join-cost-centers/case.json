@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "enrich",
+    "Arrays",
+    "leftJoin",
+    "join",
+    "csv",
+    "lookup",
+    "default",
+    "multiple-inputs"
+  ],
+  "notes": "leftJoin keeps employees without a matching cost centre; join only keeps matches."
+}

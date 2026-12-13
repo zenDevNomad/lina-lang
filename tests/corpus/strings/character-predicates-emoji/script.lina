@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  every: Strings.everyCharacter("😀😀", (c) -> c == "😀"),
+  some: Strings.someCharacter("ab😀", (c) -> c == "😀")
+}

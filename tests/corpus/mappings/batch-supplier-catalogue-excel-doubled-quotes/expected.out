@@ -1,0 +1,42 @@
+{
+  "supplier": "Ostwind Werkzeuge KG",
+  "articles": [
+    {
+      "articleNo": "OW-1180",
+      "description": "Rohrzange 12\" verstellbar",
+      "sizeInches": 12,
+      "price": 24.9,
+      "packUnits": 1,
+      "discontinued": false
+    },
+    {
+      "articleNo": "OW-1181",
+      "description": "Rohrzange 18\" verstellbar",
+      "sizeInches": 18,
+      "price": 31.5,
+      "packUnits": 1,
+      "discontinued": true
+    },
+    {
+      "articleNo": "OW-2044",
+      "description": "Schraubendreher-Set \"Profi\", 6-tlg.",
+      "sizeInches": null,
+      "price": 1249,
+      "packUnits": 10,
+      "discontinued": false
+    },
+    {
+      "articleNo": "OW-3002",
+      "description": "Bit-Box 32-tlg.",
+      "sizeInches": null,
+      "price": 12.75,
+      "packUnits": 5,
+      "discontinued": false
+    }
+  ],
+  "priceRange": {
+    "min": 12.75,
+    "max": 1249
+  },
+  "discontinuedCount": 1
+}

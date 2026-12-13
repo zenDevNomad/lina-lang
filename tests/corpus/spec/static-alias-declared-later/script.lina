@@ -1,0 +1,4 @@
+type City = Address.city
+type Address = { city: String }
+---
+["x" is City, 1 is City]

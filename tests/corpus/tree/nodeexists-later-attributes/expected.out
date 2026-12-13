@@ -1,0 +1,7 @@
+{
+  "first": true,
+  "second": true,
+  "third": true,
+  "secondAsAttribute": false,
+  "secondAsObject": true
+}

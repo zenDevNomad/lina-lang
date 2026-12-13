@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  word: lower("WAREHOUSE"),
+  mixed: lower("PO-Box 77B"),
+  empty: lower(""),
+  unicode: lower("ÄÖÜ ÉCOLE")
+}

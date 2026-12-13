@@ -1,0 +1,34 @@
+[
+  {
+    "orderId": "A-1001",
+    "status": "SHIPPED",
+    "statusChangedUtc": "2026-05-03T12:40:00Z",
+    "history": [
+      "created@07:02",
+      "paid@07:15",
+      "picked@05:05",
+      "shipped_partial@12:40"
+    ],
+    "eventCount": 4
+  },
+  {
+    "orderId": "A-1002",
+    "status": "IN_PROCESS",
+    "statusChangedUtc": "2026-05-02T14:20:00Z",
+    "history": [
+      "created@06:01",
+      "picked@14:20"
+    ],
+    "eventCount": 2
+  },
+  {
+    "orderId": "A-1003",
+    "status": "CANCELLED",
+    "statusChangedUtc": "2026-05-02T04:59:00Z",
+    "history": [
+      "created@02:10",
+      "cancelled@04:59"
+    ],
+    "eventCount": 2
+  }
+]

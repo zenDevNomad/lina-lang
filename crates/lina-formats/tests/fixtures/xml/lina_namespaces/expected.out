@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<p:a xmlns:p="http://p" xmlns:q="http://q" q:x="1" y="2" q:z="3">
+  <q:b>1</q:b>
+  <p:c>
+    <d>2</d>
+  </p:c>
+  <e>
+    <q:f>3</q:f>
+  </e>
+</p:a>

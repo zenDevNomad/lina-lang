@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+|19:05:30-08:00| as String { format: "HH:mm xxx" }

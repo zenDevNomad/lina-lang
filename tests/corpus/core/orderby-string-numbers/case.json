@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "orderBy",
+    "coercion"
+  ],
+  "notes": "numeric strings compare lexically, not numerically."
+}

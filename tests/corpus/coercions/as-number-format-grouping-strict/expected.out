@@ -1,0 +1,10 @@
+{
+  "decimalComma": "no match",
+  "shortGroup": "no match",
+  "doubled": "no match",
+  "longGroup": "no match",
+  "deDecimalPoint": "no match",
+  "grouped": 1234567.5,
+  "ungrouped": 1234567.5,
+  "deGrouped": 1234.5
+}

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+type Tracked = { id: String } & { trackingNo: String }
+type Single = { id: String }
+type Opt = String | Null
+import Types from "lina::core::Types"
+---
+{
+  inter: Types.isIntersectionType(Tracked),
+  single: Types.isIntersectionType(Single),
+  union: Types.isIntersectionType(Opt)
+}

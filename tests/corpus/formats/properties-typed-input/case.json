@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "properties",
+    "input",
+    "contract"
+  ],
+  "notes": "a declared input type reads Java properties values as its types."
+}

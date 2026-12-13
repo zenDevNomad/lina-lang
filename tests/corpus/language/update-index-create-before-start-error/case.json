@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "update",
+    "array",
+    "index",
+    "error"
+  ],
+  "notes": "`[n]!` appends only past the end; before the start the place of the item would be a guess."
+}

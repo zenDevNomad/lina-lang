@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  empty: Objects.valueSet({}),
+  duplicates: Objects.valueSet({
+    v: 1,
+    v: 1,
+    w: 2
+  })
+}

@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+Mime.isHandledBy({
+  type: "Application",
+  subtype: "JSON",
+  parameters: {}
+}, {
+  type: "application",
+  subtype: "json",
+  parameters: {}
+})

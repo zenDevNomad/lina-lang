@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "protobuf"
+  ],
+  "notes": "Fields come in declaration order whatever the wire order; an unknown enum number stays a number, a singular scalar keeps its last value and unknown fields are skipped."
+}

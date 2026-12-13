@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  zulu: 1,
+  alpha: 2,
+  mike: 3
+}
+  orderBy $$

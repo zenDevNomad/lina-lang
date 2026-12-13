@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+var bytes = Binaries::fromBase64("T2JqAQIUYXZyby5jb2RlYw5kZWZsYXRlAhZhdnJvLnNjaGVtYYgHeyJ0eXBlIjogInJlY29yZCIsICJuYW1lIjogIlJlYWRpbmciLCAibmFtZXNwYWNlIjogImxhYiIsICJmaWVsZHMiOiBbeyJuYW1lIjogImlkIiwgInR5cGUiOiAibG9uZyJ9LCB7Im5hbWUiOiAicHJpY2UiLCAidHlwZSI6IHsidHlwZSI6ICJmaXhlZCIsICJuYW1lIjogIk1vbmV5IiwgInNpemUiOiA0LCAibG9naWNhbFR5cGUiOiAiZGVjaW1hbCIsICJwcmVjaXNpb24iOiA4LCAic2NhbGUiOiAyfX0sIHsibmFtZSI6ICJsaXN0IiwgInR5cGUiOiAiTW9uZXkifSwgeyJuYW1lIjogImF0IiwgInR5cGUiOiB7InR5cGUiOiAibG9uZyIsICJsb2dpY2FsVHlwZSI6ICJ0aW1lc3RhbXAtbWljcm9zIn19LCB7Im5hbWUiOiAiZGF5IiwgInR5cGUiOiB7InR5cGUiOiAiaW50IiwgImxvZ2ljYWxUeXBlIjogImRhdGUifX0sIHsibmFtZSI6ICJub3RlIiwgInR5cGUiOiBbIm51bGwiLCAic3RyaW5nIl19XX0AOLTmUuRNp/I3DZ4mDicTZQIiAQwA8/8CAAAAZAAAAMgAAAA4tOZS5E2n8jcNniYOJxNlAiRj+Q8EDAwMrIyMTBwVj5rWAAA4tOZS5E2n8jcNniYOJxNl")
+---
+[
+  payload,
+  read(bytes, "application/avro"),
+  read(bytes, "avro/binary"),
+  read(bytes, "application/x-avro-binary"),
+  read(bytes, "avro")
+]
+  distinctBy $

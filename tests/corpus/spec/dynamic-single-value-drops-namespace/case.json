@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.keys",
+  "claim": "A single selected value keeps only the attributes: bound to a name or passed to a function, `o.s#item` gives `.#` null. `.#` of a selection of several values (`o.*item.#`, `o..#`) is null."
+}

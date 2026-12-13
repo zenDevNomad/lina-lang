@@ -1,0 +1,188 @@
+{
+  "format": "application/xml",
+  "cases": [
+    {
+      "id": "default-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\")\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "supportDtd-true-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { supportDtd: true })\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "supportDtd-false-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { supportDtd: false })\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "streaming-true-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { streaming: true })\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "streaming-false-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { streaming: false })\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "maxEntityCount-0-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { maxEntityCount: 0 })\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "maxEntityCount-2-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { maxEntityCount: 2 })\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "maxEntityCount--1-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { maxEntityCount: -1 })\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "maxAttributeSize-0-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { maxAttributeSize: 0 })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<root id=\"1\"><a>1</a><a>2</a><b/><c>  x  </c></root>` as XML: the attribute value is longer than 0 characters, the limit set by `maxAttributeSize` (line 1, column 10)"
+      }
+    },
+    {
+      "id": "maxAttributeSize-2-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { maxAttributeSize: 2 })\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "maxAttributeSize--1-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { maxAttributeSize: -1 })\n",
+      "out": "{\n  root @(id: \"1\"): {\n    a: \"1\",\n    a: \"2\",\n    b: null,\n    c: \"  x  \"\n  }\n}"
+    },
+    {
+      "id": "nullValueOn-x-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { nullValueOn: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<root id=\"1\"><a>1</a><a>2</a><b/><c>  x  </c></root>` as XML: `x` is not a valid value for the reader property `nullValueOn`: expected one of `blank`, `empty`, `none`"
+      }
+    },
+    {
+      "id": "nullValueOn-empty-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { nullValueOn: \"\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<root id=\"1\"><a>1</a><a>2</a><b/><c>  x  </c></root>` as XML: `` is not a valid value for the reader property `nullValueOn`: expected one of `blank`, `empty`, `none`"
+      }
+    },
+    {
+      "id": "collectionPath-x-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { collectionPath: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<root id=\"1\"><a>1</a><a>2</a><b/><c>  x  </c></root>` as XML: unknown reader property `collectionPath` for XML; known properties are `supportDtd`, `streaming`, `maxEntityCount`, `maxEntitySize`, `maxAttributeSize`, `nullValueOn`, `encoding`"
+      }
+    },
+    {
+      "id": "collectionPath-empty-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<root id=\\\"1\\\"><a>1</a><a>2</a><b/><c>  x  </c></root>\", \"application/xml\", { collectionPath: \"\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<root id=\"1\"><a>1</a><a>2</a><b/><c>  x  </c></root>` as XML: unknown reader property `collectionPath` for XML; known properties are `supportDtd`, `streaming`, `maxEntityCount`, `maxEntitySize`, `maxAttributeSize`, `nullValueOn`, `encoding`"
+      }
+    },
+    {
+      "id": "default-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\")\n",
+      "out": "do {\n  ns p urn:x\n  ---\n  {\n    p#r: {\n      p#a @(p#k: \"v\"): \"t\",\n      \"__text\": \"<z>\" as String {cdata: true}\n    }\n  }\n}"
+    },
+    {
+      "id": "supportDtd-true-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { supportDtd: true })\n",
+      "out": "do {\n  ns p urn:x\n  ---\n  {\n    p#r: {\n      p#a @(p#k: \"v\"): \"t\",\n      \"__text\": \"<z>\" as String {cdata: true}\n    }\n  }\n}"
+    },
+    {
+      "id": "supportDtd-false-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { supportDtd: false })\n",
+      "out": "do {\n  ns p urn:x\n  ---\n  {\n    p#r: {\n      p#a @(p#k: \"v\"): \"t\",\n      \"__text\": \"<z>\" as String {cdata: true}\n    }\n  }\n}"
+    },
+    {
+      "id": "streaming-true-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { streaming: true })\n",
+      "out": "do {\n  ns p urn:x\n  ---\n  {\n    p#r: {\n      p#a @(p#k: \"v\"): \"t\",\n      \"__text\": \"<z>\" as String {cdata: true}\n    }\n  }\n}"
+    },
+    {
+      "id": "streaming-false-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { streaming: false })\n",
+      "out": "do {\n  ns p urn:x\n  ---\n  {\n    p#r: {\n      p#a @(p#k: \"v\"): \"t\",\n      \"__text\": \"<z>\" as String {cdata: true}\n    }\n  }\n}"
+    },
+    {
+      "id": "maxEntityCount-0-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { maxEntityCount: 0 })\n",
+      "out": "do {\n  ns p urn:x\n  ---\n  {\n    p#r: {\n      p#a @(p#k: \"v\"): \"t\",\n      \"__text\": \"<z>\" as String {cdata: true}\n    }\n  }\n}"
+    },
+    {
+      "id": "maxEntityCount-2-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { maxEntityCount: 2 })\n",
+      "out": "do {\n  ns p urn:x\n  ---\n  {\n    p#r: {\n      p#a @(p#k: \"v\"): \"t\",\n      \"__text\": \"<z>\" as String {cdata: true}\n    }\n  }\n}"
+    },
+    {
+      "id": "maxEntityCount--1-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { maxEntityCount: -1 })\n",
+      "out": "do {\n  ns p urn:x\n  ---\n  {\n    p#r: {\n      p#a @(p#k: \"v\"): \"t\",\n      \"__text\": \"<z>\" as String {cdata: true}\n    }\n  }\n}"
+    },
+    {
+      "id": "maxAttributeSize-0-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { maxAttributeSize: 0 })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<p:r xmlns:p=\"urn:x\"><p:a p:k=\"v\">t</p:a><!-- c --><![CDATA…` as XML: the attribute value is longer than 0 characters, the limit set by `maxAttributeSize` (line 1, column 14)"
+      }
+    },
+    {
+      "id": "maxAttributeSize-2-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { maxAttributeSize: 2 })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<p:r xmlns:p=\"urn:x\"><p:a p:k=\"v\">t</p:a><!-- c --><![CDATA…` as XML: the attribute value is longer than 2 characters, the limit set by `maxAttributeSize` (line 1, column 14)"
+      }
+    },
+    {
+      "id": "maxAttributeSize--1-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { maxAttributeSize: -1 })\n",
+      "out": "do {\n  ns p urn:x\n  ---\n  {\n    p#r: {\n      p#a @(p#k: \"v\"): \"t\",\n      \"__text\": \"<z>\" as String {cdata: true}\n    }\n  }\n}"
+    },
+    {
+      "id": "nullValueOn-x-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { nullValueOn: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<p:r xmlns:p=\"urn:x\"><p:a p:k=\"v\">t</p:a><!-- c --><![CDATA…` as XML: `x` is not a valid value for the reader property `nullValueOn`: expected one of `blank`, `empty`, `none`"
+      }
+    },
+    {
+      "id": "nullValueOn-empty-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { nullValueOn: \"\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<p:r xmlns:p=\"urn:x\"><p:a p:k=\"v\">t</p:a><!-- c --><![CDATA…` as XML: `` is not a valid value for the reader property `nullValueOn`: expected one of `blank`, `empty`, `none`"
+      }
+    },
+    {
+      "id": "collectionPath-x-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { collectionPath: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<p:r xmlns:p=\"urn:x\"><p:a p:k=\"v\">t</p:a><!-- c --><![CDATA…` as XML: unknown reader property `collectionPath` for XML; known properties are `supportDtd`, `streaming`, `maxEntityCount`, `maxEntitySize`, `maxAttributeSize`, `nullValueOn`, `encoding`"
+      }
+    },
+    {
+      "id": "collectionPath-empty-ns",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"<p:r xmlns:p=\\\"urn:x\\\"><p:a p:k=\\\"v\\\">t</p:a><!-- c --><![CDATA[<z>]]></p:r>\", \"application/xml\", { collectionPath: \"\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `<p:r xmlns:p=\"urn:x\"><p:a p:k=\"v\">t</p:a><!-- c --><![CDATA…` as XML: unknown reader property `collectionPath` for XML; known properties are `supportDtd`, `streaming`, `maxEntityCount`, `maxEntitySize`, `maxAttributeSize`, `nullValueOn`, `encoding`"
+      }
+    }
+  ]
+}

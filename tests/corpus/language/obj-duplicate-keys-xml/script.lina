@@ -1,0 +1,11 @@
+%lina 0.1
+output application/xml
+---
+{
+  basket: {
+    fruit: "apple",
+    fruit: "plum",
+    veg: "leek",
+    fruit: "fig"
+  }
+}

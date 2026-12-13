@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "update",
+    "mask",
+    "key"
+  ],
+  "notes": "A Key from keysOf selects the field of its name, as text does."
+}

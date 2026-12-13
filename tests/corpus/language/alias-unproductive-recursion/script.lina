@@ -1,0 +1,4 @@
+type Id<T> = T
+type Loop = Id<Loop>
+---
+["a" is Loop, 1 is Loop]

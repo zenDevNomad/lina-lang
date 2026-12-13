@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "as are fractional indexes, counts and sizes passed to functions."
+}

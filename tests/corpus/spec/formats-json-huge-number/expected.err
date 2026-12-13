@@ -1,0 +1,2 @@
+LR007
+cannot read `1e999999999` as JSON: the number `1e999999999` is out of range: its exponent is too large (line 1, column 12)

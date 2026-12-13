@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ half: |2024-06-01T10:00:00Z| + |PT0.5S|, millis: |2024-06-01T10:00:00.900Z| + |PT0.25S| }

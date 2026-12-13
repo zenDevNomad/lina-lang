@@ -1,0 +1,28 @@
+{
+  "matched": [
+    {
+      "reference": "INV-2026-0931",
+      "bankAmount": 1450.00,
+      "ledgerAmount": 1450.00,
+      "difference": 0,
+      "status": "MATCHED"
+    },
+    {
+      "reference": "INV-2026-0940",
+      "bankAmount": 312.40,
+      "ledgerAmount": 321.40,
+      "difference": -9,
+      "status": "AMOUNT_MISMATCH"
+    }
+  ],
+  "unmatchedBank": [
+    {
+      "reference": "UNKNOWN-7781",
+      "amount": 75.00,
+      "valueDate": "2026-10-19"
+    }
+  ],
+  "openLedgerItems": [
+    "INV-2026-0944"
+  ]
+}

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  third: 1 / 3,
+  twoThirds: 2 / 3,
+  seventh: 1 / 7,
+  quarter: 10 / 4,
+  exact: 10 / 2,
+  half: 7 / 2,
+  back: 10 / 3 * 3
+}

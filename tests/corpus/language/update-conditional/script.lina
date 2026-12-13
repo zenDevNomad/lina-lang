@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+payload update {
+  s at .status if s == "pending" -> "queued"
+}

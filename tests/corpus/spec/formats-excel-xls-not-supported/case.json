@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.excel",
+  "claim": "the older binary `.xls` format is not supported"
+}

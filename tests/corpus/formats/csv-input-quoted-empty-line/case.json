@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "csv",
+    "reader-properties",
+    "edge"
+  ],
+  "notes": "ignoreEmptyLine skips the empty line and the line of spaces, not the quoted fields."
+}

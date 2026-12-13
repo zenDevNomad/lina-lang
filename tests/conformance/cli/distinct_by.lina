@@ -1,0 +1,3 @@
+input payload: { items: Array<{ id: Number, region: String }> }
+---
+distinctBy(payload.items, (item) -> item.region)

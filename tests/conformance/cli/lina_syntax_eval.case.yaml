@@ -1,0 +1,8 @@
+command: eval
+module: lina_syntax_eval.lina
+expect:
+  json: lina_syntax_eval.expected.json
+tags:
+- transforms
+covers:
+- transforms

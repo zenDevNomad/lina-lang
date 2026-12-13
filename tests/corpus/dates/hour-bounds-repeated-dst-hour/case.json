@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "temporal",
+    "dst",
+    "edge"
+  ],
+  "notes": "rebuilding a date-time from its wall clock keeps its own offset in the repeated hour."
+}

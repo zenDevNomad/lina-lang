@@ -1,0 +1,18 @@
+{
+  "HR": [
+    {
+      "name": "Lea",
+      "dept": "HR"
+    },
+    {
+      "name": "Ole",
+      "dept": "HR"
+    }
+  ],
+  "IT": [
+    {
+      "name": "Raj",
+      "dept": "IT"
+    }
+  ]
+}

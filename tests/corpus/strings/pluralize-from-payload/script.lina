@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+payload
+  map ((item) -> "$((item.qty)) " ++ ((if (item.qty == 1)
+    item.unit
+  else
+    Strings.pluralize(item.unit))))

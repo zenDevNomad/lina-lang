@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+{
+  order: Crypto.MD5("PO-88213" as Binary),
+  empty: Crypto.MD5("" as Binary),
+  bytes: Crypto.MD5(fromHex("00ff00ff"))
+}

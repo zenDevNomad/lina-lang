@@ -1,0 +1,9 @@
+{
+  "upperA": 65,
+  "lowerZ": 122,
+  "digit": 48,
+  "space": 32,
+  "multi": 72,
+  "accent": 233,
+  "euro": 8364
+}

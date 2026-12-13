@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+payload reduce ((row, acc = {}) -> acc ++ { (row.code): row.label })

@@ -1,0 +1,6 @@
+%lina 0.1
+// An empty field for a type that does not take null fails.
+input payload: Array<{ sku: String, qty: Number }> format application/csv
+output application/json
+---
+payload map (row) -> row.qty

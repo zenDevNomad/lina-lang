@@ -1,0 +1,2 @@
+LR002
+cannot format Number `12.5` with the pattern `#.#.#`: the number pattern has more than one `.`

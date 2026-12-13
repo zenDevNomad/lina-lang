@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.arith",
+  "claim": "A period with both date and time parts (`|P1MT2H|`) adds its date part, then its time part."
+}

@@ -1,0 +1,8 @@
+{
+  "meta": {"page": 1, "pageSize": 3, "total": 7},
+  "results": [
+    {"sku": "TL-300", "title": "Trail lantern", "price": 24.5, "stock": 12},
+    {"sku": "BK-110", "title": "Bike pump", "price": 18.0, "stock": 0},
+    {"sku": "CP-020", "title": "Camping pot", "price": 31.25, "stock": 4}
+  ]
+}

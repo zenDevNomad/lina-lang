@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join(payload.orders, payload.customers, (o) -> o.customerId, (c) -> c.id)

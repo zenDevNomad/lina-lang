@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  square: 3 pow 2,
+  cube: 2 pow 10,
+  zero: 7 pow 0,
+  decBase: 1.5 pow 2,
+  negBase: -2 pow 3,
+  big: 2 pow 100
+}

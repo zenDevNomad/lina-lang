@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "excel"
+  ],
+  "notes": "_xHHHH_ escapes are decoded in shared, inline and formula text, each text run on its own, so an escape split over two runs stays text."
+}

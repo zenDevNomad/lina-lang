@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "repeat",
+    "edge"
+  ],
+  "notes": "A fractional count is rejected rather than truncated."
+}

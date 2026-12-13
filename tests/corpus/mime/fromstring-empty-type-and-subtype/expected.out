@@ -1,0 +1,14 @@
+{
+  "slash": {
+    "success": false,
+    "error": {
+      "message": "`/` is not a MIME type: the type is empty"
+    }
+  },
+  "noType": {
+    "success": false,
+    "error": {
+      "message": "`/plain` is not a MIME type: the type is empty"
+    }
+  }
+}

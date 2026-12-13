@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "literal",
+    "period",
+    "error"
+  ],
+  "notes": "Years or months combined with a time part make a period with both parts."
+}

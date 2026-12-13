@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  ok: Coercions.toLocalTimeOrNull("07:45", [{}]),
+  custom: Coercions.toLocalTimeOrNull("0745", [{ format: "HHmm" }]),
+  bad: Coercions.toLocalTimeOrNull("25:00", [{ format: "HH:mm" }])
+}

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.dropWhile([
+  0,
+  0,
+  0,
+  7,
+  0,
+  3
+], (n) -> n == 0)

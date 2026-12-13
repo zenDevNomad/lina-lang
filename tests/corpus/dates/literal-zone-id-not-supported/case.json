@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "literal",
+    "timezone",
+    "error"
+  ],
+  "notes": "A region id inside the date-time literal is a parse error."
+}

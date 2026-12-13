@@ -1,0 +1,7 @@
+{
+  "items": [10, 20, 30, 40],
+  "word": "customer",
+  "nested": {
+    "values": [1, 2, 3, 4, 5]
+  }
+}

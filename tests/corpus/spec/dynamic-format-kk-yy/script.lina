@@ -1,0 +1,1 @@
+[("24:30" as LocalTime { format: "kk:mm" }) as String, ("99-01-02" as Date { format: "yy-MM-dd" }) as String, ("00-01-02" as Date { format: "yy-MM-dd" }) as String]

@@ -1,0 +1,18 @@
+[package]
+name = "lina-parser"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+stacker.workspace = true
+lina-ast = { path = "../lina-ast" }
+lina-diagnostics = { path = "../lina-diagnostics" }
+lina-lexer = { path = "../lina-lexer" }
+lina-syntax = { path = "../lina-syntax" }
+rowan.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

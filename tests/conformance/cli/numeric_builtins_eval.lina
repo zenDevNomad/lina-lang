@@ -1,0 +1,21 @@
+%lina 0.1
+output application/json
+input payload: {
+  amount: String,
+  delta: Number,
+  precise: String,
+  left: String,
+  right: String,
+  scaled: String
+}
+---
+{
+  parsed: toNumber(payload.amount),
+  absolute: abs(payload.delta),
+  rounded: withScale(toNumber(payload.precise), 2),
+  floored: floor(toNumber(payload.precise)),
+  ceiled: ceil(toNumber(payload.precise)),
+  minimum: min([toNumber(payload.left), toNumber(payload.right)]),
+  maximum: max([toNumber(payload.left), toNumber(payload.right)]),
+  scale: scaleOf(toNumber(payload.scaled))
+}

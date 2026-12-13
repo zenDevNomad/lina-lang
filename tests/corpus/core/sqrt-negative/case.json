@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "sqrt",
+    "edge",
+    "error"
+  ],
+  "notes": "the square root of a negative number fails with an internal number format error instead of returning NaN or null."
+}

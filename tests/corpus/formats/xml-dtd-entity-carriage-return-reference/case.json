@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "dtd",
+    "edge"
+  ],
+  "notes": "A carriage return from a character reference in an entity value is kept, not normalized to a line feed."
+}

@@ -1,0 +1,3 @@
+output application/xml indent=false, writeDeclaration=false
+---
+{ "soap:Envelope" @("xmlns:soap": "urn:s"): { "soap:Body": 1 } }

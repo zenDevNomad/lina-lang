@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  int: 4711 matches /\d+/,
+  dec: 3.5 matches /\d+/
+}

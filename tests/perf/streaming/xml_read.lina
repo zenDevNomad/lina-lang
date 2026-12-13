@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+payload.customers.*customer map (customer) -> 0

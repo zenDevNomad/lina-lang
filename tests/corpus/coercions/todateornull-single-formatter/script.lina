@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  ok: Coercions.toDateOrNull("2024-07-01", [{ format: "yyyy-MM-dd" }]),
+  bad: Coercions.toDateOrNull("July first", [{ format: "yyyy-MM-dd" }]),
+  defaultFmt: Coercions.toDateOrNull("2024-07-01", [{}]),
+  invalidMonth: Coercions.toDateOrNull("2024-13-01", [{}])
+}

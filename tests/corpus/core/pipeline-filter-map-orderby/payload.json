@@ -1,0 +1,1 @@
+{"orders": [{"orderId": "A-1", "status": "SHIPPED", "amount": 120.5}, {"orderId": "A-2", "status": "PENDING", "amount": 80}, {"orderId": "A-3", "status": "SHIPPED", "amount": 310}, {"orderId": "A-4", "status": "SHIPPED", "amount": 15.75}]}

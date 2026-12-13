@@ -1,0 +1,3 @@
+input payload: Array<{ address: { city: String } }> format application/csv
+---
+payload

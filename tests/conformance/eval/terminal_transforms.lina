@@ -1,0 +1,5 @@
+{
+  anyActive: payload.items some ((item) -> item.active),
+  allActive: payload.items every ((item) -> item.active),
+  firstInactive: payload.items find ((item) -> !item.active)
+}

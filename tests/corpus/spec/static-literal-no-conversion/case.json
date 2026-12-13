@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.assignability",
+  "claim": "Nothing is converted: `\"12\"` does not fit `Number`, `1` does not fit `String` or `Date`."
+}

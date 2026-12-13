@@ -1,0 +1,10 @@
+{
+  h: "1000",
+  hType: String,
+  n: 4096,
+  nType: Number,
+  b: "110",
+  nb: 6,
+  radix: "50",
+  back: 100
+}

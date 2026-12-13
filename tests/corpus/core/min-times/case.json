@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "min",
+    "dates"
+  ],
+  "notes": "date-times with different offsets are compared as instants."
+}

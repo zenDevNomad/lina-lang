@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+type Whatever = Any
+import Types from "lina::core::Types"
+---
+{
+  any: Types.isAnyType(Any),
+  alias: Types.isAnyType(Whatever),
+  stringNotAny: Types.isAnyType(String),
+  nothing: Types.isNothingType(Nothing),
+  stringNotNothing: Types.isNothingType(String)
+}

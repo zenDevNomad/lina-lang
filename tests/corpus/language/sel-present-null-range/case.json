@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "range",
+    "null"
+  ],
+  "notes": "A range of a selection is null whether the selection found a null or nothing."
+}

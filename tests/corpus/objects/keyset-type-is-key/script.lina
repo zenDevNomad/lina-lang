@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  keyTypes: Objects.keySet({ a: 1 })
+    map typeOf($),
+  nameTypes: Objects.nameSet({ a: 1 })
+    map typeOf($)
+}

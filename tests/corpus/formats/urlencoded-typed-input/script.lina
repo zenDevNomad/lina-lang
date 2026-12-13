@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+input payload: {
+  q: String,
+  max: Number,
+  page: 1 | 2 | 3,
+  inStock: Boolean
+} format application/x-www-form-urlencoded
+---
+{
+  query: payload.q,
+  below: payload.max - 1,
+  page: payload.page,
+  inStock: payload.inStock
+}

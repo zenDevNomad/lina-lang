@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.collections",
+  "claim": "`a -- b` | an Array and an Array | the items of `a` that equal no item of `b`, by `==` … `a -- b` | an Object and an Array of names (Strings or Keys) | the members of `a` whose key is in `b` removed … `[1] + [2]` is `[1, [2]]`"
+}

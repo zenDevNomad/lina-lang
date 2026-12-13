@@ -1,0 +1,33 @@
+{
+  "@odata.type": "#Microsoft.Dynamics.CRM.salesorder",
+  "name": "Web order SO-88213",
+  "ordernumber": "SO-88213",
+  "customerid_account@odata.bind": "/accounts(6f1c2a90-3b1d-4e21-9a5e-0c4b7d1e2f33)",
+  "transactioncurrencyid": "GBP",
+  "msdyn_warehouse": "WH-DUBLIN",
+  "requestdeliveryby": "2026-04-02",
+  "order_details": [
+    {
+      "productnumber": "BIKE-HELM-M",
+      "quantity": 2,
+      "priceperunit": 39.99,
+      "manualdiscountamount": 8,
+      "extendedamount": 71.98
+    },
+    {
+      "productnumber": "BIKE-LIGHT-USB",
+      "quantity": 4,
+      "priceperunit": 14.49,
+      "manualdiscountamount": 0,
+      "extendedamount": 57.96
+    },
+    {
+      "productnumber": "BIKE-LOCK-U",
+      "quantity": 1,
+      "priceperunit": 27.33,
+      "manualdiscountamount": 1.37,
+      "extendedamount": 25.97
+    }
+  ],
+  "totalamount": 155.91
+}

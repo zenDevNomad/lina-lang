@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  lower: Coercions.toBoolean("true"),
+  upper: Coercions.toBoolean("FALSE"),
+  mixed: Coercions.toBoolean("TrUe"),
+  title: Coercions.toBoolean("False")
+}

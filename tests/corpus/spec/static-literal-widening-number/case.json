@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.static",
+  "claim": "otherwise a literal result is widened to its value's type (`n + 1`, with `n: Number`, is `Number`)."
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "arithmetic",
+    "period",
+    "error"
+  ],
+  "notes": "The week designator is accepted in period literals; a week is 7 days."
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "type",
+    "alias",
+    "cycle"
+  ],
+  "notes": "A cycle of aliases with nothing in between stands for Any."
+}

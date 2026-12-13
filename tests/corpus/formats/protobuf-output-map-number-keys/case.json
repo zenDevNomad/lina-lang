@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "protobuf",
+    "map"
+  ],
+  "notes": "Map keys are object keys, so text: the writer writes the int32 and bool keys the reader gives as text."
+}

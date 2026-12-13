@@ -1,0 +1,10 @@
+command: analyze
+module: numeric_aggregates.lina
+expect:
+  ok: true
+tags:
+- decimal
+- numeric
+covers:
+- analysis
+- numeric

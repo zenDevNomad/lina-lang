@@ -1,0 +1,2 @@
+LR002
+cannot convert String `"3 days"` to Period: it is not an ISO 8601 duration

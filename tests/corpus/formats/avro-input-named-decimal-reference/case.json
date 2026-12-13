@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "avro",
+    "decimal"
+  ],
+  "notes": "A reference by name to a decimal fixed type reads as that decimal."
+}

@@ -1,0 +1,4 @@
+{
+  space: |2024-03-07T10:20:00| as LocalDateTime {format: "yyyy-MM-dd HH:mm"},
+  us: |2024-03-07T22:20:30| as LocalDateTime {format: "MM/dd/yyyy hh:mm:ss a"}
+}

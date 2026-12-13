@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ blank: payload.r.blank, padded: payload.r.padded }

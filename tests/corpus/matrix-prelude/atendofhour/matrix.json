@@ -1,0 +1,203 @@
+{
+  "module": "lina::Prelude",
+  "function": "atEndOfHour",
+  "cases": [
+    {
+      "id": "typical",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(|09:30:00|)\n",
+      "out": "|09:59:59|"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take null"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(\"A1\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take String `\"A1\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(\"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take String `\"\"`"
+      }
+    },
+    {
+      "id": "a0-num",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(42)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `42`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Number `42`"
+      }
+    },
+    {
+      "id": "a0-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Number `2.5`"
+      }
+    },
+    {
+      "id": "a0-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(-3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Number `-3`"
+      }
+    },
+    {
+      "id": "a0-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "a0-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour([\"A1\", \"B2\", \"A1\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour({sku: \"A1\", qty: 2})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(|2024-03-15T09:30:00+01:00|)\n",
+      "out": "|2024-03-15T09:59:59+01:00|"
+    },
+    {
+      "id": "a0-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour(|2024-03-15T23:59:30|)\n",
+      "out": "|2024-03-15T23:59:59|"
+    },
+    {
+      "id": "a0-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\natEndOfHour((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`atEndOfHour` cannot take Function `(x:Any) -> …`"
+      }
+    }
+  ]
+}

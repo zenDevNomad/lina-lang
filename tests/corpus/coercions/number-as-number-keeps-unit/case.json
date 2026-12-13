@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "as",
+    "number",
+    "unit",
+    "metadata"
+  ],
+  "notes": "A Number coerced to Number keeps any unit as metadata; nothing is checked."
+}

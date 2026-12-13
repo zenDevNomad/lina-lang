@@ -1,0 +1,10 @@
+command: eval
+module: regression_format_number_scale.lina
+expect:
+  error_contains: "`formatNumber` scale must be a whole number from 0 to 1000"
+tags:
+- formatting
+- numeric
+- regression
+covers:
+- numeric

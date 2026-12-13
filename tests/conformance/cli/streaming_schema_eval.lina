@@ -1,0 +1,8 @@
+%lina 0.1
+output application/x-ndjson
+import contracts from "./streaming_schema_contracts.lina"
+input payload schema contracts.CustomersJson
+---
+payload
+  filter ((item) -> item.active)
+  map ((item) -> { id: item.id, label: upper(item.name) })

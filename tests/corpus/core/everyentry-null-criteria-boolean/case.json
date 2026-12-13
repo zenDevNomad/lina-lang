@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "objects",
+    "null",
+    "callbacks"
+  ],
+  "notes": "On a null literal, everyEntry is true for a criteria that gives a Boolean."
+}

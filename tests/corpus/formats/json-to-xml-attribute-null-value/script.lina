@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml
+---
+{ line @(sku: "AB-1", discount: null): "7" }

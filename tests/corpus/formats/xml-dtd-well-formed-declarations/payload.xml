@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!DOCTYPE order [
+  <!ELEMENT order (customer, (item | gift)+, note?)>
+  <!ELEMENT customer (#PCDATA)>
+  <!ELEMENT item EMPTY>
+  <!ELEMENT gift ANY>
+  <!ELEMENT note (#PCDATA | b)*>
+  <!NOTATION png PUBLIC "-//Example//NOTATION PNG Image//EN">
+  <!ATTLIST item sku CDATA #REQUIRED qty NMTOKEN "1" icon NOTATION (png) #IMPLIED>
+  <!ENTITY shop "Corner Shop">
+  <?audit checked?>
+]>
+<order><customer>Ana Ruiz at &shop;</customer><item sku="k-7"/><note>Leave at the door</note></order>

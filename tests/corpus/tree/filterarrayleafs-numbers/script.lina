@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.filterArrayLeafs([
+  5,
+  -2,
+  [8, -1, [0, -9]],
+  { k: [-4, 4] }
+], (v, p) -> v >= 0)

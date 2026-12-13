@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.arith",
+  "claim": "even when the period is zero (`|2024-01-01| + |PT0S|`)."
+}

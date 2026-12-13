@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "fun",
+    "overload",
+    "type"
+  ],
+  "notes": "when two overloads both accept the argument, checks which one is chosen."
+}

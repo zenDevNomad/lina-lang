@@ -1,0 +1,7 @@
+{
+  p: {
+    "__text": "Hello ",
+    b: "world",
+    "__text": " !<x>" as String {cdata: true}
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

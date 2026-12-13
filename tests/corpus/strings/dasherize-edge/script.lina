@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  digits: Strings.dasherize("tariff2023Rate"),
+  upperRun: Strings.dasherize("ABCCode"),
+  accent: Strings.dasherize("CaféMenuItem"),
+  mixedSeparators: Strings.dasherize("kWh_per Day-total"),
+  doubleSpace: Strings.dasherize("two  spaces")
+}

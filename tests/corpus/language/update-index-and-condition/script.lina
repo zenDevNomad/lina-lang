@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{ lines: [{ q: 1 }, { q: 2 }] } update {
+  l at .lines[0] if l.q == 1 -> l ++ { first: true }
+}

@@ -1,0 +1,12 @@
+var built = { "x\"y": 1, 'it\'s': 2, "back\\slash": 3, `tick`: 4, "日本": 5 }
+---
+{
+  "x\"y": built."x\"y",
+  "it's": built.'it\'s',
+  "back\\slash": built."back\\slash",
+  tick: built.tick,
+  "日本": built."日本",
+  fromPayload: payload."a\"b",
+  updated: { "a\"b": 0 } with { "a\"b": 1 },
+  matched: match (payload) { { "a\"b": v } -> v, _ -> null }
+}

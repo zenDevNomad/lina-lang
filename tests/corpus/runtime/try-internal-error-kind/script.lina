@@ -1,0 +1,18 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+import Numbers from "lina::core::Numbers"
+import Coercions from "lina::util::Coercions"
+var attempts = [
+  try(() -> sqrt(-9)),
+  try(() -> Numbers.fromRadixNumber("qq", 2)),
+  try(() -> Numbers.fromRadixNumber("1", 50)),
+  try(() -> Coercions.toUri("x y"))
+]
+---
+attempts
+  map {
+    kind: $.error.kind,
+    message: $.error.message,
+    fields: keysOf($.error)
+  }

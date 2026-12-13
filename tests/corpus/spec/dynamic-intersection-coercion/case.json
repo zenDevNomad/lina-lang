@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "any | `A & B` | keep a value that satisfies every member. Otherwise convert it to the first member it fails to satisfy. The result must satisfy all members or the conversion fails with `LR002`"
+}

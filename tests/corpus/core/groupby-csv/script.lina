@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload
+  groupBy $.region
+  mapObject ((rows, r) -> {
+    (r): rows
+      map $.store
+  })

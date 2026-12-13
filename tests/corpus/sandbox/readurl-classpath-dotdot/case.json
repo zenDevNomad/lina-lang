@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "readUrl",
+    "classpath",
+    "sandbox",
+    "error"
+  ],
+  "notes": "`..` never leaves the classpath, even when it ends inside it."
+}

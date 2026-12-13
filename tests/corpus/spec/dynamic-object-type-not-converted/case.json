@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "`{city: 5} as {city: String}` fails with \"cannot convert Object `{city: 5}` to {city: String}\" and `{city: \"5\"} as {city: Number}` fails too. Extra fields are kept unless the type is closed."
+}

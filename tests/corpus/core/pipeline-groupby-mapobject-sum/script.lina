@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+payload
+  groupBy $.currency
+  mapObject ((txs, cur) -> {
+    (cur): {
+      n: sizeOf(txs),
+      total: txs reduce ((t, acc = 0) -> acc + t.amount)
+    }
+  })

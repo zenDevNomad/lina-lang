@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "not",
+    "and",
+    "or",
+    "boolean",
+    "coercions"
+  ],
+  "notes": "not, !, and and or coerce the strings true and false in any case."
+}

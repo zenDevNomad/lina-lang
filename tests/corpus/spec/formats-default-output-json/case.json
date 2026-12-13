@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.outputs",
+  "claim": "The script result is written in the format of the `output` directive. Without one the output is `application/json` with default properties."
+}

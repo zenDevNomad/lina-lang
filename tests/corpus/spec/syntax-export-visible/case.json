@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "An overloaded function is exported when one of its declarations is. A module's unexported declarations remain usable inside it, also through its exported functions."
+}

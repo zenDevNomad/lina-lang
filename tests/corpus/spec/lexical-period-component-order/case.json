@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "at least one component MUST be present, and the components MUST appear in the order `Y`, `M`, `W`, `D`, then `T` and `H`, `M`, `S`"
+}

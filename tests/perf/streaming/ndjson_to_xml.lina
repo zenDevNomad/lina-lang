@@ -1,0 +1,9 @@
+%lina 0.1
+output application/xml
+---
+{
+  customers: {
+    customer: payload
+      map { id: $.id, vip: $.tier == "vip" }
+  }
+}

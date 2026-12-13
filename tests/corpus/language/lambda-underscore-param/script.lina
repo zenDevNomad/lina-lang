@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+["a", "b", "c"] map (_, i) -> i * i

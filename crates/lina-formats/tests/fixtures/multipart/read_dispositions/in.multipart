@@ -1,0 +1,25 @@
+--XB
+Content-Disposition: attachment; name="x"
+
+1
+--XB
+Content-Disposition: form-data; name="z"; filename="a b.txt"; extra=val
+
+3
+--XB
+Content-Disposition: form-data
+
+4
+--XB
+Content-Disposition: form-data; name=""
+
+5
+--XB
+Content-Disposition: form-data;name="q";filename=f
+
+6
+--XB
+CONTENT-DISPOSITION: form-data; name="w"
+
+8
+--XB--

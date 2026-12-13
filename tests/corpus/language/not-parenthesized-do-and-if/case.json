@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "operators",
+    "not",
+    "do",
+    "parentheses"
+  ],
+  "notes": "A parenthesized do block or if expression is a value that ! negates."
+}

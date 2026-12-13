@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  equals: Objects.someEntry({ status: "x" }, (v, k) -> k == "status"),
+  similar: Objects.someEntry({ status: "x" }, (v, k) -> k ~= "status"),
+  cast: Objects.someEntry({ status: "x" }, (v, k) -> k as String == "status")
+}

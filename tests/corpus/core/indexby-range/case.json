@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "indexBy",
+    "range"
+  ],
+  "notes": "a Range stands for an Array as a builtin argument, as for distinct and the other collection functions."
+}

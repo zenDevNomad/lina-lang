@@ -1,0 +1,4 @@
+%lina 0.1
+input payload: { a?: Number }
+---
+payload.a + 1

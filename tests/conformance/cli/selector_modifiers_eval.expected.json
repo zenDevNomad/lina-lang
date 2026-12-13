@@ -1,0 +1,11 @@
+{
+  "hasName": true,
+  "hasLastName": false,
+  "hasProjectedName": true,
+  "hasDynamicName": true,
+  "hasId": false,
+  "firstName": "Ada",
+  "projectedName": [
+    "Ada"
+  ]
+}

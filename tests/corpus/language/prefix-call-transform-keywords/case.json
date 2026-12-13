@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "map",
+    "filter",
+    "flatmap",
+    "groupby",
+    "orderby",
+    "call"
+  ],
+  "notes": "map, flatMap, filter, groupBy and orderBy can be called as prefix functions."
+}

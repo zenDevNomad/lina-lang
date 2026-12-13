@@ -1,0 +1,1 @@
+read("<!DOCTYPE r [<!ENTITY foo \"x\"><!ENTITY foo \"y\"><!ATTLIST r k CDATA \"d\">]><r>&foo;</r>", "xml", { supportDtd: true }) - "docType"

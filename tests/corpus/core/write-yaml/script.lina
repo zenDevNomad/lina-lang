@@ -1,0 +1,9 @@
+%lina 0.1
+output text/plain
+---
+write({
+  service: "billing",
+  replicas: 3,
+  ports: [80, 443],
+  debug: false
+}, "application/yaml")

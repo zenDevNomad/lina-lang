@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<po:PurchaseOrder xmlns:po="urn:fabrikam:procurement:po:v3" xmlns:adr="urn:fabrikam:common:address:v1" id="PO-55120" priority="high">
+  <po:IssueDate>2026-02-27</po:IssueDate>
+  <po:Buyer code="BUY-017">Ottilie Krämer</po:Buyer>
+  <adr:Address country="AT">
+    <adr:Name>Krämer Bau GmbH</adr:Name>
+    <adr:Street>Lastenstraße 4</adr:Street>
+    <adr:City>Linz</adr:City>
+  </adr:Address>
+  <po:Lines>
+    <po:Line no="1">
+      <po:Article>ANCHOR-M12-ZN</po:Article>
+      <po:Qty unit="BOX">12</po:Qty>
+      <po:Price>18.40</po:Price>
+    </po:Line>
+    <po:Line no="2">
+      <po:Article>DRILL-BIT-SDS-10</po:Article>
+      <po:Qty>25</po:Qty>
+      <po:Price>3.15</po:Price>
+    </po:Line>
+  </po:Lines>
+</po:PurchaseOrder>

@@ -1,0 +1,28 @@
+s: !!str 12
+s2: !!str true
+s3: !!str
+i: !!int "12"
+i2: !!int 1.5
+i3: !!int +1
+f: !!float 12
+f2: !!float '.5'
+f3: !!float +1.5
+b: !!bool "true"
+b2: !!bool TRUE
+b3: !!bool False
+nl: !!null whatever
+nl2: !!null ''
+ts: !!timestamp 2020-01-01
+bin: !!binary aGVsbG8=
+bin2: !!binary 12
+custom: !foo bar
+custom_num: !foo 12
+custom_quoted: !foo '12'
+nonspecific: ! 12
+local: !local x
+verbatim: !<tag:yaml.org,2002:int> '5'
+verbatim_custom: !<tag:x> 7
+set: !!set {a, b}
+omap: !!omap [a: 1, b: 2]
+seq_as_str: !!str [1]
+map: !!map {k: v}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "pluralize",
+    "edge"
+  ],
+  "notes": "irregular plurals are not recognised as already plural, people becomes peoples"
+}

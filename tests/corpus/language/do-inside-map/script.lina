@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+payload
+  map do {
+    var qty = $.qty ?? 0
+    var unit = $.unit
+    ---
+    { sku: $.sku, total: qty * unit }
+  }

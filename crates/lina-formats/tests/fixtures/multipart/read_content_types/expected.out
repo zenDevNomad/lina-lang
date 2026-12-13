@@ -1,0 +1,108 @@
+{
+  parts: {
+    t: {
+      headers: {
+        "Content-Disposition": {
+          name: "t",
+          subtype: "form-data"
+        },
+        "Content-Type": "text/plain; charset=UTF-8"
+      },
+      content: "plain" as String {raw: "cGxhaW4=" as Binary {base: "64"}, encoding: "UTF-8", mediaType: "text/plain; charset=UTF-8", mimeType: "text/plain"}
+    },
+    h: {
+      headers: {
+        "Content-Disposition": {
+          name: "h",
+          subtype: "form-data"
+        },
+        "Content-Type": "text/html"
+      },
+      content: "PGI+eDwvYj4=" as Binary {base: "64", raw: "PGI+eDwvYj4=" as Binary {base: "64"}, mediaType: "text/html", mimeType: "text/html"}
+    },
+    x: {
+      headers: {
+        "Content-Disposition": {
+          name: "x",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/xml"
+      },
+      content: {
+        a: "1"
+      } as Object {raw: "PGE+MTwvYT4=" as Binary {base: "64"}, mediaType: "application/xml", mimeType: "application/xml"}
+    },
+    c: {
+      headers: {
+        "Content-Disposition": {
+          name: "c",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/csv"
+      },
+      content: [
+        {
+          a: "1",
+          b: "2"
+        }
+      ] as Array {raw: "YSxiCjEsMg==" as Binary {base: "64"}, mediaType: "application/csv", mimeType: "application/csv"}
+    },
+    u: {
+      headers: {
+        "Content-Disposition": {
+          name: "u",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      content: {
+        a: "1",
+        b: "2"
+      } as Object {raw: "YT0xJmI9Mg==" as Binary {base: "64"}, mediaType: "application/x-www-form-urlencoded", mimeType: "application/x-www-form-urlencoded"}
+    },
+    y: {
+      headers: {
+        "Content-Disposition": {
+          name: "y",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/yaml"
+      },
+      content: {
+        a: 1
+      } as Object {raw: "YTogMQ==" as Binary {base: "64"}, mediaType: "application/yaml", mimeType: "application/yaml"}
+    },
+    j: {
+      headers: {
+        "Content-Disposition": {
+          name: "j",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/vnd.api+json"
+      },
+      content: {
+        a: 1
+      } as Object {raw: "eyJhIjogMX0=" as Binary {base: "64"}, mediaType: "application/vnd.api+json", mimeType: "application/vnd.api+json"}
+    },
+    b: {
+      headers: {
+        "Content-Disposition": {
+          name: "b",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/octet-stream"
+      },
+      content: "AAE=" as Binary {base: "64", raw: "AAE=" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    n: {
+      headers: {
+        "Content-Disposition": {
+          name: "n",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/x-ndjson"
+      },
+      content: "eyJhIjoxfQ==" as Binary {base: "64", raw: "eyJhIjoxfQ==" as Binary {base: "64"}, mediaType: "application/x-ndjson", mimeType: "application/x-ndjson"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

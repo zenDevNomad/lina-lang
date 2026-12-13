@@ -1,0 +1,3 @@
+output application/yaml indent=2
+---
+payload

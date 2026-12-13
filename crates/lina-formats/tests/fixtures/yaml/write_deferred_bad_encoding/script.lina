@@ -1,0 +1,3 @@
+output application/yaml deferred=true, encoding="bogus"
+---
+payload

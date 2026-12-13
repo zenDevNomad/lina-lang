@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+---
+{
+  jan31Leap: |2024-01-31| + |P1M|,
+  jan31Common: |2023-01-31| + |P1M|,
+  mar31Minus: |2024-03-31| - |P1M|,
+  aug31Plus: |2024-08-31| + |P1M|,
+  twoMonths: |2024-01-31| + |P2M|
+}

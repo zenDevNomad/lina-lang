@@ -1,0 +1,22 @@
+%lina 0.1
+output application/json
+import { try, orElse, orElseTry } from "lina::Runtime"
+import { isNumeric } from "lina::core::Strings"
+var parseQty = (v) -> try(() -> v as Number) orElse (() -> 0)
+var parseWhen = (v) -> try(() -> v as DateTime) orElseTry (() -> (v as LocalDateTime { format: "dd.MM.yyyy HH:mm" }) as String) orElse (() -> "unparseable")
+var lines = payload.lines
+  map ((l) -> {
+    sku: l.sku,
+    quantity: parseQty(l.qty),
+    quantityWasNumeric: isNumeric(l.qty ?? ""),
+    requestedAt: parseWhen(l.requested),
+    note: l.note ?? "-"
+  })
+---
+{
+  lines: lines,
+  warnings: lines
+    filter !$.quantityWasNumeric || $.requestedAt == "unparseable"
+    map ((l) -> "line " ++ l.sku ++ " needs manual review"),
+  totalQuantity: sum(lines.quantity)
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.compile",
+  "claim": "an `input` or `output` directive whose format is unknown … a bare `output`, text on such a line that is no `name=value` pair (`output application/csv header false`), a property its format does not have, or a property value of the wrong kind (`LC002`, with the message reading or writing would give, such as \"unknown writer property `foo` for JSON; known properties are …\")"
+}

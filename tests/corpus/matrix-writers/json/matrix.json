@@ -1,0 +1,208 @@
+{
+  "format": "application/json",
+  "cases": [
+    {
+      "id": "default-doc",
+      "script": "%lina 0.1\noutput application/json\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "default-scalars",
+      "script": "%lina 0.1\noutput application/json\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "default-string",
+      "script": "%lina 0.1\noutput application/json\n---\n\"a \\\"quoted\\\" ü\"\n",
+      "out": "\"a \\\"quoted\\\" ü\""
+    },
+    {
+      "id": "writeAttributes-true-doc",
+      "script": "%lina 0.1\noutput application/json writeAttributes=true\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "writeAttributes-true-scalars",
+      "script": "%lina 0.1\noutput application/json writeAttributes=true\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "writeAttributes-false-doc",
+      "script": "%lina 0.1\noutput application/json writeAttributes=false\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "writeAttributes-false-scalars",
+      "script": "%lina 0.1\noutput application/json writeAttributes=false\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "indent-true-doc",
+      "script": "%lina 0.1\noutput application/json indent=true\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "indent-true-scalars",
+      "script": "%lina 0.1\noutput application/json indent=true\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "indent-false-doc",
+      "script": "%lina 0.1\noutput application/json indent=false\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\"a\":1,\"b\":[1,\"x\",null,true],\"c\":{\"d\":null,\"e f\":1.5},\"g\":[],\"h\":{}}"
+    },
+    {
+      "id": "indent-false-scalars",
+      "script": "%lina 0.1\noutput application/json indent=false\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[0,0,1E+3,0.000001,\"😀\",\"2024-02-29\",\"PT1H\",null]"
+    },
+    {
+      "id": "encoding-utf-8-doc",
+      "script": "%lina 0.1\noutput application/json encoding=\"UTF-8\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "encoding-utf-8-scalars",
+      "script": "%lina 0.1\noutput application/json encoding=\"UTF-8\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "encoding-utf-16-doc",
+      "script": "%lina 0.1\noutput application/json encoding=\"UTF-16\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out_b64": "/v8AewAKACAAIAAiAGEAIgA6ACAAMQAsAAoAIAAgACIAYgAiADoAIABbAAoAIAAgACAAIAAxACwACgAgACAAIAAgACIAeAAiACwACgAgACAAIAAgAG4AdQBsAGwALAAKACAAIAAgACAAdAByAHUAZQAKACAAIABdACwACgAgACAAIgBjACIAOgAgAHsACgAgACAAIAAgACIAZAAiADoAIABuAHUAbABsACwACgAgACAAIAAgACIAZQAgAGYAIgA6ACAAMQAuADUACgAgACAAfQAsAAoAIAAgACIAZwAiADoAIABbAF0ALAAKACAAIAAiAGgAIgA6ACAAewB9AAoAfQ=="
+    },
+    {
+      "id": "encoding-utf-16-scalars",
+      "script": "%lina 0.1\noutput application/json encoding=\"UTF-16\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out_b64": "/v8AWwAKACAAIAAwACwACgAgACAAMAAsAAoAIAAgADEARQArADMALAAKACAAIAAwAC4AMAAwADAAMAAwADEALAAKACAAIAAi2D3eAAAiACwACgAgACAAIgAyADAAMgA0AC0AMAAyAC0AMgA5ACIALAAKACAAIAAiAFAAVAAxAEgAIgAsAAoAIAAgAG4AdQBsAGwACgBd"
+    },
+    {
+      "id": "encoding-iso-8859-1-doc",
+      "script": "%lina 0.1\noutput application/json encoding=\"ISO-8859-1\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "encoding-iso-8859-1-scalars",
+      "script": "%lina 0.1\noutput application/json encoding=\"ISO-8859-1\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"\\ud83d\\ude00\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "encoding-bogus-doc",
+      "script": "%lina 0.1\noutput application/json encoding=\"bogus\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "encoding-bogus-scalars",
+      "script": "%lina 0.1\noutput application/json encoding=\"bogus\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "skipNullOn-everywhere-doc",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"everywhere\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    true\n  ],\n  \"c\": {\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "skipNullOn-everywhere-scalars",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"everywhere\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\"\n]"
+    },
+    {
+      "id": "skipNullOn-elements-doc",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"elements\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`elements` is not a valid value for the writer property `skipNullOn`: expected one of `arrays`, `objects`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-elements-scalars",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"elements\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LC002",
+        "message": "`elements` is not a valid value for the writer property `skipNullOn`: expected one of `arrays`, `objects`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-attributes-doc",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"attributes\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`attributes` is not a valid value for the writer property `skipNullOn`: expected one of `arrays`, `objects`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-attributes-scalars",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"attributes\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LC002",
+        "message": "`attributes` is not a valid value for the writer property `skipNullOn`: expected one of `arrays`, `objects`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-objects-doc",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"objects\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "skipNullOn-objects-scalars",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"objects\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "skipNullOn-arrays-doc",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"arrays\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "skipNullOn-arrays-scalars",
+      "script": "%lina 0.1\noutput application/json skipNullOn=\"arrays\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\"\n]"
+    },
+    {
+      "id": "deferred-true-doc",
+      "script": "%lina 0.1\noutput application/json deferred=true\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "deferred-true-scalars",
+      "script": "%lina 0.1\noutput application/json deferred=true\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "deferred-false-doc",
+      "script": "%lina 0.1\noutput application/json deferred=false\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "deferred-false-scalars",
+      "script": "%lina 0.1\noutput application/json deferred=false\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "duplicateKeyAsArray-true-doc",
+      "script": "%lina 0.1\noutput application/json duplicateKeyAsArray=true\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "duplicateKeyAsArray-true-scalars",
+      "script": "%lina 0.1\noutput application/json duplicateKeyAsArray=true\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    },
+    {
+      "id": "duplicateKeyAsArray-false-doc",
+      "script": "%lina 0.1\noutput application/json duplicateKeyAsArray=false\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  \"a\": 1,\n  \"b\": [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  \"c\": {\n    \"d\": null,\n    \"e f\": 1.5\n  },\n  \"g\": [],\n  \"h\": {}\n}"
+    },
+    {
+      "id": "duplicateKeyAsArray-false-scalars",
+      "script": "%lina 0.1\noutput application/json duplicateKeyAsArray=false\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  \"2024-02-29\",\n  \"PT1H\",\n  null\n]"
+    }
+  ]
+}

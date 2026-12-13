@@ -1,0 +1,4 @@
+{
+  "tags": ["json", "typed-input", "array", "error"],
+  "notes": "A repeated key is no array in a format with typed values."
+}

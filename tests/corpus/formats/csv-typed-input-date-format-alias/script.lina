@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+type DeDate = Date { format: "dd.MM.yyyy" }
+type Amount = Number { format: "#,##0.00" }
+input payload: Array<{ booked: DeDate, amount: Amount }> format application/csv
+---
+payload
+  map ((row) -> {
+    month: row.booked.month,
+    iso: row.booked as String { format: "yyyy-MM-dd" },
+    doubled: row.amount * 2
+  })

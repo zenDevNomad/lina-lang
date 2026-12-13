@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.names",
+  "claim": "A type name that does not resolve is always `LC003`."
+}

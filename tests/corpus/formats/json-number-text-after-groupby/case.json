@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "numbers",
+    "groupBy"
+  ],
+  "notes": "groupBy reads its collection whole, so the input number text survives."
+}

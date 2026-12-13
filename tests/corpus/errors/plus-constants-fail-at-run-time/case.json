@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "operator",
+    "plus",
+    "error",
+    "constant"
+  ],
+  "notes": "+ and - of constants no overload takes fail when they run."
+}

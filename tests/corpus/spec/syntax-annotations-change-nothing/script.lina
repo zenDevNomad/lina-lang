@@ -1,0 +1,6 @@
+@Deprecated(since = "0.1", replacement = "b")
+@Experimental
+@Since("0.1")
+var a = 1
+---
+a

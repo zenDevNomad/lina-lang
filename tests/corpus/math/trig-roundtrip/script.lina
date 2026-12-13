@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+[
+  0,
+  30,
+  45,
+  60,
+  90
+]
+  map ((deg) -> {
+    deg: deg,
+    sin: Math.sin(Math.toRadians(deg)),
+    cos: Math.cos(Math.toRadians(deg))
+  })

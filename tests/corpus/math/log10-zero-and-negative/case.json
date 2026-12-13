@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "log10",
+    "null",
+    "edge"
+  ],
+  "notes": "-Infinity and NaN results are returned as null."
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  trailing: Binaries.readLinesWith("p1\np2\n" as Binary, "UTF-8"),
+  blanks: Binaries.readLinesWith("p1\n\n\np2" as Binary, "UTF-8"),
+  empty: Binaries.readLinesWith("" as Binary, "UTF-8"),
+  onlyNewline: Binaries.readLinesWith("\n" as Binary, "UTF-8")
+}

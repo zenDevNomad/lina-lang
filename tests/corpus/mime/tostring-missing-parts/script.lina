@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+var any = (v: Any) -> v
+---
+[
+  Mime.toString(any({})),
+  Mime.toString(any({ type: "text" })),
+  Mime.toString(any({
+    type: "a",
+    subtype: "b",
+    parameters: { q: "1" }
+  }))
+]

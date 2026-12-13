@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "default",
+    "coercion",
+    "error"
+  ],
+  "notes": "default catches failed coercions (also of and/or operands), not other errors."
+}

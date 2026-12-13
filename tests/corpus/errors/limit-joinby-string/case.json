@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "joinBy"
+  ],
+  "notes": "joinBy checks the string limit as it joins",
+  "flags": [
+    "--max-string-size=2K"
+  ]
+}

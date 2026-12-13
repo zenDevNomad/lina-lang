@@ -1,0 +1,7 @@
+%lina 0.1
+var prefix = "VIP"
+---
+{
+  label: (name) -> `${prefix}:${upper(name)}`,
+  extras: { source: "util", active: true }
+}

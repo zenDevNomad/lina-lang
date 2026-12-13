@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "check",
+    "arity",
+    "input"
+  ],
+  "notes": "A call with an argument from an untyped input is checked when it runs; this one never does."
+}

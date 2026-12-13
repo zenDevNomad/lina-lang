@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.names",
+  "claim": "An imported module reads no inputs: a name in a module that matches nothing in steps 1 to 5 is `LC003`, reported in the module."
+}

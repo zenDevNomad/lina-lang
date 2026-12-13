@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("depot: Graz\ntrucks:\n  - plate: G-1234\n    axles: 3\n  - plate: G-77\n    axles: 2\nactive: true", "application/yaml")

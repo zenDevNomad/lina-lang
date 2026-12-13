@@ -1,0 +1,36 @@
+%lina 0.1
+output application/json
+import { fail } from "lina::Runtime"
+import Strings from "lina::core::Strings"
+var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+var expand = (c: String) -> if (c matches /[0-9]/)
+  c
+else
+  (indexOf(letters, c) + 10) as String
+var mod97 = (iban: String) -> do {
+  var rearranged = iban[4 to -1] ++ iban[0 to 3]
+  var digits = ((rearranged splitBy ""
+    map expand($))) joinBy ""
+  ---
+  digits splitBy "" reduce ((d, acc = 0) -> (acc * 10 + d as Number) % 97)
+}
+var iban = upper(payload.creditor.iban replace /\s/ with ((it, index) -> ""))
+var lengths = {
+  AT: 20,
+  DE: 22,
+  CH: 21,
+  GB: 22
+}
+var lengthOk = lengths[(iban[0 to 1])] == sizeOf(iban)
+---
+if (!lengthOk)
+  fail("IBAN length invalid for " ++ payload.creditor.name)
+else if (mod97(iban) == 1)
+  {
+    iban: iban,
+    country: iban[0 to 1],
+    bankCode: iban[4 to 8],
+    valid: true
+  }
+else
+  fail("IBAN check failed for " ++ payload.creditor.name ++ ": " ++ iban)

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+payload.stock
+  mapObject ((qty, sku) -> if (qty > 0)
+    { (sku): qty }
+  else
+    null)

@@ -1,0 +1,15 @@
+[
+  write({
+    p: {
+      __text: "a ",
+      b: "x",
+      __text: " z"
+    }
+  }, "xml", { writeDeclaration: false }),
+  write({ p: { __text: "" } }, "xml", { writeDeclaration: false, indent: false }),
+  write({ p: { __text: "t" } }, "xml", {
+    writeDeclaration: false,
+    indent: false,
+    defaultNamespace: "urn:d"
+  })
+]

@@ -1,0 +1,8 @@
+input payload: { items: Array<{ active: Boolean, region: String }> }
+---
+{
+  regions: countBy(payload.items, (item) -> item.region == "EU"),
+  activeCount: countBy(payload.items, (item) -> item.active),
+  nullCount: countBy(null, (item) -> true),
+  grouped: partition(payload.items, (item) -> item.active)
+}

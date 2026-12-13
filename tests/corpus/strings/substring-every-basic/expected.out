@@ -1,0 +1,24 @@
+{
+  "pairs": [
+    "A1",
+    "B2",
+    "C3",
+    "D4"
+  ],
+  "uneven": [
+    "ABC",
+    "DEF",
+    "G"
+  ],
+  "one": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "wholeLength": [
+    "XYZ"
+  ],
+  "larger": [
+    "XYZ"
+  ]
+}

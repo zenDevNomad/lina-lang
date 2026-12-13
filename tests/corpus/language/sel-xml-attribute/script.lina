@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  no: payload.invoice.@no,
+  cur: payload.invoice.total.@currency,
+  missing: payload.invoice.@nope,
+  onText: payload.invoice.total
+}

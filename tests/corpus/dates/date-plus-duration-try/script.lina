@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+---
+try(() -> |2024-02-29| + |PT0.5S|).success

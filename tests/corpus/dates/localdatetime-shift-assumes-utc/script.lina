@@ -1,0 +1,7 @@
+%lina 0.1
+output application/lina
+---
+{
+  berlin: |2024-03-31T15:20:00| >> "Europe/Berlin",
+  offset: |2024-03-31T15:20:00| >> |-03:00|
+}

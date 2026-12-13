@@ -1,0 +1,5 @@
+%lina 0.1
+type MaybeNumber = Number | Null
+input payload: { amount?: MaybeNumber | Number }
+---
+payload.amount + 1

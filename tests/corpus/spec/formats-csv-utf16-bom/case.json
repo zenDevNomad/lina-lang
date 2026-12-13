@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "A leading BOM that fits `encoding` … is dropped and chooses the encoding, so a UTF-16 file reads without a property."
+}

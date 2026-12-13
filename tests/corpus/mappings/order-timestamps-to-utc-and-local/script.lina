@@ -1,0 +1,24 @@
+%lina 0.1
+output application/json
+import Periods from "lina::core::Periods"
+var utc = (s) -> s as DateTime >> "UTC"
+var cutoffHourUtc = 15
+var shipsSameDay = (dt: DateTime): Boolean -> (dt >> "UTC").hour < cutoffHourUtc
+---
+payload.orders
+  map ((o) -> do {
+    var placed = o.placedAt as DateTime
+    var promised = placed + |P3D|
+    ---
+    {
+      id: o.id,
+      placedUtc: utc(o.placedAt) as String { format: "yyyy-MM-dd'T'HH:mm:ssXXX" },
+      placedWarehouseLocal: (placed >> "+05:30") as String { format: "yyyy-MM-dd HH:mm" },
+      sapDate: (utc(o.placedAt) as Date) as String { format: "yyyyMMdd" },
+      promisedBy: promised as Date,
+      leadDays: daysBetween(placed as Date, o.deliveredOn as Date),
+      late: o.deliveredOn as Date > promised as Date,
+      sameDayDispatch: shipsSameDay(placed),
+      placedWeekday: placed as String { format: "EEE" }
+    }
+  })

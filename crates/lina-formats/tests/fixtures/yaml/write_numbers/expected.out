@@ -1,0 +1,13 @@
+%YAML 1.2
+---
+int: 1
+neg: -17
+dec: 1.5
+zero: 0
+exp: 1.5E+30
+small: 1E-7
+big: 123456789012345678901234567890
+precise: 0.1234567890123456789012345
+exp_neg: 2E-10
+one: 1
+hundred: 1E+2

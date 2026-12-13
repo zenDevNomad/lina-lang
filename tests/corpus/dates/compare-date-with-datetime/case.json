@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "comparison",
+    "edge"
+  ],
+  "notes": "Date never equals a DateTime, but ordering between them still works."
+}

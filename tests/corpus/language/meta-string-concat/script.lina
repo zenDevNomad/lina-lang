@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+var s = "abc" <~ { lang: "en" }
+---
+{ concat: (s ++ "d").^, upper: upper(s).^ }

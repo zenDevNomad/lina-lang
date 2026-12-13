@@ -1,0 +1,1209 @@
+{
+  "module": "lina::Core",
+  "function": "zip",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([], [3, 1, 2])\n",
+      "out": "[]"
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([null, 1, \"x\"], [3, 1, 2])\n",
+      "out": "[\n  [\n    null,\n    3\n  ],\n  [\n    1,\n    1\n  ],\n  [\n    \"x\",\n    2\n  ]\n]"
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([[1], [2, 3]], [3, 1, 2])\n",
+      "out": "[\n  [\n    [\n      1\n    ],\n    3\n  ],\n  [\n    [\n      2,\n      3\n    ],\n    1\n  ]\n]"
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([{ a: 1 }, { a: 2, b: \"x\" }], [3, 1, 2])\n",
+      "out": "[\n  [\n    {\n      a: 1\n    },\n    3\n  ],\n  [\n    {\n      a: 2,\n      b: \"x\"\n    },\n    1\n  ]\n]"
+    },
+    {
+      "id": "a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([\"b\", \"a\", \"c\"], [3, 1, 2])\n",
+      "out": "[\n  [\n    \"b\",\n    3\n  ],\n  [\n    \"a\",\n    1\n  ],\n  [\n    \"c\",\n    2\n  ]\n]"
+    },
+    {
+      "id": "a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"abc\" as Binary, [3, 1, 2])\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Binary`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(|2024-02-29|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Date `|2024-02-29|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(|2024-02-29T10:20:30Z|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take DateTime `|2024-02-29T10:20:30Z|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(|2024-03-10T02:30:00.5-05:00|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(1.5, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Number `1.5` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(|PT1H30M|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Period `|PT1H30M|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(false, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Boolean `false` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(upper, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Function `(text:String) -> …` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip((x) -> x, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Function `(x:Any) -> …` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip((x, y) -> x, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Function `(x:Any, y:Any) -> …` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(123456789012345678901234567890, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Number `123456789012345678901234567890` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(2, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Number `2` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"k\" as Key, [3, 1, 2])\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Key`"
+      }
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(|2024-02-29T10:20:30|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(|10:20:30|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take LocalTime `|10:20:30|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(-3, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Number `-3` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(-2.5, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Number `-2.5` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(-0, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Number `0` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(null, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take null and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip({ a: 1, b: \"x\" }, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Object `{a: 1, b: \"x\"}` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip({}, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Object `{}` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip({ a: { b: [1, null] }, c: null }, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Object `{a: {b: [1, null]}, c: null}` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(|P1Y2M3D|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Period `|P1Y2M3D|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(to(1, 3), [3, 1, 2])\n",
+      "out": "[\n  [\n    1,\n    3\n  ],\n  [\n    2,\n    1\n  ],\n  [\n    3,\n    2\n  ]\n]"
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(/a(b)?/, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Regex `/a(b)?/` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"abc\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"a😀b\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"a😀b\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"é\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"é\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"2024-02-29\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"2024-02-29\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"-1.5\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"-1.5\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"123\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"123\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"İı\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"İı\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"Straße\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"Straße\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"  a b  \", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"  a b  \"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(\"hello World\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take String `\"hello World\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(|10:20:30+01:00|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Time `|10:20:30+01:00|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(|-05:00|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take TimeZone `|-05:00|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(0.000001, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Number `0.000001` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(true, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Boolean `true` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(0, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Number `0` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], [])\n",
+      "out": "[]"
+    },
+    {
+      "id": "a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], [null, 1, \"x\"])\n",
+      "out": "[\n  [\n    3,\n    null\n  ],\n  [\n    1,\n    1\n  ],\n  [\n    2,\n    \"x\"\n  ]\n]"
+    },
+    {
+      "id": "a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], [[1], [2, 3]])\n",
+      "out": "[\n  [\n    3,\n    [\n      1\n    ]\n  ],\n  [\n    1,\n    [\n      2,\n      3\n    ]\n  ]\n]"
+    },
+    {
+      "id": "a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "[\n  [\n    3,\n    {\n      a: 1\n    }\n  ],\n  [\n    1,\n    {\n      a: 2,\n      b: \"x\"\n    }\n  ]\n]"
+    },
+    {
+      "id": "a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], [\"b\", \"a\", \"c\"])\n",
+      "out": "[\n  [\n    3,\n    \"b\"\n  ],\n  [\n    1,\n    \"a\"\n  ],\n  [\n    2,\n    \"c\"\n  ]\n]"
+    },
+    {
+      "id": "a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<R>`, got `Binary`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Number `1.5`"
+      }
+    },
+    {
+      "id": "a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Boolean `false`"
+      }
+    },
+    {
+      "id": "a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Number `2`"
+      }
+    },
+    {
+      "id": "a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<R>`, got `Key`"
+      }
+    },
+    {
+      "id": "a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Number `-3`"
+      }
+    },
+    {
+      "id": "a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Number `0`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and null"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], to(1, 3))\n",
+      "out": "[\n  [\n    3,\n    1\n  ],\n  [\n    1,\n    2\n  ],\n  [\n    2,\n    3\n  ]\n]"
+    },
+    {
+      "id": "a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"\"`"
+      }
+    },
+    {
+      "id": "a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Number `0`"
+      }
+    },
+    {
+      "id": "all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Null`; expected `Array<R>`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take null and null"
+      }
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nzip([3, 1, 2], [3, 1, 2])\n",
+      "out": "[\n  [\n    3,\n    3\n  ],\n  [\n    1,\n    1\n  ],\n  [\n    2,\n    2\n  ]\n]"
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nzip(ns0, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nzip([3, 1, 2], ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<R>`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`zip` cannot take Array `[3, 1, 2]` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

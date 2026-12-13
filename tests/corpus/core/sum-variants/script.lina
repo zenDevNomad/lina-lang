@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+---
+{
+  ints: sum([
+    1,
+    2,
+    3,
+    4
+  ]),
+  decs: sum([0.1, 0.2]),
+  empty: sum([]),
+  neg: sum([-5, 5]),
+  single: sum([42])
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.reader",
+  "claim": "so alias bombs fail early (\"aliases expand to more than 1000000 nodes, the limit set by `maxEntityCount`\")"
+}

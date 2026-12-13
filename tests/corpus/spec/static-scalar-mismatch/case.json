@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.assignability",
+  "claim": "No other scalar type fits `String`, `Key`, `Number`, `Boolean`, a date or time, `TimeZone`, `Period` or `Binary` (\"no\": `upper(3)`, `abs(\"3\")` and `isLeapYear(1)` are reported as `LC017`)."
+}

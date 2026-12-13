@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+[
+  "Öl",
+  "Ofen",
+  "Zug",
+  "Äpfel",
+  "Apfel"
+]
+  orderBy $

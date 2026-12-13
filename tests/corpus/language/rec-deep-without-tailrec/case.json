@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "recursion",
+    "edge"
+  ],
+  "notes": "plain tail-shaped recursion with a modest depth works without the annotation."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "objectFields",
+    "generics"
+  ],
+  "notes": "Applying Envelope to String makes the body field a String."
+}

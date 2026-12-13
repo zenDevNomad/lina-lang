@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  e: |2024-09-08| as String { format: "e" },
+  c: |2024-09-08| as String { format: "c" },
+  u: |2024-09-08| as String { format: "u" }
+}

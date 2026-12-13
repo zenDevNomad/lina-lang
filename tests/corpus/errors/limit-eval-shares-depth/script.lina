@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import eval from lina::Runtime
+var nested = "var e = (n) -> if (n == 0) 0 else 1 + e(n - 1)\n---\ne(45)"
+var d = (n) -> if (n == 0)
+  eval("m", { m: nested }).result.value
+else
+  1 + d(n - 1)
+---
+d(45)

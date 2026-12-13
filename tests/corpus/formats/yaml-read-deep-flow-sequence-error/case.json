@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "yaml",
+    "read",
+    "depth",
+    "error",
+    "edge"
+  ],
+  "notes": "past 1100 flow levels the parser stops first; the message is the same as below."
+}

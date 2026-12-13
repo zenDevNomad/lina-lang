@@ -1,0 +1,7 @@
+[
+  "2024-03-01" as Date,
+  "10:00" as Time,
+  "10:00" as LocalTime,
+  "2024-03-01T10:00:00" as DateTime,
+  "2024-03-01T10:00:00" as LocalDateTime
+]

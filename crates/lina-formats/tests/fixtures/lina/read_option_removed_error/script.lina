@@ -1,0 +1,4 @@
+input payload application/lina onlyData=true
+output application/json
+---
+payload

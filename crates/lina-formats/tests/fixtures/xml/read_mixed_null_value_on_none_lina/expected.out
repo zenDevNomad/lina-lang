@@ -1,0 +1,9 @@
+{
+  a: {
+    "__text": "\n  ",
+    b: "1",
+    "__text": "\n  t\n  ",
+    c: "",
+    "__text": "\n"
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

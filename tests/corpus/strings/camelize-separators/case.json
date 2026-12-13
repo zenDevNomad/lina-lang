@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "camelize",
+    "edge"
+  ],
+  "notes": "only underscores are treated as separators; dashes, spaces and dots are kept, and only the first character is lowercased"
+}

@@ -1,0 +1,9 @@
+{
+  orderIds: payload.orders.*id,
+  codes: payload..code,
+  customerName: payload."customer-name",
+  lineIds: payload.orders.*"line-id",
+  errorCodes: payload.."error-code",
+  orderValues: payload.orders.*,
+  allValues: payload..*
+}

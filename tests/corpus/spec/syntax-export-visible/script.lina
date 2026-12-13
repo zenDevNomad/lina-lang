@@ -1,0 +1,8 @@
+import util from "./modules/util.lina"
+---
+[
+  util.shown,
+  util.show(1),
+  util.show("a"),
+  util::shown
+]

@@ -1,0 +1,16 @@
+{
+  "tags": [
+    "mapping",
+    "group",
+    "aggregation",
+    "groupBy",
+    "mapObject",
+    "pluck",
+    "sum",
+    "avg",
+    "date-format",
+    "orderBy",
+    "maxBy"
+  ],
+  "notes": "a sum over a one-element group is a computation, so 2210.0 prints canonically as 2210, as its avg does."
+}

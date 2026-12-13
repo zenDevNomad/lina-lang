@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "lambda",
+    "error"
+  ],
+  "notes": "underscore is not accepted as a lambda parameter name."
+}

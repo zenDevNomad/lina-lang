@@ -1,0 +1,7 @@
+import try, fail from lina::Runtime
+var check = (n) -> if (n > 1)
+  fail("too big: $(n)")
+else
+  n
+---
+try(() -> check(5)).error - "location"

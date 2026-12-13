@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  region: "Europe/Berlin" as TimeZone,
+  offset: "+02:00" as TimeZone,
+  utc: "UTC" as TimeZone,
+  kind: typeOf("Asia/Tokyo" as TimeZone)
+}

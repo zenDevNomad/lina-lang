@@ -1,0 +1,37 @@
+[
+  {
+    "value": "ICU",
+    "alpha": true,
+    "numeric": false,
+    "upper": true,
+    "blank": false
+  },
+  {
+    "value": "Ward 3",
+    "alpha": false,
+    "numeric": false,
+    "upper": false,
+    "blank": false
+  },
+  {
+    "value": "000917",
+    "alpha": false,
+    "numeric": true,
+    "upper": false,
+    "blank": false
+  },
+  {
+    "value": "  ",
+    "alpha": false,
+    "numeric": false,
+    "upper": false,
+    "blank": true
+  },
+  {
+    "value": "o2sat",
+    "alpha": false,
+    "numeric": false,
+    "upper": false,
+    "blank": false
+  }
+]

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  dot: "1.2.3" replace "." with ((it, index) -> "_"),
+  dollar: "price" replace "price" with ((it, index) -> "\$5"),
+  paren: "(a)(b)" replace "(" with ((it, index) -> "[")
+}

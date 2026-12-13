@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "types",
+    "checker",
+    "error"
+  ],
+  "notes": "The checker lets text through where a type is expected; the call fails when it runs."
+}

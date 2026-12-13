@@ -1,0 +1,9 @@
+type N = Number | Nothing
+type A = Number | Any
+---
+[
+  1 is N,
+  "a" is N,
+  "a" is A,
+  null is A
+]

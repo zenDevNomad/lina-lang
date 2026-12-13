@@ -1,0 +1,167 @@
+# Lina website
+
+[Main site](https://lina-lang.up.railway.app/) · [Playground](https://lina-lang.up.railway.app/playground/) · [Tutorial](https://lina-lang.up.railway.app/tutorial/) · [Reference](https://lina-lang.up.railway.app/reference/) · [Downloads](https://lina-lang.up.railway.app/download/)
+
+Astro builds the application pages and Starlight builds the documentation. Caddy serves the static output on Railway. No application server, database or server-side script evaluation is required. Each editor starts a dedicated Web Worker running the Rust engine compiled to WebAssembly. The home page never starts that worker. Its movie loads on demand.
+
+## Build and test
+
+Start at the repository root with the pinned Rust toolchain, Node.js 22.23.4 or newer and npm. Install `cargo-about` to include third-party notices when building for publication.
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo run --locked -q -p xtask -- playground --engine-only --smoke
+cargo run --locked -q -p xtask -- website
+cd website
+npm run dev
+```
+
+Open `http://localhost:4321/lina/`. The website task installs locked dependencies, builds the CLI and the site, checks generated pages, links and browser examples, and runs the documentation examples with the CLI. For a first documentation-only edit you can run `npm ci` and `npm run dev` without building the engine.
+
+| Command in `website/` | Purpose |
+| --- | --- |
+| `npm run generate` | Rebuild generated reference data, standard library pages and the specification. |
+| `npm run build` | Build `dist` for the local documentation base `/lina/`. |
+| `npm run build:railway` | Build the root paths and canonical links for Railway. |
+| `npm run preview` | Serve the last Pages build locally. |
+| `npm run check` | Verify generated content, project terminology, built links, examples and the reference index. |
+| `npm run typecheck` | Check Astro components and TypeScript. |
+| `npm run test:examples` | Compare documentation examples with the native CLI. Pass `-- guide/` to select a section. |
+| `npm run test:engine` | Run the course, examples, browser links and reference against WebAssembly. |
+| `npm run test:browser` | Exercise the last build in Chrome. Includes keyboard, small-screen, accessibility, playback and editor tests. |
+
+For commands that run Lina, export `LINA_BIN="$PWD/../target/release/lina"` or put `lina` on PATH.
+
+`npm run test:browser` uses the system Chrome channel for H.264 playback. For coverage in all three engines, run `npx playwright install firefox webkit` once and then `npx playwright test`. The suite fulfills requests from `dist` without a dev server. To test a deployed build, set `TEST_SITE` to its full root URL including the trailing slash. The build in `dist` must match the target site.
+
+## Change an exercise or example
+
+- `src/lessons/` contains the chapter sequence, explanations, starter scripts, solutions and fixed inputs. Each lesson needs a stable ID, an unsolved starter that runs, and an expected output for each case. Use the same concept with another input to check that a solution generalizes. Inline backticks display code.
+- `src/lib/samples.mjs` contains the introductory projects. `scripts/library.mjs` adds curated examples from the documentation. The `mail` project also appears in the [trailer](film/README.md) and the CLI downloads.
+- `src/lib/workspace.mjs` defines the project and its link format. A `#workspace=` fragment is a base64url-encoded UTF-8 project. Anyone with the link can read the entire project.
+- `src/client/engine.ts` handles worker startup, cancellation and timeouts. `src/client/engine.worker.ts` loads the engine. An edit supersedes any pending calculation.
+- The [film sources and rendering instructions](film/README.md) are independent of normal site builds.
+
+## Publish the site
+
+The production service is named `lina` in the `lina` Railway project. The Docker image only includes Caddy, its configuration and the files staged under `public/`. Never point `railway up` at the repository root. Build locally in `website/` and stage into a new directory.
+
+```sh
+export LINA_BIN="$PWD/../target/release/lina"
+npm run build:railway
+npm run check
+npm run typecheck
+npm run test:examples
+npm run test:browser
+stage=$(mktemp -d)
+npm run stage -- "$stage" --published
+cd "$stage"
+railway link --project lina --environment production --service lina
+railway status
+railway up --environment production --service lina --ci
+railway service status
+```
+
+For a web-only update, `--published` fetches the five preview archives and their Rust source archive. For a new release, omit it to use `../target/downloads/`. Staging verifies every size and SHA-256 digest against `src/generated/downloads.json` and precompresses text, JavaScript and WebAssembly. The page and the archives deploy together. The manifest records the full source commit. The filename and `lina --version` use the first 12 characters.
+
+Staging hashes the inline scripts in the built HTML and writes the content security policy into the staged Caddyfile. The policy permits local scripts, those exact inline scripts and WebAssembly compilation. The standalone preview tests use the same policy. If the HTML or scripts change, stage the site again.
+
+The Railway domain targets port 8080. The service sets `PORT=8080` for the `/health` check. It uses one replica, idle sleeping, 0.1 vCPU and 125,000,000 bytes of memory. Resource limits do not cap transfer charges. There is no build farm or extra storage service. The separate GitHub Pages workflow builds on pushes to `main` and links to the same Railway downloads.
+
+### Package a new CLI preview
+
+Start from the same clean commit on each build host. Use Python 3.11+, the
+pinned Rust toolchain, the required Rust targets and `cargo-auditable`. The
+Linux cross-builds need Clang, `llvm-ar` and MinGW-w64. Packaging also needs
+Node and `cargo-about`. Run these commands from the repository root.
+
+```sh
+# macOS
+python3 website/scripts/package-downloads.py --build-only \
+  aarch64-apple-darwin x86_64-apple-darwin
+
+# Linux
+python3 website/scripts/package-downloads.py --build-only \
+  x86_64-unknown-linux-musl aarch64-unknown-linux-musl x86_64-pc-windows-gnu
+```
+
+Copy the verified `lina` and `lina-lsp` pairs (with `.exe` on Windows)
+to the packaging host, keeping the `target/<target>/dist/` paths. Check the
+file hashes against the build host before packaging. The script checks
+both version markers against the checkout and includes the examples, crate
+licenses and [native runtime notices](../packaging/notices/README.md).
+
+```sh
+python3 website/scripts/package-downloads.py --package-only
+(cd target/downloads && shasum -a 256 -c SHA256SUMS)
+```
+
+Without flags the script builds all five pairs and packages them in one
+checkout. Test the archives and commit `src/generated/downloads.json`
+with any download or installation page changes. Keep the archives under
+`target/downloads/`. The source archive contains the Rust workspace from the same commit, without Git history.
+To rebuild the tools from the extracted directory, run `cargo build --locked --profile dist -p lina-cli -p lina-lsp`.
+Set `LINA_GIT_COMMIT` to the manifest revision to include the original version stamp.
+
+Each new build needs a new revision because production
+caches versioned archives as immutable.
+
+Run `node website/scripts/check-download.mjs target/downloads` on a matching
+host to test the install commands in a temporary home. After deployment,
+run [Check published CLI previews](../.github/workflows/previews.yml) on
+`main` in GitHub Actions. It verifies all five downloads on their respective
+operating systems and CPUs. Each job checks the checksum, runs the same
+commands as the download page, verifies both versions and the notices,
+starts the language server and runs a bundled example. The installed CLI
+then runs the conformance suite in `tests/conformance/cli`.
+
+## Writing pages
+
+Pages are Markdown (or MDX) files under `src/content/docs/`. The sidebar in `src/sidebar.mjs` orders pages by `sidebar.order` in their front matter. Link to other pages with absolute paths that include the base and a trailing slash, such as `/lina/guide/selectors/`.
+
+The site teaches the Lina language only. `scripts/check-terms.mjs` fails when a page names one of the terms that `scripts/terms.mjs` keeps as hashes (`node --test scripts/terms.test.mjs` tests the guard).
+
+### Runnable examples
+
+Every complete script on a page is a test. Code blocks belong to an example when their meta string has `test="<id>"`. To share one input or module across two examples on the same page, give its fence both IDs, as in `test="report unit"`.
+
+````md
+```json title="orders.json" test="totals" input
+{ "orders": [{ "id": 1, "total": 9.5 }] }
+```
+
+```lina test="totals"
+output application/json
+---
+payload.orders map (order) -> order.total
+```
+
+```json title="Output" test="totals" output
+[
+  9.5
+]
+```
+````
+
+| Block | Meta |
+| --- | --- |
+| The script (one per example) | ` ```lina test="id" `, optionally `title="name.lina"`, `args="-p region=EU"` (more `lina run` arguments) or `cmd="unit"` / `cmd="check"` (run `lina unit` / `lina check` on it) |
+| An input | ` ```json test="id" input ` (named `payload`) or `input="customers"`. A title of `title="customers.csv"` sets the file name, and with it the format |
+| Another file, such as a module | ` ```lina test="id" file="lib/pricing.lina" ` |
+| The expected standard output | ` ```json test="id" output ` |
+| An expected failure | ` ```text test="id" error `: the run must fail and standard error must contain each line |
+| An expected warning | ` ```text test="id" warning `: the run must succeed and standard error must contain each line |
+
+`npm run test:examples` writes each example's files into a temporary directory and runs `lina run -f <script> -i <name>=<file>...`. Browser examples also get a "Try it in the playground" link with all inputs and files. Use the `cli` flag on a script fence if the example needs a host-only feature.
+
+### Generated pages
+
+`scripts/gen-reference.mjs` builds the following files from their sources.
+
+| Page | Source |
+| --- | --- |
+| `reference/stdlib/*.md` | `docs/reference/stdlib.md`, itself generated from the builtin registry by `cargo run -p xtask -- stdlib-docs`. Each example is rewritten as a Lina script and run to record its output. |
+| `reference/error-codes.md` | `docs/error-codes.md` |
+| `reference/changelog.md` | `CHANGELOG.md` |
+| `src/generated/formats.json` | `dataFormatsDescriptor()` of the binary. `npm run check` also checks that each format page documents every property in it |
+| `src/generated/functions.json` | Standard library docs, signatures, runnable projects and the CLI results linked to each entry |

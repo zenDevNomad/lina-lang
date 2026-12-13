@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "text where a Number, Boolean, date or other scalar is declared becomes that value, as `as` converts it, and the script sees the converted value ([5.1.11](formats.md#formats.common.declared)). Inputs without a declared type are lazy as above, and keep their text."
+}

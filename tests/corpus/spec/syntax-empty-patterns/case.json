@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "The `{}` pattern matches any object; to match only the empty object, write `o if o ~= {} -> …`. `[]` matches only the empty array."
+}

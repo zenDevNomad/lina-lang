@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+var count = payload.count
+var flags = payload.flags
+var total = () -> payload.count
+---
+{
+  count: typeOf(count),
+  flags: flags,
+  total: typeOf(total())
+}

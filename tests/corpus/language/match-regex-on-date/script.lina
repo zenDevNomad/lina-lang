@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match (|2024-03-09|) {
+  parts matches /(\d+)-(\d+)-(\d+)/ -> parts[(1)],
+  _ -> "none"
+}

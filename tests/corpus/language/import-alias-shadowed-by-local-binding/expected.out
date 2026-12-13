@@ -1,0 +1,12 @@
+{
+  "param": [
+    10,
+    20
+  ],
+  "block": 5,
+  "pattern": 6,
+  "update": {
+    "a": 7
+  },
+  "module": 999
+}

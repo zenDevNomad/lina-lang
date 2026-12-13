@@ -1,0 +1,6 @@
+import try, fail from lina::Runtime
+---
+[
+  try(() -> fail()).error.message,
+  try(() -> fail("m")).error.kind
+]

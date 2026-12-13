@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+payload.orders
+  filter $.status == "SHIPPED"
+  map { id: $.orderId, total: $.amount }
+  orderBy -$.total

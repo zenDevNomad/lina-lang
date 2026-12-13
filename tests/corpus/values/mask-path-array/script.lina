@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+Values.mask(payload, ["patient", "dob"]) with ((it, index) -> "REDACTED")

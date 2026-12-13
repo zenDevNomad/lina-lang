@@ -1,0 +1,11 @@
+import * from lina::core::Binaries
+var mime = "text/plain; charset=ISO-8859-1"
+var encoded = write("é", mime)
+---
+{
+  bytes: toHex(encoded),
+  back: read(encoded, mime),
+  text: read("é", mime),
+  ascii: typeOf(write("abc", mime)),
+  explicit: write("é", mime, { encoding: "UTF-8" })
+}

@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "baseTypeOf"
+  ],
+  "notes": "the base type of a literal union is shown as a union of the literal base types."
+}

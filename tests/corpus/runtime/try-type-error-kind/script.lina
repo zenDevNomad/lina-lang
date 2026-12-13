@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+do {
+  var r = Runtime.try(() -> upper(payload.count))
+  ---
+  { success: r.success, kind: r.error.kind }
+}

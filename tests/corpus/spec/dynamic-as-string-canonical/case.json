@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "Number, Boolean, Key, temporal, Type | String | their canonical text: `1.50 as String` is `\"1.5\"`, `true as String` is `\"true\"`"
+}

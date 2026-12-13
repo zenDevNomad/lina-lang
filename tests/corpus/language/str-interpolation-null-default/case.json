@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "interpolation",
+    "null",
+    "default"
+  ],
+  "notes": "An interpolated null fails the Append, which default catches."
+}

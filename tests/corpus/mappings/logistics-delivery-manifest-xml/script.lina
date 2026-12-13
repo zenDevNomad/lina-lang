@@ -1,0 +1,24 @@
+%lina 0.1
+output application/xml
+ns m http://schemas.donaulog.example/manifest/2
+var stops = payload.deliveries
+  groupBy $.stop as String
+---
+{
+  m#Manifest @(route: payload.routeId, date: payload.date, vehicle: payload.vehicle.plate): {
+    m#Driver: payload.vehicle.driver,
+    m#Stops: {
+      (stops pluck ((deliveries, stopNo) -> {
+        m#Stop @(seq: stopNo as String, parcels: sizeOf(deliveries)): {
+          m#Address: deliveries[(0)].address,
+          m#Consignments: {
+            (deliveries
+              orderBy $.id
+              map ((d) -> { m#Consignment @(id: d.id, (cod: d.cashOnDelivery) if d.cashOnDelivery != null): { m#Recipient: d.recipient, m#WeightKg: d.kg } }))
+          }
+        }
+      }))
+    },
+    m#Totals @(stops: sizeOf(keysOf(stops)), kg: sum(payload.deliveries.kg)): null
+  }
+}

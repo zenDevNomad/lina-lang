@@ -1,0 +1,11 @@
+{
+  r: {
+    a: null,
+    b @(y: "1"): null,
+    c: "x",
+    d: {
+      e: null
+    },
+    f @(nil: "true"): null
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

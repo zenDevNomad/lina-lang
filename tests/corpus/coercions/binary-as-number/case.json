@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "binary",
+    "number"
+  ],
+  "notes": "A Binary of one byte coerces to that byte, unsigned."
+}

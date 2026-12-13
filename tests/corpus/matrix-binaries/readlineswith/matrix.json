@@ -1,0 +1,990 @@
+{
+  "module": "lina::core::Binaries",
+  "function": "readLinesWith",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith([], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith([null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith([[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(|2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take DateTime `|2024-02-29T10:20:30Z|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Number `1.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(|PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Period `|PT1H30M|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith((x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Function `(x:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith((x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Function `(x:Any, y:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Number `123456789012345678901234567890` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Binary`, got `Key`"
+      }
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(|2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(|10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(-3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Number `-3` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(-2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Number `-2.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(-0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith({}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(|P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Period `|P1Y2M3D|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(/a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"a😀b\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"é\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"2024-02-29\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"-1.5\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"123\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"İı\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"Straße\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"  a b  \", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"hello World\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(|10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(|-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Number `0.000001` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, [])\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Array<Nothing>`"
+      }
+    },
+    {
+      "id": "a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, [null, 1, \"x\"])\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+      }
+    },
+    {
+      "id": "a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, [[1], [2, 3]])\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+      }
+    },
+    {
+      "id": "a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, [3, 1, 2])\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Array<3 | 1 | 2>`"
+      }
+    },
+    {
+      "id": "a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+      }
+    },
+    {
+      "id": "a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, [\"b\", \"a\", \"c\"])\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+      }
+    },
+    {
+      "id": "a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, |2024-02-29|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Date`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, |2024-02-29T10:20:30Z|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `DateTime`"
+      }
+    },
+    {
+      "id": "a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, |2024-03-10T02:30:00.5-05:00|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `DateTime`"
+      }
+    },
+    {
+      "id": "a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, 1.5)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `1.5`"
+      }
+    },
+    {
+      "id": "a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, |PT1H30M|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Period`"
+      }
+    },
+    {
+      "id": "a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, false)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `false`"
+      }
+    },
+    {
+      "id": "a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, upper)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+      }
+    },
+    {
+      "id": "a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, (x) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `(x) -> …`"
+      }
+    },
+    {
+      "id": "a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, (x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `(x, y) -> …`"
+      }
+    },
+    {
+      "id": "a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, 123456789012345678901234567890)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, 2)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `2`"
+      }
+    },
+    {
+      "id": "a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"k\" as Key)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`k` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, |2024-02-29T10:20:30|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `LocalDateTime`"
+      }
+    },
+    {
+      "id": "a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, |10:20:30|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `LocalTime`"
+      }
+    },
+    {
+      "id": "a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, -3)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `-3`"
+      }
+    },
+    {
+      "id": "a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, -2.5)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `-2.5`"
+      }
+    },
+    {
+      "id": "a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, -0)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `-0`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, null)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Null`"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, {})\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Object`"
+      }
+    },
+    {
+      "id": "a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, { a: { b: [1, null] }, c: null })\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+      }
+    },
+    {
+      "id": "a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, |P1Y2M3D|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Period`"
+      }
+    },
+    {
+      "id": "a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, to(1, 3))\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Range`"
+      }
+    },
+    {
+      "id": "a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, /a(b)?/)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Regex`"
+      }
+    },
+    {
+      "id": "a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"a😀b\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`a😀b` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"é\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`é` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"2024-02-29\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`2024-02-29` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"-1.5\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-1.5` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"123\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`123` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"İı\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`İı` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"Straße\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`Straße` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"  a b  \")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`  a b  ` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"hello World\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`hello World` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, |10:20:30+01:00|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Time`"
+      }
+    },
+    {
+      "id": "a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, |-05:00|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `TimeZone`"
+      }
+    },
+    {
+      "id": "a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, 0.000001)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `0.000001`"
+      }
+    },
+    {
+      "id": "a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, true)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `true`"
+      }
+    },
+    {
+      "id": "a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, 0)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `0`"
+      }
+    },
+    {
+      "id": "all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Null`; expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take null and null"
+      }
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.readLinesWith(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\nns ns0 http://example.com/ns0\n---\nBinaries.readLinesWith(ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Binary`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`readLinesWith` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\nns ns0 http://example.com/ns0\n---\nBinaries.readLinesWith(\"abc\" as Binary, ns0)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Namespace`"
+      }
+    }
+  ]
+}

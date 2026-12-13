@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+type Parcel = { id: String, kg: Number }
+type Mixed = { a: String } & { b: Number }
+import Types from "lina::core::Types"
+---
+{
+  value: Types.isObjectType(typeOf({ k: 1 })),
+  alias: Types.isObjectType(Parcel),
+  builtin: Types.isObjectType(Object),
+  intersection: Types.isObjectType(Mixed),
+  array: Types.isObjectType(Array)
+}

@@ -1,0 +1,10 @@
+--sepZ1
+Content-Disposition: form-data; name="ticket"
+
+INC-55102
+--sepZ1
+Content-Disposition: form-data; name="details"
+Content-Type: application/json
+
+{"severity": 2, "site": "Graz"}
+--sepZ1--

@@ -1,0 +1,8 @@
+%lina 0.1
+var k = "status"
+---
+{
+  (k): "active",
+  ((k ++ "Code"): 200) if true,
+  ((k ++ "Note"): "x") if false
+}

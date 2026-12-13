@@ -1,0 +1,6 @@
+%lina 0.1
+---
+{
+  chars: toArray(payload.value),
+  emptyChars: toArray(payload.empty)
+}

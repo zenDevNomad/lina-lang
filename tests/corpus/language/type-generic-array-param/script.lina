@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var lastOf = <T>(xs: Array<T>): T | Null -> xs[(-1)]
+---
+{ a: lastOf([1, 2, 3]), b: lastOf([]) }

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "The document becomes an object with exactly one key, the root element. Every element becomes a key with the element's namespace and its attributes (in document order, values as strings; `xmlns` declarations are not attributes)."
+}

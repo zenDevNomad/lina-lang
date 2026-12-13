@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  id: 1,
+  pwd: "s3cret",
+  token: "abc",
+  user: "jo"
+} -- ["pwd", "token"]

@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+import distinct from lina::Prelude
+import join from lina::core::Arrays
+var first = {item @(id: 1): "x"}
+var second = {item @(id: 2): "x"}
+var name = keysOf({k: 1})[0]
+var pattern = /a/
+---
+{
+  attributes: [first == second, [first] contains second, [first] indexOf second, sizeOf([first, second] distinctBy $), sizeOf(distinct([first, second]))],
+  removed: sizeOf({item @(id: 1): 1, x: 2} -- {item @(id: 2): 1}),
+  ranges: [(1 to 2) == [1, 2], [1 to 2] contains [1, 2], sizeOf(distinct([1 to 2, [1, 2]])), distinct(1 to 3)],
+  keys: [name == "k", sizeOf(distinct([name, "k"])), sizeOf([name, "k"] distinctBy $)],
+  regexes: [/a/ == /a/, [/a/] contains /a/, [pattern] contains pattern],
+  instants: sizeOf(join([{t: |2024-01-01T10:00:00+02:00|}], [{t: |2024-01-01T08:00:00Z|}], (l) -> l.t, (r) -> r.t))
+}

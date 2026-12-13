@@ -1,0 +1,8 @@
+output application/json indent=false
+---
+[
+  [1, null][1]?,
+  { a: null }.a?,
+  { a: 0 }.a!,
+  { a: false }.a!
+]

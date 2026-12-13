@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.overflow",
+  "claim": "Text converted with `as Number` or `Coercions::toNumber` is bounded the same way: `\"1e100000\" as Number` fails with `LR003`"
+}

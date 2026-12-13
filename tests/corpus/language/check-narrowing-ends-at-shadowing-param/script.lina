@@ -1,0 +1,7 @@
+var f = (x: Number | Null) -> if (x != null)
+  ["a"]
+    map ((x) -> x ++ "!")
+else
+  []
+---
+f(1)

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.printing",
+  "claim": "Fractional seconds are trimmed (`.120` prints `.12`); offsets `+00:00` and `-00:00` print as `Z`; a value in a region zone prints its offset. Periods are normalized: `|PT90M|` prints `PT1H30M`, `|P1DT2H|` prints `PT26H`."
+}

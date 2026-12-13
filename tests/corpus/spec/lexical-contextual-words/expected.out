@@ -1,0 +1,22 @@
+{
+  "some": true,
+  "every": false,
+  "find": 2,
+  "takeWhile": [
+    1
+  ],
+  "dropWhile": [
+    2,
+    3
+  ],
+  "distinctBy": [
+    1,
+    2
+  ],
+  "range": [
+    1,
+    2,
+    3
+  ],
+  "isType": true
+}

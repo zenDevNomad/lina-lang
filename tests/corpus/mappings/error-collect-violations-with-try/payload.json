@@ -1,0 +1,6 @@
+[
+  {"employeeId": "E-1001", "startDate": "2026-11-01", "salary": "61500", "costCenter": "CC-410"},
+  {"employeeId": "E-1002", "startDate": "01.11.2026", "salary": "58k", "costCenter": "CC-410"},
+  {"employeeId": "  ", "startDate": "2026-12-01", "salary": "47000"},
+  {"employeeId": "E-1004", "salary": 72000, "costCenter": "CC-220"}
+]

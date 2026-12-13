@@ -1,0 +1,5 @@
+%lina 0.1
+output application/octet-stream
+import Binaries from "lina::core::Binaries"
+---
+Binaries.fromHex("4f4b0a")

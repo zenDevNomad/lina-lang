@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+ns ns0 http://example.com/ns0
+---
+[ns0.uri, ns0.prefix, ns0.x]

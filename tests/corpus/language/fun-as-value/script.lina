@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+var upperAll = (xs) -> xs
+  map upper($)
+var f = upperAll
+---
+f(["oslo", "bergen"])

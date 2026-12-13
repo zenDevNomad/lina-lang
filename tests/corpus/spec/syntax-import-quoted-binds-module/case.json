@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "The quoted form keeps its meaning: `import camelize from \"lina::core::Strings\"` binds the module to `camelize`."
+}

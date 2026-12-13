@@ -1,0 +1,15 @@
+output application/json indent=false
+var xs = [
+  10,
+  20,
+  30,
+  40
+]
+var i = 1
+---
+[
+  xs[i to i + 1],
+  xs[(1 to 2)],
+  "hello"[1 to 3],
+  xs[-1 to 0]
+]

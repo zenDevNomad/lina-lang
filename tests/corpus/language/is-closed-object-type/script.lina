@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+type Coord = {| lat: Number, lon: Number |}
+---
+{
+  exact: { lat: 1, lon: 2 } is Coord,
+  extra: {
+    lat: 1,
+    lon: 2,
+    alt: 9
+  } is Coord
+}

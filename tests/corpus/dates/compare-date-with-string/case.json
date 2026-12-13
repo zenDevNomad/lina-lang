@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "comparison",
+    "coercion"
+  ],
+  "notes": "Equality with a string is false; ordering a Date against a String is a type error."
+}

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE a [<!ATTLIST a x CDATA "d" y CDATA #FIXED "f" z (p|q) "q" w CDATA #IMPLIED><!ATTLIST b n NMTOKENS "  p   q  "><!ATTLIST a x CDATA "ignored" v CDATA "v">]>
+<a y="1" x="d" z="q" v="v">
+  <b n="p q"/>
+  <b n="s t"/>
+</a>

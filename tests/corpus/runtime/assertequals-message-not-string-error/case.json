@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "assertEquals",
+    "error"
+  ],
+  "notes": "The message is checked also when the assertion holds."
+}

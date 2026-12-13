@@ -1,0 +1,5 @@
+import { camelize, capitalize } from "lina::core::Strings"
+@Deprecated(since = "0.1")
+var f = (s) -> camelize(s)
+---
+[f("a_b"), capitalize("x")]

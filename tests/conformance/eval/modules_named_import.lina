@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+// Names of a module, each under its own name or a local one.
+import { camelize, capitalize as cap } from "lina::core::Strings"
+import { scale, rate as factor } from "./lib/rates.lina"
+---
+payload map (item) -> {
+  key: camelize(item.name),
+  title: cap(item.name),
+  scaled: scale(item.amount),
+  factor: factor
+}

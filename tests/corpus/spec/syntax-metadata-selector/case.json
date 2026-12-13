@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "The name MUST directly follow `^`: in `x.^ map f` the word after the space is the operator, so the metadata object is mapped. There is no `?.^`."
+}

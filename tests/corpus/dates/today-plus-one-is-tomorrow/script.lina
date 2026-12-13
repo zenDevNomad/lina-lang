@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{ forward: Dates.today() + |P1D| == Dates.tomorrow(), backward: Dates.today() - |P1D| == Dates.yesterday() }

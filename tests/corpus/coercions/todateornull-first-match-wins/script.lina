@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  second: Coercions.toDateOrNull("02/01/2024", [{ format: "yyyy-MM-dd" }, { format: "dd/MM/yyyy" }]),
+  ambiguous: Coercions.toDateOrNull("01-05-2024", [{ format: "dd-MM-yyyy", locale: "de" }, { format: "MM-dd-yyyy" }]),
+  localized: Coercions.toDateOrNull("3 avril 2024", [{ format: "d MMMM yyyy" }, { format: "d MMMM yyyy", locale: "fr" }])
+}

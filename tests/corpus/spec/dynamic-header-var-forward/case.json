@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "Header variables may refer to variables declared later in the header (`var b = a + 1  var a = 1` is valid)."
+}

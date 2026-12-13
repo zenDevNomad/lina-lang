@@ -1,0 +1,13 @@
+command: eval
+module: xml_contract_eval.lina
+payload:
+  file: xml_contract_eval.payload.xml
+expect:
+  json: xml_contract_eval.expected.json
+tags:
+- contract
+- xml
+covers:
+- contracts
+- formats
+- xml

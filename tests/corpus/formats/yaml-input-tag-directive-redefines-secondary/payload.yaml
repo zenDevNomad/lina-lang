@@ -1,0 +1,4 @@
+%TAG !! tag:shop.example,2026:
+---
+range: !!int 10 - 20
+count: 7

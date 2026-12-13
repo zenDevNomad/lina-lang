@@ -1,0 +1,12 @@
+command: eval
+module: streaming_count_by_boolean_eval.lina
+payload:
+  file: streaming_count_by_boolean_eval.payload.ndjson
+expect:
+  json: streaming_count_by_boolean_eval.expected.json
+tags:
+- collections
+- streaming
+covers:
+- collections
+- streaming

@@ -1,0 +1,2 @@
+LR007
+cannot read the input `payload` as YAML: aliases expand to more than 5 nodes, the limit set by `maxEntityCount` (line 2, column 12)

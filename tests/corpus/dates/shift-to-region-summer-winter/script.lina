@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  berlinSummer: |2024-07-01T12:00:00Z| >> "Europe/Berlin",
+  berlinWinter: |2024-01-15T12:00:00Z| >> "Europe/Berlin",
+  nySummer: |2024-07-01T12:00:00Z| >> "America/New_York",
+  nyWinter: |2024-01-15T12:00:00Z| >> "America/New_York"
+}

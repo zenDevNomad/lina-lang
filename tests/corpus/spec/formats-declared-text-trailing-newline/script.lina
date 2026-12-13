@@ -1,0 +1,4 @@
+input payload: Number format text/plain
+input text: String format text/plain
+---
+[payload, text]

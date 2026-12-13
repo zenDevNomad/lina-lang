@@ -1,0 +1,28 @@
+%lina 0.1
+output application/json
+---
+{
+  second: {
+    north: 1,
+    south: 2,
+    east: 3
+  } update {
+    [1] -> 20
+  },
+  last: {
+    north: 1,
+    south: 2,
+    east: 3
+  } update {
+    [-1] -> $ * 10
+  },
+  outside: { north: 1 } update {
+    [4] -> 0
+  },
+  repeated: { bin: 1, bin: 2 } update {
+    [1] -> "two"
+  },
+  created: { north: 1 } update {
+    [0]! -> 5
+  }
+}

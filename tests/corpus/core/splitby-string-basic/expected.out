@@ -1,0 +1,15 @@
+{
+  "comma": [
+    "AMS",
+    "FRA",
+    "LHR"
+  ],
+  "multichar": [
+    "a",
+    "b",
+    "c"
+  ],
+  "noMatch": [
+    "single"
+  ]
+}

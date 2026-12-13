@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "camelize",
+    "coercion"
+  ],
+  "notes": "A Number is not text: camelize rejects it."
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ max: max(["9", "10", "100"]), min: min(["9", "10", "100"]) }

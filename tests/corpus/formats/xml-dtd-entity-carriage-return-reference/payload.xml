@@ -1,0 +1,2 @@
+<!DOCTYPE memo [<!ENTITY crlf "&#13;&#10;">]>
+<memo>first&crlf;second</memo>

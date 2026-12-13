@@ -1,0 +1,1 @@
+{"tariffs": [{"code": "T1", "name": "Basic"}, {"code": "T2", "name": "Max"}], "contracts": [{"msisdn": "491701", "tariff": "T2"}, {"msisdn": "491702", "tariff": "T9"}]}

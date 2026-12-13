@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.writer",
+  "claim": "The first field of the output (the first header name, or with `header=false` the first record's first value) is quoted when it starts with U+FEFF, since the reader drops a leading U+FEFF as a BOM"
+}

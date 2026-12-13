@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+valuesOf({
+  a: 1,
+  b: "two",
+  c: [3],
+  d: null
+})

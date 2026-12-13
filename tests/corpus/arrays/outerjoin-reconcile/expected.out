@@ -1,0 +1,14 @@
+[
+  {
+    "ref": "INV-1",
+    "status": "ledger-only"
+  },
+  {
+    "ref": "INV-2",
+    "status": "matched"
+  },
+  {
+    "ref": "INV-7",
+    "status": "bank-only"
+  }
+]

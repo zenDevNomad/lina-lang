@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+[1, 2]
+  map (match ($) {
+    "1" -> "string-one",
+    _ -> "none"
+  })

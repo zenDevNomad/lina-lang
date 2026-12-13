@@ -1,0 +1,6 @@
+{
+  "left": "~=~=~=bat",
+  "right": "bat~=~=~=",
+  "defaultLeft": "  bat",
+  "nullLeft": null
+}

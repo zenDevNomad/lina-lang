@@ -1,0 +1,21 @@
+%lina 0.1
+output application/json
+---
+[
+  42,
+  "abc",
+  true,
+  null,
+  [1],
+  { a: 1 },
+  |2024-03-01|
+]
+  map (match ($) {
+    Number -> "number",
+    String -> "string",
+    Boolean -> "boolean",
+    Null -> "null",
+    Array -> "array",
+    Object -> "object",
+    _ -> "other"
+  })

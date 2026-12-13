@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "import",
+    "export"
+  ],
+  "notes": "an exported function may use the module private names."
+}

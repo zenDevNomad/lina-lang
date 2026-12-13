@@ -1,0 +1,12 @@
+command: eval
+module: selector_variants.lina
+payload:
+  file: selector_variants.payload.json
+expect:
+  json: selector_variants.expected.json
+tags:
+- selectors
+- shaping
+covers:
+- selectors
+- transforms

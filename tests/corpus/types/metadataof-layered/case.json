@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "metadataOf",
+    "baseTypeOf",
+    "metadata"
+  ],
+  "notes": "metadata of a derived alias merges with that of its parent alias."
+}

@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "distinctBy",
+    "map",
+    "orderBy",
+    "lambda",
+    "arity"
+  ],
+  "notes": "A prefix call with a one-parameter callback type-checks when the collection comes from an input."
+}

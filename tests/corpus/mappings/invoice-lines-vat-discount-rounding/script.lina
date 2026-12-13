@@ -1,0 +1,34 @@
+%lina 0.1
+output application/json
+var r2 = (n: Number): Number -> round(n * 100) / 100
+var fmt = (n: Number): String -> n as String { format: "0.00" }
+var lines = payload.lines
+  map ((l) -> do {
+    var gross = l.qty * l.unitPrice
+    var disc = r2(gross * (l.discountPct ?? 0) / 100)
+    var net = r2(gross - disc)
+    ---
+    {
+      pos: l.pos,
+      item: l.item,
+      gross: fmt(gross),
+      discount: fmt(disc),
+      net: fmt(net),
+      vatRate: l.vat,
+      vat: fmt(r2(net * l.vat / 100)),
+      rawNet: net,
+      rawVat: r2(net * l.vat / 100)
+    }
+  })
+var totals = lines reduce ((l, acc = { net: 0, vat: 0 }) -> { net: acc.net + l.rawNet, vat: acc.vat + l.rawVat })
+---
+{
+  invoiceNo: payload.invoiceNo,
+  currency: payload.currency,
+  lines: lines
+    map $ - "rawNet" - "rawVat",
+  totalNet: fmt(totals.net),
+  totalVat: fmt(totals.vat),
+  totalGross: fmt(totals.net + totals.vat),
+  payable: fmt(round((totals.net + totals.vat) / 0.05) * 0.05)
+}

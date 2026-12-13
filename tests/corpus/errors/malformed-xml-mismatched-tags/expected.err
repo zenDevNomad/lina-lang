@@ -1,0 +1,2 @@
+LR007
+cannot read the input `payload` as XML: the end tag `</ref>` does not match the start tag `<id>` (line 1, column 13)

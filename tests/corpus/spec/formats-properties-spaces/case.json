@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "Pairs are separated by commas or spaces: `indent=false skipNullOn=\"arrays\"` is `indent=false, skipNullOn=\"arrays\"`."
+}

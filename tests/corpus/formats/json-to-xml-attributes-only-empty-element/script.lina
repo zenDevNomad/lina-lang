@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml
+---
+{ tariff @(code: "T2", rate: 0.31): null }

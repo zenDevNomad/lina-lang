@@ -1,0 +1,8 @@
+%lina 0.1
+var addr = { street: "Main St 4", zip: "8001" }
+---
+{
+  customer: "Lio",
+  (addr),
+  country: "CH"
+}

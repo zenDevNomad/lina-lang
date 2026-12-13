@@ -1,0 +1,5 @@
+type T = { a: Number | Null }
+input payload: T format application/json
+var f = (o: T) -> o.a
+---
+f(payload)

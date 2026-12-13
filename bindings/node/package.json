@@ -1,0 +1,23 @@
+{
+  "name": "@ralsr/lina",
+  "version": "0.1.0-rc1",
+  "description": "Run Lina transformation scripts from Node.js",
+  "license": "Apache-2.0",
+  "private": true,
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "lina.node"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:debug": "node scripts/build.js --debug",
+    "test": "node --test"
+  }
+}

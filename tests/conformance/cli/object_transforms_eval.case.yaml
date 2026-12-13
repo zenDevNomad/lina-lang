@@ -1,0 +1,11 @@
+command: eval
+module: "../eval/object_transforms.lina"
+payload:
+  file: "../eval/object_transforms.payload.json"
+expect:
+  json: "../eval/object_transforms.expected.json"
+tags:
+- shaping
+- transforms
+covers:
+- transforms

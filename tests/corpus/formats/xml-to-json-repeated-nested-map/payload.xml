@@ -1,0 +1,10 @@
+<orders>
+  <order>
+    <id>A-1</id>
+    <lines><line sku="P-10">2</line><line sku="P-11">1</line></lines>
+  </order>
+  <order>
+    <id>A-2</id>
+    <lines><line sku="P-12">5</line></lines>
+  </order>
+</orders>

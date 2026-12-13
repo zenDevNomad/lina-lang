@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "types",
+    "check",
+    "min",
+    "null"
+  ],
+  "notes": "With operands from an input the checker does not know them, and the call runs."
+}

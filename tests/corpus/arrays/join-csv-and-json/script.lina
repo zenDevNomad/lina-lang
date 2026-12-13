@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join(payload, vars.tariffs, (m) -> m.tariff, (t) -> t.code)
+  map {
+    meter: $.l.meter,
+    kwh: $.l.kwh as Number,
+    cost: $.l.kwh as Number * $.r.pricePerKwh
+  }

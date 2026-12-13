@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "urlencoded",
+    "errors"
+  ],
+  "notes": "Escaped bytes that are not UTF-8 are an error with their offset, not U+FFFD."
+}

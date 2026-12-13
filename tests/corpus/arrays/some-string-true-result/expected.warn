@@ -1,0 +1,2 @@
+LC017 the function passed to `some` must return `Boolean`, but returns `"true"`
+LC017 the function passed to `some` must return `Boolean`, but returns `"false"`

@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.asExpressionString([
+  {
+    kind: Tree.OBJECT_TYPE,
+    selector: "invoice",
+    namespace: null
+  },
+  {
+    kind: Tree.ATTRIBUTE_TYPE,
+    selector: "currency",
+    namespace: null
+  }
+])

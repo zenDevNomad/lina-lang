@@ -1,0 +1,6 @@
+var text = "banana"
+---
+[
+  text replace /a/ with "b",
+  "abc" match /a(b)c/
+]

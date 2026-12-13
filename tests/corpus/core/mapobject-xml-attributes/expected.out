@@ -1,0 +1,15 @@
+{
+  "mrn": {
+    "value": "7781",
+    "attrs": {
+      "system": "local"
+    }
+  },
+  "ward": {
+    "value": "Cardio",
+    "attrs": {
+      "floor": "3",
+      "wing": "east"
+    }
+  }
+}

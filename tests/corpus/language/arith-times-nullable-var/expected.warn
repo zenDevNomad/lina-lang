@@ -1,0 +1,1 @@
+LC017 `*` cannot be applied to `3 | 2 | Null` and `2`: it fails for `Null` and `2`

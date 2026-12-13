@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "errors.kinds",
+  "claim": "`LR001` | type | yes | only when a `null` operand caused it"
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+payload
+  map {
+    a: $.a,
+    b: $.b,
+    c: $.c,
+    bType: typeOf($.b)
+  }

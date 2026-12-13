@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "as",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "text converted to a Number is bounded as a computed result is."
+}

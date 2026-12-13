@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "key",
+    "equality",
+    "contains"
+  ],
+  "notes": "A Key equals a String of its name, with == and in contains."
+}

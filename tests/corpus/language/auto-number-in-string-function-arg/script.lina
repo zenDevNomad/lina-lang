@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  upper: upper(12),
+  size: sizeOf(12345 as String),
+  contains: 12345 contains "34"
+}

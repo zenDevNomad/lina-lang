@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { repeat } from "lina::core::Strings"
+---
+sizeOf(read(repeat("9", 100000), "application/json") as String)

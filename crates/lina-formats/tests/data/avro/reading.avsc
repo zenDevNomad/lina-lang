@@ -1,0 +1,73 @@
+{
+  "type": "record",
+  "name": "Reading",
+  "namespace": "lab",
+  "fields": [
+    {
+      "name": "sensor",
+      "type": "string"
+    },
+    {
+      "name": "seq",
+      "type": "long"
+    },
+    {
+      "name": "value",
+      "type": [
+        "null",
+        "double"
+      ]
+    },
+    {
+      "name": "ok",
+      "type": "boolean"
+    },
+    {
+      "name": "kind",
+      "type": {
+        "type": "enum",
+        "name": "Kind",
+        "symbols": [
+          "TEMP",
+          "HUM"
+        ]
+      }
+    },
+    {
+      "name": "price",
+      "type": {
+        "type": "fixed",
+        "name": "Money",
+        "size": 6,
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 3
+      }
+    },
+    {
+      "name": "day",
+      "type": {
+        "type": "int",
+        "logicalType": "date"
+      }
+    },
+    {
+      "name": "at",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-micros"
+      }
+    },
+    {
+      "name": "tags",
+      "type": {
+        "type": "map",
+        "values": "int"
+      }
+    },
+    {
+      "name": "raw",
+      "type": "bytes"
+    }
+  ]
+}

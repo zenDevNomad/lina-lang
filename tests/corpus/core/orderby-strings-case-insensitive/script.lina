@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+[
+  "pear",
+  "Apple",
+  "banana",
+  "apple",
+  "Zebra"
+]
+  orderBy lower($)

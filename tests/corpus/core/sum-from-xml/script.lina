@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+sum(payload.order.*line.amount
+  map $ as Number)

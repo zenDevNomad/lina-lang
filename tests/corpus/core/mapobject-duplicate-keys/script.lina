@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  tag: "red",
+  tag: "blue",
+  size: "L"
+}
+  mapObject { ($$): upper($) }

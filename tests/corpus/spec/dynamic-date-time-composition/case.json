@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "`++` joining a Date and a Time (or a LocalTime, or a TimeZone) builds a date-time; that is composition, not conversion."
+}

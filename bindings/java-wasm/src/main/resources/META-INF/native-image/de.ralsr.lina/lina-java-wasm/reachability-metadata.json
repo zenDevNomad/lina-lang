@@ -1,0 +1,7 @@
+{
+  "resources": [
+    {
+      "glob": "de/ralsr/lina/wasm/internal/LinaCapiModule.meta"
+    }
+  ]
+}

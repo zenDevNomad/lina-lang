@@ -1,0 +1,26 @@
+openapi: 3.1.0
+info:
+  title: Lina Pet API
+  version: "1.0"
+components:
+  schemas:
+    Pet:
+      oneOf:
+        - type: object
+          required: [kind, code]
+          properties:
+            kind:
+              const: vip
+            code:
+              type: string
+              minLength: 3
+        - type: object
+          required: [kind, score]
+          properties:
+            kind:
+              const: standard
+            score:
+              type: integer
+              minimum: 0
+      discriminator:
+        propertyName: kind

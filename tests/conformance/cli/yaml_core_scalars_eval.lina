@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("hex: 0x80000000\noct: 0o17\nflag: tRuE\nlead: .5\nword: yes\n", "application/yaml")

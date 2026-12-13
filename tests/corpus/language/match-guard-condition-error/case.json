@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "checker",
+    "error"
+  ],
+  "notes": "A guard known not to be a Boolean is rejected too."
+}

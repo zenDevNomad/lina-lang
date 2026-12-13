@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+---
+{
+  date: |2024-02-29|,
+  dateTime: |2024-06-01T08:15:30.120+02:00|,
+  utc: |2024-06-01T08:15:30Z|,
+  local: |2023-12-24T19:00:00|,
+  localTime: |07:30:00|,
+  time: |07:30:00-04:00|,
+  zone: |+05:30|,
+  period: |P1Y2M|,
+  duration: |PT90M|
+}

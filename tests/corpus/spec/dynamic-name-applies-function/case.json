@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.implicit",
+  "claim": "A name stays the function it holds: `xs map upper` applies `upper` to every item"
+}

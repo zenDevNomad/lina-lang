@@ -1,0 +1,11 @@
+{
+  "controlId": "OUT-20001",
+  "sentAt": "2026-02-03T10:20:30Z",
+  "mrn": "00451299",
+  "family": "Gruber|Lang",
+  "given": "Johanna",
+  "middle": null,
+  "birthDate": "1990-12-01",
+  "sex": "Female",
+  "address": {"street": "Ring 4^2", "city": "Tulln", "zip": "3430", "country": "AT"}
+}

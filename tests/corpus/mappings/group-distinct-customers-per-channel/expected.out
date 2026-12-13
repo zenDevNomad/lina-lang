@@ -1,0 +1,26 @@
+{
+  "channels": {
+    "web": {
+      "orders": 4,
+      "uniqueCustomers": 3,
+      "repeatRate": 0.25,
+      "domains": "kurier.example,posteo.example"
+    },
+    "app": {
+      "orders": 2,
+      "uniqueCustomers": 1,
+      "repeatRate": 0.5,
+      "domains": "mailbox.example"
+    },
+    "store": {
+      "orders": 2,
+      "uniqueCustomers": 2,
+      "repeatRate": 0,
+      "domains": "kurier.example,posteo.example"
+    }
+  },
+  "uniqueCustomers": 5,
+  "omnichannel": [
+    "t.sato@kurier.example"
+  ]
+}

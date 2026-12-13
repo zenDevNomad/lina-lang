@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "The common case is a nullable result passed to a parameter that does not take `Null`: `max`/`min` results, `functionReturnType(...)`, `fromString(...).result`"
+}

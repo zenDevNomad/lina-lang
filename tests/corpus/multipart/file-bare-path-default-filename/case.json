@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "file"
+  ],
+  "notes": "The default file name is the path's last segment; an empty one leaves it out."
+}

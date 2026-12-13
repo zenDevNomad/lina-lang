@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+input lookup application/csv separator=";"
+import { leftJoin, join } from "lina::core::Arrays"
+var joined = leftJoin(payload, lookup, (e) -> e.cc, (c) -> c.code)
+var matched = join(payload, lookup, (e) -> e.cc, (c) -> c.code)
+var initials = (name: String): String -> ((name splitBy " "
+  map $[(0)])) joinBy ""
+---
+{
+  roster: joined
+    map ((pair) -> {
+      employee: pair.l.name,
+      initials: initials(pair.l.name),
+      costCenter: pair.l.cc,
+      department: pair.r.department ?? "UNASSIGNED",
+      manager: pair.r.manager ?? null,
+      (needsReview: true) if pair.r == null
+    }),
+  matchedCount: sizeOf(matched),
+  headcountByDepartment: matched
+    groupBy $.r.department
+    mapObject ((pairs, dept) -> { (dept): sizeOf(pairs) }),
+  unusedCostCenters: ((lookup
+    filter ((c) -> !(payload.cc contains c.code)))).code
+}

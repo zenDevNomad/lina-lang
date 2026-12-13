@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "errors.kinds",
+  "claim": "`LR006` | user (`fail`, `failIf`) | yes | no"
+}

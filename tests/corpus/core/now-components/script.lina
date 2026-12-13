@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  hasZone: now().timezone != null,
+  plausible: now() as String matches /\d{4}-\d{2}-\d{2}T.*/
+}

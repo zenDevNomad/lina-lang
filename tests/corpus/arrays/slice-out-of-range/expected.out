@@ -1,0 +1,12 @@
+{
+  "untilBeyond": [
+    3,
+    4
+  ],
+  "negativeFrom": [
+    1,
+    2
+  ],
+  "reversed": [],
+  "fromBeyond": []
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.lina.writer",
+  "claim": "a type that is not one of the built-in types a bare name denotes (`Array<Number>`, a union, a declared type) has no literal form and is an error (\"cannot write the type `Array` as Lina: …\")."
+}

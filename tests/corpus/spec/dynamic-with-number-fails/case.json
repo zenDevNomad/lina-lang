@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.update",
+  "claim": "as on a Number or a String"
+}

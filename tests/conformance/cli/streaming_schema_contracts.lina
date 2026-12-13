@@ -1,0 +1,4 @@
+%lina 0.1
+export schema CustomersJson from "./streaming_customers.schema.json" format application/json
+---
+null

@@ -1,0 +1,4 @@
+{
+  "tags": ["string", "interpolation", "error"],
+  "notes": "The snippet of an interpolation is one expression: a declaration in it is a syntax error before the run, also in a branch that does not run."
+}

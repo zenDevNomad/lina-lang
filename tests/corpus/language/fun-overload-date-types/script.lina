@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var stamp = (d: Date) -> "date " ++ d as String
+var stamp = (d: DateTime) -> "datetime " ++ d as String { format: "yyyy-MM-dd" }
+---
+[stamp(|2024-02-29|), stamp(|2024-02-29T23:00:00Z|)]

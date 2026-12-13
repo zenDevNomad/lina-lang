@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+input payload application/csv header=false
+---
+payload
+  map {
+    from: $[(0)],
+    to: $[(1)],
+    keys: keysOf($)
+  }

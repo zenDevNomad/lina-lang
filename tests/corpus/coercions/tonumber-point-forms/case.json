@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toNumber",
+    "as",
+    "edge"
+  ],
+  "notes": "toNumber reads text by the rule of as Number."
+}

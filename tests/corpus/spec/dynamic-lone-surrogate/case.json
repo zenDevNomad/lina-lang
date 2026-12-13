@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "`\"\\uD83D\"` in a script becomes U+FFFD, so `charCode(\"\\uD83D\")` is `65533` and its length is still 1."
+}

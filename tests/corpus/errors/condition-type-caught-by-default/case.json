@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "default",
+    "condition",
+    "error"
+  ],
+  "notes": "A condition that is not a Boolean fails as a coercion, which default catches."
+}

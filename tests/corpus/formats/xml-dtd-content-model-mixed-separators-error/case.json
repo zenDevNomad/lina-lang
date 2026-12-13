@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "dtd",
+    "error"
+  ],
+  "notes": "A content model group cannot mix `,` and `|` (XML 1.0 \u00a73.2.1)."
+}

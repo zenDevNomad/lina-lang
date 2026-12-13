@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "log"
+  ],
+  "notes": "2^40 shared leaves: log writes the value within the string size limit, as write does",
+  "flags": [
+    "--max-string-size=1K"
+  ]
+}

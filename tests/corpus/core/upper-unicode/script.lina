@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  umlaut: upper("grüße"),
+  sharp: upper("straße"),
+  greek: upper("αβγ"),
+  turkish: upper("istanbul")
+}

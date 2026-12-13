@@ -1,0 +1,6 @@
+{
+  "host": "mail.internal",
+  "port": "2525",
+  "from": "noreply@example.org",
+  "count": 3
+}

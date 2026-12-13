@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<m:Customers xmlns:m="urn:northwind-erp:masterdata:customer:1.4">
+  <m:Customer number="100771" type="B2C">
+    <m:Name>Rania Haddad</m:Name>
+    <m:Address role="bill"><m:Street>Rue Gouraud 9</m:Street><m:City>Beirut</m:City><m:Country>LB</m:Country></m:Address>
+    <m:Address role="ship"><m:Street>Rue Gouraud 9</m:Street><m:City>Beirut</m:City><m:Country>LB</m:Country></m:Address>
+    <m:Contacts/>
+  </m:Customer>
+  <m:Customer number="100772" blocked="true">
+    <m:Name>Kauri Timber Exports Ltd</m:Name>
+    <m:Address role="bill"><m:Street>3 Wharf Rd</m:Street><m:City>Tauranga</m:City><m:Country>NZ</m:Country></m:Address>
+    <m:Address role="ship"><m:Street>Dock 7</m:Street><m:City>Napier</m:City><m:Country>NZ</m:Country></m:Address>
+    <m:Address role="ship"><m:Street>Yard B</m:Street><m:City>Nelson</m:City><m:Country>NZ</m:Country></m:Address>
+    <m:Contacts>
+      <m:Contact email="aroha@kauri-timber.example">Aroha Ngata</m:Contact>
+      <m:Contact email="ops@kauri-timber.example">Operations desk</m:Contact>
+    </m:Contacts>
+  </m:Customer>
+</m:Customers>

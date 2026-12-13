@@ -1,0 +1,10 @@
+[
+  {"order": "R-8801", "channel": "WEB", "email": "lena.fischer@posteo.example"},
+  {"order": "R-8802", "channel": "web", "email": " Lena.Fischer@posteo.example "},
+  {"order": "R-8803", "channel": "APP", "email": "omar.haddad@mailbox.example"},
+  {"order": "R-8804", "channel": "WEB", "email": "t.sato@kurier.example"},
+  {"order": "R-8805", "channel": "store", "email": "ines.costa@posteo.example"},
+  {"order": "R-8806", "channel": "App", "email": "omar.haddad@mailbox.example"},
+  {"order": "R-8807", "channel": "web", "email": "b.nkosi@kurier.example"},
+  {"order": "R-8808", "channel": "store", "email": "T.Sato@kurier.example"}
+]

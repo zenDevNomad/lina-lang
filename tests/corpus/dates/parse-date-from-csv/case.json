@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "parse",
+    "coercion",
+    "date",
+    "csv"
+  ],
+  "notes": "The parsed Date keeps its format and JSON output re-renders it with that format; arithmetic drops it."
+}

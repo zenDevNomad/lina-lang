@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  sku: "A",
+  sku: "B",
+  qty: 1,
+  sku: "C"
+}

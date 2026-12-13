@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+Dates.atBeginningOfYear(|2030-09-15T12:12:12.120|)

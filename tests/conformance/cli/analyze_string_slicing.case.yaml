@@ -1,0 +1,11 @@
+command: analyze
+module: string_slicing.lina
+expect:
+  ok: true
+tags:
+- collections
+- strings
+covers:
+- analysis
+- collections
+- strings

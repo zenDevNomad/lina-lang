@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.avro",
+  "claim": "MIME type `application/avro`, aliases `avro/binary`, `application/x-avro-binary`, id `avro`, extension `avro`"
+}

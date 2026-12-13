@@ -1,0 +1,10 @@
+var ok = true
+---
+[
+  { a: 1 } update {
+    n at .a if ok -> n + 1
+  },
+  match (2) {
+    n if ok -> n * 10
+  }
+]

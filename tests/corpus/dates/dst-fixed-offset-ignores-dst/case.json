@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "arithmetic",
+    "dst",
+    "offset"
+  ],
+  "notes": "A plain offset has no DST rules, so P1D and PT24H agree."
+}

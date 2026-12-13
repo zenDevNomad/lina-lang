@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import { outerJoin } from "lina::core::Arrays"
+---
+outerJoin([{ id: "a" }], [{ id: "b" }], (l) -> l.id, (r) -> r.id)

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.inputs",
+  "claim": "Otherwise reading fails with `LR007`: \"the input `NAME` has no media type; declare it with an `input` directive\". An unknown file extension therefore requires an `input` directive."
+}

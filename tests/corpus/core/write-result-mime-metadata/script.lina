@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+[
+  write(1, "application/json"),
+  write({ a: 1 }),
+  write(1, "json"),
+  write("x", "text/plain")
+]

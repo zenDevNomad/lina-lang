@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  hasDigit: Strings.someCharacter("Pass word9", (c) -> Strings.isNumeric(c)),
+  noDigit: Strings.someCharacter("Password", (c) -> Strings.isNumeric(c)),
+  hasSpace: Strings.someCharacter("a b", (c) -> c == " "),
+  empty: Strings.someCharacter("", (c) -> true)
+}

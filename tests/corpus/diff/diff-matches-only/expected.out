@@ -1,0 +1,10 @@
+[
+  {
+    "name": "tariff",
+    "ok": true
+  },
+  {
+    "name": "zone",
+    "ok": false
+  }
+]

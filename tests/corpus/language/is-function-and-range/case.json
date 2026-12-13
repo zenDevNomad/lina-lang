@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "is",
+    "type",
+    "range"
+  ],
+  "notes": "A range literal is a Range but does not pass an is Array check."
+}

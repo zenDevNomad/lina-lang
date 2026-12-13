@@ -1,0 +1,8 @@
+command: eval
+module: yaml_core_scalars_eval.lina
+expect:
+  json: yaml_core_scalars_eval.expected.json
+tags:
+- formats
+covers:
+- formats

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "replaceAll",
+    "regex",
+    "edge"
+  ],
+  "notes": "target and replacement are literal text, not regex"
+}

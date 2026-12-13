@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "outerJoin",
+    "edge"
+  ],
+  "notes": "every unmatched right element is appended after all left-driven rows, in right order"
+}

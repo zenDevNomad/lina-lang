@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "formats",
+    "yaml",
+    "writer",
+    "quote",
+    "edge"
+  ],
+  "notes": "Strings that YAML would read as indicators, document markers, comments or mapping keys are double-quoted, keys too; `::` is quoted because its last `:` ends the string."
+}

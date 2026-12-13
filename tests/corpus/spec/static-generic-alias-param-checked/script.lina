@@ -1,0 +1,4 @@
+type Box<T> = { value: T }
+var f = (x: Box<String>) -> x.value
+---
+f(payload)

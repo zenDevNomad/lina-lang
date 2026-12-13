@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "healthcare",
+    "fhir",
+    "groupBy",
+    "maxBy",
+    "orderBy",
+    "pluck",
+    "datetime"
+  ]
+}

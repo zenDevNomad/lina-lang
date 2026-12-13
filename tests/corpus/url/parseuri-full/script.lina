@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+URL.parseURI("https://ops:secret@tracking.example.net:8443/v2/parcels/ZX91?lang=en&units=metric#history")

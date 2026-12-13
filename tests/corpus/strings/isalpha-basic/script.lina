@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  letters: Strings.isAlpha("Warehouse"),
+  withDigit: Strings.isAlpha("Dock7"),
+  withSpace: Strings.isAlpha("Dock A"),
+  accented: Strings.isAlpha("Ångström"),
+  empty: Strings.isAlpha(""),
+  nullInput: Strings.isAlpha(null)
+}

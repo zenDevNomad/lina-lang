@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+var fib = (n) -> if (n < 2)
+  n
+else
+  fib(n - 1) + fib(n - 2)
+---
+to(0, 10)
+  map fib($)

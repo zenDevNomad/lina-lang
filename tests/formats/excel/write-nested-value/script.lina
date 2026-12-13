@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xlsx
+---
+[{ a: [1, 2] }]

@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "group",
+    "aggregation",
+    "top-n",
+    "groupBy",
+    "orderBy",
+    "slice",
+    "sum",
+    "pluck",
+    "as-string-format"
+  ]
+}

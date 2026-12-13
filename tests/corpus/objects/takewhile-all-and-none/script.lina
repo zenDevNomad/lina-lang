@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  all: Objects.takeWhile({ a: 1, b: 2 }, (v, k) -> v > 0),
+  none: Objects.takeWhile({ a: 1, b: 2 }, (v, k) -> v > 1)
+}

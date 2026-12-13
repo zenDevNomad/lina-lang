@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.arith",
+  "claim": "Values of different kinds do not subtract: `dt - d` with a DateTime and a Date fails with `LR001`; write `dt as Date - d` for a period of days."
+}

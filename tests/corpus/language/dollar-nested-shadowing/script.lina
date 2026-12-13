@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+[[1, 2], [3]]
+  map ((row, r) -> row
+    map {
+      row: r,
+      col: $$,
+      v: $
+    })

@@ -1,0 +1,9 @@
+{
+  "customer": {
+    "name": "Kurt",
+    "address": {
+      "street": "Ring 3",
+      "zip": "AT-8010"
+    }
+  }
+}

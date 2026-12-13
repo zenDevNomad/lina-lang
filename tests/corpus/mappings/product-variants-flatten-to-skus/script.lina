@@ -1,0 +1,33 @@
+%lina 0.1
+output application/json
+import { dasherize } from "lina::core::Strings"
+var sizeOrder = [
+  "XS",
+  "S",
+  "M",
+  "L",
+  "XL"
+]
+var optionCode = (options) -> options pluck $ joinBy "-"
+var optionLabel = (options) -> options pluck $$ as String ++ ": " ++ $ joinBy ", "
+---
+payload.products
+  flatMap ((p) -> p.variants
+    map ((v, i) -> do {
+      var price = v.price ?? p.basePrice
+      ---
+      {
+        sku: upper(p.code ++ "-" ++ optionCode(v.options)),
+        parent: p.code,
+        position: i + 1,
+        slug: dasherize(p.name) ++ "-" ++ lower(optionCode(v.options)),
+        title: p.name ++ " (" ++ optionLabel(v.options) ++ ")",
+        price: price,
+        onSale: price < p.basePrice,
+        currency: payload.currency,
+        inStock: (v.stock ?? 0) > 0,
+        sizeRank: sizeOrder indexOf v.options.size ?? "",
+        attributes: p.attributes ++ v.options
+      }
+    })
+    orderBy $.sizeRank)

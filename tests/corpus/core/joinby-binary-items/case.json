@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "joinby",
+    "binaries",
+    "auto-coercion"
+  ],
+  "notes": "joinBy joins Strings only; a Number separator is rejected before the script runs."
+}

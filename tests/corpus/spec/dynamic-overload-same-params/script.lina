@@ -1,0 +1,10 @@
+var f = (x) -> "first"
+var f = (x) -> "second"
+var g = (x) -> "one"
+var g = (x, i) -> "two:$(i)"
+---
+[
+  f(1),
+  [7]
+    map g
+]

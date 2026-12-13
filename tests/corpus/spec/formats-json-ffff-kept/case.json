@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.reader",
+  "claim": "Every character JSON allows in a string is kept, U+FFFF included."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "Input that is not valid in the encoding is an error at its byte offset (\"the input is not valid UTF-8 (offset 4)\")."
+}

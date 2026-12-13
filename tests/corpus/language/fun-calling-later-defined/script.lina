@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var outer = (x) -> inner(x) + 1
+var inner = (x) -> x * 10
+---
+outer(4)

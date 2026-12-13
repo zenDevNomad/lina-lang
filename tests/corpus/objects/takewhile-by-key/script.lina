@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.takeWhile({
+  hdr_id: "1",
+  hdr_date: "x",
+  line: 7,
+  hdr_late: "y"
+}, (v, k) -> k as String startsWith "hdr_")

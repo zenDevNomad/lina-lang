@@ -1,0 +1,3 @@
+output application/xml defaultNamespace="$(x)", writeDeclaration=false
+---
+{ a: 1 }

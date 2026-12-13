@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{
+  saturday: Dates.atBeginningOfWeek(|2024-06-01|),
+  wednesday: Dates.atBeginningOfWeek(|2025-01-01|),
+  sunday: Dates.atBeginningOfWeek(|2023-12-31|)
+}

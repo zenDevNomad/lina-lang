@@ -1,0 +1,4 @@
+type Code = "$(prefix)-1"
+var prefix = "A"
+---
+1

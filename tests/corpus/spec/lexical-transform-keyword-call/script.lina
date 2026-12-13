@@ -1,0 +1,7 @@
+var xs = [1, 2]
+---
+[
+  map(xs, (x) -> x + 1),
+  filter(xs, (x) -> x > 1),
+  orderBy(xs, (x) -> -x)
+]

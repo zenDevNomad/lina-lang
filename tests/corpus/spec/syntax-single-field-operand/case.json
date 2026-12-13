@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`(key): value` or `name: value` as the right operand of a transform or infix call is an object of that one field: `o mapObject ($$): $ + 1`. A `(` that starts a lambda (`(x): T -> …`) is not a key."
+}

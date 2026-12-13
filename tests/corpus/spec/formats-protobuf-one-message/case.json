@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.protobuf",
+  "claim": "The input or output is one message in the Protobuf binary wire format."
+}

@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "toString",
+    "range"
+  ],
+  "notes": "toString of a range checks the string limit as it joins the numbers",
+  "flags": [
+    "--max-string-size=1K"
+  ]
+}

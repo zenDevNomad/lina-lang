@@ -1,0 +1,1 @@
+write({ a: 1 }, "application/json; charset=UTF-8", { indent: false })

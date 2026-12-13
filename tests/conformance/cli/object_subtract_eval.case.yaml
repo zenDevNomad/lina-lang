@@ -1,0 +1,10 @@
+command: eval
+module: object_subtract_eval.lina
+payload:
+  file: object_subtract_eval.payload.json
+expect:
+  json: object_subtract_eval.expected.json
+tags:
+- objects
+covers:
+- objects

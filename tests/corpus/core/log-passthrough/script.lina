@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ value: log("checkpoint", { id: 9, ok: true }), plain: log(42) }

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload
+  map ((r) -> {
+    meter: r.meter,
+    read: r.read as Date { format: "M/d/yyyy" },
+    plusMonth: r.read as Date { format: "M/d/yyyy" } + |P1M|
+  })

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "equality",
+    "depth",
+    "edge"
+  ],
+  "notes": "values of any depth compare without recursion."
+}

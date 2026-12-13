@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "orderby",
+    "objects",
+    "error"
+  ],
+  "notes": "An object entry with a key that has no order fails, also when it is the only entry."
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var shout = (s) -> upper(s) ++ "!"
+---
+["stop", "go"]
+  map ((it, index) -> shout)

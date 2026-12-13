@@ -1,0 +1,3075 @@
+{
+  "module": "lina::Core",
+  "function": "distinctBy",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([], (x, y) -> x)\n",
+      "out": "[]"
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([null, 1, \"x\"], (x, y) -> x)\n",
+      "out": "[\n  null,\n  1,\n  \"x\"\n]"
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([[1], [2, 3]], (x, y) -> x)\n",
+      "out": "[\n  [\n    1\n  ],\n  [\n    2,\n    3\n  ]\n]"
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([{ a: 1 }, { a: 2, b: \"x\" }], (x, y) -> x)\n",
+      "out": "[\n  {\n    a: 1\n  },\n  {\n    a: 2,\n    b: \"x\"\n  }\n]"
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([\"b\", \"a\", \"c\"], (x, y) -> x)\n",
+      "out": "[\n  \"b\",\n  \"a\",\n  \"c\"\n]"
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"abc\" as Binary, (x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "`distinctBy` cannot take `Binary` and `(x, y) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|2024-02-29|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Date` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Date `|2024-02-29|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|2024-02-29T10:20:30Z|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `DateTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take DateTime `|2024-02-29T10:20:30Z|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|2024-03-10T02:30:00.5-05:00|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `DateTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(1.5, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `1.5` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `1.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|PT1H30M|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Period` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Period `|PT1H30M|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(false, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `false` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Boolean `false` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(upper, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `(text: String | Null) -> String | Null` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Function `(text:String) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy((x) -> x, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `(x) -> …` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Function `(x:Any) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy((x, y) -> x, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `(x, y) -> …` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Function `(x:Any, y:Any) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(123456789012345678901234567890, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `123456789012345678901234567890` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `123456789012345678901234567890` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(2, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `2` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `2` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"k\" as Key, (x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "`distinctBy` cannot take `Key` and `(x, y) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|2024-02-29T10:20:30|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `LocalDateTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|10:20:30|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `LocalTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take LocalTime `|10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(-3, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `-3` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `-3` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(-2.5, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `-2.5` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `-2.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(-0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `-0` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, (x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, (x, y) -> x)\n",
+      "out": "{\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({}, (x, y) -> x)\n",
+      "out": "{}"
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: { b: [1, null] }, c: null }, (x, y) -> x)\n",
+      "out": "{\n  a: {\n    b: [\n      1,\n      null\n    ]\n  },\n  c: null\n}"
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|P1Y2M3D|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Period` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Period `|P1Y2M3D|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(to(1, 3), (x, y) -> x)\n",
+      "out": "[\n  1,\n  2,\n  3\n]"
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(/a(b)?/, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Regex` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Regex `/a(b)?/` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"abc\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"abc\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"a😀b\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"a😀b\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"a😀b\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"é\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"e\\u0301\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"é\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"2024-02-29\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"2024-02-29\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"2024-02-29\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"-1.5\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"-1.5\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"-1.5\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"123\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"123\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"123\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"İı\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"İı\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"İı\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"Straße\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"Straße\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"Straße\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"  a b  \", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"  a b  \"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"  a b  \"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"hello World\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"hello World\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"hello World\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|10:20:30+01:00|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Time` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Time `|10:20:30+01:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|-05:00|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `TimeZone` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take TimeZone `|-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(0.000001, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `0.000001` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `0.000001` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(true, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `true` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Boolean `true` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `0` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (item: T, index: Number) -> Any, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], upper)\n",
+      "err": {
+        "code": "LC017",
+        "message": "distinctBy passes 3 | 1 | 2 to callback parameter 1, which expects String | Null"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], (x) -> x)\n",
+      "out": "[\n  3,\n  1,\n  2\n]"
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (item: T, index: Number) -> Any, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and null"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and null"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([3, 1, 2], (x, y) -> x)\n",
+      "out": "[\n  3,\n  1,\n  2\n]"
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: V, key: K) -> Any, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, upper)\n",
+      "err": {
+        "code": "LC017",
+        "message": "distinctBy passes 1 | \"x\" to callback parameter 1, which expects String | Null"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, (x) -> x)\n",
+      "out": "{\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Number `2`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: V, key: K) -> Any, got `Key`"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Number `0`"
+      }
+    },
+    {
+      "id": "o1-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and null"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Object `{}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: 1, b: \"x\" }, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Number `0`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "`distinctBy` cannot take `Binary` and `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Date` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `DateTime` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take DateTime `|2024-02-29T10:20:30Z|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `DateTime` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `1.5` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `1.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Period` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Period `|PT1H30M|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `false` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `(text: String | Null) -> String | Null` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy((x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `(x) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Function `(x:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy((x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `(x, y) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Function `(x:Any, y:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `123456789012345678901234567890` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `123456789012345678901234567890` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `2` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "`distinctBy` cannot take `Key` and `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `LocalDateTime` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `LocalTime` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(-3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `-3` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `-3` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(-2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `-2.5` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `-2.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(-0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `-0` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Period` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Period `|P1Y2M3D|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(/a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Regex` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"abc\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"a😀b\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"a😀b\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"a😀b\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"é\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"e\\u0301\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"é\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"2024-02-29\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"2024-02-29\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"2024-02-29\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"-1.5\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"-1.5\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"-1.5\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"123\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"123\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"123\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"İı\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"İı\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"İı\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"Straße\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"Straße\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"Straße\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"  a b  \", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"  a b  \"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"  a b  \"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(\"hello World\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `\"hello World\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take String `\"hello World\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Time` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(|-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `TimeZone` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `0.000001` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `0.000001` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `true` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `0` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Array `[]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o2-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (item: Nothing, index: Nothing) -> Any, got `Binary`"
+      }
+    },
+    {
+      "id": "o2-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o2-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o2-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Number `1.5`"
+      }
+    },
+    {
+      "id": "o2-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o2-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Boolean `false`"
+      }
+    },
+    {
+      "id": "o2-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, upper)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, (x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o2-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Number `2`"
+      }
+    },
+    {
+      "id": "o2-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (item: Nothing, index: Nothing) -> Any, got `Key`"
+      }
+    },
+    {
+      "id": "o2-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Number `-3`"
+      }
+    },
+    {
+      "id": "o2-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o2-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o2-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Object `{}`"
+      }
+    },
+    {
+      "id": "o2-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o2-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o2-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o2-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o2-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o2-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o2-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o2-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o2-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o2-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o2-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"\"`"
+      }
+    },
+    {
+      "id": "o2-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o2-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o2-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o2-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o2-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o2-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Boolean `true`"
+      }
+    },
+    {
+      "id": "o2-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o2-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\ndistinctBy(null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\ndistinctBy(ns0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Namespace` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\ndistinctBy([3, 1, 2], ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Any, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Array `[3, 1, 2]` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\ndistinctBy({ a: 1, b: \"x\" }, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Any, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Object `{a: 1, b: \"x\"}` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\ndistinctBy(ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`distinctBy` cannot take `Namespace` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\ndistinctBy(null, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`distinctBy` cannot take null and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

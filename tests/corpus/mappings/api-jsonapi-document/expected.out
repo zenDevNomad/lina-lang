@@ -1,0 +1,109 @@
+{
+  "data": [
+    {
+      "type": "articles",
+      "id": "301",
+      "attributes": {
+        "title": "Night trains are back",
+        "published-at": "2026-09-30",
+        "word-count": 8
+      },
+      "relationships": {
+        "author": {
+          "data": {
+            "type": "people",
+            "id": "7"
+          }
+        },
+        "tags": {
+          "data": [
+            {
+              "type": "tags",
+              "id": "rail"
+            },
+            {
+              "type": "tags",
+              "id": "travel"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "/articles/301"
+      }
+    },
+    {
+      "type": "articles",
+      "id": "302",
+      "attributes": {
+        "title": "Heat pumps in old buildings",
+        "published-at": "2026-10-02",
+        "word-count": 5
+      },
+      "relationships": {
+        "author": {
+          "data": {
+            "type": "people",
+            "id": "9"
+          }
+        },
+        "tags": {
+          "data": [
+            {
+              "type": "tags",
+              "id": "energy"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "/articles/302"
+      }
+    },
+    {
+      "type": "articles",
+      "id": "303",
+      "attributes": {
+        "title": "Regional ticket prices",
+        "published-at": "2026-10-11",
+        "word-count": 5
+      },
+      "relationships": {
+        "author": {
+          "data": {
+            "type": "people",
+            "id": "7"
+          }
+        },
+        "tags": {
+          "data": []
+        }
+      },
+      "links": {
+        "self": "/articles/303"
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "people",
+      "id": "7",
+      "attributes": {
+        "name": "Ida Moser",
+        "twitter": "@idamoser"
+      }
+    },
+    {
+      "type": "people",
+      "id": "9",
+      "attributes": {
+        "name": "Tomas Varga",
+        "twitter": null
+      }
+    }
+  ],
+  "meta": {
+    "article-count": 3,
+    "author-count": 2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.builtin",
+  "claim": "`Dictionary<T>` | objects whose values are all `T`, `{ _?: T }`"
+}

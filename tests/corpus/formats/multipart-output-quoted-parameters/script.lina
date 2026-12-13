@@ -1,0 +1,18 @@
+%lina 0.1
+output multipart/form-data boundary="b1"
+---
+{
+  parts: {
+    "say \"hi\"": { headers: {}, content: "x" },
+    f: {
+      headers: {
+        "Content-Disposition": {
+          name: "f",
+          filename: "a\\b.txt",
+          subtype: "form-data"
+        }
+      },
+      content: "y"
+    }
+  }
+}

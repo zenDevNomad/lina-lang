@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  data: Strings.singularize("data"),
+  media: Strings.singularize("media"),
+  analyses: Strings.singularize("analyses"),
+  crises: Strings.singularize("crises"),
+  cacti: Strings.singularize("cacti"),
+  matrices: Strings.singularize("matrices"),
+  indices: Strings.singularize("indices"),
+  criteria: Strings.singularize("criteria"),
+  diagnoses: Strings.singularize("diagnoses")
+}

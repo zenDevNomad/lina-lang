@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.encodings",
+  "claim": "Input that is not valid in its encoding MUST be an error, never replaced with U+FFFD or dropped"
+}

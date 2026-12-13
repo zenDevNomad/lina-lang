@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+var any = (v: Any) -> v
+---
+[URL.compose(any([true]), []), URL.compose(any(["/a/", 2]), any([1]))]

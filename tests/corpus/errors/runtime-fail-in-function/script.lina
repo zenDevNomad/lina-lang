@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { fail } from "lina::Runtime"
+var requireIban = (acc) -> acc.iban ?? fail("IBAN missing for " ++ acc.holder)
+---
+requireIban(payload)

@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  partial: "abc123" match /\d+/,
+  full: "abc123" match /[a-z]+\d+/
+}

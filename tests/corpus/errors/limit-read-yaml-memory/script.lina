@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import * from lina::core::Strings
+---
+sizeOf(read("[" ++ repeat("{},", 2000000) ++ "1]", "application/yaml"))

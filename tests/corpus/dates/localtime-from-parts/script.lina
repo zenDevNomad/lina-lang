@@ -1,0 +1,21 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{
+  morning: Dates.localTime({
+    hour: 6,
+    minutes: 5,
+    seconds: 0
+  }),
+  last: Dates.localTime({
+    hour: 23,
+    minutes: 59,
+    seconds: 59
+  }),
+  frac: Dates.localTime({
+    hour: 12,
+    minutes: 0,
+    seconds: 1.25
+  })
+}

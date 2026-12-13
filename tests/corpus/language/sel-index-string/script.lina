@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  first: "Lisbon"[(0)],
+  last: "Lisbon"[(-1)],
+  out: "Lisbon"[(10)],
+  empty: ""[(0)]
+}

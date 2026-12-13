@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  utf8: Coercions.toString(Coercions.toBinary("Zürich → Genève", "UTF-8"), "UTF-8"),
+  latin1: Coercions.toString(Coercions.toBinary("año", "ISO-8859-1"), "ISO-8859-1"),
+  mismatch: Coercions.toString(Coercions.toBinary("año", "UTF-8"), "ISO-8859-1")
+}

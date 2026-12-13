@@ -1,0 +1,11 @@
+{
+  "orderId": "ZK-55871",
+  "shipping": 4.95,
+  "declaredTotal": 117.9,
+  "items": [
+    {"sku": "SHAMPOO-ARG-500", "qty": 2, "price": 11.9, "taxRate": 0.19},
+    {"sku": "CONDI-ARG-500", "qty": 2, "price": 12.4, "taxRate": 0.19},
+    {"sku": "BOOK-HAIRCARE", "qty": 1, "price": 24, "taxRate": 0.07},
+    {"sku": "COMB-WOOD", "qty": 3, "price": 4.2, "taxRate": 0.19}
+  ]
+}

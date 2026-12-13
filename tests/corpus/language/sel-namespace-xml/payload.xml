@@ -1,0 +1,1 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><a:balanceResponse xmlns:a="http://bank.example.com/accounts"><a:amount>1500.25</a:amount></a:balanceResponse></s:Body></s:Envelope>

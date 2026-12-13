@@ -1,0 +1,7 @@
+{
+  "meta": {"page": 3, "pageSize": 3, "total": 7},
+  "results": [
+    {"sku": "WB-750", "title": "Water bottle", "price": 9.99, "stock": 150},
+    {"sku": "MT-210", "title": "Trekking mat", "price": 27.4, "stock": 3}
+  ]
+}

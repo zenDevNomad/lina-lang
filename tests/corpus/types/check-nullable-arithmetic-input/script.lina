@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+min([payload.a, payload.b]) - 1

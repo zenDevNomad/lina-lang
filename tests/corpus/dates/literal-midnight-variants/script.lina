@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ midnight: |2024-05-05T00:00:00Z|, endOfDay: |2024-05-05T23:59:59.999999999Z| }

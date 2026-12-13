@@ -1,0 +1,1 @@
+{"tags": ["error", "schema", "json-schema"], "notes": "The schema is in the module root, where every host looks after the script's directory."}

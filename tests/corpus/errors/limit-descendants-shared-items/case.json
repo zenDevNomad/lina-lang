@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "descendants",
+    "selector"
+  ],
+  "notes": "a value of shared parts has exponentially many descendants; the selection stops at the collection limit",
+  "flags": [
+    "--max-items=1000"
+  ]
+}

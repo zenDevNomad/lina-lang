@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+{
+  trailing: Mime.fromString("text/plain; charset=utf-8;"),
+  noEquals: Mime.fromString("text/plain; utf-8"),
+  noName: Mime.fromString("text/plain; =utf-8"),
+}

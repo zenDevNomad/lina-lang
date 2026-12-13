@@ -1,0 +1,594 @@
+{
+  "module": "lina::Core",
+  "function": "flatten",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten([])\n",
+      "out": "[]"
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten([null, 1, \"x\"])\n",
+      "out": "[\n  null,\n  1,\n  \"x\"\n]"
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten([[1], [2, 3]])\n",
+      "out": "[\n  1,\n  2,\n  3\n]"
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten([{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "[\n  {\n    a: 1\n  },\n  {\n    a: 2,\n    b: \"x\"\n  }\n]"
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten([\"b\", \"a\", \"c\"])\n",
+      "out": "[\n  \"b\",\n  \"a\",\n  \"c\"\n]"
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<Array<T> | Q>`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(|2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(|2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(|PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<Array<T> | Q>`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(|2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(|10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(-3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(-2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(-0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Number `0`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(null)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten({ a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten({ a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(|P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(to(1, 3))\n",
+      "out": "[\n  1,\n  2,\n  3\n]"
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(/a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(\"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(|10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(|-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten(0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Number `0`"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nflatten([3, 1, 2])\n",
+      "out": "[\n  3,\n  1,\n  2\n]"
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nflatten(ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<Array<T> | Q>`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`flatten` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

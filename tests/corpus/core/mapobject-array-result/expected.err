@@ -1,0 +1,2 @@
+LR001
+expected an Object from the function of `mapObject`, got Array `[{north: 3}]`

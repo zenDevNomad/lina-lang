@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "stream",
+    "output"
+  ],
+  "notes": "`streaming=true` streams the output, which stops at the output limit",
+  "flags": [
+    "--max-output-size=100"
+  ]
+}

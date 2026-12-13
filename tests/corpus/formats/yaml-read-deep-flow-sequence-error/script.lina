@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { repeat } from "lina::core::Strings"
+---
+read(repeat("[", 1200) ++ repeat("]", 1200), "application/yaml")

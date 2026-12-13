@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.writer",
+  "claim": "The root MUST be an array of objects, or one object (a single record); an empty array writes nothing, and an empty object writes an empty line for its header and one for its record (one line with `header=false`)."
+}

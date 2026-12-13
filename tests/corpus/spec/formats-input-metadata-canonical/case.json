@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.metadata",
+  "claim": "`mediaType` the type as declared (the canonical type when an id was used)"
+}

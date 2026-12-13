@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "id": 1, "active": true, "skip": true },
+    { "id": 2, "active": true, "skip": true },
+    { "id": 3, "active": true, "skip": false },
+    { "id": 4, "active": false, "skip": false },
+    { "id": 5, "active": true, "skip": false }
+  ]
+}

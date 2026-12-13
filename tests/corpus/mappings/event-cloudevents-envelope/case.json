@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "events",
+    "cloudevents",
+    "datetime-format",
+    "timezone",
+    "params",
+    "conditional-fields"
+  ],
+  "params": {
+    "env": "prod"
+  }
+}

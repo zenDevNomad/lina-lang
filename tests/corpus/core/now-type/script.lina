@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  t: typeOf(now()),
+  isNull: now() == null,
+  year: now().year >= 2024
+}

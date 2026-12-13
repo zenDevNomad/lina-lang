@@ -1,0 +1,11 @@
+command: eval
+module: temporal_duration_eval.lina
+payload:
+  file: temporal_duration_eval.payload.json
+expect:
+  json: temporal_duration_eval.expected.json
+tags:
+- duration
+- temporal
+covers:
+- temporal

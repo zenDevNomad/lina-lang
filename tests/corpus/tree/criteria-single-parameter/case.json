@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "mapLeafValues",
+    "error"
+  ],
+  "notes": "The callback must declare both the value and the path parameter."
+}

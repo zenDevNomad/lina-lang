@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "Items whose criteria cannot be compared fail: `[1, \"a\"] orderBy $` gives \"cannot order by String `\"a\"` and Number `1`: they have different types\", and `[3, null, 1] orderBy $` fails too."
+}

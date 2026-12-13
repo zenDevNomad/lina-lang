@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.number",
+  "claim": "a literal whose value cannot be represented (an exponent that is too large) MUST be reported as `LC004`."
+}

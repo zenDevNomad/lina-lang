@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "pow",
+    "edge"
+  ],
+  "notes": "only a negative integer exponent fails; a fractional one is computed in floating point."
+}

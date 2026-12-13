@@ -1,0 +1,4 @@
+%lina 0.1
+export schema Pet from "./customer_pet_openapi.yaml#/components/schemas/Pet" format application/json
+---
+null

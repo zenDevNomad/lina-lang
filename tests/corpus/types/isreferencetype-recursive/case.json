@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "isReferenceType",
+    "recursive"
+  ],
+  "notes": "the field type itself is a plain Array; only the recursive item is a reference type. A declared type has no literal form in application/lina, so the array item type is shown by name with `as String`."
+}

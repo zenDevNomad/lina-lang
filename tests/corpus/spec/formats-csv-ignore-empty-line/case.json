@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.properties",
+  "claim": "`ignoreEmptyLine` | Boolean | `true` | Skip lines made only of characters up to U+0020 (an empty line, or one of spaces and control characters)."
+}

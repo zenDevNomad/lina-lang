@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "lambda",
+    "types",
+    "coercion"
+  ],
+  "notes": "A typed lambda never receives a Number for a String parameter."
+}

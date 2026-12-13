@@ -1,0 +1,8 @@
+command: eval
+module: json_unencodable_escape_eval.lina
+expect:
+  json: json_unencodable_escape_eval.expected.json
+tags:
+- formats
+covers:
+- formats

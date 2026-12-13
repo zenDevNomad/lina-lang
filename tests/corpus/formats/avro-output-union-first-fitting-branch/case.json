@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "avro",
+    "union"
+  ],
+  "notes": "A union takes the first branch the whole value fits: {a: \"x\"} is not a map of ints."
+}

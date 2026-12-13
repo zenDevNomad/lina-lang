@@ -1,0 +1,10 @@
+%lina 0.1
+output application/csv escape="\""
+---
+[
+  {
+    a: "x,y",
+    b: "say \"hi\"",
+    c: "plain"
+  }
+]

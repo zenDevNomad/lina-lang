@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var rows = [{"a,b": "x,y", note: "say \"hi\"", path: "C:\\tmp\\", text: "two\nlines"}]
+var csv = write(rows, "application/csv")
+---
+{csv: csv as String, same: read(csv, "application/csv") == rows}

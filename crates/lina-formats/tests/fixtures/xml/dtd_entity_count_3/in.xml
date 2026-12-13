@@ -1,0 +1,1 @@
+<!DOCTYPE a [<!ENTITY e "x&f;"><!ENTITY f "F">]><a><b>&e;</b><c x="&f;"/></a>

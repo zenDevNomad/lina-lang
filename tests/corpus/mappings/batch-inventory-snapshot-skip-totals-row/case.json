@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "mapping",
+    "batch",
+    "csv",
+    "totals-row",
+    "filter",
+    "sum",
+    "match",
+    "reconciliation"
+  ],
+  "notes": "the TOTAL trailer row is split off and reconciled; the Excel-style doubled quotes in WSH-8 read as one quote each."
+}

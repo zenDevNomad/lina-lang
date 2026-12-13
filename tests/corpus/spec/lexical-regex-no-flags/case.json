@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.regex",
+  "claim": "There are no flags after the closing `/`; `/abc/i` is the regex `abc` followed by the name `i`. Use inline flags such as `(?i)abc`."
+}

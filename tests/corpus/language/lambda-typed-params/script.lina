@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var area = (w: Number, h: Number): Number -> w * h
+---
+area(3, 4.5)

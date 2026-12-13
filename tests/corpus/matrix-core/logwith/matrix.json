@@ -1,0 +1,1428 @@
+{
+  "module": "lina::Core",
+  "function": "logWith",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith([], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Array `[]`"
+      }
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith([null, 1, \"x\"], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith([[1], [2, 3]], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith([3, 1, 2], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith([\"b\", \"a\", \"c\"], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"abc\" as Binary, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Binary `\"YWJj\" as Binary {base: \"64\"}`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(|2024-02-29|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(|2024-02-29T10:20:30Z|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(|2024-03-10T02:30:00.5-05:00|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(1.5, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Number `1.5`"
+      }
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(|PT1H30M|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(false, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Boolean `false`"
+      }
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(upper, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith((x) -> x, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith((x, y) -> x, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(123456789012345678901234567890, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(2, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Number `2`"
+      }
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"k\" as Key, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Key `\"k\"`"
+      }
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(|2024-02-29T10:20:30|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(|10:20:30|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(-3, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Number `-3`"
+      }
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(-2.5, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Number `-2.5`"
+      }
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(-0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Number `0`"
+      }
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(null, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got null"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith({ a: 1, b: \"x\" }, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith({}, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith({ a: { b: [1, null] }, c: null }, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(|P1Y2M3D|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(to(1, 3), \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(/a(b)?/, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"abc\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"a😀b\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"é\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"é\"`"
+      }
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"2024-02-29\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"-1.5\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"123\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"123\"`"
+      }
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"İı\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"\"`"
+      }
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Straße\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"  a b  \", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"hello World\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(|10:20:30+01:00|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(|-05:00|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(0.000001, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Number `0.000001`"
+      }
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(true, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Number `0`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", [], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Array `[]`"
+      }
+    },
+    {
+      "id": "a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", [null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", [[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", [3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", [{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", [\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", |2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", |2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", |2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", 1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Number `1.5`"
+      }
+    },
+    {
+      "id": "a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", |PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Boolean `false`"
+      }
+    },
+    {
+      "id": "a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", (x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", (x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", 123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Number `2`"
+      }
+    },
+    {
+      "id": "a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"k\" as Key, \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", |2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", |10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", -3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Number `-3`"
+      }
+    },
+    {
+      "id": "a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", -2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", -0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Number `0`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got null"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", {}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", { a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", |P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", /a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"a😀b\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"é\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"2024-02-29\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"-1.5\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"123\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"İı\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"Straße\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"  a b  \", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"hello World\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", |10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", |-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", 0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", 0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Number `0`"
+      }
+    },
+    {
+      "id": "a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", [])\n",
+      "out": "[]"
+    },
+    {
+      "id": "a2-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", [null, 1, \"x\"])\n",
+      "out": "[\n  null,\n  1,\n  \"x\"\n]"
+    },
+    {
+      "id": "a2-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", [[1], [2, 3]])\n",
+      "out": "[\n  [\n    1\n  ],\n  [\n    2,\n    3\n  ]\n]"
+    },
+    {
+      "id": "a2-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", [3, 1, 2])\n",
+      "out": "[\n  3,\n  1,\n  2\n]"
+    },
+    {
+      "id": "a2-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "[\n  {\n    a: 1\n  },\n  {\n    a: 2,\n    b: \"x\"\n  }\n]"
+    },
+    {
+      "id": "a2-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", [\"b\", \"a\", \"c\"])\n",
+      "out": "[\n  \"b\",\n  \"a\",\n  \"c\"\n]"
+    },
+    {
+      "id": "a2-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"abc\" as Binary)\n",
+      "out": "\"YWJj\" as Binary {base: \"64\"}"
+    },
+    {
+      "id": "a2-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", |2024-02-29|)\n",
+      "out": "|2024-02-29|"
+    },
+    {
+      "id": "a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", |2024-02-29T10:20:30Z|)\n",
+      "out": "|2024-02-29T10:20:30Z|"
+    },
+    {
+      "id": "a2-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "out": "|2024-03-10T02:30:00.5-05:00|"
+    },
+    {
+      "id": "a2-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", 1.5)\n",
+      "out": "1.5"
+    },
+    {
+      "id": "a2-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", |PT1H30M|)\n",
+      "out": "|PT1H30M|"
+    },
+    {
+      "id": "a2-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", false)\n",
+      "out": "false"
+    },
+    {
+      "id": "a2-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", upper)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "a2-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", (x) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "a2-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", (x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "a2-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", 123456789012345678901234567890)\n",
+      "out": "123456789012345678901234567890"
+    },
+    {
+      "id": "a2-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", 2)\n",
+      "out": "2"
+    },
+    {
+      "id": "a2-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"k\" as Key)\n",
+      "out": "\"k\""
+    },
+    {
+      "id": "a2-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", |2024-02-29T10:20:30|)\n",
+      "out": "|2024-02-29T10:20:30|"
+    },
+    {
+      "id": "a2-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", |10:20:30|)\n",
+      "out": "|10:20:30|"
+    },
+    {
+      "id": "a2-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", -3)\n",
+      "out": "-3"
+    },
+    {
+      "id": "a2-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", -2.5)\n",
+      "out": "-2.5"
+    },
+    {
+      "id": "a2-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", -0)\n",
+      "out": "0"
+    },
+    {
+      "id": "a2-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", null)\n",
+      "out": "null"
+    },
+    {
+      "id": "a2-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", { a: 1, b: \"x\" })\n",
+      "out": "{\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", {})\n",
+      "out": "{}"
+    },
+    {
+      "id": "a2-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", { a: { b: [1, null] }, c: null })\n",
+      "out": "{\n  a: {\n    b: [\n      1,\n      null\n    ]\n  },\n  c: null\n}"
+    },
+    {
+      "id": "a2-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", |P1Y2M3D|)\n",
+      "out": "|P1Y2M3D|"
+    },
+    {
+      "id": "a2-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", to(1, 3))\n",
+      "out": "1 to 3"
+    },
+    {
+      "id": "a2-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", /a(b)?/)\n",
+      "out": "/a(b)?/"
+    },
+    {
+      "id": "a2-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"a😀b\")\n",
+      "out": "\"a😀b\""
+    },
+    {
+      "id": "a2-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"é\")\n",
+      "out": "\"é\""
+    },
+    {
+      "id": "a2-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"2024-02-29\")\n",
+      "out": "\"2024-02-29\""
+    },
+    {
+      "id": "a2-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"-1.5\")\n",
+      "out": "\"-1.5\""
+    },
+    {
+      "id": "a2-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"123\")\n",
+      "out": "\"123\""
+    },
+    {
+      "id": "a2-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"İı\")\n",
+      "out": "\"İı\""
+    },
+    {
+      "id": "a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"\")\n",
+      "out": "\"\""
+    },
+    {
+      "id": "a2-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"Straße\")\n",
+      "out": "\"Straße\""
+    },
+    {
+      "id": "a2-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"  a b  \")\n",
+      "out": "\"  a b  \""
+    },
+    {
+      "id": "a2-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"hello World\")\n",
+      "out": "\"hello World\""
+    },
+    {
+      "id": "a2-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", |10:20:30+01:00|)\n",
+      "out": "|10:20:30+01:00|"
+    },
+    {
+      "id": "a2-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", |-05:00|)\n",
+      "out": "|-05:00|"
+    },
+    {
+      "id": "a2-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", 0.000001)\n",
+      "out": "0.000001"
+    },
+    {
+      "id": "a2-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", true)\n",
+      "out": "true"
+    },
+    {
+      "id": "a2-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", 0)\n",
+      "out": "0"
+    },
+    {
+      "id": "all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(null, null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `\"Debug\" | \"Info\" | \"Warn\" | \"Error\"`, got `Null`; expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got null"
+      }
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nlogWith(\"Debug\", \"abc\", \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nlogWith(ns0, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected \"Debug\" | \"Info\" | \"Warn\" | \"Error\", got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nlogWith(\"Debug\", ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the log prefix must be a String, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "a2-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nlogWith(\"Debug\", \"abc\", ns0)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  uri: \"http://example.com/ns0\",\n  prefix: \"ns0\"\n} as Namespace"
+    }
+  ]
+}

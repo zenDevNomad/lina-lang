@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.paths",
+  "claim": "a FIFO, a device or a directory is no module (`LC013`)."
+}

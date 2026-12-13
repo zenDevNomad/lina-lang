@@ -1,0 +1,10 @@
+%lina 0.1
+output application/xml
+---
+{
+  invoice @(currency: "EUR"): {
+    net: 1500 as String { format: "#,##0.00" },
+    vat: (1500 * 0.2) as String { format: "0.00" },
+    issued: |2024-04-30| as String { format: "dd.MM.yyyy" }
+  }
+}

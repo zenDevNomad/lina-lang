@@ -1,0 +1,14 @@
+[
+  {
+    "guest": "Raj",
+    "checkIn": "2025-06-30"
+  },
+  {
+    "guest": "Uta",
+    "checkIn": "2025-07-01"
+  },
+  {
+    "guest": "Kim",
+    "checkIn": "2025-07-04"
+  }
+]

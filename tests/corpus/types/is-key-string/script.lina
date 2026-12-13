@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  string: "x" is Key,
+  key: "x" as Key is Key,
+  keyIsString: "x" as Key is String
+}

@@ -1,0 +1,6 @@
+var f = (s: "open" | "closed" | "draft") -> match (s) {
+  "open" -> 1,
+  "closed" -> 2
+}
+---
+f(payload)

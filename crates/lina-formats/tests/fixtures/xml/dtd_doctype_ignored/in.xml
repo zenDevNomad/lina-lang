@@ -1,0 +1,1 @@
+<!DOCTYPE a [<!ENTITY e "v"><!ATTLIST a x CDATA "d">]><a>1</a>

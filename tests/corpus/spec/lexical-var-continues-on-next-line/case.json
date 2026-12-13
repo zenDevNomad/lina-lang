@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.whitespace",
+  "claim": "The value of a `var` declaration ends at a line break only when the next non-blank line starts another declaration … or the `---` separator. Any other line continues the value."
+}

@@ -1,0 +1,3 @@
+import isWhitespace from lina::core::Strings
+---
+[trim("\u0001a "), isWhitespace("\u0009\u000D\u001C\u001F\u1680\u2000\u2006\u2008\u200A\u2028\u2029\u205F\u3000"), isWhitespace("\u00A0"), isWhitespace("\u2007"), isWhitespace("\u202F"), isWhitespace("\u0085"), isWhitespace("\u200B"), isWhitespace("\u001B"), isBlank("\uFEFF")]

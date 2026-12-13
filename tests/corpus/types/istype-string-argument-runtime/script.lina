@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { isStringType } from "lina::core::Types"
+---
+isStringType(upper("text"))

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import { leftJoin } from "lina::core::Arrays"
+---
+leftJoin([{ id: "a" }, { id: "b" }], [{ id: "a", v: 1 }], (l) -> l.id, (r) -> r.id)

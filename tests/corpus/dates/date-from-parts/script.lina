@@ -1,0 +1,21 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{
+  leap: Dates.date({
+    year: 2024,
+    month: 2,
+    day: 29
+  }),
+  newYear: Dates.date({
+    year: 2000,
+    month: 1,
+    day: 1
+  }),
+  end: Dates.date({
+    year: 2025,
+    month: 12,
+    day: 31
+  })
+}

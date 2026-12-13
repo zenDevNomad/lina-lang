@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "fromRadixNumber",
+    "error"
+  ],
+  "notes": "unlike toRadixNumber, an out-of-range radix is an error when parsing"
+}

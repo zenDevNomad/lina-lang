@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "A `var` bound to a lambda without a declared type counts as a function and as a variable for `@AnnotationTarget`, since that is how Lina declares functions."
+}

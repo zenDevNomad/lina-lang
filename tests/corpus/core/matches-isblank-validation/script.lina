@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+payload
+  map {
+    id: $.id,
+    valid: !(isBlank($.zip) && ($.zip matches /\d{5}/))
+  }

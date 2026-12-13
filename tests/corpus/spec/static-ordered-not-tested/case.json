@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.objects",
+  "claim": "Field order is not tested at run time"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.collections",
+  "claim": "an item that is not a name fails with `LR001` (kind `TypeMismatch`): `{a: 1} -- [1]` and `{a: 1} -- [null]` fail"
+}

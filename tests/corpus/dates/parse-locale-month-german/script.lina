@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+"7. März 2024" as Date { format: "d. MMMM yyyy", locale: "de" }

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "lambda",
+    "default",
+    "params"
+  ],
+  "notes": "a default sees the parameters before it; a later parameter is not yet in scope."
+}

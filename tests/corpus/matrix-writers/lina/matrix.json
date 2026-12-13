@@ -1,0 +1,128 @@
+{
+  "format": "application/lina",
+  "cases": [
+    {
+      "id": "default-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: {\n    d: null,\n    \"e f\": 1.5\n  },\n  g: [],\n  h: {}\n}"
+    },
+    {
+      "id": "default-scalars",
+      "script": "%lina 0.1\noutput application/lina\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]"
+    },
+    {
+      "id": "default-string",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"a \\\"quoted\\\" ü\"\n",
+      "out": "\"a \\\"quoted\\\" ü\""
+    },
+    {
+      "id": "indent-x-doc",
+      "script": "%lina 0.1\noutput application/lina indent=\"x\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LR007",
+        "message": "`x` is not a valid value for the writer property `indent`: expected spaces and tabs"
+      }
+    },
+    {
+      "id": "indent-x-scalars",
+      "script": "%lina 0.1\noutput application/lina indent=\"x\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LR007",
+        "message": "`x` is not a valid value for the writer property `indent`: expected spaces and tabs"
+      }
+    },
+    {
+      "id": "indent-empty-doc",
+      "script": "%lina 0.1\noutput application/lina indent=\"\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{a: 1, b: [1, \"x\", null, true], c: {d: null, \"e f\": 1.5}, g: [], h: {}}"
+    },
+    {
+      "id": "indent-empty-scalars",
+      "script": "%lina 0.1\noutput application/lina indent=\"\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[0, 0, 1E+3, 0.000001, \"😀\", |2024-02-29|, |PT1H|, null]"
+    },
+    {
+      "id": "ignoreSchema-true-doc",
+      "script": "%lina 0.1\noutput application/lina ignoreSchema=true\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: {\n    d: null,\n    \"e f\": 1.5\n  },\n  g: [],\n  h: {}\n}"
+    },
+    {
+      "id": "ignoreSchema-true-scalars",
+      "script": "%lina 0.1\noutput application/lina ignoreSchema=true\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]"
+    },
+    {
+      "id": "ignoreSchema-false-doc",
+      "script": "%lina 0.1\noutput application/lina ignoreSchema=false\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: {\n    d: null,\n    \"e f\": 1.5\n  },\n  g: [],\n  h: {}\n}"
+    },
+    {
+      "id": "ignoreSchema-false-scalars",
+      "script": "%lina 0.1\noutput application/lina ignoreSchema=false\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]"
+    },
+    {
+      "id": "maxCollectionSize-0-doc",
+      "script": "%lina 0.1\noutput application/lina maxCollectionSize=0\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{}"
+    },
+    {
+      "id": "maxCollectionSize-0-scalars",
+      "script": "%lina 0.1\noutput application/lina maxCollectionSize=0\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[]"
+    },
+    {
+      "id": "maxCollectionSize-2-doc",
+      "script": "%lina 0.1\noutput application/lina maxCollectionSize=2\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  a: 1,\n  b: [\n    1,\n    \"x\"\n  ]\n}"
+    },
+    {
+      "id": "maxCollectionSize-2-scalars",
+      "script": "%lina 0.1\noutput application/lina maxCollectionSize=2\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0\n]"
+    },
+    {
+      "id": "maxCollectionSize--1-doc",
+      "script": "%lina 0.1\noutput application/lina maxCollectionSize=-1\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: {\n    d: null,\n    \"e f\": 1.5\n  },\n  g: [],\n  h: {}\n}"
+    },
+    {
+      "id": "maxCollectionSize--1-scalars",
+      "script": "%lina 0.1\noutput application/lina maxCollectionSize=-1\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "[\n  0,\n  0,\n  1E+3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]"
+    },
+    {
+      "id": "deferred-true-doc",
+      "script": "%lina 0.1\noutput application/lina deferred=true\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for Lina; known properties are `indent`, `ignoreSchema`, `maxCollectionSize`"
+      }
+    },
+    {
+      "id": "deferred-true-scalars",
+      "script": "%lina 0.1\noutput application/lina deferred=true\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for Lina; known properties are `indent`, `ignoreSchema`, `maxCollectionSize`"
+      }
+    },
+    {
+      "id": "deferred-false-doc",
+      "script": "%lina 0.1\noutput application/lina deferred=false\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for Lina; known properties are `indent`, `ignoreSchema`, `maxCollectionSize`"
+      }
+    },
+    {
+      "id": "deferred-false-scalars",
+      "script": "%lina 0.1\noutput application/lina deferred=false\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for Lina; known properties are `indent`, `ignoreSchema`, `maxCollectionSize`"
+      }
+    }
+  ]
+}

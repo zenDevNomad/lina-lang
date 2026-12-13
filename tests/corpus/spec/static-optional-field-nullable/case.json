@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.inference",
+  "claim": "Selecting `.name` from an object type gives the field's type (`T | Null` for an optional field, `Array<T>` for `.*name` or a repeated field)"
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+{ value: Runtime.wait("ready", 1), obj: Runtime.wait({ gate: "B12" }, 0) }

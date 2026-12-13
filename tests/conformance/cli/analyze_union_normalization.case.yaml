@@ -1,0 +1,8 @@
+command: analyze
+module: analyze_union_normalization.lina
+expect:
+  error_contains: '`+` cannot be applied to `Number | Null` and `1`'
+tags:
+- analysis
+covers:
+- analysis

@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "batch",
+    "csv",
+    "yaml",
+    "groupBy",
+    "mapObject",
+    "sum",
+    "round",
+    "distinctBy",
+    "period"
+  ]
+}

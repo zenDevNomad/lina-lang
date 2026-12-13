@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.operators",
+  "claim": "Unary `-` on text or a Boolean is `LC017` too (`-\"3\"`)."
+}

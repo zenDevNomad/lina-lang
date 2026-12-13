@@ -1,0 +1,17 @@
+--XB
+Content-Disposition: form-data; name="b c"
+
+y
+--XB
+Content-Disposition: form-data; name="é"
+
+z
+--XB
+Content-Disposition: form-data; name="n"
+
+1
+--XB
+Content-Disposition: form-data; name="n"
+
+2
+--XB--

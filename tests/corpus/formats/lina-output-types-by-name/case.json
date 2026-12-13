@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "lina-format",
+    "writer",
+    "types"
+  ],
+  "notes": "Types are written by name, which the reader reads back as the same type."
+}

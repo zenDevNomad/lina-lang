@@ -1,0 +1,426 @@
+{
+  "module": "lina::Prelude",
+  "function": "takeWhile",
+  "cases": [
+    {
+      "id": "typical",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], (n) -> n < 5)\n",
+      "out": "[\n  2,\n  4\n]"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(null, (n) -> n < 5)\n",
+      "out": "null"
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(\"A1\", (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `\"A1\"` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"A1\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(\"\", (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `\"\"` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got String `\"\"`"
+      }
+    },
+    {
+      "id": "a0-num",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(42, (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `42` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `42`"
+      }
+    },
+    {
+      "id": "a0-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(2.5, (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `2.5` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `2.5`"
+      }
+    },
+    {
+      "id": "a0-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(-3, (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `-3` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Number `-3`"
+      }
+    },
+    {
+      "id": "a0-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(true, (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `true` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([], (n) -> n < 5)\n",
+      "out": "[]"
+    },
+    {
+      "id": "a0-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([\"A1\", \"B2\", \"A1\"], (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`<` cannot compare `\"A1\"` with `5`: they have different types"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot compare String `\"A1\"` with Number `5`: they have different types"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile({}, (n) -> n < 5)\n",
+      "out": "{}"
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile({sku: \"A1\", qty: 2}, (n) -> n < 5)\n",
+      "err": {
+        "code": "LR001",
+        "message": "cannot compare String `\"A1\"` with Number `5`: they have different types"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(|2024-02-29|, (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `Date` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(|2024-03-15T09:30:00+01:00|, (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `DateTime` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got DateTime `|2024-03-15T09:30:00+01:00|`"
+      }
+    },
+    {
+      "id": "a0-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(|2024-03-15T23:59:30|, (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `LocalDateTime` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got LocalDateTime `|2024-03-15T23:59:30|`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile(|09:30:00|, (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `LocalTime` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a0-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile((x) -> x, (n) -> n < 5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`takeWhile` cannot take `(x) -> …` and `(n) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<T>, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and null"
+      }
+    },
+    {
+      "id": "a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], \"A1\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and String `\"A1\"`"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and String `\"\"`"
+      }
+    },
+    {
+      "id": "a1-num",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], 42)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `42`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and Number `42`"
+      }
+    },
+    {
+      "id": "a1-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], 2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and Number `2.5`"
+      }
+    },
+    {
+      "id": "a1-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and Number `-3`"
+      }
+    },
+    {
+      "id": "a1-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and Array `[]`"
+      }
+    },
+    {
+      "id": "a1-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], [\"A1\", \"B2\", \"A1\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], {sku: \"A1\", qty: 2})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], |2024-03-15T09:30:00+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and DateTime `|2024-03-15T09:30:00+01:00|`"
+      }
+    },
+    {
+      "id": "a1-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], |2024-03-15T23:59:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and LocalDateTime `|2024-03-15T23:59:30|`"
+      }
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], |09:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T) -> Boolean, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`takeWhile` cannot take Array `[2, 4, 5, 6]` and LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a1-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\ntakeWhile([2, 4, 5, 6], (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `takeWhile` must return `Boolean`, but returns `2 | 4 | 5 | 6`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got Number `2`"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "import",
+    "types",
+    "module",
+    "error",
+    "null"
+  ],
+  "notes": "Arguments of an imported module function are checked against its declared parameter types before the script runs."
+}

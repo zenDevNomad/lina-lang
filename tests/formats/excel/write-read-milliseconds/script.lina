@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read(write([{ at: |2024-03-05T10:30:15.123|, t: |23:59:59.999| }], "application/xlsx"), "application/xlsx")

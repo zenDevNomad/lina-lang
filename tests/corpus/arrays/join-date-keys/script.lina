@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join([{ day: |2024-03-01|, shift: "early" }], [{ date: "2024-03-01", rota: "R7" }, { date: "2024-03-02", rota: "R8" }], (l) -> l.day, (r) -> r.date)

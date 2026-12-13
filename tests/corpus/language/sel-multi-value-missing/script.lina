@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ none: { a: 1 }.*b, onNull: null.*b }

@@ -1,0 +1,56 @@
+{
+  parts: {
+    x: {
+      headers: {
+        "Content-Disposition": {
+          name: "x",
+          subtype: "attachment"
+        }
+      },
+      content: "MQ==" as Binary {base: "64", raw: "MQ==" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    z: {
+      headers: {
+        "Content-Disposition": {
+          name: "z",
+          filename: "a b.txt",
+          extra: "val",
+          subtype: "form-data"
+        }
+      },
+      content: "Mw==" as Binary {base: "64", raw: "Mw==" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    part2: {
+      headers: {
+        "Content-Disposition": {
+          subtype: "form-data"
+        }
+      },
+      content: "NA==" as Binary {base: "64", raw: "NA==" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    part3: {
+      headers: {
+        "Content-Disposition": {
+          subtype: "form-data"
+        }
+      },
+      content: "NQ==" as Binary {base: "64", raw: "NQ==" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    q: {
+      headers: {
+        "Content-Disposition": {
+          name: "q",
+          filename: "f",
+          subtype: "form-data"
+        }
+      },
+      content: "Ng==" as Binary {base: "64", raw: "Ng==" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    w: {
+      headers: {
+        "CONTENT-DISPOSITION": "form-data; name=\"w\""
+      },
+      content: "OA==" as Binary {base: "64", raw: "OA==" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

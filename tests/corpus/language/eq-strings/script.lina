@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  same: "Oslo" == "Oslo",
+  caseDiff: "Oslo" == "oslo",
+  trailing: "Oslo " == "Oslo",
+  empty: "" == "",
+  composed: "é" == "é"
+}

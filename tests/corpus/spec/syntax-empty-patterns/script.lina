@@ -1,0 +1,12 @@
+[
+  { a: 1 },
+  {},
+  [],
+  [1]
+]
+  map ((v) -> match (v) {
+    o if o ~= {} -> "empty object",
+    { } -> "object",
+    [] -> "empty array",
+    _ -> "other"
+  })

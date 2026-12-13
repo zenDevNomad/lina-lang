@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selectors",
+    "null",
+    "range",
+    "error"
+  ],
+  "notes": "A range selector on a null value held by a parameter fails."
+}

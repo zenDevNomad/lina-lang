@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+read(payload, "application/csv", { separator: "|" })
+  map { meter: $.meter, kwh: $.kwh as Number }

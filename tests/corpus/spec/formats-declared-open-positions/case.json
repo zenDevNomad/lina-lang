@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "Positions the declared type leaves open (`Any`, fields an open object type does not name) keep their text, and an input without a declared type is read as it is: Lina does not guess types."
+}

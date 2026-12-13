@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { underscore, singularize } from "lina::core::Strings"
+---
+payload.tables
+  map { table: underscore($.name), entity: singularize(underscore($.name)) }

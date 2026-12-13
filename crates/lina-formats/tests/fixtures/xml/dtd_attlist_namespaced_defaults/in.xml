@@ -1,0 +1,1 @@
+<!DOCTYPE a [<!ATTLIST a xmlns:p CDATA "urn:p" p:x CDATA "d">]><a><p:b/></a>

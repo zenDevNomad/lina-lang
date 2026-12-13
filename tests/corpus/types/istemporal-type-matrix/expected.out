@@ -1,0 +1,37 @@
+{
+  "date": {
+    "date": true,
+    "dateTime": false,
+    "localDateTime": false,
+    "localTime": false,
+    "time": false
+  },
+  "localTime": {
+    "date": false,
+    "dateTime": false,
+    "localDateTime": false,
+    "localTime": true,
+    "time": false
+  },
+  "time": {
+    "date": false,
+    "dateTime": false,
+    "localDateTime": false,
+    "localTime": false,
+    "time": true
+  },
+  "localDateTime": {
+    "date": false,
+    "dateTime": false,
+    "localDateTime": true,
+    "localTime": false,
+    "time": false
+  },
+  "dateTime": {
+    "date": false,
+    "dateTime": true,
+    "localDateTime": false,
+    "localTime": false,
+    "time": false
+  }
+}

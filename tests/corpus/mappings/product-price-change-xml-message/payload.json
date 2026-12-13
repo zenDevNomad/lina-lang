@@ -1,0 +1,10 @@
+{
+  "effective": "2026-11-01",
+  "store": "ST-014",
+  "prices": [
+    {"sku": "KAYAK-SIT-ON", "oldPrice": 549, "newPrice": 449},
+    {"sku": "PADDLE-ALU", "oldPrice": 59.9, "newPrice": 64.9},
+    {"sku": "PFD-ADULT-M", "oldPrice": 79, "newPrice": 79},
+    {"sku": "DRYBAG-20L", "oldPrice": 19.5, "newPrice": 24.95}
+  ]
+}

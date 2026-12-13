@@ -1,0 +1,14 @@
+{
+  "depot": "Graz",
+  "trucks": [
+    {
+      "plate": "G-1234",
+      "axles": 3
+    },
+    {
+      "plate": "G-77",
+      "axles": 2
+    }
+  ],
+  "active": true
+}

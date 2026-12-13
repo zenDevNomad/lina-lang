@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  bothEmpty: Objects.mergeWith({}, {}),
+  leftEmpty: Objects.mergeWith({}, { x: 1 }),
+  rightEmpty: Objects.mergeWith({ x: 1 }, {})
+}

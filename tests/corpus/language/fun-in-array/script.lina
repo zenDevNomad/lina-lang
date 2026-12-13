@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+var steps = [
+  (x) -> x + 1,
+  (x) -> x * 2,
+  (x) -> x - 3
+]
+---
+steps reduce ((f, acc = 10) -> f(acc))

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  tt: true && true,
+  tf: true && false,
+  ft: false || true,
+  ff: false || false,
+  mixed: true || false && false
+}

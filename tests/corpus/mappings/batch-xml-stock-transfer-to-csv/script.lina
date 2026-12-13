@@ -1,0 +1,37 @@
+%lina 0.1
+output application/csv header=true separator=","
+var uomFactors = {
+  EA: 1,
+  BAG: 1,
+  CS: 6
+}
+var baseQty = (qty: Number, uom: String): Number -> qty * (uomFactors[(uom)] ?? 1)
+var siteType = (code: String): String -> match (code) {
+  c if c startsWith "DC-" -> "DISTRIBUTION",
+  c if c startsWith "STORE-" -> "RETAIL",
+  _ -> "OTHER"
+}
+---
+payload.StockTransfers.*Transfer
+  flatMap ((t) -> t.Lines.*Line
+    map ((l) -> do {
+      var uom = l.Qty.@uom ?? "EA"
+      var qty = l.Qty as Number
+      ---
+      {
+        transferId: t.@id,
+        fromSite: t.From,
+        toSite: t.To,
+        toSiteType: siteType(t.To),
+        lineNo: l.@no as Number,
+        material: l.Material,
+        qty: qty,
+        uom: uom,
+        baseQty: baseQty(qty, uom),
+        batch: l.Batch ?? "",
+        batchManaged: if (l.Batch != null)
+          "X"
+        else
+          ""
+      }
+    }))

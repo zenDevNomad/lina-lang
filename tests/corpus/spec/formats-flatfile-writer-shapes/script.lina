@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var props = { schemaPath: "item.cpy", recordParsing: "noTerminator" }
+var records = read("AB 007CD 120", "application/flatfile", props)
+---
+{ records: records, back: write(records, "application/flatfile", { schemaPath: "item.cpy", recordTerminator: "none" }) as String }

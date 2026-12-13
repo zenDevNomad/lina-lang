@@ -1,0 +1,4 @@
+%lina 0.1
+var enabled: Boolean = "yes"
+---
+enabled

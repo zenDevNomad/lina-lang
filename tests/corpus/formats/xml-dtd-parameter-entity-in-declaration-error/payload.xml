@@ -1,0 +1,2 @@
+<!DOCTYPE book [<!ENTITY % text "#PCDATA"><!ELEMENT book (%text;)>]>
+<book>Dune</book>

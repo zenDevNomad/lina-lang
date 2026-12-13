@@ -1,0 +1,33 @@
+{
+  "pricelist": "WHOLESALE",
+  "asOf": "2026-07-01",
+  "items": [
+    {
+      "sku": "OLIVE-OIL-750",
+      "name": "Extra virgin olive oil 750ml",
+      "listPrice": 8.75,
+      "validFrom": "2026-01-01",
+      "priceWithVat": 9.63,
+      "status": "PRICED"
+    },
+    {
+      "sku": "BALSAMIC-250",
+      "name": "Balsamic vinegar 250ml",
+      "listPrice": null,
+      "validFrom": null,
+      "priceWithVat": null,
+      "status": "MISSING_PRICE"
+    },
+    {
+      "sku": "TRUFFLE-SALT-90",
+      "name": "Truffle salt 90g",
+      "listPrice": 11.2,
+      "validFrom": "2026-08-15",
+      "priceWithVat": 13.66,
+      "status": "FUTURE_PRICE"
+    }
+  ],
+  "missing": [
+    "BALSAMIC-250"
+  ]
+}

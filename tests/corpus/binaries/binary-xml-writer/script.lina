@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+import Binaries from "lina::core::Binaries"
+---
+{ label: { data: Binaries.fromHex("48656c6c6f") } }

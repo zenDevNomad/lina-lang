@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "`.*` alone selects all values of an object."
+}

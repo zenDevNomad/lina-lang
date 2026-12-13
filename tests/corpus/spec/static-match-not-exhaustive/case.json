@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.gating.lina",
+  "claim": "The exception is `LC023`, which is always a warning: a `match` on a value of a known type whose cases leave some of its values without a case … Such a value fails the run with \"no case of the `match` matches …\"."
+}

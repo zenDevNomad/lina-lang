@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "When the output size limit is the smaller one, it stops the run, and the message names it: \"the output exceeds the limit of 1024 bytes (`max_output_bytes`)\".",
+  "flags": [
+    "--max-output-size=1024"
+  ]
+}

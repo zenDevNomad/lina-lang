@@ -1,0 +1,5 @@
+%lina 0.1
+input payload: Number format text/plain
+output application/json
+---
+payload * 2

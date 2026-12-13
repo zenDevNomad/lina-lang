@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.selectors",
+  "claim": "`.name` or `.*name` on a scalar type: \"the selector `.name` needs an Object or an Array, got `String`\""
+}

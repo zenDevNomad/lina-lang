@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "coercion",
+    "json"
+  ],
+  "notes": "JSON input dates stay strings until coerced."
+}

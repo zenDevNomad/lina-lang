@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+input payload: Any
+var key = "name"
+---
+{
+  hasName: payload.name?,
+  hasLastName: payload.lastName?,
+  hasProjectedName: payload.items.name?,
+  hasDynamicName: payload.items[(key)]?,
+  hasId: payload.customer.@id?,
+  firstName: payload.items[0].name!,
+  projectedName: payload.items.name!
+}

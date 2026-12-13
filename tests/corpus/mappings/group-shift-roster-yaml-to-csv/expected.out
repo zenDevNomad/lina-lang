@@ -1,0 +1,4 @@
+ward;date;weekday;nurses;assistants;hours;staff;understaffed
+ICU;20.10.2026;Tue;2;1;32;A-031 N-114 N-208;no
+ICU;21.10.2026;Wed;1;0;12;N-114;yes
+MAT;20.10.2026;Tue;1;1;16;A-044 N-119;yes

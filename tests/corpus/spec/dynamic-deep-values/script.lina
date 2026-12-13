@@ -1,0 +1,15 @@
+type T = Array<T> | Number
+var deep = 1 to 200000 reduce ((i, acc = [1]) -> [acc])
+var other = 1 to 200000 reduce ((i, acc = [1]) -> [acc])
+---
+[
+  deep == other,
+  deep != other,
+  deep ~= other,
+  [deep] contains other,
+  indexOf([deep], other),
+  sizeOf([deep, other]
+    distinctBy $),
+  deep is T,
+  sizeOf(flatten(deep))
+]

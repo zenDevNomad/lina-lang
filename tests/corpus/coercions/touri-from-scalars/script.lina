@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import { toUri } from "lina::util::Coercions"
+---
+[
+  toUri(|2020-01-01|),
+  toUri(1),
+  toUri(true),
+  toUri("ab" as Binary)
+]

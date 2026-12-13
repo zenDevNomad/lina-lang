@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.update",
+  "claim": "`[n]!` creates nothing where its place would be a guess, and fails with `LR001` (kind `InvalidArgument`, \"`update` cannot create `[-3]!`: …\"): before the start of an array (`[1, 2] update { [-3]! -> 9 }`"
+}

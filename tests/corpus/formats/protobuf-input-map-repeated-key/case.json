@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "protobuf",
+    "map"
+  ],
+  "notes": "A map key that occurs more than once keeps its last value, in the place of its first."
+}

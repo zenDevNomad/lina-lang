@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+var any = (v: Any) -> v
+---
+{
+  sum: sum(any(["1", "2"])),
+  single: sum(any(["1"])),
+  avg: avg(any(["1", 2]))
+}

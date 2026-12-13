@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.catching",
+  "claim": "a coercion error (`LR002`): `\"abc\" as Number default 0` is `0`, `\"a$(payload.missing)b\" default \"x\"` is `\"x\"`; … an error caused by a `null` operand or argument: `(payload.missing + 1) default \"c\"`, and calls such as `f(payload.missing) default \"c\"` where `f` fails on the null."
+}

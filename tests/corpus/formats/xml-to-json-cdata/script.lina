@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ body: payload.msg.body, len: sizeOf(payload.msg.body) }

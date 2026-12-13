@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+{last: Values.update([1, 2, 3], -1) with 0, nested: Values.update({a: [1, 2]}, ["a", -2]) with 9, outOfRange: Values.update([1], -5) with 0}

@@ -1,0 +1,16 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  id: string;
+  icon: string;
+  label: string;
+  size?: number;
+  disabled?: boolean;
+  pressed?: boolean;
+  class?: string;
+}
+const { id, icon, label, size = 18, disabled, pressed, class: className } = Astro.props;
+---
+<button type="button" class:list={["icon-button", className]} id={id} title={label} aria-label={label} disabled={disabled} aria-pressed={pressed}>
+  <Icon name={icon} size={size}/>
+</button>

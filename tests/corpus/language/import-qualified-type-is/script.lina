@@ -1,0 +1,4 @@
+output application/json indent=false
+import acme::Util
+---
+[{ name: "a" } is Util::Customer, 1 is Util::Customer]

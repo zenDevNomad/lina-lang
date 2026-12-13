@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  fromBase64: "aGk=" as Binary { base: "64" },
+  fromHex: "6869" as Binary { base: "16" },
+  toBase64: ("hi" as Binary) as String { base: "64" },
+  toHex: ("hi" as Binary) as String { base: "16" },
+  roundTrip: ("aGk=" as Binary { base: "64" }) as String { base: "64" }
+}

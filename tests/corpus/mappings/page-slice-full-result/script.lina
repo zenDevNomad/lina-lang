@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+var page = params.page as Number
+var size = params.size as Number
+var all = payload
+  orderBy $.name
+var total = sizeOf(all)
+var start = (page - 1) * size
+var end = min([start + size, total]) - 1
+var pageOf = (p: Number) -> if ((p - 1) * size >= total)
+  []
+else
+  all[(p - 1) * size to min([p * size, total]) - 1]
+---
+{
+  page: page,
+  size: size,
+  total: total,
+  pages: ceil(total / size),
+  data: if (start >= total)
+    []
+  else
+    all[start to end],
+  navigation: {
+    (previousPage: page - 1) if page > 1,
+    (nextPage: page + 1) if page * size < total,
+    isLast: page * size >= total
+  },
+  beyondEnd: pageOf(5),
+  firstPageNames: pageOf(1).name
+}

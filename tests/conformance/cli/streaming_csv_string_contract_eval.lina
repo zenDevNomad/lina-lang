@@ -1,0 +1,5 @@
+%lina 0.1
+output application/x-ndjson
+input payload: Array<{ id: Number, zip: String }> format text/csv
+---
+payload map ((row) -> { id: row.id, zip: row.zip })

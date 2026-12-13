@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+---
+[
+  1,
+  2,
+  3,
+  99
+]
+  map (match ($) {
+    1 -> "one",
+    2 -> "two",
+    3 -> "three",
+    _ -> "many"
+  })

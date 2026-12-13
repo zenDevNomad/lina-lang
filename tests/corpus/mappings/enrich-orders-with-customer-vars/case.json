@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "mapping",
+    "enrich",
+    "lookup",
+    "vars",
+    "default",
+    "dynamic-selector",
+    "conditional-field",
+    "multiple-inputs"
+  ],
+  "notes": "customer master data arrives as a second input keyed by customer id; unknown ids fall back to defaults."
+}

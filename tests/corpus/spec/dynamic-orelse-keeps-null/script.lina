@@ -1,0 +1,8 @@
+import try, fail, orElse, orElseTry from lina::Runtime
+---
+[
+  try(() -> null) orElse (() -> "v"),
+  try(() -> fail("x")) orElse (() -> "v"),
+  try(() -> fail("x")) orElseTry (() -> fail("y")) orElse (() -> "w"),
+  (try(() -> fail("x")) orElseTry (() -> 2)).result
+]

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+do {
+  var blank = ""
+  ---
+  { blank: URL.compose(["/files/", "/x"], [blank]), noVars: URL.compose(["/static/a b"], []) }
+}

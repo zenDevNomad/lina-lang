@@ -1,0 +1,13 @@
+type Empty = {||}
+type Pair = {-| a: Number, b: Number |-}
+---
+[
+  {} is Empty,
+  { a: 1 } is Empty,
+  { a: 1, b: 2 } is Pair,
+  {
+    a: 1,
+    b: 2,
+    c: 3
+  } is Pair
+]

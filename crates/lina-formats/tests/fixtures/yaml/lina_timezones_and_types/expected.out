@@ -1,0 +1,6 @@
+%YAML 1.2
+---
+z: Z
+plus: "+01:00"
+t: String
+k: name

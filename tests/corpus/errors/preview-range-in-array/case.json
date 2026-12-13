@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "error",
+    "message",
+    "range",
+    "upper"
+  ],
+  "notes": "the message shows the first items of a range of 10^12 items, without building it"
+}

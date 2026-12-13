@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.implicit",
+  "claim": "Prefix calls never create implicit lambdas: `maxBy([1, 2], $ * -1)` is `LC003` (`$` is not defined)."
+}

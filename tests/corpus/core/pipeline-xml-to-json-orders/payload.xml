@@ -1,0 +1,5 @@
+<Orders>
+  <Order id="1" channel="B2B"><Line sku="K1">3</Line><Line sku="K2">1</Line></Order>
+  <Order id="2" channel="B2C"><Line sku="K3">5</Line></Order>
+  <Order id="3" channel="B2B"><Line sku="K1">7</Line></Order>
+</Orders>

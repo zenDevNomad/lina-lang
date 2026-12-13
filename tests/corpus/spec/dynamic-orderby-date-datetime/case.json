@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "A Date and a DateTime order as `<` orders them: `[|2024-01-02|, |2024-01-01T10:00:00Z|] orderBy $` is `[|2024-01-01T10:00:00Z|, |2024-01-02|]`."
+}

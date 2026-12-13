@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var lines = payload.lines
+var count = sizeOf(lines)
+---
+{ count: count, first: lines[(0)].sku }

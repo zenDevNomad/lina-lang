@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  year1: |0001-01-01|,
+  far: |9999-12-31|,
+  y2k: |2000-02-29|
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "ACCT-ID": 42,
+    "NAME": "ANN",
+    "BALANCE": -123.45,
+    "FLAGS": -2,
+    "DELTA": -15,
+    "N-ITEMS": 2,
+    "ITEMS": [
+      {
+        "CODE": "AA"
+      },
+      {
+        "CODE": "BB"
+      }
+    ]
+  },
+  {
+    "ACCT-ID": 43,
+    "NAME": "BO",
+    "BALANCE": 0.5,
+    "FLAGS": 300,
+    "DELTA": 120,
+    "N-ITEMS": 0,
+    "ITEMS": []
+  }
+]

@@ -1,0 +1,2 @@
+LC020
+cannot read the schema `Sku`: the schema `Sku` has a `$ref` cycle with no schema in between (at `Sku$Article`)

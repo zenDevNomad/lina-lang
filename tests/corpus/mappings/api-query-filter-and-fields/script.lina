@@ -1,0 +1,45 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+var q = attributes.queryParams
+var fields = q.fields ?? "" splitBy ","
+  map trim($)
+  filter $ != ""
+var sortKey = if (q.sort startsWith "-")
+  q.sort[1 to -1]
+else
+  q.sort
+var descending = q.sort startsWith "-"
+var matching = payload
+  filter ((c) -> (q.status == null || lower(c.status) == lower(q.status)) && (q.country == null || c.address.country == upper(q.country)))
+var sorted = if (descending)
+  ((matching
+    orderBy $[(sortKey)]))[-1 to 0]
+else
+  matching
+    orderBy $[(sortKey)]
+var project = (obj) -> if (isEmpty(fields))
+  obj
+else
+  obj
+    filterObject ((v, k) -> fields contains k as String)
+var knownFields = payload[(0)] pluck $$ as String
+var unknownFields = fields
+  filter ((f) -> !(knownFields contains f))
+---
+{
+  count: sizeOf(sorted),
+  appliedFilters: q - "fields" - "sort",
+  sort: {
+    field: sortKey,
+    direction: if (descending)
+      "desc"
+    else
+      "asc"
+  },
+  (warnings: unknownFields
+    map "unknown field: " ++ $) if !isEmpty(unknownFields),
+  results: sorted
+    map project($),
+  self: attributes.requestPath ++ "?" ++ (q pluck $$ as String ++ "=" ++ $ joinBy "&")
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selectors",
+    "dates"
+  ],
+  "notes": "A date is not text and cannot be indexed."
+}

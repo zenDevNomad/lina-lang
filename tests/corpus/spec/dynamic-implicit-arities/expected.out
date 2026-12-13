@@ -1,0 +1,32 @@
+{
+  "filter": [
+    6,
+    7
+  ],
+  "orderBy": [
+    6,
+    5
+  ],
+  "groupBy": {
+    "0": [
+      5
+    ],
+    "1": [
+      6
+    ]
+  },
+  "distinctBy": [
+    5
+  ],
+  "flatMap": [
+    5,
+    0,
+    6,
+    1
+  ],
+  "maxBy": 5,
+  "minBy": 6,
+  "reduce": 6,
+  "every": true,
+  "some": true
+}

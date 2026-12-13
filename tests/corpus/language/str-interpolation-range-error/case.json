@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "interpolation",
+    "range",
+    "error"
+  ],
+  "notes": "The checker rejects a part that cannot be text before the script runs, so a huge range is never built. Interpolation formats a part as `as String` does, so a part with no text form is a coercion error (LR002), which `default` catches."
+}

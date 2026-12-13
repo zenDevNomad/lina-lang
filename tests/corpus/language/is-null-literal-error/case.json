@@ -1,0 +1,4 @@
+{
+  "tags": ["is", "types", "null", "error"],
+  "notes": "null after is is the type test, and null is no type: an error before the run, also in a branch that does not run. It called an undefined function is."
+}

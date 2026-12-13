@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "`[null] orderBy $` fails with \"cannot order by null: null has no order\", as `[null, null] orderBy $` does"
+}

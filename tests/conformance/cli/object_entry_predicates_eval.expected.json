@@ -1,0 +1,8 @@
+{
+  "anySecret": true,
+  "anyEu": true,
+  "allPublic": false,
+  "emptyEvery": true,
+  "nullSome": false,
+  "nullEvery": true
+}

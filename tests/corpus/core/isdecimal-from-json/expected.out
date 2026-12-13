@@ -1,0 +1,32 @@
+[
+  {
+    "v": 10,
+    "dec": false,
+    "int": true
+  },
+  {
+    "v": 10.0,
+    "dec": false,
+    "int": true
+  },
+  {
+    "v": 10.25,
+    "dec": true,
+    "int": false
+  },
+  {
+    "v": -3,
+    "dec": false,
+    "int": true
+  },
+  {
+    "v": 1E2,
+    "dec": false,
+    "int": true
+  },
+  {
+    "v": 0.0,
+    "dec": false,
+    "int": true
+  }
+]

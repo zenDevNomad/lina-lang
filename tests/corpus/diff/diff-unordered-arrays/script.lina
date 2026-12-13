@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import { diff } from "lina::util::Diff"
+---
+{
+  ordered: diff([1, 2, 3], [3, 2, 1]),
+  unordered: diff([1, 2, 3], [3, 2, 1], { unordered: true }),
+  objects: diff({ a: 1, b: [1, { c: 2 }] }, { b: [1, { c: 3 }], a: 1 }, { unordered: true })
+}

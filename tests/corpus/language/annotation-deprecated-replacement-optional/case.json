@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "annotation"
+  ],
+  "notes": "the replacement argument of @Deprecated has a default."
+}

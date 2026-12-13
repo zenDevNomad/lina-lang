@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "multipart",
+    "error"
+  ],
+  "notes": "Header lines must be UTF-8; a malformed byte is an error, not U+FFFD."
+}

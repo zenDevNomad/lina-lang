@@ -1,0 +1,12 @@
+{
+  "isValid": true,
+  "raw": "http://example.com/a%20b/c?q=x%26y#frag%20ment",
+  "host": "example.com",
+  "authority": "example.com",
+  "fragment": "frag ment",
+  "path": "/a b/c",
+  "query": "q=x&y",
+  "scheme": "http",
+  "isAbsolute": true,
+  "isOpaque": false
+}

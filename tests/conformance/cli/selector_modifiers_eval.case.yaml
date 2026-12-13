@@ -1,0 +1,10 @@
+command: eval
+module: selector_modifiers_eval.lina
+payload:
+  file: selector_modifiers_eval.payload.json
+expect:
+  json: selector_modifiers_eval.expected.json
+tags:
+- selectors
+covers:
+- selectors

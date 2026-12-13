@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "operators",
+    "types",
+    "null",
+    "default"
+  ],
+  "notes": "Removing the null with default makes the arithmetic valid."
+}

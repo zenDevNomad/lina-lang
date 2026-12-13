@@ -1,0 +1,4 @@
+{
+  port: 8080,
+  host: "edge-1"
+} as Object {encoding: "UTF-8", mediaType: "application/yaml"}

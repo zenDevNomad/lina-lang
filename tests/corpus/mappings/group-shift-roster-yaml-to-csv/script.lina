@@ -1,0 +1,30 @@
+%lina 0.1
+output application/csv separator=";" header=true
+var minNurses = payload.minNursesPerShift
+var shiftKey = (s) -> s.ward ++ "/" ++ s.date
+var count = (rows: Array, role: String): Number -> sizeOf(rows
+  filter $.role == role)
+var groups = ((payload.shifts
+  groupBy shiftKey($))) pluck ((rows, key) -> { key: key as String, rows: rows })
+---
+groups
+  orderBy $.key
+  map ((g) -> do {
+    var rows = g.rows
+    var nurses = count(rows, "RN")
+    ---
+    {
+      ward: rows[(0)].ward,
+      date: (rows[(0)].date as Date) as String { format: "dd.MM.yyyy" },
+      weekday: (rows[(0)].date as Date) as String { format: "EEE" },
+      nurses: nurses,
+      assistants: count(rows, "HCA"),
+      hours: sum(rows.hours),
+      staff: ((rows.staffId
+        orderBy $)) joinBy " ",
+      understaffed: if (nurses < minNurses)
+        "yes"
+      else
+        "no"
+    }
+  })

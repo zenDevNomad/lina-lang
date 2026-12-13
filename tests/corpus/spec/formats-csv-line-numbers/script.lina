@@ -1,0 +1,5 @@
+[
+  read("junk\na\nskip\n1", "csv", { headerLineNumber: 2, bodyStartLineNumber: 4 }),
+  read(" \r\nx,y\r\n\r\n1,2", "csv", { bodyStartLineNumber: 4 }),
+  read("a\nb\nc\n", "csv", { header: false, headerLineNumber: 2, bodyStartLineNumber: 3 })
+]

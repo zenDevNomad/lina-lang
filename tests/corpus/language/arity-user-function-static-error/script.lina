@@ -1,0 +1,4 @@
+var f = (x: Number) -> x
+var g = (a, b = 1) -> a
+---
+[f(1, 2), g()]

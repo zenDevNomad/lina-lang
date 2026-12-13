@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "reduce",
+    "empty"
+  ],
+  "notes": "an empty array returns the initial accumulator unchanged."
+}

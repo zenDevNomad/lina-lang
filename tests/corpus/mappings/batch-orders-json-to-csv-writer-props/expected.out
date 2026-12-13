@@ -1,0 +1,4 @@
+OrderNo;LineNo;OrderDate;CustomerId;Customer;Sku;Qty;UnitPrice;LineNet;LineVat;Shipping;Tags
+"SO-77810";"001";"03.10.2026";"C-301";"Fjordline Outfitters; Bergen";"TENT-2P";"2";"189.90";"379.80";"94.95";"FREIGHT";"outdoor|bulky"
+"SO-77810";"002";"03.10.2026";"C-301";"Fjordline Outfitters; Bergen";"MAT-XL";"4";"39.50";"158.00";"39.50";"STANDARD";""
+"SO-77811";"001";"03.10.2026";"C-118";"Peak ""Summit"" Sports";"LAMP-H";"10";"24.00";"240.00";"60.00";"STANDARD";""

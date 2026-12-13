@@ -1,0 +1,3 @@
+OBX|1|NM|2345-7^Glucose||142|mg/dL|70-99|H|||F
+OBX|2|NM|2160-0^Creatinine||0.9|mg/dL|0.6-1.1|N|||F
+OBX|3|ST|5778-6^Urine color||amber||||||F

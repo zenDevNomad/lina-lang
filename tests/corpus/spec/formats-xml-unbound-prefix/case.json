@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.writer",
+  "claim": "A `prefix:local` name without a namespace MUST use a bound prefix … otherwise it is an error (\"cannot write `soap:Envelope` as an XML element: the prefix `soap` is not bound to a namespace; …\")."
+}

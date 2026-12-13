@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "The options below are Strings; another value, such as `locale: 5`, fails with `LR001`"
+}

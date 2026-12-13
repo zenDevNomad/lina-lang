@@ -1,0 +1,1 @@
+{"tags": ["error", "regex", "matches", "limit"], "notes": "The lookahead makes the pattern backtrack, and the nested repetition is exponential on a run of a."}

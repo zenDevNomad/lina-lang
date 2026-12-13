@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+---
+{one: randomInt(1), zero: try(() -> randomInt(0)).error.message, negative: try(() -> randomInt(-1)).error.message, fraction: try(() -> randomInt(1.5)).error.message}

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+import { sumBy } from "lina::core::Arrays"
+---
+{
+  ints: sumBy([1, 2, 3], (n) -> n),
+  decs: sumBy([1.5, 2.5], (n) -> n)
+}

@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "splitBy",
+    "scan",
+    "replace",
+    "regex",
+    "continue"
+  ],
+  "notes": "\\G is where the previous match ended, also inside a lookbehind after an empty match."
+}

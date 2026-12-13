@@ -1,0 +1,2 @@
+LR002
+`rate 10%` is not valid URL encoding: a `%` must be followed by two hexadecimal digits of UTF-8 text

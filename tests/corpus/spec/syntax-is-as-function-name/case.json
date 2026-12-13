@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`is` is the operator only when what follows starts a type: an upper-case name, `module.Type` or `module::Type`, a literal, `null`, `{` or `(`; `a is b` still calls a function named `is` infix."
+}

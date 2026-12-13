@@ -1,0 +1,9 @@
+import camelize from lina::core::Strings
+var n = payload.missing
+---
+[
+  upper(n),
+  lower(n),
+  trim(n),
+  camelize(n)
+]

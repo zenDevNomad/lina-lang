@@ -1,0 +1,9 @@
+{
+  date: |2024-01-15| + |P1D|,
+  types: [typeOf(|2024-01-15|), typeOf(|2024-01-15T10:00:00|), typeOf(|2024-01-15T10:00:00Z|), typeOf(|10:30:00|), typeOf(|10:30:00+02:00|), typeOf(|+02:00|), typeOf(|PT1H|)],
+  shifted: |2024-01-15T10:00:00Z| >> |+02:00|,
+  later: |10:30:00| + |PT1H30M|,
+  compare: (payload.start as Date) == |2024-01-15|,
+  either: true || false,
+  formatted: |2024-01-15| as String { format: "dd.MM.yyyy" }
+}

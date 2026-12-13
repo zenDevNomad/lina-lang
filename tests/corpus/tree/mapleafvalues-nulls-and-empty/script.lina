@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.mapLeafValues({
+  a: null,
+  b: [],
+  c: {},
+  d: [null],
+  e: ""
+}, (v, p) -> if (v == null)
+  "NULL"
+else
+  "[" ++ v as String ++ "]")

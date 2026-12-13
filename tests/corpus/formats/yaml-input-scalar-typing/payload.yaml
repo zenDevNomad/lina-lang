@@ -1,0 +1,12 @@
+dec: 42
+plus: +7
+lead: .5
+scale: 1.50
+hex: 0x1F
+bighex: 0x80000000
+oct: 0o17
+upperx: 0X1F
+bool1: tRuE
+bool2: FALSE
+word: yes
+quoted: 'it''s'

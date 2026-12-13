@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  both: trim("  pallet  "),
+  inner: trim("  two  words  "),
+  empty: trim(""),
+  blanks: trim("     ")
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+sizeOf(log("shared", 1 to 40 reduce ((i, acc = "ab") -> [acc, acc])))

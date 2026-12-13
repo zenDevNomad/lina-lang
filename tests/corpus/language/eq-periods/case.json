@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "equality",
+    "period"
+  ],
+  "notes": "Day-based and time-based periods never compare equal, even when they span the same duration."
+}

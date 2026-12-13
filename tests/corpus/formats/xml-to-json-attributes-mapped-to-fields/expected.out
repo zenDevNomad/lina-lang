@@ -1,0 +1,12 @@
+[
+  {
+    "empId": "E1",
+    "dept": "ops",
+    "name": "Kai Nakamura"
+  },
+  {
+    "empId": "E2",
+    "dept": "hr",
+    "name": "Lena Vogt"
+  }
+]

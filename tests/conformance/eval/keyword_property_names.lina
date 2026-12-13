@@ -1,0 +1,15 @@
+input payload: { type: String, as: Number, default: Boolean, from: String, map: { if: Number } }
+type Event = { input: String, output?: String }
+var event: Event = { input: "in" }
+---
+{
+  type: payload.type,
+  as: payload.as,
+  default: payload.default,
+  from: payload.from,
+  nested: payload.map.if,
+  event: event.input,
+  updated: payload.map with { if: 2 },
+  matched: match (payload) { { type: t } -> t, _ -> "none" },
+  transforms: [1, 2] map ((x) -> x) filter ((x) -> x > 1)
+}

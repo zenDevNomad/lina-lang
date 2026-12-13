@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+((payload scan /(\w+)=(\d+)/
+  map { ($[(1)]): $[(2)] as Number })) reduce ((item, acc = {}) -> acc ++ item)

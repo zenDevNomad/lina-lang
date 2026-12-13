@@ -1,0 +1,17 @@
+var t = |2024-03-04T10:20:30.5+02:00|
+---
+[
+  t.year,
+  t.month,
+  t.day,
+  t.hour,
+  t.minutes,
+  t.seconds,
+  t.nanoseconds,
+  t.timezone,
+  t.dayOfWeek,
+  t.dayOfYear,
+  t.quarter,
+  |2024-03-05|.hour,
+  |10:00:00|.year
+]

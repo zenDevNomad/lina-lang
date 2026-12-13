@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type MaybeText = String | Null
+---
+[null is MaybeText, "t" is MaybeText, 1 is MaybeText]

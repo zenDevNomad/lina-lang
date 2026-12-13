@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  epoch: Coercions.toDateTime(0),
+  modern: Coercions.toDateTime(1700000000),
+  negative: Coercions.toDateTime(-86400),
+  nullUnit: Coercions.toDateTime(1700000000, null)
+}

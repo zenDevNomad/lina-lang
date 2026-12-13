@@ -1,0 +1,30 @@
+{
+  "upper": {
+    "success": true,
+    "result": {
+      "type": "application",
+      "subtype": "json",
+      "parameters": {}
+    }
+  },
+  "spaced": {
+    "success": true,
+    "result": {
+      "type": "text",
+      "subtype": "plain",
+      "parameters": {
+        "charset": "utf-8"
+      }
+    }
+  },
+  "quoted": {
+    "success": true,
+    "result": {
+      "type": "multipart",
+      "subtype": "form-data",
+      "parameters": {
+        "boundary": "a b"
+      }
+    }
+  }
+}

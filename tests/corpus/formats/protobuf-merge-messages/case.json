@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "protobuf"
+  ],
+  "notes": "Three fragments of parts.Order. The singular detail group and submessages merge recursively. IDs append, lines stay separate and the intervening b clears the first a in the payment oneof."
+}

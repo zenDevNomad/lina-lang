@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  equipment: Strings.pluralize("equipment"),
+  information: Strings.pluralize("information"),
+  rice: Strings.pluralize("rice"),
+  money: Strings.pluralize("money"),
+  species: Strings.pluralize("species"),
+  series: Strings.pluralize("series"),
+  fish: Strings.pluralize("fish"),
+  sheep: Strings.pluralize("sheep"),
+  news: Strings.pluralize("news"),
+  police: Strings.pluralize("police")
+}

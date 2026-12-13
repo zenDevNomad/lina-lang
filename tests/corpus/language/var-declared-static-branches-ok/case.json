@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "var",
+    "types",
+    "if",
+    "match"
+  ],
+  "notes": "The checker takes the branch a literal condition selects and does not type a match on an input."
+}

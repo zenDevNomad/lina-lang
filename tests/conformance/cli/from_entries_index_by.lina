@@ -1,0 +1,9 @@
+input payload: {
+  entries: Array<{ key: String, value: String }>,
+  items: Array<{ id: Number, name: String }>
+}
+---
+{
+  object: fromEntries(payload.entries),
+  indexed: indexBy(payload.items, (item) -> item.id as String)
+}

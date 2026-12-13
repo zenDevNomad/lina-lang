@@ -1,0 +1,8 @@
+%lina 0.1
+---
+{
+  truthy: toBoolean(payload.truthy),
+  falsy: toBoolean(payload.falsy),
+  upperFalse: toBoolean(payload.upperFalse),
+  mixedTrue: toBoolean(payload.mixedTrue)
+}

@@ -1,0 +1,6 @@
+[
+  "1.234,50" as Number { format: "#,##0.00", locale: "de" },
+  1000 as DateTime { unit: "milliseconds" },
+  |PT1.5S| as Number { unit: "milliseconds" },
+  |2024-03-05| as String { format: "MMMM" }
+]

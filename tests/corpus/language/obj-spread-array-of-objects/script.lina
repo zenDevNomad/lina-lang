@@ -1,0 +1,4 @@
+%lina 0.1
+var parts = [{ hub: "FRA" }, { gate: "A12" }, { pier: 4 }]
+---
+{ (parts) }

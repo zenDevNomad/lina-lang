@@ -1,0 +1,6 @@
+var text = "a-b"
+---
+[
+  text replace "-" with "+",
+  text replace "-" with ((m) -> "=" ++ m[0])
+]

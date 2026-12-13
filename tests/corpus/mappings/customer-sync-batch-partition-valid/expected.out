@@ -1,0 +1,39 @@
+{
+  "accepted": [
+    {
+      "id": "N-1",
+      "name": "Zephyr Wind Services",
+      "email": "info@zephyr-wind.example",
+      "country": "DK",
+      "region": "NORDICS",
+      "syncStatus": "QUEUED"
+    },
+    {
+      "id": "N-4",
+      "name": "Pohjola Bakery",
+      "email": "tilaus@pohjola.example",
+      "country": "FI",
+      "region": "NORDICS",
+      "syncStatus": "QUEUED"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "N-2",
+      "errors": [
+        "missing name",
+        "invalid email"
+      ],
+      "errorCount": 2
+    },
+    {
+      "id": "N-3",
+      "errors": [
+        "invalid country"
+      ],
+      "errorCount": 1
+    }
+  ],
+  "summary": "2 accepted, 2 rejected",
+  "rejectRate": 0.5
+}

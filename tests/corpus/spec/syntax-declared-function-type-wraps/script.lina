@@ -1,0 +1,4 @@
+var by = (xs, f: (Number, Number) -> Number) -> xs
+  map ((x, i) -> f(x, i))
+---
+[10, 20] by $ + $$

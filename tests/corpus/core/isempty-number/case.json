@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "isEmpty",
+    "coercion"
+  ],
+  "notes": "isEmpty accepts a number and answers false rather than failing."
+}

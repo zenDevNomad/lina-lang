@@ -1,0 +1,12 @@
+command: eval
+module: regression_payload_number_range.lina
+payload:
+  file: regression_payload_number_range.payload.json
+expect:
+  json: regression_payload_number_range.expected.json
+tags:
+- inputs
+- numeric
+- regression
+covers:
+- numeric

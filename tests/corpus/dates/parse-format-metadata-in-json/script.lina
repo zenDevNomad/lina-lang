@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  parsed: "07.03.2024" as Date { format: "dd.MM.yyyy" },
+  reformatted: ("07.03.2024" as Date { format: "dd.MM.yyyy" }) as String { format: "yyyy-MM-dd" },
+  afterMath: "07.03.2024" as Date { format: "dd.MM.yyyy" } + |P0D|
+}

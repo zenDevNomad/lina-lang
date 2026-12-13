@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "lastIndexOf",
+    "empty"
+  ],
+  "notes": "The empty string is found at the end, at the size of the text."
+}

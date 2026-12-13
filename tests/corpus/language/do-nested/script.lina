@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+---
+do {
+  var a = 2
+  ---
+  do {
+    var b = a * 10
+    ---
+    {
+      a: a,
+      b: b,
+      sum: a + b
+    }
+  }
+}

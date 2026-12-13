@@ -1,0 +1,27 @@
+%lina 0.1
+output application/json
+var pages = [page1, page2]
+var rows = (p) -> p.InvoiceList.*Invoice ?? []
+var invoices = flatten(pages
+  map rows($))
+  map ((inv) -> {
+    number: inv.@no,
+    customer: inv.Customer,
+    amount: inv.Amount as Number,
+    currency: inv.Amount.@currency ?? "EUR",
+    status: inv.Status as String
+  })
+---
+{
+  pagesRead: pages
+    map ((p) -> { page: p.InvoiceList.@page as Number, rows: sizeOf(rows(p)) }),
+  totalInvoices: sum(pages
+    map sizeOf(rows($))),
+  lastPage: page2.InvoiceList.@lastPage == "true",
+  invoices: invoices
+    map $ ++ { paid: $.status == "PAID" },
+  openAmountByCurrency: invoices
+    filter $.status != "PAID"
+    groupBy $.currency
+    mapObject ((list, ccy) -> { (ccy): sum(list.amount) })
+}

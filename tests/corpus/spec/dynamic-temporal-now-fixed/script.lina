@@ -1,0 +1,3 @@
+import lina::Runtime
+---
+Runtime::wait(now(), 20) == now()

@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "substringAfter"
+  ],
+  "notes": "a missing separator yields an empty string, not the original text"
+}

@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "input",
+    "memory",
+    "excel"
+  ],
+  "notes": "the Excel reader checks the watch as it reads a sheet, so one sheet of 300,000 cells stops at the memory limit",
+  "flags": [
+    "--max-memory=16M"
+  ]
+}

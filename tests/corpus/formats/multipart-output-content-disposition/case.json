@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "multipart"
+  ],
+  "notes": "a String content in an application/json part is written as a JSON string literal; an Object Content-Disposition header renders as name and filename parameters."
+}

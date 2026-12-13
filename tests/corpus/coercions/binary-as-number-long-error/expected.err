@@ -1,0 +1,2 @@
+LR002
+cannot convert Binary `"YWI=" as Binary {base: "64"}` to Number: only a Binary of one byte converts to a Number

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.functions",
+  "claim": "Parameter and result types are not compared: `((s: String) -> s) is (Number) -> String` is `true`, `((a, b) -> a) is (Number) -> String` is `false`"
+}

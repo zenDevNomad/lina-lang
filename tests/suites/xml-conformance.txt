@@ -1,0 +1,4 @@
+# W3C XML Conformance Test Suite cases the XML reader fails today, one
+# `<case id> <reason>` per line. `cargo run -p xtask -- suites` fails when a
+# case not listed here fails, and when a listed case passes: remove its line
+# then.

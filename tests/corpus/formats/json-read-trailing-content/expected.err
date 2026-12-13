@@ -1,0 +1,2 @@
+LR007
+cannot read `[1] x` as JSON: unexpected character `x`, expected the end of the input (line 1, column 5)

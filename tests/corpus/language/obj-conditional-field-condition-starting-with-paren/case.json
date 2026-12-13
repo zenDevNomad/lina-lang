@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "object",
+    "conditional",
+    "error"
+  ],
+  "notes": "A condition that begins with a parenthesized group ends at the closing parenthesis, so a trailing comparison does not parse."
+}

@@ -1,0 +1,1 @@
+{"actual": {"order": {"id": 9, "lines": [{"sku": "a", "qty": 1}, {"sku": "b", "qty": 2}], "ship": {"city": "Lyon"}}}, "expected": {"order": {"id": 9, "lines": [{"sku": "a", "qty": 1}, {"sku": "b", "qty": 3}], "ship": {"city": "Nice"}}}}

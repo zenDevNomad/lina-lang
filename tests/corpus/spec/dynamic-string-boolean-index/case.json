@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "An index is a Number, a String or Key (a field name) or a range; a Boolean or a date fails (`\"abc\"[true]` fails with `LR001`)"
+}

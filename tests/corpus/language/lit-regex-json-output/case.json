@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "literal",
+    "regex"
+  ],
+  "notes": "a regex value written to JSON becomes its pattern string."
+}

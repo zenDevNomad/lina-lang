@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  huge: 1e400,
+  tiny: 1.5E-10,
+  hundred: 1e2,
+  twelveTenths: 12e-1,
+  mantissa: 1.0E+20,
+  five: 5e0,
+  negSmall: -1E-3
+}

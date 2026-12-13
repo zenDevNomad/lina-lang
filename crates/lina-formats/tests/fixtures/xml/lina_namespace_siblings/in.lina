@@ -1,0 +1,4 @@
+%lina 0.1
+ns p http://p
+---
+{a: {p#b: 1, p#c: 2, d: {p#e: 3}}}

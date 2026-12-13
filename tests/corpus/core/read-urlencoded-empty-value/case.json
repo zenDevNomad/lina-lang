@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "read",
+    "urlencoded",
+    "edge"
+  ],
+  "notes": "a key without an equals sign reads as null, a key with an empty value reads as the empty string."
+}

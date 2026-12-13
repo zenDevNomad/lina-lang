@@ -1,0 +1,14 @@
+{
+  "isValid": true,
+  "raw": "https://ops:secret@tracking.example.net:8443/v2/parcels/ZX91?lang=en&units=metric#history",
+  "host": "tracking.example.net",
+  "authority": "ops:secret@tracking.example.net:8443",
+  "fragment": "history",
+  "path": "/v2/parcels/ZX91",
+  "port": 8443,
+  "query": "lang=en&units=metric",
+  "scheme": "https",
+  "user": "ops:secret",
+  "isAbsolute": true,
+  "isOpaque": false
+}

@@ -1,0 +1,4 @@
+{
+  "tags": ["compare", "time", "offset", "edge"],
+  "notes": "Times compare by their time of day in UTC, which wraps at midnight: 01:00+02:00 is 23:00 UTC."
+}

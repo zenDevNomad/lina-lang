@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "sumBy",
+    "null",
+    "error"
+  ],
+  "notes": "a null coming from a missing field fails inside the '+' operator, whereas a literal null selector body is rejected by the Number return type check (sumby-literal-null-result-error)"
+}

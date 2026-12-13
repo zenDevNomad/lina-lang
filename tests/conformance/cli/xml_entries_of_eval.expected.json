@@ -1,0 +1,13 @@
+[
+  {
+    "key": "meter",
+    "value": {
+      "reading": "0062.70",
+      "online": "false"
+    },
+    "attributes": {
+      "unit": "kWh",
+      "zone": "west"
+    }
+  }
+]

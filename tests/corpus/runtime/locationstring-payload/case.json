@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "locationString",
+    "location"
+  ],
+  "notes": "Values read from an input have no script location."
+}

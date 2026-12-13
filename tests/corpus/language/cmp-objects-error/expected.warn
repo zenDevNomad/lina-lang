@@ -1,0 +1,1 @@
+LC017 `>` cannot compare `{|a: 1|}` with `{|a: 0|}`: Object values have no order

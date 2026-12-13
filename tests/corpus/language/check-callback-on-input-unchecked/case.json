@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "checker",
+    "input",
+    "flatmap"
+  ],
+  "notes": "The callback of a call on an input is not checked before the script runs."
+}

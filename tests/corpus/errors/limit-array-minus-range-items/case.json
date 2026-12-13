@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "--",
+    "range"
+  ],
+  "notes": "-- checks the collection limit as its result grows",
+  "flags": [
+    "--max-items=1000"
+  ]
+}

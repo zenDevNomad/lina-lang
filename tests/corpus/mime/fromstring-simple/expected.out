@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "result": {
+    "type": "application",
+    "subtype": "geo+json",
+    "parameters": {}
+  }
+}

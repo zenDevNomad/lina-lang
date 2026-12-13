@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.operators",
+  "claim": "The marks of closed and ordered object types are the separate tokens `{`, `|`, `-` and `}` written together (`{|`, `|-}`); `{||}` and `{--}` are `{`, `||` or `--`, and `}`."
+}

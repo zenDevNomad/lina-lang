@@ -1,0 +1,15 @@
+{
+  "matches": false,
+  "diffs": [
+    {
+      "expected": "1",
+      "actual": "0.8",
+      "path": "(root).fte"
+    },
+    {
+      "expected": "\"Legal\"",
+      "actual": "\"Finance\"",
+      "path": "(root).dept"
+    }
+  ]
+}

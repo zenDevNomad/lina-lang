@@ -1,0 +1,6 @@
+--XB
+Content-Disposition: form-data; name="a"
+Content-Type: application/json; foo=bar; streaming=yes
+
+{"a": 1}
+--XB--

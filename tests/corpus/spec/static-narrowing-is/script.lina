@@ -1,0 +1,6 @@
+input payload: { a: Number | String }
+---
+if (payload.a is Number)
+  payload.a + 1
+else
+  upper(payload.a)

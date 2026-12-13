@@ -1,0 +1,15 @@
+%lina 0.1
+output application/xml
+---
+{
+  warehouse: {
+    (payload
+      groupBy $.zone
+      mapObject ((items, zone) -> {
+        zone @(name: zone): {
+          (items
+            map { bin: $.bin })
+        }
+      }))
+  }
+}

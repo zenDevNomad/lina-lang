@@ -1,0 +1,44 @@
+{
+  "catalogId": "WERKZ-2026-H2",
+  "currency": "EUR",
+  "articles": [
+    {
+      "supplierAid": "SCHR-PH2-100",
+      "shortText": "Schraubendreher PH2 x 100",
+      "ean": "4011234567895",
+      "orderUnit": "C62",
+      "minQty": 10,
+      "prices": [
+        {
+          "kind": "net_list",
+          "amount": 4.2,
+          "fromQty": 1
+        },
+        {
+          "kind": "net_list",
+          "amount": 3.85,
+          "fromQty": 100
+        }
+      ],
+      "features": {
+        "Klingenlänge": "100 mm",
+        "Griff": "2K"
+      }
+    },
+    {
+      "supplierAid": "ZANG-KOMBI-180",
+      "shortText": "Kombizange 180 mm",
+      "ean": null,
+      "orderUnit": "C62",
+      "minQty": 1,
+      "prices": [
+        {
+          "kind": "net_customer",
+          "amount": 11.9,
+          "fromQty": 1
+        }
+      ],
+      "features": {}
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+[
+  true,
+  false,
+  true,
+  false
+]
+  orderBy $

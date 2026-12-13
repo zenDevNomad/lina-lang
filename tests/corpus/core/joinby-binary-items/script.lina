@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+joinBy(["x" as Binary, 2], 1)

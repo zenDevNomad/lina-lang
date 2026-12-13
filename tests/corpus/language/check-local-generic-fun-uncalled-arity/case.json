@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "check",
+    "do",
+    "fun",
+    "arity"
+  ],
+  "notes": "The same holds for a local function of a do block."
+}

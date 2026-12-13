@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.arith",
+  "claim": "A local time that falls into a DST gap moves forward by the gap. One that falls into a DST overlap, where the wall-clock time occurs twice, takes the earlier offset, as building it with `++` or `Dates::dateTime` does; a zero period leaves the value unchanged."
+}

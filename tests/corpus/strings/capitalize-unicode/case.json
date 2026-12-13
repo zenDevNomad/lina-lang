@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "capitalize",
+    "unicode"
+  ],
+  "notes": "Non-ASCII letters are letters, so words in any script are capitalized at their first letter."
+}

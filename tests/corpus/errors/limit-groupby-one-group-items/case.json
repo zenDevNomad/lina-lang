@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "groupBy",
+    "range"
+  ],
+  "notes": "groupBy checks each group's items as they are added",
+  "flags": [
+    "--max-items=1000"
+  ]
+}

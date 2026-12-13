@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "`{a: null} orderBy $`"
+}

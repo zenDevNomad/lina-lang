@@ -1,0 +1,5 @@
+[toolchain]
+channel = "1.99.0"
+components = ["clippy", "rustfmt"]
+# lina-capi for the WebAssembly backend of lina-java (bindings/java-wasm).
+targets = ["wasm32-wasip1"]

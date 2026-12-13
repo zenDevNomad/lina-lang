@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "encodeURI",
+    "edge"
+  ],
+  "notes": "encodeURI leaves reserved characters alone except the plus sign, which becomes %2B."
+}

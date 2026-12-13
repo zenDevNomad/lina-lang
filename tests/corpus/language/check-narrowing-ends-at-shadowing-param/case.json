@@ -1,0 +1,4 @@
+{
+  "tags": ["types", "checker", "narrowing", "lambda"],
+  "notes": "The lambda parameter x is a String, whatever the outer x was narrowed to."
+}

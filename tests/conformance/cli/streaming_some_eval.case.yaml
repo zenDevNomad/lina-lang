@@ -1,0 +1,12 @@
+command: eval
+module: streaming_some_eval.lina
+payload:
+  file: "../../fixtures/streaming_customers.json"
+expect:
+  json: streaming_some_eval.expected.json
+tags:
+- streaming
+- transforms
+covers:
+- streaming
+- transforms

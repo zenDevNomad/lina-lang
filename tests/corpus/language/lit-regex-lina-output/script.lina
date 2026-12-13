@@ -1,0 +1,7 @@
+%lina 0.1
+output application/lina
+---
+{
+  r: /^[A-Z]{2}\d+$/,
+  flags: "AB12" matches /^[A-Z]{2}\d+$/
+}

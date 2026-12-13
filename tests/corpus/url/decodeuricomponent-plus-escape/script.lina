@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+{ escapedPlus: URL.decodeURIComponent("1%2B1"), mixed: URL.decodeURIComponent("a+b%2Bc") }

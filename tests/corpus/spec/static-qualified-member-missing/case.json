@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.forms",
+  "claim": "A qualified reference whose module resolves, by its path or an alias, but has no such member or does not export it is `LC014`"
+}

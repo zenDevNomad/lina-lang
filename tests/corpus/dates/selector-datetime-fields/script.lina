@@ -1,0 +1,18 @@
+%lina 0.1
+output application/json
+var t = |2024-11-03T21:07:45.123456789-05:00|
+---
+{
+  year: t.year,
+  month: t.month,
+  day: t.day,
+  hour: t.hour,
+  minutes: t.minutes,
+  seconds: t.seconds,
+  nanoseconds: t.nanoseconds,
+  milliseconds: t.milliseconds,
+  dayOfWeek: t.dayOfWeek,
+  dayOfYear: t.dayOfYear,
+  quarter: t.quarter,
+  offsetSeconds: t.offsetSeconds
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "`upper(3)` fails with \"`upper` cannot take Number `3`\" and the help ``only a String is text: write `3 as String` or `\"$(3)\"` ``"
+}

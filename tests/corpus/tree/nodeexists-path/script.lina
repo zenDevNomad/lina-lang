@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+{
+  deepKey: Tree.nodeExists(payload, (v, p) -> p[(-1)].selector == "iban"),
+  index3: Tree.nodeExists(payload, (v, p) -> p[(-1)].selector == 3),
+  depth4: Tree.nodeExists(payload, (v, p) -> sizeOf(p) >= 4)
+}

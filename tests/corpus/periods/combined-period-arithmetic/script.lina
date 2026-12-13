@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  added: |2024-01-31T10:00:00Z| + |P1MT2H|,
+  subtracted: |2024-03-31T10:00:00Z| - |P1MT2H|,
+  fields: |P1Y2M3DT4H5M6S|.hours
+}

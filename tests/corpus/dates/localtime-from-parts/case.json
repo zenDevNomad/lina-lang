@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "localTime"
+  ],
+  "notes": "Fractional seconds are kept for localTime."
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+payload
+  map Runtime.orElse(Runtime.try(() -> $ as Number), () -> 0)

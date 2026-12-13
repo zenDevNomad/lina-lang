@@ -1,0 +1,10 @@
+%lina 0.1
+output application/xml
+---
+{
+  r: {
+    s: "",
+    o: {},
+    n: 0
+  }
+}

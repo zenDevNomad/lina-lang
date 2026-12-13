@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.update",
+  "claim": "on an Array, wherever it is on the path, `with` fails with `LR001` (kind `TypeMismatch`, \"`with` cannot set `a` on Array\"), as on a Number or a String"
+}

@@ -1,0 +1,9 @@
+input payload: {
+  items: Array<String>,
+  none: Null
+}
+---
+{
+  joined: joinBy(payload.items, "-"),
+  nullJoined: joinBy(payload.none, "-")
+}

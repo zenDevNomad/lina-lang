@@ -1,0 +1,9 @@
+%lina 0.1
+output application/xml
+---
+{
+  manifest: {
+    (payload.containers
+      map ((c) -> { container: c }))
+  }
+}

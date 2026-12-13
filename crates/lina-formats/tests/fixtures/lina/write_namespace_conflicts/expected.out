@@ -1,0 +1,24 @@
+{
+  r: do {
+    ns p urn:4
+    ---
+    {
+      p#a: 1,
+      x: do {
+        ns p urn:5
+        ---
+        {
+          p#b: 2,
+          p#c: 3
+        }
+      },
+      y: do {
+        ns p urn:7
+        ---
+        {
+          p#d: 4
+        }
+      }
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

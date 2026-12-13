@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.overflow",
+  "claim": "`Math::log10(1E-400)`"
+}

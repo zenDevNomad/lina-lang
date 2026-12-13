@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "mask",
+    "overload",
+    "error"
+  ],
+  "notes": "mask has no overload taking an array path, unlike update."
+}

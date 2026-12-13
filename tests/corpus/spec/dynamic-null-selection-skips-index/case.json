@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.propagate",
+  "claim": "with `payload` = `{\"a\": null}`, `payload.a[0 to 1]`, `payload.missing[0 to 2]` and `payload.a[(1 / 0)]` are `null`"
+}

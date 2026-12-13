@@ -1,0 +1,13 @@
+{
+  "defaults": {
+    "timeout": 30,
+    "retries": 2
+  },
+  "primary": {
+    "timeout": 30,
+    "retries": 2
+  },
+  "backup": {
+    "host": "backup.internal"
+  }
+}

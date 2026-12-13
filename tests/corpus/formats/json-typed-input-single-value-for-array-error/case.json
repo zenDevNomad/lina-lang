@@ -1,0 +1,4 @@
+{
+  "tags": ["json", "typed-input", "array", "error"],
+  "notes": "A format with typed values holds an array field as an array; one String is no Array<String>."
+}

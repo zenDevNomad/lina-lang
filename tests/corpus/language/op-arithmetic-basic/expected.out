@@ -1,0 +1,8 @@
+{
+  "add": 12,
+  "sub": 2,
+  "mul": 35,
+  "div": 3.5,
+  "exact": 4,
+  "negResult": -4
+}

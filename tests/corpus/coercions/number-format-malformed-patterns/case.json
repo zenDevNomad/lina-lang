@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "as",
+    "string",
+    "format",
+    "pattern",
+    "error"
+  ],
+  "notes": "A malformed number pattern fails the coercion with the reason it is rejected."
+}

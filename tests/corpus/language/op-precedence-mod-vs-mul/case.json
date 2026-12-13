@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "operator",
+    "precedence",
+    "mod"
+  ],
+  "notes": "mod binds looser than both + and *, so 10 + 7 mod 3 is (10 + 7) mod 3."
+}

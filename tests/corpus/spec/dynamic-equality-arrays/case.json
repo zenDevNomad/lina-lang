@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.rules",
+  "claim": "`[1] == [1.0]` is `true`, `[1, 2] == [2, 1]` is `false`. A Range never equals an Array."
+}

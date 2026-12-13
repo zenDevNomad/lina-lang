@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "lambda",
+    "higher-order",
+    "error"
+  ],
+  "notes": "a bare function name on the right of infix map is treated as an implicit lambda body, so each element becomes the function value and writing it fails."
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toNumber",
+    "period",
+    "edge"
+  ],
+  "notes": "A date period counts in months by default; one of days only counts in days."
+}

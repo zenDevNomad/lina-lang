@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match ("2024-11-30") {
+  parts matches /(\d{4})-(\d{2})-(\d{2})/ -> { count: sizeOf(parts), year: parts[(1)] as Number },
+  _ -> null
+}

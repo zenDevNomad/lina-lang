@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "json",
+    "encoding"
+  ],
+  "notes": "Characters the output encoding lacks are written as \\u escapes, so nothing is lost."
+}

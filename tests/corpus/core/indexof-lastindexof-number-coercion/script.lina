@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  first: "a1b1c1" indexOf "1",
+  last: "a1b1c1" lastIndexOf "1",
+  inNumber: 12121 indexOf "2"
+}

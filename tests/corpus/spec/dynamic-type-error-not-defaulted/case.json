@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "A failed operator or call on a non-null value is a type error, which `default` does not replace ([4.11.3](#dyn.errors.catching)): write the conversion, `\"abc\" as Number default 0`, to get a value `default` catches."
+}

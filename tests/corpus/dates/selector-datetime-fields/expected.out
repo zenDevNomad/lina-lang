@@ -1,0 +1,14 @@
+{
+  "year": 2024,
+  "month": 11,
+  "day": 3,
+  "hour": 21,
+  "minutes": 7,
+  "seconds": 45,
+  "nanoseconds": 123456789,
+  "milliseconds": 123,
+  "dayOfWeek": 7,
+  "dayOfYear": 308,
+  "quarter": 4,
+  "offsetSeconds": -18000
+}

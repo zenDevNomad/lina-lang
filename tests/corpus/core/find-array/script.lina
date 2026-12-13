@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+find([
+  "a",
+  "b",
+  "a",
+  "c",
+  "a"
+], "a")

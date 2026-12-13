@@ -1,0 +1,23 @@
+{
+  "customer": {
+    "id": "K-77812",
+    "name": "[redacted]",
+    "email": "v**************@trattoria-sole.example",
+    "birthDate": "1984",
+    "status": "INACTIVE",
+    "closedOn": "2026-09-30"
+  },
+  "bank": {
+    "iban": "IT60*******************3456",
+    "bic": "UNKNOWN"
+  },
+  "tags": [
+    "b2b",
+    "horeca",
+    "synced-to-erp"
+  ],
+  "meta": {
+    "source": "crm",
+    "redacted": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "localTimeParts": {
+    "hour": 9,
+    "minutes": 26,
+    "seconds": 53.5
+  },
+  "localDateTimeParts": {
+    "year": 2026,
+    "month": 3,
+    "day": 17,
+    "hour": 9,
+    "minutes": 26,
+    "seconds": 53.5
+  },
+  "dateParts": {
+    "year": 2026,
+    "month": 3,
+    "day": 17
+  },
+  "timeParts": {
+    "hour": 9,
+    "minutes": 26,
+    "seconds": 53.5,
+    "timezone": "+02:00"
+  },
+  "dateTimeParts": {
+    "year": 2026,
+    "month": 3,
+    "day": 17,
+    "hour": 9,
+    "minutes": 26,
+    "seconds": 53.5,
+    "timezone": "+00:00"
+  }
+}

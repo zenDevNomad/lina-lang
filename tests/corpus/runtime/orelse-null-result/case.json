@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "orElse",
+    "try",
+    "null"
+  ],
+  "notes": "A successful try with a null result is kept; orElse only applies to failures."
+}

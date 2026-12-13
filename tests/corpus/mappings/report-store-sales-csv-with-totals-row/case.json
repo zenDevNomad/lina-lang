@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "mapping",
+    "report",
+    "csv",
+    "totals-row",
+    "csv-writer-properties",
+    "as-string-format",
+    "sum",
+    "concatenation"
+  ],
+  "notes": "the detail rows are followed by a computed TOTAL row with the same columns."
+}

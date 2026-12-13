@@ -1,0 +1,7 @@
+{
+  "phrase": "purchase orders",
+  "snake": "line_items",
+  "camel": "salesPeople",
+  "dashed": "sub-categories",
+  "trailingSpace": "routes "
+}

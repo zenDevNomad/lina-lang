@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.mergeWith({
+  host: "db.local",
+  port: 5432,
+  ssl: false
+}, {
+  port: 6432,
+  ssl: true,
+  pool: 10
+})

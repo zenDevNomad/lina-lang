@@ -1,0 +1,5 @@
+type Money = String { format: "#.00" }
+type Price = Money { locale: "de" }
+import * from lina::core::Types
+---
+[1234.5 as Price, (1 as Price).^, metadataOf(Price)]

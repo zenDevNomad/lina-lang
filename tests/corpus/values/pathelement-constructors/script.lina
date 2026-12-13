@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+{
+  f: Values.field("sku"),
+  i: Values.index(2),
+  a: Values.attr("currency"),
+  fNull: Values.field(null, "sku"),
+  aNull: Values.attr(null, "currency")
+}

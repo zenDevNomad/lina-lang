@@ -1,0 +1,3 @@
+input payload: Array<{ a: Number }> format application/csv
+---
+payload

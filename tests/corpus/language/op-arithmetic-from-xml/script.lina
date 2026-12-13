@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ total: payload.order.qty * payload.order.price, typ: typeOf(payload.order.qty * payload.order.price) }

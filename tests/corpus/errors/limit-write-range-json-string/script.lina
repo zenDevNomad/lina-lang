@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+sizeOf(write(1 to 1e12, "application/json"))

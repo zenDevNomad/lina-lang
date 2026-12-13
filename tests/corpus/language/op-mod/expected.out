@@ -1,0 +1,7 @@
+{
+  "basic": 2,
+  "neg": -2,
+  "negDivisor": 2,
+  "dec": 1.5,
+  "zeroLeft": 0
+}

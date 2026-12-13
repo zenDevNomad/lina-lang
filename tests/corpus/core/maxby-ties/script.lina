@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[{ id: 1, v: 5 }, { id: 2, v: 9 }, { id: 3, v: 9 }] maxBy $.v

@@ -1,0 +1,5 @@
+{
+  custom: |2024-03-05T10:11:12+01:00| as DateTime {format: "dd/MM/yyyy HH:mm:ss Z"},
+  compact: |2024-03-05T10:11:12Z| as DateTime {format: "yyyyMMdd'T'HHmmssX"},
+  localized: |2024-03-05T10:11:00+02:00| as DateTime {format: "EEE, d MMMM yyyy HH:mm XXX", locale: "fr"}
+}

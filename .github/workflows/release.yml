@@ -1,0 +1,1231 @@
+# Builds and publishes a release when a `v*` tag is pushed.
+#
+#   plan       check the tag against the workspace version
+#   ci         the full CI workflow; nothing is published unless it is green
+#   dist-prep  `cargo run -p xtask -- dist-prep`: checks the build matrix against
+#              [workspace.metadata.dist] in Cargo.toml (the target list's
+#              single source of truth), renders the THIRD-PARTY-LICENSES*.html
+#              bundles (one per artifact that ships compiled code) with
+#              cargo-about and CycloneDX SBOMs of lina and lina-lsp with
+#              cargo-cyclonedx
+#   build      one job per target: `cargo auditable build --profile dist` of
+#              `lina` and `lina-lsp`, signing where secrets allow, an archive
+#              and its SHA-256; also lina-capi for the lina-java jar
+#   java       lina-java (every platform's lina-capi) and lina-java-wasm
+#              (lina-capi for wasm32-wasip1, run by Chicory), tested
+#   python-*   abi3 wheels with maturin (manylinux, musllinux, macOS,
+#              Windows) and the sdist
+#   node-*     the napi-rs module per platform, packed as @ralsr/lina-<key>
+#              packages plus @ralsr/lina, which lists them as optional
+#   vscode     one VSIX per platform from the archives (lina + lina-lsp)
+#   publish    SHA256SUMS, build provenance attestations, the GitHub release
+#              with every archive, jar, wheel, npm tarball and VSIX
+#   container  a multi-arch distroless image on ghcr.io, with attestations
+#              (and a keyless cosign signature when COSIGN_KEYLESS is "true")
+#   homebrew   `cargo run -p xtask -- homebrew-formula` renders
+#              packaging/homebrew/lina.rb.tmpl from SHA256SUMS; pushed to
+#              the tap for final releases only
+#   maven-central, pypi, npm, vscode-marketplaces
+#              publish to the registries, after `publish`, only on a tag push
+#              (the VS Code registries for final releases only)
+#
+# Signing, notarization and registry publishing run only when their secrets
+# are configured:
+#   macOS:    APPLE_CERTIFICATE (base64 .p12), APPLE_CERTIFICATE_PASSWORD,
+#             APPLE_SIGNING_IDENTITY, APPLE_ID, APPLE_TEAM_ID,
+#             APPLE_APP_PASSWORD (notarization)
+#   Windows:  WINDOWS_CERTIFICATE (base64 .pfx), WINDOWS_CERTIFICATE_PASSWORD
+#   Homebrew: HOMEBREW_TAP_TOKEN (push access to zenDevNomad/homebrew-tap)
+#   Maven:    MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD (a Central
+#             Portal user token), MAVEN_GPG_PRIVATE_KEY (armored),
+#             MAVEN_GPG_PASSPHRASE
+#   npm:      NPM_TOKEN (an automation token that may publish to @ralsr)
+#   VS Code:  VSCE_PAT (Visual Studio Marketplace), OVSX_PAT (Open VSX)
+#   PyPI:     no secret; trusted publishing through OIDC, enabled by the
+#             repository variable PYPI_TRUSTED_PUBLISHING ("true")
+# Without them the release is still built, checksummed and attested.
+# Secrets cannot appear in `if:`, so each guarded step maps its secret into
+# `env` and tests `env.X != ''`. The repository variable COSIGN_KEYLESS
+# ("true") opts into signing the image through the public Sigstore log.
+# The registry jobs run in the `release` environment, which should be
+# limited to `v*` tags. The full list, and the release steps, are in
+# docs/releasing.md.
+
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  # Run it from a tag ("Use workflow from", or `gh workflow run release.yml
+  # --ref v0.1.0`) to rebuild that tag's files; nothing is published.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  plan:
+    name: plan
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      publish: ${{ steps.publish.outputs.publish }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - id: version
+        name: Check the tag against the workspace version
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # Every job builds and records github.sha, the commit of this ref.
+          if [ "${REF_TYPE}" != "tag" ]; then
+            echo "::error::run the release workflow from a tag, not the ${REF_TYPE} ${TAG}"
+            exit 1
+          fi
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n1)"
+          if [ "v${version}" != "${TAG}" ]; then
+            echo "::error::tag ${TAG} does not match the workspace version ${version} in Cargo.toml"
+            exit 1
+          fi
+          case "${version}" in
+            *-*) prerelease=true ;;
+            *) prerelease=false ;;
+          esac
+          {
+            echo "version=${version}"
+            echo "tag=${TAG}"
+            echo "prerelease=${prerelease}"
+          } >> "$GITHUB_OUTPUT"
+
+      - id: publish
+        name: Check whether this tag already has a release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # A failed lookup must fail the plan. A full rerun after publication
+          # rebuilds and tests the artifacts but leaves all registries alone.
+          tags="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '.[].tag_name')"
+          if grep -Fqx -- "${TAG}" <<< "${tags}"; then
+            echo "::notice::${TAG} already has a release. Skipping publication."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  ci:
+    name: ci
+    needs: plan
+    uses: ./.github/workflows/ci.yml
+
+  dist-prep:
+    name: licences, SBOM, target check
+    needs: plan
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - run: rustup toolchain install
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-about@0.9.2,cargo-cyclonedx@0.5.9
+      # Checks that this matrix, about.toml, the VS Code targets and
+      # [workspace.metadata.dist] list the same targets and that the
+      # bindings carry the workspace version, then renders the
+      # THIRD-PARTY-LICENSES*.html bundles of the archives, the jars, the
+      # Node packages and the wheels (about.toml, packaging/about.hbs; see
+      # LICENSE_BUNDLES in xtask/src/dist.rs) and the SBOMs
+      # lina-<version>.cdx.json and lina-lsp-<version>.cdx.json.
+      - name: cargo run -p xtask -- dist-prep
+        run: cargo run --locked -q -p xtask -- dist-prep --out dist-prep
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: licenses
+          path: dist-prep/THIRD-PARTY-LICENSES*.html
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sbom
+          path: |
+            dist-prep/lina-${{ env.VERSION }}.cdx.json
+            dist-prep/lina-lsp-${{ env.VERSION }}.cdx.json
+          if-no-files-found: error
+
+  build:
+    name: build (${{ matrix.target }})
+    needs: [plan, dist-prep]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # `native` and `capi`: the lina-java resource directory and file name
+        # of lina-capi. The musl targets have none: lina-java loads glibc
+        # builds, and a static musl build cannot be a shared library.
+        include:
+          - target: x86_64-unknown-linux-gnu
+            runner: ubuntu-22.04
+            smoke: true
+            native: linux-x86_64
+            capi: liblina_capi.so
+          - target: x86_64-unknown-linux-musl
+            runner: ubuntu-22.04
+            musl: true
+            smoke: true
+          - target: aarch64-unknown-linux-gnu
+            runner: ubuntu-22.04-arm
+            smoke: true
+            native: linux-aarch64
+            capi: liblina_capi.so
+          - target: aarch64-unknown-linux-musl
+            runner: ubuntu-22.04-arm
+            musl: true
+            smoke: true
+          - target: aarch64-apple-darwin
+            runner: macos-14
+            smoke: true
+            native: darwin-aarch64
+            capi: liblina_capi.dylib
+          - target: x86_64-apple-darwin
+            runner: macos-14
+            # Cross-compiled on Apple silicon; the binary is not run.
+            smoke: false
+            native: darwin-x86_64
+            capi: liblina_capi.dylib
+          - target: x86_64-pc-windows-msvc
+            runner: windows-2022
+            exe: .exe
+            smoke: true
+            native: windows-x86_64
+            capi: lina_capi.dll
+          - target: aarch64-pc-windows-msvc
+            runner: windows-2022
+            exe: .exe
+            # Cross-compiled with the image's MSVC ARM64 tools; not run.
+            smoke: false
+            native: windows-aarch64
+            capi: lina_capi.dll
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      TARGET: ${{ matrix.target }}
+      BIN: target/${{ matrix.target }}/dist/lina${{ matrix.exe }}
+      # The language server, bundled by the VS Code packages.
+      BIN_LSP: target/${{ matrix.target }}/dist/lina-lsp${{ matrix.exe }}
+      # crates/version.rs records this revision in both executables.
+      LINA_GIT_COMMIT: ${{ github.sha }}
+      APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+      WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - name: Install the toolchain
+        run: |
+          rustup toolchain install
+          rustup target add "${TARGET}"
+      - name: Install musl tools
+        if: matrix.musl
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-auditable@0.7.7
+      - name: Build
+        run: |
+          # Strip the build machine's paths from panic messages and debug info.
+          RUSTFLAGS="$(python packaging/native.py --rustflags)"
+          export RUSTFLAGS
+          if [ -n "${{ matrix.musl }}" ]; then
+            RUSTFLAGS="${RUSTFLAGS} -C target-feature=+crt-static"
+          fi
+          cargo auditable build --locked --profile dist --target "${TARGET}" -p lina-cli -p lina-lsp
+          python packaging/native.py "${BIN}" "${BIN_LSP}"
+      - name: Build lina-capi for lina-java
+        if: matrix.native
+        run: |
+          RUSTFLAGS="$(python packaging/native.py --rustflags)"
+          export RUSTFLAGS
+          # The release profile, as lina-java's own build uses: the dist
+          # profile strips symbols, which a shared library must export.
+          cargo auditable build --locked --release --target "${TARGET}" -p lina-capi
+          python packaging/native.py "target/${TARGET}/release/${{ matrix.capi }}"
+          mkdir -p "capi/${{ matrix.native }}"
+          cp "target/${TARGET}/release/${{ matrix.capi }}" "capi/${{ matrix.native }}/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: matrix.native
+        with:
+          name: capi-${{ matrix.native }}
+          path: capi/
+          if-no-files-found: error
+      - name: Smoke test
+        if: matrix.smoke
+        run: |
+          stamp="${VERSION} (commit ${LINA_GIT_COMMIT:0:12})"
+          "${BIN}" --version | grep -F "lina ${stamp}"
+          "${BIN_LSP}" --version | grep -F "lina-lsp ${stamp}"
+          out="$(printf '{"a":[1,2]}' | "${BIN}" run -i payload=- 'output application/json indent=false --- payload.a')"
+          test "${out}" = '[1,2]'
+          # Start the server and check that it exits when stdin closes.
+          "${BIN_LSP}" < /dev/null
+
+      - name: Sign (macOS)
+        if: runner.os == 'macOS' && env.APPLE_CERTIFICATE != ''
+        env:
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          keychain="${RUNNER_TEMP}/signing.keychain-db"
+          keychain_password="$(openssl rand -hex 16)"
+          printf '%s' "${APPLE_CERTIFICATE}" | base64 --decode > "${RUNNER_TEMP}/certificate.p12"
+          security create-keychain -p "${keychain_password}" "${keychain}"
+          security set-keychain-settings -lut 21600 "${keychain}"
+          security unlock-keychain -p "${keychain_password}" "${keychain}"
+          security import "${RUNNER_TEMP}/certificate.p12" -P "${APPLE_CERTIFICATE_PASSWORD}" \
+            -A -t cert -f pkcs12 -k "${keychain}"
+          security set-key-partition-list -S apple-tool:,apple: -k "${keychain_password}" "${keychain}"
+          security list-keychains -d user -s "${keychain}"
+          for bin in "${BIN}" "${BIN_LSP}"; do
+            codesign --force --options runtime --timestamp \
+              --sign "${APPLE_SIGNING_IDENTITY}" "${bin}"
+            codesign --verify --strict --verbose=2 "${bin}"
+          done
+      - name: Notarize (macOS)
+        if: runner.os == 'macOS' && env.APPLE_CERTIFICATE != ''
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          if [ -z "${APPLE_ID}" ] || [ -z "${APPLE_APP_PASSWORD}" ]; then
+            echo "Notarization credentials are not configured; skipping."
+            exit 0
+          fi
+          # A bare executable cannot be stapled; notarize both inside a zip so
+          # Gatekeeper finds the tickets online.
+          mkdir -p "${RUNNER_TEMP}/notarize"
+          cp "${BIN}" "${BIN_LSP}" "${RUNNER_TEMP}/notarize/"
+          ditto -c -k "${RUNNER_TEMP}/notarize" "${RUNNER_TEMP}/lina-notarize.zip"
+          xcrun notarytool submit "${RUNNER_TEMP}/lina-notarize.zip" \
+            --apple-id "${APPLE_ID}" --team-id "${APPLE_TEAM_ID}" \
+            --password "${APPLE_APP_PASSWORD}" --wait
+      - name: Sign (Windows)
+        if: runner.os == 'Windows' && env.WINDOWS_CERTIFICATE != ''
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP "certificate.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter signtool.exe |
+            Where-Object { $_.FullName -match '\\x64\\' } | Select-Object -Last 1
+          foreach ($bin in @($env:BIN, $env:BIN_LSP)) {
+            & $signtool.FullName sign /f $pfx /p $env:WINDOWS_CERTIFICATE_PASSWORD `
+              /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $bin
+            & $signtool.FullName verify /pa $bin
+          }
+          Remove-Item $pfx
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: licenses
+      - name: Package
+        run: |
+          name="lina-${VERSION}-${TARGET}"
+          mkdir -p "dist/${name}"
+          cp "${BIN}" "${BIN_LSP}" "dist/${name}/"
+          cp LICENSE NOTICE README.md THIRD-PARTY-LICENSES.html THIRD-PARTY-LICENSES-lina-lsp.html "dist/${name}/"
+          python packaging/native.py --notices "${TARGET}" "dist/${name}"
+          cd dist
+          if [ "${RUNNER_OS}" = "Windows" ]; then
+            archive="${name}.zip"
+            7z a -tzip "${archive}" "${name}" > /dev/null
+            sha256sum "${archive}" > "${archive}.sha256"
+          else
+            archive="${name}.tar.gz"
+            tar -czf "${archive}" "${name}"
+            shasum -a 256 "${archive}" > "${archive}.sha256"
+          fi
+          cat "${archive}.sha256"
+          rm -r "${name}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  java:
+    name: JVM artifacts
+    needs: [plan, dist-prep, build]
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      # rust-toolchain.toml lists wasm32-wasip1 for lina-java-wasm.
+      - run: rustup toolchain install
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      # Every platform's lina-capi into the resource root of lina-java
+      # (docs/hosts.md, Natives for other platforms).
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: capi-*
+          path: bindings/java/native/de/ralsr/lina/native
+          merge-multiple: true
+      # The jars that hold compiled Lina code carry the third-party notices of
+      # that code: lina-java the natives (lina-capi), lina-java-wasm the
+      # WebAssembly module (lina-capi for wasm32-wasip1).
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: licenses
+          path: licenses
+      - name: Add the third-party notices to the jars
+        run: |
+          mkdir -p bindings/java/native/META-INF bindings/java-wasm/src/main/resources/META-INF
+          cp licenses/THIRD-PARTY-LICENSES-lina-capi.html bindings/java/native/META-INF/THIRD-PARTY-LICENSES.html
+          cp licenses/THIRD-PARTY-LICENSES-lina-capi-wasm.html bindings/java-wasm/src/main/resources/META-INF/THIRD-PARTY-LICENSES.html
+      # Every POM under bindings/ (xtask/src/maven.rs lists the published ones).
+      - name: Set the release version
+        run: cargo run --locked -q -p xtask -- maven-set-version "${VERSION}"
+      # The POMs' own cargo builds are skipped (-Dlina.cargo.skip): with them,
+      # lina-java would package this runner's lina-capi in place of the one
+      # the build job made for linux-x86_64 (Maven copies a resource only
+      # over an older file). What they would build besides is built here:
+      # the wasm32-wasip1 module of lina-java-wasm and the `lina`
+      # executable of the serve tests.
+      - name: Build the WebAssembly module and the CLI
+        run: |
+          cargo build --locked --profile wasm --target wasm32-wasip1 -p lina-capi
+          cargo build --locked --release -p lina-cli
+      # All modules: lina-java, lina-java-wasm, camel-lina, quarkus-lina,
+      # camel-quarkus-lina (with its JVM-mode integration tests) and the
+      # Spring Boot starter. lina-java's tests load the build job's
+      # linux-x86_64 lina-capi.
+      - name: Build and test
+        run: mvn -B -ntp -T 1 -f bindings/pom.xml -Dlina.cargo.skip=true install
+      # `package` first, so that the source root Chicory generates
+      # (de.ralsr.lina.wasm.internal) is visible to javadoc.
+      - name: Sources and javadoc jars
+        run: |
+          mvn -B -ntp -f bindings/pom.xml \
+            -Dlina.cargo.skip=true -DskipTests -Ddoclint=none \
+            package \
+            org.apache.maven.plugins:maven-source-plugin:3.3.1:jar-no-fork \
+            org.apache.maven.plugins:maven-javadoc-plugin:3.11.2:jar
+      - name: Check the natives and notices in the jars
+        run: |
+          jar="bindings/java/target/lina-java-${VERSION}.jar"
+          for native in linux-x86_64/liblina_capi.so linux-aarch64/liblina_capi.so \
+            darwin-x86_64/liblina_capi.dylib darwin-aarch64/liblina_capi.dylib \
+            windows-x86_64/lina_capi.dll windows-aarch64/lina_capi.dll; do
+            entry="de/ralsr/lina/native/${native}"
+            unzip -Z1 "${jar}" | grep -qx "${entry}" \
+              || { echo "::error::${jar} lacks ${entry}"; exit 1; }
+            # The very file the build job made for that platform.
+            unzip -p "${jar}" "${entry}" | cmp -s - "bindings/java/native/${entry}" \
+              || { echo "::error::${jar} holds another ${entry} than the build job made"; exit 1; }
+          done
+          for jar in "${jar}" "bindings/java-wasm/target/lina-java-wasm-${VERSION}.jar"; do
+            unzip -Z1 "${jar}" | grep -qx "META-INF/THIRD-PARTY-LICENSES.html" \
+              || { echo "::error::${jar} lacks META-INF/THIRD-PARTY-LICENSES.html"; exit 1; }
+          done
+      # Check the API docs before staging the jars and parent POMs.
+      - name: Stage the jars and the Maven Central bundle
+        run: |
+          cargo run -q -p xtask -- maven-bundle --version "${VERSION}" --out maven-bundle
+          mkdir -p java-dist
+          cp "bindings/java/target/lina-java-${VERSION}.jar" "bindings/java-wasm/target/lina-java-wasm-${VERSION}.jar" java-dist/
+          find java-dist maven-bundle -type f | sort
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pkg-java
+          path: java-dist/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: maven-bundle
+          path: maven-bundle/
+          if-no-files-found: error
+
+  python-wheels:
+    name: Python wheel (${{ matrix.wheel }})
+    needs: [plan, dist-prep]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # abi3-py39 (bindings/python/Cargo.toml): one wheel per platform
+        # serves CPython 3.9 and newer. Windows on Arm has no wheel yet.
+        include:
+          - wheel: manylinux-x86_64
+            runner: ubuntu-22.04
+            target: x86_64
+            manylinux: auto
+            smoke: true
+          - wheel: manylinux-aarch64
+            runner: ubuntu-22.04-arm
+            target: aarch64
+            manylinux: auto
+            smoke: true
+          - wheel: musllinux-x86_64
+            runner: ubuntu-22.04
+            target: x86_64
+            manylinux: musllinux_1_2
+            smoke: false
+          - wheel: musllinux-aarch64
+            runner: ubuntu-22.04-arm
+            target: aarch64
+            manylinux: musllinux_1_2
+            smoke: false
+          - wheel: macos-aarch64
+            runner: macos-14
+            target: aarch64
+            smoke: true
+          - wheel: macos-x86_64
+            runner: macos-14
+            target: x86_64
+            smoke: false
+          - wheel: windows-x86_64
+            runner: windows-2022
+            target: x64
+            smoke: true
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - id: toolchain
+        name: Read the pinned toolchain
+        run: echo "channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        if: runner.os != 'Linux'
+        with:
+          tool: cargo-auditable@0.7.7
+      - name: Remap the native build paths
+        if: runner.os != 'Linux'
+        run: python packaging/native.py --rustflags | sed 's/^/RUSTFLAGS=/' >> "$GITHUB_ENV"
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        # Maturin calls cargo rustc itself. Supply the wrapper and locked
+        # metadata options that cargo auditable 0.7.7 sets for that command.
+        env:
+          RUSTC_WORKSPACE_WRAPPER: cargo-auditable
+          CARGO_AUDITABLE_ORIG_ARGS: '{"offline":false,"locked":true,"frozen":false,"config":[]}'
+        with:
+          maturin-version: v1.16.0
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux || 'auto' }}
+          before-script-linux: |
+            env -u RUSTC_WORKSPACE_WRAPPER cargo install --locked --version 0.7.7 cargo-auditable
+            RUSTFLAGS="$(python3 packaging/native.py --rustflags)"
+            export RUSTFLAGS
+          rust-toolchain: ${{ steps.toolchain.outputs.channel }}
+          args: --release --locked --out wheelhouse --manifest-path bindings/python/Cargo.toml
+      # The wheel holds the compiled extension, so it carries the license,
+      # the notice and the third-party notices of the code compiled into it,
+      # in its .dist-info/licenses/.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: licenses
+          path: licenses
+      - name: Add the notices to the wheel
+        run: |
+          python -m pip install wheel
+          for whl in wheelhouse/*.whl; do
+            rm -rf unpacked
+            python -m wheel unpack -d unpacked "${whl}"
+            python packaging/native.py unpacked/*/lina/_lina*.${{ runner.os == 'Windows' && 'pyd' || 'so' }}
+            info="$(echo unpacked/*/*.dist-info)"
+            mkdir -p "${info}/licenses"
+            cp LICENSE NOTICE "${info}/licenses/"
+            cp licenses/THIRD-PARTY-LICENSES-python.html "${info}/licenses/THIRD-PARTY-LICENSES.html"
+            rm "${whl}"
+            python -m wheel pack -d wheelhouse unpacked/*/
+            rm -rf unpacked
+          done
+          for whl in wheelhouse/*.whl; do
+            python -m zipfile -l "${whl}" | grep -q "dist-info/licenses/THIRD-PARTY-LICENSES.html" \
+              || { echo "::error::${whl} lacks THIRD-PARTY-LICENSES.html"; exit 1; }
+          done
+      - name: Test the wheel
+        if: matrix.smoke
+        run: |
+          python -m pip install pytest
+          python -m pip install --no-index --find-links wheelhouse ralsr-lina
+          python -m pytest -q -p no:cacheprovider bindings/python/tests
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pkg-python-${{ matrix.wheel }}
+          path: wheelhouse/*.whl
+          if-no-files-found: error
+
+  python-sdist:
+    name: Python sdist
+    needs: [plan, dist-prep]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        with:
+          command: sdist
+          args: --out wheelhouse --manifest-path bindings/python/Cargo.toml
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pkg-python-sdist
+          path: wheelhouse/*.tar.gz
+          if-no-files-found: error
+
+  node-native:
+    name: Node.js module (${{ matrix.node }})
+    needs: [plan, dist-prep]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # `node` is the platform key of index.js (`@ralsr/lina-<key>`).
+        # musl (Alpine) has no prebuilt module yet: a Node addon must link
+        # musl dynamically, which needs an Alpine build container.
+        include:
+          - node: linux-x64-gnu
+            target: x86_64-unknown-linux-gnu
+            runner: ubuntu-22.04
+            lib: liblina_node.so
+            smoke: true
+          - node: linux-arm64-gnu
+            target: aarch64-unknown-linux-gnu
+            runner: ubuntu-22.04-arm
+            lib: liblina_node.so
+            smoke: true
+          - node: darwin-arm64
+            target: aarch64-apple-darwin
+            runner: macos-14
+            lib: liblina_node.dylib
+            smoke: true
+          - node: darwin-x64
+            target: x86_64-apple-darwin
+            runner: macos-14
+            lib: liblina_node.dylib
+            smoke: false
+          - node: win32-x64
+            target: x86_64-pc-windows-msvc
+            runner: windows-2022
+            lib: lina_node.dll
+            smoke: true
+          - node: win32-arm64
+            target: aarch64-pc-windows-msvc
+            runner: windows-2022
+            lib: lina_node.dll
+            smoke: false
+    env:
+      TARGET: ${{ matrix.target }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - name: Install the toolchain
+        run: |
+          rustup toolchain install
+          rustup target add "${TARGET}"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-auditable@0.7.7
+      - name: Build
+        run: |
+          RUSTFLAGS="$(python packaging/native.py --rustflags)"
+          export RUSTFLAGS
+          cargo auditable build --locked --release --manifest-path bindings/node/Cargo.toml --target "${TARGET}"
+          python packaging/native.py "bindings/node/target/${TARGET}/release/${{ matrix.lib }}"
+          mkdir -p "out/${{ matrix.node }}"
+          cp "bindings/node/target/${TARGET}/release/${{ matrix.lib }}" "out/${{ matrix.node }}/lina.node"
+      - name: Test
+        if: matrix.smoke
+        working-directory: bindings/node
+        run: |
+          cp "../../out/${{ matrix.node }}/lina.node" lina.node
+          node --test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: node-native-${{ matrix.node }}
+          path: out/
+          if-no-files-found: error
+
+  node-package:
+    name: npm packages
+    needs: [plan, node-native]
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: node-native-*
+          path: native
+          merge-multiple: true
+      # The platform packages hold lina.node and its third-party notices.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: licenses
+          path: licenses
+      - name: Pack @ralsr/lina-<platform> and @ralsr/lina
+        run: |
+          mkdir -p npm-dist staging/main
+          dest="${PWD}/npm-dist"
+          cp -r bindings/node/index.js bindings/node/index.d.ts bindings/node/lib \
+            bindings/node/package.json bindings/node/README.md LICENSE NOTICE staging/main/
+          for dir in native/*; do
+            key="$(basename "${dir}")"
+            pkg="staging/${key}"
+            mkdir -p "${pkg}"
+            cp "${dir}/lina.node" LICENSE NOTICE "${pkg}/"
+            cp licenses/THIRD-PARTY-LICENSES-node.html "${pkg}/THIRD-PARTY-LICENSES.html"
+            # The script is JavaScript; its ${...} are template literals.
+            # shellcheck disable=SC2016
+            KEY="${key}" node -e '
+              const { KEY, VERSION } = process.env;
+              const [os, cpu, abi] = KEY.split("-");
+              const pkg = {
+                name: `@ralsr/lina-${KEY}`,
+                version: VERSION,
+                description: `The ${KEY} native module of @ralsr/lina`,
+                license: "Apache-2.0",
+                repository: { type: "git", url: "git+https://github.com/zenDevNomad/lina-lang.git", directory: "bindings/node" },
+                os: [os],
+                cpu: [cpu],
+                main: "lina.node",
+                files: ["lina.node", "LICENSE", "NOTICE", "THIRD-PARTY-LICENSES.html"],
+              };
+              if (abi) pkg.libc = [abi === "gnu" ? "glibc" : abi];
+              require("node:fs").writeFileSync(process.argv[1], JSON.stringify(pkg, null, 2) + "\n");
+            ' "${pkg}/package.json"
+            (cd "${pkg}" && npm pack --pack-destination "${dest}")
+            (cd staging/main && npm pkg set "optionalDependencies.@ralsr/lina-${key}=${VERSION}")
+          done
+          cd staging/main
+          # `private` keeps the repository copy from being published by hand.
+          npm pkg delete private
+          npm pkg set version="${VERSION}" \
+            repository.type=git \
+            repository.url=git+https://github.com/zenDevNomad/lina-lang.git \
+            repository.directory=bindings/node
+          npm pkg set 'files[]=LICENSE' 'files[]=NOTICE'
+          cat package.json
+          npm pack --pack-destination "${dest}"
+          ls -l "${dest}"
+      - name: Smoke test the linux-x64 packages
+        run: |
+          mkdir -p "${RUNNER_TEMP}/smoke"
+          cd "${RUNNER_TEMP}/smoke"
+          npm init -y > /dev/null
+          npm install --offline --ignore-scripts --no-audit --no-save --omit=optional \
+            "${GITHUB_WORKSPACE}/npm-dist/ralsr-lina-${VERSION}.tgz" \
+            "${GITHUB_WORKSPACE}/npm-dist/ralsr-lina-linux-x64-gnu-${VERSION}.tgz"
+          out="$(node -e "const lina = require('@ralsr/lina'); process.stdout.write(lina.compile('output application/json indent=false --- [1, 2]').run({}).text)")"
+          test "${out}" = '[1,2]'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pkg-node
+          path: npm-dist/*.tgz
+          if-no-files-found: error
+
+  vscode:
+    name: VS Code extension packages
+    needs: [plan, build]
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      PRERELEASE: ${{ needs.plan.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      # One VSIX per platform with `lina` and `lina-lsp` from the release
+      # archives; see editors/vscode/PUBLISHING.md.
+      - name: Package
+        working-directory: editors/vscode
+        run: |
+          npm ci
+          args=(--all --bin-dir ../../dist --out-dir ../../vsix)
+          if [ "${PRERELEASE}" = "true" ]; then
+            args+=(--pre-release)
+          fi
+          npm run package -- "${args[@]}"
+      - name: Check the bundled binaries and their notices
+        run: |
+          for vsix in vsix/*.vsix; do
+            exe=""
+            case "${vsix}" in *win32-*) exe=".exe" ;; esac
+            files=("lina${exe}" "lina-lsp${exe}" NOTICE COPYRIGHT-library.html LLVM-exception.txt
+                   THIRD-PARTY-LICENSES.html THIRD-PARTY-LICENSES-lina-lsp.html)
+            case "${vsix}" in *alpine-*) files+=(MUSL-COPYRIGHT.txt) ;; esac
+            for file in "${files[@]}"; do
+              unzip -Z1 "${vsix}" | grep -qx "extension/server/${file}" \
+                || { echo "::error::${vsix} lacks server/${file}"; exit 1; }
+            done
+          done
+          ls -l vsix
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pkg-vscode
+          path: vsix/*.vsix
+          if-no-files-found: error
+
+  publish:
+    name: publish the GitHub release
+    needs: [plan, ci, dist-prep, build, java, python-wheels, python-sdist, node-package, vscode]
+    if: needs.plan.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      TAG: ${{ needs.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      # Jars, wheels and the sdist, npm tarballs and VSIX files.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: pkg-*
+          path: dist
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: sbom
+          path: dist
+      # Every file the release attaches, under its own name: archives (.tar.gz
+      # and, for Windows, .zip), jars,
+      # wheels (ralsr_lina-*.whl), the sdist (ralsr_lina-*.tar.gz), npm
+      # tarballs (ralsr-lina-*.tgz), VSIX files and the SBOMs.
+      - name: SHA256SUMS
+        working-directory: dist
+        run: |
+          find . -maxdepth 1 -type f ! -name '*.sha256' ! -name 'SHA256SUMS' -printf '%P\n' \
+            | LC_ALL=C sort | xargs -d '\n' sha256sum > ../SHA256SUMS
+          mv ../SHA256SUMS .
+          for pattern in 'lina-*.tar.gz' 'lina-*.zip' 'lina-java-*.jar' 'ralsr_lina-*.whl' 'ralsr_lina-*.tar.gz' \
+            'ralsr-lina-*.tgz' 'lina-vscode-*.vsix' 'lina-[0-9]*.cdx.json' 'lina-lsp-*.cdx.json'; do
+            grep -q "  ${pattern//\*/.*}\$" SHA256SUMS \
+              || { echo "::error::SHA256SUMS has no ${pattern}"; exit 1; }
+          done
+          sha256sum --check SHA256SUMS
+          cat SHA256SUMS
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*.jar
+            dist/*.whl
+            dist/*.tgz
+            dist/*.vsix
+      # The SBOMs describe the binaries, so they cover the archives only (not
+      # the Python sdist, ralsr_lina-<version>.tar.gz): every archive holds
+      # both lina and lina-lsp.
+      - name: Attest the SBOM of lina
+        uses: actions/attest-sbom@bd218ad0dbcb3e146bd073d1d9c6d78e08aa8a0b # v2.4.0
+        with:
+          subject-path: |
+            dist/lina-${{ env.VERSION }}-*.tar.gz
+            dist/lina-${{ env.VERSION }}-*.zip
+          sbom-path: dist/lina-${{ env.VERSION }}.cdx.json
+      - name: Attest the SBOM of lina-lsp
+        uses: actions/attest-sbom@bd218ad0dbcb3e146bd073d1d9c6d78e08aa8a0b # v2.4.0
+        with:
+          subject-path: |
+            dist/lina-${{ env.VERSION }}-*.tar.gz
+            dist/lina-${{ env.VERSION }}-*.zip
+          sbom-path: dist/lina-lsp-${{ env.VERSION }}.cdx.json
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ needs.plan.outputs.prerelease }}
+        run: |
+          # The body is the CHANGELOG entry headed "## <version>", if any.
+          notes="$(mktemp)"
+          awk -v v="${VERSION}" '$0 ~ "^## " { if (p) exit; p = ($2 == v) ; next } p' CHANGELOG.md > "${notes}"
+          args=(--title "Lina ${VERSION}" --verify-tag)
+          if [ -s "${notes}" ]; then
+            args+=(--notes-file "${notes}")
+          else
+            args+=(--generate-notes)
+          fi
+          if [ "${PRERELEASE}" = "true" ]; then
+            args+=(--prerelease)
+          fi
+          gh release create "${TAG}" "${args[@]}" dist/*
+
+  container:
+    name: container image
+    needs: [plan, ci, build, publish]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: dist-*-linux-musl
+          path: dist
+          merge-multiple: true
+      - name: Prepare the build context
+        run: |
+          image="$(echo "${IMAGE}" | tr '[:upper:]' '[:lower:]')"
+          echo "IMAGE=${image}" >> "$GITHUB_ENV"
+          mkdir -p context
+          for pair in amd64:x86_64 arm64:aarch64; do
+            arch="${pair%%:*}"
+            triple="${pair##*:}-unknown-linux-musl"
+            name="lina-${VERSION}-${triple}"
+            tar -xzf "dist/${name}.tar.gz" -C dist
+            mkdir -p "context/linux-${arch}"
+            cp "dist/${name}/lina" "context/linux-${arch}/lina"
+          done
+          cp "dist/lina-${VERSION}-x86_64-unknown-linux-musl/"{LICENSE,NOTICE,THIRD-PARTY-LICENSES.html,COPYRIGHT-library.html,LLVM-exception.txt,MUSL-COPYRIGHT.txt} context/
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - name: Smoke test both architectures before publishing
+        run: |
+          for arch in amd64 arm64; do
+            docker buildx build --platform "linux/${arch}" --load --tag "lina-test:${arch}" \
+              --build-arg "VERSION=${VERSION}" --build-arg "REVISION=${GITHUB_SHA}" \
+              -f packaging/container/Dockerfile context
+            out="$(printf '{"a":[1,2]}' | docker run --rm -i --platform "linux/${arch}" "lina-test:${arch}" run -i payload=- 'output application/json indent=false --- payload.a')"
+            test "${out}" = '[1,2]'
+          done
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - id: push
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: context
+          file: packaging/container/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: mode=max
+          sbom: true
+          build-args: |
+            VERSION=${{ env.VERSION }}
+            REVISION=${{ github.sha }}
+          tags: |
+            ${{ env.IMAGE }}:${{ env.VERSION }}
+            ${{ needs.plan.outputs.prerelease == 'false' && format('{0}:latest', env.IMAGE) || '' }}
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+      # Keyless: the workflow's OIDC identity, recorded in the public Rekor
+      # log, so it is opt-in (it names the repository publicly).
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
+        if: vars.COSIGN_KEYLESS == 'true'
+      - name: Sign the image with cosign (keyless)
+        if: vars.COSIGN_KEYLESS == 'true'
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          cosign sign --yes "${IMAGE}@${DIGEST}"
+          cosign verify "${IMAGE}@${DIGEST}" \
+            --certificate-identity-regexp "^https://github.com/${GITHUB_REPOSITORY}/" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com > /dev/null
+
+  homebrew:
+    name: Homebrew formula
+    needs: [plan, publish]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - run: rustup toolchain install
+      - name: Render lina.rb
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${TAG}" -p SHA256SUMS -D dist
+          cargo run --locked -q -p xtask -- homebrew-formula \
+            --sums dist/SHA256SUMS --version "${VERSION}" --out lina.rb
+          cat lina.rb
+      - name: Attach the formula to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${TAG}" lina.rb --clobber
+      # A release candidate is attached to its release but leaves the tap,
+      # and so `brew install`, at the last final release.
+      - name: Push to the tap
+        if: env.HOMEBREW_TAP_TOKEN != '' && needs.plan.outputs.prerelease == 'false'
+        run: |
+          git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/zenDevNomad/homebrew-tap.git" tap
+          mkdir -p tap/Formula
+          cp lina.rb tap/Formula/lina.rb
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/lina.rb
+          git commit -m "Update lina to ${VERSION}" || exit 0
+          git push
+
+  # The registry jobs below need `publish`, and so a green CI run and the
+  # GitHub release, and run on tag pushes only. Each skips its steps when
+  # its secrets are missing.
+
+  maven-central:
+    name: Maven Central
+    needs: [plan, ci, publish, java]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    environment: release
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+      MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+      MAVEN_GPG_PRIVATE_KEY: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+    steps:
+      - name: Report skipped publishing
+        if: env.MAVEN_CENTRAL_USERNAME == '' || env.MAVEN_GPG_PRIVATE_KEY == ''
+        run: echo "::notice::Maven Central credentials or the GPG key are not configured; the de.ralsr.lina artifacts are not published."
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: env.MAVEN_CENTRAL_USERNAME != '' && env.MAVEN_GPG_PRIVATE_KEY != ''
+        with:
+          name: maven-bundle
+          path: bundle
+      - name: Sign and checksum
+        if: env.MAVEN_CENTRAL_USERNAME != '' && env.MAVEN_GPG_PRIVATE_KEY != ''
+        env:
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+        run: |
+          export GNUPGHOME="${RUNNER_TEMP}/gnupg"
+          mkdir -p "${GNUPGHOME}"
+          chmod 700 "${GNUPGHOME}"
+          printf '%s\n' "${MAVEN_GPG_PRIVATE_KEY}" | gpg --batch --import
+          find bundle -type f \( -name '*.jar' -o -name '*.pom' \) | sort | while read -r file; do
+            gpg --batch --yes --pinentry-mode loopback --passphrase "${MAVEN_GPG_PASSPHRASE}" \
+              --armor --detach-sign "${file}"
+            md5sum "${file}" | cut -d' ' -f1 > "${file}.md5"
+            sha1sum "${file}" | cut -d' ' -f1 > "${file}.sha1"
+          done
+          (cd bundle && zip -qr ../central-bundle.zip .)
+          unzip -Z1 central-bundle.zip
+      # The Central Portal API (https://central.sonatype.org/publish/publish-portal-api/):
+      # AUTOMATIC releases the deployment once it validates.
+      - name: Upload to the Central Portal
+        if: env.MAVEN_CENTRAL_USERNAME != '' && env.MAVEN_GPG_PRIVATE_KEY != ''
+        run: |
+          token="$(printf '%s:%s' "${MAVEN_CENTRAL_USERNAME}" "${MAVEN_CENTRAL_PASSWORD}" | base64 -w0)"
+          api=https://central.sonatype.com/api/v1/publisher
+          id="$(curl --fail-with-body -sS -H "Authorization: Bearer ${token}" \
+            -F bundle=@central-bundle.zip "${api}/upload?name=lina-${VERSION}&publishingType=AUTOMATIC")"
+          echo "deployment ${id}"
+          for _ in $(seq 1 60); do
+            status="$(curl --fail-with-body -sS -X POST -H "Authorization: Bearer ${token}" "${api}/status?id=${id}")"
+            state="$(jq -r .deploymentState <<< "${status}")"
+            echo "state: ${state}"
+            case "${state}" in
+              PUBLISHING|PUBLISHED) exit 0 ;;
+              FAILED) jq . <<< "${status}"; exit 1 ;;
+            esac
+            sleep 30
+          done
+          echo "::error::deployment ${id} did not validate within 30 minutes"
+          exit 1
+
+  pypi:
+    name: PyPI
+    needs: [plan, ci, publish, python-wheels, python-sdist]
+    # Trusted publishing has no secret to test; the variable opts in.
+    if: github.event_name == 'push' && vars.PYPI_TRUSTED_PUBLISHING == 'true'
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: pkg-python-*
+          path: wheelhouse
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: wheelhouse/
+
+  npm:
+    name: npm
+    needs: [plan, ci, publish, node-package]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      PRERELEASE: ${{ needs.plan.outputs.prerelease }}
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - name: Report skipped publishing
+        if: env.NODE_AUTH_TOKEN == ''
+        run: echo "::notice::NPM_TOKEN is not configured; @ralsr/lina is not published."
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.NODE_AUTH_TOKEN != ''
+        with:
+          node-version: 22
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: env.NODE_AUTH_TOKEN != ''
+        with:
+          name: pkg-node
+          path: npm-dist
+      - name: Publish
+        if: env.NODE_AUTH_TOKEN != ''
+        run: |
+          tag=latest
+          if [ "${PRERELEASE}" = "true" ]; then
+            tag=next
+          fi
+          main="npm-dist/ralsr-lina-${VERSION}.tgz"
+          # The platform packages first, so @ralsr/lina's optional
+          # dependencies resolve as soon as it is published.
+          for file in npm-dist/*.tgz; do
+            if [ "${file}" != "${main}" ]; then
+              npm publish "${file}" --access public --provenance --tag "${tag}"
+            fi
+          done
+          npm publish "${main}" --access public --provenance --tag "${tag}"
+
+  # Final releases only. Both registries take a version once, and the
+  # extension carries the plain version (0.1.0 for 0.1.0-rc1), so a
+  # candidate published there would leave its final release unpublishable.
+  # A candidate's VSIX files are on its GitHub release.
+  vscode-marketplaces:
+    name: VS Code Marketplace and Open VSX
+    needs: [plan, ci, publish, vscode]
+    if: github.event_name == 'push' && needs.plan.outputs.prerelease == 'false'
+    runs-on: ubuntu-24.04
+    environment: release
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - name: Report skipped publishing
+        if: env.VSCE_PAT == '' || env.OVSX_PAT == ''
+        run: echo "::notice::VSCE_PAT or OVSX_PAT is not configured; the extension is not published there."
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        if: env.VSCE_PAT != '' || env.OVSX_PAT != ''
+        with:
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.tag }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.VSCE_PAT != '' || env.OVSX_PAT != ''
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: env.VSCE_PAT != '' || env.OVSX_PAT != ''
+        with:
+          name: pkg-vscode
+          path: vsix
+      - name: Install vsce
+        if: env.VSCE_PAT != ''
+        working-directory: editors/vscode
+        run: npm ci
+      # vsce and ovsx read VSCE_PAT and OVSX_PAT from the environment.
+      - name: Publish to the Visual Studio Marketplace
+        if: env.VSCE_PAT != ''
+        working-directory: editors/vscode
+        run: npx vsce publish --packagePath ../../vsix/*.vsix
+      - name: Publish to Open VSX
+        if: env.OVSX_PAT != ''
+        run: |
+          for vsix in vsix/*.vsix; do
+            npx --yes ovsx@0.10 publish "${vsix}"
+          done

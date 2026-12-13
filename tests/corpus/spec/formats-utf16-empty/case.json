@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.encodings",
+  "claim": "so an empty document is no bytes"
+}

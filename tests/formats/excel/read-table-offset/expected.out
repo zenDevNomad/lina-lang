@@ -1,0 +1,12 @@
+[
+  {
+    "code": "x-1",
+    "qty": 3,
+    "E": null
+  },
+  {
+    "code": "x-2",
+    "qty": null,
+    "E": "extra"
+  }
+]

@@ -1,0 +1,33 @@
+%lina 0.1
+output application/xml
+import { firstWith } from "lina::core::Arrays"
+var site = (code) -> warehouses.sites firstWith ((w) -> w.code == code)
+var dock = (s, w) -> if (s.weightKg > (w.maxParcelKg ?? 31.5))
+  "FREIGHT"
+else
+  "PARCEL"
+var unknownOrigins = ((payload.shipments
+  filter site($.origin) == null)).origin
+---
+{
+  Dispatch @(wave: payload.wave, shipments: sizeOf(payload.shipments)): {
+    (payload.shipments
+      map ((s) -> do {
+        var w = site(s.origin)
+        ---
+        {
+          Shipment @(id: s.id, origin: s.origin): {
+            OriginName: w.name ?? "Unknown site",
+            Country: w.country ?? "??",
+            CutOff: w.cutOff ?? warehouses.defaultCutOff,
+            Dock: dock(s, w),
+            Weight @(unit: "kg"): s.weightKg
+          }
+        }
+      })),
+    (Exceptions: {
+      (unknownOrigins
+        map ((o) -> { UnknownOrigin: o }))
+    }) if !isEmpty(unknownOrigins)
+  }
+}

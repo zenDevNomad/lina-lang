@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"a1b2" splitBy /*\d/

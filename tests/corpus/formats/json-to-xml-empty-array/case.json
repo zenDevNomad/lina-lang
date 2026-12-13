@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "json",
+    "xml",
+    "array",
+    "empty"
+  ],
+  "notes": "an empty array value still writes one empty element for its key."
+}

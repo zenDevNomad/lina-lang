@@ -1,0 +1,11 @@
+var f = (n: Number, c: Boolean) -> do {
+  var x = if (c)
+    n
+  else
+    2
+  var s: String = x
+  ---
+  s
+}
+---
+f(1, true)

@@ -1,0 +1,27 @@
+%lina 0.1
+output application/json
+ns n http://events.alpine-rail.example/notify/1.2
+var note = payload.n#Notification
+var delay = (note.n#Train.n#Delay ?? "0") as Number
+var severity = (minutes: Number) -> if (minutes >= 30)
+  "major"
+else if (minutes >= 5)
+  "minor"
+else
+  "none"
+---
+{
+  specversion: "1.0",
+  id: note.@id,
+  severity: severity(delay),
+  source: "urn:alpine-rail:" ++ lower(note.n#Origin.@system),
+  type: "rail.train." ++ (note.n#Kind replace "_" with ((it, index) -> ".")),
+  time: ((note.n#Timestamp as LocalDateTime ++ |+01:00|) >> "UTC") as String { format: "yyyy-MM-dd'T'HH:mm:ssX" },
+  data: {
+    train: note.n#Train.@number,
+    station: note.n#Train.n#Station,
+    delayMinutes: delay,
+    platforms: note.n#Train.*n#Platform
+      map $ as Number
+  }
+}

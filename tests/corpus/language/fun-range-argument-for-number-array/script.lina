@@ -1,0 +1,4 @@
+var f = (xs: Array<Number>) -> xs
+  map $ * 2
+---
+f(1 to 3)

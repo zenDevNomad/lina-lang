@@ -1,0 +1,21 @@
+# The documented error codes that no corpus case produces, and the test
+# that does. `cargo run -p xtask -- error-codes` checks that every code of
+# docs/error-codes.md is produced by a corpus case or listed here, that each
+# test exists and mentions its code, and that no code the corpus produces is
+# listed. One code per line: `<code> <path>::<test> <reason>`, or
+# `<code> never <reason>` for a code that only a bug in Lina produces.
+
+LC000 never compilation failed without a more specific error, which is a bug in the compiler
+LC012 crates/lina/tests/modules.rs::analysis_reports_errors_in_a_module_at_the_import_lc012 only analysis (`lina analyze`, the language server) reports it; a run reports the error in the module
+LI001 crates/lina-cli/tests/cli.rs::unknown_flags_are_usage_errors the script file is named on the command line, which a corpus case does not choose
+LI002 crates/lina-cli/tests/cli.rs::unknown_flags_are_usage_errors a corpus case cannot pass an invalid command line
+LI003 crates/lina-cli/tests/cli.rs::host_errors_carry_their_codes the runner passes only files that exist
+LI004 crates/lina-cli/tests/cli.rs::host_errors_carry_their_codes the output is written to standard output
+LI005 crates/lina-cli/tests/cli.rs::host_errors_carry_their_codes a corpus case passes no properties file
+LI090 crates/lina-capi/tests/capi.rs::null_arguments_are_errors_not_crashes an argument of the C ABI
+LI091 crates/lina-cli/tests/cli.rs::host_errors_carry_their_codes a run option of the host, here `--time-zone`; the C ABI and `lina serve` tests cover theirs
+LI092 crates/lina-cli/tests/serve.rs::compiles_and_runs_many_times a handle of `lina serve`
+LI093 crates/lina-capi/tests/capi.rs::serialized_scripts_load_and_run compiled bytes that a host loads
+LI094 never every script Lina compiles has a binary form; only a bug gives a constant without one
+LI099 never Lina panicked, which is a bug
+LR099 never a bug in the evaluator

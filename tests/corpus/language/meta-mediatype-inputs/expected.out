@@ -1,0 +1,5 @@
+{
+  "csv": "application/csv",
+  "json": "application/json",
+  "enc": "UTF-8"
+}

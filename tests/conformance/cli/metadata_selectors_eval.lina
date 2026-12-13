@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+var tagged = [1, 2] <~ { batch: "B7", "content-type": "text/plain" }
+var amount = 12 as String { format: "#.00" }
+---
+{
+  all: tagged.^,
+  batch: tagged.^batch,
+  quoted: tagged.^"content-type",
+  missing: tagged.^zzz,
+  plain: "x".^,
+  number: 5.^,
+  coerced: amount.^format,
+  input: payload.^mediaType,
+  field: payload.order.^,
+  keys: tagged.^ pluck (value, key) -> key as String
+}

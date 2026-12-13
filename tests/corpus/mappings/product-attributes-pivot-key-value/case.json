@@ -1,0 +1,15 @@
+{
+  "notes": "`not` binds looser than `and`, so the marketing filter reads not (isTechnical(k) and k != \"id\") and the id key is kept.",
+  "tags": [
+    "product",
+    "precedence",
+    "not",
+    "pluck",
+    "mapObject",
+    "filterObject",
+    "entrySet",
+    "Objects",
+    "joinBy",
+    "typeOf"
+  ]
+}

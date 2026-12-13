@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "protobuf",
+    "enum"
+  ],
+  "notes": "A proto3 enum without presence at the name of its value 0 is its default and is not written."
+}

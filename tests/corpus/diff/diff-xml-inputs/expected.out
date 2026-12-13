@@ -1,0 +1,15 @@
+{
+  "matches": false,
+  "diffs": [
+    {
+      "expected": "\"E-18\"",
+      "actual": "\"E-17\"",
+      "path": "(root).#meter.@.id"
+    },
+    {
+      "expected": "\"fault\"",
+      "actual": "\"ok\"",
+      "path": "(root).#meter.#status"
+    }
+  ]
+}

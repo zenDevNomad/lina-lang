@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "math",
+    "nan"
+  ],
+  "notes": "A NaN result is null at run time; null-accepting uses pass the checker."
+}

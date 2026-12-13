@@ -1,0 +1,4 @@
+%lina 0.1
+output text/csv
+---
+[{ a: 1, b: "x" }]

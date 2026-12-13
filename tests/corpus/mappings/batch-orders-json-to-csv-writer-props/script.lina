@@ -1,0 +1,34 @@
+%lina 0.1
+output application/csv separator=";" quoteValues=true
+import Strings from "lina::core::Strings"
+var vatRate = 0.25
+var localDate = (ts: String): String -> (ts as DateTime) as String { format: "dd.MM.yyyy" }
+var money = (n: Number): String -> n as String { format: "0.00" }
+var shippingClass = (tags: Array<String>): String -> if (tags contains "bulky")
+  "FREIGHT"
+else if (isEmpty(tags))
+  "STANDARD"
+else
+  "PARCEL"
+---
+payload.orders
+  flatMap ((o) -> o.items
+    map ((it, idx) -> do {
+      var tags = it.tags ?? []
+      var net = it.qty * it.price
+      ---
+      {
+        OrderNo: o.number,
+        LineNo: Strings.leftPad((idx + 1) as String, 3, "0"),
+        OrderDate: localDate(o.placedAt),
+        CustomerId: o.customer.id,
+        Customer: o.customer.name,
+        Sku: it.sku,
+        Qty: it.qty,
+        UnitPrice: money(it.price),
+        LineNet: money(net),
+        LineVat: money(net * vatRate),
+        Shipping: shippingClass(tags),
+        Tags: tags joinBy "|"
+      }
+    }))

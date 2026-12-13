@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var initials = (names: Array<String>) -> names
+  map $[(0)]
+---
+initials([4, 5])

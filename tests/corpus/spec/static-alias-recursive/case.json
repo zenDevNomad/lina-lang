@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.aliases",
+  "claim": "The alias keeps its name for `nameOf` and messages, and may be recursive (`type Category = { name: String, children: Array<Category> }`)"
+}

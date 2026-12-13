@@ -1,0 +1,7 @@
+{
+  "csv": "a,b\n1.00,0.3\n",
+  "xml": "<?xml version='1.0' encoding='UTF-8'?>\n<r>\n  <a>1,234.50</a>\n</r>",
+  "text": "0",
+  "json": "{\n  \"a\": 1\n}",
+  "yaml": "%YAML 1.2\n---\na: 1"
+}

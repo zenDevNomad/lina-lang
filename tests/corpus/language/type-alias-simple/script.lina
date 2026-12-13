@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Currency = String
+var fmt = (c: Currency): Currency -> "[" ++ c ++ "]"
+---
+fmt("EUR")

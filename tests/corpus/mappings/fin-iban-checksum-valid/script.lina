@@ -1,0 +1,30 @@
+%lina 0.1
+output application/json
+var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+var expand = (c: String) -> if (c matches /[0-9]/)
+  c
+else
+  ((letters indexOf c) + 10) as String
+var mod97 = (iban: String) -> do {
+  var rearranged = iban[4 to -1] ++ iban[0 to 3]
+  var digits = ((rearranged splitBy ""
+    map expand($))) joinBy ""
+  ---
+  digits splitBy "" reduce ((d, acc = 0) -> (acc * 10 + d as Number) % 97)
+}
+var grouped = (iban: String) -> iban splitBy /(?<=\G.{4})/ joinBy " "
+---
+payload
+  map ((raw) -> do {
+    var iban = upper(raw replace /\s/ with ((it, index) -> ""))
+    var check = mod97(iban)
+    ---
+    {
+      iban: iban,
+      display: grouped(iban),
+      country: iban[0 to 1],
+      checkDigits: iban[2 to 3] as Number,
+      checksum: check,
+      valid: check == 1
+    }
+  })

@@ -1,0 +1,10 @@
+command: eval
+module: take_drop_null_eval.lina
+payload:
+  file: take_drop_null_eval.payload.json
+expect:
+  json: take_drop_null_eval.expected.json
+tags:
+- collections
+covers:
+- collections

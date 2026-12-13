@@ -1,0 +1,8 @@
+command: eval
+module: metadata_assignment_eval.lina
+expect:
+  text: metadata_assignment_eval.expected.txt
+tags:
+- transforms
+covers:
+- transforms

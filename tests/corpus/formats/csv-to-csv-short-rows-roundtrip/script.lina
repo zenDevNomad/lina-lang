@@ -1,0 +1,4 @@
+output application/csv
+input payload application/csv
+---
+payload

@@ -1,0 +1,6 @@
+{
+  ok: |2024-07-01| as Date {format: "yyyy-MM-dd"},
+  bad: null,
+  defaultFmt: |2024-07-01|,
+  invalidMonth: null
+}

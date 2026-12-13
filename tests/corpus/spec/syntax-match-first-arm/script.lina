@@ -1,0 +1,4 @@
+match (5) {
+  n: Number -> "number",
+  5 -> "five"
+}

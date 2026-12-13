@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "json",
+    "namespaces"
+  ],
+  "notes": "selecting by local name ignores the namespace prefix."
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "arithmetic",
+    "edge",
+    "zero"
+  ],
+  "notes": "negative zero literals and products are written as 0."
+}

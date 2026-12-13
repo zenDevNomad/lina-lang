@@ -1,0 +1,7 @@
+var f = (n: Number) -> do {
+  var r: String = n + 1
+  ---
+  r
+}
+---
+f(1)

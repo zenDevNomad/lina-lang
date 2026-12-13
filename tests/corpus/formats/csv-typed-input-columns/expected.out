@@ -1,0 +1,28 @@
+[
+  {
+    "sku": "007",
+    "total": 7.5,
+    "active": false,
+    "year": 2024,
+    "discount": 0.1,
+    "types": [
+      "Number",
+      "Boolean",
+      "Date",
+      "String"
+    ]
+  },
+  {
+    "sku": "B-2",
+    "total": 100,
+    "active": true,
+    "year": 2023,
+    "discount": null,
+    "types": [
+      "Number",
+      "Boolean",
+      "Date",
+      "String"
+    ]
+  }
+]

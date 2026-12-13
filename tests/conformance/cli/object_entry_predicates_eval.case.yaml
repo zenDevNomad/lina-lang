@@ -1,0 +1,10 @@
+command: eval
+module: object_entry_predicates_eval.lina
+payload:
+  file: object_entry_predicates_eval.payload.json
+expect:
+  json: object_entry_predicates_eval.expected.json
+tags:
+- objects
+covers:
+- objects

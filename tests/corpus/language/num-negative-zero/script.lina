@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  lit: -0,
+  dec: -0.0,
+  prod: 0 * -1,
+  decProd: 0.0 * -1,
+  str: (-0.0) as String
+}

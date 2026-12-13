@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { toLocalTimeOrNull } from "lina::util::Coercions"
+---
+toLocalTimeOrNull("quarter past five", [{ format: "HH:mm" }, { format: "HH:mm:ss" }])

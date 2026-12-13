@@ -1,0 +1,8 @@
+input payload: Array<{
+  n: Number,
+  d: Date,
+  k: "a" | "b",
+  u: Number | Null
+}> format application/csv
+---
+payload

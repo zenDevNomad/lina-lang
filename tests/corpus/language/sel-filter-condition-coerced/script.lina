@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  kept: [1, 2][? (it) -> "true"],
+  failed: [1, 2][? (it) -> 1]
+}

@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+{
+  idx: Tree.asExpressionString([
+    {
+      kind: Tree.ARRAY_TYPE,
+      selector: 0,
+      namespace: null
+    }
+  ]),
+  nested: Tree.asExpressionString([
+    {
+      kind: Tree.ARRAY_TYPE,
+      selector: 2,
+      namespace: null
+    },
+    {
+      kind: Tree.ARRAY_TYPE,
+      selector: 0,
+      namespace: null
+    }
+  ])
+}

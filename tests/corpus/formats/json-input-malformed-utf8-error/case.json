@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "json",
+    "encoding",
+    "errors"
+  ],
+  "notes": "Malformed UTF-8 in a JSON input is an error, not U+FFFD."
+}

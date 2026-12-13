@@ -1,0 +1,20 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+var any = (v: Any) -> v
+---
+try(() -> 1 - any([
+  {
+    when: "2024-01-01",
+    label: "a rather long label",
+    items: [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+])).error.message

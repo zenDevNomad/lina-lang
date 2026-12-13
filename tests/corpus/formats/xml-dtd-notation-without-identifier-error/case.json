@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "dtd",
+    "error"
+  ],
+  "notes": "The internal subset is checked even when supportDtd does not apply it, so a NOTATION declaration without an identifier is refused."
+}

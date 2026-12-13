@@ -1,0 +1,5 @@
+type Id = Number | String
+type Item = { id: Id, tags: Array<String> }
+var item: Item = { id: "a", tags: [] }
+---
+[item is Item, 1 is Id, true is Id]

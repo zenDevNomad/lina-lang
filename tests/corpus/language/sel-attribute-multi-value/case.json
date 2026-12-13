@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "attribute",
+    "xml"
+  ],
+  "notes": "The multi-value attribute selector .*@name yields null here; collecting attributes works through the multi-value element selector."
+}

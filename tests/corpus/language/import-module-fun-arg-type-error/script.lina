@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { label } from "shop::Labels"
+---
+label(max([7, 3]))

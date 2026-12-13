@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "indexOf",
+    "error",
+    "overload"
+  ],
+  "notes": "importing * from Arrays shadows the Core indexOf, so a String first argument is rejected"
+}

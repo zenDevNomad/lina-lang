@@ -1,0 +1,6 @@
+{
+  "dayVsHours": false,
+  "sameDays": true,
+  "monthsVsYear": false,
+  "minutes": true
+}

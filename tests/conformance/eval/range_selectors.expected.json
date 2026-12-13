@@ -1,0 +1,22 @@
+{
+  "lastItem": 40,
+  "secondLast": 30,
+  "middle": [
+    20,
+    30
+  ],
+  "lastThree": [
+    20,
+    30,
+    40
+  ],
+  "wholeWord": null,
+  "prefix": "cus",
+  "suffix": "omer",
+  "nestedWindow": [
+    2,
+    3,
+    4
+  ],
+  "missing": null
+}

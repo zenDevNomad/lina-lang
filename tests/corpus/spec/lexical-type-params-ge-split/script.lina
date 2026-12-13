@@ -1,0 +1,4 @@
+type Box<T> = { value: T }
+var id = <T <: Number>(x: T): T -> x
+---
+[{ value: 1 } is Box<Number>, id(2)]

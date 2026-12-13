@@ -1,0 +1,7 @@
+%lina 0.1
+output application/lina
+---
+{
+  toPlus: |09:00:00Z| >> |+02:00|,
+  toMinus: |01:00:00+01:00| >> |-05:00|
+}

@@ -1,0 +1,16 @@
+[package]
+name = "lina-packages"
+description = "Lina packages: the lina.toml manifest, the lina.lock lockfile and fetching dependencies"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+# Enable the Rust deflate backend even when this crate builds on its own.
+flate2.workspace = true
+zip.workspace = true

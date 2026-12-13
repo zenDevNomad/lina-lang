@@ -1,0 +1,11 @@
+command: eval
+module: reduce_builtins.lina
+payload:
+  file: reduce_builtins.payload.json
+expect:
+  json: reduce_builtins.expected.json
+tags:
+- higher-order
+- transforms
+covers:
+- transforms

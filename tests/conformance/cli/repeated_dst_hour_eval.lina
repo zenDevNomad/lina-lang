@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var second = "2024-10-27T02:30:00+01:00[Europe/Berlin]" as DateTime
+---
+{ start: atBeginningOfHour(second), end: atEndOfHour(second), ordinal: ordinalize(2147483648) }

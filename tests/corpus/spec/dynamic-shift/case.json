@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.shift",
+  "claim": "`dt >> zone` converts a DateTime to the same instant in another zone, given as a TimeZone (`|+05:30|`) or a region name (`\"Europe/Berlin\"`). A LocalDateTime is treated as UTC first."
+}

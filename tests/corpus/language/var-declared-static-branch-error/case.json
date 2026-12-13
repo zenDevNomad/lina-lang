@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "var",
+    "types",
+    "if",
+    "error"
+  ],
+  "notes": "A literal false condition selects the else branch, whose type cannot fit."
+}

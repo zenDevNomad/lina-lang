@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<cat:SearchResponse xmlns:cat="http://schemas.hartmann-tools.example/catalog/v3" query="torque wrench" hits="2">
+  <cat:Items>
+    <cat:Item sku="HT-TW-040">
+      <cat:Name>Torque wrench 40-200 Nm</cat:Name>
+      <cat:Price currency="EUR">189</cat:Price>
+      <cat:Stock>14</cat:Stock>
+      <cat:Availability>AVAILABLE</cat:Availability>
+    </cat:Item>
+    <cat:Item sku="HT-TW-010" discontinued="true">
+      <cat:Name>Torque wrench 5-25 Nm</cat:Name>
+      <cat:Price currency="EUR">129.5</cat:Price>
+      <cat:Stock xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/>
+      <cat:Availability>UNKNOWN</cat:Availability>
+    </cat:Item>
+  </cat:Items>
+  <cat:Facets>
+    <cat:PriceRange min="129.5" max="189"/>
+  </cat:Facets>
+</cat:SearchResponse>

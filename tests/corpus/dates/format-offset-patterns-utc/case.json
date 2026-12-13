@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "format",
+    "as-string",
+    "offset",
+    "edge"
+  ],
+  "notes": "X-style patterns print Z for a zero offset while x-style print digits."
+}

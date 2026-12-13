@@ -1,0 +1,8 @@
+{
+  "percent": "100%25",
+  "quote": "a%22b",
+  "brackets": "%5Bx%5D%7By%7D",
+  "backslash": "a%5Cb",
+  "pipe": "a%7Cb%5Ec%60d",
+  "lt": "%3Ctag%3E"
+}

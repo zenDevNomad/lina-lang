@@ -1,0 +1,30 @@
+%lina 0.1
+output application/json
+input payload application/csv separator=";" escape="\""
+import Strings from "lina::core::Strings"
+var parsePrice = (raw: String): Number -> (trim(raw) replace "." with ((it, index) -> "") replace "," with ((it, index) -> ".")) as Number
+var sizeInches = (desc: String) -> match (desc) {
+  d if d matches /.*\d+".*/ -> (Strings.substringBefore(d, "\"") splitBy " ")[(-1)] as Number,
+  _ -> null
+}
+---
+{
+  supplier: "Ostwind Werkzeuge KG",
+  articles: payload
+    map ((r) -> {
+      articleNo: r.Artikel,
+      description: r.Bezeichnung,
+      sizeInches: sizeInches(r.Bezeichnung),
+      price: parsePrice(r.Preis),
+      packUnits: (r.VPE ?? "1") as Number,
+      discontinued: lower(r.Status) == "auslauf"
+    }),
+  priceRange: {
+    min: min(payload
+      map parsePrice($.Preis)),
+    max: max(payload
+      map parsePrice($.Preis))
+  },
+  discontinuedCount: sizeOf(payload
+    filter lower($.Status) == "auslauf")
+}

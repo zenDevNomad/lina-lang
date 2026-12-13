@@ -1,0 +1,17 @@
+[
+  {
+    "id": "1",
+    "note": "Labelled \"express\" now",
+    "qty": "5"
+  },
+  {
+    "id": "2",
+    "note": "C:\\path\\",
+    "qty": "6"
+  },
+  {
+    "id": "3",
+    "note": "plain",
+    "qty": "7"
+  }
+]

@@ -1,0 +1,8 @@
+command: eval
+module: gap_split_by_trailing_empty.lina
+expect:
+  json: gap_split_by_trailing_empty.expected.json
+tags:
+- strings
+covers:
+- strings

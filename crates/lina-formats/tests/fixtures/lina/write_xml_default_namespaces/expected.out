@@ -1,0 +1,28 @@
+do {
+  ns ns0 urn:a
+  ---
+  {
+    ns0#r: do {
+      ns ns0 urn:d
+      ns p urn:q
+      ---
+      {
+        ns0#y: do {
+          ns ns0 urn:e
+          ---
+          {
+            ns0#z: "2"
+          }
+        },
+        p#q: do {
+          ns p urn:w
+          ---
+          {
+            p#w: "1"
+          }
+        },
+        ns0#k: null
+      }
+    }
+  }
+}

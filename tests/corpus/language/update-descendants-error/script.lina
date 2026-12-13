@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{ a: { id: 1, b: { id: 2 } }, id: 0 } update {
+  case v at ..id -> v + 100
+}

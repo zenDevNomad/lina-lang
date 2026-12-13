@@ -1,0 +1,10 @@
+[package]
+name = "lina-ast"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+lina-diagnostics = { path = "../lina-diagnostics" }

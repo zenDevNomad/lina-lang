@@ -1,0 +1,23 @@
+%lina 0.1
+output application/json
+var keyPath = (prefix: String, key: String): String -> if (prefix == "")
+  key
+else
+  prefix ++ "." ++ key
+var flat = (value, prefix: String) -> match (value) {
+  o: Object -> o
+    mapObject ((v, k) -> flat(v, keyPath(prefix, k as String))),
+  a: Array -> ((a
+    map ((item, i) -> flat(item, prefix ++ "[" ++ i as String ++ "]")))) reduce ((part, acc = {}) -> acc ++ part),
+  _ -> { (prefix): value }
+}
+var flattened = flat(payload, "")
+---
+{
+  entries: sizeOf(flattened),
+  settings: flattened,
+  nullKeys: ((flattened
+    filterObject $ == null)) pluck $$ as String,
+  booleanKeys: ((flattened
+    filterObject $ is Boolean)) pluck $$ as String
+}

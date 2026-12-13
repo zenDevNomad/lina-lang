@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "(`[{a: 1}, 5].a?` is `true`, `[1, {b: 2}].a?` is `false`)"
+}

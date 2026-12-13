@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "null",
+    "take",
+    "drop",
+    "splitAt",
+    "slice",
+    "divideBy"
+  ],
+  "notes": "These functions return null for a null first argument whatever the others are."
+}

@@ -1,0 +1,3 @@
+import sumBy as total from lina::core::Arrays
+---
+[1, 2] total $ * 2

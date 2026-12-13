@@ -1,0 +1,15 @@
+# The workflows pin every action, and the container its base image, to a
+# digest; Dependabot proposes the updates.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /packaging/container
+    schedule:
+      interval: monthly

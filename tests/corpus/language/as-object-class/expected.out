@@ -1,0 +1,3 @@
+{
+  shipment: "SH-1"
+} as Object {class: "com.logistics.Shipment"}

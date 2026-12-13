@@ -1,0 +1,56 @@
+{
+  "rootCount": 2,
+  "maxDepth": 3,
+  "categories": [
+    {
+      "name": "Safety",
+      "productCount": 2,
+      "products": [
+        "GLV-NIT-L"
+      ],
+      "children": [
+        {
+          "name": "Eyewear",
+          "productCount": 1,
+          "products": [
+            "GOG-CLR"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tools",
+      "productCount": 4,
+      "children": [
+        {
+          "name": "Hand Tools",
+          "productCount": 1,
+          "products": [
+            "HAM-CLAW"
+          ]
+        },
+        {
+          "name": "Power Tools",
+          "productCount": 3,
+          "children": [
+            {
+              "name": "Drills",
+              "productCount": 2,
+              "products": [
+                "DRL-12V",
+                "DRL-18V"
+              ]
+            },
+            {
+              "name": "Saws",
+              "productCount": 1,
+              "products": [
+                "SAW-CIRC"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.unions",
+  "claim": "For object types this requires the fields of both: `{ a: 1, b: \"x\" } is { a: Number } & { b: String }` is `true`, `{ a: 1 }` is not."
+}

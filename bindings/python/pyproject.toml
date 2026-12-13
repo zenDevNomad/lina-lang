@@ -1,0 +1,28 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "ralsr-lina"
+description = "Run Lina transformation scripts in-process"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+dynamic = ["version"]
+classifiers = [
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.maturin]
+# The compiled extension is `lina._lina`; the `lina` package in `python/`
+# re-exports it and carries the type stubs.
+module-name = "lina._lina"
+python-source = "python"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

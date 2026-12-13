@@ -1,0 +1,32 @@
+%lina 0.1
+output application/json
+import { mergeWith } from "lina::core::Objects"
+var erpIdx = erp
+  groupBy $.material
+var unitMap = {
+  ST: "EA",
+  PAA: "PAIR",
+  KAR: "BOX"
+}
+var erpFields = (e) -> {
+  erpMaterial: e.material ?? null,
+  netWeightKg: e.ntgew ?? null,
+  salesUnit: unitMap[(e.vrkme ?? "")] ?? "EA",
+  blocked: (e.mstav ?? "") == "B"
+}
+var merged = payload
+  map ((p) -> do {
+    var e = erpIdx[(p.sku)][(0)] ?? {}
+    ---
+    p - "internalNotes" mergeWith erpFields(e)
+  })
+---
+{
+  products: merged,
+  orphansInErp: ((erp
+    filter ((e) -> !(payload.sku contains e.material)))).material,
+  blockedCount: sizeOf(merged
+    filter $.blocked),
+  notInErp: ((merged
+    filter $.erpMaterial == null)).sku
+}

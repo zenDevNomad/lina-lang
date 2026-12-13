@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "json",
+    "xml",
+    "error",
+    "names"
+  ],
+  "notes": "A key that is not an XML name is an error; the writer never writes malformed XML."
+}

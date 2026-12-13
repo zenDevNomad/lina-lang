@@ -1,0 +1,10 @@
+{
+  "format": "text/plain",
+  "cases": [
+    {
+      "id": "default-lines",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a\\nb ü\", \"text/plain\")\n",
+      "out": "\"a\\nb ü\""
+    }
+  ]
+}

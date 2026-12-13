@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ seconds: |PT1H| as Number { unit: "seconds" }, millis: |PT1H| as Number { unit: "milliseconds" } }

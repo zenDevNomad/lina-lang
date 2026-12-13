@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Diff from "lina::util::Diff"
+---
+Diff.diff({
+  id: "EMP-12",
+  dept: "Finance",
+  fte: 0.8
+}, {
+  id: "EMP-12",
+  dept: "Finance",
+  fte: 0.8
+})

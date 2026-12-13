@@ -1,0 +1,36 @@
+%lina 0.1
+output application/json
+var props = { descriptorUrl: "classpath://resources/shop.desc", messageType: "shop.Order" }
+var order = {
+  id: 12,
+  customer: "Zoe",
+  status: "NEW",
+  lines: [
+    {
+      sku: "q",
+      quantity: 2,
+      price: 1.25
+    }
+  ],
+  codes: [5, -6],
+  counts: { a: 7 },
+  placed: |2024-03-05T10:00:00.25Z|,
+  wait: |PT2M|,
+  extra: {
+    k: [
+      1,
+      "two",
+      null,
+      { z: false }
+    ]
+  },
+  note: "n",
+  priority: 0,
+  card: "visa",
+  delta: -9,
+  crc: 1,
+  big: 18446744073709551615,
+  rush: false
+}
+---
+read(write(order, "application/protobuf", props), "application/protobuf", props)

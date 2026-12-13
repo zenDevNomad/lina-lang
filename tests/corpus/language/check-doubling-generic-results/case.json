@@ -1,0 +1,4 @@
+{
+  "tags": ["types", "checker", "generics", "limits"],
+  "notes": "A generic result that doubles its argument type is widened once it has more than 10,000 parts."
+}

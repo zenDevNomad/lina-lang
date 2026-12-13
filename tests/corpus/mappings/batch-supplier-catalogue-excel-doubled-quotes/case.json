@@ -1,0 +1,15 @@
+{
+  "tags": [
+    "mapping",
+    "batch",
+    "csv",
+    "csv-reader-properties",
+    "escape",
+    "quoted-fields",
+    "separator",
+    "splitBy",
+    "as-number",
+    "match"
+  ],
+  "notes": "Excel-style doubled quotes inside quoted fields only decode when the reader escape is set to a double quote; with the default backslash escape the rest of the field is dropped."
+}

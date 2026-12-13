@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  halfEven: Coercions.toString(1.25, "0.0", null, "HALF_EVEN"),
+  halfUp: Coercions.toString(1.25, "0.0", null, "HALF_UP"),
+  halfDown: Coercions.toString(1.25, "0.0", null, "HALF_DOWN"),
+  noMode: Coercions.toString(1.25, "0.0")
+}

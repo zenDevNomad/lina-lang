@@ -1,0 +1,43 @@
+%lina 0.1
+output application/json
+import { keySet } from "lina::core::Objects"
+var crm = payload.crm
+var erp = payload.erp
+var mapping = {
+  name: "NAME1",
+  city: "ORT01",
+  zip: "PSTLZ",
+  vatId: "STCEG",
+  email: "SMTP_ADDR"
+}
+var changes = mapping
+  filterObject ((erpField, crmField) -> crm[(crmField as String)] != erp[(erpField)])
+var critical = ["vatId", "name"]
+var criticalChanged = changes pluck $$ as String
+  filter (critical contains $)
+---
+{
+  customer: erp.KUNNR,
+  inSync: isEmpty(changes),
+  action: if (isEmpty(changes))
+    "NONE"
+  else if (!isEmpty(criticalChanged))
+    "REVIEW"
+  else
+    "AUTO_UPDATE",
+  criticalChanged: criticalChanged,
+  changedFields: changes pluck $$ as String,
+  patch: changes
+    mapObject ((erpField, crmField) -> { (erpField): crm[(crmField as String)] }),
+  previous: changes
+    mapObject ((erpField) -> { (erpField): erp[(erpField)] }),
+  unmappedCrmFields: keySet(crm)
+    map $ as String
+    filter ((k) -> !(((keysOf(mapping)
+      map $ as String)) contains k)),
+  audit: {
+    comparedFields: sizeOf(mapping),
+    changedCount: sizeOf(changes),
+    owner: crm.owner ?? "integration"
+  }
+}

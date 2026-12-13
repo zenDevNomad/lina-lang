@@ -1,0 +1,3 @@
+var o = { price: 4 }
+---
+o.#price / 2

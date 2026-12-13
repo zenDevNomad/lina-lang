@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "orderby",
+    "dates",
+    "ordering"
+  ],
+  "notes": "orderBy orders a Date with a DateTime as < does, the Date at its start of day in UTC; equal instants keep their input order."
+}

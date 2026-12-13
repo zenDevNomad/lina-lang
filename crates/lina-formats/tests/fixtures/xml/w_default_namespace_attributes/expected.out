@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<a xmlns="urn:d" x="1">
+  <q:b xmlns:q="urn:d" q:y="2">
+    <q:c q:z="3">4</q:c>
+  </q:b>
+</a>

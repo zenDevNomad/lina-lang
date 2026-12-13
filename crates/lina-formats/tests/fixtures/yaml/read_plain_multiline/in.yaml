@@ -1,0 +1,8 @@
+a: plain
+  continued
+  lines
+b: x
+
+  y
+c: one # comment
+d: a#b

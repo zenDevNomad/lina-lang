@@ -1,0 +1,36 @@
+{
+  "rateDate": "2026-10-16",
+  "invoices": [
+    {
+      "invoice": "AR-7001",
+      "currency": "USD",
+      "amount": 12500,
+      "rate": 1.0843,
+      "amountEur": 11528.17
+    },
+    {
+      "invoice": "AR-7002",
+      "currency": "EUR",
+      "amount": 830.4,
+      "rate": 1,
+      "amountEur": 830.4
+    },
+    {
+      "invoice": "AR-7003",
+      "currency": "GBP",
+      "amount": 2999.99,
+      "rate": 0.8412,
+      "amountEur": 3566.32
+    },
+    {
+      "invoice": "AR-7004",
+      "currency": "ISK",
+      "amount": 145000,
+      "rate": null,
+      "amountEur": null,
+      "warning": "no rate for ISK"
+    }
+  ],
+  "totalEur": "15,924.89",
+  "unconverted": 1
+}

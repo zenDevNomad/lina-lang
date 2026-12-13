@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "When it is exceeded the message names it: \"the run exceeded its memory limit of 16777216 bytes (`max_memory_bytes`)\".",
+  "flags": [
+    "--max-memory=16M"
+  ]
+}

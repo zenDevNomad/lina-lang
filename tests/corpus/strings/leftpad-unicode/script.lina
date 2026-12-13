@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  accented: Strings.leftPad("é", 3, "·"),
+  emojiText: Strings.leftPad("🔋", 4, "-"),
+  emojiPad: Strings.leftPad("x", 3, "⚡")
+}

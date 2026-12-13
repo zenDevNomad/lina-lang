@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "binaries",
+    "keys",
+    "checker",
+    "error"
+  ],
+  "notes": "A key does not stand for a binary."
+}

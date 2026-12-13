@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "csv",
+    "json",
+    "quote"
+  ],
+  "notes": "RFC 4180 by default: a doubled quote is one quote and a backslash is an ordinary character, so no row is lost."
+}

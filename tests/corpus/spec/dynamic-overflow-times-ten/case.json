@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.overflow",
+  "claim": "`1E+99999 * 10` (`1.0E+100000`) fails"
+}

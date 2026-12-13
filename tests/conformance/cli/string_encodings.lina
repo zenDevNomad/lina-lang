@@ -1,0 +1,7 @@
+---
+{
+  base64: base64Encode(payload.label),
+  plain: base64Decode(payload.base64),
+  encodedUrl: urlEncode(payload.urlSource),
+  decodedUrl: urlDecode(payload.urlEncoded)
+}

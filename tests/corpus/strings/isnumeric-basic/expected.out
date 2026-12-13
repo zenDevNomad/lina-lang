@@ -1,0 +1,9 @@
+{
+  "digits": true,
+  "decimal": false,
+  "negative": false,
+  "plus": false,
+  "space": false,
+  "empty": false,
+  "nullInput": false
+}

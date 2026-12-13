@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import * from lina::core::Strings
+var s = repeat("ab", 512)
+---
+sizeOf(s replace /./ with s)

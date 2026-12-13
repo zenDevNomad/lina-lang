@@ -1,0 +1,2471 @@
+{
+  "module": "lina::core::Strings",
+  "function": "substringBy",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([null, 1, \"x\"], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[null, 1, \"x\"]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([[1], [2, 3]], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[[1], [2, 3]]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([3, 1, 2], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[3, 1, 2]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([{ a: 1 }, { a: 2, b: \"x\" }], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([\"b\", \"a\", \"c\"], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[\"b\", \"a\", \"c\"]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\" as Binary, (x, y) -> true)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|2024-02-29|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Date `|2024-02-29|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|2024-02-29T10:20:30Z|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take DateTime `|2024-02-29T10:20:30Z|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|2024-03-10T02:30:00.5-05:00|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(1.5, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `1.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|PT1H30M|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Period `|PT1H30M|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(false, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Boolean `false` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(upper, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Function `(text:String) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy((x) -> x, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Function `(x:Any) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy((x, y) -> x, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Function `(x:Any, y:Any) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(123456789012345678901234567890, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `123456789012345678901234567890` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(2, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `2` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"k\" as Key, (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|2024-02-29T10:20:30|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|10:20:30|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take LocalTime `|10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(-3, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `-3` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(-2.5, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `-2.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(-0, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, (x, y) -> true)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy({ a: 1, b: \"x\" }, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Object `{a: 1, b: \"x\"}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy({}, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Object `{}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy({ a: { b: [1, null] }, c: null }, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Object `{a: {b: [1, null]}, c: null}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|P1Y2M3D|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Period `|P1Y2M3D|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(to(1, 3), (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Range `[1, 2, 3]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(/a(b)?/, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Regex `/a(b)?/` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"a😀b\", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"é\", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"2024-02-29\", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"-1.5\", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"123\", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"İı\", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"\", (x, y) -> true)\n",
+      "out": "[\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"Straße\", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"  a b  \", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"hello World\", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|10:20:30+01:00|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Time `|10:20:30+01:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|-05:00|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take TimeZone `|-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(0.000001, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `0.000001` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(true, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Boolean `true` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(0, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (character: String, index: Number) -> Boolean, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", upper)\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"A\"`"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"a\"`"
+      }
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"a\"`"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (character: String, index: Number) -> Boolean, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and null"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and null"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\", (x, y) -> true)\n",
+      "out": "[\n  \"\",\n  \"\",\n  \"\",\n  \"\"\n]"
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([null, 1, \"x\"], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[null, 1, \"x\"]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([[1], [2, 3]], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[[1], [2, 3]]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([3, 1, 2], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[3, 1, 2]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([{ a: 1 }, { a: 2, b: \"x\" }], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy([\"b\", \"a\", \"c\"], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Array `[\"b\", \"a\", \"c\"]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"abc\" as Binary, (x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|2024-02-29|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Date `|2024-02-29|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|2024-02-29T10:20:30Z|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take DateTime `|2024-02-29T10:20:30Z|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|2024-03-10T02:30:00.5-05:00|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(1.5, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `1.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|PT1H30M|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Period `|PT1H30M|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(false, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Boolean `false` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(upper, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Function `(text:String) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy((x) -> x, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Function `(x:Any) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy((x, y) -> x, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Function `(x:Any, y:Any) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(123456789012345678901234567890, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `123456789012345678901234567890` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(2, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `2` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"k\" as Key, (x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+      }
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|2024-02-29T10:20:30|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|10:20:30|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take LocalTime `|10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(-3, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `-3` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(-2.5, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `-2.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(-0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy({ a: 1, b: \"x\" }, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Object `{a: 1, b: \"x\"}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy({}, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Object `{}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy({ a: { b: [1, null] }, c: null }, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Object `{a: {b: [1, null]}, c: null}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|P1Y2M3D|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Period `|P1Y2M3D|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(to(1, 3), (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Range `[1, 2, 3]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(/a(b)?/, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Regex `/a(b)?/` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"a😀b\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"a\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"é\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"e\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"2024-02-29\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"2\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"-1.5\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"-\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"123\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"1\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"İı\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"İ\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "out": "[\n  \"\"\n]"
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"Straße\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"S\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"  a b  \", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\" \"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(\"hello World\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `substringBy` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got String `\"h\"`"
+      }
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|10:20:30+01:00|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Time `|10:20:30+01:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(|-05:00|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take TimeZone `|-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(0.000001, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `0.000001` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(true, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Boolean `true` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (character: Nothing, index: Nothing) -> Any, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, upper)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, (x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Number `2`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (character: Nothing, index: Nothing) -> Any, got `Key`"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Object `{}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.substringBy(null, (x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.substringBy(ns0, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.substringBy(\"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.substringBy(ns0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.substringBy(null, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: Nothing, index: Nothing) -> Any, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`substringBy` cannot take null and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

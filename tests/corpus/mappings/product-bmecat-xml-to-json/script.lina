@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+var art = payload.BMECAT.T_NEW_CATALOG.*ARTICLE
+---
+{
+  catalogId: payload.BMECAT.HEADER.CATALOG.CATALOG_ID,
+  currency: payload.BMECAT.HEADER.CATALOG.CURRENCY,
+  articles: art
+    map ((a) -> {
+      supplierAid: a.SUPPLIER_AID,
+      shortText: a.ARTICLE_DETAILS.DESCRIPTION_SHORT,
+      ean: a.ARTICLE_DETAILS.EAN ?? null,
+      orderUnit: a.ARTICLE_ORDER_DETAILS.ORDER_UNIT,
+      minQty: a.ARTICLE_ORDER_DETAILS.QUANTITY_MIN as Number ?? 1,
+      prices: a.ARTICLE_PRICE_DETAILS.*ARTICLE_PRICE
+        map ((pr) -> {
+          kind: pr.@price_type,
+          amount: pr.PRICE_AMOUNT as Number,
+          fromQty: pr.LOWER_BOUND as Number ?? 1
+        }),
+      features: {
+        (a.ARTICLE_FEATURES.*FEATURE
+          map ((f) -> { (f.FNAME): f.FVALUE }))
+      }
+    })
+}

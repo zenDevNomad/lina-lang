@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "while a wide header over many short rows, which fills hundreds of fields per byte, fails early instead of reading in time and memory quadratic in the input (\"short records are filled with more than 1000000 empty fields, the most 6230 bytes of input allow (1000000, or 4 per byte); set `maxFilledFields` to a higher limit, or to -1 for no limit\", at the row that passes the limit)"
+}

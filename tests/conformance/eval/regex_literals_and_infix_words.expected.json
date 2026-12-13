@@ -1,0 +1,35 @@
+{
+  "digits": [
+    [
+      "1234"
+    ]
+  ],
+  "valid": true,
+  "dashed": "AB/1234",
+  "slashes": [
+    "a",
+    "b",
+    "c"
+  ],
+  "groups": [
+    "AB-1234",
+    "AB",
+    "1234"
+  ],
+  "ratio": 5,
+  "exponents": [
+    1E+3,
+    0.25,
+    0.5
+  ],
+  "indexes": [
+    1,
+    3
+  ],
+  "indexesOfVar": [
+    1,
+    3
+  ],
+  "firstLong": "banana",
+  "firstShort": "fig"
+}

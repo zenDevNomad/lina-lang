@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "csv",
+    "json",
+    "empty"
+  ],
+  "notes": "An empty array is printed as []."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.keys",
+  "claim": "A Key equals the String of its local name only when it has no namespace or attributes. The same rule applies to `contains` and `indexOf`. For a qualified key, `as String`, `~=` and interpolation still use its local name."
+}

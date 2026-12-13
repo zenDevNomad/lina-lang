@@ -1,0 +1,7 @@
+%lina 0.1
+output application/xml
+---
+{
+  settings: payload
+    mapObject ((v, k) -> { (upper(k as String)): v })
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "--",
+    "objects",
+    "null",
+    "error"
+  ],
+  "notes": "A null among the names to remove from an object fails, as it is no name."
+}

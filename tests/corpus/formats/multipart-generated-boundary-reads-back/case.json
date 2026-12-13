@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "multipart",
+    "boundary",
+    "roundtrip"
+  ],
+  "notes": "A generated boundary occurs in no part, so content that looks like a boundary line reads back unchanged."
+}

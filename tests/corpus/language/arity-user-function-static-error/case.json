@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "functions",
+    "arity",
+    "checker",
+    "error"
+  ],
+  "notes": "user function arity is checked before the run (LC018)."
+}

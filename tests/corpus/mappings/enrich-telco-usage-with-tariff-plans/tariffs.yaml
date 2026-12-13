@@ -1,0 +1,16 @@
+fallbackPricePerGb: 9.99
+plans:
+  S5:
+    name: Smart 5
+    includedMb: 5120
+    monthlyFee: 9.99
+    pricePerGb: 2.5
+  M20:
+    name: Max 20
+    includedMb: 20480
+    monthlyFee: 19.99
+  L50:
+    name: Unlimited Lite 50
+    includedMb: 51200
+    monthlyFee: 34.5
+    pricePerGb: 1

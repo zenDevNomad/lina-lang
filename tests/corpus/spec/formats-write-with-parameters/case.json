@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.mime",
+  "claim": "The `read` and `write` functions accept parameters in the string (`\"application/json; charset=UTF-8\"`), which are ignored for selection."
+}

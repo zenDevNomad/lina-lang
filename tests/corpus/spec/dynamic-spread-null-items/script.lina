@@ -1,0 +1,7 @@
+var xs = [{ a: 1 }, null, { b: 2 }]
+var n = null
+---
+[
+  { (xs) },
+  { (n), c: 3 }
+]

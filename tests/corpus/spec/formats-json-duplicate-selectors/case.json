@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.reader",
+  "claim": "Duplicate keys are kept as repeated entries; a single-value selector (`payload.a`) gives the first, the multi-value selector (`payload.*a`) all of them"
+}

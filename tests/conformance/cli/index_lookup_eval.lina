@@ -1,0 +1,14 @@
+input payload: {
+  items: Array<String>,
+  text: String,
+  none: Null
+}
+---
+{
+  firstArray: indexOf(payload.items, "c"),
+  missingArray: indexOf(payload.items, "z"),
+  firstText: indexOf(payload.text, "c"),
+  lastText: lastIndexOf(payload.text, "c"),
+  missingText: lastIndexOf(payload.text, "z"),
+  nullIndex: indexOf(payload.none, "x")
+}

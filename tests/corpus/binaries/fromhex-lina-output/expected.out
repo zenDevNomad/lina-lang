@@ -1,0 +1,4 @@
+{
+  bytes: "00FF10" as Binary {base: "16"},
+  empty: "" as Binary {base: "16"}
+}

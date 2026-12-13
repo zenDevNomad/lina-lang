@@ -1,0 +1,4 @@
+%lina 0.1
+export schema CustomerComposed from "./customer_composed.schema.json" format application/json
+---
+null

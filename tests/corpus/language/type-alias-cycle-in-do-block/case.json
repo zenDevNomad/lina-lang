@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "type",
+    "alias",
+    "cycle",
+    "do"
+  ],
+  "notes": "The local A refers to itself with nothing in between, so it stands for Any."
+}

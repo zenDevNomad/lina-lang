@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+var lines = payload.items
+var byRate = lines
+  groupBy $.taxCode
+var rateOf = (code) -> ((payload.taxCodes
+  filter $.code == code))[(0)]
+---
+{
+  invoice: payload.id,
+  taxBreakdown: byRate pluck ((items, code) -> do {
+    var base = sum(items
+      map $.net)
+    var rc = rateOf(code as String)
+    ---
+    {
+      code: code as String,
+      description: rc.label ?? "unknown tax code",
+      rate: rc.rate ?? 0,
+      taxableBase: base as String { format: "0.00" },
+      taxAmount: round(base * (rc.rate ?? 0)) / 100,
+      lineCount: sizeOf(items)
+    }
+  })
+    orderBy -$.rate
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml
+---
+{r @("a\" admin=\"true": "v"): 1}

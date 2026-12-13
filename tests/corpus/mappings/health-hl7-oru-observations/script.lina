@@ -1,0 +1,37 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+var lines = payload splitBy "\n"
+  map ($ splitBy "|")
+var obx = lines
+  filter $[(0)] == "OBX"
+var num = (v) -> try(() -> v as Number) then ((if ($.success)
+  $.result
+else
+  null))
+---
+{
+  orderId: ((lines
+    filter $[(0)] == "OBR"))[(0)][(3)],
+  results: obx
+    map ((o) -> do {
+      var range = o[(7)] ?? "" splitBy "-"
+      var value = if (o[(2)] == "NM")
+        num(o[(5)])
+      else
+        o[(5)]
+      ---
+      {
+        seq: o[(1)] as Number,
+        code: (o[(3)] splitBy "^")[(0)],
+        name: (o[(3)] splitBy "^")[(1)],
+        value: value,
+        unit: if (isEmpty(o[(6)]))
+          null
+        else
+          o[(6)],
+        (referenceRange: { low: num(range[(0)]), high: num(range[(1)]) }) if sizeOf(range) == 2,
+        abnormal: !isEmpty(o[(8)]) && o[(8)] != "N"
+      }
+    })
+}

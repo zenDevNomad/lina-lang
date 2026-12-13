@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.keywords",
+  "claim": "These identifiers have a meaning in a certain position and are otherwise ordinary names"
+}

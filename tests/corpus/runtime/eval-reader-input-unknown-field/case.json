@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "eval",
+    "error"
+  ],
+  "notes": "A reader input takes value, mimeType and properties; a misspelt field fails instead of being ignored."
+}

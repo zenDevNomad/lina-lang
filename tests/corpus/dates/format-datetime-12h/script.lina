@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  morning: |2024-09-05T07:04:09Z| as String { format: "hh:mm a" },
+  evening: |2024-09-05T19:45:00Z| as String { format: "hh:mm a" },
+  midnight: |2024-09-05T00:15:00Z| as String { format: "h:mm a" },
+  noon: |2024-09-05T12:00:00Z| as String { format: "h a" }
+}

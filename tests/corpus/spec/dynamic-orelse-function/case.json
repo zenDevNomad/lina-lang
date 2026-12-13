@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.implicit",
+  "claim": "`x onNull () -> \"n/a\"` and `try(f) orElse () -> 0` do not (`x default \"n/a\"` gives a value for null without a function)"
+}

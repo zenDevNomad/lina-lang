@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+sizeOf((1 to 40 reduce ((i, acc = { a: 1 }) -> { a: acc, b: acc }))..a)

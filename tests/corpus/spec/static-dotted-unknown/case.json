@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.lina",
+  "claim": "any other dotted name is a type selector, and a dotted name whose first part is neither an import alias nor a type is `LC003`."
+}

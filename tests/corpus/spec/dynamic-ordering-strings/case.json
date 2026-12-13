@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "Strings lexicographically by code point, with no locale collation: `\"B\" < \"a\"`, `\"z\" < \"é\"`, and `\"￮\" < \"😀\"` is `true`. … Booleans: `false < true`."
+}

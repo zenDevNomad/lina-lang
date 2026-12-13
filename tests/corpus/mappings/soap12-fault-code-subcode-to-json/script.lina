@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+import { substringAfter } from "lina::core::Strings"
+ns env http://www.w3.org/2003/05/soap-envelope
+var f = payload.env#Envelope.env#Body.env#Fault
+var codeMap = {
+  Sender: 400,
+  Receiver: 503,
+  MustUnderstand: 500,
+  VersionMismatch: 500
+}
+var retryAfter = { Throttled: 30, Unavailable: 120 }
+---
+{
+  fault: true,
+  httpStatus: codeMap[(substringAfter(f.env#Code.env#Value, ":"))] ?? 500,
+  retryAfterSeconds: retryAfter[(substringAfter(f.env#Code.env#Subcode.env#Value ?? "", ":"))] ?? null,
+  code: substringAfter(f.env#Code.env#Value, ":"),
+  subcode: substringAfter(f.env#Code.env#Subcode.env#Value ?? "", ":"),
+  reasons: f.env#Reason.*env#Text
+    map ((t) -> { lang: t.@"xml:lang" ?? t.@lang, text: t }),
+  englishReason: ((f.env#Reason.*env#Text
+    filter $.@lang == "en"))[(0)] ?? null,
+  node: f.env#Node ?? null,
+  retryable: f.env#Code.env#Subcode.env#Value ?? "" endsWith "Throttled"
+}

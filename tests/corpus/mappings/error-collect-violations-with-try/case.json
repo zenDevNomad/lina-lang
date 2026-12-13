@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "error-mapping",
+    "validation",
+    "try",
+    "runtime",
+    "flatMap",
+    "coercion"
+  ],
+  "notes": "each coercion runs inside try so a bad value becomes a violation entry instead of aborting the mapping"
+}

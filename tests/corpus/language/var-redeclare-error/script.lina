@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var x = 1
+var x = 2
+---
+x

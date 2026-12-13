@@ -1,0 +1,8 @@
+input payload: {
+  meta: { region: String, tier: String, secret: Boolean }
+}
+---
+{
+  withoutSecret: payload.meta -- "secret",
+  unchanged: payload.meta -- "missing"
+}

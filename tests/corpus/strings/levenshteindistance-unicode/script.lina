@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  accent: Strings.levenshteinDistance("Malmo", "Malmö"),
+  emoji: Strings.levenshteinDistance("🍎", "🍏"),
+  insertion: Strings.levenshteinDistance("Köln", "Kölner")
+}

@@ -1,0 +1,6 @@
+{
+  http: "https://x.example/a?b=1#c",
+  urn: "urn:isbn:9780000000000",
+  relative: "../docs/a.pdf",
+  empty: ""
+}

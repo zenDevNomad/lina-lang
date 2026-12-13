@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+{
+  upper: Mime.fromString("Application/JSON"),
+  spaced: Mime.fromString("text/plain ;  charset = utf-8"),
+  quoted: Mime.fromString("multipart/form-data; boundary=\"a b\"")
+}

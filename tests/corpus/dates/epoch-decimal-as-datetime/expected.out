@@ -1,0 +1,4 @@
+{
+  secondsFraction: |2024-01-01T00:00:00Z|,
+  millisFraction: |2024-01-01T00:00:00.789Z| as DateTime {unit: "milliseconds"}
+}

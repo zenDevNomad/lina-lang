@@ -1,0 +1,14 @@
+%lina 0.1
+output application/xml
+---
+{
+  depots: {
+    (((payload
+      groupBy $.depot)) pluck ((rows, depot) -> {
+      depot @(code: depot): {
+        (rows
+          map { truck: $.plate })
+      }
+    }))
+  }
+}

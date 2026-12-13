@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "generateBoundary"
+  ],
+  "notes": "The boundary is random, so only its length and alphabet are checked."
+}

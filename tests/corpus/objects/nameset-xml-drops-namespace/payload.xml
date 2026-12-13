@@ -1,0 +1,5 @@
+<invoice xmlns:cbc="urn:example:cbc" xmlns:cac="urn:example:cac">
+  <cbc:ID>INV-2024-001</cbc:ID>
+  <cac:Party>ACME</cac:Party>
+  <cbc:ID>dup</cbc:ID>
+</invoice>

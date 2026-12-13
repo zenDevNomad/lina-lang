@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ total: payload.order.amount as Number + 0.5, qty: payload.order.@qty as Number * 2 }

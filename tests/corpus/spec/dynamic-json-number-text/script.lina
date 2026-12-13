@@ -1,0 +1,7 @@
+[
+  payload.price,
+  sum([payload.price]),
+  payload.price as String,
+  "$(payload.price)",
+  payload.big
+]

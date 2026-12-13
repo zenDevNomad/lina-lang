@@ -1,0 +1,2 @@
+---
+{ deep: payload.x.y, mapped: payload.items map ((item) -> item.id) }

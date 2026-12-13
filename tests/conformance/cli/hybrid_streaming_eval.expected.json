@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "active": true,
+    "name": "Ada"
+  },
+  {
+    "id": 3,
+    "active": true,
+    "name": "Grace"
+  }
+]

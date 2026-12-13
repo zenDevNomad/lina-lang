@@ -1,0 +1,34 @@
+{
+  "detail": {
+    "amount": 25,
+    "count": 3,
+    "ids": [
+      1,
+      2,
+      3
+    ]
+  },
+  "sub": {
+    "count": 2,
+    "name": "A"
+  },
+  "a": {
+    "amount": 8
+  },
+  "lines": [
+    {
+      "name": "L1"
+    },
+    {
+      "name": "L2"
+    }
+  ],
+  "id": 5,
+  "child": {
+    "sub": {
+      "amount": 50,
+      "count": 10,
+      "name": "C"
+    }
+  }
+}

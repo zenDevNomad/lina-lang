@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "error": {
+    "kind": "DivisionByZero",
+    "message": "division by zero",
+    "location": "\n5| Runtime.try(() -> 10 / 0)\n                     ^^^^^^",
+    "stack": [
+      "main (script:5:19)"
+    ]
+  }
+}

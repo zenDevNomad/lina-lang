@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload
+  map {
+    v: $,
+    dec: isDecimal($),
+    int: isInteger($)
+  }

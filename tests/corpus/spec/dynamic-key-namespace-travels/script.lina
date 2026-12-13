@@ -1,0 +1,9 @@
+ns s urn:s
+var o = { s#item: "a", s#item: "b" }
+---
+[
+  o.*item
+    map $.#,
+  o
+    mapObject ((v, k) -> { (k): v.# })
+]

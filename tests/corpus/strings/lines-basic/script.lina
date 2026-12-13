@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  lf: Strings.lines("first\nsecond\nthird"),
+  crlf: Strings.lines("first\r\nsecond"),
+  cr: Strings.lines("first\rsecond"),
+  single: Strings.lines("only one"),
+  trailing: Strings.lines("a\nb\n"),
+  blankLine: Strings.lines("a\n\nb")
+}

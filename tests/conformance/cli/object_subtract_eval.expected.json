@@ -1,0 +1,11 @@
+{
+  "withoutSecret": {
+    "region": "eu",
+    "tier": "gold"
+  },
+  "unchanged": {
+    "region": "eu",
+    "tier": "gold",
+    "secret": true
+  }
+}

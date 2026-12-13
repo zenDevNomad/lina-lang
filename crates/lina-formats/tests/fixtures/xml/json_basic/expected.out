@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<order>
+  <id>A-1</id>
+  <lines>
+    <sku>x</sku>
+    <qty>2</qty>
+  </lines>
+  <lines>
+    <sku>y</sku>
+    <qty>1</qty>
+  </lines>
+  <total>12.5</total>
+  <paid>true</paid>
+  <note/>
+  <tags/>
+  <meta/>
+  <big>1E+30</big>
+  <neg>0</neg>
+</order>

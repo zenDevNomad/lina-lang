@@ -1,0 +1,29 @@
+%lina 0.1
+output application/json
+var pct = (n: Number): String -> (n * 100) as String { format: "+0.0;-0.0" } ++ " %"
+var status = (variancePct: Number) -> match (variancePct) {
+  v if v > 0.1 -> "OVER",
+  v if v < -0.1 -> "UNDER",
+  _ -> "ON_TRACK"
+}
+---
+payload.costCenters
+  mapObject ((cc, code) -> do {
+    var variance = cc.actual - cc.budget
+    var variancePct = if (cc.budget == 0)
+      0
+    else
+      variance / cc.budget
+    ---
+    {
+      (code): {
+        owner: cc.owner,
+        budget: cc.budget as String { format: "#,##0" },
+        actual: cc.actual as String { format: "#,##0" },
+        variance: variance as String { format: "#,##0.00;(#,##0.00)" },
+        variancePct: pct(variancePct),
+        status: status(variancePct),
+        (comment: "Variance above " ++ abs(variance) as String { format: "#,##0" } ++ " needs sign-off") if abs(variance) > payload.signOffThreshold
+      }
+    }
+  })

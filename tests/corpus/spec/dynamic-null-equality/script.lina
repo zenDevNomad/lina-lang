@@ -1,0 +1,6 @@
+[
+  payload.missing == 1,
+  payload.missing != null,
+  null == [1],
+  { a: 1 } != ((x) -> x)
+]

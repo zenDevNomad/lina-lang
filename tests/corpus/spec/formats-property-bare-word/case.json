@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "any other text up to the next comma or space is a String (`separator=|`)"
+}

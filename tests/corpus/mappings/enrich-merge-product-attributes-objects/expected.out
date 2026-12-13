@@ -1,0 +1,28 @@
+{
+  "products": [
+    {
+      "gtin": "04012345000017",
+      "title": "Rapeseed oil 1l",
+      "brand": "Feldkorn",
+      "packSize": "1 l",
+      "overriddenFields": [],
+      "complete": true,
+      "missing": []
+    },
+    {
+      "gtin": "04012345000024",
+      "packSize": "500 g",
+      "brand": "Feldkorn",
+      "title": "Oat flakes, wholegrain",
+      "overriddenFields": [
+        "brand",
+        "title"
+      ],
+      "complete": true,
+      "missing": []
+    }
+  ],
+  "orphanOverrides": [
+    "04099999000011"
+  ]
+}

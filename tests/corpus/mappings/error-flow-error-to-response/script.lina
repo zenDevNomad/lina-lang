@@ -1,0 +1,22 @@
+%lina 0.1
+output application/json
+var err = vars.error
+var errorId = err.errorType.namespace ++ ":" ++ err.errorType.identifier
+var mapped = match (errorId) {
+  "HTTP:UNAUTHORIZED" -> { status: 401, code: "AUTH_REQUIRED" },
+  "HTTP:FORBIDDEN" -> { status: 403, code: "ACCESS_DENIED" },
+  id if id startsWith "DB:" -> { status: 503, code: "DATA_STORE_ERROR" },
+  id matches /(HTTP|SFTP):(TIMEOUT|CONNECTIVITY)/ -> { status: 504, code: "DOWNSTREAM_" ++ id[(1)] },
+  _ -> { status: 500, code: "INTERNAL" }
+}
+---
+{
+  status: mapped.status,
+  body: {
+    errorCode: mapped.code,
+    message: err.description,
+    flow: err.failingComponent splitBy "/" then $[(0)],
+    transactionId: vars.transactionId,
+    timestamp: vars.receivedAt as DateTime >> "Z"
+  }
+}

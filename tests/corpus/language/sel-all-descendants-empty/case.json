@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selector",
+    "descendants",
+    "null",
+    "edge"
+  ],
+  "notes": "A selection that finds nothing is null, so `..*` below an empty Object or Array is null like `.*`."
+}

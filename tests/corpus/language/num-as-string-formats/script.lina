@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  a: 1.0 as String,
+  b: 1.50 as String,
+  c: 1e3 as String,
+  d: 0.00001 as String,
+  e: 1234.5 as String { format: "#,##0.00" }
+}

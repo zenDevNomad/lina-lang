@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+to(1, 4)
+  map ((n) -> n * n)

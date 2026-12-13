@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "sin",
+    "toDegrees",
+    "toRadians",
+    "log10"
+  ],
+  "notes": "toDegrees and toRadians compute in decimal arithmetic and keep many more digits than the trig functions."
+}

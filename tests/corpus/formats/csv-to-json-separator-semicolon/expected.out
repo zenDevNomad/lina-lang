@@ -1,0 +1,12 @@
+[
+  {
+    "iban": "DE44500105175407324931",
+    "holder": "Jonas Keller",
+    "balance": "1203,55"
+  },
+  {
+    "iban": "AT611904300234573201",
+    "holder": "Mia Gruber",
+    "balance": "88,10"
+  }
+]

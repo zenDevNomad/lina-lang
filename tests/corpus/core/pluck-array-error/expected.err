@@ -1,0 +1,2 @@
+LR001
+`pluck` cannot take Array `[1, 2]` and Function `($:Any, $$:Any, $$$:Any) -> …`

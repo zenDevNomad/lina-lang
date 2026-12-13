@@ -1,0 +1,1 @@
+{a: 1 as String, b: "2" as Number, c: true as String, d: "2020-01-01" as Date, e: "PT1H" as Period, f: "k" as Key}

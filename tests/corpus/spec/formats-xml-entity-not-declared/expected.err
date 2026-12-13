@@ -1,0 +1,2 @@
+LR007
+cannot read `<!DOCTYPE r [<!ENTITY foo "x">]><r>&foo;</r>` as XML: the entity `&foo;` is declared in the DTD, but the DTD is not applied: set `supportDtd=true` to use it (line 1, column 36)

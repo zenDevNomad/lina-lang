@@ -1,0 +1,90 @@
+{
+  "rateDate": "2026-09-30",
+  "baseCurrency": "EUR",
+  "invoices": [
+    {
+      "id": "AP-501",
+      "supplier": "Kowalski Logistics",
+      "currency": "PLN",
+      "amount": 4300,
+      "amountEur": 998.03,
+      "rateUsed": 0.2321
+    },
+    {
+      "id": "AP-502",
+      "supplier": "Haddad Textiles",
+      "currency": "USD",
+      "amount": 1275.4,
+      "amountEur": 1170.05,
+      "rateUsed": 0.9174
+    },
+    {
+      "id": "AP-503",
+      "supplier": "Kowalski Logistics",
+      "currency": "PLN",
+      "amount": 812.55,
+      "amountEur": 188.59,
+      "rateUsed": 0.2321
+    },
+    {
+      "id": "AP-504",
+      "supplier": "Riverbend Print",
+      "currency": "EUR",
+      "amount": 300,
+      "amountEur": 300,
+      "rateUsed": 1
+    },
+    {
+      "id": "AP-505",
+      "supplier": "Haddad Textiles",
+      "currency": "JPY",
+      "amount": 98000,
+      "amountEur": 599.76,
+      "rateUsed": 0.00612
+    },
+    {
+      "id": "AP-506",
+      "supplier": "Nordvik Media",
+      "currency": "SEK",
+      "amount": 2500,
+      "amountEur": 2500,
+      "rateUsed": 1
+    }
+  ],
+  "totalEur": 5756.43,
+  "bySupplier": {
+    "Kowalski Logistics": {
+      "count": 2,
+      "totalEur": 1186.62,
+      "currencies": [
+        "PLN"
+      ]
+    },
+    "Haddad Textiles": {
+      "count": 2,
+      "totalEur": 1769.81,
+      "currencies": [
+        "USD",
+        "JPY"
+      ]
+    },
+    "Riverbend Print": {
+      "count": 1,
+      "totalEur": 300,
+      "currencies": [
+        "EUR"
+      ]
+    },
+    "Nordvik Media": {
+      "count": 1,
+      "totalEur": 2500,
+      "currencies": [
+        "SEK"
+      ]
+    }
+  },
+  "largest": "AP-506",
+  "warnings": [
+    "no rate for invoice AP-506"
+  ]
+}

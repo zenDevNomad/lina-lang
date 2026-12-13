@@ -1,0 +1,10 @@
+command: eval
+module: object_sets_eval.lina
+payload:
+  file: object_sets_eval.payload.json
+expect:
+  json: object_sets_eval.expected.json
+tags:
+- objects
+covers:
+- objects

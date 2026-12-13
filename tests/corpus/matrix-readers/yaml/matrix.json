@@ -1,0 +1,45 @@
+{
+  "format": "application/yaml",
+  "cases": [
+    {
+      "id": "default-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a: 1\\nb:\\n  - x\\n  - 2.50\\nc: ~\\n\", \"application/yaml\")\n",
+      "out": "{\n  a: 1,\n  b: [\n    \"x\",\n    2.5\n  ],\n  c: null\n}"
+    },
+    {
+      "id": "maxEntityCount-0-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a: 1\\nb:\\n  - x\\n  - 2.50\\nc: ~\\n\", \"application/yaml\", { maxEntityCount: 0 })\n",
+      "out": "{\n  a: 1,\n  b: [\n    \"x\",\n    2.5\n  ],\n  c: null\n}"
+    },
+    {
+      "id": "maxEntityCount-2-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a: 1\\nb:\\n  - x\\n  - 2.50\\nc: ~\\n\", \"application/yaml\", { maxEntityCount: 2 })\n",
+      "out": "{\n  a: 1,\n  b: [\n    \"x\",\n    2.5\n  ],\n  c: null\n}"
+    },
+    {
+      "id": "maxEntityCount--1-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a: 1\\nb:\\n  - x\\n  - 2.50\\nc: ~\\n\", \"application/yaml\", { maxEntityCount: -1 })\n",
+      "out": "{\n  a: 1,\n  b: [\n    \"x\",\n    2.5\n  ],\n  c: null\n}"
+    },
+    {
+      "id": "default-multi",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"--- 1\\n--- 2\\n\", \"application/yaml\")\n",
+      "out": "[\n  1,\n  2\n] as Array {documents: true}"
+    },
+    {
+      "id": "maxEntityCount-0-multi",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"--- 1\\n--- 2\\n\", \"application/yaml\", { maxEntityCount: 0 })\n",
+      "out": "[\n  1,\n  2\n] as Array {documents: true}"
+    },
+    {
+      "id": "maxEntityCount-2-multi",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"--- 1\\n--- 2\\n\", \"application/yaml\", { maxEntityCount: 2 })\n",
+      "out": "[\n  1,\n  2\n] as Array {documents: true}"
+    },
+    {
+      "id": "maxEntityCount--1-multi",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"--- 1\\n--- 2\\n\", \"application/yaml\", { maxEntityCount: -1 })\n",
+      "out": "[\n  1,\n  2\n] as Array {documents: true}"
+    }
+  ]
+}

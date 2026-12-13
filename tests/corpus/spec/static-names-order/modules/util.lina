@@ -1,0 +1,1 @@
+export var camelize = (s) -> "imported"

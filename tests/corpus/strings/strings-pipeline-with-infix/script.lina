@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  infixPad: Strings.leftPad("5", 3),
+  infixAppend: Strings.appendIfMissing("invoice", ".pdf"),
+  infixRepeat: Strings.repeat("ab", 2),
+  infixRemove: Strings.remove("a-b-c", "-"),
+  infixFirst: Strings.first("Valencia", 3)
+}

@@ -1,0 +1,3 @@
+var c = true
+---
+1 + if (c) 1 else 2

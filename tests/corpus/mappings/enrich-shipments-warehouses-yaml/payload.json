@@ -1,0 +1,8 @@
+{
+  "wave": "W-2026-10-19-02",
+  "shipments": [
+    {"id": "SHP-90031", "origin": "DUS1", "weightKg": 4.2},
+    {"id": "SHP-90032", "origin": "LYS2", "weightKg": 48.0},
+    {"id": "SHP-90033", "origin": "XXX9", "weightKg": 12.5}
+  ]
+}

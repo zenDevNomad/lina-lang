@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "at least one component MUST be present"
+}

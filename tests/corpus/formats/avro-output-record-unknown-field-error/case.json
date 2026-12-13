@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "avro",
+    "error"
+  ],
+  "notes": "A key that is not a field of the record is an error."
+}

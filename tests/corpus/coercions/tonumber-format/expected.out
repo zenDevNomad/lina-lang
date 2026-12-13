@@ -1,0 +1,6 @@
+{
+  grouped: 1234.5 as Number {format: "#,##0.0"},
+  de: 1234.5 as Number {format: "#,##0.0", locale: "de"},
+  percent: 0.12 as Number {format: "0%"},
+  nullFormat: 8
+}

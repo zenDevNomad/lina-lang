@@ -1,0 +1,31 @@
+input payload: {
+  sentence: String,
+  money: String,
+  wrapped: String,
+  wrapper: String,
+  empty: Null
+}
+---
+{
+  words: words(payload.sentence),
+  redacted: mapString(payload.money, (char, index) -> if (contains("0123456789", char)) "~" else char),
+  withoutDashes: remove("data-flow-data", "-"),
+  replacedAll: replaceAll("vip-eu-vip", "vip", "gold"),
+  hamming: hammingDistance("karolin", "kathrin"),
+  unevenHamming: hammingDistance("abc", "ab"),
+  levenshtein: levenshteinDistance("kitten", "sitting"),
+  firstCode: charCode("Mint"),
+  secondCode: charCodeAt("Music", 1),
+  unicodeLetter: fromCharCode(117),
+  wrapped: wrapWith("bat", payload.wrapper),
+  unwrapped: unwrap(payload.wrapped, payload.wrapper),
+  nullWords: words(payload.empty),
+  nullMapped: mapString(payload.empty, (char, index) -> char),
+  nullRemoved: remove(payload.empty, "-"),
+  nullReplacedAll: replaceAll(payload.empty, "vip", "gold"),
+  nullCharCode: charCode(payload.empty),
+  nullCharCodeAt: charCodeAt(payload.empty, 0),
+  nullFromCharCode: fromCharCode(payload.empty),
+  nullWrapped: wrapWith(payload.empty, payload.wrapper),
+  nullUnwrapped: unwrap(payload.empty, payload.wrapper)
+}

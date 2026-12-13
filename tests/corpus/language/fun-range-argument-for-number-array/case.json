@@ -1,0 +1,4 @@
+{
+  "tags": ["function", "range", "types"],
+  "notes": "A Range passes for a parameter declared Array<Number>."
+}

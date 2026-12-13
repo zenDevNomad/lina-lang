@@ -1,0 +1,7 @@
+{
+  "any": true,
+  "alias": true,
+  "stringNotAny": false,
+  "nothing": true,
+  "stringNotNothing": false
+}

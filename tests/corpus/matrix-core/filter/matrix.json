@@ -1,0 +1,2046 @@
+{
+  "module": "lina::Core",
+  "function": "filter",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[]\n  filter ((x, y) -> true)\n",
+      "out": "[]"
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n[null, 1, \"x\"]\n  filter ((x, y) -> true)\n",
+      "out": "[\n  null,\n  1,\n  \"x\"\n]"
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[[1], [2, 3]]\n  filter ((x, y) -> true)\n",
+      "out": "[\n  [\n    1\n  ],\n  [\n    2,\n    3\n  ]\n]"
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[{ a: 1 }, { a: 2, b: \"x\" }]\n  filter ((x, y) -> true)\n",
+      "out": "[\n  {\n    a: 1\n  },\n  {\n    a: 2,\n    b: \"x\"\n  }\n]"
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[\"b\", \"a\", \"c\"]\n  filter ((x, y) -> true)\n",
+      "out": "[\n  \"b\",\n  \"a\",\n  \"c\"\n]"
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\" as Binary\n  filter ((x, y) -> true)\n",
+      "err": {
+        "code": "LC017",
+        "message": "`filter` cannot take `Binary` and `(x, y) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29|\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `Date` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Date `|2024-02-29|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30Z|\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `DateTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take DateTime `|2024-02-29T10:20:30Z|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-03-10T02:30:00.5-05:00|\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `DateTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n1.5\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `1.5` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Number `1.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n|PT1H30M|\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `Period` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Period `|PT1H30M|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nfalse\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `false` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Boolean `false` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nupper\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `(text: String | Null) -> String | Null` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Function `(text:String) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x) -> x\n  filter ((x, y) -> true)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x, y) -> x\n  filter ((x, y) -> true)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n123456789012345678901234567890\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `123456789012345678901234567890` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Number `123456789012345678901234567890` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n2\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `2` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Number `2` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"k\" as Key\n  filter ((x, y) -> true)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Key `\"k\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30|\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `LocalDateTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30|\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `LocalTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take LocalTime `|10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n-3\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `-3` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Number `-3` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n-2.5\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `-2.5` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Number `-2.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n-0\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `-0` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter ((x, y) -> true)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `{|a: 1, b: \"x\"|}` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Object `{a: 1, b: \"x\"}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n{}\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `Object` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Object `{}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: { b: [1, null] }, c: null }\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `{|a: {|b: Array<1 | Null>|}, c: Null|}` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Object `{a: {b: [1, null]}, c: null}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n|P1Y2M3D|\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `Period` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Period `|P1Y2M3D|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nto(1, 3)\n  filter ((x, y) -> true)\n",
+      "out": "[\n  1,\n  2,\n  3\n]"
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n/a(b)?/\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `Regex` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Regex `/a(b)?/` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter ((x, y) -> true)\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"a😀b\"\n  filter ((x, y) -> true)\n",
+      "out": "\"a😀b\""
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"é\"\n  filter ((x, y) -> true)\n",
+      "out": "\"é\""
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"2024-02-29\"\n  filter ((x, y) -> true)\n",
+      "out": "\"2024-02-29\""
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"-1.5\"\n  filter ((x, y) -> true)\n",
+      "out": "\"-1.5\""
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"123\"\n  filter ((x, y) -> true)\n",
+      "out": "\"123\""
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"İı\"\n  filter ((x, y) -> true)\n",
+      "out": "\"İı\""
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"\"\n  filter ((x, y) -> true)\n",
+      "out": "\"\""
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"Straße\"\n  filter ((x, y) -> true)\n",
+      "out": "\"Straße\""
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"  a b  \"\n  filter ((x, y) -> true)\n",
+      "out": "\"  a b  \""
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"hello World\"\n  filter ((x, y) -> true)\n",
+      "out": "\"hello World\""
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30+01:00|\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `Time` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Time `|10:20:30+01:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|-05:00|\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `TimeZone` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take TimeZone `|-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n0.000001\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `0.000001` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Number `0.000001` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ntrue\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `true` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Boolean `true` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n0\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `0` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter []\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter [null, 1, \"x\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter [[1], [2, 3]]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter [3, 1, 2]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter [{ a: 1 }, { a: 2, b: \"x\" }]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter [\"b\", \"a\", \"c\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"abc\" as Binary\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter |2024-02-29|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter |2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter |2024-03-10T02:30:00.5-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter 1.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter |PT1H30M|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter false\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter upper\n",
+      "err": {
+        "code": "LC017",
+        "message": "filter passes 3 | 1 | 2 to callback parameter 1, which expects String | Null"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter ((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `filter` must return `Boolean`, but returns `3 | 1 | 2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the criteria of `filter` must return a Boolean, got Number `3`"
+      }
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `filter` must return `Boolean`, but returns `3 | 1 | 2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the criteria of `filter` must return a Boolean, got Number `3`"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter 123456789012345678901234567890\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter 2\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"k\" as Key\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter |2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter |10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter -3\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter -2.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter -0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter null\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter { a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter {}\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter { a: { b: [1, null] }, c: null }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter |P1Y2M3D|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter to(1, 3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Boolean, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Array `[3, 1, 2]` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter /a(b)?/\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"a😀b\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"é\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"2024-02-29\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"-1.5\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"123\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"İı\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"Straße\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"  a b  \"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter \"hello World\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter |10:20:30+01:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter |-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter 0.000001\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter true\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter 0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter null\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  filter ((x, y) -> true)\n",
+      "out": "[\n  3,\n  1,\n  2\n]"
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter []\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter [null, 1, \"x\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter [[1], [2, 3]]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter [3, 1, 2]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter [{ a: 1 }, { a: 2, b: \"x\" }]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter [\"b\", \"a\", \"c\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"abc\" as Binary\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter |2024-02-29|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter |2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter |2024-03-10T02:30:00.5-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter 1.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter |PT1H30M|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter false\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter upper\n",
+      "err": {
+        "code": "LR001",
+        "message": "the criteria of `filter` must return a Boolean, got String `\"A\"`"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter ((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `filter` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the criteria of `filter` must return a Boolean, got String `\"a\"`"
+      }
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `filter` must return `Boolean`, but returns `String`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "the criteria of `filter` must return a Boolean, got String `\"a\"`"
+      }
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter 123456789012345678901234567890\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter 2\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"k\" as Key\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter |2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter |10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter -3\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter -2.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter -0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter null\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter { a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter {}\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter { a: { b: [1, null] }, c: null }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter |P1Y2M3D|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter to(1, 3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter /a(b)?/\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"a😀b\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"é\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"2024-02-29\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"-1.5\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"123\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"İı\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"Straße\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"  a b  \"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter \"hello World\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter |10:20:30+01:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter |-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter 0.000001\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter true\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  filter 0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[]\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n[null, 1, \"x\"]\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[[1], [2, 3]]\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[{ a: 1 }, { a: 2, b: \"x\" }]\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[\"b\", \"a\", \"c\"]\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\" as Binary\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29|\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30Z|\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-03-10T02:30:00.5-05:00|\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n1.5\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n|PT1H30M|\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nfalse\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nupper\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x) -> x\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x, y) -> x\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n123456789012345678901234567890\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n2\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"k\" as Key\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30|\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30|\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n-3\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n-2.5\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n-0\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n{}\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: { b: [1, null] }, c: null }\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n|P1Y2M3D|\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nto(1, 3)\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n/a(b)?/\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"a😀b\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"é\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"2024-02-29\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"-1.5\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"123\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"İı\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"Straße\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"  a b  \"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"hello World\"\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30+01:00|\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|-05:00|\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n0.000001\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ntrue\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n0\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter []\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter [null, 1, \"x\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter [[1], [2, 3]]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter [3, 1, 2]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter [{ a: 1 }, { a: 2, b: \"x\" }]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter [\"b\", \"a\", \"c\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"abc\" as Binary\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter |2024-02-29|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter |2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter |2024-03-10T02:30:00.5-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter 1.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter |PT1H30M|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter false\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter upper\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter ((x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter ((x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter 123456789012345678901234567890\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter 2\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"k\" as Key\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter |2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter |10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter -3\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter -2.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter -0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter { a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter {}\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter { a: { b: [1, null] }, c: null }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter |P1Y2M3D|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter to(1, 3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take null and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o2-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter /a(b)?/\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"a😀b\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"é\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"2024-02-29\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"-1.5\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"123\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"İı\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"Straße\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"  a b  \"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"hello World\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter |10:20:30+01:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter |-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter 0.000001\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter true\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter 0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nns0\n  filter ((x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`filter` cannot take `Namespace` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\n[3, 1, 2]\n  filter ns0\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Boolean, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take Array `[3, 1, 2]` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\n\"abc\"\n  filter ns0\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Boolean, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nns0\n  filter \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`filter` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nnull\n  filter ns0\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`filter` cannot take null and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

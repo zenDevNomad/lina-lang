@@ -1,0 +1,5 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:bk="http://example.org/banking/v2">
+  <soap:Body>
+    <bk:TransferRequest><bk:reference>TRX-55103</bk:reference></bk:TransferRequest>
+  </soap:Body>
+</soap:Envelope>

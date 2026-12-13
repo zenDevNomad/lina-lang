@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var net = (gross, rate) -> gross / (1 + rate)
+---
+net(119)

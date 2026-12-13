@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "a date or time is not brought to another kind of date or time by an operator (`|2024-01-01| - |2024-01-01T10:00:00Z|` fails)"
+}

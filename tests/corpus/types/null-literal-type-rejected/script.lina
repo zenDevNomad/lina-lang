@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Maybe = 1 | null
+---
+1 as Maybe

@@ -1,0 +1,7 @@
+do {
+  ns xsi urn:other
+  ---
+  {
+    a @(xsi#nil: "true"): null
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

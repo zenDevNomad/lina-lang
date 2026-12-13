@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.writer",
+  "claim": "The columns are the keys (local names) of the first record, in order; a key the record has twice is two columns. … the n-th occurrence of a key goes in the n-th column of that name, a column the record has no key for is an empty field (`\"\"` with `quoteValues`)"
+}

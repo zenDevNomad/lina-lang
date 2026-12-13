@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"cod; haddock ;plaice;  sole" splitBy /\s*;\s*/

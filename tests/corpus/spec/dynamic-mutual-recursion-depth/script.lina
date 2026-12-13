@@ -1,0 +1,10 @@
+var isEven = (n) -> if (n == 0)
+  true
+else
+  isOdd(n - 1)
+var isOdd = (n) -> if (n == 0)
+  false
+else
+  isEven(n - 1)
+---
+isEven(20000)

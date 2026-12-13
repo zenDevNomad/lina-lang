@@ -1,0 +1,11 @@
+command: eval
+module: array_queries.lina
+payload:
+  file: array_queries.payload.json
+expect:
+  json: array_queries.expected.json
+tags:
+- predicates
+- transforms
+covers:
+- transforms

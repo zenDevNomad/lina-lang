@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "json",
+    "empty"
+  ],
+  "notes": "empty and whitespace-only elements both read as null by default."
+}

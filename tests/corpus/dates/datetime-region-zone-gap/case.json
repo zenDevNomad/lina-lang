@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "dateTime",
+    "timezone",
+    "edge"
+  ],
+  "notes": "A local time inside a daylight saving gap moves forward by the gap; the zone is a TimeZone, since a String that names one is not converted."
+}

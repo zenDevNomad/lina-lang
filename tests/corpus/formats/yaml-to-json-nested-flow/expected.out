@@ -1,0 +1,13 @@
+{
+  "station": {
+    "id": "WS-12",
+    "coords": [
+      52.52,
+      13.4
+    ],
+    "tags": [
+      "urban",
+      "roof"
+    ]
+  }
+}

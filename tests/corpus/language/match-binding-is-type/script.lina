@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+["17", 17, 1.5]
+  map (match ($) {
+    s: String -> "str:" ++ s,
+    n: Number -> n * 2
+  })

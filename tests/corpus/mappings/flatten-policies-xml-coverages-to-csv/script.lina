@@ -1,0 +1,46 @@
+%lina 0.1
+output application/csv quoteValues=true
+var broker = payload.portfolio.@broker
+var coverageNames = {
+  FIRE: "Fire and lightning",
+  THEFT: "Burglary and theft",
+  FLOOD: "Natural hazards"
+}
+var row = (p, c) -> {
+  broker: broker,
+  policyNo: p.@no,
+  holder: p.holder.name,
+  coverage: c.code,
+  coverageName: coverageNames[(c.code)] ?? "",
+  sumInsured: c.sumInsured,
+  deductible: c.deductible,
+  premium: c.premium,
+  ratePerMille: if (c.sumInsured == 0)
+    ""
+  else
+    (c.premium / c.sumInsured * 1000) as String { format: "0.000" }
+}
+---
+payload.portfolio.*policy
+  flatMap ((p) -> do {
+    var covers = p.coverages.*coverage ?? []
+      map ((c) -> {
+        code: c.@code,
+        sumInsured: c.sumInsured as Number,
+        deductible: (c.deductible ?? "0") as Number,
+        premium: c.premium as Number
+      })
+    ---
+    if (isEmpty(covers))
+      [
+        row(p, {
+          code: "NONE",
+          sumInsured: 0,
+          deductible: 0,
+          premium: 0
+        })
+      ]
+    else
+      covers
+        map row(p, $)
+  })

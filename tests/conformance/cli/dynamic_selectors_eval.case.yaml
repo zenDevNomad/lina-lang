@@ -1,0 +1,10 @@
+command: eval
+module: dynamic_selectors_eval.lina
+payload:
+  file: dynamic_selectors_eval.payload.json
+expect:
+  json: dynamic_selectors_eval.expected.json
+tags:
+- selectors
+covers:
+- selectors

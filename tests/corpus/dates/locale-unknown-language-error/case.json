@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "as",
+    "format",
+    "locale",
+    "error"
+  ],
+  "notes": "A language without locale data fails instead of reading the text with English separators, which made 1.234 one thousandth of the Polish 1234."
+}

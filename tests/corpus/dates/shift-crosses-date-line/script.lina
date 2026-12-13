@@ -1,0 +1,7 @@
+%lina 0.1
+output application/lina
+---
+{
+  kiribati: |2024-12-31T12:00:00Z| >> "Pacific/Kiritimati",
+  pagoPago: |2024-12-31T12:00:00Z| >> "Pacific/Pago_Pago"
+}

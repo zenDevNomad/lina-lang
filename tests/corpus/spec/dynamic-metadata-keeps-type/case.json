@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values",
+  "claim": "Any value MAY also carry metadata ([4.2.3](#dyn.values.metadata)). Metadata does not change a value's type."
+}

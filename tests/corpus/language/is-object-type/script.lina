@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+type Point = { x: Number, y: Number }
+---
+{
+  exact: { x: 1, y: 2 } is Point,
+  missing: { x: 1 } is Point,
+  extra: {
+    x: 1,
+    y: 2,
+    z: 3
+  } is Point,
+  wrongType: { x: "1", y: 2 } is Point
+}

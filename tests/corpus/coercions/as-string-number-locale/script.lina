@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  de: 1234.5 as String { format: "0.###", locale: "de" },
+  deGrouped: 1234567.891 as String { format: "#,##0.00", locale: "de" },
+  fr: 1234.5 as String { format: "#,##0.00", locale: "fr" },
+  ch: 1234.5 as String { format: "#,##0.00", locale: "de-CH" },
+  us: 1234.5 as String { format: "¤#,##0.00", locale: "en-US" }
+}

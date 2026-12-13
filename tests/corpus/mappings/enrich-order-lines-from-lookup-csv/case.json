@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "mapping",
+    "enrich",
+    "lookup",
+    "csv",
+    "groupBy",
+    "index",
+    "default",
+    "multiple-inputs",
+    "round"
+  ]
+}

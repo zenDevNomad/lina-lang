@@ -1,0 +1,8 @@
+command: eval
+module: lina_update_cases_eval.lina
+expect:
+  json: lina_update_cases_eval.expected.json
+tags:
+- objects
+covers:
+- objects

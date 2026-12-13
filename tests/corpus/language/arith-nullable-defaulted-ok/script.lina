@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+var limit: Number = 3
+var widths: Array<Number> = [limit, 2]
+---
+{
+  low: (min(widths) ?? 0) - 1,
+  both: min([limit, 4]) ?? 0,
+  union: [limit, 2]
+}

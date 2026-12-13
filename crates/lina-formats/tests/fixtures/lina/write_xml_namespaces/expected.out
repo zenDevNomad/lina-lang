@@ -1,0 +1,14 @@
+do {
+  ns p urn:p
+  ---
+  {
+    r @(p#a: "1", b: "2"): do {
+      ns ns0 urn:d
+      ---
+      {
+        p#x: "1",
+        ns0#y: "2"
+      }
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

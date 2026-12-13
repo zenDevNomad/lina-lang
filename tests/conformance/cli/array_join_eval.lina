@@ -1,0 +1,10 @@
+input payload: {
+  users: Array<{ id: String, name: String }>,
+  products: Array<{ ownerId: String, name: String }>
+}
+---
+{
+  inner: join(payload.users, payload.products, (user) -> user.id, (product) -> product.ownerId),
+  left: leftJoin(payload.users, payload.products, (user) -> user.id, (product) -> product.ownerId),
+  outer: outerJoin(payload.users, payload.products, (user) -> user.id, (product) -> product.ownerId)
+}

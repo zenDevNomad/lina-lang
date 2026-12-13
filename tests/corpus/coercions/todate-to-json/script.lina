@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{ parsed: Coercions.toDate("05/03/2024", "dd/MM/yyyy"), plain: Coercions.toDate("2024-03-05") }

@@ -1,0 +1,12 @@
+command: eval
+module: drop_while_null_eval.lina
+payload:
+  file: drop_while_null_eval.payload.json
+expect:
+  json: drop_while_null_eval.expected.json
+tags:
+- collections
+- predicates
+covers:
+- collections
+- transforms

@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{ a: "x", n: 4 } update {
+  it at .a -> it ++ "!",
+  it at .n -> it * 3
+}

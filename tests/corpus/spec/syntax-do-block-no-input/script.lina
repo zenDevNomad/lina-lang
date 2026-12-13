@@ -1,0 +1,5 @@
+do {
+  output application/json
+  ---
+  1
+}

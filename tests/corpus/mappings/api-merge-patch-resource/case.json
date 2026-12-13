@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "rest-facade",
+    "merge-patch",
+    "mergeWith",
+    "core-objects",
+    "update",
+    "null-removal"
+  ],
+  "notes": "keys patched to null are removed afterwards to emulate JSON merge patch semantics"
+}

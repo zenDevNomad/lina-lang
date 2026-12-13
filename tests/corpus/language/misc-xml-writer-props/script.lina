@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml indent=false writeDeclaration=false
+---
+{ root: { a: 1, b: null } }

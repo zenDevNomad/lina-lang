@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.arrays",
+  "claim": "`..k` and `..*k` list an object's own matches before those of its children, and visit the values of an object's members and the items of an array in order: `{a: {k: 2}, k: 1}..k` is `[1, 2]`. `..*` lists every value below in pre-order: a member's value, then the values below it."
+}

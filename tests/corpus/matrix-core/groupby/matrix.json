@@ -1,0 +1,2423 @@
+{
+  "module": "lina::Core",
+  "function": "groupBy",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[]\n  groupBy ((x, y) -> x)\n",
+      "out": "{}"
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n[null, 1, \"x\"]\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `groupBy` must return `Key`, but returns `Null | 1 | \"x\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot group by null: a group key must be a String"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[[1], [2, 3]]\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `groupBy` must return `Key`, but returns `Array<1> | Array<2 | 3>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot group by Array `[1]`: a group key must be a String"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[{ a: 1 }, { a: 2, b: \"x\" }]\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `groupBy` must return `Key`, but returns `{|a: 1|} | {|a: 2, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot group by Object `{a: 1}`: a group key must be a String"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[\"b\", \"a\", \"c\"]\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  b: [\n    \"b\"\n  ],\n  a: [\n    \"a\"\n  ],\n  c: [\n    \"c\"\n  ]\n}"
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\" as Binary\n  groupBy ((x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "`groupBy` cannot take `Binary` and `(x, y) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29|\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `Date` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Date `|2024-02-29|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30Z|\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `DateTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take DateTime `|2024-02-29T10:20:30Z|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-03-10T02:30:00.5-05:00|\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `DateTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n1.5\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `1.5` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Number `1.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n|PT1H30M|\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `Period` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Period `|PT1H30M|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nfalse\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `false` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Boolean `false` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nupper\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `(text: String | Null) -> String | Null` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Function `(text:String) -> …` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x) -> x\n  groupBy ((x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x, y) -> x\n  groupBy ((x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n123456789012345678901234567890\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `123456789012345678901234567890` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Number `123456789012345678901234567890` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n2\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `2` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Number `2` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"k\" as Key\n  groupBy ((x, y) -> x)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Key `\"k\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30|\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `LocalDateTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30|\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `LocalTime` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take LocalTime `|10:20:30|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n-3\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `-3` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Number `-3` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n-2.5\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `-2.5` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Number `-2.5` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n-0\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `-0` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy ((x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `groupBy` must return `Key`, but returns `1 | \"x\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot group by Number `1`: a group key must be a String"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n{}\n  groupBy ((x, y) -> x)\n",
+      "out": "{}"
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: { b: [1, null] }, c: null }\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `groupBy` must return `Key`, but returns `{|b: Array<1 | Null>|} | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot group by Object `{b: [1, null]}`: a group key must be a String"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n|P1Y2M3D|\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `Period` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Period `|P1Y2M3D|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nto(1, 3)\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `groupBy` must return `Key`, but returns `Number`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot group by Number `1`: a group key must be a String"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n/a(b)?/\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `Regex` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Regex `/a(b)?/` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  a: \"a\",\n  b: \"b\",\n  c: \"c\"\n}"
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"a😀b\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  a: \"a\",\n  \"😀\": \"😀\",\n  b: \"b\"\n}"
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"é\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  e: \"e\",\n  \"́\": \"́\"\n}"
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"2024-02-29\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  \"2\": \"2222\",\n  \"0\": \"00\",\n  \"4\": \"4\",\n  \"-\": \"--\",\n  \"9\": \"9\"\n}"
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"-1.5\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  \"-\": \"-\",\n  \"1\": \"1\",\n  \".\": \".\",\n  \"5\": \"5\"\n}"
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"123\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  \"1\": \"1\",\n  \"2\": \"2\",\n  \"3\": \"3\"\n}"
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"İı\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  \"İ\": \"İ\",\n  \"ı\": \"ı\"\n}"
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{}"
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"Straße\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  S: \"S\",\n  t: \"t\",\n  r: \"r\",\n  a: \"a\",\n  \"ß\": \"ß\",\n  e: \"e\"\n}"
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"  a b  \"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  \" \": \"     \",\n  a: \"a\",\n  b: \"b\"\n}"
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"hello World\"\n  groupBy ((x, y) -> x)\n",
+      "out": "{\n  h: \"h\",\n  e: \"e\",\n  l: \"lll\",\n  o: \"oo\",\n  \" \": \" \",\n  W: \"W\",\n  r: \"r\",\n  d: \"d\"\n}"
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30+01:00|\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `Time` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Time `|10:20:30+01:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|-05:00|\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `TimeZone` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take TimeZone `|-05:00|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n0.000001\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `0.000001` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Number `0.000001` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ntrue\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `true` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Boolean `true` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n0\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `0` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Number `0` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy []\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy [null, 1, \"x\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy [[1], [2, 3]]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy [3, 1, 2]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy [{ a: 1 }, { a: 2, b: \"x\" }]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy [\"b\", \"a\", \"c\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"abc\" as Binary\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy |2024-02-29|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy |2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy |2024-03-10T02:30:00.5-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy 1.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy |PT1H30M|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy false\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy upper\n",
+      "err": {
+        "code": "LC017",
+        "message": "groupBy passes 3 | 1 | 2 to callback parameter 1, which expects String | Null"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy ((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `groupBy` must return `Key`, but returns `3 | 1 | 2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot group by Number `3`: a group key must be a String"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy 123456789012345678901234567890\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy 2\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"k\" as Key\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy |2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy |10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy -3\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy -2.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy -0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy null\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy { a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy {}\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy { a: { b: [1, null] }, c: null }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy |P1Y2M3D|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy to(1, 3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Key, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Array `[3, 1, 2]` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy /a(b)?/\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"a😀b\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"é\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"2024-02-29\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"-1.5\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"123\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"İı\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"Straße\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"  a b  \"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy \"hello World\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy |10:20:30+01:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy |-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy 0.000001\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy true\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy 0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy null\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\n[3, 1, 2]\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `groupBy` must return `Key`, but returns `3 | 1 | 2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot group by Number `3`: a group key must be a String"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy []\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy [null, 1, \"x\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy [[1], [2, 3]]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy [3, 1, 2]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy [{ a: 1 }, { a: 2, b: \"x\" }]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy [\"b\", \"a\", \"c\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"abc\" as Binary\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy |2024-02-29|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy |2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy |2024-03-10T02:30:00.5-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy 1.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy |PT1H30M|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy false\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy upper\n",
+      "out": "{\n  A: \"a\",\n  B: \"b\",\n  C: \"c\"\n}"
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy ((x) -> x)\n",
+      "out": "{\n  a: \"a\",\n  b: \"b\",\n  c: \"c\"\n}"
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy 123456789012345678901234567890\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy 2\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"k\" as Key\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy |2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy |10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy -3\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy -2.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy -0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy null\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy { a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy {}\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy { a: { b: [1, null] }, c: null }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy |P1Y2M3D|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy to(1, 3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Key, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy /a(b)?/\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"a😀b\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"é\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"2024-02-29\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"-1.5\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"123\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"İı\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"Straße\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"  a b  \"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy \"hello World\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy |10:20:30+01:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy |-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy 0.000001\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy true\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\"\n  groupBy 0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy []\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy [null, 1, \"x\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy [[1], [2, 3]]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy [3, 1, 2]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy [{ a: 1 }, { a: 2, b: \"x\" }]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy [\"b\", \"a\", \"c\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"abc\" as Binary\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy |2024-02-29|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy |2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy |2024-03-10T02:30:00.5-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy 1.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy |PT1H30M|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy false\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy upper\n",
+      "err": {
+        "code": "LC017",
+        "message": "groupBy passes 1 | \"x\" to callback parameter 1, which expects String | Null"
+      }
+    },
+    {
+      "id": "o2-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy ((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `groupBy` must return `Key`, but returns `1 | \"x\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot group by Number `1`: a group key must be a String"
+      }
+    },
+    {
+      "id": "o2-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy 123456789012345678901234567890\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy 2\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"k\" as Key\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy |2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy |10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy -3\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy -2.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy -0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy null\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy { a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy {}\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy { a: { b: [1, null] }, c: null }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy |P1Y2M3D|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy to(1, 3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Key, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Object `{a: 1, b: \"x\"}` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o2-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy /a(b)?/\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"a😀b\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"é\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"2024-02-29\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"-1.5\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"123\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"İı\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"Straße\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"  a b  \"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy \"hello World\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy |10:20:30+01:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy |-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy 0.000001\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy true\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o2-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: 1, b: \"x\" }\n  groupBy 0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n[]\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\n[null, 1, \"x\"]\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n[[1], [2, 3]]\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n[{ a: 1 }, { a: 2, b: \"x\" }]\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n[\"b\", \"a\", \"c\"]\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"abc\" as Binary\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29|\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30Z|\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-03-10T02:30:00.5-05:00|\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n1.5\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n|PT1H30M|\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nfalse\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nupper\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x) -> x\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\n(x, y) -> x\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\n123456789012345678901234567890\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n2\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"k\" as Key\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|2024-02-29T10:20:30|\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30|\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\n-3\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n-2.5\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n-0\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n{}\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\n{ a: { b: [1, null] }, c: null }\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n|P1Y2M3D|\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nto(1, 3)\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n/a(b)?/\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"a😀b\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"é\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"2024-02-29\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"-1.5\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"123\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"İı\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"Straße\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"  a b  \"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\n\"hello World\"\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n|10:20:30+01:00|\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n|-05:00|\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\n0.000001\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ntrue\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\n0\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy []\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy [null, 1, \"x\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy [[1], [2, 3]]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy [3, 1, 2]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy [{ a: 1 }, { a: 2, b: \"x\" }]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy [\"b\", \"a\", \"c\"]\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"abc\" as Binary\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy |2024-02-29|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy |2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy |2024-03-10T02:30:00.5-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy 1.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy |PT1H30M|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy false\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy upper\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy ((x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy 123456789012345678901234567890\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy 2\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"k\" as Key\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy |2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy |10:20:30|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy -3\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy -2.5\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy -0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy { a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy {}\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy { a: { b: [1, null] }, c: null }\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy |P1Y2M3D|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy to(1, 3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take null and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o3-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy /a(b)?/\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"a😀b\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"é\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"2024-02-29\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"-1.5\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"123\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"İı\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"Straße\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"  a b  \"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"hello World\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy |10:20:30+01:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy |-05:00|\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy 0.000001\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy true\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy 0\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nnull\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nns0\n  groupBy ((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`groupBy` cannot take `Namespace` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\n[3, 1, 2]\n  groupBy ns0\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Key, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Array `[3, 1, 2]` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\n\"abc\"\n  groupBy ns0\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (character: String, index: Number) -> Key, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\n{ a: 1, b: \"x\" }\n  groupBy ns0\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K) -> Key, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take Object `{a: 1, b: \"x\"}` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o3-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nns0\n  groupBy \"abc\"\n",
+      "err": {
+        "code": "LC024",
+        "message": "`groupBy` takes a function, not a constant value"
+      }
+    },
+    {
+      "id": "o3-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nnull\n  groupBy ns0\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: Nothing, index: Nothing) -> Any, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`groupBy` cannot take null and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

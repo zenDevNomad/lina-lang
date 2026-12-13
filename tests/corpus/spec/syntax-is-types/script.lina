@@ -1,0 +1,10 @@
+var x = "a"
+var f = (n) -> "s"
+---
+[
+  x is "a",
+  { id: 1 } is { id: Number },
+  f is (Number) -> String,
+  f is () -> String,
+  x is Number | String
+]

@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "contains",
+    "timeout"
+  ],
+  "notes": "the equality of `contains` checks the deadline as it walks values whose parts are shared",
+  "flags": [
+    "--timeout=20ms"
+  ]
+}

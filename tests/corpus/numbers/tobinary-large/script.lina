@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{ pow40: Numbers.toBinary(1099511627776), longMax: Numbers.toBinary(9223372036854775807) }

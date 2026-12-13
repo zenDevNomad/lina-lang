@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+---
+{
+  seconds: |2024-01-01T10:00:00Z| as Number,
+  millis: |2024-01-01T10:00:00Z| as Number { unit: "milliseconds" },
+  fromSeconds: 1704103200 as DateTime,
+  fromMillis: 1704103200000 as DateTime { unit: "milliseconds" },
+  duration: |PT90M| as Number
+}

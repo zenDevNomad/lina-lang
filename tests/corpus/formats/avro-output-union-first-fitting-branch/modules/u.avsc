@@ -1,0 +1,1 @@
+[{"type": "map", "values": "int"}, {"type": "record", "name": "S", "fields": [{"name": "a", "type": "string"}]}]

@@ -1,0 +1,48 @@
+{
+  "account": "DE44500105175407324931",
+  "currency": "EUR",
+  "period": {
+    "from": "2026-09-02",
+    "to": "2026-09-30"
+  },
+  "transactions": [
+    {
+      "seq": 1,
+      "bookingDate": "2026-09-02",
+      "counterparty": "Stadtwerke Lindenau; Abt. Energie",
+      "reference": "Abschlag September",
+      "amount": -86.4,
+      "direction": "DEBIT"
+    },
+    {
+      "seq": 2,
+      "bookingDate": "2026-09-03",
+      "counterparty": "Kanzlei Brandt & Voss",
+      "reference": "Honorar Rg. 2026-118",
+      "amount": 1250,
+      "direction": "CREDIT"
+    },
+    {
+      "seq": 3,
+      "bookingDate": "2026-09-05",
+      "counterparty": "Bäckerei Hollmann",
+      "reference": null,
+      "amount": -12.75,
+      "direction": "DEBIT"
+    },
+    {
+      "seq": 4,
+      "bookingDate": "2026-09-30",
+      "counterparty": "Nordlicht Versicherung AG",
+      "reference": "Beitrag Q4",
+      "amount": -311.2,
+      "direction": "DEBIT"
+    }
+  ],
+  "totals": {
+    "count": 4,
+    "credits": 1250,
+    "debits": -410.35,
+    "net": 839.65
+  }
+}

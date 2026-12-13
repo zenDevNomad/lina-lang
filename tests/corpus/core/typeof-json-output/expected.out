@@ -1,0 +1,6 @@
+{
+  "s": "String",
+  "n": "Number",
+  "arr": "Array",
+  "nul": "Null"
+}

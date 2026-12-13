@@ -1,0 +1,6 @@
+%lina 0.1
+output application/xml
+---
+{
+  picked: payload.catalog.*product[? $.@stock as Number > 0] reduce ((p, acc = {}) -> acc ++ { product: p })
+}

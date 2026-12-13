@@ -1,0 +1,9 @@
+type Text = String
+---
+[
+  typeOf(1) as String,
+  "kind:$(typeOf(1))",
+  typeOf(1) == Number,
+  Number,
+  Text
+]

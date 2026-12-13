@@ -1,0 +1,8 @@
+ns a urn:a
+var x = { a#k: 1 }
+---
+[
+  x.#k,
+  x.*a#k[0],
+  (x pluck $$)[0].#
+]

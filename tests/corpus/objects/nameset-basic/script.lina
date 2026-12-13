@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.nameSet({
+  firstName: "Ines",
+  lastName: "Moreau",
+  dept: "HR"
+})

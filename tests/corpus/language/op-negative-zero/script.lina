@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  negZero: -0,
+  negZeroDec: -0.0,
+  prod: 0 * -1,
+  eq: -0 == 0
+}

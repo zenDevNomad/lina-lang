@@ -1,0 +1,8 @@
+{
+  "month": "2026-09 (first 5 days)",
+  "plants": [
+    {"name": "Windpark Hoher Kamm", "tech": "wind", "capacityMW": 42, "daily": [310.2, 488.9, 120.4, 655.0, 402.7]},
+    {"name": "Solarfeld Talaue", "tech": "solar", "capacityMW": 18, "daily": [96.1, 101.3, 88.0, 54.6, 99.9]},
+    {"name": "Windpark Nordmole", "tech": "wind", "capacityMW": 30, "daily": [205.5, 330.0, 95.25, 512.8, 290.1]}
+  ]
+}

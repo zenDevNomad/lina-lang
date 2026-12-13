@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "var",
+    "types",
+    "object",
+    "array",
+    "error"
+  ],
+  "notes": "The error names the path of the field that cannot fit."
+}

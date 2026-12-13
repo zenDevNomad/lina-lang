@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "find",
+    "overload"
+  ],
+  "notes": "string matches are non-overlapping."
+}

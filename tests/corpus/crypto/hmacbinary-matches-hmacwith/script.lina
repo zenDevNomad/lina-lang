@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+lower(toHex(Crypto.HMACBinary("k" as Binary, "m" as Binary, "HmacSHA512"))) == Crypto.HMACWith("k" as Binary, "m" as Binary, "HmacSHA512")

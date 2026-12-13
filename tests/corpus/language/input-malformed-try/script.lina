@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+var attempt = try(() -> vars.a)
+---
+{
+  success: attempt.success,
+  kind: attempt.error.kind,
+  mediaType: vars.^mediaType
+}

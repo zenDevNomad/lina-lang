@@ -1,0 +1,18 @@
+%lina 0.1
+output application/json
+var needle = "an"
+var isLong = (word) -> sizeOf(word) > 4
+---
+{
+  digits: payload.code scan /\d+/,
+  valid: payload.code matches /[A-Z]+-\d+/,
+  dashed: payload.code replace /-/ with "/",
+  slashes: "a/b/c" splitBy /\//,
+  groups: payload.code match /([A-Z]+)-(\d+)/,
+  ratio: payload.total / payload.count / 2,
+  exponents: [1e3, 2.5E-1, payload.total * 1e-2],
+  indexes: "banana bread" find "an",
+  indexesOfVar: "banana bread" find needle,
+  firstLong: payload.words find isLong,
+  firstShort: payload.words find (word) -> sizeOf(word) < 4
+}

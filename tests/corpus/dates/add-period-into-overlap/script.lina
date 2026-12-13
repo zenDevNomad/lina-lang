@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+var t = |2025-11-03T07:15:00Z| >> "America/Chicago"
+var built = |2025-11-02T01:15:00| ++ "America/Chicago" as TimeZone
+---
+{
+  start: t,
+  dayBack: t - |P1D|,
+  built: built,
+  sameAsBuilt: t - |P1D| == built,
+  later: |2025-11-02T07:15:00Z| >> "America/Chicago" + |P0D|
+}

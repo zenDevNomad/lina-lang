@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.outerJoin([{ id: "1" }, { id: "2" }], [
+  { id: "3" },
+  { id: "1" },
+  { id: "3" },
+  { id: "4" }
+], (l) -> l.id, (r) -> r.id)

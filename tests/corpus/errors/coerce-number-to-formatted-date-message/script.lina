@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+42 as Date { format: "yyyy/MM/dd" }

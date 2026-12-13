@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.unions",
+  "claim": "a number literal too large to represent is `LC004` there as in an expression."
+}

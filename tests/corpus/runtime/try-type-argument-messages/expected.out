@@ -1,0 +1,4 @@
+[
+  "`literalValueOf` cannot take String `\"a\"`",
+  "`isObjectType` cannot take Number `1`"
+]

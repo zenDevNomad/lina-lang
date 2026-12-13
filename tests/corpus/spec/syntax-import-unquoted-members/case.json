@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "`import camelize, capitalize as cap from lina::core::Strings` (or with braces) imports those members, so a bare name after `import` is a member, not an alias; `import lina::core::Strings` binds the module to its last segment, `Strings`; `import lina::core::Strings as S` binds it to `S`."
+}

@@ -1,0 +1,2 @@
+LR007
+unknown data format `yml`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`

@@ -1,0 +1,14 @@
+{
+  "value": 8,
+  "logs": [
+    {
+      "level": "INFO",
+      "message": "picked - 5"
+    },
+    {
+      "level": "INFO",
+      "message": "3"
+    }
+  ],
+  "hasTimestamp": true
+}

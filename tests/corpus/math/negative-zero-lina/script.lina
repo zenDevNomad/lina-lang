@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  literal: -0.0,
+  product: 0 * -1,
+  decimalProduct: 0.0 * -1.0,
+  asString: (-0.0) as String
+}

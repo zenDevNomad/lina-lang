@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "regex",
+    "matches",
+    "edge"
+  ],
+  "notes": "in verbose mode \\s, \\S, \\h, \\p{Space} and \\Q...\\E keep the space they stand for; the space in their translation was dropped as pattern whitespace."
+}

@@ -1,0 +1,28 @@
+%lina 0.1
+output application/json
+import { substring } from "lina::core::Strings"
+var lines = payload splitBy "\n"
+  filter !isBlank($)
+var col = (l: String, from_: Number, len: Number) -> trim(substring(l, from_, from_ + len))
+var header = lines[(0)]
+var details = lines
+  filter ($ startsWith "D")
+var trailer = lines[(-1)]
+---
+{
+  sender: col(header, 1, 10),
+  fileDate: col(header, 11, 8) as Date { format: "yyyyMMdd" },
+  pickups: details
+    map ((d) -> {
+      reference: col(d, 1, 12),
+      postcode: trim(d[13 to 17]),
+      parcels: col(d, 18, 3) as Number,
+      weightKg: col(d, 21, 7) as Number / 1000,
+      service: if (isEmpty(col(d, 28, 4)))
+        "STD"
+      else
+        col(d, 28, 4)
+    }),
+  trailerCount: col(trailer, 1, 6) as Number,
+  countMatches: col(trailer, 1, 6) as Number == sizeOf(details)
+}

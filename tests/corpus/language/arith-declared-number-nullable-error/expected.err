@@ -1,0 +1,2 @@
+LC017
+`-` cannot be applied to `Number | Null` and `1`: it fails for `Null` and `1`

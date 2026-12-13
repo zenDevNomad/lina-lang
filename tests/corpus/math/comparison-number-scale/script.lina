@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  intVsDecimal: 1 == 1.0,
+  trailing: 2.50 == 2.5,
+  sci: 1e3 == 1000,
+  lt: 0.1 + 0.2 < 0.30000000000000001,
+  max: max([1.5, 1.50, 1e0])
+}

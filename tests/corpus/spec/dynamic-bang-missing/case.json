@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.bang",
+  "claim": "`payload.missing!` fails with `LR005` (kind `MissingValue`, \"the required selection is missing\") instead of giving `null`"
+}

@@ -1,0 +1,47 @@
+{
+  "byPriority": {
+    "critical": {
+      "open": 1,
+      "closed": 1,
+      "effortHours": 15
+    },
+    "normal": {
+      "open": 1,
+      "closed": 1,
+      "effortHours": 6.5
+    },
+    "low": {
+      "open": 1,
+      "closed": 0,
+      "effortHours": 1
+    }
+  },
+  "byStatus": {
+    "OPEN": [
+      "NET-4410",
+      "NET-4415"
+    ],
+    "CLOSED": [
+      "NET-4398",
+      "NET-4391"
+    ],
+    "IN_PROGRESS": [
+      "NET-4402"
+    ]
+  },
+  "oldestOpen": "NET-4402",
+  "assignees": {
+    "r.mendes": {
+      "tickets": 2,
+      "openEffort": 6
+    },
+    "k.ito": {
+      "tickets": 2,
+      "openEffort": 1
+    },
+    "unassigned": {
+      "tickets": 1,
+      "openEffort": 4
+    }
+  }
+}

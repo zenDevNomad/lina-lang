@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<patients>
+  <patient>
+    <id>P-1</id>
+    <ward>ICU</ward>
+  </patient>
+  <patient>
+    <id>P-2</id>
+    <ward>Cardio</ward>
+  </patient>
+</patients>

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.types",
+  "claim": "`a.b.c` is a type of an imported module when `a` is an import alias (`util.Customer`), else a type selector: `User.address.city` is the type of field `city` of field `address` of `User`. After an alias, the name after the type selects too: `util.Customer.id`."
+}

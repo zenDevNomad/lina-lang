@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "A value that already has type `T` is returned unchanged. For a union target, the first member type that the value already has wins, then the first one it coerces to: `\"12\" as Number | String` stays `\"12\"`."
+}

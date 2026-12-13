@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "Negative numbers are not patterns."
+}

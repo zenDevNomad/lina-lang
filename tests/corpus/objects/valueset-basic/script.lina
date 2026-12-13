@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.valueSet({
+  plan: "5G Max",
+  dataGb: 100,
+  roaming: true,
+  extras: ["tv"],
+  contact: { tel: "0800" },
+  cancelled: null
+})

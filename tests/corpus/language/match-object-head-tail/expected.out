@@ -1,0 +1,8 @@
+{
+  "firstKey": "sku",
+  "firstValue": "A1",
+  "rest": {
+    "qty": 3,
+    "price": 9.5
+  }
+}

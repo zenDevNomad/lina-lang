@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "xml",
+    "edge"
+  ],
+  "notes": "A document with any 1.x version is read as XML 1.0."
+}

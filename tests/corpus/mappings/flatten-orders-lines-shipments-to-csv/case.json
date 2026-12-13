@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "mapping",
+    "flatten",
+    "csv",
+    "flatMap",
+    "filter",
+    "joinBy",
+    "default",
+    "nested-json"
+  ],
+  "notes": "one CSV row per order line, with the shipments that carry the line joined into one column."
+}

@@ -1,0 +1,1 @@
+error[LR007]: cannot read the input `payload` as flat file: the record has the unknown tag `XYZ` (line 2, column 1)

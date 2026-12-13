@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  csv: payload.^mediaType,
+  json: vars.^mediaType,
+  enc: payload.^encoding
+}

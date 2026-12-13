@@ -1,0 +1,4 @@
+target/
+*.node
+*.node.tmp
+node_modules/

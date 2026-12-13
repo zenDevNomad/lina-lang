@@ -1,0 +1,15 @@
+{
+  "matches": false,
+  "diffs": [
+    {
+      "expected": "an entry of type Number",
+      "actual": "the entry `b` in its place, and `a` at another position (with `unordered: true` the order does not count)",
+      "path": "(root).a"
+    },
+    {
+      "expected": "an entry of type Number",
+      "actual": "the entry `a` in its place, and `b` at another position (with `unordered: true` the order does not count)",
+      "path": "(root).b"
+    }
+  ]
+}

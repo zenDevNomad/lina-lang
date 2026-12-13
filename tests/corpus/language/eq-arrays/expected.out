@@ -1,0 +1,8 @@
+{
+  "same": true,
+  "swapped": false,
+  "nested": true,
+  "empty": true,
+  "intDec": true,
+  "rangeArr": false
+}

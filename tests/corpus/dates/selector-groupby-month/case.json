@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selector",
+    "groupBy"
+  ],
+  "notes": "Grouping readings by month number taken from a DateTime."
+}

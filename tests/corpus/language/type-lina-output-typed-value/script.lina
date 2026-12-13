@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  n: "42" as Number,
+  s: 42 as String,
+  b: "true" as Boolean
+}

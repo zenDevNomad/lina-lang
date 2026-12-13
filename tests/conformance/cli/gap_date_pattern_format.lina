@@ -1,0 +1,2 @@
+---
+formatDate(toDate("2020-03-05"), "dd.MM.yyyy")

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toMilliseconds",
+    "edge"
+  ],
+  "notes": "Fractions of a millisecond round toward the past, also before 1970."
+}

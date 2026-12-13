@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "The end of the input inside a quoted field is an error (\"the quoted field that starts on line 3 is not closed: the input ends inside it\")."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.writer",
+  "claim": "With `quoteValues=true` every value, empty and null included, is quoted."
+}

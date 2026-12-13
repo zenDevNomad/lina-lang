@@ -1,0 +1,10 @@
+%lina 0.1
+output application/xml inlineCloseOn="empty"
+---
+{
+  r: {
+    s: "",
+    o: {},
+    n: null
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.urlencoded.writer",
+  "claim": "objects and nested arrays are errors"
+}

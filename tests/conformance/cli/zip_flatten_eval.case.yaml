@@ -1,0 +1,10 @@
+command: eval
+module: zip_flatten_eval.lina
+payload:
+  file: zip_flatten_eval.payload.json
+expect:
+  json: zip_flatten_eval.expected.json
+tags:
+- collections
+covers:
+- collections

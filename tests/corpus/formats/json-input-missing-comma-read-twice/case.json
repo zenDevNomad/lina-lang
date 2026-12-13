@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "input",
+    "error"
+  ],
+  "notes": "An input read more than once is parsed strictly: a missing comma fails."
+}

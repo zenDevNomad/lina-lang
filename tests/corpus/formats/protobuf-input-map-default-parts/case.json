@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "protobuf",
+    "map"
+  ],
+  "notes": "A map entry without its key or value on the wire takes that field's default: 0 and false for the keys, an empty string and 0 for the values."
+}

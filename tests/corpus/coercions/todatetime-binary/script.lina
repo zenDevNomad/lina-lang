@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+import Binaries from "lina::core::Binaries"
+---
+[Coercions.toDateTime(Binaries.fromBase64("AAEC/w==")), Coercions.toDateTime(0 as Binary)]

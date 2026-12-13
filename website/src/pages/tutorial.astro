@@ -1,0 +1,170 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+import Tool from "../components/Tool.astro";
+import { lessons, chapters } from "../lessons/index.mjs";
+import { withBase } from "../site.mjs";
+import "../styles/editor.css";
+import "../styles/tour.css";
+
+const first = lessons[0];
+---
+<Site app current="Tutorial" title="Interactive tutorial"
+  description={`Learn Lina with Pip in ${lessons.length} hands-on lessons. Edit code, transform real inputs and check your solutions in the browser.`}>
+  <div class="tour-bar">
+    <nav class="tour-width" aria-label="Lessons">
+      <button class="action" id="contents" aria-haspopup="dialog">
+        <Icon name="list-bullets" weight="bold"/> All lessons <Icon name="caret-down" size={14} weight="bold"/>
+      </button>
+      <div class="advancement">
+        <div class="stages" aria-hidden="true">
+          {chapters.map(({lessons}) => <div>{lessons.map(({id}) => <span data-stage={id}></span>)}</div>)}
+        </div>
+        <span id="completed">0 of {lessons.length} complete</span>
+      </div>
+      <div class="page-turn">
+        <button id="prev" class="inline-link" aria-label="Previous lesson" disabled>
+          <Icon name="arrow-left" weight="bold" size={18}/><span>Previous</span>
+        </button>
+        <button id="next" class="inline-link" aria-label="Next lesson">
+          <span>Next</span> <Icon name="arrow-right" weight="bold" size={18}/>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="tour-width course">
+    <article aria-labelledby="lesson-title">
+      <div class="lesson-heading">
+        <div>
+          <div class="eyebrow"><span id="step">01</span> <span id="chapter">{first.chapter}</span></div>
+          <h1 id="lesson-title" tabindex="-1">{first.title}</h1>
+        </div>
+        <div class="pilot">
+          <img width="520" height="520" src={withBase("/film/fox-520.webp")} alt="Pip the fox in flying goggles"/>
+        </div>
+      </div>
+      <p id="intro">{first.intro}</p>
+      <p id="concept">{first.concept}</p>
+      <section class="task">
+        <h2><Icon name="pencil-simple-line" weight="bold" size={21}/> Your turn</h2>
+        <p id="assignment"></p>
+        <button class="inline-link" id="hint" aria-controls="hint-text" aria-expanded="false">
+          <Icon name="lightbulb" size={19}/><span>Get a hint</span>
+        </button>
+        <p id="hint-text" hidden></p>
+      </section>
+      <div class="course-links">
+        <a class="inline-link" id="guide" href={withBase(first.guide)} target="_blank" rel="noopener">
+          <Icon name="book-open-text" size={18}/> Read the guide <Icon name="arrow-up-right" size={14} weight="bold"/>
+        </a>
+        <a class="inline-link" id="experiment" href={withBase("/playground/")} target="_blank" rel="noopener">
+          <Icon name="code" size={19}/> Open in playground <Icon name="arrow-up-right" size={14} weight="bold"/>
+        </a>
+      </div>
+    </article>
+
+    <section class="practice" aria-label="Exercise">
+      <div class="pad">
+        <div class="pad-header">
+          <div id="sources" class="pad-tabs" role="group" aria-label="Script and inputs"></div>
+          <Tool id="restart" icon="arrow-counter-clockwise" label="Reset this script"/>
+        </div>
+        <div class="editing">
+          <div class="editor" id="program"></div>
+          <div id="fixture" hidden>
+            <div class="immutable"><Icon name="lock-simple" size={15}/><span id="fixture-name"></span>
+              <button id="edit-script" class="inline-link">Back to script <Icon name="arrow-up-left" size={15}/></button>
+            </div>
+            <div class="editor" id="data-view"></div>
+          </div>
+        </div>
+        <div class="pad-header">
+          <div class="pad-tabs" role="group" aria-label="Compare results">
+            <button type="button" aria-pressed="true" id="result-tab">Result</button>
+            <button type="button" aria-pressed="false" id="goal-tab">Goal</button>
+          </div>
+          <div class="live" id="live"><i></i><span>Starting…</span></div>
+          <Tool id="repeat" icon="play" label="Run now"/>
+        </div>
+        <div id="result-panel" tabindex="0" role="region" aria-label="Program output">
+          <pre id="result"></pre>
+          <pre id="log" hidden></pre>
+        </div>
+        <div class="pad-footer">
+          <button class="inline-link" id="answer" aria-haspopup="dialog"><Icon name="eye" size={19}/> Solution</button>
+          <button class="action primary" id="check">
+            <Icon name="check-circle" size={19} weight="bold"/> Check answer
+          </button>
+        </div>
+      </div>
+
+      <section id="response" hidden aria-labelledby="verdict">
+        <h2 id="verdict" tabindex="-1" aria-live="polite"></h2>
+        <p id="explanation"></p>
+        <details id="retry" hidden>
+          <summary>Inspect this check</summary>
+          <h3>Inputs</h3><pre id="other-case"></pre>
+          <h3>Expected</h3><pre id="other-goal"></pre>
+          <h3>Your result</h3><pre id="other-result"></pre>
+        </details>
+        <button id="continue" class="action primary"><span>Next lesson</span><Icon name="arrow-right" size={17} weight="bold"/></button>
+      </section>
+      <noscript>Turn on JavaScript to run Lina in your browser. For an offline introduction, see the <a href={withBase("/getting-started/quickstart/")}>CLI quickstart</a>.</noscript>
+    </section>
+  </div>
+
+  <dialog id="directory" aria-labelledby="directory-title">
+    <div class="dialog-top">
+      <h2 id="directory-title">All lessons</h2>
+      <Tool id="close-directory" icon="x" label="Close lessons"/>
+    </div>
+    <div class="directory-grid">
+      {chapters.map(({title, icon, lessons}, unit) => (
+        <section>
+          <h3><Icon name={icon} weight="duotone" size={22}/> {unit+1}. {title}</h3>
+          <ol>
+            {lessons.map(({id,title}) => (
+              <li><a href={`#${id}`} data-lesson={id}><span>{title}</span>
+                <span class="done-icon" hidden><Icon name="check-circle" weight="fill" size={19}/><span class="sr-only">Complete</span></span>
+              </a></li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      <section class="next-steps">
+        <h3><Icon name="map-trifold" weight="duotone" size={22}/> Keep exploring</h3>
+        <p>Look up a recipe or take your script to the playground and try it with your own data.</p>
+        <a class="inline-link" href={withBase("/cookbook/")}>Cookbook <Icon name="arrow-right" size={16}/></a>
+        <a class="inline-link" href={withBase("/playground/")}>Playground <Icon name="arrow-right" size={16}/></a>
+      </section>
+    </div>
+    <footer><span id="memory">Your progress and edits stay in this browser.</span>
+      <button id="clear" class="inline-link">Reset progress</button>
+    </footer>
+  </dialog>
+  <dialog id="solution" class="small-modal" aria-labelledby="solution-title">
+    <div class="dialog-top">
+      <h2 id="solution-title">One solution</h2>
+      <Tool id="close-answer" icon="x" label="Close solution"/>
+    </div>
+    <pre id="answer-code" tabindex="0"></pre>
+    <p id="reason"></p>
+    <div class="modal-actions">
+      <button id="back" class="action">Keep editing</button>
+      <button id="apply" class="action primary">Try this solution</button>
+    </div>
+  </dialog>
+  <dialog id="erase" class="small-modal" aria-labelledby="erase-title">
+    <h2 id="erase-title">Reset all lessons?</h2>
+    <p>This clears your tutorial progress and edited scripts in this browser. Your saved playground projects stay where they are.</p>
+    <div class="modal-actions">
+      <button id="cancel" class="action" autofocus>Cancel</button>
+      <button id="confirm" class="action primary">Reset tutorial</button>
+    </div>
+  </dialog>
+</Site>
+
+<script>
+  import "../client/tour";
+</script>

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+Crypto.HMACWith(null, "m")

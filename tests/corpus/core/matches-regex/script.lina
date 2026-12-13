@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  full: "AB-1234" matches /[A-Z]{2}-\d{4}/,
+  partial: "xAB-1234" matches /[A-Z]{2}-\d{4}/,
+  empty: "" matches /.*/,
+  ci: "hello" matches /(?i)HELLO/
+}

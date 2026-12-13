@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "json",
+    "read",
+    "number",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "a number of more than 100,000 digits is refused before it is parsed, so reading stays linear."
+}

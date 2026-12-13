@@ -1,0 +1,3 @@
+input payload: Array<{ meta: { priority: Number } }>
+---
+payload orderBy ((item: { meta: { priority: Number } }) -> item.meta)

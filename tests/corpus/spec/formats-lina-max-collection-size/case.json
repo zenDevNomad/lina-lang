@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.lina.writer",
+  "claim": "With `maxCollectionSize`, a cut range is written as the array of its first items."
+}

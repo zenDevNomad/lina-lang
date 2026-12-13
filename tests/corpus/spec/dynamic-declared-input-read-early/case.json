@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "An input with a declared type (`input payload: Order`) is parsed when the run starts, so that it is checked against the type before the script runs (`LI006`"
+}

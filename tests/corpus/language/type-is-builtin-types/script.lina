@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+{
+  int: 3 is Number,
+  str: "3" is Number,
+  key: "k" as Key is Key,
+  keyStr: "k" as Key is String,
+  regex: /x/ is Regex,
+  range: to(1, 3) is Range,
+  rangeArr: to(1, 3) is Array,
+  bin: "x" as Binary is Binary
+}

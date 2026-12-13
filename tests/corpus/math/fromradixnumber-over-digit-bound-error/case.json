@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "fromRadixNumber",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "400,000 binary digits make over 100,000 decimal digits."
+}

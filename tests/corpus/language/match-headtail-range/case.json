@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "range",
+    "array"
+  ],
+  "notes": "The first item and the remaining range bind separately."
+}

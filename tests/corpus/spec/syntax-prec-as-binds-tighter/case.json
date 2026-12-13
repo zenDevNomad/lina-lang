@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.prec",
+  "claim": "12 | `as Type` | `-x as Number` is `-(x as Number)`; `!x as Boolean` is `!(x as Boolean)`"
+}

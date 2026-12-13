@@ -1,0 +1,10 @@
+command: eval
+module: pad_eval.lina
+payload:
+  file: pad_eval.payload.json
+expect:
+  json: pad_eval.expected.json
+tags:
+- strings
+covers:
+- strings

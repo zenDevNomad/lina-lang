@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "Neither can be caught by `try`, `orElse` or `default`",
+  "flags": [
+    "--max-depth=50"
+  ]
+}

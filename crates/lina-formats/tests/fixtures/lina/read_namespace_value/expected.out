@@ -1,0 +1,6 @@
+{
+  n: {
+    uri: "urn:a",
+    prefix: "a"
+  } as Namespace
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

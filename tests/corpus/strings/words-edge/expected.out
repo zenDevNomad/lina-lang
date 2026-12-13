@@ -1,0 +1,17 @@
+{
+  "empty": [],
+  "blank": [],
+  "padded": [
+    "lead",
+    "and",
+    "trail"
+  ],
+  "unicode": [
+    "Grüße",
+    "aus",
+    "Köln"
+  ],
+  "nbsp": [
+    "a b"
+  ]
+}

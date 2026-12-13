@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "asExpressionString", "edge"
+  ],
+  "notes": "keys that are no identifiers are quoted, so each path reads back as a selector"
+}

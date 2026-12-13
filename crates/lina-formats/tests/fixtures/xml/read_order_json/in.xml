@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<order id="A-1" status='open'>
+  <!-- the customer -->
+  <customer>
+    <name>Ada Lovelace</name>
+    <email>ada@example.com</email>
+  </customer>
+  <line sku="x"><qty>2</qty><price>1.50</price></line>
+  <line sku="y"><qty>1</qty><price>9</price></line>
+  <note/>
+  <paid>true</paid>
+</order>

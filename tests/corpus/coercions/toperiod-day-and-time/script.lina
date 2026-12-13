@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{ dayTime: Coercions.toPeriod("P1DT12H"), asJson: Coercions.toPeriod("P1DT12H") as String }

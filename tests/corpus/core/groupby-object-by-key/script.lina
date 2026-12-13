@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  k1: 10,
+  k2: 20,
+  x1: 30
+}
+  groupBy ((v, k) -> (k as String)[(0)])

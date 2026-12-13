@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+{
+  mapped: mapValues(null, (value, key, index) -> value),
+  remapped: mapObject(null, (value, key, index) -> { key: key, value: value }),
+  filtered: filterObject(null, (value, key) -> true),
+  plucked: pluck(null, (value, key) -> value),
+  picked: pick(null, ["region"]),
+  omitted: omit(null, ["secret"]),
+  infixRemapped: null mapObject ((value, key, index) -> { key: key, value: value }),
+  infixFiltered: null filterObject ((value, key) -> true)
+}

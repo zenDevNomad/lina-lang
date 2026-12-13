@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+[
+  5,
+  12,
+  8,
+  21,
+  3
+]
+  filter $ > 7

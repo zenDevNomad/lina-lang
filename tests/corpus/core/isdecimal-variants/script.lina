@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  dec: isDecimal(4.5),
+  int: isDecimal(42),
+  wholeDec: isDecimal(4.0),
+  neg: isDecimal(-0.001),
+  exp: isDecimal(1e3)
+}

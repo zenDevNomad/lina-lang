@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+read("{\"amount\": 10.50, \"count\": 3, \"when\": \"2026-10-19\"}", "application/json")

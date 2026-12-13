@@ -1,0 +1,23 @@
+t1: true
+t2: True
+t3: TRUE
+t4: tRUE
+f1: false
+f2: False
+f3: FALSE
+yes: yes
+no: no
+on: on
+off: off
+y: y
+n: n
+n1: null
+n2: Null
+n3: NULL
+n4: nULL
+n5: ~
+n6:
+n7: ''
+n8: ""
+nan_lower_neg: -.nan
+nan_plus: +.nan

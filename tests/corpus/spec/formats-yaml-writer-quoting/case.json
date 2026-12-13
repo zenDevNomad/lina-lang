@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.writer",
+  "claim": "A single-line string is double-quoted when it … is empty, or reads as null, a boolean or a number in plain form … is `<<` … starts with an indicator … starts or ends with a space, or holds a tab"
+}

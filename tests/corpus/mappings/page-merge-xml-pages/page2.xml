@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<InvoiceList page="2" lastPage="true">
+  <Invoice no="INV-2026-0103">
+    <Customer>Moorland Farms</Customer>
+    <Amount currency="EUR">99.90</Amount>
+    <Status>OVERDUE</Status>
+  </Invoice>
+</InvoiceList>

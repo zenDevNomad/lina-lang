@@ -1,0 +1,8 @@
+var raw = "a,b"
+---
+{
+  input: raw splitBy /,/,
+  output: |2024-01-01|,
+  ns: raw splitBy /,/,
+  schema: { format: "date", default: |2024-01-02| }
+}

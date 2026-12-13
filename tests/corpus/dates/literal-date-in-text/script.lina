@@ -1,0 +1,4 @@
+%lina 0.1
+output text/plain
+---
+"Departure " ++ |2024-08-15T06:40:00+02:00| as String ++ " / gate closes " ++ |06:20:00| as String

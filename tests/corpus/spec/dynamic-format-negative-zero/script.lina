@@ -1,0 +1,6 @@
+[
+  (-0.001) as String { format: "0.00" },
+  (-0.001) as String { format: "0.00;(0.00)" },
+  (-1) as String { format: "0.00;(0.00)" },
+  0.125 as String { format: "0.00" }
+]

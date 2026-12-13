@@ -1,0 +1,6 @@
+%lina 0.1
+output application/xml
+---
+{
+  parcel @(id: payload.id, fragile: payload.fragile): { dest @(country: payload.country): payload.city }
+}

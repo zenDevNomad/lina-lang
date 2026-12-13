@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "numbers",
+    "format"
+  ],
+  "notes": "A number with a format that is not a time unit goes through its text."
+}

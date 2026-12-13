@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "dollar",
+    "reduce"
+  ],
+  "notes": "in reduce, $ is the current item and $$ is the accumulator."
+}

@@ -1,0 +1,31 @@
+{
+  "batchId": "BATCH-20261012-07",
+  "insurer": "ALDERWOOD MUTUAL",
+  "details": [
+    {
+      "policy": "POL-000981",
+      "insured": "Hanne Kristiansen",
+      "premium": 124.5,
+      "effective": "20261101"
+    },
+    {
+      "policy": "POL-001207",
+      "insured": "Oskar Lindqvist",
+      "premium": 98.75,
+      "effective": "20261115"
+    }
+  ],
+  "control": {
+    "expectedRecords": 2,
+    "actualRecords": 2,
+    "expectedPremium": 223.25,
+    "actualPremium": 223.25,
+    "balanced": true
+  },
+  "recordCounts": {
+    "header": 1,
+    "detail": 2,
+    "unknown": 1,
+    "trailer": 1
+  }
+}

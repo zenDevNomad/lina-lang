@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "A union argument is accepted when each member fits some overload."
+}

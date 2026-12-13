@@ -1,0 +1,10 @@
+%lina 0.1
+output application/xml
+input payload application/csv separator=";"
+---
+{
+  patients: {
+    (payload
+      map { patient: { id: $.id, ward: $.ward } })
+  }
+}

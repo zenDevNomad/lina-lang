@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+var refund = false
+---
+{ payment @(id: "PAY-1", (refund: "yes") if refund, (method: "card") if true): 42 }

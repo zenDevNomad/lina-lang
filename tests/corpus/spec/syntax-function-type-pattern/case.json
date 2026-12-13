@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "A function type such as `(Number) -> String` is a type pattern; it compares the number of parameters, not their types. Object and literal types are patterns only through a guard: `o if o is { id: Number } -> …`."
+}

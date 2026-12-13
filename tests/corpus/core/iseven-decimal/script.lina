@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  even: isEven(4.0),
+  half: isEven(2.5),
+  oddHalf: isOdd(2.5)
+}

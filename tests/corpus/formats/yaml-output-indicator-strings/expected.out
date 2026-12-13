@@ -1,0 +1,17 @@
+ask: "?"
+colon: ":"
+dash: "- item"
+start: "---"
+end: "..."
+marker: "--- title"
+comment: "total #3"
+label: "unit:"
+"?": "-"
+"--- x": "::"
+plain:
+  - ?x
+  - :x
+  - -x
+  - a:b
+  - a#b
+  - ----

@@ -1,0 +1,22 @@
+%lina 0.1
+output application/json
+// Lambdas bound to one name form an overload set: the first definition
+// that takes the arguments wins, by their number and types.
+var describe = (value: String) -> "text " ++ value
+var describe = (value: Number, unit) -> `${value} ${unit}`
+var describe = (value) -> "something"
+@TailRec
+var sum = (n, acc = 0) -> if (n == 0) acc else sum(n - 1, acc + n)
+---
+{
+  text: describe(payload.name),
+  measure: describe(payload.size, "cm"),
+  other: describe(true),
+  total: sum(payload.count),
+  local: do {
+    var kind = (x: Array) -> "array"
+    var kind = (x: Object) -> "object"
+    ---
+    [kind([]), kind({})]
+  }
+}

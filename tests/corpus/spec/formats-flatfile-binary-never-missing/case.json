@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.flatfile.reader",
+  "claim": "A `Binary` or `Bytes` field is never missing, since every byte pattern is a value (all NUL is the number 0)"
+}

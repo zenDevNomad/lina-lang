@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  zeta: 1,
+  alpha: 2,
+  mid: 3,
+  Alpha: 4,
+  "10": 5,
+  "2": 6
+}

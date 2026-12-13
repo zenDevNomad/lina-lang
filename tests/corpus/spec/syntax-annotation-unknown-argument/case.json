@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "An argument named after no parameter is `LC002` \"`@Unit` has no argument `x`; its arguments are `name` and `scale`\", which lists the parameters."
+}

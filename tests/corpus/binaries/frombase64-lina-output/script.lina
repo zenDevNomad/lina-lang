@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Binaries from "lina::core::Binaries"
+---
+{ bin: Binaries.fromBase64("QmVybGlu"), empty: Binaries.fromBase64("") }

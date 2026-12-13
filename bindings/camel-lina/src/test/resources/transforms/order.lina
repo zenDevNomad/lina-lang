@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  orderId: payload.id,
+  total: sum(payload.items map ((i) -> i.price * i.quantity)),
+  channel: headers.channel default "unknown",
+  customer: properties.customer default null
+}

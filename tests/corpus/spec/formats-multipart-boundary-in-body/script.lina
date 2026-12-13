@@ -1,0 +1,3 @@
+output multipart/form-data boundary="B"
+---
+{ parts: { t: { headers: { "Content-Type": "text/plain" }, content: "x\r\n--B\r\ny" } } }

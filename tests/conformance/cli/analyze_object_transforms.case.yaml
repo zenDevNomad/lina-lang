@@ -1,0 +1,10 @@
+command: analyze
+module: "../eval/object_transforms.lina"
+expect:
+  ok: true
+tags:
+- shaping
+- transforms
+covers:
+- analysis
+- transforms

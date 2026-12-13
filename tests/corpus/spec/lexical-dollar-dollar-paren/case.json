@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.string",
+  "claim": "`$$(` and `$$$(` are errors."
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+countBy(payload filter ((item) -> item.id > 0), (item) -> item.active)

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.builtin",
+  "claim": "`CData` | an alias of `String`, kept by name for XML output"
+}

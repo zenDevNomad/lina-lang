@@ -1,0 +1,15 @@
+{
+  "isArray": true,
+  "nonEmpty": true,
+  "keys": [
+    "name",
+    "binary",
+    "defaultEncoding",
+    "extensions",
+    "defaultMimeType",
+    "acceptedMimeTypes",
+    "readerProperties",
+    "writerProperties"
+  ],
+  "hasJson": true
+}

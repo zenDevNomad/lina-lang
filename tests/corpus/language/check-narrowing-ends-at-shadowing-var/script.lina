@@ -1,0 +1,10 @@
+var f = (x: Number | Null) -> if (x == null)
+  do {
+    var x = 5
+    ---
+    x + 1
+  }
+else
+  0
+---
+[f(null), f(3)]

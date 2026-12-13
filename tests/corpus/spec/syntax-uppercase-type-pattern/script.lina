@@ -1,0 +1,8 @@
+type Item = { id: Number }
+---
+[{ id: 1 }, 2, true]
+  map ((v) -> match (v) {
+    Item -> "item",
+    Number | String -> "scalar",
+    other -> other
+  })

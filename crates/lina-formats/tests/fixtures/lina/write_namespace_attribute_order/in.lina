@@ -1,0 +1,6 @@
+%lina 0.1
+ns z urn:z
+ns b urn:b
+ns m urn:m
+---
+{a: {z#a @(m#x: 1): 1, b#q: 1}}

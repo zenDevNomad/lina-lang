@@ -1,0 +1,7 @@
+[
+  payload.n as String,
+  payload.big + 1,
+  keysOf(payload.o),
+  typeOf(payload.t),
+  payload.u
+]

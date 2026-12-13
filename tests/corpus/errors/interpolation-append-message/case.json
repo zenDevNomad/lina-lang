@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "interpolation",
+    "error",
+    "message"
+  ],
+  "notes": "Interpolated parts are joined by Append(String, String); a lone part fails its coercion at its own location."
+}

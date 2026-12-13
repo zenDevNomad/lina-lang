@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+---
+{
+  sumTenths: sum([
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ]),
+  avgTwo: avg([1, 2]),
+  sumMixed: sum([1, 2.5, 1e2]),
+  avgEmptyGuard: if (isEmpty([]))
+    null
+  else
+    avg([])
+}

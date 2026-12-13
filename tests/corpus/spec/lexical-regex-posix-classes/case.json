@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.regex",
+  "claim": "Lina also accepts these constructs and translates them for the `regex` crate: the POSIX classes `\\p{Alpha}`, `\\p{Digit}`, `\\p{Alnum}`, `\\p{Upper}`, `\\p{Lower}`, `\\p{Punct}`, `\\p{Space}`, `\\p{XDigit}`, `\\p{ASCII}`, `\\p{javaLowerCase}`, `\\p{javaUpperCase}`, the quoting `\\Q…\\E`, and `\\h`."
+}

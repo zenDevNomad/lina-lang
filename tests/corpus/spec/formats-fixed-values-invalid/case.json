@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "Another value MUST be an error, in a directive as well: ``` `blanks` is not a valid value for the reader property `missingValues`: expected one of `none`, `spaces`, `zeroes`, `nulls` ```."
+}

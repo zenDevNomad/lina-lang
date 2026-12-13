@@ -1,0 +1,22 @@
+--lina-test-boundary
+Content-Disposition: form-data; name="policy"
+
+HC-2291
+--lina-test-boundary
+Content-Type: application/json
+Content-Disposition: form-data; name="claim"
+
+{
+  "amount": 310.4,
+  "codes": [
+    "A10",
+    "B22"
+  ]
+}
+--lina-test-boundary
+Content-Type: text/plain
+Content-Disposition: form-data; name="letter"; filename="letter.txt"
+
+Dear team,
+see attached.
+--lina-test-boundary--

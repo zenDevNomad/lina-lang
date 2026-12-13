@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "diff",
+    "xml"
+  ],
+  "notes": "XML-derived paths render elements with # and attributes with .@."
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  diff: (|2024-12-25| - |2024-12-01|) as String,
+  asNumber: (|2024-12-25| - |2024-12-01|) as Number,
+  hoursSel: (|2024-12-25| - |2024-12-01|).hours,
+  daysSel: (|2024-12-25| - |2024-12-01|).days
+}

@@ -1,0 +1,8 @@
+command: eval
+module: gap_default_catches_coercion.lina
+expect:
+  json: gap_default_catches_coercion.expected.json
+tags:
+- coercions
+covers:
+- coercions

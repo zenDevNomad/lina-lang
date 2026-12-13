@@ -1,0 +1,14 @@
+command: eval
+module: streaming_csv_string_contract_eval.lina
+payload:
+  file: streaming_csv_string_contract_eval.payload.csv
+expect:
+  text: streaming_csv_string_contract_eval.expected.ndjson
+tags:
+- contract
+- csv
+- streaming
+covers:
+- contracts
+- formats
+- streaming

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.writer",
+  "claim": "A non-empty collection under a key starts on the next line, two spaces deeper; one in an array starts on the dash's line (`- a: 1`, `- - 1`), with its other entries two spaces deeper."
+}

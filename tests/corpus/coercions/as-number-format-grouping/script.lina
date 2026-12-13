@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  grouped: "1,234.50" as Number { format: "#,##0.00" },
+  negativePattern: "(1,234.50)" as Number { format: "#,##0.00;(#,##0.00)" },
+  percent: "25%" as Number { format: "0%" }
+}

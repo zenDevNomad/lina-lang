@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+input payload: Array<Number>
+---
+sum(payload filter ((item) -> item > 2))

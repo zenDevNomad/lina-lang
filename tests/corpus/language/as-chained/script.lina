@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ roundTrip: ("12" as Number) as String { format: "0000" }, back: (12.0 as String) as Number }

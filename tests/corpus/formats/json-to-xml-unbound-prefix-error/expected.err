@@ -1,0 +1,2 @@
+LR007
+cannot write `soap:Envelope` as an XML element: the prefix `soap` is not bound to a namespace; give the key a namespace, or declare the prefix with an `xmlns:soap` attribute (at ."soap:Envelope")

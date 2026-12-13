@@ -1,0 +1,14 @@
+--XyZ-77
+Content-Disposition: form-data; name="meta"
+Content-Type: application/json
+
+"{\"batch\":7}"
+--XyZ-77
+Content-Disposition: form-data; name="report"; filename="report.csv"
+Content-Type: text/csv
+
+id,v
+1,2
+3,4
+
+--XyZ-77--

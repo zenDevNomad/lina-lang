@@ -1,0 +1,8 @@
+{
+  hours: |PT36H|,
+  minutes: |PT1H30M|,
+  seconds: |PT1H|,
+  mixed: |PT1H30M|,
+  all: |PT2H3M4S|,
+  frac: |PT0.5S|
+}

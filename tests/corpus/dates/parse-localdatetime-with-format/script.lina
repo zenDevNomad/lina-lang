@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ space: "2024-03-07 10:20" as LocalDateTime { format: "yyyy-MM-dd HH:mm" }, us: "03/07/2024 10:20:30 PM" as LocalDateTime { format: "MM/dd/yyyy hh:mm:ss a" } }

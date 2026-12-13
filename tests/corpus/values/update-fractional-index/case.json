@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "update",
+    "index",
+    "error"
+  ],
+  "notes": "A fractional index selects no item, so it fails as Values::index(1.5) does."
+}

@@ -1,0 +1,7 @@
+input payload: {
+  meta: { region: String, tier: String, active: Boolean, code: String }
+}
+---
+{
+  groups: divideBy(payload.meta, 2)
+}

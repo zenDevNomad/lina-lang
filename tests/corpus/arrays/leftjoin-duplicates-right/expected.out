@@ -1,0 +1,25 @@
+[
+  {
+    "l": {
+      "dept": "HR"
+    },
+    "r": {
+      "dept": "HR",
+      "emp": "Ida"
+    }
+  },
+  {
+    "l": {
+      "dept": "HR"
+    },
+    "r": {
+      "dept": "HR",
+      "emp": "Oskar"
+    }
+  },
+  {
+    "l": {
+      "dept": "OPS"
+    }
+  }
+]

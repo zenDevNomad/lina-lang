@@ -1,0 +1,2 @@
+LR007
+cannot read `a=1&b=%e9` as `urlencoded`: invalid escape: the escaped bytes are not UTF-8 (offset 6)

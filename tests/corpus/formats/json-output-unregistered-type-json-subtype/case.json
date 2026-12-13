@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "output",
+    "mime"
+  ],
+  "notes": "an unknown media type whose subtype is json still selects the JSON writer."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toTimeZone",
+    "timezone"
+  ],
+  "notes": "toTimeZone of a DateTime or a Time gives its offset, as `as TimeZone` does."
+}

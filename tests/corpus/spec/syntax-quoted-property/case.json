@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "A quoted name is taken literally: `x.\"a#b\"` selects the field `a#b`, and `x.\"@id\"` the field `@id`, not an attribute."
+}

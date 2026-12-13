@@ -1,0 +1,6 @@
+[
+  "\u0000\u0001\u001f \n\t\r\b\f \" \\ \$ / ' `",
+  "\u007f\u0080\u009f \u00ad",
+  " ​\u200e\ufeff\ufffd\uffff",
+  "é 😀"
+] as Array {encoding: "UTF-8", mediaType: "application/json"}

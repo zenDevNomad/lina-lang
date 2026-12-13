@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.generics",
+  "claim": "(`var n: String = first([1, 2])` is `LC017`, \"expected `String` for the variable, got `1 | 2 | Null`\")"
+}

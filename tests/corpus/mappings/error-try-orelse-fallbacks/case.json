@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "error-mapping",
+    "try",
+    "orElse",
+    "runtime",
+    "coercion",
+    "default"
+  ],
+  "notes": "The fallbacks of orElse are functions without parameters: a constant after infix orElse is a compile error (LC024)."
+}

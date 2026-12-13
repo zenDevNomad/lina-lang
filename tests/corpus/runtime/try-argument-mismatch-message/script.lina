@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+import Math from "lina::util::Math"
+var any = (v: Any) -> v
+---
+try(() -> Math.toRadians(any("a"))).error.message

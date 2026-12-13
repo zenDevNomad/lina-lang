@@ -1,0 +1,17 @@
+{
+  "emptyLeft": [
+    {
+      "r": {
+        "id": "1"
+      }
+    }
+  ],
+  "emptyRight": [
+    {
+      "l": {
+        "id": "1"
+      }
+    }
+  ],
+  "bothEmpty": []
+}

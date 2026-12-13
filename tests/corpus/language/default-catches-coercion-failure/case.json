@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "default",
+    "error-handling"
+  ],
+  "notes": "default also replaces a failed runtime coercion with the fallback value."
+}

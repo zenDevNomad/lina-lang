@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import writeLinesWith from lina::core::Binaries
+---
+writeLinesWith(["Grüße"], "US-ASCII")

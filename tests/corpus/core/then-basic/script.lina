@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  chained: [3, 1, 2] then ((xs) -> xs[(0)] + xs[(-1)]),
+  str: "  ward  " then trim($) then upper($)
+}

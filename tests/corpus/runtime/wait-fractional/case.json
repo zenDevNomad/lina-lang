@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "wait",
+    "error"
+  ],
+  "notes": "The wait is whole milliseconds; a fraction fails instead of being cut to 0."
+}

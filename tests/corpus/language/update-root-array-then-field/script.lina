@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+[{ a: 1 }, { a: 2 }] update {
+  x at [1].a -> x * 7
+}

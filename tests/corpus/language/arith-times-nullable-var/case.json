@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "operators",
+    "types",
+    "null",
+    "error"
+  ],
+  "notes": "Times has a single Number overload, so the error names the expected type."
+}

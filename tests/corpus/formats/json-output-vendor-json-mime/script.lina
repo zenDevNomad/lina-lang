@@ -1,0 +1,4 @@
+%lina 0.1
+output application/vnd.acme.order+json
+---
+{ order: 1, lines: [] }

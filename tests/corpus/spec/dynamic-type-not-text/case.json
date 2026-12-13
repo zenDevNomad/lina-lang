@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.other",
+  "claim": "A Type value is not text: `\"kind:\" ++ typeOf(1)` fails."
+}

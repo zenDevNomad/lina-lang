@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "operator",
+    "remove",
+    "coercion"
+  ],
+  "notes": "-- removes the items equal to one to remove, as == compares, so text that reads as the number stays."
+}

@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  withAttr: { a @(x: 1): 1 } == { a: 1 },
+  diffAttr: { a @(x: 1): 1 } == { a @(x: 2): 1 }
+}

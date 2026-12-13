@@ -1,0 +1,22 @@
+[
+  {
+    "l": {
+      "orderId": "O-1",
+      "customerId": "C1"
+    },
+    "r": {
+      "id": "C1",
+      "name": "Novak"
+    }
+  },
+  {
+    "l": {
+      "orderId": "O-3",
+      "customerId": "C2"
+    },
+    "r": {
+      "id": "C2",
+      "name": "Bianchi"
+    }
+  }
+]

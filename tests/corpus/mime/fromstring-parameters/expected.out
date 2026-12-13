@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "result": {
+    "type": "text",
+    "subtype": "csv",
+    "parameters": {
+      "charset": "ISO-8859-1",
+      "header": "present"
+    }
+  }
+}

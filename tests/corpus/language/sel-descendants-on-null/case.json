@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selector",
+    "descendants",
+    "null",
+    "error"
+  ],
+  "notes": "Unlike the key selector, the descendants selector is not defined for null."
+}

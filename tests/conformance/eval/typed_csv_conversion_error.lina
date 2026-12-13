@@ -1,0 +1,6 @@
+%lina 0.1
+// Text that does not read as the declared type fails before the run.
+input payload: Array<{ sku: String, qty: Number }> format application/csv
+output application/json
+---
+payload map (row) -> row.qty

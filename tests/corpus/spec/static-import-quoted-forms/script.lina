@@ -1,0 +1,13 @@
+import util from "./modules/util.lina"
+import * from "./modules/util.lina"
+import { twice as t } from "./modules/util.lina"
+---
+[
+  util.twice(1),
+  util::twice(2),
+  twice(3),
+  t(4),
+  label,
+  { id: 1 } is Item,
+  { u#a: 1 } pluck $$.#
+]

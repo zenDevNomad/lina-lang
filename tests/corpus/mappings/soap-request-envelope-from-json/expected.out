@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+  <soapenv:Header>
+    <com:AuthHeader xmlns:com="http://carrier.velocargo.example/ws/common">
+      <com:ClientId>VC-883021</com:ClientId>
+      <com:Locale>en_GB</com:Locale>
+    </com:AuthHeader>
+  </soapenv:Header>
+  <soapenv:Body>
+    <ship:CreateShipmentRequest xmlns:ship="http://carrier.velocargo.example/ws/shipment/2024" version="3.2">
+      <ship:Reference>RET-44012</ship:Reference>
+      <ship:ShipDate>2026-11-03T15:30:00Z</ship:ShipDate>
+      <ship:Service code="EXPRESS"/>
+      <ship:Consignee>
+        <com:Name xmlns:com="http://carrier.velocargo.example/ws/common">Ilse Verhoeven</com:Name>
+        <com:Street xmlns:com="http://carrier.velocargo.example/ws/common">Bloemgracht 77</com:Street>
+        <com:PostalCode xmlns:com="http://carrier.velocargo.example/ws/common">1016 KJ</com:PostalCode>
+        <com:City xmlns:com="http://carrier.velocargo.example/ws/common">Amsterdam</com:City>
+        <com:CountryCode xmlns:com="http://carrier.velocargo.example/ws/common">NL</com:CountryCode>
+      </ship:Consignee>
+      <ship:Parcels count="2">
+        <ship:Parcel seq="1">
+          <ship:WeightKg>2.35</ship:WeightKg>
+          <ship:Dimensions unit="cm">40x30x20</ship:Dimensions>
+        </ship:Parcel>
+        <ship:Parcel seq="2">
+          <ship:WeightKg>0.8</ship:WeightKg>
+          <ship:Dimensions unit="cm">25x20x10</ship:Dimensions>
+        </ship:Parcel>
+      </ship:Parcels>
+    </ship:CreateShipmentRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+var flags = payload splitBy "\n"
+  map ($ splitBy "|")[(8)] ?? ""
+---
+flags
+  map ((f) -> {
+    flag: f,
+    unparenthesised: !(isEmpty(f) && f != "N"),
+    parenthesised: !isEmpty(f) && f != "N",
+    bang: !isEmpty(f) && f != "N"
+  })

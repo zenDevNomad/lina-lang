@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.forms",
+  "claim": "A qualified reference `M::name` MAY also be used without any import (`lina::core::Strings::capitalize(\"abc\")` is `\"Abc\"`); the module is then loaded on first use."
+}

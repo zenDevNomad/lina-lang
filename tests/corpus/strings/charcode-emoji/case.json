@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "charCode",
+    "unicode"
+  ],
+  "notes": "charCode returns the full code point while charCodeAt returns UTF-16 units"
+}

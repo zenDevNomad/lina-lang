@@ -1,0 +1,48 @@
+%lina 0.1
+output text/plain
+var esc = (s) -> s ?? "" replace "\\" with ((it, index) -> "\\E\\") replace "|" with ((it, index) -> "\\F\\") replace "^" with ((it, index) -> "\\S\\")
+var field = (parts: Array) -> ((parts
+  map esc($))) joinBy "^"
+var p = payload
+var pid = [
+  "PID",
+  "1",
+  "",
+  field([
+    p.mrn,
+    "",
+    "",
+    "LKHN",
+    "MR"
+  ]),
+  "",
+  field([p.family, p.given, p.middle]),
+  "",
+  (p.birthDate as Date) as String { format: "yyyyMMdd" },
+  p.sex[(0)] ?? "U",
+  "",
+  "",
+  field([
+    p.address.street,
+    "",
+    p.address.city,
+    "",
+    p.address.zip,
+    p.address.country
+  ])
+]
+---
+([
+  "MSH",
+  "^~\\&",
+  "ADT-HUB",
+  "REGION",
+  "KIS-ALPHA",
+  "LKH-NORD",
+  (p.sentAt as DateTime >> "+01:00") as String { format: "yyyyMMddHHmmss" },
+  "",
+  "ADT^A08",
+  p.controlId,
+  "P",
+  "2.5"
+] joinBy "|") ++ "\r" ++ (pid joinBy "|")

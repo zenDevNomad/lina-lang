@@ -1,0 +1,12 @@
+%lina 0.1
+var c = { country: "DE", vat: true }
+---
+if (c.country == "DE")
+  if (c.vat)
+    "DE-VAT"
+  else
+    "DE-NOVAT"
+else if (c.vat)
+  "INTL-VAT"
+else
+  "INTL"

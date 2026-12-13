@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.writer",
+  "claim": "Names that are not XML names … are errors that give the data path of the key (`.user.\"a b\"`, `.r.@\"a b\"`)."
+}

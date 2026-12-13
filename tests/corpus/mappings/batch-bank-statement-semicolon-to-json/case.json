@@ -1,0 +1,16 @@
+{
+  "tags": [
+    "mapping",
+    "batch",
+    "csv",
+    "csv-reader-properties",
+    "separator",
+    "quoted-fields",
+    "replace",
+    "sum",
+    "min",
+    "max",
+    "date-format"
+  ],
+  "notes": "German-style bank statement export with semicolons and decimal commas, converted to a JSON statement with totals."
+}

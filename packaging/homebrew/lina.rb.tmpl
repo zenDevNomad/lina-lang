@@ -1,0 +1,47 @@
+# Homebrew formula for Lina, rendered by .github/workflows/release.yml.
+#
+# Placeholders: @VERSION@ and @SHA256_<TARGET>@ for each archive, with the
+# target triple upper-cased and dashes replaced by underscores, such as
+# @SHA256_AARCH64_APPLE_DARWIN@. The rendered file is attached to the
+# release as lina.rb and, when HOMEBREW_TAP_TOKEN is set, pushed to the tap.
+class Lina < Formula
+  desc "Data transformation engine"
+  homepage "https://github.com/zenDevNomad/lina-lang"
+  version "@VERSION@"
+  license "Apache-2.0"
+
+  on_macos do
+    on_arm do
+      url "https://github.com/zenDevNomad/lina-lang/releases/download/v@VERSION@/lina-@VERSION@-aarch64-apple-darwin.tar.gz"
+      sha256 "@SHA256_AARCH64_APPLE_DARWIN@"
+    end
+    on_intel do
+      url "https://github.com/zenDevNomad/lina-lang/releases/download/v@VERSION@/lina-@VERSION@-x86_64-apple-darwin.tar.gz"
+      sha256 "@SHA256_X86_64_APPLE_DARWIN@"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/zenDevNomad/lina-lang/releases/download/v@VERSION@/lina-@VERSION@-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "@SHA256_AARCH64_UNKNOWN_LINUX_MUSL@"
+    end
+    on_intel do
+      url "https://github.com/zenDevNomad/lina-lang/releases/download/v@VERSION@/lina-@VERSION@-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "@SHA256_X86_64_UNKNOWN_LINUX_MUSL@"
+    end
+  end
+
+  def install
+    bin.install "lina"
+    doc.install "LICENSE", "NOTICE", "README.md", "THIRD-PARTY-LICENSES.html",
+                "COPYRIGHT-library.html", "LLVM-exception.txt"
+    doc.install "MUSL-COPYRIGHT.txt" if OS.linux?
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/lina --version")
+    output = pipe_output("#{bin}/lina run -i payload=- 'output application/json indent=false --- payload.a'", '{"a": [1, 2]}')
+    assert_equal "[1,2]", output
+  end
+end

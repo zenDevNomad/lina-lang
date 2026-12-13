@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{
+  utc: (|2024-07-01T09:00:00| ++ "America/New_York" as TimeZone) >> |Z|
+}

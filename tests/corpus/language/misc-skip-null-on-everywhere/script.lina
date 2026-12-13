@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json skipNullOn="everywhere"
+---
+{
+  a: null,
+  b: 1,
+  c: [null, 2],
+  d: { e: null }
+}

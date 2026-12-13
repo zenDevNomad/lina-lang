@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "selectors",
+    "range",
+    "null",
+    "parentheses",
+    "error"
+  ],
+  "notes": "Parentheses end null-safe navigation: the null selection is ranged like a variable and fails."
+}

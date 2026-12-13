@@ -1,0 +1,7 @@
+{
+  "infixPad": "  5",
+  "infixAppend": "invoice.pdf",
+  "infixRepeat": "abab",
+  "infixRemove": "abc",
+  "infixFirst": "Val"
+}

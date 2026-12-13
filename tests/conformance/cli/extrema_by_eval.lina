@@ -1,0 +1,12 @@
+input payload: {
+  items: Array<{ id: Number, name: String, score: Number }>,
+  empty: Array<{ id: Number, name: String, score: Number }>,
+  none: Null
+}
+---
+{
+  lowest: minBy(payload.items, (item) -> item.score),
+  highest: maxBy(payload.items, (item) -> item.score),
+  emptyLowest: minBy(payload.empty, (item) -> item.score),
+  emptyHighest: maxBy(payload.empty, (item) -> item.score)
+}

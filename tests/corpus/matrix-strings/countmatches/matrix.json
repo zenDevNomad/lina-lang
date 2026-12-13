@@ -1,0 +1,1873 @@
+{
+  "module": "lina::core::Strings",
+  "function": "countMatches",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Array<Nothing>` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Array<Null | 1 | \"x\">` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Array<Array<1> | Array<2 | 3>>` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Array<3 | 1 | 2>` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Array<\"b\" | \"a\" | \"c\">` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "`countMatches` cannot take `Binary` and `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Date` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `DateTime` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take DateTime `|2024-02-29T10:20:30Z|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `DateTime` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `1.5` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `1.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Period` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Period `|PT1H30M|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `false` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `(text: String | Null) -> String | Null` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches((x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `(x) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Function `(x:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches((x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `(x, y) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Function `(x:Any, y:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `123456789012345678901234567890` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `123456789012345678901234567890` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `2` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"k\" as Key, \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `LocalDateTime` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `LocalTime` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(-3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `-3` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `-3` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(-2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `-2.5` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `-2.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(-0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `-0` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `{|a: 1, b: \"x\"|}` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches({}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Object` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `{|a: {|b: Array<1 | Null>|}, c: Null|}` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Period` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Period `|P1Y2M3D|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Range` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(/a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Regex` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"a😀b\", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"é\", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"2024-02-29\", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"-1.5\", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"123\", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"İı\", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"\", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"Straße\", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"  a b  \", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"hello World\", \"abc\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Time` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `TimeZone` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `0.000001` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `0.000001` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `true` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `0` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "`countMatches` cannot take `\"abc\"` and `Binary`"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"k\" as Key)\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and null"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", /a(b)?/)\n",
+      "out": "1"
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"a😀b\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"é\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"2024-02-29\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"-1.5\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"123\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"İı\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"\")\n",
+      "out": "3"
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"Straße\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"  a b  \")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"hello World\")\n",
+      "out": "0"
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, null)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\", \"abc\")\n",
+      "out": "1"
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([null, 1, \"x\"], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[null, 1, \"x\"]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([[1], [2, 3]], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[[1], [2, 3]]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([3, 1, 2], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[3, 1, 2]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([{ a: 1 }, { a: 2, b: \"x\" }], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches([\"b\", \"a\", \"c\"], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Array `[\"b\", \"a\", \"c\"]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"abc\" as Binary, /a(b)?/)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|2024-02-29|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Date `|2024-02-29|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|2024-02-29T10:20:30Z|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take DateTime `|2024-02-29T10:20:30Z|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|2024-03-10T02:30:00.5-05:00|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(1.5, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `1.5` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|PT1H30M|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Period `|PT1H30M|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(false, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Boolean `false` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(upper, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Function `(text:String) -> …` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches((x) -> x, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Function `(x:Any) -> …` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches((x, y) -> x, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Function `(x:Any, y:Any) -> …` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(123456789012345678901234567890, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `123456789012345678901234567890` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(2, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `2` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"k\" as Key, /a(b)?/)\n",
+      "out": "0"
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|2024-02-29T10:20:30|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|10:20:30|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take LocalTime `|10:20:30|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(-3, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `-3` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(-2.5, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `-2.5` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(-0, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `0` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, /a(b)?/)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches({ a: 1, b: \"x\" }, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Object `{a: 1, b: \"x\"}` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches({}, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Object `{}` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches({ a: { b: [1, null] }, c: null }, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Object `{a: {b: [1, null]}, c: null}` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|P1Y2M3D|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Period `|P1Y2M3D|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(to(1, 3), /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Range `[1, 2, 3]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(/a(b)?/, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Regex `/a(b)?/` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"a😀b\", /a(b)?/)\n",
+      "out": "1"
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"é\", /a(b)?/)\n",
+      "out": "0"
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"2024-02-29\", /a(b)?/)\n",
+      "out": "0"
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"-1.5\", /a(b)?/)\n",
+      "out": "0"
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"123\", /a(b)?/)\n",
+      "out": "0"
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"İı\", /a(b)?/)\n",
+      "out": "0"
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"\", /a(b)?/)\n",
+      "out": "0"
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"Straße\", /a(b)?/)\n",
+      "out": "1"
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"  a b  \", /a(b)?/)\n",
+      "out": "1"
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(\"hello World\", /a(b)?/)\n",
+      "out": "0"
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|10:20:30+01:00|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Time `|10:20:30+01:00|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(|-05:00|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take TimeZone `|-05:00|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(0.000001, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `0.000001` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(true, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Boolean `true` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(0, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Number `0` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, [])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, [null, 1, \"x\"])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, [[1], [2, 3]])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, [3, 1, 2])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, [\"b\", \"a\", \"c\"])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"abc\" as Binary)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, |2024-02-29|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, |2024-02-29T10:20:30Z|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, |2024-03-10T02:30:00.5-05:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, 1.5)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, |PT1H30M|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, false)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, upper)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, (x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, (x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, 123456789012345678901234567890)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, 2)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"k\" as Key)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, |2024-02-29T10:20:30|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, |10:20:30|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, -3)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, -2.5)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, -0)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, { a: 1, b: \"x\" })\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, {})\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, { a: { b: [1, null] }, c: null })\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, |P1Y2M3D|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, to(1, 3))\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"a😀b\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"é\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"2024-02-29\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"-1.5\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"123\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"İı\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"Straße\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"  a b  \")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, \"hello World\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, |10:20:30+01:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, |-05:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, 0.000001)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, true)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.countMatches(null, 0)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.countMatches(ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `Namespace` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.countMatches(\"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`countMatches` cannot take `\"abc\"` and `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.countMatches(ns0, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`countMatches` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o2-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.countMatches(null, ns0)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\nnull"
+    }
+  ]
+}

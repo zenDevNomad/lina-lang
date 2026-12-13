@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  high: [1, 2, 3][(3)],
+  low: [1, 2, 3][(-4)],
+  empty: [][(0)]
+}

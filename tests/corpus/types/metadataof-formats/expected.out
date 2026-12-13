@@ -1,0 +1,11 @@
+{
+  "euro": {
+    "format": "#,##0.00",
+    "currency": "EUR"
+  },
+  "day": {
+    "format": "dd.MM.yyyy"
+  },
+  "plain": {},
+  "builtin": {}
+}

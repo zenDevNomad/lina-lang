@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "eval",
+    "compile",
+    "timeout"
+  ],
+  "notes": "a script that `eval` compiles stops compiling at the run's deadline",
+  "flags": [
+    "--timeout=500ms"
+  ]
+}

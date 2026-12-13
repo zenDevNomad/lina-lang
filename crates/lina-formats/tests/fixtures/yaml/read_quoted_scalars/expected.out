@@ -1,0 +1,13 @@
+{
+  "single": "it's",
+  "single_key_''q''": 1,
+  "k'q": 2,
+  "double": "tab\tnl\nq\"bs\\ é A 😀",
+  "quoted_num": "123",
+  "quoted_bool": "true",
+  "quoted_null": "null",
+  "folded_single": "a b\nc",
+  "folded_double": "x y",
+  "escaped_break": "abcd",
+  "yaml_escapes": "\u0000\u0007\u001b\u0085   /"
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  phone: "111",
+  phone: "222",
+  fax: "333"
+}
+  filterObject ((v, k) -> k ~= "phone")

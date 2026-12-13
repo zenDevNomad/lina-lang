@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.properties",
+  "claim": "`doubleQuoteInDeclaration` | Boolean | `false` | Use double quotes in the declaration."
+}

@@ -1,0 +1,8 @@
+command: analyze
+module: analyze_object_type_names.lina
+expect:
+  error_contains: 'expected `{id: String}` for the variable, got `{id: Number}`'
+tags:
+- analysis
+covers:
+- analysis

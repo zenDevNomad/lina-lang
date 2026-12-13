@@ -1,0 +1,14 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+[
+  |P1Y|,
+  |P1M|,
+  |P1D|,
+  |PT1H|,
+  |PT1M|,
+  |PT1S|,
+  Periods.years(0),
+  Periods.seconds(0)
+]

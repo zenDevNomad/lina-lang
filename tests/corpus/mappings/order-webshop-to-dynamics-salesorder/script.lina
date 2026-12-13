@@ -1,0 +1,27 @@
+%lina 0.1
+output application/json
+var warehouses = vars
+var whFor = (country) -> ((warehouses
+  filter $.country == country))[(0)].code ?? "WH-CENTRAL"
+var money = (n) -> round(n * 100) / 100
+---
+{
+  "@odata.type": "#Microsoft.Dynamics.CRM.salesorder",
+  name: "Web order " ++ payload.id,
+  ordernumber: payload.id,
+  "customerid_account@odata.bind": "/accounts(" ++ payload.buyer.accountId ++ ")",
+  transactioncurrencyid: payload.currency,
+  msdyn_warehouse: whFor(payload.shipTo.countryCode),
+  requestdeliveryby: (payload.requestedDelivery as Date) as String { format: "yyyy-MM-dd" },
+  (description: payload.note) if !isEmpty(payload.note),
+  order_details: payload.items
+    map ((it) -> {
+      productnumber: it.sku,
+      quantity: it.quantity,
+      priceperunit: money(it.price),
+      manualdiscountamount: money((it.discountPct ?? 0) / 100 * it.price * it.quantity),
+      extendedamount: money(it.price * it.quantity * (1 - (it.discountPct ?? 0) / 100))
+    }),
+  totalamount: money(sum(payload.items
+    map $.price * $.quantity * (1 - ($.discountPct ?? 0) / 100)))
+}

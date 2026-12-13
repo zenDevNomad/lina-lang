@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+[
+  Strings.words(Strings.fromCharCode(1)),
+  Strings.words("a,b c!d"),
+  Strings.words("\u0001a b\u0002"),
+  Strings.words(""),
+  Strings.words("a\u0001b")
+]

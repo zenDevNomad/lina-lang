@@ -1,0 +1,6 @@
+var xs = "a,b"
+---
+[
+  4 / 2,
+  xs splitBy /,/
+]

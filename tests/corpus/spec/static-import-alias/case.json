@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.forms",
+  "claim": "`import M as A` | the module under the alias `A`: `A::name`"
+}

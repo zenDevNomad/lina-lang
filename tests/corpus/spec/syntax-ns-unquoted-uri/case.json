@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "An unquoted URI runs to the next whitespace, so its `//` does not start a comment; a comment may follow it."
+}

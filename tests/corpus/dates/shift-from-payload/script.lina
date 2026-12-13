@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.flights
+  map ((f) -> {
+    code: f.code,
+    departLocal: f.departUtc as DateTime >> f.originZone,
+    arriveLocal: f.arriveUtc as DateTime >> f.destZone
+  })

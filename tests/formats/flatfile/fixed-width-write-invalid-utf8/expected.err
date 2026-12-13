@@ -1,0 +1,1 @@
+error[LR007]: cannot write the Binary as text: its bytes are not valid UTF-8 (offset 3) (record 1, field `customer`)

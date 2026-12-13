@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+[
+  sizeOf((1 to 300000) reduce (i, acc = [1]) -> [acc]),
+  sizeOf((1 to 300000) reduce (i, acc = 1) -> { a: acc }),
+  sizeOf((1 to 300000) reduce (i, acc = [1]) -> [acc] <~ { m: acc }),
+  ((1 to 300000) reduce (i, acc = () -> 0) -> () -> acc) is Function
+]

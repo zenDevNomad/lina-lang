@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var 1rate = 2
+---
+1

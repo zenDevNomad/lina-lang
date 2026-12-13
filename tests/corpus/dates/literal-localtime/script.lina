@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  value: |07:30:00|,
+  frac: |07:30:00.001|,
+  kind: typeOf(|07:30:00|),
+  noSeconds: |07:30|
+}

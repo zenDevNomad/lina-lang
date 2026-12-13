@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ second: payload.staff.*employee[(1)], negative: payload.staff.*employee[(-1)].name }

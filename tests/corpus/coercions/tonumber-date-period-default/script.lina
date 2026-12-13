@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  days: Coercions.toNumber(|P2D|),
+  month: Coercions.toNumber(|P1M|),
+  year: Coercions.toNumber(|P1Y|),
+  yearMonths: Coercions.toNumber(|P1Y6M|)
+}

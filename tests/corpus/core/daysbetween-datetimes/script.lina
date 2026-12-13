@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ dt: daysBetween(|2026-10-01T23:00:00Z|, |2026-10-02T01:00:00Z|), ldt: daysBetween(|2026-10-01T10:00:00|, |2026-10-03T09:00:00|) }

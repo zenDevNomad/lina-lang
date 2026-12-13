@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.binary.mapping",
+  "claim": "The reader returns the input bytes unchanged as one Binary."
+}

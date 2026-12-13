@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "is",
+    "timeout"
+  ],
+  "notes": "a type test checks the deadline as it walks a value whose parts are shared",
+  "flags": [
+    "--timeout=20ms"
+  ]
+}

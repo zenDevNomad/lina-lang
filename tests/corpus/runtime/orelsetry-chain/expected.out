@@ -1,0 +1,10 @@
+{
+  "second": {
+    "success": true,
+    "result": "second"
+  },
+  "first": {
+    "success": true,
+    "result": "first"
+  }
+}

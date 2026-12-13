@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+Runtime.eval("main.lina", { "main.lina": "%lina 0.1\nimport tax from lib::Fees\n---\ntax(200)", "/lib/Fees.lina": "export var tax = (n) -> n * 0.19" })

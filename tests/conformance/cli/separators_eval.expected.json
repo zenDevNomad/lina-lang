@@ -1,0 +1,7 @@
+{
+  "dashed": "invoice-total",
+  "dashedCamel": "invoice-total",
+  "underscored": "shipping_postal_code",
+  "underscoredCamel": "invoice_total",
+  "nullDashed": null
+}

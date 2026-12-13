@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  e0: isEven(0),
+  e2: isEven(2),
+  eNeg: isEven(-4),
+  o1: isOdd(1),
+  oNeg: isOdd(-3),
+  oZero: isOdd(0),
+  e3: isEven(3)
+}

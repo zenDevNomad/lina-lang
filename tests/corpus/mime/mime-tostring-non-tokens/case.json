@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "toString", "fromString", "edge"
+  ],
+  "notes": "an empty or non-ASCII value is no token and is quoted; quotes and backslashes survive the round trip"
+}

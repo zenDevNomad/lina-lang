@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "stream",
+    "output"
+  ],
+  "notes": "a streamed output stops at the output limit, having written the records before it",
+  "flags": [
+    "--stream",
+    "--max-output-size=100"
+  ]
+}

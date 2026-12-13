@@ -1,0 +1,5 @@
+<flights>
+  <flight code="LH400" status="ontime"/>
+  <flight code="LX18" status="delayed"/>
+  <flight code="OS87" status="delayed"/>
+</flights>

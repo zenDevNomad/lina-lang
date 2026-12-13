@@ -1,0 +1,8 @@
+{
+  "ref": "SHP-AIR-55120",
+  "parcels": [
+    {"id": "P1", "lengthCm": 60, "widthCm": 40, "heightCm": 40, "weightKg": 8.2},
+    {"id": "P2", "lengthCm": 30, "widthCm": 20, "heightCm": 15, "weightKg": 4.75},
+    {"id": "P3", "lengthCm": 120, "widthCm": 80, "heightCm": 50, "weightKg": 61}
+  ]
+}

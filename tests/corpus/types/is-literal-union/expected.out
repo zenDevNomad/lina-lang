@@ -1,0 +1,8 @@
+{
+  "known": true,
+  "unknown": false,
+  "caseDiffers": false,
+  "ten": true,
+  "tenDecimal": true,
+  "eleven": false
+}

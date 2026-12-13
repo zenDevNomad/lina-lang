@@ -1,0 +1,12 @@
+---
+name: "Camel Lina"
+description: "Transform messages with Lina scripts"
+metadata:
+  keywords:
+    - "camel"
+    - "lina"
+    - "transformation"
+  categories:
+    - "integration"
+  status: "experimental"
+  unlisted: false

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var rate = 0.19
+---
+rate(100)

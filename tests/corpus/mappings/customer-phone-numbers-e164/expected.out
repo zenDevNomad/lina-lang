@@ -1,0 +1,42 @@
+[
+  {
+    "customerId": "C-01",
+    "country": "DE",
+    "phone": "+493012345678",
+    "mobile": "+491719876543",
+    "phoneValid": true,
+    "rawDigitsOnly": true
+  },
+  {
+    "customerId": "C-02",
+    "country": "FR",
+    "phone": "+33142685300",
+    "mobile": null,
+    "phoneValid": true,
+    "rawDigitsOnly": false
+  },
+  {
+    "customerId": "C-03",
+    "country": "US",
+    "phone": "+12125550147",
+    "mobile": "+116465550199",
+    "phoneValid": true,
+    "rawDigitsOnly": true
+  },
+  {
+    "customerId": "C-04",
+    "country": "IT",
+    "phone": "+390669821234",
+    "mobile": null,
+    "phoneValid": true,
+    "rawDigitsOnly": true
+  },
+  {
+    "customerId": "C-05",
+    "country": "PL",
+    "phone": "+4812",
+    "mobile": "+48600700800",
+    "phoneValid": false,
+    "rawDigitsOnly": true
+  }
+]

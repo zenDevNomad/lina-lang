@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.filterArrayLeafs({
+  readings: [
+    10,
+    11,
+    12,
+    13,
+    14
+  ]
+}, (v, p) -> p[(-1)].selector % 2 == 0)

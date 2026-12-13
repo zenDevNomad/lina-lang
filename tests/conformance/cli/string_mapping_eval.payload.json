@@ -1,0 +1,7 @@
+{
+  "sentence": "hello world\nhere\t\t\tdata-flow",
+  "money": "$234",
+  "wrapped": "#bat#",
+  "wrapper": "#",
+  "empty": null
+}

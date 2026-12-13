@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Types from "lina::core::Types"
+var tagged = "BKG-991" <~ { source: "crm", version: 3 }
+---
+{
+  kind: typeOf(tagged),
+  meta: Types.metadataOf(typeOf(tagged)),
+  valueMeta: tagged.^source
+}

@@ -1,0 +1,10 @@
+command: analyze
+module: array_queries.lina
+expect:
+  ok: true
+tags:
+- predicates
+- transforms
+covers:
+- analysis
+- transforms

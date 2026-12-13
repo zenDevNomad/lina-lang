@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.shift",
+  "claim": "Other operand types fail (`1 >> 2`, `LR001`)."
+}

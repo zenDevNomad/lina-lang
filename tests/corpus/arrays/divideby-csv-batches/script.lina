@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.divideBy(payload, 2)
+  map ((batch, i) -> { batch: i + 1, skus: batch.sku })

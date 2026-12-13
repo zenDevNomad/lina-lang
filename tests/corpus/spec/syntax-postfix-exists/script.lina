@@ -1,0 +1,11 @@
+var x = { name: null }
+var xs = [1, null]
+---
+[
+  x.name?,
+  x.other?,
+  xs[0]?,
+  xs[1]?,
+  xs[5]?,
+  { a: { b: 1 } }.a?.b
+]

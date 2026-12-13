@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.properties",
+  "claim": "A String value or header name that starts with `=`, `+`, `-`, `@`, a tab or a carriage return is written with a leading `'`, so spreadsheets show it as text instead of running it as a formula (CSV injection). Numbers are written as they are."
+}

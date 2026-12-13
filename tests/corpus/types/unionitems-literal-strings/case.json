@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "unionItems",
+    "literal"
+  ],
+  "notes": "literal string types print as String when output."
+}

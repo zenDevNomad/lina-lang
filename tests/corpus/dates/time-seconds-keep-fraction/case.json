@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "time",
+    "edge"
+  ],
+  "notes": "59.5 seconds is kept, not rounded to 60."
+}

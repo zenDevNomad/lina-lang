@@ -1,0 +1,4 @@
+{
+  "tags": ["json", "typed-input", "null"],
+  "notes": "An optional field may be missing."
+}

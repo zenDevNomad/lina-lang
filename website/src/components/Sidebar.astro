@@ -1,0 +1,17 @@
+---
+// The search box on top of the navigation, as on most documentation sites.
+// On narrow screens the sidebar is the menu, so search opens with it.
+import Default from "@astrojs/starlight/components/Sidebar.astro";
+import Search from "@astrojs/starlight/components/Search.astro";
+---
+
+<div class="lina-sidebar-search">
+  <Search />
+</div>
+<Default />
+
+<style>
+  .lina-sidebar-search {
+    margin-block-end: 1rem;
+  }
+</style>

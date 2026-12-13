@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  two: Arrays.take(["gold", "silver", "bronze"], 2),
+  zero: Arrays.take([1, 2, 3], 0),
+  all: Arrays.take([1, 2], 2)
+}

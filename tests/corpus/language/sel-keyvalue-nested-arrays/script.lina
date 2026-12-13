@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ mixed: [{ b: 1 }, [{ b: 2 }], 3].&b, nested: [[{ b: 2 }]].&b }

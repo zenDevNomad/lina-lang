@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+type Rule = (Number) -> Boolean
+import Types from "lina::core::Types"
+var surcharge = (kg: Number): Number -> kg * 0.4
+---
+{
+  alias: Types.isFunctionType(Rule),
+  lambda: Types.isFunctionType(typeOf((x) -> x)),
+  named: Types.isFunctionType(typeOf(surcharge)),
+  builtin: Types.isFunctionType(typeOf(upper)),
+  notFn: Types.isFunctionType(String)
+}

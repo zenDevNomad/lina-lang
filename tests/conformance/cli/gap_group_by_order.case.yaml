@@ -1,0 +1,8 @@
+command: eval
+module: gap_group_by_order.lina
+expect:
+  json: gap_group_by_order.expected.json
+tags:
+- collections
+covers:
+- collections

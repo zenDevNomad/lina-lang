@@ -1,0 +1,30 @@
+%lina 0.1
+output application/lina
+var h = payload.Invoice
+var lines = h.Lines.*Line
+var lineAmount = (l) -> l.@amount as Number
+---
+{
+  number: h.Number,
+  type: match (h.Number[0 to 1]) {
+    "TX" -> "TAX_INVOICE",
+    "CN" -> "CREDIT_NOTE",
+    _ -> "OTHER"
+  },
+  issued: h.Issued as Date,
+  dueIn: h.Due as Date - h.Issued as Date,
+  createdAt: h.CreatedAt as DateTime,
+  createdLocal: h.CreatedAt as LocalDateTime { format: "yyyy-MM-dd'T'HH:mm:ss" },
+  amount: h.Amount as Number,
+  amountText: h.Amount,
+  paid: h.Paid as Boolean,
+  lineCount: sizeOf(lines),
+  lineAmounts: lines
+    map lineAmount($),
+  lineTotal: sum(lines
+    map lineAmount($)),
+  balanced: sum(lines
+    map lineAmount($)) == h.Amount as Number,
+  descriptions: lines
+    map $ as String
+}

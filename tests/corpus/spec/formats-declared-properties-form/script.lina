@@ -1,0 +1,4 @@
+input payload: { n: Number, b: Boolean } format text/x-java-properties
+input form: { d: Date } format application/x-www-form-urlencoded
+---
+[payload, form.d.year]

@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+---
+do {
+  var r = 1 to 5000000000
+  ---
+  {
+    size: sizeOf(r),
+    last: r[-1],
+    beforeLast: r[4999999998],
+    tail: r[-3 to -1],
+    outside: r[5000000000]
+  }
+}

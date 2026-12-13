@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  accented: Strings.isAlphanumeric("Café2"),
+  arabicDigits: Strings.isAlphanumeric("٣٤٥"),
+  superscript: Strings.isAlphanumeric("x²"),
+  emoji: Strings.isAlphanumeric("A1🙂")
+}

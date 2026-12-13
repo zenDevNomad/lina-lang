@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "hr",
+    "payroll",
+    "date-format",
+    "match",
+    "default",
+    "conditional-fields",
+    "rounding"
+  ],
+  "params": {
+    "payrollCountry": "AT"
+  }
+}

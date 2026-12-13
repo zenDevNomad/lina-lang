@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "dynamic",
+    "error"
+  ],
+  "notes": "A string literal followed by an operator inside brackets does not parse as a dynamic selector; parenthesize it."
+}

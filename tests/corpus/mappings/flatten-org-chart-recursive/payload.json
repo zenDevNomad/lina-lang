@@ -1,0 +1,16 @@
+{
+  "root": {
+    "id": "P-001", "name": "Helena Marquardt", "title": "Managing Director",
+    "reports": [
+      {
+        "id": "P-014", "name": "Rafael Quintero", "title": "Head of Operations",
+        "reports": [
+          {"id": "P-102", "name": "Siobhan Keane", "title": "Fleet Planner"},
+          {"id": "P-117", "name": "Dariusz Nowak", "title": "Depot Lead",
+           "reports": [{"id": "P-230", "name": "Mei Lin Tan", "title": "Dispatcher"}]}
+        ]
+      },
+      {"id": "P-020", "name": "Folake Adeyemi", "title": "Head of Finance", "reports": []}
+    ]
+  }
+}

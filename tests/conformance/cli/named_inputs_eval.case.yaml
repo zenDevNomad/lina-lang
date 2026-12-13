@@ -1,0 +1,17 @@
+command: eval
+module: named_inputs_eval.lina
+payload:
+  file: named_inputs_eval.payload.json
+inputs:
+  config:
+    json:
+      suffix: eu
+      allowedRegion: eu
+expect:
+  json: named_inputs_eval.expected.json
+tags:
+- inputs
+- object
+covers:
+- contracts
+- objects

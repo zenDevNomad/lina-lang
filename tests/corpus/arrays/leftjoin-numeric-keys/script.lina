@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.leftJoin([{ n: 10 }, { n: 20 }], [{ n: "10" }, { n: 10 }], (l) -> l.n, (r) -> r.n)

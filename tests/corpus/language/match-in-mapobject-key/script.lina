@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+payload
+  mapObject ((v, k) -> match (k as String) {
+    "note" -> { (k): upper(v) },
+    _ -> { (k): v * 2 }
+  })

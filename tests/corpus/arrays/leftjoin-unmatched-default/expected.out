@@ -1,0 +1,12 @@
+[
+  {
+    "sku": "A",
+    "price": 3,
+    "hasR": true
+  },
+  {
+    "sku": "B",
+    "price": 0,
+    "hasR": false
+  }
+]

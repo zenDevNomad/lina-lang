@@ -1,0 +1,6 @@
+{
+  months: |P25M|,
+  days: |P400D|,
+  minutes: |PT2H30M|,
+  seconds: |PT2H2M2S|
+}

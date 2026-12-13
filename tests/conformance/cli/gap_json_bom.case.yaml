@@ -1,0 +1,10 @@
+command: eval
+module: gap_json_bom.lina
+payload:
+  file: gap_json_bom.payload.json
+expect:
+  json: gap_json_bom.expected.json
+tags:
+- formats
+covers:
+- formats

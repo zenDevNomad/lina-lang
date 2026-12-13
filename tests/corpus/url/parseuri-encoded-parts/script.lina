@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+URL.parseURI("http://example.com/a%20b/c?q=x%26y#frag%20ment")

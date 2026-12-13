@@ -1,0 +1,22 @@
+%lina 0.1
+output application/json
+import { fail } from "lina::Runtime"
+var riskTransfer = (incoterm: String) -> match (upper(incoterm)) {
+  "EXW" -> "at seller premises",
+  "FCA" -> "on handover to first carrier",
+  "DAP" -> "at named destination, unloaded by buyer",
+  "DDP" -> "at named destination, duties paid",
+  _ -> fail("Unsupported incoterm '" ++ incoterm ++ "' on booking " ++ payload.bookingId)
+}
+var freightPayer = (incoterm: String) -> if (["EXW", "FCA"] contains upper(incoterm))
+  "buyer"
+else
+  "seller"
+---
+{
+  booking: payload.bookingId,
+  incoterm: upper(payload.terms.incoterm) ++ " " ++ payload.terms.place,
+  freightPaidBy: freightPayer(payload.terms.incoterm),
+  riskTransfer: riskTransfer(payload.terms.incoterm),
+  insuranceRequired: upper(payload.terms.incoterm) == "DDP"
+}

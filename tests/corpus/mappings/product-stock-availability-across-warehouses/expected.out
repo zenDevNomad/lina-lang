@@ -1,0 +1,39 @@
+{
+  "snapshot": "2026-10-19T05:00:00+02:00",
+  "lowStockCount": 1,
+  "products": [
+    {
+      "sku": "BEARING-6204",
+      "total": 144,
+      "perWarehouse": {
+        "POZNAN": 64,
+        "WROCLAW": 80,
+        "GDANSK": 0
+      },
+      "bestSource": "WROCLAW",
+      "belowSafety": false,
+      "shortfall": 0
+    },
+    {
+      "sku": "BELT-V-A42",
+      "total": 30,
+      "perWarehouse": {
+        "GDANSK": 30
+      },
+      "bestSource": "GDANSK",
+      "belowSafety": false,
+      "shortfall": 0
+    },
+    {
+      "sku": "FILTER-H13",
+      "total": 31,
+      "perWarehouse": {
+        "GDANSK": 12,
+        "POZNAN": 19
+      },
+      "bestSource": "POZNAN",
+      "belowSafety": true,
+      "shortfall": 9
+    }
+  ]
+}

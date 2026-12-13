@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`<T>(x: T): T -> x` is a lambda with type parameters; `var id = <T>(x: T): T -> x` declares a generic function. `<` starts type parameters only where an operand starts."
+}

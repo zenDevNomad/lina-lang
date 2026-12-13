@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.streaming",
+  "claim": "The bytes written MUST equal those of writing the whole array at once.",
+  "flags": [
+    "--stream"
+  ]
+}

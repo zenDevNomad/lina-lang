@@ -1,0 +1,141 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+import Tool from "../components/Tool.astro";
+import { production, withBase } from "../site.mjs";
+import { platforms, installer } from "../lib/install.mjs";
+import { version, downloads, revision, source } from "../generated/downloads.json";
+import "../styles/download.css";
+
+const options=downloads.map(item=>({...item,...installer(item)}));
+---
+<Site title="Download the CLI" current="Download" description="Install the Lina command-line tool and language server for macOS, Linux and Windows. Get checksums and try your first transformation.">
+  <div class="read-width downloads">
+    <div class="download-hero">
+      <div>
+        <span class="eyebrow"><Icon name="package" weight="duotone" size={20}/> Developer preview</span>
+        <h1>Download Lina</h1>
+        <p>Run a transformation from your terminal. Each archive includes the <code>lina</code> command, the <code>lina-lsp</code> language server, two examples and license notices.</p>
+        <p class="note">For third-party scripts, use <code>--untrusted</code> and <a href={withBase("/tools/cli/#limits-and-time")}>set resource limits</a>.</p>
+      </div>
+      <img src={withBase("/parcel.webp")} width="900" height="714" alt="A ribboned parcel with a stamped letter."/>
+    </div>
+
+    <div class="installer">
+      <aside class="select-build" aria-label="Choose a download">
+        <h2>Choose your system</h2>
+        <div class="platforms" role="group" aria-label="Operating system">
+          {platforms.map(([id,label,icon],i)=>
+            <button type="button" aria-pressed={i===0?"true":"false"} data-os={id}>
+              <Icon name={icon} size={27} weight="fill"/>{label}
+            </button>
+          )}
+        </div>
+        <div class="arch-heading">
+          <h3>Processor</h3>
+          <button type="button" aria-haspopup="dialog" id="arch-help">Which one?</button>
+        </div>
+        <div class="architectures" role="group" aria-label="Processor">
+          {options.map((entry,i)=><button type="button" data-choice={entry.target} data-system={entry.os} hidden={entry.os!=="mac"} aria-pressed={i===0?"true":"false"}>{entry.arch}</button>)}
+        </div>
+        {options.map((entry,i)=>
+          <div class="build-card" data-build={entry.target} hidden={i>0}>
+            <a class="pill primary" href={`${production}/cli/${entry.file}`} download={entry.file}>
+              <Icon name="download-simple" size={20} weight="bold"/> Download for {platforms.find(row=>row[0]===entry.os)![1]}
+            </a>
+            <p class="archive-info">{entry.arch} · {entry.kind} · {entry.size}</p>
+            <details>
+              <summary>SHA-256 checksum</summary>
+              <div><code>{entry.sha256}</code><Tool id={`sha-${i}`} class="copy-code" icon="copy" label="Copy checksum"/></div>
+            </details>
+          </div>
+        )}
+        <p class="build-version">v{version} · <code>{revision.slice(0,12)}</code></p>
+        <p class="note">These preview builds have no publisher signature. The macOS builds are not notarized. Your operating system may ask you to verify the publisher.</p>
+        <p><a class="inline-link" href={withBase("/reference/changelog/")}>What changed <Icon name="arrow-right" size={16}/></a></p>
+        <p><a class="inline-link" href={`${production}/cli/${source.file}`}>Rust source for this build <Icon name="download-simple" size={16}/></a></p>
+        <details>
+          <summary>Source archive SHA-256</summary>
+          <div><code>{source.sha256}</code><Tool id="source-sha" class="copy-code" icon="copy" label="Copy source checksum"/></div>
+        </details>
+        <noscript>
+          <h3>All builds</h3>
+          {options.map(entry=><p><a href={`${production}/cli/${entry.file}`}>{entry.target}</a></p>)}
+        </noscript>
+      </aside>
+
+      <div class="steps">
+        <section>
+          <h2><span>1</span> Verify and install</h2>
+          {options.map((entry,i)=>
+            <div data-build={entry.target} hidden={i>0}>
+              <p>Open {entry.os==="windows"?"PowerShell":"a terminal"} in the folder containing the downloaded archive. These commands check the file, install both tools and print the version.</p>
+              <div class="command">
+                <div><span>{entry.os==="windows"?"PowerShell":"Shell"} · {entry.arch}</span><Tool id={`commands-${i}`} icon="copy" label="Copy installation commands" class="copy-code"/></div>
+                <pre tabindex="0"><code>{entry.commands}</code></pre>
+              </div>
+              <p class="note">To make Lina available in new terminals, add <code>{entry.os==="windows" ? "%LOCALAPPDATA%\\Programs\\Lina" : "$HOME/.local/bin"}</code> to your {entry.os==="windows"?"user Path in Environment Variables":"shell’s PATH in its startup file"}.</p>
+            </div>
+          )}
+        </section>
+        <section>
+          <h2><span>2</span> Run your first expression</h2>
+          <p>Pass an array of three parcel weights to <code>sum</code>. Lina should print <code>15</code>.</p>
+          <div class="command line">
+            <code>lina run 'sum([2, 5, 8])'</code><Tool id="first" class="copy-code" icon="copy" label="Copy first command"/>
+          </div>
+        </section>
+        <section>
+          <h2><span>3</span> Try the trailer’s example</h2>
+          <p>In the extracted folder, run the included script to turn two JSON parcels into CSV. Open <code>README.md</code> for a second example with variables and attributes.</p>
+          <div class="command line">
+            <code>lina run -f mail.lina -i payload=parcels.json</code><Tool id="mail-command" class="copy-code" icon="copy" label="Copy example command"/>
+          </div>
+          <div class="more-downloads">
+            <a class="inline-link" href={withBase("/getting-started/quickstart/")}>Quickstart <Icon name="arrow-right" size={17}/></a>
+            <a class="inline-link" href={withBase("/tools/cli/")}>CLI reference <Icon name="arrow-right" size={17}/></a>
+            <a class="inline-link" href={withBase("/tools/editors/")}>Editor setup <Icon name="arrow-right" size={17}/></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <dialog id="processor" aria-labelledby="processor-title">
+    <div class="dialog-top">
+      <h2 id="processor-title">Which processor?</h2>
+      <Tool id="close-processor" icon="x" label="Close processor help"/>
+    </div>
+    <p><strong>macOS</strong> · Choose About This Mac in the Apple menu. Choose Apple silicon for a Mac with an Apple M-series chip, or Intel for an Intel processor.</p>
+    <p><strong>Linux</strong> · Run <code>uname -m</code>. Choose x64 for <code>x86_64</code> and ARM64 for <code>aarch64</code>. Both Linux builds are statically linked.</p>
+    <p><strong>Windows</strong> · Open Settings, then System and About. The Windows archive is for x64 processors.</p>
+  </dialog>
+</Site>
+
+<script>
+  import { copy } from "../client/feedback";
+  const modal=document.querySelector<HTMLDialogElement>("#processor")!;
+  document.querySelector("#arch-help")!.addEventListener("click",()=>modal.showModal());
+  document.querySelector("#close-processor")!.addEventListener("click",()=>modal.close());
+  const platforms=[...document.querySelectorAll<HTMLButtonElement>("[data-os]")];
+  const options=[...document.querySelectorAll<HTMLButtonElement>("[data-choice]")];
+  function choose(button:HTMLButtonElement) {
+    const {system,choice}=button.dataset;
+    platforms.forEach(item=>item.setAttribute("aria-pressed",String(item.dataset.os===system)));
+    options.forEach(item=>{
+      item.hidden=item.dataset.system!==system;
+      item.setAttribute("aria-pressed",String(item===button));
+    });
+    document.querySelectorAll<HTMLElement>("[data-build]").forEach(card=>card.hidden=card.dataset.build!==choice);
+    history.replaceState(null,"",location.pathname+"#"+choice);
+  }
+  platforms.forEach(item=>item.onclick=()=>choose(options.find(opt=>opt.dataset.system===item.dataset.os)!));
+  options.forEach(item=>item.onclick=()=>choose(item));
+  const buttons=document.querySelectorAll<HTMLButtonElement>(".copy-code");
+  buttons.forEach(button=>button.onclick=()=>{
+    const source=button.closest(".command, details")!.querySelector("code")!;
+    copy(source.textContent!, "Copied");
+  });
+  const os=/Win/.test(navigator.platform)?"windows":/Linux/.test(navigator.platform)?"linux":"mac";
+  const selected=options.find(item=>item.dataset.choice===location.hash.slice(1)) ?? options.find(item=>item.dataset.system===os);
+  if (selected) choose(selected);
+</script>

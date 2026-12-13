@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "pagination",
+    "merge",
+    "multiple-inputs",
+    "distinctBy",
+    "orderBy",
+    "flatten"
+  ],
+  "notes": "three page payloads are combined, the duplicate record that appears on two pages is kept once"
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+input payload: { a?: Number }
+---
+if (payload.a != null) 0 else payload.a + 1

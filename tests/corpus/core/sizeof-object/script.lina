@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  two: sizeOf({ p: 1, q: 2 }),
+  empty: sizeOf({}),
+  dupes: sizeOf({ k: 1, k: 2 })
+}

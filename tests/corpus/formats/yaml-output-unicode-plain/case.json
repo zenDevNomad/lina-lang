@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "yaml",
+    "encoding"
+  ],
+  "notes": "The YAML writer writes printable characters as they are and escapes only control characters; a \"<<\" key is quoted."
+}

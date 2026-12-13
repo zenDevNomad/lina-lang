@@ -1,0 +1,9 @@
+%lina 0.1
+output application/xml
+---
+{
+  staff: {
+    (payload
+      map ((p) -> { member @(id: p.id): { name: p.name, role: p.role } }))
+  }
+}

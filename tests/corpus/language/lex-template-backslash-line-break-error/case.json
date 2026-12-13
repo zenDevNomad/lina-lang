@@ -1,0 +1,4 @@
+{
+  "tags": ["literal", "string", "error"],
+  "notes": "A backslash before a line break is no escape, in a template too."
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "row": 1,
+    "employeeId": "E-1001",
+    "valid": true,
+    "violations": []
+  },
+  {
+    "row": 2,
+    "employeeId": "E-1002",
+    "valid": false,
+    "violations": [
+      {
+        "field": "startDate",
+        "problem": "not an ISO date: 01.11.2026"
+      },
+      {
+        "field": "salary",
+        "problem": "not numeric"
+      }
+    ]
+  },
+  {
+    "row": 3,
+    "employeeId": "  ",
+    "valid": false,
+    "violations": [
+      {
+        "field": "employeeId",
+        "problem": "required"
+      },
+      {
+        "field": "costCenter",
+        "problem": "required"
+      }
+    ]
+  },
+  {
+    "row": 4,
+    "employeeId": "E-1004",
+    "valid": false,
+    "violations": [
+      {
+        "field": "startDate",
+        "problem": "required"
+      }
+    ]
+  }
+]

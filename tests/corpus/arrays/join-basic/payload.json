@@ -1,0 +1,4 @@
+{
+  "orders": [{"orderId": "O-1", "customerId": "C1"}, {"orderId": "O-2", "customerId": "C9"}, {"orderId": "O-3", "customerId": "C2"}],
+  "customers": [{"id": "C2", "name": "Bianchi"}, {"id": "C1", "name": "Novak"}, {"id": "C3", "name": "Okafor"}]
+}

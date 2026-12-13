@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.builtin",
+  "claim": "`Key` | object keys; a String fits where a `Key` is expected ([3.3.10](#static.types.assignability)), but is no Key: `\"a\" is Key` is `false`"
+}

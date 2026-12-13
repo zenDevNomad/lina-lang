@@ -1,0 +1,6 @@
+{
+  "empty": "\"",
+  "single": "\"",
+  "emptyWrapper": "abc",
+  "nullInput": null
+}

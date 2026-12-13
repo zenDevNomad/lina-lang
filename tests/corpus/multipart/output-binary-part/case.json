@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "writer",
+    "multipart",
+    "binary"
+  ],
+  "notes": "Binary content is written as raw bytes, here including a NUL byte."
+}

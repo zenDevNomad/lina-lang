@@ -1,0 +1,24 @@
+%lina 0.1
+output application/csv separator=";" quoteValues=true
+var minBalance = params.minBalance as Number
+var segment = (balance: Number) -> if (balance >= 10000)
+  "PRIVATE"
+else if (balance >= 1000)
+  "PLUS"
+else
+  "BASIC"
+var yearsOpen = (opened: Date) -> (|2026-10-01| - opened) as Number { unit: "days" } / 365.25
+var selected = payload.accounts
+  filter $.balance >= minBalance
+  orderBy -$.balance
+---
+selected
+  map ((a) -> {
+    Account: a.number,
+    Holder: a.holder.lastName ++ ", " ++ a.holder.firstName,
+    Balance: a.balance as String { format: "#,##0.00" },
+    Segment: segment(a.balance),
+    Opened: (a.openedOn as Date) as String { format: "dd.MM.yyyy" },
+    Years: floor(yearsOpen(a.openedOn as Date)),
+    Flags: a.flags ?? [] joinBy "|"
+  })

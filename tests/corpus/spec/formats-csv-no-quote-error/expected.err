@@ -1,0 +1,2 @@
+LR007
+cannot write `x,y` as a CSV field: it holds the separator or a line break, and the writer has neither a `quote` nor an `escape` character

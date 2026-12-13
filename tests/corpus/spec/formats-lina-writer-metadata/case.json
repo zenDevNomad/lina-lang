@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.lina.writer",
+  "claim": "Metadata follows a value as `as Type {key: value, …}` unless `ignoreSchema=true`. Binaries are written as `\"<base64>\" as Binary {base: \"64\"}`, or in upper-case hexadecimal with `base: \"16\"` when their metadata says so"
+}

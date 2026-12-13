@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+|10:00:00|.year

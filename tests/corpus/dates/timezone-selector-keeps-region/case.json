@@ -1,0 +1,4 @@
+{
+  "tags": ["timezone", "shift", "selector", "region"],
+  "notes": "A date-time shifted into a region zone keeps the region, so .timezone and as TimeZone give its id, not the offset."
+}

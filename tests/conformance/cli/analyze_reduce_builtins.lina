@@ -1,0 +1,7 @@
+input payload: { amounts: Array<Number>, tags: Array<String> }
+---
+{
+  total: reduce(payload.amounts, (item, acc) -> acc + item),
+  csv: reduce(payload.tags, (item, acc) -> acc ++ "," ++ item),
+  indexed: payload.tags map ((tag, index) -> if (index == 0) tag else upper(tag))
+}

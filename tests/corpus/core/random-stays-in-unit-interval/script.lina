@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+import { every } from "lina::core::Arrays"
+---
+to(1, 20)
+  map ((it, index) -> random())
+  every ((r) -> r >= 0 && r < 1)

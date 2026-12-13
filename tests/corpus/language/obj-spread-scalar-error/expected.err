@@ -1,0 +1,2 @@
+LR001
+only Objects and Arrays of Objects can be spread into an object, got String `"text"`

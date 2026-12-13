@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.metadata",
+  "claim": "A second `<~` replaces the metadata rather than merging it, so `<~ {}` removes it, whatever the value and however the empty Object is given: `(5 <~ {x: 1} <~ {}).^` is `{}` and `.^x` of it is `null`. A value without metadata has `.^` equal to `{}` and `.^k` equal to `null`."
+}

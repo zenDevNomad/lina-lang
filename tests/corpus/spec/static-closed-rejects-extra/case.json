@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.assignability",
+  "claim": "A closed `E` rejects fields of `S` it does not declare."
+}

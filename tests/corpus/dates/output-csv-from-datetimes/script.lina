@@ -1,0 +1,9 @@
+%lina 0.1
+output application/csv
+---
+payload
+  map ((t) -> {
+    trade: t.id,
+    executedUtc: t.at as DateTime >> |Z|,
+    tradeDate: (t.at as DateTime) as Date
+  })

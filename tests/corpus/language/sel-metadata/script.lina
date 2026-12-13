@@ -1,0 +1,8 @@
+%lina 0.1
+var amt = 12 as String { unit: "kg" }
+---
+{
+  meta: amt.^,
+  unit: amt.^unit,
+  missing: amt.^zzz
+}

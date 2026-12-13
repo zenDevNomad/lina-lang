@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "A date with an offset and no time, `|2024-01-01+01:00|` or `|2024-01-01Z|`, is the Date `2024-01-01`; the offset is dropped"
+}

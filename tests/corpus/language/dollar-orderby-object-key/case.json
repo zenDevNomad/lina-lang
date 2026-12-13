@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "dollar",
+    "orderBy"
+  ],
+  "notes": "orderBy over an object; $$ is the key."
+}

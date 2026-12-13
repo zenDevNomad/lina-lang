@@ -1,0 +1,5 @@
+do {
+  var n: String = payload.count
+  ---
+  n
+}

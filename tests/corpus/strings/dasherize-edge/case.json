@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "dasherize",
+    "edge",
+    "unicode"
+  ],
+  "notes": "An accented lowercase letter before an uppercase one starts a new word (café-menu-item)."
+}

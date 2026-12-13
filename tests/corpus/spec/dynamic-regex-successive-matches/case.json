@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.other",
+  "claim": "an empty match directly after a non-empty one counts (`\"aaa\" replace /a*/ with \"X\"` is `\"XX\"`), and `\\G` matches where the previous match ended, also inside a lookbehind (`\"ABCDEFG\" splitBy /(?<=\\G.{3})/` is `[\"ABC\", \"DEF\", \"G\"]`"
+}

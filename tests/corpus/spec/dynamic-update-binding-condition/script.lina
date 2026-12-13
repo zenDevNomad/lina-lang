@@ -1,0 +1,12 @@
+[
+  { a: 1 } update {
+    v at .a -> v + 1
+  },
+  [5, 6] update {
+    (v, i) at [*] -> v * 10 + i
+  },
+  [{ a: 9 }, { a: 1 }]
+    map ($ update {
+      .a if $ > 5 -> 0
+    })
+]

@@ -1,0 +1,255 @@
+{
+  "module": "lina::Core",
+  "function": "typeOf",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf([])\n",
+      "out": "Array"
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf([null, 1, \"x\"])\n",
+      "out": "Array"
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf([[1], [2, 3]])\n",
+      "out": "Array"
+    },
+    {
+      "id": "a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf([3, 1, 2])\n",
+      "out": "Array"
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf([{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "Array"
+    },
+    {
+      "id": "a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf([\"b\", \"a\", \"c\"])\n",
+      "out": "Array"
+    },
+    {
+      "id": "a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"abc\" as Binary)\n",
+      "out": "Binary"
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(|2024-02-29|)\n",
+      "out": "Date"
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(|2024-02-29T10:20:30Z|)\n",
+      "out": "DateTime"
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(|2024-03-10T02:30:00.5-05:00|)\n",
+      "out": "DateTime"
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(1.5)\n",
+      "out": "Number"
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(|PT1H30M|)\n",
+      "out": "Period"
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(false)\n",
+      "out": "Boolean"
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(upper)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write the type `Function` as Lina: only built-in types written by name, such as `Number` or `Array`, have a literal form"
+      }
+    },
+    {
+      "id": "a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf((x) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write the type `Function` as Lina: only built-in types written by name, such as `Number` or `Array`, have a literal form"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf((x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write the type `Function` as Lina: only built-in types written by name, such as `Number` or `Array`, have a literal form"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(123456789012345678901234567890)\n",
+      "out": "Number"
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(2)\n",
+      "out": "Number"
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"k\" as Key)\n",
+      "out": "Key"
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(|2024-02-29T10:20:30|)\n",
+      "out": "LocalDateTime"
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(|10:20:30|)\n",
+      "out": "LocalTime"
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(-3)\n",
+      "out": "Number"
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(-2.5)\n",
+      "out": "Number"
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(-0)\n",
+      "out": "Number"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(null)\n",
+      "out": "Null"
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf({ a: 1, b: \"x\" })\n",
+      "out": "Object"
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf({})\n",
+      "out": "Object"
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf({ a: { b: [1, null] }, c: null })\n",
+      "out": "Object"
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(|P1Y2M3D|)\n",
+      "out": "Period"
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(to(1, 3))\n",
+      "out": "Range"
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(/a(b)?/)\n",
+      "out": "Regex"
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"a😀b\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"é\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"2024-02-29\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"-1.5\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"123\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"İı\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"Straße\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"  a b  \")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"hello World\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(|10:20:30+01:00|)\n",
+      "out": "Time"
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(|-05:00|)\n",
+      "out": "TimeZone"
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(0.000001)\n",
+      "out": "Number"
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(true)\n",
+      "out": "Boolean"
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(0)\n",
+      "out": "Number"
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\n---\ntypeOf(\"abc\")\n",
+      "out": "String"
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\ntypeOf(ns0)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\nNamespace"
+    }
+  ]
+}

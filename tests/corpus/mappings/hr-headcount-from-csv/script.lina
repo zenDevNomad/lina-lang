@@ -1,0 +1,36 @@
+%lina 0.1
+output application/json
+var asOf = |2026-10-01|
+var active = payload
+  filter $.status == "A"
+var tenureYears = (hired: String) -> floor((asOf - hired as Date) as Number { unit: "days" } / 365.25)
+var band = (salary: Number) -> match (salary) {
+  s if s < 45000 -> "B1",
+  s if s < 65000 -> "B2",
+  _ -> "B3"
+}
+---
+{
+  asOf: asOf,
+  activeEmployees: sizeOf(active),
+  onLeave: ((payload
+    filter $.status == "L")).name,
+  salaryBands: active
+    groupBy band($.salary as Number)
+    mapObject ((e, b) -> { (b): sizeOf(e) }),
+  averageTenure: avg(active
+    map tenureYears($.hired)),
+  byDepartment: active
+    groupBy $.dept
+    mapObject ((emps, dept) -> {
+      (dept): {
+        count: sizeOf(emps),
+        avgSalary: round(avg(emps
+          map $.salary as Number)),
+        fte: sum(emps
+          map $.fte as Number),
+        longestServing: ((emps
+          orderBy $.hired as Date))[(0)].name
+      }
+    })
+}

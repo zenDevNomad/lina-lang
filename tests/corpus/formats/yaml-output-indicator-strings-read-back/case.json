@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "formats",
+    "yaml",
+    "writer",
+    "reader",
+    "roundtrip"
+  ],
+  "notes": "Every string, as a value or as a key, reads back as the same string from the YAML writer's output."
+}

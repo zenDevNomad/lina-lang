@@ -1,0 +1,30 @@
+{
+  "doubled": [
+    [
+      "ll",
+      "l"
+    ],
+    [
+      "aa",
+      "a"
+    ],
+    [
+      "bb",
+      "b"
+    ]
+  ],
+  "repeated": true,
+  "notRepeated": false,
+  "groups": [
+    "abab",
+    "a",
+    "b"
+  ],
+  "named": true,
+  "tags": [
+    [
+      "<b>bold</b>",
+      "b"
+    ]
+  ]
+}

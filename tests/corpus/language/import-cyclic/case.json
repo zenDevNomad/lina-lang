@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "import",
+    "cycle",
+    "error"
+  ],
+  "notes": "A module that imports itself through another module is a cyclic import."
+}

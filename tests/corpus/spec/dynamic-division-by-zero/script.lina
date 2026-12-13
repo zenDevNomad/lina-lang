@@ -1,0 +1,6 @@
+import try from lina::Runtime
+---
+[
+  try(() -> 1 / 0).error.kind,
+  try(() -> 0.0 / 0.0).error.kind
+]

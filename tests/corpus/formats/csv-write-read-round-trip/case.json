@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "csv",
+    "quote",
+    "roundtrip"
+  ],
+  "notes": "The default CSV writer quotes as RFC 4180 does, and its output reads back to the same rows."
+}

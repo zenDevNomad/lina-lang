@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ big: isOdd(98765432109876543210987654321), bigEven: isEven(98765432109876543210987654320) }

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+match ("INV-77") {
+  m matches /PO-(\d+)/ -> m[(1)]
+}

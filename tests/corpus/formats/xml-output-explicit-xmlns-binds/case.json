@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "formats",
+    "xml"
+  ],
+  "notes": "An xmlns:p attribute binds its prefix for the element and its descendants."
+}

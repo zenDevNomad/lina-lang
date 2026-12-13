@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "minBy",
+    "index",
+    "implicit-lambda"
+  ],
+  "notes": "In an implicit criteria of minBy, $$ is the index."
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+export schema CustomerXml from "./customer.xsd" format application/xml
+---
+null

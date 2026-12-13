@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  overdue: Arrays.countBy([
+    12,
+    45,
+    3,
+    90,
+    31
+  ], (days) -> days > 30),
+  none: Arrays.countBy([1, 2, 3], (n) -> n > 100),
+  all: Arrays.countBy(["a", "b"], (s) -> sizeOf(s) == 1)
+}

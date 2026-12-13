@@ -1,0 +1,2 @@
+---
+sizeOf(reduce(payload, (item, acc) -> acc ++ {id: item.id}))

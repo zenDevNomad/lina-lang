@@ -1,0 +1,11 @@
+[
+  1 is Any,
+  null is Any,
+  null is Null,
+  "a" as Binary is Binary,
+  /a/ is Regex,
+  1 to 3 is Range,
+  "urn:x" as Uri is Uri,
+  {} is Object,
+  ((a, b) -> a) is Function
+]

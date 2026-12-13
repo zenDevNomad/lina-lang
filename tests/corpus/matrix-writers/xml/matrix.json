@@ -1,0 +1,368 @@
+{
+  "format": "application/xml",
+  "cases": [
+    {
+      "id": "default-doc",
+      "script": "%lina 0.1\noutput application/xml\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "default-ns",
+      "script": "%lina 0.1\noutput application/xml\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "default-repeated",
+      "script": "%lina 0.1\noutput application/xml\n---\n{\n  root: {\n    item: 1,\n    item: 2,\n    item: { x: \"\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root>\n  <item>1</item>\n  <item>2</item>\n  <item>\n    <x/>\n  </item>\n</root>"
+    },
+    {
+      "id": "writeDeclaration-true-doc",
+      "script": "%lina 0.1\noutput application/xml writeDeclaration=true\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "writeDeclaration-true-ns",
+      "script": "%lina 0.1\noutput application/xml writeDeclaration=true\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "writeDeclaration-false-doc",
+      "script": "%lina 0.1\noutput application/xml writeDeclaration=false\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "writeDeclaration-false-ns",
+      "script": "%lina 0.1\noutput application/xml writeDeclaration=false\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "indent-true-doc",
+      "script": "%lina 0.1\noutput application/xml indent=true\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "indent-true-ns",
+      "script": "%lina 0.1\noutput application/xml indent=true\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "indent-false-doc",
+      "script": "%lina 0.1\noutput application/xml indent=false\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\"><a>1</a><b>1</b><b>2</b><c/><d/><e><f>x&amp;y&lt;z></f></e></root>"
+    },
+    {
+      "id": "indent-false-ns",
+      "script": "%lina 0.1\noutput application/xml indent=false\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\"><ns0:a ns0:k=\"v\">t</ns0:a><b/></ns0:root>"
+    },
+    {
+      "id": "doubleQuoteInDeclaration-true-doc",
+      "script": "%lina 0.1\noutput application/xml doubleQuoteInDeclaration=true\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "doubleQuoteInDeclaration-true-ns",
+      "script": "%lina 0.1\noutput application/xml doubleQuoteInDeclaration=true\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "doubleQuoteInDeclaration-false-doc",
+      "script": "%lina 0.1\noutput application/xml doubleQuoteInDeclaration=false\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "doubleQuoteInDeclaration-false-ns",
+      "script": "%lina 0.1\noutput application/xml doubleQuoteInDeclaration=false\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "encoding-utf-8-doc",
+      "script": "%lina 0.1\noutput application/xml encoding=\"UTF-8\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "encoding-utf-8-ns",
+      "script": "%lina 0.1\noutput application/xml encoding=\"UTF-8\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "encoding-utf-16-doc",
+      "script": "%lina 0.1\noutput application/xml encoding=\"UTF-16\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out_b64": "/v8APAA/AHgAbQBsACAAdgBlAHIAcwBpAG8AbgA9ACcAMQAuADAAJwAgAGUAbgBjAG8AZABpAG4AZwA9ACcAVQBUAEYALQAxADYAJwA/AD4ACgA8AHIAbwBvAHQAIABpAGQAPQAiADEAIgA+AAoAIAAgADwAYQA+ADEAPAAvAGEAPgAKACAAIAA8AGIAPgAxADwALwBiAD4ACgAgACAAPABiAD4AMgA8AC8AYgA+AAoAIAAgADwAYwAvAD4ACgAgACAAPABkAC8APgAKACAAIAA8AGUAPgAKACAAIAAgACAAPABmAD4AeAAmAGEAbQBwADsAeQAmAGwAdAA7AHoAPgA8AC8AZgA+AAoAIAAgADwALwBlAD4ACgA8AC8AcgBvAG8AdAA+"
+    },
+    {
+      "id": "encoding-utf-16-ns",
+      "script": "%lina 0.1\noutput application/xml encoding=\"UTF-16\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out_b64": "/v8APAA/AHgAbQBsACAAdgBlAHIAcwBpAG8AbgA9ACcAMQAuADAAJwAgAGUAbgBjAG8AZABpAG4AZwA9ACcAVQBUAEYALQAxADYAJwA/AD4ACgA8AG4AcwAwADoAcgBvAG8AdAAgAHgAbQBsAG4AcwA6AG4AcwAwAD0AIgBoAHQAdABwADoALwAvAGUAeABhAG0AcABsAGUALgBjAG8AbQAvAG4AcwAwACIAPgAKACAAIAA8AG4AcwAwADoAYQAgAG4AcwAwADoAawA9ACIAdgAiAD4AdAA8AC8AbgBzADAAOgBhAD4ACgAgACAAPABiAC8APgAKADwALwBuAHMAMAA6AHIAbwBvAHQAPg=="
+    },
+    {
+      "id": "encoding-iso-8859-1-doc",
+      "script": "%lina 0.1\noutput application/xml encoding=\"ISO-8859-1\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='ISO-8859-1'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "encoding-iso-8859-1-ns",
+      "script": "%lina 0.1\noutput application/xml encoding=\"ISO-8859-1\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='ISO-8859-1'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "encoding-bogus-doc",
+      "script": "%lina 0.1\noutput application/xml encoding=\"bogus\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "encoding-bogus-ns",
+      "script": "%lina 0.1\noutput application/xml encoding=\"bogus\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "escapeGT-true-doc",
+      "script": "%lina 0.1\noutput application/xml escapeGT=true\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z&gt;</f>\n  </e>\n</root>"
+    },
+    {
+      "id": "escapeGT-true-ns",
+      "script": "%lina 0.1\noutput application/xml escapeGT=true\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "escapeGT-false-doc",
+      "script": "%lina 0.1\noutput application/xml escapeGT=false\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "escapeGT-false-ns",
+      "script": "%lina 0.1\noutput application/xml escapeGT=false\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "defaultNamespace-x-doc",
+      "script": "%lina 0.1\noutput application/xml defaultNamespace=\"x\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root xmlns=\"x\" id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "defaultNamespace-x-ns",
+      "script": "%lina 0.1\noutput application/xml defaultNamespace=\"x\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b xmlns=\"x\"/>\n</ns0:root>"
+    },
+    {
+      "id": "defaultNamespace-empty-doc",
+      "script": "%lina 0.1\noutput application/xml defaultNamespace=\"\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "defaultNamespace-empty-ns",
+      "script": "%lina 0.1\noutput application/xml defaultNamespace=\"\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "inlineCloseOn-n-doc",
+      "script": "%lina 0.1\noutput application/xml inlineCloseOn=\"\\n\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`"
+      }
+    },
+    {
+      "id": "inlineCloseOn-n-ns",
+      "script": "%lina 0.1\noutput application/xml inlineCloseOn=\"\\n\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`"
+      }
+    },
+    {
+      "id": "inlineCloseOn-r_n-doc",
+      "script": "%lina 0.1\noutput application/xml inlineCloseOn=\"\\r\\n\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`"
+      }
+    },
+    {
+      "id": "inlineCloseOn-r_n-ns",
+      "script": "%lina 0.1\noutput application/xml inlineCloseOn=\"\\r\\n\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`"
+      }
+    },
+    {
+      "id": "inlineCloseOn-lf-doc",
+      "script": "%lina 0.1\noutput application/xml inlineCloseOn=\"lf\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`lf` is not a valid value for the writer property `inlineCloseOn`: expected one of `empty`, `none`"
+      }
+    },
+    {
+      "id": "inlineCloseOn-lf-ns",
+      "script": "%lina 0.1\noutput application/xml inlineCloseOn=\"lf\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`lf` is not a valid value for the writer property `inlineCloseOn`: expected one of `empty`, `none`"
+      }
+    },
+    {
+      "id": "onInvalidChar-x-doc",
+      "script": "%lina 0.1\noutput application/xml onInvalidChar=\"x\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`x` is not a valid value for the writer property `onInvalidChar`: expected one of `error`, `ignore`, `base64`"
+      }
+    },
+    {
+      "id": "onInvalidChar-x-ns",
+      "script": "%lina 0.1\noutput application/xml onInvalidChar=\"x\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`x` is not a valid value for the writer property `onInvalidChar`: expected one of `error`, `ignore`, `base64`"
+      }
+    },
+    {
+      "id": "onInvalidChar-empty-doc",
+      "script": "%lina 0.1\noutput application/xml onInvalidChar=\"\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`` is not a valid value for the writer property `onInvalidChar`: expected one of `error`, `ignore`, `base64`"
+      }
+    },
+    {
+      "id": "onInvalidChar-empty-ns",
+      "script": "%lina 0.1\noutput application/xml onInvalidChar=\"\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`` is not a valid value for the writer property `onInvalidChar`: expected one of `error`, `ignore`, `base64`"
+      }
+    },
+    {
+      "id": "writeNilOnNull-true-doc",
+      "script": "%lina 0.1\noutput application/xml writeNilOnNull=true\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:nil=\"true\"/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "writeNilOnNull-true-ns",
+      "script": "%lina 0.1\noutput application/xml writeNilOnNull=true\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:nil=\"true\"/>\n</ns0:root>"
+    },
+    {
+      "id": "writeNilOnNull-false-doc",
+      "script": "%lina 0.1\noutput application/xml writeNilOnNull=false\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "writeNilOnNull-false-ns",
+      "script": "%lina 0.1\noutput application/xml writeNilOnNull=false\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "escapeCR-true-doc",
+      "script": "%lina 0.1\noutput application/xml escapeCR=true\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "escapeCR-true-ns",
+      "script": "%lina 0.1\noutput application/xml escapeCR=true\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "escapeCR-false-doc",
+      "script": "%lina 0.1\noutput application/xml escapeCR=false\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "escapeCR-false-ns",
+      "script": "%lina 0.1\noutput application/xml escapeCR=false\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "skipNullOn-everywhere-doc",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"everywhere\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "skipNullOn-everywhere-ns",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"everywhere\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n</ns0:root>"
+    },
+    {
+      "id": "skipNullOn-elements-doc",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"elements\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "skipNullOn-elements-ns",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"elements\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n</ns0:root>"
+    },
+    {
+      "id": "skipNullOn-attributes-doc",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"attributes\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "skipNullOn-attributes-ns",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"attributes\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "skipNullOn-objects-doc",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"objects\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`objects` is not a valid value for the writer property `skipNullOn`: expected one of `elements`, `attributes`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-objects-ns",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"objects\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`objects` is not a valid value for the writer property `skipNullOn`: expected one of `elements`, `attributes`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-arrays-doc",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"arrays\"\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`arrays` is not a valid value for the writer property `skipNullOn`: expected one of `elements`, `attributes`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-arrays-ns",
+      "script": "%lina 0.1\noutput application/xml skipNullOn=\"arrays\"\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`arrays` is not a valid value for the writer property `skipNullOn`: expected one of `elements`, `attributes`, `everywhere`"
+      }
+    },
+    {
+      "id": "deferred-true-doc",
+      "script": "%lina 0.1\noutput application/xml deferred=true\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "deferred-true-ns",
+      "script": "%lina 0.1\noutput application/xml deferred=true\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    },
+    {
+      "id": "deferred-false-doc",
+      "script": "%lina 0.1\noutput application/xml deferred=false\n---\n{\n  root @(id: \"1\"): {\n    a: 1,\n    b: [1, 2],\n    c: null,\n    d: \"\",\n    e: { f: \"x&y<z>\" }\n  }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<root id=\"1\">\n  <a>1</a>\n  <b>1</b>\n  <b>2</b>\n  <c/>\n  <d/>\n  <e>\n    <f>x&amp;y&lt;z></f>\n  </e>\n</root>"
+    },
+    {
+      "id": "deferred-false-ns",
+      "script": "%lina 0.1\noutput application/xml deferred=false\nns ns0 http://example.com/ns0\n---\n{\n  ns0#root: { ns0#a @(ns0#k: \"v\"): \"t\", b: null }\n}\n",
+      "out": "<?xml version='1.0' encoding='UTF-8'?>\n<ns0:root xmlns:ns0=\"http://example.com/ns0\">\n  <ns0:a ns0:k=\"v\">t</ns0:a>\n  <b/>\n</ns0:root>"
+    }
+  ]
+}

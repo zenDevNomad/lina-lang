@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  anyExpired: Arrays.some(["valid", "expired", "valid"], (s) -> s == "expired"),
+  noneNegative: Arrays.some([1, 2, 3], (n) -> n < 0),
+  infix: Arrays.some([0, 0, 1], (it) -> it == 1)
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  int: 12 as String,
+  dec: 1.50 as String,
+  bool: true as String,
+  date: |2024-03-05| as String,
+  big: 12345678901234567890 as String
+}

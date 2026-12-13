@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "tree",
+    "path"
+  ],
+  "notes": "Every item of a path must be a path element."
+}

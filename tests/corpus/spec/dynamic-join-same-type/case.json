@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "`join`, `leftJoin`, `outerJoin` | criteria values that are equal, of the same type | `1` does not match `\"1\"`"
+}

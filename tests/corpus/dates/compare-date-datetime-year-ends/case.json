@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "compare",
+    "date",
+    "datetime",
+    "edge"
+  ],
+  "notes": "a Date orders with a DateTime as its start of day in UTC, also 9999-12-31, which no DateTime reaches: the comparison does not go through an instant."
+}

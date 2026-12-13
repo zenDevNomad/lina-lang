@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.similar",
+  "claim": "Objects are compared entry by entry in order: keys as `==` compares them (name, namespace and attributes), values with `~=`. `{a: 1, b: true} ~= {a: \"1\", b: \"true\"}` is `true`."
+}

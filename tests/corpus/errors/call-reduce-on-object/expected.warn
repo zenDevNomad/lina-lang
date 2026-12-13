@@ -1,0 +1,1 @@
+LC017 `reduce` cannot take `{|a: 1|}` and `($, $$) -> …`

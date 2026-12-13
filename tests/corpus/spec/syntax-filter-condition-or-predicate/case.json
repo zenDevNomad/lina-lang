@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "A filter's expression that uses `$` or `$$` is a condition: `xs[?($.price > 1)]`, with `$` the item and `$$` its index (the key, for an object). Any other expression is a predicate function, called with the item: `xs[? (x) -> x > 1]`. The same holds in an `update` path step `[? …]`."
+}

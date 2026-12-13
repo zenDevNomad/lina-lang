@@ -1,0 +1,8 @@
+{
+  "negative": {
+    "kind": "Array",
+    "namespace": null,
+    "selector": -1
+  },
+  "fraction": "InvalidArgument"
+}

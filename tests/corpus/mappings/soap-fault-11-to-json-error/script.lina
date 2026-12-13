@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+ns soap http://schemas.xmlsoap.org/soap/envelope/
+ns err urn:polaris-insure:errors:1
+var fault = payload.soap#Envelope.soap#Body.soap#Fault
+var code = fault.faultcode ?? "" splitBy ":"
+---
+{
+  success: false,
+  httpStatus: match (code[(-1)]) {
+    "Client" -> 400,
+    "Server" -> 502,
+    _ -> 500
+  },
+  error: {
+    source: fault.faultactor ?? "unknown",
+    code: code[(-1)],
+    message: trim(fault.faultstring),
+    (details: fault.detail.err#ValidationErrors.*err#Error
+      map ((e) -> {
+        field: e.@field,
+        rule: e.@rule,
+        text: e
+      })) if fault.detail.err#ValidationErrors?
+  }
+}

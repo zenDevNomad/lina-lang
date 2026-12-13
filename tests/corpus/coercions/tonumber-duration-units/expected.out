@@ -1,0 +1,10 @@
+{
+  "noUnit": 5400,
+  "hours": 1,
+  "minutes": 90,
+  "seconds": 5400,
+  "millis": 5400000,
+  "nanos": 3600000000000,
+  "halfSecond": 0,
+  "halfSecondMillis": 500
+}

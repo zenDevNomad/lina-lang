@@ -1,0 +1,5 @@
+{
+  leapYear: |P11M30D|,
+  toLeapDay: |P4Y|,
+  shortSpan: |P2D|
+}

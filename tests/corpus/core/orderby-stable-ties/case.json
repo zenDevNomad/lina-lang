@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "orderBy"
+  ],
+  "notes": "elements with equal criteria keep their input order."
+}

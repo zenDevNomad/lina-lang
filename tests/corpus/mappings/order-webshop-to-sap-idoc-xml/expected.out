@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ORDERS05>
+  <IDOC BEGIN="1">
+    <EDI_DC40 SEGMENT="1">
+      <TABNAM>EDI_DC40</TABNAM>
+      <DIRECT>2</DIRECT>
+      <IDOCTYP>ORDERS05</IDOCTYP>
+      <MESTYP>ORDERS</MESTYP>
+      <SNDPRN>WEBSHOP01</SNDPRN>
+      <RCVPRN>S4HCLNT100</RCVPRN>
+    </EDI_DC40>
+    <E1EDK01 SEGMENT="1">
+      <CURCY>EUR</CURCY>
+      <BELNR>WS-2026-004417</BELNR>
+    </E1EDK01>
+    <E1EDK03 SEGMENT="1">
+      <IDDAT>012</IDDAT>
+      <DATUM>20260314</DATUM>
+      <UZEIT>234109</UZEIT>
+    </E1EDK03>
+    <E1EDKA1 SEGMENT="1">
+      <PARVW>AG</PARVW>
+      <PARTN>ONETIME</PARTN>
+      <NAME1>Brigitte Vandersloot</NAME1>
+      <STRAS>Kanaalweg 18</STRAS>
+      <ORT01>Utrecht</ORT01>
+      <PSTLZ>3526 KL</PSTLZ>
+      <LAND1>NL</LAND1>
+    </E1EDKA1>
+    <E1EDP01 SEGMENT="1">
+      <POSEX>000010</POSEX>
+      <MENGE>3.000</MENGE>
+      <MENEE>PCE</MENEE>
+      <VPREI>7.50</VPREI>
+      <E1EDP19 SEGMENT="1">
+        <QUALF>002</QUALF>
+        <IDTNR>TEA-ASSAM-250</IDTNR>
+      </E1EDP19>
+    </E1EDP01>
+    <E1EDP01 SEGMENT="1">
+      <POSEX>000020</POSEX>
+      <MENGE>2.000</MENGE>
+      <MENEE>EA</MENEE>
+      <VPREI>12.95</VPREI>
+      <E1EDP19 SEGMENT="1">
+        <QUALF>002</QUALF>
+        <IDTNR>MUG-STONE-BLUE</IDTNR>
+      </E1EDP19>
+    </E1EDP01>
+    <E1EDP01 SEGMENT="1">
+      <POSEX>000030</POSEX>
+      <MENGE>1.000</MENGE>
+      <MENEE>PCE</MENEE>
+      <VPREI>49.00</VPREI>
+      <E1EDP19 SEGMENT="1">
+        <QUALF>002</QUALF>
+        <IDTNR>KETTLE-GOOSE-1L</IDTNR>
+      </E1EDP19>
+    </E1EDP01>
+  </IDOC>
+</ORDERS05>

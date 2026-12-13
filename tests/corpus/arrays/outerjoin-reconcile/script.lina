@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.outerJoin(payload.ledger, payload.bank, (l) -> l.ref, (b) -> b.ref)
+  map ((row) -> {
+    ref: row.l.ref ?? row.r.ref,
+    status: if (row.l? && row.r?)
+      "matched"
+    else if (row.l?)
+      "ledger-only"
+    else
+      "bank-only"
+  })

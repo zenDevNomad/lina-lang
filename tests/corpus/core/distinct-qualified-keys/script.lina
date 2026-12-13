@@ -1,0 +1,10 @@
+ns s urn:s
+ns t urn:t
+var a = keysOf({
+  s#a: 1,
+  t#a: 1,
+  a @(id: "x"): 1,
+  a: 2
+})
+---
+[sizeOf(distinct(a ++ ["a"])), sizeOf(distinct(["a"] ++ a)), sizeOf(a -- ["a"])]

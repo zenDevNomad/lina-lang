@@ -1,0 +1,3 @@
+output application/json skipNullOn="ARRAYS", indent=false
+---
+[1, null]

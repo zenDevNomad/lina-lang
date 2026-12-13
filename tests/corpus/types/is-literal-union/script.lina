@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+type Cabin = "economy" | "business" | "first"
+type Ten = 10
+---
+{
+  known: "business" is Cabin,
+  unknown: "premium" is Cabin,
+  caseDiffers: "First" is Cabin,
+  ten: 10 is Ten,
+  tenDecimal: 10.0 is Ten,
+  eleven: 11 is Ten
+}

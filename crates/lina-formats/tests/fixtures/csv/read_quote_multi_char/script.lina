@@ -1,0 +1,4 @@
+input payload application/csv quote="|#"
+output application/json indent=false
+---
+payload

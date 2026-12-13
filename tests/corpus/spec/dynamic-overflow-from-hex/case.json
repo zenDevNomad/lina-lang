@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.overflow",
+  "claim": "The `Numbers` functions `fromBinary`, `fromHex` and `fromRadixNumber` are bounded the same way"
+}

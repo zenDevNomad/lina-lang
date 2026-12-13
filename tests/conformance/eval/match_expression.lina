@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+---
+{
+  tier: match (payload.kind) {
+    "vip" -> "gold",
+    "standard" -> "silver",
+    other -> `custom:${other}`
+  },
+  activeLabel: match (payload.active) {
+    true -> "enabled",
+    false -> "disabled",
+    _ -> "unknown"
+  }
+}

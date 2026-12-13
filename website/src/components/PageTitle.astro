@@ -1,0 +1,94 @@
+---
+// The page title with a breadcrumb trail above it: home, then the sidebar
+// groups that lead to this page. A group links to its first page.
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { withBase } from "../site.mjs";
+
+type Entry = (typeof Astro.locals.starlightRoute.sidebar)[number];
+
+const { sidebar, entry } = Astro.locals.starlightRoute;
+
+const firstLink = (entries: Entry[]): string | undefined => {
+  for (const item of entries) {
+    if (item.type === "link") return item.href;
+    const href = firstLink(item.entries);
+    if (href) return href;
+  }
+};
+
+const trail = (entries: Entry[]): { label: string; href?: string }[] | undefined => {
+  for (const item of entries) {
+    if (item.type === "link") {
+      if (item.isCurrent) return [];
+      continue;
+    }
+    const rest = trail(item.entries);
+    if (rest) return [{ label: item.label, href: firstLink(item.entries) }, ...rest];
+  }
+};
+
+const crumbs = trail(sidebar) ?? [];
+// A group's overview page often has the group's name: show it once.
+if (crumbs.at(-1)?.label === entry.data.title) crumbs.pop();
+---
+
+<nav class="lina-breadcrumbs" aria-label="Breadcrumbs">
+  <ol>
+    <li>
+      <a href={withBase("/")} aria-label="Home">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            d="M3 10.5 12 3l9 7.5M5.5 8.5V21h5v-6h3v6h5V8.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </li>
+    {
+      crumbs.map((crumb) => (
+        <li>
+          {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}
+        </li>
+      ))
+    }
+    <li><span aria-current="page">{entry.data.title}</span></li>
+  </ol>
+</nav>
+<Default />
+
+<style>
+  .lina-breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--sl-text-sm);
+  }
+  .lina-breadcrumbs li {
+    display: flex;
+    align-items: center;
+    color: var(--sl-color-gray-3);
+  }
+  .lina-breadcrumbs li + li::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline: 0.7rem;
+    border-block-start: 1.5px solid var(--sl-color-gray-4);
+    border-inline-end: 1.5px solid var(--sl-color-gray-4);
+    transform: rotate(45deg);
+  }
+  .lina-breadcrumbs a {
+    display: flex;
+    color: var(--sl-color-gray-2);
+    text-underline-offset: 0.2em;
+  }
+  .lina-breadcrumbs a:hover {
+    color: var(--sl-color-accent);
+  }
+</style>

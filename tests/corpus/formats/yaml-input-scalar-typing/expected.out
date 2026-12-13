@@ -1,0 +1,14 @@
+{
+  "dec": 42,
+  "plus": 7,
+  "lead": 0.5,
+  "scale": 1.5,
+  "hex": 31,
+  "bighex": 2147483648,
+  "oct": 15,
+  "upperx": "0X1F",
+  "bool1": true,
+  "bool2": false,
+  "word": "yes",
+  "quoted": "it's"
+}

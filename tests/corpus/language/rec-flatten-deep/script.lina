@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+var deepFlat = (x) -> match (x) {
+  arr: Array -> arr
+    flatMap deepFlat($),
+  _ -> [x]
+}
+---
+deepFlat([
+  1,
+  [2, [3, [4, [5]]]],
+  [],
+  [[6]]
+])

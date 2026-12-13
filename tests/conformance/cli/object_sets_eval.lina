@@ -1,0 +1,19 @@
+input payload: {
+  meta: { region: String, tier: String },
+  empty: Null
+}
+---
+{
+  keys: keySet(payload.meta),
+  keysOfAlias: keysOf(payload.meta),
+  names: nameSet(payload.meta),
+  namesOfAlias: namesOf(payload.meta),
+  values: valueSet(payload.meta),
+  valuesOfAlias: valuesOf(payload.meta),
+  entries: entrySet(payload.meta)
+  ,
+  entriesOfAlias: entriesOf(payload.meta),
+  nullNames: namesOf(payload.empty),
+  nullValues: valuesOf(payload.empty),
+  nullEntries: entriesOf(payload.empty)
+}

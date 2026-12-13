@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  z: 1,
+  y: 2,
+  x: 3
+} update {
+  .y -> "changed"
+}

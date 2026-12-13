@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  truncated: Strings.withMaxSize("Customer complaint regarding delayed refund", 18),
+  shorter: Strings.withMaxSize("OK", 10),
+  exact: Strings.withMaxSize("ABCDE", 5),
+  zero: Strings.withMaxSize("ABCDE", 0)
+}

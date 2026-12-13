@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+keysOf({ a: 1, b: 2 })

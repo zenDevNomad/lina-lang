@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  leading: ",x,y" splitBy ",",
+  trailing: "x,y," splitBy ",",
+  doubled: "x,,y" splitBy ",",
+  onlySep: ",," splitBy ","
+}

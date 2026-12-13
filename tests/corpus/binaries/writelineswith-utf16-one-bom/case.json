@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "writeLinesWith",
+    "utf-16",
+    "charset"
+  ],
+  "notes": "UTF-16 writes one byte order mark at the start; UTF-16LE writes none."
+}

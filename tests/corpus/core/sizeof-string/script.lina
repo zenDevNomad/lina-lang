@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  word: sizeOf("lantern"),
+  empty: sizeOf(""),
+  spaces: sizeOf("   "),
+  unicode: sizeOf("Grüße")
+}

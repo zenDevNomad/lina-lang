@@ -1,0 +1,26 @@
+[
+  {
+    key: {
+      name: {
+        localName: "licence",
+        namespace: null
+      },
+      attributes: []
+    },
+    required: true,
+    repeated: false,
+    value: String
+  },
+  {
+    key: {
+      name: {
+        localName: "rating",
+        namespace: null
+      },
+      attributes: []
+    },
+    required: false,
+    repeated: false,
+    value: Number
+  }
+]

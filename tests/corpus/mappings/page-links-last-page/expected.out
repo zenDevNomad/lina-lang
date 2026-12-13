@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "id": "C-0081",
+      "name": "Alder & Finch GmbH"
+    },
+    {
+      "id": "C-0082",
+      "name": "Brightwater Dairy"
+    },
+    {
+      "id": "C-0083",
+      "name": "Cobalt Mining AG"
+    },
+    {
+      "id": "C-0084",
+      "name": "Dunmore Textiles"
+    },
+    {
+      "id": "C-0085",
+      "name": "Elmstead Tooling"
+    },
+    {
+      "id": "C-0086",
+      "name": "Fjordline Seafood"
+    },
+    {
+      "id": "C-0087",
+      "name": "Glenhaven Bakery"
+    }
+  ],
+  "paging": {
+    "total": 87,
+    "offset": 80,
+    "limit": 20,
+    "currentPage": 5,
+    "totalPages": 5,
+    "hasNext": false,
+    "hasPrevious": true,
+    "links": {
+      "self": "/customers?offset=80&limit=20",
+      "previous": "/customers?offset=60&limit=20"
+    }
+  }
+}

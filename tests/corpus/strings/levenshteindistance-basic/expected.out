@@ -1,0 +1,8 @@
+{
+  "classic": 3,
+  "same": 0,
+  "toEmpty": 7,
+  "fromEmpty": 6,
+  "caseDiff": 5,
+  "swap": 2
+}

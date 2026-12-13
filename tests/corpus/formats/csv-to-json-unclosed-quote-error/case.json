@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "csv",
+    "json",
+    "quote",
+    "edge",
+    "error"
+  ],
+  "notes": "a quoted field still open at the end of the input is an error, instead of swallowing the rest of the file."
+}

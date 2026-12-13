@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.rules",
+  "claim": "Numbers compare by numeric value, ignoring scale: `1 == 1.0`, `1.20 == 1.2` and `1e2 == 100` are true, and so is `0.1 + 0.2 == 0.3` (decimal arithmetic)."
+}

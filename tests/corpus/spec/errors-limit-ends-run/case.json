@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "errors.kinds",
+  "claim": "`LR010`, `LR011` and `LR099` MUST end the run whatever the script does.",
+  "flags": [
+    "--max-depth=20"
+  ]
+}

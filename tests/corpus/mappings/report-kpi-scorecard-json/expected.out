@@ -1,0 +1,38 @@
+{
+  "unit": "Contact Centre Leeds",
+  "scorecard": [
+    {
+      "kpi": "firstContactResolution",
+      "actual": 0.71,
+      "target": 0.75,
+      "attainment": "94.7%",
+      "rag": "AMBER"
+    },
+    {
+      "kpi": "avgHandleTimeSec",
+      "actual": 312,
+      "target": 300,
+      "attainment": "96.2%",
+      "rag": "AMBER"
+    },
+    {
+      "kpi": "csat",
+      "actual": 4.6,
+      "target": 4.4,
+      "attainment": "104.5%",
+      "rag": "GREEN"
+    },
+    {
+      "kpi": "abandonRate",
+      "actual": 0.09,
+      "target": 0.05,
+      "attainment": "55.6%",
+      "rag": "RED"
+    }
+  ],
+  "overall": {
+    "index": 88,
+    "rag": "RED"
+  },
+  "redCount": 1
+}

@@ -1,0 +1,5 @@
+{
+  second: |2024-01-02| as Date {format: "dd/MM/yyyy"},
+  ambiguous: |2024-05-01| as Date {format: "dd-MM-yyyy", locale: "de"},
+  localized: |2024-04-03| as Date {format: "d MMMM yyyy", locale: "fr"}
+}

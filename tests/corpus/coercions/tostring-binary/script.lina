@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+import { fromBase64 } from "lina::core::Binaries"
+---
+{ utf8: Coercions.toString(fromBase64("R3LDvMOfZQ=="), "UTF-8"), latin1: Coercions.toString(fromBase64("R3L832U="), "ISO-8859-1") }

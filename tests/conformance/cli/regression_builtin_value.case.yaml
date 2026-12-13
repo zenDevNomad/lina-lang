@@ -1,0 +1,10 @@
+command: eval
+module: regression_builtin_value.lina
+expect:
+  json: regression_builtin_value.expected.json
+tags:
+- regression
+- stdlib
+- transforms
+covers:
+- transforms

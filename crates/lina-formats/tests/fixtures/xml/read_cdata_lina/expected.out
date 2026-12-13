@@ -1,0 +1,8 @@
+{
+  a: {
+    b: "x < y & z" as String {cdata: true},
+    c: "pqr" as String {cdata: true},
+    d: null,
+    e: null
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

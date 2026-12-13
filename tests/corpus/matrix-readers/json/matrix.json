@@ -1,0 +1,35 @@
+{
+  "format": "application/json",
+  "cases": [
+    {
+      "id": "default-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"{\\\"a\\\": 1.50, \\\"b\\\": [1, \\\"x\\\", null], \\\"a\\\": 2}\", \"application/json\")\n",
+      "out": "{\n  a: 1.5,\n  b: [\n    1,\n    \"x\",\n    null\n  ],\n  a: 2\n}"
+    },
+    {
+      "id": "streaming-true-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"{\\\"a\\\": 1.50, \\\"b\\\": [1, \\\"x\\\", null], \\\"a\\\": 2}\", \"application/json\", { streaming: true })\n",
+      "out": "{\n  a: 1.5,\n  b: [\n    1,\n    \"x\",\n    null\n  ],\n  a: 2\n}"
+    },
+    {
+      "id": "streaming-false-doc",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"{\\\"a\\\": 1.50, \\\"b\\\": [1, \\\"x\\\", null], \\\"a\\\": 2}\", \"application/json\", { streaming: false })\n",
+      "out": "{\n  a: 1.5,\n  b: [\n    1,\n    \"x\",\n    null\n  ],\n  a: 2\n}"
+    },
+    {
+      "id": "default-scalar",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"x\\\"\", \"application/json\")\n",
+      "out": "\"x\""
+    },
+    {
+      "id": "streaming-true-scalar",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"x\\\"\", \"application/json\", { streaming: true })\n",
+      "out": "\"x\""
+    },
+    {
+      "id": "streaming-false-scalar",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"x\\\"\", \"application/json\", { streaming: false })\n",
+      "out": "\"x\""
+    }
+  ]
+}

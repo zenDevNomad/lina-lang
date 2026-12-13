@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var total = sumAll([1, 2])
+---
+total

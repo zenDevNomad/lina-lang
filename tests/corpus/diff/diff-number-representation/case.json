@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "diff",
+    "edge"
+  ],
+  "notes": "Numbers are compared by value, so 1 and 1.0 match."
+}

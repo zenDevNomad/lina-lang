@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+import Math from "lina::util::Math"
+---
+{
+  sinOne: Math.sin(1),
+  deg: Math.toDegrees(1),
+  rad: Math.toRadians(-90),
+  log: Math.log10(0.001),
+  tanHalfPi: Math.tan(Math.PI / 2),
+  cosHalfPi: Math.cos(Math.PI / 2)
+}

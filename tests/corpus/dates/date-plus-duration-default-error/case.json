@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "dates",
+    "periods",
+    "default",
+    "error"
+  ],
+  "notes": "default does not catch the failed addition."
+}

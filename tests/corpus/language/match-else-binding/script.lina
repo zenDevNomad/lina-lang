@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match (5) {
+  1 -> "one",
+  x -> x
+}

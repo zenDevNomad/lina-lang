@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var rate = "n/a" as Number
+---
+10 / 0

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "`orderBy` is stable and sorts ascending by the criterion; objects are sorted by member (`{c: 3, a: 1} orderBy $$`)."
+}

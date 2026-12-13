@@ -1,0 +1,6 @@
+[
+  {"crmId": "CRM-5501", "company": "Ballymore Cheese Co.", "vat": "ie6388047v", "vip": true,
+   "address": {"line1": "Unit 4, Creamery Lane", "line2": "", "postcode": "P72 X221", "town": "Macroom"}, "creditLimit": 25000},
+  {"crmId": "CRM-5502", "company": "Seaview Holiday Lets", "vat": null, "currency": "GBP",
+   "address": {"line1": "22 Esplanade", "line2": "Flat 3", "postcode": "TR18 4NP", "town": "Penzance", "country": "gb"}}
+]

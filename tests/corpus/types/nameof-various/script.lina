@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+type Invoice = { no: String }
+type Lines = Array<Invoice>
+type Lane = "north" | "south"
+import Types from "lina::core::Types"
+---
+{
+  alias: Types.nameOf(Invoice),
+  arrayAlias: Types.nameOf(Lines),
+  union: Types.nameOf(Lane),
+  builtin: Types.nameOf(String),
+  fromValue: Types.nameOf(typeOf([1])),
+  item: Types.nameOf(Types.arrayItem(Lines)),
+  field: Types.nameOf(Types.objectFields(Invoice)[(0)].value)
+}

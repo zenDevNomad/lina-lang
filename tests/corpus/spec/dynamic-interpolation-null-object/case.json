@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "`null` is never converted: `\"$(null)\"` fails. Objects and arrays are not text (`\"o=$({a: 1})\"` fails)."
+}

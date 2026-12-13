@@ -1,0 +1,6 @@
+--XB
+Content-Type: application/xml; writeDeclaration=true
+Content-Disposition: form-data; name="n"
+
+<a>1</a>
+--XB--

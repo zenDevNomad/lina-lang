@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "compare",
+    "default",
+    "error"
+  ],
+  "notes": "A comparison of different types is a type error, which default does not replace."
+}

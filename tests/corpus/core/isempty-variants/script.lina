@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  str: isEmpty(""),
+  space: isEmpty(" "),
+  arr: isEmpty([]),
+  arrNull: isEmpty([null]),
+  obj: isEmpty({}),
+  nul: isEmpty(null),
+  full: isEmpty("x")
+}

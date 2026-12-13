@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "binary",
+    "json"
+  ],
+  "notes": "The JSON writer writes a Binary as Base64, or as hexadecimal when it carries base: \"16\"."
+}

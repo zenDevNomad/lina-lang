@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "round",
+    "rounding"
+  ],
+  "notes": "round uses half-up away from zero for .5 values."
+}

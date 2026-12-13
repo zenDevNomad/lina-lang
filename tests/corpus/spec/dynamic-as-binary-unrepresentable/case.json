@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "Encoding text with a character the encoding cannot represent (`\"€\" as Binary {encoding: \"ISO-8859-1\"}`) and decoding bytes that are not valid in it (the byte `FF` as UTF-8) fail with `LR002`; nothing is replaced by `?` or U+FFFD."
+}

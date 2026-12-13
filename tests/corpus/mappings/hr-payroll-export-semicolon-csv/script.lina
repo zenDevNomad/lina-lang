@@ -1,0 +1,25 @@
+%lina 0.1
+output application/csv separator=";" header=true quoteValues=false
+var amt = (n: Number) -> n as String { format: "0.00" }
+var allowance = (p, kind: String) -> sum(p.allowances ?? []
+  filter $.type == kind
+  map $.amount)
+var slips = payload.payslips
+  orderBy $.personnelNo
+---
+slips
+  map ((p) -> do {
+    var extras = sum(p.allowances.amount ?? [])
+    ---
+    {
+      PERSNR: p.personnelNo,
+      NAME: p.lastName ++ " " ++ p.firstName,
+      PERIODE: ((p.period ++ "-01") as Date) as String { format: "MM/yyyy" },
+      BRUTTO: amt(p.gross),
+      PENDLER: amt(allowance(p, "commute")),
+      NACHT: amt(allowance(p, "night")),
+      ZULAGEN: amt(extras),
+      ABZUEGE: amt(p.deductions),
+      NETTO: amt(p.gross + extras - p.deductions)
+    }
+  })

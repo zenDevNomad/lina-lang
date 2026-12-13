@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  base: Strings.substringBeforeLast("statement.2024.final.pdf", "."),
+  dir: Strings.substringBeforeLast("/var/inbox/batch/file.csv", "/"),
+  notFound: Strings.substringBeforeLast("plain", "."),
+  atStart: Strings.substringBeforeLast(".hidden", ".")
+}

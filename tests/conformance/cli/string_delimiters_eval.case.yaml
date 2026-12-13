@@ -1,0 +1,11 @@
+command: eval
+module: string_delimiters.lina
+payload:
+  file: string_delimiters.payload.json
+expect:
+  json: string_delimiters.expected.json
+tags:
+- stdlib
+- strings
+covers:
+- strings

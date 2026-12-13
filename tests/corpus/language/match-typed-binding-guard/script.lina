@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+---
+[
+  12,
+  3,
+  "ok",
+  "late",
+  true
+]
+  map ((reading) -> match (reading) {
+    n: Number if n >= 10 -> "high $(n)",
+    n: Number -> "low $(n)",
+    s: "ok" if sizeOf(s) == 2 -> "fine",
+    s: String if s startsWith "l" -> "word $(s)",
+    _ -> "other"
+  })

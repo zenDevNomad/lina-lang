@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  sum: sum(payload.meter.*reading
+    map $ as Number),
+  peak: max(payload.meter.*reading
+    map $ as Number),
+  unit: payload.meter.@unit
+}

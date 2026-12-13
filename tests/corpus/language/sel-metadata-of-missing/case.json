@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "metadata",
+    "null"
+  ],
+  "notes": "The metadata of a selection that found nothing is null; that of null is {}."
+}

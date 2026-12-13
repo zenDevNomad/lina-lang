@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "pagination",
+    "links",
+    "params",
+    "floor",
+    "ceil",
+    "conditional-fields"
+  ],
+  "params": {
+    "offset": "40",
+    "limit": "20"
+  }
+}

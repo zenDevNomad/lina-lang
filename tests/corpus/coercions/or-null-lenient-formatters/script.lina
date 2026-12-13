@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+var any = (v: Any) -> v
+---
+[Coercions.toNumberOrNull(1, any([{}])), Coercions.toLocalDateTimeOrNull(1, any([1, {}])), Coercions.toDateOrNull("2024-01-02", any([1, { format: "yyyy-MM-dd" }]))]

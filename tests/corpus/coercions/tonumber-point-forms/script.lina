@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+[Coercions.toNumber("5."), "5." as Number, Coercions.toNumber("-.25"), Coercions.toNumber("+7")]

@@ -1,0 +1,43 @@
+# Equivalences the specification states: `<section key> <A> ≡ <B>`. Both sides
+# must lower to the same tree (`cargo run -p xtask -- spec-claims`); `⏎` stands
+# for a line break.
+lex.keywords map(xs, (x) -> x + 1) ≡ xs map (x) -> x + 1
+syntax.lina.grammar xs map (x) -> x * 2 filter (y) -> y > 2 ≡ xs map (x) -> (x * 2 filter (y) -> y > 2)
+syntax.lina.grammar xs map f ?? g ≡ xs map (f ?? g)
+syntax.lina.grammar a ?? b map f ≡ (a ?? b) map f
+syntax.lina.grammar x with { a: 1 } ?? 2 ≡ (x with { a: 1 }) ?? 2
+syntax.lina.grammar a ?? b with { c: 1 } ≡ (a ?? b) with { c: 1 }
+syntax.lina.grammar a ++ b <~ m ≡ (a ++ b) <~ m
+syntax.lina.grammar x <~ m1 <~ m2 ≡ (x <~ m1) <~ m2
+syntax.lina.grammar xs joinBy "," ≡ joinBy(xs, ",")
+syntax.lina.grammar a f b g c ≡ g(f(a, b), c)
+syntax.lina.grammar 1 to n - 1 ≡ 1 to (n - 1)
+syntax.lina.grammar 1 to 3 is Range ≡ (1 to 3) is Range
+syntax.lina.grammar 1 to 3 map $ * 2 ≡ (1 to 3) map ($ * 2)
+syntax.lina.grammar to(1, 3) ≡ 1 to 3
+syntax.lina.grammar 1 + 1 is Number == true ≡ ((1 + 1) is Number) == true
+syntax.lina.grammar x -> x + 1 ≡ (x) -> x + 1
+syntax.lina.grammar (x.a).b ≡ x.a.b
+syntax.lina.grammar a default b ≡ a ?? b
+syntax.prec 10 + 7 % 3 ≡ 10 + (7 % 3)
+syntax.prec 1 + 2 as String ≡ 1 + (2 as String)
+syntax.prec "1" as Number + 2 ≡ ("1" as Number) + 2
+syntax.prec !true == false ≡ (!true) == false
+syntax.prec - 2 * 3 ≡ (-2) * 3
+syntax.prec null ?? 1 ++ [2] ≡ null ?? (1 ++ [2])
+syntax.prec null default 1 ?? 2 ≡ null default (1 ?? 2)
+syntax.prec null ?? [1] map (x) -> x ≡ (null ?? [1]) map ((x) -> x)
+syntax.prec true || false && false ≡ true || (false && false)
+syntax.prec [1] ++ [2] <~ {n: 2} map (x) -> x ≡ (([1] ++ [2]) <~ {n: 2}) map ((x) -> x)
+syntax.prec "x" ++ 1 - 1 ≡ ("x" ++ 1) - 1
+syntax.prec -x as Number ≡ -(x as Number)
+syntax.prec !x as Boolean ≡ !(x as Boolean)
+syntax.prec a == b < c ≡ a == (b < c)
+syntax.prec a && b == c ≡ a && (b == c)
+syntax.prec a ?? b || c ≡ a ?? (b || c)
+syntax.prec a - b - c ≡ (a - b) - c
+syntax.prec a + b * c ≡ a + (b * c)
+syntax.selectors x.^ map f ≡ (x.^) map f
+syntax.selectors x.* default [0] ≡ (x.*) default [0]
+syntax.types type T = A | B & C⏎---⏎1 ≡ type T = A | (B & C)⏎---⏎1
+syntax.types x is Number < 3 ≡ (x is Number) < 3

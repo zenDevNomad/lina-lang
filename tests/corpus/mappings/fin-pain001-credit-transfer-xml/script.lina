@@ -1,0 +1,40 @@
+%lina 0.1
+output application/xml encoding="UTF-8"
+ns doc urn:iso:std:iso:20022:tech:xsd:pain.001.001.09
+var batch = payload
+var total = sum(batch.payments.amount)
+---
+{
+  doc#Document: {
+    doc#CstmrCdtTrfInitn: {
+      doc#GrpHdr: {
+        doc#MsgId: batch.batchId,
+        doc#CreDtTm: (batch.createdAt as DateTime >> "+01:00") as String { format: "yyyy-MM-dd'T'HH:mm:ssxxx" },
+        doc#NbOfTxs: sizeOf(batch.payments),
+        doc#CtrlSum: total as String { format: "0.00" },
+        doc#InitgPty: { doc#Nm: batch.debtor.name }
+      },
+      doc#PmtInf: {
+        doc#PmtInfId: batch.batchId ++ "-01",
+        doc#PmtMtd: "TRF",
+        doc#ReqdExctnDt: { doc#Dt: batch.executionDate },
+        doc#Dbtr: { doc#Nm: batch.debtor.name },
+        doc#DbtrAcct: { doc#Id: { doc#IBAN: batch.debtor.iban } },
+        (batch.payments
+          map ((p, i) -> {
+            doc#CdtTrfTxInf: {
+              doc#PmtId: { doc#EndToEndId: p.e2e ?? "NOTPROVIDED-$(i + 1)" },
+              doc#Amt: { doc#InstdAmt @(Ccy: p.currency): p.amount as String { format: "0.00" } },
+              doc#Cdtr: { doc#Nm: p.creditor },
+              doc#CdtrAcct: {
+                doc#Id: {
+                  doc#IBAN: p.iban replace " " with ((it, index) -> "")
+                }
+              },
+              (doc#RmtInf: { doc#Ustrd: p.reference[0 to min([sizeOf(p.reference), 140]) - 1] }) if p.reference != null
+            }
+          }))
+      }
+    }
+  }
+}

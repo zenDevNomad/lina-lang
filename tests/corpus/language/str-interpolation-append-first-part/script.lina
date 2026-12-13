@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+---
+try(() -> "$(7)$payload").error.message

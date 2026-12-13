@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.overflow",
+  "claim": "a non-zero argument or result above about `1.8E+308` or below about `2.2E-308` in magnitude fails with numeric overflow, `LR003` … (`sqrt(1E+400)`, `Math::log10(1E-400)` and `10 pow 400.5` fail)"
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{
+  zero: Math.sin(0),
+  halfPi: Math.sin(Math.PI / 2),
+  one: Math.sin(1),
+  negative: Math.sin(-1),
+  pi: Math.sin(Math.PI)
+}

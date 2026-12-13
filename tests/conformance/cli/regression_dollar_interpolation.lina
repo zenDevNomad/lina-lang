@@ -1,0 +1,3 @@
+var n = 1
+---
+["id=$(payload.id)", 'name=$(payload.name)', "n=$n", "cost \$5", `t=${n} and $(n + 1)`]

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Periods from "lina::core::Periods"
+---
+payload
+  map ((e) -> { name: e.name, tenure: Periods.between(|2025-01-01|, e.hired as Date) })

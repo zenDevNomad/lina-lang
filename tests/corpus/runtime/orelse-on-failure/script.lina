@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+{
+  fallback: Runtime.orElse(Runtime.try(() -> Runtime.fail("x")), () -> "default-carrier"),
+  kept: Runtime.orElse(Runtime.try(() -> "DHL"), () -> "default-carrier")
+}

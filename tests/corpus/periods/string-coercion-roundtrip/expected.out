@@ -1,0 +1,6 @@
+{
+  "toString": "P1Y2M3D",
+  "fromString": "PT45M",
+  "normalizedDuration": "PT1H30M",
+  "dayTime": "PT51H"
+}

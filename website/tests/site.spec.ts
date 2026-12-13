@@ -1,0 +1,131 @@
+import { test, expect, url, noOverflow, done } from "./site";
+import builds from "../src/generated/downloads.json" with { type:"json" };
+import { installer } from "../src/lib/install.mjs";
+import { production } from "../src/site.mjs";
+
+test("the homepage stays light, plays the film on request and opens its real example",async({page})=>{
+  const assets:string[] = [];
+  page.on("request",r=>assets.push(r.url()));
+  await page.goto(url());
+  await expect(page.getByRole("heading",{level:1})).toContainText("Give your data");
+  await expect(page.locator("#film")).not.toHaveAttribute("src",/.+/);
+  expect(assets.filter(link=>link.includes(".wasm")||link.includes(".mp4")||link.includes("lab-ui"))).toEqual([]);
+  await page.locator('[data-choice="dispatch"]').click();
+  await expect(page.locator('[data-demo="dispatch"]')).toBeVisible();
+  await page.locator("#watch").click();
+  await expect(page.locator("#premiere")).toBeVisible();
+  await expect.poll(()=>page.locator("#film").evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeGreaterThan(.1);
+  expect(await page.locator("#film").evaluate((el:HTMLVideoElement)=>el.duration)).toBeCloseTo(36,1);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#film")).toHaveJSProperty("paused",true);
+  await page.locator("#watch").click();
+  await page.getByText("Try the film’s example").click();
+  await done(page);
+  await expect(page.locator("#result-editor")).toContainText("OSLO,0.75");
+  await noOverflow(page);
+});
+
+test("mobile navigation and the theme follow readers into the docs",async({page})=>{
+  await page.setViewportSize({width:375,height:812});
+  await page.goto(url());
+  await noOverflow(page);
+  await page.getByLabel("Toggle dark mode").click();
+  await page.getByLabel("Navigation",{exact:true}).click();
+  await page.getByRole("link",{name:"Docs",exact:true}).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(page.locator("h1")).toHaveText("Lina documentation");
+  await noOverflow(page);
+  await page.locator("button[popovertarget='starlight__sidebar']").click();
+  await page.getByRole("navigation",{name:"Main"}).getByRole("link",{name:"Tutorial",exact:true}).click();
+  await expect(page.locator("#live")).toContainText("Live");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await noOverflow(page);
+});
+
+test("the docs have a single tutorial in main navigation, with no second course in the sidebar",async({page})=>{
+  await page.goto(url("guide/"));
+  const sidebar = page.locator("#starlight__sidebar");
+  await expect(sidebar).toBeVisible();
+  await expect(sidebar.getByRole("link",{name:/tutorial/i})).toHaveCount(0);
+  await expect(sidebar).not.toContainText("Order pipeline");
+  const link = page.getByRole("navigation",{name:"Main"}).getByRole("link",{name:"Tutorial",exact:true});
+  await expect(link).toHaveCount(1);
+  await link.click();
+  await expect(page.locator("#live")).toContainText("Live");
+  expect(page.url().split("#")[0]).toBe(url("tutorial/"));
+});
+
+test("the function finder supports keyboard lookup, overloads and links to the correct editor",async({page})=>{
+  await page.goto(url("reference/#lina-core/%2B%2B"));
+  await expect(page.locator("#entry-name")).toHaveText("++");
+  await page.locator("#show-overloads").click();
+  await expect(page.locator("#show-overloads")).toHaveAttribute("aria-expanded","true");
+  await page.keyboard.press("/");
+  await expect(page.locator("#function-query")).toBeFocused();
+  await page.keyboard.insertText("map");
+  await expect(page.locator("#entry-name")).toHaveText("map");
+  await page.locator("#module").selectOption("lina::Core");
+  await expect(page.locator("#entry-module")).toHaveText("lina::Core");
+  await page.locator("#function-query").fill("no such method zzz");
+  await expect(page.locator("#no-entry")).toBeVisible();
+  await page.locator("#reset-search").click();
+  await page.locator("#function-query").fill("map");
+  await page.locator("#try-function").click();
+  await done(page);
+  await expect(page.locator("#result-editor")).toContainText("A1");
+});
+
+test("the phone reference opens, preserves a filter and identifies CLI examples",async({page})=>{
+  await page.setViewportSize({width:360,height:740});
+  await page.goto(url("reference/"));
+  await page.locator("#function-query").fill("currentMilliseconds");
+  await page.locator("#function-query").press("Enter");
+  await expect(page.locator("#entry-name")).toHaveText("currentMilliseconds");
+  await expect(page.locator("#use-cli")).toBeVisible();
+  await expect(page.locator("#try-function")).toBeHidden();
+  await noOverflow(page);
+  await page.locator("#go-back").click();
+  await expect(page.locator("#function-query")).toHaveValue("currentMilliseconds");
+});
+
+test("download selectors always agree with the digest, archive and commands",async({page})=>{
+  await page.goto(url("download/"));
+  await expect(page.locator(".build-version code")).toHaveText(builds.revision.slice(0,12));
+  await expect(page.getByRole("link",{name:"Rust source for this build"})).toHaveAttribute("href",production+"/cli/"+builds.source.file);
+  for (const item of builds.downloads) {
+    const {os}=installer(item);
+    await page.locator(`[data-os="${os}"]`).click();
+    const chip=page.locator(`[data-choice="${item.target}"]`);
+    if (await chip.isVisible()) await chip.click();
+    const archive=page.locator("a[download]:visible");
+    await expect(archive).toHaveAttribute("href",production+"/cli/"+item.file);
+    await expect(page.locator("pre:visible")).toContainText(item.sha256);
+    await expect(page.locator("pre:visible")).toContainText(item.file);
+    await noOverflow(page);
+  }
+  await page.getByText("Source archive SHA-256").click();
+  await expect(page.getByText(builds.source.sha256)).toBeVisible();
+  await noOverflow(page);
+  await page.setViewportSize({width:360,height:740});
+  await noOverflow(page);
+  await page.locator("#arch-help").click();
+  await expect(page.locator("#processor")).toBeVisible();
+});
+
+test("search the documentation for the playground guide",async({page})=>{
+  await page.goto(url("docs/"));
+  await page.getByRole("button",{name:/^Search/}).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("textbox").fill("Using the playground");
+  await expect(dialog.getByRole("link",{name:"Using the playground",exact:true}).first()).toHaveAttribute("href",/\/tools\/playground\//);
+});
+
+test("documentation examples carry the named inputs into the playground",async({page})=>{
+  await page.goto(url("tools/playground/"));
+  const link = page.getByRole("link",{name:"Try it in the playground"}).first();
+  await expect(link).toHaveAttribute("href",/#workspace=/);
+  await link.click();
+  await done(page);
+  await expect(page.locator("#result-editor")).toContainText("38.5");
+  await noOverflow(page);
+});

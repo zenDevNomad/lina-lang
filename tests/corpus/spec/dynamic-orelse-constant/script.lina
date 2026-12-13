@@ -1,0 +1,4 @@
+import try, orElse from lina::Runtime
+var f = () -> 1
+---
+try(f) orElse 0

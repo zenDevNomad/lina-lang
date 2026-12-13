@@ -1,0 +1,12 @@
+%YAML 1.2
+---
+b:
+  - null
+  - 1
+  - null
+c: {}
+e:
+  - null
+f:
+  h:
+    - null

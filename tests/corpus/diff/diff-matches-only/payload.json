@@ -1,0 +1,1 @@
+{"cases": [{"name": "tariff", "got": {"rate": 0.21}, "want": {"rate": 0.21}}, {"name": "zone", "got": {"zone": "B"}, "want": {"zone": "C"}}]}

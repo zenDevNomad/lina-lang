@@ -1,0 +1,10 @@
+--XB
+Content-Disposition: form-data; name="a"
+
+hello
+--XB
+Content-Disposition: form-data; name="j"; filename="x.json"
+Content-Type: application/json
+
+{"k": [1, 2]}
+--XB--

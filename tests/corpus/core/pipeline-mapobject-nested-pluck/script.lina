@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+payload
+  mapObject ((dept, name) -> {
+    (name): dept pluck $$
+  })

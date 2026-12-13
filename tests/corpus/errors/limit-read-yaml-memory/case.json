@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "read",
+    "memory",
+    "yaml"
+  ],
+  "notes": "`read` parses within the run's memory limit, as inputs are read",
+  "flags": [
+    "--max-memory=64M"
+  ]
+}

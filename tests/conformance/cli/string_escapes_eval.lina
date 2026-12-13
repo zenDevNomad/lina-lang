@@ -1,0 +1,2 @@
+---
+{ unicode: "Aé😀", control: "a\tb\/c", dollar: "\$(literal)", template: `xA${1 + 1}` }

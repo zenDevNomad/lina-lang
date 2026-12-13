@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  down: floor(1.8),
+  exact: floor(3),
+  neg: floor(-1.2),
+  tiny: floor(-0.0001),
+  half: floor(2.5)
+}

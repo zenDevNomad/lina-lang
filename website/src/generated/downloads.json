@@ -1,0 +1,41 @@
+{
+  "version": "0.1.0-rc1",
+  "revision": "03e5a259b67702da95cacfc20d5da4c82ff3d53a",
+  "source": {
+    "file": "lina-0.1.0-rc1-03e5a259b677-source.tar.gz",
+    "bytes": 2432655,
+    "sha256": "8dd717d84818036497cdcae10c48a83f70f4124f9422c87ed3b47ef09528700d"
+  },
+  "downloads": [
+    {
+      "target": "aarch64-apple-darwin",
+      "file": "lina-0.1.0-rc1-03e5a259b677-aarch64-apple-darwin.tar.gz",
+      "bytes": 9935831,
+      "sha256": "e4b6c9b0d7e39c6a3fc268e0c7438ef87dbb52ee0f93a73a637135fc3aac2da2"
+    },
+    {
+      "target": "x86_64-apple-darwin",
+      "file": "lina-0.1.0-rc1-03e5a259b677-x86_64-apple-darwin.tar.gz",
+      "bytes": 10682918,
+      "sha256": "81919441bd3adc3f1af33125aad4635f213c71296d7ccf8c0a36586d287214a9"
+    },
+    {
+      "target": "x86_64-unknown-linux-musl",
+      "file": "lina-0.1.0-rc1-03e5a259b677-x86_64-unknown-linux-musl.tar.gz",
+      "bytes": 11033479,
+      "sha256": "f5e52e81e31e4371ae29e16cc0fbb107bd8d5daf9ade92ec14263a0a1ed160f0"
+    },
+    {
+      "target": "aarch64-unknown-linux-musl",
+      "file": "lina-0.1.0-rc1-03e5a259b677-aarch64-unknown-linux-musl.tar.gz",
+      "bytes": 10245980,
+      "sha256": "4cd3aca64ce1006093739e14beba377d7ebeaf6491718c95c48092736f2e5582"
+    },
+    {
+      "target": "x86_64-pc-windows-gnu",
+      "file": "lina-0.1.0-rc1-03e5a259b677-x86_64-pc-windows-gnu.zip",
+      "bytes": 10618425,
+      "sha256": "4eeb29d740ff68cb7914cdc6a63e352a00a3dd13dc95d0c955dfc2303a211ba9"
+    }
+  ]
+}

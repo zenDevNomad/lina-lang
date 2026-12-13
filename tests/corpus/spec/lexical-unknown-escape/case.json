@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.string",
+  "claim": "Any other escape, a backslash before a line break in a backtick string, and `\\u` without four hex digits, MUST be reported as an error."
+}

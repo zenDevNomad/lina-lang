@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "order",
+    "csv",
+    "flatMap",
+    "number-format",
+    "date-format",
+    "header-options",
+    "quoteValues",
+    "escape"
+  ],
+  "notes": "with quoteValues=true every value is quoted and an embedded double quote is doubled."
+}

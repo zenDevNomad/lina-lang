@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+ns b http://bank.example/ns
+---
+payload.b#statement.*b#tx
+  groupBy $.@kind
+  mapObject ((txs, kind) -> {
+    (kind): txs
+      map $ as Number
+  })

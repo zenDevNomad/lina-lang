@@ -1,0 +1,11 @@
+{
+  "isValid": true,
+  "raw": "http://[2001:db8::7]:8080/health",
+  "host": "[2001:db8::7]",
+  "authority": "[2001:db8::7]:8080",
+  "path": "/health",
+  "port": 8080,
+  "scheme": "http",
+  "isAbsolute": true,
+  "isOpaque": false
+}

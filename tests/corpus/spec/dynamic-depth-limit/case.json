@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.recursion",
+  "claim": "Exceeding the depth limit (default 10,000, `--max-depth`) ends the run with `LR010`"
+}

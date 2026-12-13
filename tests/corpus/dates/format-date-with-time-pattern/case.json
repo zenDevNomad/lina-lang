@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "format",
+    "as-string",
+    "error"
+  ],
+  "notes": "A Date has no hour field to format."
+}

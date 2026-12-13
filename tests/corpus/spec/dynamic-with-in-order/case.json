@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.update",
+  "claim": "`x with { a.b: v, … }` sets each path in an Object, creating missing objects on the way, in the order written."
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Dates from "lina::core::Dates"
+---
+Dates.time({
+  hour: 8,
+  minutes: 15,
+  seconds: 59.5,
+  timeZone: |Z|
+})

@@ -1,0 +1,23 @@
+{
+  "firstActive": {
+    "id": 2,
+    "active": true,
+    "score": 6
+  },
+  "firstActiveIndex": 1,
+  "missingActiveIndex": -1,
+  "scoreTotal": 18,
+  "nullFirstActive": null,
+  "nullFirstActiveIndex": null,
+  "nullScoreTotal": null,
+  "dividedTags": [
+    [
+      "vip",
+      "eu"
+    ],
+    [
+      "gold"
+    ]
+  ],
+  "nullDivided": null
+}

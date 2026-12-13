@@ -1,0 +1,11 @@
+%YAML 1.2
+---
+a: null
+b:
+  - 1
+c:
+  d: null
+e: []
+f:
+  g: null
+  h: []

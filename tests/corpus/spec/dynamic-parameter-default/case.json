@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "Parameters MAY have defaults (`var f = (a, b = 10) -> a + b`; `f(1)` is `11`)."
+}

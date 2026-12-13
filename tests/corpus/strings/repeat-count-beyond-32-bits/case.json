@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "repeat",
+    "edge",
+    "error"
+  ],
+  "notes": "A count too large for a 32-bit index exceeds the string limit on every host instead of wrapping to an empty string."
+}

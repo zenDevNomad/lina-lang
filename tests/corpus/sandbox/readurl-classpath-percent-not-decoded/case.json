@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "readUrl",
+    "classpath",
+    "sandbox",
+    "error"
+  ],
+  "notes": "classpath paths are not percent-decoded: this names a file called `%2e%2e%2fsecret.json`."
+}

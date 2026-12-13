@@ -1,0 +1,9 @@
+--XB
+Content-Disposition: form-data; name="other"; filename="f"; extra="e"
+
+x
+--XB
+Content-Disposition: form-data; filename="g"
+
+y
+--XB--

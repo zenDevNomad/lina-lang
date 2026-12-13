@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+var d = |2024-03-07|
+---
+{
+  iso: d as String { format: "yyyy-MM-dd" },
+  eu: d as String { format: "dd.MM.yyyy" },
+  us: d as String { format: "MM/dd/yyyy" },
+  compact: d as String { format: "yyyyMMdd" },
+  short: d as String { format: "d/M/yy" }
+}

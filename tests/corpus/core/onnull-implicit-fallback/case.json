@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "onNull",
+    "map",
+    "implicit-lambda"
+  ],
+  "notes": "A fallback that uses $ becomes a function without parameters, whose $ is the item of the outer map."
+}

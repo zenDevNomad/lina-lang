@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "When the value is a String that spells what was needed, the help shows the `as` that converts it."
+}

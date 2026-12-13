@@ -1,0 +1,4 @@
+input payload application/csv bodyStartLineNumber=100000000000
+output application/json indent=false
+---
+payload

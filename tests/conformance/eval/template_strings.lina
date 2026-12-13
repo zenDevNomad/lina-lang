@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  greeting: `Hello ${upper(payload.name default "guest")}!`,
+  summary: `items=${sizeOf(payload.items)}`
+}

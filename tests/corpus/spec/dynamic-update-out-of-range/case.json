@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.update",
+  "claim": "A step that does not apply (a field step on an array, an index out of range, a field that is not there) leaves the value unchanged: `{a: 1, b: 2} update { [-1] -> 0 }` is `{a: 1, b: 0}`, and `{a: 1} update { [3] -> 0 }` is `{a: 1}`."
+}

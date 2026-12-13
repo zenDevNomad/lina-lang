@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Ann, Lee",
+    "note": "said \"hi\"",
+    "qty": "1"
+  },
+  {
+    "name": "Bo",
+    "note": "",
+    "qty": ""
+  },
+  {
+    "name": "multi\nline",
+    "note": "x",
+    "qty": "3"
+  }
+]

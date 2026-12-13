@@ -1,0 +1,38 @@
+%lina 0.1
+output application/xml
+ns inv urn:oasis:names:specification:ubl:schema:xsd:Invoice-2
+ns cac urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2
+ns cbc urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2
+var ccy = payload.currency
+var amt = (n) -> n as String { format: "0.00" }
+var net = sum(payload.lines
+  map $.qty * $.price)
+var tax = net * payload.taxPercent / 100
+---
+{
+  inv#Invoice: {
+    cbc#UBLVersionID: "2.1",
+    cbc#ID: payload.number,
+    cbc#IssueDate: payload.issued,
+    cbc#InvoiceTypeCode: "380",
+    cbc#DocumentCurrencyCode: ccy,
+    cac#AccountingSupplierParty: { cac#Party: { cac#PartyName: { cbc#Name: payload.seller } } },
+    cac#AccountingCustomerParty: { cac#Party: { cac#PartyName: { cbc#Name: payload.buyer } } },
+    cac#TaxTotal: { cbc#TaxAmount @(currencyID: ccy): amt(tax) },
+    cac#LegalMonetaryTotal: {
+      cbc#LineExtensionAmount @(currencyID: ccy): amt(net),
+      cbc#TaxInclusiveAmount @(currencyID: ccy): amt(net + tax),
+      cbc#PayableAmount @(currencyID: ccy): amt(net + tax)
+    },
+    (payload.lines
+      map ((l, i) -> {
+        cac#InvoiceLine: {
+          cbc#ID: i + 1,
+          cbc#InvoicedQuantity @(unitCode: l.unit): l.qty,
+          cbc#LineExtensionAmount @(currencyID: ccy): amt(l.qty * l.price),
+          cac#Item: { cbc#Name: l.name },
+          cac#Price: { cbc#PriceAmount @(currencyID: ccy): amt(l.price) }
+        }
+      }))
+  }
+}

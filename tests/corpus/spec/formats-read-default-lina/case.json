@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.inputs",
+  "claim": "The `read` function reads a String or Binary in the MIME type of its second argument (default `application/lina`), with reader properties from an optional third argument."
+}

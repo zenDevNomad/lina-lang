@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "array",
+    "error"
+  ],
+  "notes": "nested destructuring inside an array pattern is not parsed."
+}

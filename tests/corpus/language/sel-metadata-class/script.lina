@@ -1,0 +1,4 @@
+%lina 0.1
+var d = "2024-03-05" as Date { format: "yyyy-MM-dd" }
+---
+{ hasMeta: d.^ != null, fmt: d.^format }

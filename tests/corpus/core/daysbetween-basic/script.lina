@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  week: daysBetween(|2026-10-12|, |2026-10-19|),
+  same: daysBetween(|2026-10-19|, |2026-10-19|),
+  back: daysBetween(|2026-10-19|, |2026-10-12|),
+  leap: daysBetween(|2028-02-01|, |2028-03-01|)
+}

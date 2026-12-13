@@ -1,0 +1,10 @@
+[
+  1234.5 as String { format: "#,##0.00" },
+  0.25 as String { format: "0%" },
+  1234 as String { format: "0.00E0" },
+  5 as String { format: "'n='0" },
+  |2024-03-05T10:20:30.123+02:00| as String { format: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX" },
+  |2024-03-05T10:20:30Z| as String { format: "XXX" },
+  ("2024-03-05T10:20:30Z" as DateTime >> "Europe/Berlin") as String { format: "VV" },
+  "1,234.50" as Number { format: "#,##0.00" }
+]

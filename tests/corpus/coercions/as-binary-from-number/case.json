@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "as",
+    "binary",
+    "number"
+  ],
+  "notes": "A Number becomes one byte: the low byte of its integer part."
+}

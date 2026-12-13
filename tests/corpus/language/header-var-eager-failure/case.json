@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "var",
+    "header",
+    "error"
+  ],
+  "notes": "Header variables are evaluated even when the body does not use them."
+}

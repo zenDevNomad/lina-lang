@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+import Values from "lina::util::Values"
+---
+Values.update(payload, ["invoice", Values.attr("currency")]) with ((it, index) -> "EUR")

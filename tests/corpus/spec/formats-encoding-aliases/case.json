@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.encodings",
+  "claim": "`ISO-8859-1` (and aliases such as `latin1`, `cp819` and `ISO8859_1`), `US-ASCII`, `windows-1252`/`cp1252`, and any WHATWG label."
+}

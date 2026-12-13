@@ -1,0 +1,12 @@
+--XB
+Status: st
+Content-Length: 5
+X-A: 1
+Subject: s
+Content-MD5: m
+Content-Transfer-Encoding: binary
+Content-Type: text/plain
+Content-Disposition: form-data; name="n"
+
+x
+--XB--

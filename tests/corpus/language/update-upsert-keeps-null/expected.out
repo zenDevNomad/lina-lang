@@ -1,0 +1,15 @@
+{
+  "top": null,
+  "nested": {
+    "a": null
+  },
+  "item": [
+    null
+  ],
+  "index": null,
+  "missing": {
+    "a": {
+      "b": 1
+    }
+  }
+}

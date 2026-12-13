@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+sizeOf(readUrl("classpath://nested.xml", "application/xml", {
+  supportDtd: true,
+  maxEntityCount: -1,
+  maxEntitySize: -1
+}))

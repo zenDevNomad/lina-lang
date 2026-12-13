@@ -1,0 +1,12 @@
+[
+  {
+    "paramType": "String",
+    "name": "param_0",
+    "optional": false
+  },
+  {
+    "paramType": "Number",
+    "name": "param_1",
+    "optional": false
+  }
+]

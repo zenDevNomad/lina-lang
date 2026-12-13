@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.reverse(""),
+  nullInput: Strings.reverse(null),
+  accents: Strings.reverse("àéîõü"),
+  cjk: Strings.reverse("北京"),
+  emoji: Strings.reverse("ab😀")
+}

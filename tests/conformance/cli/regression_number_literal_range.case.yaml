@@ -1,0 +1,9 @@
+command: eval
+module: regression_number_literal_range.lina
+expect:
+  json: regression_number_literal_range.expected.json
+tags:
+- numeric
+- regression
+covers:
+- numeric

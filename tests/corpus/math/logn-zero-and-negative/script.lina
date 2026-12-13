@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{ zero: Math.logn(0), negative: Math.logn(-1) }

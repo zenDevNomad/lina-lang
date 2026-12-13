@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  a: "1" as Number + 2,
+  b: "v" ++ 3 as String,
+  c: (1 + 2) as String,
+  typeA: typeOf("1" as Number + 2)
+}

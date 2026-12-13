@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  simple: Strings.words("roaming data voice"),
+  multiSpace: Strings.words("roaming   data"),
+  tabs: Strings.words("a\tb\nc"),
+  single: Strings.words("solo"),
+  punctuation: Strings.words("hello, world! ok.")
+}

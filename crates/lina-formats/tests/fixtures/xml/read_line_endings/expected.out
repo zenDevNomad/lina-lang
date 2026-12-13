@@ -1,0 +1,3 @@
+{
+  a @(x: "1 2 3 4 5", y: "\r\n\t"): "a\nb\nc\n"
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

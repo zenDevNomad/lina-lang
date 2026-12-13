@@ -1,0 +1,25 @@
+%lina 0.1
+output application/csv separator="," quoteValues=false
+input payload application/csv separator=";"
+import Strings from "lina::core::Strings"
+var renames = {
+  "Kunden-Nr": "customerNo",
+  Name: "name",
+  PLZ: "postalCode",
+  Ort: "city",
+  Land: "country"
+}
+var postalLengths = {
+  DE: 5,
+  AT: 4,
+  CH: 4
+}
+var normaliseKeys = (row: Object): Object -> row
+  mapObject ((v, k) -> { (renames[(k as String)] ?? Strings.camelize(k as String)): trim(v) })
+---
+payload
+  map ((row) -> ((normaliseKeys(row) update {
+    c at .country -> upper(c),
+    n at .name -> n replace "," with ((it, index) -> " ") replace /\s+/ with ((it, index) -> " "),
+    s at .segment -> upper(s[0 to 0]) ++ s[1 to -1]
+  })) then ((clean) -> clean ++ { postalValid: sizeOf(clean.postalCode) == (postalLengths[(clean.country)] ?? 0) }))

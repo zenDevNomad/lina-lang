@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  total: Arrays.sumBy([{ qty: 2, price: 3.5 }, { qty: 1, price: 10 }], (l) -> l.qty * l.price),
+  negatives: Arrays.sumBy([-5, 2.25, -0.25], (n) -> n),
+  infix: Arrays.sumBy([{ w: 1 }, { w: 2 }], (it) -> it.w)
+}

@@ -1,0 +1,6 @@
+{
+  dayHour: |PT26H|,
+  minutesOnly: |PT1H15M|,
+  all: |PT51H4M5S|,
+  empty: |PT0S|
+}

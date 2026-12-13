@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.replaceAll("", "a", "b"),
+  nullInput: Strings.replaceAll(null, "a", "b"),
+  unicode: Strings.replaceAll("café crème", "é", "e"),
+  longer: Strings.replaceAll("ab", "b", "bbb")
+}

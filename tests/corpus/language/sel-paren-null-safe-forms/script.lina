@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  unparenthesized: payload.order.missing[0 to 1],
+  index: (payload.order.missing)[(0)],
+  field: payload.order.missing.sku,
+  present: (payload.order.lines)[0 to 1],
+  nested: (payload.order.lines)[(1)].sku
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+var qty = 3
+---
+[
+  qty * 2,
+  qty > 2,
+  "q" ++ qty,
+  -qty,
+  [qty] ++ [qty]
+]

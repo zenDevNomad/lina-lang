@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  id: 1,
+  id: 2,
+  ref: 3
+}
+  distinctBy ((v, k) -> k)

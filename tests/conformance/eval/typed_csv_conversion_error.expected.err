@@ -1,0 +1,5 @@
+LI006
+the input `payload` failed input validation
+`"two"`
+data path: payload[1].qty
+help: the text is read as `as Number` reads it

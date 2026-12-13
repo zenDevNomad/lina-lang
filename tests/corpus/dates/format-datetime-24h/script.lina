@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  hm: |2024-09-05T07:04:09+02:00| as String { format: "HH:mm" },
+  hms: |2024-09-05T07:04:09+02:00| as String { format: "HH:mm:ss" },
+  single: |2024-09-05T07:04:09+02:00| as String { format: "H:m:s" }
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "An Array `b` stays one item: `[1, ([2, 3]) if true]` is `[1, [2, 3]]`."
+}

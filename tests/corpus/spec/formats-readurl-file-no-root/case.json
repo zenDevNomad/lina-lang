@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.resources",
+  "claim": "A `file:` URL is read only when the host grants a file root (`StandardHost::file_root`, `lina run --file-root DIR`) … or no root at all is `LR009`"
+}

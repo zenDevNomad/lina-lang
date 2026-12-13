@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selector",
+    "descendants"
+  ],
+  "notes": "`..` alone lists every value in pre-order."
+}

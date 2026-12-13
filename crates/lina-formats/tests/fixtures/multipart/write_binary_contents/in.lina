@@ -1,0 +1,1 @@
+{parts: {s: {content: "héllo"}, b: {content: "aGk=" as Binary {base: "64"}}, p: {headers: {"Content-Type": "image/png"}, content: "x"}, o: {headers: {"Content-Type": "application/octet-stream"}, content: "y"}, t: {headers: {"Content-Type": "text/plain"}, content: "aGk=" as Binary {base: "64"}}}}

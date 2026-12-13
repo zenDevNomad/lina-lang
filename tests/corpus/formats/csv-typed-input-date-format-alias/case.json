@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "csv",
+    "input",
+    "contract",
+    "dates"
+  ],
+  "notes": "the format metadata of a declared type alias is honoured as `as` honours it."
+}

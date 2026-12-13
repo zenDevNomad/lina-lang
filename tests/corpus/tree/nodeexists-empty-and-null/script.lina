@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+{
+  emptyObj: Tree.nodeExists({}, (v, p) -> true),
+  emptyArr: Tree.nodeExists([], (v, p) -> true),
+  nullVal: Tree.nodeExists({ a: null }, (v, p) -> v == null),
+  scalar: Tree.nodeExists(5, (v, p) -> v == 5)
+}

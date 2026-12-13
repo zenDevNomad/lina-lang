@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.rules",
+  "claim": "A Type equals the builtin type it names (`typeOf(1) == Number`). … `null == null` is `true`; `null` equals nothing else. … Metadata is ignored."
+}

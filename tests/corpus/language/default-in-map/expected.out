@@ -1,0 +1,14 @@
+[
+  {
+    "sku": "S1",
+    "discount": 0.1
+  },
+  {
+    "sku": "S2",
+    "discount": 0
+  },
+  {
+    "sku": "S3",
+    "discount": 0
+  }
+]

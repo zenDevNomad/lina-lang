@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  email: Strings.substringAfter("ops.team@carrier.example", "@"),
+  firstOnly: Strings.substringAfter("a/b/c/d", "/"),
+  multiChar: Strings.substringAfter("KEY::VALUE::REST", "::"),
+  notFound: Strings.substringAfter("no-separator", "#"),
+  atEnd: Strings.substringAfter("trailing:", ":")
+}

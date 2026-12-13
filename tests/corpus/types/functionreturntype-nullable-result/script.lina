@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Build = () -> Array<String>
+import Types from "lina::core::Types"
+---
+Types.isArrayType(Types.functionReturnType(Build))

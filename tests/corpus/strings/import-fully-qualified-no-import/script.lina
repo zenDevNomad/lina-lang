@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  under: Strings.underscore("BaggageClaimArea"),
+  ext: Strings.substringAfterLast("boarding-pass.v2.pdf", "."),
+  words: Strings.words("window seat preferred")
+}

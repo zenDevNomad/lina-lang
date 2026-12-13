@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "csv",
+    "json",
+    "quote",
+    "escape"
+  ],
+  "notes": "with escape=\"\\\\\" a backslash escapes the quote inside a quoted field."
+}

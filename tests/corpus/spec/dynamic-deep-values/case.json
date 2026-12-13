@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "No limit bounds how deeply a script nests the values it builds: `(1 to 200000) reduce (i, acc = [1]) -> [acc]` is an array 200,000 levels deep. … equality and order (`==`, `!=`, `~=`, `contains`, `indexOf`), hashing (`distinctBy`), type tests (`is`, also with a recursive type such as `type T = Array<T> | Number`), `flatten`, `deepMerge`, `with`, `try` … work at any depth"
+}

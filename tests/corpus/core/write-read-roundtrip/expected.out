@@ -1,0 +1,10 @@
+[
+  {
+    "lane": "L1",
+    "status": "open"
+  },
+  {
+    "lane": "L2",
+    "status": "closed"
+  }
+]

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { toDateTimeOrNull } from "lina::util::Coercions"
+---
+toDateTimeOrNull("2024-05-06T07:08:09Z", [{ format: "yyyy-MM-dd'T'HH:mm:ssXXX" }])

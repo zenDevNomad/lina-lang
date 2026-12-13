@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "recursion",
+    "tailrec",
+    "error"
+  ],
+  "notes": "the annotation is rejected when the recursive call is not in tail position."
+}

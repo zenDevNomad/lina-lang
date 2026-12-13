@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+Values.mask({ a: 1, b: { c: 2 } }, "zz") with ((it, index) -> 0)

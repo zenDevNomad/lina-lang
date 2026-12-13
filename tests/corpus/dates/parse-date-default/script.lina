@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ iso: "2024-03-07" as Date, kind: typeOf("2024-03-07" as Date) }

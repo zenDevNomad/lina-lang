@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match (["only"]) {
+  [h, ...t] -> { h: h, t: t },
+  [] -> "empty"
+}

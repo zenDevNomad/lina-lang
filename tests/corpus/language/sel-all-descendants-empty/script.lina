@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  object: {}..*,
+  array: []..*,
+  values: {}.*,
+  scalars: [1, "a"].crate,
+  nested: { rack: [] }..*
+}

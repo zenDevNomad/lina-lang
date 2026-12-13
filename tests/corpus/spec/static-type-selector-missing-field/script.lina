@@ -1,0 +1,4 @@
+type User = { address: { city: String } }
+type Zip = User.address.zip
+---
+1

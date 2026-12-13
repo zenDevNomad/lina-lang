@@ -1,0 +1,9 @@
+{
+  "flags": [
+    "--max-string-size=8"
+  ],
+  "tags": [
+    "diff",
+    "limit"
+  ]
+}

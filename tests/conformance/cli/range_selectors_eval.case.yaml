@@ -1,0 +1,12 @@
+command: eval
+module: "../eval/range_selectors.lina"
+payload:
+  file: "../eval/range_selectors.payload.json"
+expect:
+  json: "../eval/range_selectors.expected.json"
+tags:
+- selectors
+- shaping
+covers:
+- selectors
+- transforms

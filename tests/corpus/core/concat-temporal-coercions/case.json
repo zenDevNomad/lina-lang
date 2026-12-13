@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "++",
+    "dates",
+    "coercion"
+  ],
+  "notes": "++ coerces dates and times to the overload that keeps the most of them."
+}

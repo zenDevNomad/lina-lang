@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "csv",
+    "encoding",
+    "errors"
+  ],
+  "notes": "A character the CSV output encoding lacks is an error, not a question mark."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.forms",
+  "claim": "There are also forms with a quoted path, which is how a file is named: `import util from \"path\"` binds the module under an alias, `import * from \"path\"` binds every function, variable, type and namespace the module defines, unqualified, and `import { a, b as c } from \"path\"` binds the names listed."
+}

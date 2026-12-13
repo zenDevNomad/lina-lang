@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+input payload: Array<{ id: Number, active: Boolean, name: String }>
+---
+payload
+  filter ((item) -> item.active)
+  orderBy ((item) -> item.name)

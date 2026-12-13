@@ -1,0 +1,9 @@
+var xs = [{ k: 1, k: 3 }, 5, { k: 2 }]
+---
+{
+  k: xs.k,
+  all: xs.*k,
+  pairs: xs.&k,
+  values: xs.*,
+  dyn: xs[("k")]
+}

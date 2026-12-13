@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  emoji: sizeOf("😀"),
+  mixed: sizeOf("a😀b"),
+  cjk: sizeOf("東京"),
+  combining: sizeOf("é")
+}

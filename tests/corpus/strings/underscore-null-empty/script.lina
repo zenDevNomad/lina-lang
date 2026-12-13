@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.underscore(""),
+  nullInput: Strings.underscore(null),
+  single: Strings.underscore("Z"),
+  blank: Strings.underscore(" ")
+}

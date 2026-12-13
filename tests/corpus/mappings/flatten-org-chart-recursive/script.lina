@@ -1,0 +1,33 @@
+%lina 0.1
+output application/json
+var reportsOf = (node) -> node.reports ?? []
+var headcount = (node) -> 1 + sum(reportsOf(node)
+  map headcount($))
+var walk = (node, path: Array<String>, depth: Number) -> [
+  {
+    id: node.id,
+    name: node.name,
+    title: node.title,
+    level: depth,
+    managerId: if (isEmpty(path))
+      null
+    else
+      path[(-1)],
+    path: path << node.id joinBy " > ",
+    directReports: sizeOf(reportsOf(node)),
+    totalReports: headcount(node) - 1,
+    isManager: !isEmpty(reportsOf(node))
+  }
+] ++ ((reportsOf(node)
+  flatMap ((child) -> walk(child, path << node.id, depth + 1))))
+var rows = walk(payload.root, [], 0)
+---
+{
+  people: rows
+    orderBy $.level,
+  levels: rows
+    groupBy $.level as String
+    mapObject ((ps, lvl) -> { ("L" ++ lvl): sizeOf(ps) }),
+  spanOfControl: avg(((rows
+    filter $.isManager)).directReports)
+}

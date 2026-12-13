@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{ manifest: Binaries.toBase64("Container MSKU-4471 cleared" as Binary), short: Binaries.toBase64("Rx" as Binary) }

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.generics",
+  "claim": "`x: Box<String>` checks the field"
+}

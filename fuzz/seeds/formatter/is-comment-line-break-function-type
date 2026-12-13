@@ -1,0 +1,4 @@
+[
+  null is//c
+  ((a, b) -> a) is Function
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.ndjson.writer",
+  "claim": "Each item of an array is written as compact JSON, exactly as `output application/json indent=false` writes it, followed by `\\n`; an empty array writes nothing. Any other value is written as a single line."
+}

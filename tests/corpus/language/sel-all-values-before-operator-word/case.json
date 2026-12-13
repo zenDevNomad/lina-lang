@@ -1,0 +1,4 @@
+{
+  "tags": ["selector", "multi-value", "default"],
+  "notes": "A name after .* must follow it directly; the word after a space is the operator."
+}

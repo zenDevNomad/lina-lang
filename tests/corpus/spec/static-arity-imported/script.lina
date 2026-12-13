@@ -1,0 +1,3 @@
+import { twice } from "./modules/util.lina"
+---
+twice(1, 2)

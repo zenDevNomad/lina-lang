@@ -1,0 +1,15 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  dayHour: Periods.duration({ days: 1, hours: 2 }),
+  minutesOnly: Periods.duration({ minutes: 75 }),
+  all: Periods.duration({
+    days: 2,
+    hours: 3,
+    minutes: 4,
+    seconds: 5
+  }),
+  empty: Periods.duration({})
+}

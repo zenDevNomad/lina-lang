@@ -1,0 +1,12 @@
+command: eval
+module: csv_output_eval.lina
+payload:
+  file: csv_output_eval.payload.json
+expect:
+  text: csv_output_eval.expected.csv
+tags:
+- csv
+- output
+covers:
+- formats
+- output

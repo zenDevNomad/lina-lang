@@ -1,0 +1,12 @@
+[
+  {
+    "from": "Hamburg",
+    "to": "Rotterdam",
+    "stops": 2
+  },
+  {
+    "from": "Antwerp",
+    "to": "Le Havre",
+    "stops": 0
+  }
+]

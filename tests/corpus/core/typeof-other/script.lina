@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+---
+{
+  fn: typeOf((x) -> x) as String,
+  regex: typeOf(/a+/),
+  range: typeOf(to(1, 2)),
+  key: typeOf(keysOf({ a: 1 })[(0)]),
+  bin: typeOf("hi" as Binary)
+}

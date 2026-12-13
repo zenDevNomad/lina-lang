@@ -1,0 +1,3 @@
+var link = (off: Number): String -> "/" ++ off as String
+---
+link(max([1, 2]))

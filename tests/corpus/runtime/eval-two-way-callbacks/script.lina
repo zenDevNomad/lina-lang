@@ -1,0 +1,15 @@
+output application/json indent=false
+import lina::Runtime
+var prefix = payload
+var decorate = (x) -> prefix ++ x
+var wrap = Runtime.eval("main.lina", { "main.lina": "var prefix = 'inner'\n---\n(f) -> f(prefix)" }).result.value
+var direct = Runtime.eval("main.lina", { "main.lina": "payload('hello')" }, {}, { payload: decorate })
+var nested = Runtime.eval("main.lina", { "main.lina": "payload((x) -> upper(x))" }, {}, { payload: wrap })
+---
+[
+  wrap(decorate),
+  direct.result.value,
+  nested.result.value,
+  wrap((x) -> wrap(decorate) ++ x),
+  decorate("!")
+]

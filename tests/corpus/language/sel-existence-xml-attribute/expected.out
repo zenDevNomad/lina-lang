@@ -1,0 +1,6 @@
+{
+  "hasVat": true,
+  "hasDiscount": false,
+  "hasPrice": true,
+  "hasCost": false
+}

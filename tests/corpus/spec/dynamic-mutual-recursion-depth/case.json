@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.recursion",
+  "claim": "Mutual recursion between functions always adds depth."
+}

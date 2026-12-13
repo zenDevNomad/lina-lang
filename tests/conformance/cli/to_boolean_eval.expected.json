@@ -1,0 +1,6 @@
+{
+  "truthy": true,
+  "falsy": false,
+  "upperFalse": false,
+  "mixedTrue": true
+}

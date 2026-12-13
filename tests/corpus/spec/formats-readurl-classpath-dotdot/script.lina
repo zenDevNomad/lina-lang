@@ -1,0 +1,1 @@
+readUrl("classpath://../secret.json")

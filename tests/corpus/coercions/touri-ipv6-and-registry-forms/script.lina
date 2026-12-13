@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+[
+  Coercions.toUri("https://[2001:db8::7]:8443/a?b=1#c"),
+  Coercions.toUri("mailto:ops@example.org"),
+  Coercions.toUri("//host_name/x"),
+  Coercions.toUri("urn:isbn:0451450523")
+]

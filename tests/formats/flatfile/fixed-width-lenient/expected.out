@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "customer": "Ann"
+  },
+  {
+    "id": 2,
+    "customer": "Bo",
+    "total": 0.99,
+    "paid": false,
+    "placed": "2023-12-31"
+  },
+  {
+    "id": 3
+  }
+]

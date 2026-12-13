@@ -1,0 +1,10 @@
+[
+  {
+    "account": "AT-01",
+    "balance": 1250.75
+  },
+  {
+    "account": "AT-02",
+    "balance": -80.1
+  }
+]

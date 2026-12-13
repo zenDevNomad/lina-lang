@@ -1,0 +1,14 @@
+[
+  {
+    "l": {
+      "country": "DE",
+      "zip": "10115",
+      "cust": "K1"
+    },
+    "r": {
+      "country": "DE",
+      "zip": "10115",
+      "depot": "Berlin-Mitte"
+    }
+  }
+]

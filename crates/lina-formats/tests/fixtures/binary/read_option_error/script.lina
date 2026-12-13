@@ -1,0 +1,4 @@
+input payload application/octet-stream streaming=true
+output application/json
+---
+payload

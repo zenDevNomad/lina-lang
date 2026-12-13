@@ -1,0 +1,6 @@
+%lina 0.1
+output application/xml
+import Values from "lina::util::Values"
+ns tel urn:telco:billing
+---
+Values.mask(payload, Values.field(tel, "msisdn")) with ((it, index) -> "+49XXXX")

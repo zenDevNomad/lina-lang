@@ -1,0 +1,6 @@
+db:
+  host: pg.internal
+  ports:
+    - 5432
+    - 5433
+  ssl: true

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  upper: "1E3" as Number,
+  lower: "1e3" as Number,
+  negExp: "-1.5e-3" as Number,
+  big: "6.02E23" as Number
+}

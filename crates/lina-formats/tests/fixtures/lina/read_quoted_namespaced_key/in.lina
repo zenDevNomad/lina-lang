@@ -1,0 +1,4 @@
+%lina 0.1
+ns p urn:p
+---
+{p#"a-b": 1, p#c: 2}

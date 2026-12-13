@@ -1,0 +1,3 @@
+LC017 expected `Array | Object | String | Binary`, got `1.5`
+LC017 expected `Array | Object | String | Binary`, got `-12`
+LC017 expected `Array | Object | String | Binary`, got `true`

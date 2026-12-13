@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+input payload application/csv separator=";"
+var open = payload
+  filter $.status != "CANCELLED"
+var minutes = (from_: String, to: String) -> (("2000-01-01T" ++ to) as LocalDateTime - ("2000-01-01T" ++ from_) as LocalDateTime) as Number { unit: "minutes" }
+---
+{
+  cancelled: ((payload
+    filter $.status == "CANCELLED")).order_no,
+  windowsTooShort: ((open
+    filter minutes($.from, $.to) < 120)).order_no,
+  byDepot: open
+    groupBy $.depot
+    mapObject ((rows, depot) -> {
+      (depot): rows
+        map ((r) -> {
+          order: r.order_no,
+          window: { from: (r.pickup_date ++ "T" ++ r.from ++ ":00") as LocalDateTime, to: (r.pickup_date ++ "T" ++ r.to ++ ":00") as LocalDateTime },
+          pallets: if (isEmpty(r.pallets))
+            0
+          else
+            r.pallets as Number,
+          hazmat: r.adr == "Y",
+          contact: if (isEmpty(r.phone))
+            null
+          else
+            r.phone
+        })
+    })
+}

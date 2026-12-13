@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+var swap = (v: Any, w: Any) -> v replace w with ((it, index) -> "x")
+---
+try(() -> swap({ a: 1 }, 2)).error.message

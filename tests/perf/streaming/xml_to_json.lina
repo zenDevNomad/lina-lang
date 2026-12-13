@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload.customers.*customer
+  map { id: $.@id as Number, region: $.region }

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "checker",
+    "input",
+    "coercions"
+  ],
+  "notes": "Formatter items are not checked when the value comes from an input."
+}

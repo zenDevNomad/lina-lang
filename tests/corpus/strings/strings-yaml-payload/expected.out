@@ -1,0 +1,18 @@
+[
+  {
+    "table": "customer_addresses",
+    "entity": "customer_address"
+  },
+  {
+    "table": "meter_readings",
+    "entity": "meter_reading"
+  },
+  {
+    "table": "policy_holders",
+    "entity": "policy_holder"
+  },
+  {
+    "table": "categories",
+    "entity": "category"
+  }
+]

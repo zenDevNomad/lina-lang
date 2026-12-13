@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "After any other pattern a guard is `LP001`; bind the value and test it in the guard instead."
+}

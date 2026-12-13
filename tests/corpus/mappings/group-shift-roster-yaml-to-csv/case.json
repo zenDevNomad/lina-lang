@@ -1,0 +1,15 @@
+{
+  "tags": [
+    "mapping",
+    "group",
+    "yaml",
+    "csv",
+    "groupBy",
+    "pluck",
+    "sum",
+    "csv-writer-properties",
+    "header",
+    "composite-key"
+  ],
+  "notes": "unquoted YAML dates such as 2026-10-20 arrive as Strings, so they are parsed with as Date before formatting."
+}

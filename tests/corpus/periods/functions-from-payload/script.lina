@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Periods from "lina::core::Periods"
+---
+payload.tickets
+  map ((t) -> {
+    id: t.id,
+    dueBy: t.opened as DateTime + Periods.hours(t.slaHours),
+    closeBy: t.opened as DateTime + Periods.days(t.slaDays)
+  })

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "json",
+    "errors"
+  ],
+  "notes": "An unpaired surrogate escape in JSON is an error, not a question mark."
+}

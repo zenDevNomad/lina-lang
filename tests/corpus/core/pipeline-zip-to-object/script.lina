@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+payload.headers zip payload.values reduce ((pair, acc = {}) -> acc ++ { (pair[(0)]): pair[(1)] })

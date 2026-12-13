@@ -1,0 +1,37 @@
+%lina 0.1
+output application/json
+type User = { name: String, address: { city: String, zip?: Number } }
+type City = User.address.city
+type Zip = User.address.zip
+type Pair = { a: Number } & { b: String }
+type Box<T> = { value: T }
+type Strict = {| a: Number, b?: String |}
+type Ord = {- a: Number -}
+type Both = {-| a: Number |-}
+type Dict = { _: Number }
+type Rep = { a*: Number }
+type Neg = -1 | 2
+type Pred = (Number, label?: String) -> Boolean
+type Euro = Number { format: "#.00" }
+type Keyed = { (String): Number }
+type Lit = { "_": Number }
+var id = <T>(x: T): T -> x
+---
+{
+  city: ["x" is City, 1 is City],
+  zip: [1 is Zip, "s" is Zip],
+  pair: [{ a: 1, b: "x" } is Pair, { a: 1 } is Pair],
+  box: [{ value: 1 } is Box<Number>, { value: "a" } is Box<Number>],
+  strict: [{ a: 1 } is Strict, { a: 1, c: 2 } is Strict],
+  ord: [{ a: 1 } is Ord, { a: 1 } is Both],
+  dict: [{ x: 1, y: 2 } is Dict, { x: "s" } is Dict, {x: 1} is Dictionary<Number>, {x: "s"} is Dictionary<Number>],
+  rep: [{ a: 1, a: 2 } is Rep, { a: 1, a: 2 } is { a: Number }],
+  neg: [-1 is Neg, 1 is Neg, -1 is -1],
+  pred: [((n) -> true) is Pred, ((a, b, c) -> true) is Pred],
+  euro: 3.1 as Euro,
+  euroS: 3 as String { format: "#.00" },
+  keyed: [{ a: 1 } is Keyed],
+  lit: [{ _: 1 } is Lit, { a: 1 } is Lit],
+  arr: [[1] is Array, "s" is Array],
+  id: id(5),
+}

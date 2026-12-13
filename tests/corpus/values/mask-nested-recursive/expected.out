@@ -1,0 +1,12 @@
+{
+  "ssn": "XXX",
+  "person": {
+    "ssn": "XXX",
+    "kids": [
+      {
+        "ssn": "XXX",
+        "name": "Ana"
+      }
+    ]
+  }
+}

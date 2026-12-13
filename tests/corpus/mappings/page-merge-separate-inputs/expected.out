@@ -1,0 +1,52 @@
+{
+  "source": "catalog-sync",
+  "pagesFetched": 3,
+  "reportedTotal": 7,
+  "receivedRaw": 8,
+  "receivedUnique": 7,
+  "complete": true,
+  "products": [
+    {
+      "sku": "AX-005",
+      "title": "Hatchet",
+      "priceCents": 4200,
+      "inStock": false
+    },
+    {
+      "sku": "BK-110",
+      "title": "Bike pump",
+      "priceCents": 1800,
+      "inStock": false
+    },
+    {
+      "sku": "CP-020",
+      "title": "Camping pot",
+      "priceCents": 3125,
+      "inStock": true
+    },
+    {
+      "sku": "MT-210",
+      "title": "Trekking mat",
+      "priceCents": 2740,
+      "inStock": true
+    },
+    {
+      "sku": "SB-440",
+      "title": "Sleeping bag",
+      "priceCents": 8990,
+      "inStock": true
+    },
+    {
+      "sku": "TL-300",
+      "title": "Trail lantern",
+      "priceCents": 2450,
+      "inStock": true
+    },
+    {
+      "sku": "WB-750",
+      "title": "Water bottle",
+      "priceCents": 999,
+      "inStock": true
+    }
+  ]
+}

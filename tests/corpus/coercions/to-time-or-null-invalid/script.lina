@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { toTimeOrNull } from "lina::util::Coercions"
+---
+toTimeOrNull("noonish", [{ format: "HH:mmZ" }])

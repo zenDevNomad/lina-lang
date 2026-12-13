@@ -1,0 +1,3 @@
+import charCode from lina::core::Strings
+---
+[charCode("\uD83D"), sizeOf("\uD83D")]

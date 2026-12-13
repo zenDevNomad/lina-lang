@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.generics",
+  "claim": "Inside another `type` declaration the same rule applies. For `type Text = Box<String>`, `objectFields(Text)` reports `String` for the field, and `{ value: 1 } is Text` is `false`."
+}

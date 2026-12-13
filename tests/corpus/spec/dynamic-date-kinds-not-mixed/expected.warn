@@ -1,0 +1,1 @@
+LC017 `-` cannot be applied to `Date` and `DateTime`: it fails for `Date` and `DateTime`

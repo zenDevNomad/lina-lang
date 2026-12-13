@@ -1,0 +1,22 @@
+[
+  {
+    "key": "name",
+    "value": null,
+    "attributes": {
+      "given": "Lea",
+      "family": "Kraus"
+    }
+  },
+  {
+    "key": "allergy",
+    "value": "Penicillin",
+    "attributes": {
+      "severity": "high"
+    }
+  },
+  {
+    "key": "allergy",
+    "value": "Latex",
+    "attributes": {}
+  }
+]

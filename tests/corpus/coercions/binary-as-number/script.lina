@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[("D" as Binary)[(0)] as Number, ("hé" as Binary)[(1)] as Number]

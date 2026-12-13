@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "default",
+    "onNull",
+    "null",
+    "error"
+  ],
+  "notes": "the callback's error has no null operand: the null argument of onNull does not make it one that default replaces."
+}

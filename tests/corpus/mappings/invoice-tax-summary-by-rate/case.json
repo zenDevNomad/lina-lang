@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "invoice",
+    "tax",
+    "groupBy",
+    "pluck",
+    "orderBy",
+    "sum",
+    "number-format",
+    "round"
+  ]
+}

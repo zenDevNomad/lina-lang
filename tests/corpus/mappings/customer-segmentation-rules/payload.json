@@ -1,0 +1,8 @@
+[
+  {"id": "A-1", "name": "Ironbridge Robotics", "orders": [{"date": "2026-02-01", "total": 32000}, {"date": "2026-06-14", "total": 21500}]},
+  {"id": "A-2", "name": "Marisol Café", "orders": []},
+  {"id": "A-3", "name": "Tanaka Precision", "orders": [
+    {"date": "2026-01-09", "total": 2100}, {"date": "2026-03-19", "total": 2900}, {"date": "2026-04-02", "total": 1800},
+    {"date": "2026-05-22", "total": 2400}, {"date": "2026-08-30", "total": 3100}]},
+  {"id": "A-4", "name": "Blue Fjord Sailing", "orders": [{"date": "2026-07-07", "total": 640}]}
+]

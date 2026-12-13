@@ -1,0 +1,4 @@
+[
+  write({ a @(b: "hi" as Binary, n: null): 1 }, "xml", { writeDeclaration: false }),
+  write({ a @(n: null): 1 }, "xml", { writeDeclaration: false, skipNullOn: "attributes" })
+]

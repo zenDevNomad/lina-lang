@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+payload.status match {
+  case "A" "active"
+  else -> "other"
+}

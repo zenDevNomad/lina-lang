@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "properties",
+    "writer",
+    "bom"
+  ],
+  "notes": "A U+FEFF that starts the first key is written as `\\\\ufeff`, since the reader skips a leading U+FEFF as a byte order mark."
+}

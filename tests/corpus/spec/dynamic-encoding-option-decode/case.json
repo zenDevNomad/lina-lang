@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "`encoding`: for String to Binary and Binary to String."
+}

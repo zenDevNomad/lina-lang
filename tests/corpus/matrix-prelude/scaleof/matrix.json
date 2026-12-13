@@ -1,0 +1,199 @@
+{
+  "module": "lina::Prelude",
+  "function": "scaleOf",
+  "cases": [
+    {
+      "id": "typical",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(19.950)\n",
+      "out": "3"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(null)\n",
+      "out": "null"
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(\"A1\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take String `\"A1\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(\"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take String `\"\"`"
+      }
+    },
+    {
+      "id": "a0-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(42)\n",
+      "out": "0"
+    },
+    {
+      "id": "a0-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(2.5)\n",
+      "out": "1"
+    },
+    {
+      "id": "a0-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(-3)\n",
+      "out": "0"
+    },
+    {
+      "id": "a0-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "a0-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf([\"A1\", \"B2\", \"A1\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf({sku: \"A1\", qty: 2})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(|2024-03-15T09:30:00+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take DateTime `|2024-03-15T09:30:00+01:00|`"
+      }
+    },
+    {
+      "id": "a0-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(|2024-03-15T23:59:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take LocalDateTime `|2024-03-15T23:59:30|`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf(|09:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a0-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\nscaleOf((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`scaleOf` cannot take Function `(x:Any) -> …`"
+      }
+    }
+  ]
+}

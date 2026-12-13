@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "error-mapping",
+    "match",
+    "case",
+    "guards",
+    "default",
+    "api-error"
+  ]
+}

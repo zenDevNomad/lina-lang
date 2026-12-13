@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "file",
+    "error"
+  ],
+  "notes": "file reads the path from the module path; a file: URL is not looked up."
+}

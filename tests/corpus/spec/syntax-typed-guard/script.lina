@@ -1,0 +1,6 @@
+[5, 2, "x"]
+  map ((v) -> match (v) {
+    n: Number if n > 3 -> "big",
+    n if n == 2 -> "two",
+    _ -> "other"
+  })

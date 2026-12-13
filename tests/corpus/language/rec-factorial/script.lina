@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+var fact = (n) -> if (n <= 1)
+  1
+else
+  n * fact(n - 1)
+---
+[
+  fact(0),
+  fact(5),
+  fact(20),
+  fact(25)
+]

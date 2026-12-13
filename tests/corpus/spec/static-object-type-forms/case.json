@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.objects",
+  "claim": "`{ _: T }` | any key; every value is `T` … `{ ns#a: T }` | a key in namespace `ns` … `{ a @(id: String, lang?: String): T }` | a key with declared attributes"
+}

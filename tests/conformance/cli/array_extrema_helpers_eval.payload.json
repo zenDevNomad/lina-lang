@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "id": 1, "active": false, "score": 5 },
+    { "id": 2, "active": true, "score": 6 },
+    { "id": 3, "active": true, "score": 7 }
+  ],
+  "tags": ["vip", "eu", "gold"],
+  "empty": null
+}

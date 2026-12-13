@@ -1,0 +1,46 @@
+[
+  {
+    "externalId": "100771",
+    "name": "Rania Haddad",
+    "type": "B2C",
+    "blocked": false,
+    "billing": {
+      "street": "Rue Gouraud 9",
+      "city": "Beirut",
+      "country": "LB"
+    },
+    "shipping": [
+      "Beirut, LB"
+    ],
+    "shipToEqualsBillTo": true,
+    "contacts": null,
+    "primaryEmail": null
+  },
+  {
+    "externalId": "100772",
+    "name": "Kauri Timber Exports Ltd",
+    "type": "B2B",
+    "blocked": true,
+    "billing": {
+      "street": "3 Wharf Rd",
+      "city": "Tauranga",
+      "country": "NZ"
+    },
+    "shipping": [
+      "Napier, NZ",
+      "Nelson, NZ"
+    ],
+    "shipToEqualsBillTo": false,
+    "contacts": [
+      {
+        "name": "Aroha Ngata",
+        "email": "aroha@kauri-timber.example"
+      },
+      {
+        "name": "Operations desk",
+        "email": "ops@kauri-timber.example"
+      }
+    ],
+    "primaryEmail": "aroha@kauri-timber.example"
+  }
+]

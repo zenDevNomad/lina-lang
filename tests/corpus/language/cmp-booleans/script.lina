@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  tf: true > false,
+  ff: false >= false,
+  ft: false < true
+}

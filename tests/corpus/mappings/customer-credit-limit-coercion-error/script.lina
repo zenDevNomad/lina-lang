@@ -1,0 +1,18 @@
+%lina 0.1
+output application/json
+var riskClasses = [{ maxLimit: 5000, class: "A" }, { maxLimit: 20000, class: "B" }, { maxLimit: 999999999, class: "C" }]
+var riskClass = (limit: Number): String -> ((riskClasses
+  filter limit <= $.maxLimit))[(0)].class
+---
+payload
+  map ((c) -> do {
+    var limit = c.creditLimit as Number
+    ---
+    {
+      KUNNR: c.id,
+      KLIMK: limit,
+      WAERS: c.currency,
+      CTLPC: riskClass(limit),
+      KKBER: "1000"
+    }
+  })

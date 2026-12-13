@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.printing",
+  "claim": "Any computation (arithmetic, `sum` and the other aggregates, `as String`, interpolation) produces a number that prints canonically, even when it has one operand: `sum([payload.price])` prints `1.5`."
+}

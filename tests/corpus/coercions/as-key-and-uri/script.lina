@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  key: "tracking" as Key,
+  numKey: 12 as Key,
+  uri: "https://ex.example/x" as Uri,
+  keyType: typeOf("tracking" as Key)
+}

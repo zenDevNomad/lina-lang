@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  start: "  padded" replace /^\s+/ with ((it, index) -> ""),
+  end: "padded   " replace /\s+$/ with ((it, index) -> ""),
+  ci: "Error ERROR error" replace /(?i)error/ with ((it, index) -> "E")
+}

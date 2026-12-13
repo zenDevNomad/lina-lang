@@ -1,0 +1,20 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+do {
+  var xs = [
+    2,
+    4,
+    6,
+    7,
+    8
+  ]
+  var pred = (n) -> n % 2 == 0
+  ---
+  {
+    take: Arrays.takeWhile(xs, pred),
+    drop: Arrays.dropWhile(xs, pred),
+    rejoined: Arrays.takeWhile(xs, pred) ++ Arrays.dropWhile(xs, pred)
+  }
+}

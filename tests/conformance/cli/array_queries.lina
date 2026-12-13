@@ -1,0 +1,7 @@
+input payload: { items: Array<{ active: Boolean, name: String, score: Number }> }
+---
+{
+  hasActive: some(payload.items, (item) -> item.active),
+  allHigh: every(payload.items, (item) -> item.score >= 10),
+  firstHigh: payload.items find ((item) -> item.score >= 12)
+}

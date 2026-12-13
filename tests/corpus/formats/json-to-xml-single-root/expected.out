@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<booking>
+  <ref>BK-3391</ref>
+  <guest>Mara Lindqvist</guest>
+  <nights>3</nights>
+  <breakfast>true</breakfast>
+</booking>

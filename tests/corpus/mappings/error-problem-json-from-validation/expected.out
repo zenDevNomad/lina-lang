@@ -1,0 +1,27 @@
+{
+  "type": "https://errors.alpenstrom-energy.example/validation",
+  "title": "Meter reading upload failed validation",
+  "status": 422,
+  "detail": "3 of 4 checks failed for meter reading upload",
+  "instance": "/meter-readings/MR-2026-10-0042",
+  "invalid-params": [
+    {
+      "name": "readingKwh",
+      "reason": "must be a positive number",
+      "severity": "fatal",
+      "rejectedValue": -12.5
+    },
+    {
+      "name": "readAt",
+      "reason": "must not lie in the future",
+      "severity": "warning",
+      "rejectedValue": "2031-01-01T00:00:00Z"
+    },
+    {
+      "name": "tariff",
+      "reason": "is required",
+      "severity": "warning"
+    }
+  ],
+  "fatalCount": 1
+}

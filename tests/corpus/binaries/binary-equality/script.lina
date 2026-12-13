@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  same: Binaries.fromHex("abcd") == Binaries.fromBase64("q80="),
+  diff: Binaries.fromHex("abcd") == Binaries.fromHex("abce"),
+  viaString: "Kiel" as Binary == Binaries.fromHex("4b69656c")
+}

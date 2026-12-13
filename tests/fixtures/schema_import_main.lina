@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import contracts from "./contracts_schema.lina"
+input payload schema contracts.CustomerXml
+---
+{
+  id: payload.customer["@id"],
+  name: payload.customer.name,
+  note: payload.customer.note["#text"] default null,
+  tags: payload.customer.tag
+}

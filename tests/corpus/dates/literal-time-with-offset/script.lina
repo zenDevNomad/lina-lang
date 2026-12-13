@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  value: |07:30:00+01:00|,
+  zulu: |23:59:59Z|,
+  kind: typeOf(|07:30:00-04:00|)
+}

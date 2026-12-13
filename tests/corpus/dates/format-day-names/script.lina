@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  eee: |2024-09-05| as String { format: "EEE" },
+  eeee: |2024-09-05| as String { format: "EEEE" },
+  combined: |2024-09-05| as String { format: "EEE, dd MMM yyyy" },
+  e: |2024-09-05| as String { format: "E" }
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "update",
+    "array",
+    "error"
+  ],
+  "notes": "the [*] multi-index form is not accepted in update paths."
+}

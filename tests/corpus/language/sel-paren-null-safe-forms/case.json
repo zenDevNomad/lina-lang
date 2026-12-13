@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selectors",
+    "range",
+    "null",
+    "parentheses"
+  ],
+  "notes": "Index and field selectors stay null-safe after parentheses; ranges of present values work."
+}

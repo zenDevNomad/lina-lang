@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.numbers",
+  "claim": "any computation (arithmetic, comparison, `as String`, `sum`, …) produces a number without text, even of one number (`sum([1.50])` writes `1.5`), printed canonically. … `read` keeps no text."
+}

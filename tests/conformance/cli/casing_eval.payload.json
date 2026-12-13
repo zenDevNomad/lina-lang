@@ -1,0 +1,6 @@
+{
+  "titleSource": "invoice TOTAL",
+  "camelSource": "shipping_postal_code",
+  "leadingCamelSource": "_ledger_entry_id",
+  "empty": null
+}

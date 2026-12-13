@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "splitAt",
+    "edge"
+  ],
+  "notes": "A fractional index is rejected rather than rounded."
+}

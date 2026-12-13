@@ -1,0 +1,9 @@
+{
+  "alias": "Invoice",
+  "arrayAlias": "Lines",
+  "union": "Lane",
+  "builtin": "String",
+  "fromValue": "Array",
+  "item": "Invoice",
+  "field": "String"
+}

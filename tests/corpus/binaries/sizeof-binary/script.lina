@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  ascii: sizeOf("freight" as Binary),
+  multibyte: sizeOf("ÄÖÜ" as Binary),
+  emoji: sizeOf("🚚" as Binary),
+  empty: sizeOf("" as Binary),
+  hex: sizeOf(Binaries.fromHex("0001020304050607"))
+}

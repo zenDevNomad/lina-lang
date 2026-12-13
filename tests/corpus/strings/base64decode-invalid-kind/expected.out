@@ -1,0 +1,6 @@
+{
+  "badCharacter": "InvalidEncoding",
+  "incomplete": "InvalidEncoding",
+  "notUtf8": "CoercionFailed",
+  "spaced": "foobar"
+}

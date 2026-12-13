@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "comparison",
+    "datetime",
+    "offset"
+  ],
+  "notes": "Comparison is by instant, not by wall-clock."
+}

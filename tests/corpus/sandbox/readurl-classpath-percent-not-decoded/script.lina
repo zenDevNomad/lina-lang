@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+readUrl("classpath://%2e%2e%2fsecret.json")

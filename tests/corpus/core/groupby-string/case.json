@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "groupBy",
+    "overload"
+  ],
+  "notes": "groupBy on a string groups characters and concatenates each group into a string."
+}

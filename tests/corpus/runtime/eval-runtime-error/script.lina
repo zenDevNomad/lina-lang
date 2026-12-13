@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+do {
+  var r = Runtime.eval("main.lina", { "main.lina": "%lina 0.1\nimport fail from lina::Runtime\n---\nfail('rate table empty')" })
+  ---
+  {
+    success: r.success,
+    kind: r.error.kind,
+    firstLine: (r.error.message splitBy "\n")[(0)]
+  }
+}

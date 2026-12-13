@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+ns hr http://hr.example.com
+var doc = { hr#employee: { hr#name: "Ines" } }
+---
+{
+  q: doc.hr#employee.hr#name,
+  plain: doc.employee.name,
+  uri: doc.hr#employee.#
+}

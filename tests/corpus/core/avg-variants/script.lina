@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+---
+{
+  ints: avg([
+    1,
+    2,
+    3,
+    4
+  ]),
+  exact: avg([2, 4]),
+  decs: avg([0.5, 1.5, 2.5]),
+  single: avg([7]),
+  thirds: avg([1, 1, 2])
+}

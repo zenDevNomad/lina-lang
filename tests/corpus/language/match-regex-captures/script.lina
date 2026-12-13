@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+match ("4711-widget") {
+  m matches /(\d+)-(\w+)/ -> {
+    whole: m[(0)],
+    id: m[(1)],
+    name: m[(2)]
+  },
+  _ -> null
+}

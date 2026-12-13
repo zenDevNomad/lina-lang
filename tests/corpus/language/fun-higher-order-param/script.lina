@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+var applyTwice = (f, x) -> f(f(x))
+---
+{
+  num: applyTwice((n) -> n * 3, 2),
+  str: applyTwice((s) -> s ++ "!", "hey")
+}

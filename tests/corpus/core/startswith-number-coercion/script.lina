@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  n: 49170 startsWith "49",
+  n2: 49170 startsWith 491
+}

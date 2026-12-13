@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+  <soapenv:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" soapenv:mustUnderstand="1">
+      <wsu:Timestamp xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" wsu:Id="TS-c0ffee42">
+        <wsu:Created>2026-10-19T14:59:58Z</wsu:Created>
+        <wsu:Expires>2026-10-19T15:04:58Z</wsu:Expires>
+      </wsu:Timestamp>
+      <wsse:UsernameToken>
+        <wsse:Username>svc-erp-pay</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">***</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soapenv:Header>
+  <soapenv:Body>
+    <pay:SubmitPayments xmlns:pay="urn:quetzal-pay:payments:2">
+      <pay:Payment id="PM-1">
+        <pay:Amount currency="MXN">15800.00</pay:Amount>
+        <pay:Beneficiary>Talleres Ruiz SA de CV</pay:Beneficiary>
+        <pay:ExecutionDate>2026-10-21</pay:ExecutionDate>
+      </pay:Payment>
+      <pay:Payment id="PM-2">
+        <pay:Amount currency="USD">940.50</pay:Amount>
+        <pay:Beneficiary>Gulfstream Parts LLC</pay:Beneficiary>
+        <pay:ExecutionDate>2026-10-22</pay:ExecutionDate>
+      </pay:Payment>
+    </pay:SubmitPayments>
+  </soapenv:Body>
+</soapenv:Envelope>

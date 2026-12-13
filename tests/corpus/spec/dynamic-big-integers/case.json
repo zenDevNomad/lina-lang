@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers",
+  "claim": "Integers have no size limit (`2 pow 100` is `1267650600228229401496703205376`)"
+}

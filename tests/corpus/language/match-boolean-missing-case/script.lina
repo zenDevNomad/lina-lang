@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+var active: Boolean = sizeOf(payload.items) > 0
+---
+match (active) {
+  true -> "has items"
+}

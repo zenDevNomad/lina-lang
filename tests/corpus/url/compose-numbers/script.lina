@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+do {
+  var n = 42
+  ---
+  URL.compose(["/orders/", "/lines/", ""], [n, n + 1])
+}

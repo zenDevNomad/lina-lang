@@ -1,0 +1,25 @@
+{
+  "namespace": "http://example.com/h",
+  "allNames": [
+    "a",
+    "b",
+    "c"
+  ],
+  "itemIds": [
+    "1",
+    "2"
+  ],
+  "everyId": [
+    "r",
+    "1",
+    "2"
+  ],
+  "quoted": "xy",
+  "rootAttributes": {
+    "lang": "en",
+    "draft": true
+  },
+  "entryAttributes": {
+    "n": 1
+  }
+}

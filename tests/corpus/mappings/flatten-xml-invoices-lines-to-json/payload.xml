@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inv:Invoices xmlns:inv="http://schemas.example.org/invoice/v3">
+  <inv:Invoice number="RE-2026-00871">
+    <inv:IssueDate>2026-10-02</inv:IssueDate>
+    <inv:Supplier vatId="DE298114506">Druckhaus Seeberg GmbH</inv:Supplier>
+    <inv:Lines>
+      <inv:Line><inv:Article>Flyer A5, 4/4</inv:Article><inv:Qty>5000</inv:Qty><inv:Net>212.00</inv:Net></inv:Line>
+      <inv:Line><inv:Article>Rush fee</inv:Article><inv:Qty>1</inv:Qty><inv:Net vatRate="7">40.00</inv:Net></inv:Line>
+    </inv:Lines>
+  </inv:Invoice>
+  <inv:Invoice number="RE-2026-00872">
+    <inv:IssueDate>2026-10-04</inv:IssueDate>
+    <inv:Supplier vatId="DE298114506">Druckhaus Seeberg GmbH</inv:Supplier>
+    <inv:Lines>
+      <inv:Line><inv:Article>Roll-up banner</inv:Article><inv:Qty>2</inv:Qty><inv:Net>178.50</inv:Net></inv:Line>
+    </inv:Lines>
+  </inv:Invoice>
+</inv:Invoices>

@@ -1,0 +1,7 @@
+{
+  "pallets": "pallet",
+  "invoices": "invoice",
+  "trucks": "truck",
+  "tickets": "ticket",
+  "meters": "meter"
+}

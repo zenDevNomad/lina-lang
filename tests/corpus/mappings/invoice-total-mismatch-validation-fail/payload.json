@@ -1,0 +1,8 @@
+{
+  "header": {"number": "B-77120", "total": 550.0, "currency": "AUD"},
+  "lines": [
+    {"desc": "Solar panel cleaning", "amount": 320.0},
+    {"desc": "Inverter inspection", "amount": 189.95},
+    {"desc": "Call-out fee", "amount": 40}
+  ]
+}

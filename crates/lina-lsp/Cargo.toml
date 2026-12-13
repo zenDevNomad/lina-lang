@@ -1,0 +1,35 @@
+[package]
+name = "lina-lsp"
+build = "../version.rs"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+lina = { package = "ralsr-lina", path = "../lina" }
+lina-ast = { path = "../lina-ast" }
+lina-diagnostics = { path = "../lina-diagnostics" }
+lina-formatter = { path = "../lina-formatter" }
+lina-lexer = { path = "../lina-lexer" }
+lina-packages = { path = "../lina-packages" }
+lina-parser = { path = "../lina-parser" }
+lina-runtime = { path = "../lina-runtime" }
+lina-syntax = { path = "../lina-syntax" }
+lina-tree = { path = "../lina-tree" }
+lina-value = { path = "../lina-value" }
+tokio = { workspace = true, features = ["io-util", "time"] }
+tower-lsp.workspace = true
+tower-service.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "lina-lsp"
+path = "src/main.rs"

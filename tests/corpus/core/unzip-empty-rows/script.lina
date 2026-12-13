@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+---
+[
+  unzip([]),
+  unzip([[]]),
+  unzip([[], [1, 2]]),
+  unzip([[1], [1, 2]]),
+  unzip([[1, 2], [3, 4, 5]]),
+  unzip([[], [7]])
+]

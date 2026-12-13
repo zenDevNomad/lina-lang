@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{ x: "a", y: "b" } pluck ((v, k, i) -> {
+  key: k,
+  value: v,
+  idx: i
+})

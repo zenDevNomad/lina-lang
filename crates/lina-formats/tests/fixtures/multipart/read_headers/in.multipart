@@ -1,0 +1,23 @@
+--XB
+Content-Disposition: form-data; filename="f.txt"; name="n"
+content-type: text/plain
+X-Multi: a
+X-Multi: b
+X-Fold: first
+  second
+X-Empty:
+
+c
+--XB
+content-disposition: attachment; name=unquoted
+X-Spaces:   padded   
+
+d
+--XB
+Content-Disposition: form-data; name="n"
+
+dup name
+--XB
+
+no headers
+--XB--

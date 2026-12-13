@@ -1,0 +1,22 @@
+[
+  {
+    "sku": "A-100",
+    "qty": 4,
+    "price": 19.9,
+    "active": true,
+    "types": [
+      "String",
+      "String"
+    ]
+  },
+  {
+    "sku": "B-220",
+    "qty": 12,
+    "price": 249,
+    "active": false,
+    "types": [
+      "String",
+      "String"
+    ]
+  }
+]

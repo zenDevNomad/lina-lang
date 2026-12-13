@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+match ({ id: 9, tags: ["a"] }) {
+  rec if true -> rec.id + sizeOf(rec.tags)
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "json",
+    "selector"
+  ],
+  "notes": "the multi-value selector still yields an array when only one element exists."
+}

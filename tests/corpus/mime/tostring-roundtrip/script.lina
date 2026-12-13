@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+payload
+  map ((m) -> do {
+    var r = Mime.fromString(m)
+    ---
+    if (r.success)
+      Mime.toString(r.result as Mime.MimeType)
+    else
+      "invalid"
+  })

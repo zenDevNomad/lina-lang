@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.declared",
+  "claim": "An operator applied to a nullable operand whose type is known, such as `min([n, 2]) - 1` for a declared `n: Number`, is `LC017` (\"`-` cannot be applied to `Number | Null` and `1`: it fails for `Null` and `1`\")."
+}

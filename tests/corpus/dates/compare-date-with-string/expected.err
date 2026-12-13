@@ -1,0 +1,2 @@
+LR001
+cannot compare Date `|2024-06-01|` with String `"2024-07-01"`: they have different types

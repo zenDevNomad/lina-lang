@@ -1,0 +1,36 @@
+{
+  "CC-310 Marketing": {
+    "owner": "Jana Petrović",
+    "budget": "240,000",
+    "actual": "281,451",
+    "variance": "41,450.80",
+    "variancePct": "+17.3 %",
+    "status": "OVER",
+    "comment": "Variance above 41,451 needs sign-off"
+  },
+  "CC-410 IT Ops": {
+    "owner": "Ahmed Rahimi",
+    "budget": "512,000",
+    "actual": "498,700",
+    "variance": "(13,300.00)",
+    "variancePct": "-2.6 %",
+    "status": "ON_TRACK"
+  },
+  "CC-520 Facilities": {
+    "owner": "Lotte de Graaf",
+    "budget": "130,000",
+    "actual": "101,201",
+    "variance": "(28,799.45)",
+    "variancePct": "-22.2 %",
+    "status": "UNDER",
+    "comment": "Variance above 28,799 needs sign-off"
+  },
+  "CC-999 Suspense": {
+    "owner": "Finance",
+    "budget": "0",
+    "actual": "1,250",
+    "variance": "1,250.00",
+    "variancePct": "+0.0 %",
+    "status": "ON_TRACK"
+  }
+}

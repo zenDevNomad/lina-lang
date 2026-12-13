@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.compile",
+  "claim": "such as \"unknown writer property `foo` for JSON; known properties are …\""
+}

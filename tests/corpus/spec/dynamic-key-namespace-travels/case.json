@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.keys",
+  "claim": "An item of a multi-value selection (`o.*item`, `o..`, `o..item`) and a value that `mapObject`, `filterObject`, `pluck`, `groupBy`, `orderBy` or `distinctBy` passes to its function keep both: `o.*item map $.#` and `o mapObject (v, k) -> { (k): v.# }` give the namespace of each key."
+}

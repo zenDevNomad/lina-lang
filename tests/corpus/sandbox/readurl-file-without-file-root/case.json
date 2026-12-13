@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "readUrl",
+    "file",
+    "sandbox",
+    "error"
+  ],
+  "notes": "Without a file root every file: URL is refused."
+}

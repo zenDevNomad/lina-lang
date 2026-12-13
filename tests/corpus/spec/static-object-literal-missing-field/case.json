@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.assignability",
+  "claim": "A field missing from `S` makes it \"no\" only when `S` is exactly known (an object literal, a closed type); declared object types are open, so it is \"maybe\"."
+}

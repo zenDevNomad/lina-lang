@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "auto-coercion",
+    "if"
+  ],
+  "notes": "An if condition given the string true is coerced to Boolean rather than rejected."
+}

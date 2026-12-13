@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.errors",
+  "claim": "Any other error of an imported module makes the import fail. It is reported with its own code, at its line and column in the module; a syntax error of a module is `LC011` there."
+}

@@ -1,0 +1,83 @@
+---
+title: Lina documentation
+description: Learn the language, transform your first payload, and look up syntax, formats, and host libraries.
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+Lina reads data into values and writes the result of one expression. Start with the [interactive tutorial](/lina/tutorial/) for short exercises, or [open the playground](/lina/playground/) to try your own data.
+
+## From input to output in one expression
+
+A Lina script has one body expression and an optional header. The value of the body is the output, written in whatever format the header asks for.
+
+```json title="orders.json" test="hero" input
+{
+  "orders": [
+    { "id": "A-17", "customer": "ada", "items": [{ "price": 4.5, "qty": 2 }, { "price": 12, "qty": 1 }] },
+    { "id": "A-18", "customer": "grace", "items": [{ "price": 3.25, "qty": 4 }] }
+  ]
+}
+```
+
+```lina title="totals.lina" test="hero"
+output application/json
+---
+payload.orders map (order) -> {
+  id: order.id,
+  customer: capitalize(order.customer),
+  total: sum(order.items map (item) -> item.price * item.qty)
+}
+```
+
+```json title="Output" test="hero" output
+[
+  {
+    "id": "A-17",
+    "customer": "Ada",
+    "total": 21
+  },
+  {
+    "id": "A-18",
+    "customer": "Grace",
+    "total": 13
+  }
+]
+```
+
+## Install
+
+[Download the CLI](/lina/download/) for macOS, Linux or Windows. With a checkout and Rust 1.95 or newer, you can also build Lina with Cargo.
+
+```sh
+cargo install --locked --path crates/lina-cli
+echo '{"items":[3,4,5]}' | lina run -i payload=- 'sum(payload.items)'
+```
+
+See [Installation](/lina/getting-started/installation/) for platform and release options.
+
+## Where to go next
+
+<CardGrid>
+  <LinkCard title="Quickstart" description="Run your first transformation in five minutes." href="/lina/getting-started/quickstart/" />
+  <LinkCard title="Cookbook" description="Find a working recipe for a join, a report or a new format." href="/lina/cookbook/" />
+  <LinkCard title="Reference" description="Search every standard library function and see it in use." href="/lina/reference/" />
+  <LinkCard title="Playground" description="Edit scripts, inputs and project files in your browser." href="/lina/playground/" />
+</CardGrid>
+
+## Why Lina
+
+<CardGrid>
+  <Card title="One model for every format" icon="random">
+    JSON, XML, CSV, YAML, Excel, Avro, Protobuf and more all read into the same values, so one script can read XML and write CSV.
+  </Card>
+  <Card title="Exact and predictable" icon="approve-check">
+    Numbers are exact decimals, objects keep their key order, and errors carry stable codes you can match on.
+  </Card>
+  <Card title="Fast and streaming" icon="rocket">
+    A native binary that streams large inputs record by record in constant memory.
+  </Card>
+  <Card title="Runs where your data is" icon="puzzle">
+    The CLI, a WebAssembly build for the browser, and libraries for Rust, Java, Node.js, Python and C.
+  </Card>
+</CardGrid>

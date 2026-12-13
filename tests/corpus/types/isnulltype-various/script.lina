@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+type Maybe = String | Null
+import Types from "lina::core::Types"
+---
+{
+  value: Types.isNullType(typeOf(null)),
+  builtin: Types.isNullType(Null),
+  union: Types.isNullType(Maybe),
+  string: Types.isNullType(String)
+}

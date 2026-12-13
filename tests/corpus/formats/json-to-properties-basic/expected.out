@@ -1,0 +1,5 @@
+[
+  "api.host=orders.internal",
+  "api.port=8443",
+  "api.tls=true"
+]

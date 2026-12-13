@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "update",
+    "array"
+  ],
+  "notes": "a .*field step in an update path does not update anything and raises no error."
+}

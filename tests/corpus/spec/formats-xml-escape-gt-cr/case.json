@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.writer",
+  "claim": "`>` everywhere with `escapeGT=true` … Text escapes `\\r` too"
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selectors",
+    "filter",
+    "checker",
+    "error"
+  ],
+  "notes": "A filter selector takes an array or an object."
+}

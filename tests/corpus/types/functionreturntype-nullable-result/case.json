@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "functionReturnType",
+    "error",
+    "static-typing"
+  ],
+  "notes": "functionReturnType is declared as returning Type | Null, so passing its result straight to isArrayType fails the static type check even though the runtime value is a Type."
+}

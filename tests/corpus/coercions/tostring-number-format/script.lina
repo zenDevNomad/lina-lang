@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  plain: Coercions.toString(12),
+  pi: Coercions.toString(3.14159, "#.##"),
+  grouped: Coercions.toString(1234567.891, "#,##0.00"),
+  de: Coercions.toString(1234567.891, "#,##0.00", "de"),
+  padded: Coercions.toString(7, "000"),
+  nullArgs: Coercions.toString(2.5, null, null, null)
+}

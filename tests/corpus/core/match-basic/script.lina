@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"ticket TK-4821 opened" match /([A-Z]+)-(\d+)/

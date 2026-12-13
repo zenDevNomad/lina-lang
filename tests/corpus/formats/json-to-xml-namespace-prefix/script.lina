@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+ns inv urn:acme:invoice:1
+---
+{ inv#Invoice: { inv#Number: payload.number, inv#Amount: payload.amount } }

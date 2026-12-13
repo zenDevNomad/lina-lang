@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "keys": [
+    "kind",
+    "message",
+    "location",
+    "stack"
+  ],
+  "kind": "UserFailure",
+  "message": "Invoice total mismatch",
+  "hasResult": false
+}

@@ -1,0 +1,10 @@
+command: analyze
+module: string_delimiters.lina
+expect:
+  ok: true
+tags:
+- stdlib
+- strings
+covers:
+- analysis
+- strings

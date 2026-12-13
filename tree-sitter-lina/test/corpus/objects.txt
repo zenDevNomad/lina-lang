@@ -1,0 +1,96 @@
+================================================================================
+dynamic, conditional and namespaced fields with infix calls
+================================================================================
+
+ns h http://example.com/html
+---
+{ (k): 1, (a: 2) if c, h#t: xs joinBy ",", n: payload.*id, (other) }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (namespace_declaration
+      prefix: (identifier)
+      uri: (namespace_uri)))
+  (object
+    (object_field
+      dynamic_key: (identifier)
+      value: (number))
+    (object_field
+      key: (identifier)
+      value: (number)
+      condition: (identifier))
+    (object_field
+      key: (namespaced_key
+        prefix: (identifier)
+        local: (identifier))
+      value: (infix_call_expression
+        left: (identifier)
+        function: (identifier)
+        right: (string)))
+    (object_field
+      key: (identifier)
+      value: (immediate_selector_expression
+        object: (identifier)
+        property: (identifier)))
+    (object_field
+      spread: (identifier))))
+
+================================================================================
+metadata selectors and assignment
+================================================================================
+
+{ all: v.^, one: v.^class, map: v.^map, kw: v.^as, quoted: v.^"content-type", ops: v.^ map f, set: [1] ++ [2] <~ { a: 1 } <~ { b: 2 } }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      key: (identifier)
+      value: (metadata_selector_expression
+        object: (identifier)))
+    (object_field
+      key: (identifier)
+      value: (metadata_selector_expression
+        object: (identifier)
+        name: (identifier)))
+    (object_field
+      key: (identifier)
+      value: (metadata_selector_expression
+        object: (identifier)
+        name: (identifier)))
+    (object_field
+      key: (identifier)
+      value: (metadata_selector_expression
+        object: (identifier)
+        name: (identifier)))
+    (object_field
+      key: (identifier)
+      value: (metadata_selector_expression
+        object: (identifier)
+        name: (string)))
+    (object_field
+      key: (identifier)
+      value: (transform_expression
+        input: (metadata_selector_expression
+          object: (identifier))
+        function: (identifier)))
+    (object_field
+      key: (identifier)
+      value: (metadata_expression
+        value: (metadata_expression
+          value: (binary_expression
+            (array
+              (number))
+            (array
+              (number)))
+          metadata: (object
+            (object_field
+              key: (identifier)
+              value: (number))))
+        metadata: (object
+          (object_field
+            key: (identifier)
+            value: (number)))))))

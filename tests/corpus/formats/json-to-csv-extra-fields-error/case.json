@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "csv",
+    "edge"
+  ],
+  "notes": "A record key that the first record does not have is an error: the CSV writer matches columns by key, never by position."
+}

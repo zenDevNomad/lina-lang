@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  numStr: 12 as String ++ "kg",
+  sn: "Seat " ++ 14 as String,
+  nn: 1 ++ 2,
+  dec: 1.50 as String ++ ""
+}

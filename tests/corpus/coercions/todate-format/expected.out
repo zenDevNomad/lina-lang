@@ -1,0 +1,6 @@
+{
+  eu: |2024-03-05| as Date {format: "dd/MM/yyyy"},
+  us: |2024-03-05| as Date {format: "M/d/yyyy"},
+  compact: |2024-03-05| as Date {format: "yyyyMMdd"},
+  ordinal: |2024-03-05| as Date {format: "yyyy-DDD"}
+}

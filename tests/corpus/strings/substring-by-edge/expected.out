@@ -1,0 +1,18 @@
+{
+  "consecutive": [
+    "a",
+    "",
+    "b",
+    ""
+  ],
+  "allMatch": [
+    "",
+    "",
+    "",
+    ""
+  ],
+  "empty": [
+    ""
+  ],
+  "nullInput": null
+}

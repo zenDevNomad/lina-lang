@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "**Formats that have only text** give Strings for every scalar: CSV, XML (element text and attribute values), Java properties, URL-encoded forms and plain text."
+}

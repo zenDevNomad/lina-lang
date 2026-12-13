@@ -1,0 +1,23 @@
+{
+  json: {
+    headers: {
+      "Content-Type": "application/json",
+      "Content-Disposition": {
+        name: "meta"
+      }
+    },
+    content: {
+      batch: 7,
+      region: "emea"
+    }
+  },
+  text: {
+    headers: {
+      "Content-Type": "text/plain",
+      "Content-Disposition": {
+        name: "note"
+      }
+    },
+    content: "fragile"
+  }
+}

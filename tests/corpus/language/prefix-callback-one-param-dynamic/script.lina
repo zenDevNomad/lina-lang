@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  distinct: distinctBy(payload, (item) -> item.id),
+  ids: payload
+    map ((item) -> item.id),
+  sorted: payload ?? []
+    orderBy ((item) -> item.id)
+}

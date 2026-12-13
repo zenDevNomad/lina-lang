@@ -1,0 +1,6 @@
+@AnnotationTarget(targets = ["Parameter"])
+annotation Unit(name: String)
+@Unit(name = "cm")
+var width = 1
+---
+width

@@ -1,0 +1,18 @@
+{
+  order @(id: "A-1", status: "open"): {
+    customer: {
+      name: "Ada Lovelace",
+      email: "ada@example.com"
+    },
+    line @(sku: "x"): {
+      qty: "2",
+      price: "1.50"
+    },
+    line @(sku: "y"): {
+      qty: "1",
+      price: "9"
+    },
+    note: null,
+    paid: "true"
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

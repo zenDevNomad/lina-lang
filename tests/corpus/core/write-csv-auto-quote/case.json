@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "write",
+    "csv",
+    "edge"
+  ],
+  "notes": "the CSV writer quotes a field that holds the separator or a quote, doubling the quotes inside (RFC 4180)."
+}

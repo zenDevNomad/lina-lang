@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.errors",
+  "claim": "Each module is compiled once per program, however often it is imported."
+}

@@ -1,0 +1,10 @@
+command: eval
+module: separators_eval.lina
+payload:
+  file: separators_eval.payload.json
+expect:
+  json: separators_eval.expected.json
+tags:
+- strings
+covers:
+- strings

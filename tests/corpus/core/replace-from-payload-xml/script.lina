@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload.phones.*phone
+  map ($ replace /[^\d+]/ with ((it, index) -> ""))

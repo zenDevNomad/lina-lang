@@ -1,0 +1,11 @@
+{
+  success: false,
+  error: {
+    kind: "CoercionFailed",
+    message: "cannot convert String `\"31-02-2025\"` to Date with the format `dd-MM-yyyy`: the day of month 31 is out of range (1 to 28)",
+    location: "\n5| Runtime.try(() -> \"31-02-2025\" as Date { format: \"dd-MM-yyyy\" })\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    stack: [
+      "main (script:5:19)"
+    ]
+  }
+}

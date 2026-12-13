@@ -1,0 +1,12 @@
+var f = (s: String) -> s
+---
+[
+  match (f) {
+    (Number) -> String -> "one",
+    _ -> "other"
+  },
+  match ({ id: 1 }) {
+    o if o is { id: Number } -> "id",
+    _ -> "other"
+  }
+]

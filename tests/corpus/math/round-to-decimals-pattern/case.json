@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "round",
+    "rounding",
+    "precision"
+  ],
+  "notes": "rounding to cents by scaling with 100 works exactly on decimals."
+}

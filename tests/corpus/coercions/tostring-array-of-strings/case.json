@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toString",
+    "empty"
+  ],
+  "notes": "an array of strings is concatenated without separator."
+}

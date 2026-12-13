@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.forms",
+  "claim": "`import * from M` | every function, variable, type and namespace the module defines, unqualified; the module is also reachable under its last segment"
+}

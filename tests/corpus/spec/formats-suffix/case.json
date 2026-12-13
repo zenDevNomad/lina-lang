@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.mime",
+  "claim": "A subtype ending in a structured-syntax suffix selects that format: `application/hal+json` is JSON, `application/soap+xml` is XML."
+}

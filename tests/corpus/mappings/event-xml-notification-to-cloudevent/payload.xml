@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<n:Notification xmlns:n="http://events.alpine-rail.example/notify/1.2" id="NTF-449120">
+  <n:Origin system="DISPO-WEST"/>
+  <n:Kind>delay_announced</n:Kind>
+  <n:Timestamp>2026-01-15T07:52:10</n:Timestamp>
+  <n:Train number="RJ 643">
+    <n:Station>Salzburg Hbf</n:Station>
+    <n:Delay>12</n:Delay>
+    <n:Platform>4</n:Platform>
+    <n:Platform>5</n:Platform>
+  </n:Train>
+</n:Notification>

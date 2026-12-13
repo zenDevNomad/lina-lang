@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.writer",
+  "claim": "The declaration is `<?xml version='1.0' encoding='UTF-8'?>` with single quotes, followed by a newline, with `indent=false` too (`<?xml version='1.0' encoding='UTF-8'?>\\n<a><b>1</b></a>`). There is no trailing newline after the root."
+}

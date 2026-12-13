@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selector",
+    "keyvalue"
+  ],
+  "notes": "Only object items of an array hold key-value pairs."
+}

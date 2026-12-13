@@ -1,0 +1,59 @@
+{
+  "city": [
+    true,
+    false
+  ],
+  "zip": [
+    true,
+    false
+  ],
+  "pair": [
+    true,
+    false
+  ],
+  "box": [
+    true,
+    false
+  ],
+  "strict": [
+    true,
+    false
+  ],
+  "ord": [
+    true,
+    true
+  ],
+  "dict": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "rep": [
+    true,
+    false
+  ],
+  "neg": [
+    true,
+    false,
+    true
+  ],
+  "pred": [
+    false,
+    false
+  ],
+  "euro": 3.1,
+  "euroS": "3.00",
+  "keyed": [
+    true
+  ],
+  "lit": [
+    true,
+    false
+  ],
+  "arr": [
+    true,
+    false
+  ],
+  "id": 5
+}

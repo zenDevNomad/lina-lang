@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+var tariff = (zone: String, kg: Number = 1, express: Boolean = false): Number -> kg * 2
+---
+{ params: Types.functionParamTypes(typeOf(tariff)), returns: Types.functionReturnType(typeOf(tariff)) }

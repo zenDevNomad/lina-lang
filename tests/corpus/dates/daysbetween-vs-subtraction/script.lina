@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  days: daysBetween(|2024-01-15|, |2024-04-15|),
+  period: (|2024-04-15| - |2024-01-15|) as String,
+  leap: isLeapYear(|2024-01-15|)
+}

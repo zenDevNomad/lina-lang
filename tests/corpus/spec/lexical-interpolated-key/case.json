@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.string",
+  "claim": "A string key that interpolates is a computed key: `{ \"k$(i)\": 1 }`."
+}

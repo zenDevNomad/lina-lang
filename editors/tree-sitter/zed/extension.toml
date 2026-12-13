@@ -1,0 +1,12 @@
+id = "lina"
+name = "Lina"
+description = "Lina syntax highlighting."
+version = "0.1.0"
+schema_version = 1
+authors = ["Lina Contributors"]
+repository = "https://github.com/zenDevNomad/lina-lang"
+
+[grammars.lina]
+repository = "https://github.com/zenDevNomad/lina-lang"
+path = "tree-sitter-lina"
+rev = "grammar-0.1.0"

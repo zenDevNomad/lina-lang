@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "`write` returns a string, so its writer stops at the string size limit (`LR010`, \"a string would exceed the limit of … bytes\").",
+  "flags": [
+    "--max-string-size=100"
+  ]
+}

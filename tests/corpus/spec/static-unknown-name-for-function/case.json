@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "a name of an unknown type passed where a function is expected is accepted, and fails when it runs if it holds no function."
+}

@@ -1,0 +1,19 @@
+%lina 0.1
+output application/json
+type Crate<T> = { content: T }
+type Duo<A, B> = { first: A, second: B }
+---
+{
+  wrongArg: { content: "tea" } is Crate<Number>,
+  rightArg: { content: 4 } is Crate<Number>,
+  stringArg: { content: "tea" } is Crate<String>,
+  twoArgs: { first: 1, second: "b" } is Duo<Number, String>,
+  twoArgsWrong: { first: 1, second: "b" } is Duo<String, String>,
+  arrayItemsNotChecked: [{ content: "x" }] is Array<Crate<Number>>,
+  nested: { content: { content: "s" } } is Crate<Crate<Number>>,
+  matched: match ({ content: 2 }) {
+    c if c is Crate<String> -> "text",
+    c if c is Crate<Number> -> "number",
+    _ -> "other"
+  }
+}

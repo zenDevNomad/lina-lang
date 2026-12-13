@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  names: payload.name,
+  firstRow: payload[(0)],
+  lastCity: payload[(-1)].city,
+  cities: payload.*city
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "substringBeforeLast",
+    "empty",
+    "null",
+    "edge"
+  ],
+  "notes": "The last empty separator is at the end of the string."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "readUrl",
+    "classpath"
+  ],
+  "notes": "classpath:// URLs resolve against the module path (--path)."
+}

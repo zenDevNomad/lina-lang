@@ -1,0 +1,1 @@
+[1] reduce ((item: String, acc = "") -> acc ++ typeOf(item) as String)

@@ -1,0 +1,37 @@
+%lina 0.1
+output application/json
+var hire = payload.newHire
+var periodsPerYear = if (params.payrollCountry == "AT")
+  14
+else
+  12
+var taxClass = (status: String) -> match (status) {
+  "married" -> "II",
+  "single" -> "I",
+  _ -> "I"
+}
+var annual = hire.compensation.annualGross as Number
+---
+{
+  personnelNumber: "P" ++ hire.employeeNumber as String { format: "000000" },
+  name: {
+    family: upper(hire.lastName),
+    given: hire.firstName,
+    (title: hire.academicTitle) if !isEmpty(hire.academicTitle)
+  },
+  entryDate: (hire.startDate as Date) as String { format: "dd.MM.yyyy" },
+  probationEnd: (hire.startDate as Date + |P1M|) as String { format: "yyyy-MM-dd" },
+  taxClass: taxClass(hire.maritalStatus ?? "single"),
+  payroll: {
+    country: params.payrollCountry,
+    periodsPerYear: periodsPerYear,
+    grossPerPeriod: round(annual / periodsPerYear * 100) / 100,
+    weeklyHours: hire.contract.hoursPerWeek ?? 38.5,
+    partTime: (hire.contract.hoursPerWeek ?? 38.5) < 38.5
+  },
+  bank: {
+    iban: hire.bank.iban replace " " with ((it, index) -> ""),
+    holder: hire.bank.holder ?? hire.firstName ++ " " ++ hire.lastName
+  },
+  costCenter: hire.orgAssignment.costCenter
+}

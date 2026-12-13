@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+payload
+  map ((field) -> {
+    value: field,
+    alpha: Strings.isAlpha(field),
+    numeric: Strings.isNumeric(field),
+    upper: Strings.isUpperCase(field),
+    blank: Strings.isWhitespace(field)
+  })

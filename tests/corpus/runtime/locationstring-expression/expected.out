@@ -1,0 +1,5 @@
+{
+  "v": "var fee = 12",
+  "lit": "lit: Runtime.locationString(\"abc\"),",
+  "arr": "arr: Runtime.locationString([1, 2])"
+}

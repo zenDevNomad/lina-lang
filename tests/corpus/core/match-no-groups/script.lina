@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"ZRH" match /[A-Z]{3}/

@@ -1,0 +1,8 @@
+input payload: { label: String, items: Array<String> }
+---
+{
+  prefix: payload.label[0 to 2],
+  suffix: payload.label[4 to -1],
+  firstTwo: take(payload.items, 2),
+  afterFirst: drop(payload.items, 1)
+}

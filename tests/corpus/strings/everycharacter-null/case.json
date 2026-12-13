@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "everyCharacter",
+    "null"
+  ],
+  "notes": "a null text satisfies everyCharacter (true) but someCharacter of null is false"
+}

@@ -1,0 +1,13 @@
+%lina 0.1
+input payload: { a?: Number, s?: String, nested?: { b?: Number } }
+---
+{
+  coalesced: (payload.a ?? 0) + 1,
+  defaulted: (payload.a default 0) + 1,
+  present: if (payload.s != null) upper(payload.s) else "",
+  absent: if (payload.a == null) 0 else payload.a + 1,
+  guarded: payload.a != null && payload.a > 1,
+  nested: if (payload.nested?.b != null) payload.nested.b + 1 else 0,
+  matched: match (payload.a) { null -> 0, n -> n + 1 },
+  literalArms: match (payload.a) { 0 -> 0, null -> 0, n -> n + 1 }
+}

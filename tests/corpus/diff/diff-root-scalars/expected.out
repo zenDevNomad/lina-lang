@@ -1,0 +1,30 @@
+{
+  "same": {
+    "matches": true,
+    "diffs": []
+  },
+  "diffNum": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "43",
+        "actual": "42",
+        "path": "(root)"
+      }
+    ]
+  },
+  "str": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "\"south\"",
+        "actual": "\"north\"",
+        "path": "(root)"
+      }
+    ]
+  },
+  "nulls": {
+    "matches": true,
+    "diffs": []
+  }
+}

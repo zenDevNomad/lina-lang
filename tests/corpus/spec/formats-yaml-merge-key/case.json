@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.reader",
+  "claim": "A plain, untagged `<<` key is a merge key: … except keys the mapping has itself or an earlier merged mapping gave (`x: {<<: *base, b: 9}` keeps its own `b`). … A quoted `\"<<\"` is an ordinary key."
+}

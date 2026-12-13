@@ -1,0 +1,5 @@
+import { f } from "./modules/one.lina"
+import { f, g } from "./modules/two.lina"
+var g = () -> "own"
+---
+[f(), g()]

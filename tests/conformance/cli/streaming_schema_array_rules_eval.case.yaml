@@ -1,0 +1,12 @@
+command: eval
+module: streaming_schema_array_rules_eval.lina
+payload:
+  file: streaming_schema_array_rules_eval.payload.ndjson
+expect:
+  text: streaming_schema_array_rules_eval.expected.ndjson
+tags:
+- contract
+- streaming
+covers:
+- contracts
+- streaming

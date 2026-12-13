@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+("Tue, 05 Nov 2024 18:00:00 +0000" as DateTime { format: "EEE, dd MMM yyyy HH:mm:ss Z" }) as String { format: "yyyy-MM-dd'T'HH:mm:ssXXX" }

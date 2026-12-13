@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toPeriod",
+    "period"
+  ],
+  "notes": "days combined with time parts are normalised into hours."
+}

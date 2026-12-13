@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "report",
+    "percentages",
+    "as-string-format",
+    "number-format",
+    "groupBy",
+    "pluck",
+    "orderBy",
+    "sum"
+  ],
+  "notes": "share is formatted with a percent pattern, so the formatter multiplies by 100 itself."
+}

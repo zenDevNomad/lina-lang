@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var cents = (eur) -> eur * 100
+var limitCents = cents(12.5)
+---
+limitCents

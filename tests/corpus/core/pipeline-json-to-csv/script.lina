@@ -1,0 +1,6 @@
+%lina 0.1
+output application/csv
+---
+payload.devices
+  orderBy $.serial
+  map { serial: $.serial, fw: $.firmware ?? "n/a" }

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+var t = |2024-06-01T08:00:00Z|
+---
+{
+  equal: t >> "Asia/Tokyo" == t,
+  asString: (t >> "Asia/Tokyo") as String,
+  back: (t >> "Asia/Tokyo" >> |Z|) as String
+}

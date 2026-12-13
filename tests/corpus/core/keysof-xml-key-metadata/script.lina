@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+keysOf(payload.root)
+  map {
+    name: $ as String,
+    namespace: $.#,
+    attrs: $.@
+  }

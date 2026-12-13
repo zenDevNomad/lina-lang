@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.unions",
+  "claim": "A literal type is a String, Number or Boolean constant used as a type: `type Code = \"A\" | \"B\"`, then `\"A\" is Code` is `true` and `\"C\" is Code` is `false`."
+}

@@ -1,0 +1,12 @@
+{
+  "topic": "grid.meter-readings.v2",
+  "partition": 4,
+  "offset": 918273,
+  "key": "MTR-AT-004711",
+  "headers": [
+    {"key": "ce_type", "value": "bWV0ZXIucmVhZGluZy5jcmVhdGVk"},
+    {"key": "schema-version", "value": "Mg=="},
+    {"key": "tenant", "value": "c3RhZHR3ZXJrZS1zdGV5cg=="}
+  ],
+  "value": "{\"meter\":\"MTR-AT-004711\",\"values\":[{\"ts\":\"2026-10-19T00:15:00Z\",\"kwh\":\"0.42\"},{\"ts\":\"2026-10-19T00:30:00Z\",\"kwh\":\"0.38\"}]}"
+}

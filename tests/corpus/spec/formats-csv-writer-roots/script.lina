@@ -1,0 +1,6 @@
+[
+  write([], "csv"),
+  write({}, "csv", { header: false }),
+  write({}, "csv"),
+  write({ a: 1 }, "csv")
+]

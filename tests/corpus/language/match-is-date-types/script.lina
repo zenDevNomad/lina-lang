@@ -1,0 +1,18 @@
+%lina 0.1
+output application/json
+---
+[
+  |2024-05-06|,
+  |10:15:00|,
+  |2024-05-06T10:15:00Z|,
+  |2024-05-06T10:15:00|,
+  |P1D|
+]
+  map (match ($) {
+    Date -> "Date",
+    LocalTime -> "LocalTime",
+    DateTime -> "DateTime",
+    LocalDateTime -> "LocalDateTime",
+    Period -> "Period",
+    _ -> "other"
+  })

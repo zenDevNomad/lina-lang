@@ -1,0 +1,8 @@
+{
+  "anyActive": true,
+  "allActive": false,
+  "firstInactive": {
+    "id": 3,
+    "active": false
+  }
+}

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{
+  date: Types.isDateType(Date),
+  dateTime: Types.isDateTimeType(DateTime),
+  ldt: Types.isLocalDateTimeType(LocalDateTime),
+  lt: Types.isLocalTimeType(LocalTime),
+  time: Types.isTimeType(Time),
+  dateIsNotDateTime: Types.isDateTimeType(Date)
+}

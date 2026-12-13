@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{ text: Binaries.fromBase64("SW52b2ljZSAyMDI0LTAwMTc=") as String, unicode: Binaries.fromBase64("TcO8bmNoZW4=") as String }

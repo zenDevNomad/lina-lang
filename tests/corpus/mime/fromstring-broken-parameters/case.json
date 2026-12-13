@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "fromString"
+  ],
+  "notes": "An empty parameter, as after a trailing `;`, is skipped; one without `=` or a name fails."
+}

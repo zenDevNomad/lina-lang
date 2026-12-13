@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload.ord
+  mapObject ((v, k) -> { (k as String): (k.# ?? "none") as String })

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "The grammar takes a number, a string or a name after `%lina`; which levels are valid, and what an unknown one gives (`LC021`), is decided by [3.1](static.md#static.levels)."
+}

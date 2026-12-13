@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "match",
+    "regex"
+  ],
+  "notes": "a failed match gives an empty array and a range selector on it gives null."
+}

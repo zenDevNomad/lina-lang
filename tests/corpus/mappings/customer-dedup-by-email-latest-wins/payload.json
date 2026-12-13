@@ -1,0 +1,7 @@
+[
+  {"id": "S-310", "source": "crm", "email": "Mira.Okafor@Kestrel-Labs.example ", "name": "Mira Okafor", "phone": "+44 20 7946 0011", "updatedAt": "2026-03-01T10:00:00Z"},
+  {"id": "H-020", "source": "hubspot", "email": "mira.okafor@kestrel-labs.example", "name": "Dr. Mira Okafor", "phone": null, "updatedAt": "2026-05-17T08:30:00+01:00"},
+  {"id": "S-311", "source": "crm", "email": "j.ferreira@portoazul.example", "name": "João Ferreira", "phone": "+351 22 555 0100", "updatedAt": "2026-04-11T12:00:00Z"},
+  {"id": "E-901", "source": "erp", "email": "MIRA.OKAFOR@KESTREL-LABS.EXAMPLE", "name": "OKAFOR MIRA", "phone": "+44 20 7946 0011", "updatedAt": "2026-01-20T00:00:00Z"},
+  {"id": "H-021", "source": "hubspot", "email": "anouk@lindenhof.example", "name": "Anouk de Wit", "phone": "+31 20 555 0123", "updatedAt": "2026-02-02T09:45:00Z"}
+]

@@ -1,0 +1,162 @@
+---
+import grammar from "../../../editors/vscode/syntaxes/lina.tmLanguage.json";
+import { createHighlighter, type LanguageRegistration } from "shiki";
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+import { withBase } from "../site.mjs";
+import { featured } from "../lib/samples.mjs";
+import catalogue from "../generated/functions.json";
+import formats from "../generated/formats.json";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "../styles/home.css";
+
+const highlighter = await createHighlighter({
+  themes: ["github-light", "github-dark-dimmed"],
+  langs: [{...grammar, name:"lina"} as LanguageRegistration, "json", "xml", "csv"],
+});
+const code = (text: string, lang: string) => highlighter.codeToHtml(text.trimEnd(), {
+  lang, themes: { light:"github-light", dark:"github-dark-dimmed" }, defaultColor: false,
+  colorReplacements: { "github-light": { "#d73a49":"#ad3021" } },
+});
+const samples = featured.slice(1,4).map(({id, project, expected, why, title}) => {
+  const input = project.inputs[0];
+  const from = input.mime.split("/")[1];
+  const to = project.script.match(/^output application\/(\w+)/)![1];
+  return { id, title, why, from, to, script: code(project.script,"lina"), input: code(input.text,from),
+    result: code(typeof expected === "string" ? expected : JSON.stringify(expected,null,2),to) };
+});
+highlighter.dispose();
+
+const cards = [
+  ["compass", "Take the tutorial", "Edit a working script, try a change and check your answer as you go.", "/tutorial/"],
+  ["function", "Find a function", `Browse all ${catalogue.filter(item => !item.constant).length} functions by name, module or signature. Each comes with an example.`, "/reference/"],
+  ["book-open-text", "Read the docs", `Explore the language, ${formats.length} data formats, and recipes for real transformations.`, "/docs/"],
+  ["terminal-window", "Run it locally", "Get the CLI and the language server for macOS, Linux or Windows.", "/download/"],
+];
+---
+<Site home title="Lina — A language for transforming data"
+      description="Turn JSON, CSV, XML and more into the data you need. Try Lina in your browser, take the interactive tutorial or download the CLI.">
+  <section class="sky" aria-labelledby="headline">
+    <div class="landscape" style={`--day:url(${withBase("/film/valley-day.webp")});--night:url(${withBase("/film/valley-night.webp")})`}></div>
+    <div class="hero-content page-width">
+      <div class="hero-copy">
+        <h1 id="headline">Give your data<br/>a new <em>shape.<svg viewBox="0 0 295 27" aria-hidden="true">
+          <path d="M5 22C70 3 214-3 289 12c-84-5-203 2-270 12Z" fill="currentColor"/>
+        </svg></em></h1>
+        <p>Lina is a small, typed language for transforming data. Turn JSON, CSV, XML and more into exactly what you need.</p>
+        <div class="hero-actions">
+          <a class="pill primary" href={withBase("/playground/")}>Open playground<Icon name="arrow-up-right" weight="bold" size={18}/></a>
+          <button type="button" class="watch" id="watch" aria-haspopup="dialog">
+            <span class="reel"><Icon name="play" weight="fill" size={16}/></span>
+            Watch trailer <span class="duration">0:36</span>
+          </button>
+        </div>
+      </div>
+      <div class="flight">
+        <svg class="route" viewBox="0 0 960 620" fill="none" aria-hidden="true">
+          <path d="M656 282C852 310 912 132 849 92c-67-43-103 61-16 82s154-52 230-99" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="9 13"/>
+        </svg>
+        <img class="airmail" src={withBase("/film/airmail-1800.webp")}
+          srcset={`${withBase("/film/airmail-880.webp")} 880w, ${withBase("/film/airmail-1800.webp")} 1800w`}
+          sizes="(max-width: 760px) 90vw, 52vw" fetchpriority="high"
+          width="1800" height="1296" alt="A fox in aviator goggles flies Lina’s red mail plane over an Alpine lake."/>
+      </div>
+    </div>
+  </section>
+  <dialog id="premiere" aria-label="Lina trailer">
+    <div class="film-bar">
+      <span>Special delivery <small>· A Lina short</small></span>
+      <button class="icon-button" autofocus id="close-film" type="button" aria-label="Close trailer"><Icon name="x" weight="bold"/></button>
+    </div>
+    <video id="film" controls playsinline preload="none" data-src={withBase("/film/special-delivery.mp4")} width="1920" height="1080" aria-label="Special delivery, a 36 second introduction to Lina">
+      <track kind="captions" label="English" srclang="en" src={withBase("/film/captions.vtt")}/>
+    </video>
+    <div class="film-actions">
+      <a class="inline-link" href={withBase("/playground/#example=mail")}>Try the film’s example <Icon name="arrow-right" size={16}/></a>
+      <a href={withBase("/film/transcript.txt")}>Transcript</a>
+    </div>
+  </dialog>
+  <section class="demonstration read-width" aria-labelledby="showcase-title">
+    <div class="showcase-top">
+      <div>
+        <span class="eyebrow"><Icon name="arrows-left-right" size={18} weight="bold"/> How it works</span>
+        <h2 id="showcase-title">One small script.</h2>
+      </div>
+      <div class="format-switch" role="group" aria-label="Example transformation">
+        {samples.map((sample,i) => (
+          <button type="button" data-choice={sample.id} aria-pressed={i===0?"true":"false"}>
+            {sample.from.toUpperCase()} <Icon name="arrow-right" size={16} weight="bold"/> {sample.to.toUpperCase()}
+          </button>
+        ))}
+      </div>
+    </div>
+    {samples.map((sample,i) => (
+      <div class="demonstration-body" data-demo={sample.id} hidden={i!==0}>
+        <div class="postcard">
+          <div class="post-data">
+            <div class="snippet">
+              <strong>In <span>{sample.from.toUpperCase()}</span></strong>
+              <div set:html={sample.input}/>
+            </div>
+            <div class="snippet">
+              <strong>Out <span>{sample.to.toUpperCase()}</span></strong>
+              <div set:html={sample.result}/>
+            </div>
+          </div>
+          <div class="post-code">
+            <div class="script-label"><img src={withBase("/favicon.svg")} alt="" width="29" height="22"/>{sample.id}.lina</div>
+            <div set:html={sample.script}/>
+            <a class="inline-link" href={withBase(`/playground/#example=${sample.id}`)}>Try this example <Icon name="arrow-up-right" size={17} weight="bold"/></a>
+          </div>
+        </div>
+        <p class="reason"><strong>{sample.title}.</strong> {sample.why}</p>
+      </div>
+    ))}
+  </section>
+  <section class="explore" aria-labelledby="explore-title">
+    <div class="read-width">
+      <div class="learn-intro">
+        <div class="portrait">
+          <img src={withBase("/film/fox-520.webp")} width="160" height="160" loading="lazy" alt=""/>
+          <svg aria-hidden="true" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M0 16c34 12 39-15 76-5s34-1 67-4M0 25c34 12 39-15 76-5s34-1 67-4M0 34c34 12 39-15 76-5s34-1 67-4M0 43c34 12 39-15 76-5s34-1 67-4"/>
+          </svg>
+        </div>
+        <h2 id="explore-title">Where to <em>next?</em></h2>
+        <p>Start with your first expression or jump straight to the part you need.</p>
+      </div>
+      <div class="destinations">
+        {cards.map(([icon,title,description,link])=>
+          <a href={withBase(link)}>
+            <Icon name={icon} size={30} weight="duotone"/>
+            <span><strong>{title}</strong>{description}</span>
+            <Icon name="arrow-right" size={22} weight="bold"/>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+</Site>
+
+<script>
+  const premiere = document.querySelector<HTMLDialogElement>("#premiere")!;
+  const film = document.querySelector<HTMLVideoElement>("#film")!;
+  document.querySelector("#watch")!.addEventListener("click", () => {
+    premiere.showModal();
+    if (!film.getAttribute("src")) film.src = film.dataset.src!;
+    film.currentTime = 0;
+    film.play().catch(() => { /* Keep native controls available if autoplay is disabled. */ });
+  });
+  document.querySelector("#close-film")!.addEventListener("click", () => premiere.close());
+  premiere.addEventListener("click", (event) => {
+    if (event.target === premiere) premiere.close();
+  });
+  premiere.addEventListener("close", () => film.pause());
+  const choices = document.querySelectorAll<HTMLButtonElement>("[data-choice]");
+  for (const button of choices) {
+    button.addEventListener("click", () => {
+      for (const option of choices) option.setAttribute("aria-pressed", String(option === button));
+      for (const item of document.querySelectorAll<HTMLElement>("[data-demo]")) item.hidden = item.dataset.demo !== button.dataset.choice;
+    });
+  }
+</script>

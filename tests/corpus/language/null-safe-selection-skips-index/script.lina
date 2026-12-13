@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  index: vars.missing[(vars.count as Number - 1)],
+  key: vars.missing[("$((1 / 0))")],
+  range: vars.missing[0 to 1]
+}

@@ -1,0 +1,7 @@
+{
+  "intVsDecimal": true,
+  "trailing": true,
+  "sci": true,
+  "lt": true,
+  "max": 1.5
+}

@@ -1,0 +1,8 @@
+command: eval
+module: csv_columns_by_key_eval.lina
+expect:
+  json: csv_columns_by_key_eval.expected.json
+tags:
+- csv
+covers:
+- formats

@@ -1,0 +1,23 @@
+%lina 0.1
+output application/json
+var nlPostcode = /^(\d{4})([A-Z]{2})$/
+var compact = (s: String): String -> upper(s replace /\s/ with ((it, index) -> ""))
+var normaliseStreet = (s: String): String -> trim(s) replace /\s+/ with ((it, index) -> " ")
+var splitHouseNumber = (n) -> do {
+  var s = n as String
+  ---
+  {
+    number: (s replace /[^0-9]/ with ((it, index) -> "")) as Number,
+    addition: upper(s replace /[0-9]/ with ((it, index) -> ""))
+  }
+}
+---
+payload
+  map ((a) -> {
+    id: a.id,
+    street: normaliseStreet(a.street),
+    house: splitHouseNumber(a.number),
+    postcode: compact(a.zip) replace nlPostcode with ((it, index) -> "$(it)1 $(it)2"),
+    city: upper(a.city),
+    country: "NL"
+  })

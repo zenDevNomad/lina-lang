@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ elapsed: |2024-06-01T10:15:30+02:00| as Number - |2024-06-01T07:00:00Z| as Number }

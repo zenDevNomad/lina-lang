@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+input payload: {
+  customer: {
+    "@id": Number,
+    name: String,
+    note: { "@lang": String, "#text": String }
+  }
+} format application/xml
+---
+{
+  attrs: payload.customer.@,
+  id: payload.customer.@id,
+  language: payload.customer.note.@lang,
+  text: payload.customer.note
+}

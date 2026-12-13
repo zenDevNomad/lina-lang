@@ -1,0 +1,7 @@
+{
+  "missing": "'Oslo'",
+  "present": "'Oslo'",
+  "onlyStart": "'Oslo'",
+  "onlyEnd": "'Oslo'",
+  "multi": "<<x<<"
+}

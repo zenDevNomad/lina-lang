@@ -1,0 +1,3 @@
+import underscore from lina::core::Strings
+---
+underscore("cafe\u0301Bar") == "cafe\u0301_bar"

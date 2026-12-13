@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "generics",
+    "recursion"
+  ],
+  "notes": "A cycle through an identity alias follows the same rule as a direct alias cycle."
+}

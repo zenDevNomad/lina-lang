@@ -1,0 +1,16 @@
+{
+  some: [1, 2]
+    some $ > 1,
+  every: [1, 2]
+    every $ > 1,
+  find: [1, 2, 3]
+    find ((x) -> x > 1),
+  takeWhile: [1, 2, 3]
+    takeWhile $ < 2,
+  dropWhile: [1, 2, 3]
+    dropWhile $ < 2,
+  distinctBy: [1, 1, 2]
+    distinctBy $,
+  range: 1 to 3,
+  isType: 1 is Number
+}

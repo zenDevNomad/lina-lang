@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("customer=ACME%20Corp&tier=gold&tag=a&tag=b", "application/x-www-form-urlencoded")

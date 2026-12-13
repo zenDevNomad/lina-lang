@@ -1,0 +1,8 @@
+{
+  "equal": true,
+  "notLater": false,
+  "later": true,
+  "west": true,
+  "latest": "23:30:00Z",
+  "between": "PT15M"
+}

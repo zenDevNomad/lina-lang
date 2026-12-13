@@ -1,0 +1,33 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+var normEmail = (e: String): String -> lower(trim(e))
+var domainOf = (e: String): String -> Strings.substringAfter(normEmail(e), "@")
+var allCustomers = payload
+  distinctBy normEmail($.email)
+---
+{
+  channels: payload
+    groupBy lower($.channel)
+    mapObject ((rows, channel) -> do {
+      var customers = rows
+        distinctBy normEmail($.email)
+      ---
+      {
+        (channel): {
+          orders: sizeOf(rows),
+          uniqueCustomers: sizeOf(customers),
+          repeatRate: (sizeOf(rows) - sizeOf(customers)) / sizeOf(rows),
+          domains: ((customers
+            map domainOf($.email)
+            distinctBy $
+            orderBy $)) joinBy ","
+        }
+      }
+    }),
+  uniqueCustomers: sizeOf(allCustomers),
+  omnichannel: ((payload
+    groupBy normEmail($.email)
+    filterObject ((rows) -> sizeOf(rows
+      distinctBy lower($.channel)) > 1))) pluck $$ as String
+}

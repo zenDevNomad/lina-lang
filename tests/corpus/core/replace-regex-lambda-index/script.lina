@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"a1b2c3" replace /(\d)/ with ((g, i) -> g[(1)] ++ ":" ++ i)

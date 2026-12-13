@@ -1,0 +1,11 @@
+type Code = "A" | "B"
+type One = 1 | true
+---
+[
+  "A" is Code,
+  "C" is Code,
+  1 is One,
+  1.0 is One,
+  true is One,
+  false is One
+]

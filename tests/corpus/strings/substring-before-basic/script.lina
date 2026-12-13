@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  user: Strings.substringBefore("ops.team@carrier.example", "@"),
+  firstOnly: Strings.substringBefore("a/b/c", "/"),
+  notFound: Strings.substringBefore("no-separator", "#"),
+  atStart: Strings.substringBefore(":leading", ":"),
+  multi: Strings.substringBefore("IBAN DE89 3704", " DE")
+}

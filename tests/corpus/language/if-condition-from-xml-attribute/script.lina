@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+payload.flights.*flight
+  map (if ($.@status == "delayed")
+    "late: " ++ $
+  else
+    $)

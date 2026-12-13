@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ hours: |PT2H| > |PT90M|, days: |P3D| < |P10D| }

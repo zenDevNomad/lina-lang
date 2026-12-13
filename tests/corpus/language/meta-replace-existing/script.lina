@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+("v" <~ { a: 1, b: 2 } <~ { b: 3, c: 4 }).^

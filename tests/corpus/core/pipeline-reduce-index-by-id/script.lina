@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+payload.patients reduce ((p, acc = {}) -> acc ++ { (p.mrn): p.name })

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{ empty: Arrays.take([], 2), nullInput: Arrays.take(null, 2) }

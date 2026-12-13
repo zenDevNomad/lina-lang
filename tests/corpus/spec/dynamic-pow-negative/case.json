@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.ops",
+  "claim": "A negative integer exponent fails (\"cannot raise 2 to the negative integer power -2\"); write `1 / (2 pow 2)` instead."
+}

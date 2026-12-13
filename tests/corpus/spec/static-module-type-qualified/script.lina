@@ -1,0 +1,4 @@
+import acme::Shapes
+import { Point } from acme::Shapes
+---
+[{ x: 1 } is Shapes::Point, { x: 1 } is Point]

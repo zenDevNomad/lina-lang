@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+var shorten = (text: String) -> do {
+  var cut = Strings.substring(text, 0, 3)
+  ---
+  Strings.capitalize(cut)
+}
+---
+shorten("hello")

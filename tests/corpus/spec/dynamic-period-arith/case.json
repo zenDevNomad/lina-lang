@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.arith",
+  "claim": "`|P1M| + |PT2H|` is `|P1MT2H|`, `|P1Y| - |P2M|` is `|P1Y-2M|`, and `|P1D| + |PT1H|` is `|PT25H|` … (`-|P1D|` is `|P-1D|`, `-|PT0S|` is `|PT0S|`). … `|P1M2D| * 3` is `|P3M6D|`, `|PT1H| * 2` is `|PT2H|`."
+}

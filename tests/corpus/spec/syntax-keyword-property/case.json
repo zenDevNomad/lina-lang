@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "Any word, including a keyword, MAY be a property name: `payload.type`, `payload.map`."
+}

@@ -1,0 +1,30 @@
+%lina 0.1
+output application/csv separator="\t" quoteValues=false
+import { withMaxSize } from "lina::core::Strings"
+var base = "https://shop.ombre-et-lumiere.example/p/"
+var img = "https://cdn.ombre-et-lumiere.example/img/"
+var eur = (n: Number): String -> n as String { format: "0.00" } ++ " EUR"
+var availability = (p) -> if ((p.stock ?? 0) > 0)
+  "in_stock"
+else if (p.backorder ?? false)
+  "backorder"
+else
+  "out_of_stock"
+---
+payload.items
+  filter $.published
+  map ((p) -> {
+    id: p.sku,
+    title: withMaxSize(p.title, 30),
+    link: base ++ lower(p.sku),
+    image_link: img ++ lower(p.sku) ++ ".jpg",
+    price: eur(p.price),
+    sale_price: if (p.salePrice != null)
+      eur(p.salePrice)
+    else
+      "",
+    availability: availability(p),
+    brand: p.brand ?? "Ombre et Lumière",
+    gtin: p.ean ?? "",
+    product_type: p.categories joinBy " > "
+  })

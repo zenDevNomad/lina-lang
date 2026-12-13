@@ -1,0 +1,10 @@
+%lina 0.1
+input payload: { id: Number, alias?: String | Null }
+input customer: { name: String, tags: Array<String> }
+---
+{
+  id: payload.id,
+  alias: payload.alias default "guest",
+  customer: customer.name,
+  tags: customer.tags
+}

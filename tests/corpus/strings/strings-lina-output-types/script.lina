@@ -1,0 +1,13 @@
+%lina 0.1
+output application/lina
+import Strings from "lina::core::Strings"
+---
+{
+  code: Strings.charCode("Z"),
+  count: Strings.countMatches("x-x-x", "x"),
+  numeric: Strings.isNumeric("123"),
+  groups: Strings.collapse("aab"),
+  dist: Strings.levenshteinDistance("rate", "late"),
+  hamming: Strings.hammingDistance("abc", "abd"),
+  noHamming: Strings.hammingDistance("ab", "abc")
+}

@@ -1,0 +1,10 @@
+{
+  "wrongArg": false,
+  "rightArg": true,
+  "stringArg": true,
+  "twoArgs": true,
+  "twoArgsWrong": false,
+  "arrayItemsNotChecked": false,
+  "nested": false,
+  "matched": "number"
+}

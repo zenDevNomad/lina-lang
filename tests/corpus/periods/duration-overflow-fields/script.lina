@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  bigHours: Periods.duration({ hours: 49 }),
+  bigSeconds: Periods.duration({ seconds: 3661 }),
+  negative: Periods.duration({ hours: -1, minutes: 30 })
+}

@@ -1,0 +1,8 @@
+%lina 0.1
+input payload: Array<{ id: Number, active: Boolean, name: String }>
+output application/json
+---
+{
+  lowest: minBy(payload filter ((item) -> item.active), (item) -> item.id),
+  highest: maxBy(payload filter ((item) -> item.active), (item) -> item.id)
+}

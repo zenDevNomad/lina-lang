@@ -1,0 +1,4 @@
+%lina 0.1
+export schema CustomerJson from "./customer_external.schema.json" format application/json
+---
+null

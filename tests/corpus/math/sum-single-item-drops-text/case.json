@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "sum",
+    "json",
+    "edge"
+  ],
+  "notes": "a sum is a computation, so it prints canonically even of one item."
+}

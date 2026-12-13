@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  w: "日本 é_x1" scan /\w+/,
+  d: "١٢3" scan /\d/,
+  s: "a b c" scan /\s/,
+  b: "éa b" scan /\b./,
+  cls: "éx1" scan /[\w]+/,
+  neg: "é1" scan /[^\w]/
+}

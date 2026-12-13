@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+payload
+  map ((row) -> row
+    mapObject ((v, k) -> { (k): typeOf(v) }))

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  simple: "gate" ++ " " ++ "B7",
+  empty: "" ++ "",
+  unicode: "naïve" ++ "—" ++ "日本"
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "binary",
+    "auto-coercion"
+  ],
+  "notes": "A Number is not text: a String parameter takes only a String."
+}

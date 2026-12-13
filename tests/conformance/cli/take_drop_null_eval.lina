@@ -1,0 +1,12 @@
+input payload: {
+  label: String,
+  items: Array<Number>,
+  none: Null
+}
+---
+{
+  taken: payload.label[0 to 2],
+  dropped: drop(payload.items, 1),
+  nullTaken: take(payload.none, 2),
+  nullDropped: drop(payload.none, 2)
+}

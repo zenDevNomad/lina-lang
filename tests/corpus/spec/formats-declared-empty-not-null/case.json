@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "For any other type it is `LI006` (\"the value is empty, and Number does not take null\")."
+}

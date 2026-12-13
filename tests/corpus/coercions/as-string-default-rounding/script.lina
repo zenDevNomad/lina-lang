@@ -1,0 +1,19 @@
+%lina 0.1
+output application/json
+---
+{
+  twoDecimals: [
+    0.125,
+    0.135,
+    1.005,
+    -0.125
+  ]
+    map $ as String { format: "0.00" },
+  whole: [
+    0.5,
+    1.5,
+    2.5,
+    -2.5
+  ]
+    map $ as String { format: "0" }
+}

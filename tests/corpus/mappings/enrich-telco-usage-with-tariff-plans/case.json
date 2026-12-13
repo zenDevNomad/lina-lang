@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "enrich",
+    "lookup",
+    "yaml",
+    "csv",
+    "match",
+    "max",
+    "default",
+    "multiple-inputs",
+    "as-string-format"
+  ]
+}

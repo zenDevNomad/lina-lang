@@ -1,0 +1,9 @@
+--xmlpart
+Content-Type: application/xml
+Content-Disposition: form-data; name="order"
+
+<order>
+  <id>SO-9</id>
+  <total>45.00</total>
+</order>
+--xmlpart--

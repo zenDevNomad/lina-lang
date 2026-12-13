@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "mime",
+    "fromString"
+  ],
+  "notes": "Parameters are split off first; the type needs a slash before the first `;`."
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+[{ sku: "A1" }]
+  orderBy ((item) -> item.sku as Number)

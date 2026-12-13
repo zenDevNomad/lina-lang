@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  zero: Strings.fromCharCode(0),
+  emoji: Strings.fromCharCode(128512),
+  maxBmp: Strings.fromCharCode(65535)
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "Days next to a time part count as 24 hours when the period has no years or months (`|P1DT2H|` is `|PT26H|`). Years or months with a time part make a period with both parts, whose days stay calendar days: `|P1M1DT2H|` keeps its day and is not `|P1MT26H|`."
+}

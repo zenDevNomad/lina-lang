@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "period",
+    "arithmetic",
+    "date"
+  ],
+  "notes": "Date minus Date is a period of days, which has no hours field."
+}

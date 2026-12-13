@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "spec",
+    "now"
+  ],
+  "spec": "dyn.temporal.types",
+  "claim": "`now()` is a DateTime fixed for the whole run",
+  "notes": "The second `now()` runs 20 ms after the first and gives the same value."
+}

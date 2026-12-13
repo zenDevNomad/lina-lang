@@ -1,0 +1,10 @@
+%lina 0.1
+var kwh = payload
+  map $.kwh as Number
+---
+{
+  total: sum(kwh),
+  mean: avg(kwh),
+  peak: max(kwh),
+  low: min(kwh)
+}

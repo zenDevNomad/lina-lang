@@ -1,0 +1,14 @@
+var xs = [{ name: "a" }, { name: "b" }]
+---
+{
+  names: xs
+    map $.name,
+  indexes: xs
+    map $$,
+  sum: [1, 2] reduce $$ + $,
+  mapObject: { a: 1, b: 2 }
+    mapObject { ($$): [$, $$$] },
+  filterObject: { a: 1, b: 2 }
+    filterObject $$$ == 1,
+  pluck: { a: 1, b: 2 } pluck [$, $$, $$$]
+}

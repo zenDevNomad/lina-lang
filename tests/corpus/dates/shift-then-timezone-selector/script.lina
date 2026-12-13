@@ -1,0 +1,7 @@
+%lina 0.1
+output application/lina
+---
+{
+  region: (|2024-06-01T08:00:00Z| >> "Europe/Lisbon").timezone,
+  offset: (|2024-06-01T08:00:00Z| >> |-02:30|).timezone
+}

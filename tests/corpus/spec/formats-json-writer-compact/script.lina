@@ -1,0 +1,3 @@
+output application/json indent=false
+---
+{ a: 1, b: [1, 2] }

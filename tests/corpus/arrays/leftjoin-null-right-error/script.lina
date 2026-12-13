@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.leftJoin([{ id: "1" }], null, (l) -> l.id, (r) -> r.id)

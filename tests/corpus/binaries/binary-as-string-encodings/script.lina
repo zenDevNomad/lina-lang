@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  utf8: Binaries.fromHex("c3a9") as String,
+  latin1: Binaries.fromHex("e9") as String { encoding: "ISO-8859-1" },
+  utf16: Binaries.fromHex("00e9") as String { encoding: "UTF-16BE" }
+}

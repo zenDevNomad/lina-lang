@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "`max` and `min` return `null` for `[]`. They compare as `<` does, so the items must be of one ordered type (or Dates and date-times, or times of day): `max([3, \"10\", 7])` and `max([\"a\", 1])` fail with `LR001`"
+}

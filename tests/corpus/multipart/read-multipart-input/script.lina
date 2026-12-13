@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+payload.parts
+  mapObject ((part, name) -> {
+    (name): {
+      disposition: part.headers."Content-Disposition",
+      contentType: part.headers."Content-Type",
+      content: part.content
+    }
+  })

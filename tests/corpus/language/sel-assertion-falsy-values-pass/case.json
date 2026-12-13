@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selector",
+    "assertion"
+  ],
+  "notes": "only null and a missing selection fail !; 0 and false are values."
+}

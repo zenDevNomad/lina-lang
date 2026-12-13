@@ -1,0 +1,9 @@
+var berlin = |2024-06-01T08:00:00Z| >> "Europe/Berlin"
+---
+[
+  berlin.timezone,
+  |2024-06-01T08:00:00+05:30|.timezone,
+  |10:00:00-03:00|.timezone,
+  berlin.offsetSeconds,
+  (berlin + |P1D|).timezone
+]

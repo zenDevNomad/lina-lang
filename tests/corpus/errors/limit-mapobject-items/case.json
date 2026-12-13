@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "mapObject"
+  ],
+  "notes": "mapObject checks the collection limit as the objects of its function are added",
+  "flags": [
+    "--max-items=1000"
+  ]
+}

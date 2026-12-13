@@ -1,0 +1,17 @@
+input payload: {
+  items: Array<{ id: Number, active: Boolean, score: Number }>,
+  tags: Array<String>,
+  empty: Null
+}
+---
+{
+  firstActive: payload.items find ((item) -> item.active),
+  firstActiveIndex: indexWhere(payload.items, (item) -> item.active),
+  missingActiveIndex: indexWhere(payload.items, (item) -> item.id == 99),
+  scoreTotal: sumBy(payload.items, (item) -> item.score),
+  nullFirstActive: payload.empty find ((item) -> true),
+  nullFirstActiveIndex: indexWhere(payload.empty, (item) -> true),
+  nullScoreTotal: sumBy(payload.empty, (item) -> item.score),
+  dividedTags: divideBy(payload.tags, 2),
+  nullDivided: divideBy(payload.empty, 2)
+}

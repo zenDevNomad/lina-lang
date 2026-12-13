@@ -1,0 +1,39 @@
+%lina 0.1
+output application/json
+input payload application/csv header=false separator="|"
+import Strings from "lina::core::Strings"
+var recordTypes = {
+  H: "header",
+  D: "detail",
+  T: "trailer"
+}
+var cents = (raw: String): Number -> trim(raw) as Number / 100
+var header = ((payload
+  filter $.column_0 == "H"))[(0)]
+var trailer = ((payload
+  filter $.column_0 == "T"))[(0)]
+var detailRows = payload
+  filter $.column_0 == "D"
+var details = detailRows
+  map ((r) -> {
+    policy: trim(r.column_1),
+    insured: trim(r.column_2),
+    premium: cents(r.column_3),
+    effective: r.column_4 as Date { format: "yyyyMMdd" }
+  })
+---
+{
+  batchId: header.column_1,
+  insurer: header.column_2,
+  details: details,
+  control: {
+    expectedRecords: trailer.column_1 as Number,
+    actualRecords: sizeOf(details),
+    expectedPremium: cents(trailer.column_3),
+    actualPremium: sum(details.premium),
+    balanced: trailer.column_1 as Number == sizeOf(details) && cents(trailer.column_3) == sum(details.premium)
+  },
+  recordCounts: payload
+    groupBy recordTypes[($.column_0)] ?? "unknown"
+    mapObject ((rows, kind) -> { (kind): sizeOf(rows) })
+}

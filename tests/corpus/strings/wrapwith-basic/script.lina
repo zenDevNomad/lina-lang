@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  quotes: Strings.wrapWith("Lisbon", "\""),
+  already: Strings.wrapWith("'Lisbon'", "'"),
+  multi: Strings.wrapWith("note", "**"),
+  empty: Strings.wrapWith("", "|"),
+  emptyWrapper: Strings.wrapWith("x", "")
+}

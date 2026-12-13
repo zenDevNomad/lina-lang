@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  dt: Coercions.toDateTime(|1970-01-01T00:00:00Z|),
+  d: Coercions.toDate(|2000-03-01|),
+  key: Coercions.toDateTime(1 as Key)
+}

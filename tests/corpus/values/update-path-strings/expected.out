@@ -1,0 +1,9 @@
+{
+  "customer": {
+    "name": "Ines",
+    "address": {
+      "city": "PORTO",
+      "zip": "4000-001"
+    }
+  }
+}

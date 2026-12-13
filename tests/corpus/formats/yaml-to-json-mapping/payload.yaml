@@ -1,0 +1,5 @@
+service: billing-sync
+replicas: 3
+enabled: true
+ratio: 0.75
+owner: null

@@ -1,0 +1,15 @@
+{
+  "x": "anything",
+  "a": [
+    true,
+    true
+  ],
+  "c": [
+    true,
+    true
+  ],
+  "d": [
+    true,
+    false
+  ]
+}

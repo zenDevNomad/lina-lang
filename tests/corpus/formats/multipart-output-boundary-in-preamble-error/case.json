@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "multipart",
+    "error"
+  ],
+  "notes": "A preamble line that starts with --B would be read as the first boundary line."
+}

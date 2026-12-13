@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "The function of `orderBy`, `maxBy` and `minBy` is called for a single item too."
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Types from "lina::core::Types"
+---
+{ meta: Types.metadataOf(typeOf("1,250.00" as Number { format: "#,##0.00" })), plain: Types.metadataOf(typeOf(5)) }

@@ -1,0 +1,2 @@
+LR001
+`map` cannot take Object `{a: 1}` and Function `($:Any, $$:Any) -> …`

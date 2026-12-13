@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { camelize, dasherize } from "lina::core::Strings"
+---
+payload
+  map { api: camelize($), url: dasherize(camelize($)) }

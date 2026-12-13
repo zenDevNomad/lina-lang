@@ -1,0 +1,6 @@
+%lina 0.1
+output application/xml
+import Values from "lina::util::Values"
+ns tel urn:telco:billing
+---
+Values.update(payload, [Values.field(tel, "bill"), Values.field(tel, "amount")]) with ((it, index) -> "0.00")

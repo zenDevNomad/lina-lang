@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  space: "2024-03-07 10:20:30 +0100" as DateTime { format: "yyyy-MM-dd HH:mm:ss Z" },
+  colon: "07/03/2024 10:20 +01:00" as DateTime { format: "dd/MM/yyyy HH:mm xxx" },
+  ampm: "Mar 7, 2024 10:20 PM -0500" as DateTime { format: "MMM d, yyyy hh:mm a Z" }
+}

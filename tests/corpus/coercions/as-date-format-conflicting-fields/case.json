@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "format",
+    "date",
+    "edge"
+  ],
+  "notes": "every field the text gives must agree with the date or time the others give: DD is the day of the year, HH with a PM marker is a contradiction; an offset beside a zone fixes the instant, as in ISO text."
+}

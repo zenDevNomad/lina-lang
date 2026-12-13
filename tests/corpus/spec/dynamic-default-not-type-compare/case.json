@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.catching",
+  "claim": "A comparison of two values of different types is a type error, which `default` does not replace either: `\"a\" < 1 default \"x\"` fails with `LR001`"
+}

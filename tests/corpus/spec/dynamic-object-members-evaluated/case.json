@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.order",
+  "claim": "Selecting one field does not skip the others: `{a: 1, b: 1 / 0}.a` fails."
+}

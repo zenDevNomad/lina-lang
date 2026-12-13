@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "scientific",
+    "output",
+    "edge"
+  ],
+  "notes": "exponent literals keep exponent notation in JSON output, while a mantissa with a fractional part like 1.0E+20 is kept verbatim."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.fail",
+  "claim": "interpolation: `\"a$(null)b\"` (`LR002`, as for an Array or an Object: [4.8](#dyn.strings))"
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  id: payload.accountId,
+  idPlusOne: payload.accountId + 1,
+  balance: payload.balance,
+  doubled: payload.balance * 2,
+  rate: payload.rate
+}

@@ -1,0 +1,9 @@
+var body = read("pre\r\n--B\r\ncontent-disposition: form-data; name=\"n\"\r\nContent-Type: application/json\r\n\r\n{\"a\": 1}\r\n--B\r\nContent-Disposition: form-data; name=\"m\"; filename=\"\"\r\n\r\nraw\r\n--B--\r\nafter", "multipart/form-data")
+---
+[
+  body.preamble,
+  body.parts.n.content,
+  body.parts.n.content.^mimeType,
+  body.parts.m.headers."Content-Disposition",
+  typeOf(body.parts.m.content)
+]

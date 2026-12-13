@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "Calling a function with a number of arguments that none of its overloads takes is `LC018`"
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ dashed: payload.flight.@"flight-no", plain: payload.flight.@gate }

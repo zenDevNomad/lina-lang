@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "and so do `[{a: 1}] orderBy $`, `{a: null} orderBy $`, `max([null])`, `min([[1]])` and `[{n: null}] maxBy $.n`."
+}

@@ -1,0 +1,1 @@
+error[LR007]: cannot write `a\nb` in a record that ends with a line break: the text holds one; write the records with `recordTerminator="none"` instead (record 1, field `customer`)

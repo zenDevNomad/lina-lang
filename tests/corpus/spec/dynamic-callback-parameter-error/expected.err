@@ -1,0 +1,2 @@
+LC017
+reduce passes 1 to callback parameter 1, which expects String

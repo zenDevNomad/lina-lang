@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{ beyond: Arrays.splitAt([1, 2, 3], 5), negative: Arrays.splitAt([1, 2, 3], -1) }

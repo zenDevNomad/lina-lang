@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "Text that does not read as the type is `LI006` (\"cannot convert String `\"two\"` to Number\"), with a help line on how the type reads text."
+}

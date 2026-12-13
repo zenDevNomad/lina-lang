@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Timer from "lina::util::Timer"
+---
+Timer.toMilliseconds(|2024-03-15T09:30:00|)

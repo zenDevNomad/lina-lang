@@ -1,0 +1,7 @@
+var make = (n) -> do {
+  var k = n * 2
+  ---
+  (x) -> x + k
+}
+---
+[make(1)(1), make(5)(1)]

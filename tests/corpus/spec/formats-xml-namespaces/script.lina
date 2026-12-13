@@ -1,0 +1,4 @@
+output application/xml indent=false, writeDeclaration=false, defaultNamespace="urn:d"
+ns p urn:p
+---
+{ r: { p#a: { p#b: 1 } } }

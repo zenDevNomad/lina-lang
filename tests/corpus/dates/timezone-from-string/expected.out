@@ -1,0 +1,6 @@
+{
+  region: |Europe/Berlin|,
+  offset: |+02:00|,
+  utc: |UTC|,
+  kind: TimeZone
+}

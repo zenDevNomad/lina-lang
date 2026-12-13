@@ -1,0 +1,4 @@
+type Box<T> = { value: T }
+var f = (x: Box<String>) -> x.value
+---
+[{ value: "a" } is Box<Number>, f({ value: "s" })]

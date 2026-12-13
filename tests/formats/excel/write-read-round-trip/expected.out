@@ -1,0 +1,25 @@
+{
+  "Orders": [
+    {
+      "id": 1,
+      "name": "Ann",
+      "paid": true,
+      "total": 12.5,
+      "day": "2024-03-05",
+      "at": "2024-03-05T10:30:00",
+      "time": "08:15:00",
+      "note": null
+    },
+    {
+      "id": 2,
+      "name": "Bo & <Co>",
+      "paid": false,
+      "total": -3,
+      "day": null,
+      "at": null,
+      "time": null,
+      "note": "late"
+    }
+  ],
+  "Empty": []
+}

@@ -1,0 +1,10 @@
+{
+  "coalesced": 1,
+  "defaulted": 1,
+  "present": "",
+  "absent": 0,
+  "guarded": false,
+  "nested": 0,
+  "matched": 0,
+  "literalArms": 0
+}

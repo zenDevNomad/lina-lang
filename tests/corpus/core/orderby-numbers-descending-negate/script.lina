@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+[
+  42,
+  -3,
+  7.5,
+  0,
+  19
+]
+  orderBy -$

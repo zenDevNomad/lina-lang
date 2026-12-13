@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.employees
+  map ((e) -> {
+    name: e.name,
+    hired: e.hired as Date { format: "dd/MM/yyyy" },
+    tenureDays: daysBetween(e.hired as Date { format: "dd/MM/yyyy" }, |2025-01-01|)
+  })

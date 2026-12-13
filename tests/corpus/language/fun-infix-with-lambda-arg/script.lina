@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var applyEach = (xs, f) -> xs
+  map f($)
+---
+[1, 2, 3] applyEach ((n) -> n + 100)

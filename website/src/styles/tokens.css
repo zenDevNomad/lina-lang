@@ -1,0 +1,70 @@
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+:root {
+  --display: "Bricolage Grotesque Variable", ui-rounded, sans-serif;
+  --sans: "DM Sans Variable", sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --ink: #122e40;
+  --body: #314c5e;
+  --dim: #536978;
+  --surface: #fff;
+  --paper: #f9f8f3;
+  --soft: #f6f8f8;
+  --wash: #eaf3f7;
+  --line: #d7e1e5;
+  --rule: #a7bbc6;
+  --coral: #ef4b30;
+  --accent: #bd321d;
+  --tint: #ffede6;
+  --link: #006984;
+  --good: #087453;
+  --good-bg: #ddf5eb;
+  --focus: #00729b;
+  --shadow: 0 24px 72px #0e304625, 0 3px 10px #0e30460a;
+  --token-string: #117050;
+  --token-keyword: #ad3021;
+  --token-function: #844294;
+  --token-number: #964600;
+  --token-field: #115c9b;
+  --height: 72px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --ink: #f3f5ef;
+  --body: #cfdae2;
+  --dim: #9eb4c1;
+  --surface: #112432;
+  --paper: #0c1c28;
+  --soft: #142a39;
+  --wash: #233d50;
+  --line: #304a5c;
+  --rule: #4a6779;
+  --coral: #ff745c;
+  --accent: #ff8e74;
+  --tint: #502f2b;
+  --link: #7ed8ef;
+  --good: #7de5bc;
+  --good-bg: #153f39;
+  --focus: #87dcf1;
+  --shadow: 0 20px 70px #020d1966;
+  --token-string: #82dbb5;
+  --token-keyword: #ff947b;
+  --token-function: #dcadfa;
+  --token-number: #ffd48b;
+  --token-field: #89caf9;
+  color-scheme: dark;
+}
+.glyph { display: inline-block; flex: none; vertical-align: middle; }
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 3px;
+}
+@media (max-width: 54rem) { :root { --height: 64px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

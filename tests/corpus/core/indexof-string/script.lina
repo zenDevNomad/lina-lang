@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  found: "warehouse" indexOf "house",
+  missing: "warehouse" indexOf "x",
+  empty: "abc" indexOf "",
+  repeated: "banana" indexOf "an",
+  inEmpty: "" indexOf "a"
+}

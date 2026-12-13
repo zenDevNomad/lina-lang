@@ -1,0 +1,10 @@
+command: eval
+module: temporal_constructor_eval.lina
+payload:
+  file: temporal_constructor_eval.payload.json
+expect:
+  json: temporal_constructor_eval.expected.json
+tags:
+- temporal
+covers:
+- temporal

@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+input payload: {
+  "server.port": Number,
+  "server.secure": Boolean,
+  "cache.ttl": Period,
+  "server.host": String
+} format text/x-java-properties
+---
+{
+  next: payload."server.port" + 1,
+  secure: payload."server.secure",
+  hours: payload."cache.ttl".hours,
+  host: payload."server.host"
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output text/plain
+---
+(1e3 + 0) as String ++ " | " ++ 1e3 as String ++ " | " ++ 0.0000001 as String ++ " | " ++ 1000000 as String

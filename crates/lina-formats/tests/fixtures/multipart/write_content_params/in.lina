@@ -1,0 +1,1 @@
+{parts: {n: {headers: {"Content-Type": "application/csv; separator=\";\"; header=false"}, content: [{a: 1, b: 2}]}, j: {headers: {"Content-Type": "application/json; charset=ISO-8859-1"}, content: {a: "é"}}, k: {headers: {"Content-Type": "application/json; indent=false; foo=bar"}, content: {a: [1, 2]}}}}

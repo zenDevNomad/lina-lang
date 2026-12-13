@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  date: Coercions.toString(|2024-03-05|, "dd.MM.yyyy"),
+  dateTime: Coercions.toString(|2024-03-05T10:00:00Z|, "yyyy MMM", "fr"),
+  localDateTime: Coercions.toString(|2024-03-05T10:20:30|, "HH:mm 'on' EEEE", "en"),
+  localTime: Coercions.toString(|17:45|, "h:mm a", "en"),
+  time: Coercions.toString(|17:45:00+02:00|, "HH:mm xxx"),
+  noFormat: Coercions.toString(|2024-03-05T10:00:00Z|)
+}

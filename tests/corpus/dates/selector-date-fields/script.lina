@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+var d = |2024-02-29|
+---
+{
+  year: d.year,
+  month: d.month,
+  day: d.day,
+  dayOfWeek: d.dayOfWeek,
+  dayOfYear: d.dayOfYear,
+  quarter: d.quarter
+}

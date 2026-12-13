@@ -1,0 +1,3 @@
+var b = "hi" as Binary
+---
+[b, b <~ { base: "16" }, write(b, "application/lina")]

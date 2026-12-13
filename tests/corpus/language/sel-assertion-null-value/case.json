@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selector",
+    "assertion",
+    "null",
+    "error"
+  ],
+  "notes": "A key that exists with a null value fails the assertion selector: `!` requires a value that is not null."
+}

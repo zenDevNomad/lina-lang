@@ -1,0 +1,14 @@
+{
+  "newHire": {
+    "employeeNumber": 4217,
+    "firstName": "Katharina",
+    "lastName": "Steinberger",
+    "academicTitle": "Mag.",
+    "maritalStatus": "married",
+    "startDate": "2026-11-02",
+    "compensation": {"annualGross": "54600"},
+    "contract": {"hoursPerWeek": 30},
+    "bank": {"iban": "AT48 3200 0000 1234 5864"},
+    "orgAssignment": {"costCenter": "CC-7740", "unit": "OU-FIN-AP"}
+  }
+}

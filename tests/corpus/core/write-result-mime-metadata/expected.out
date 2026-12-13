@@ -1,0 +1,6 @@
+[
+  "1" as String {mimeType: "application/json"},
+  "{\n  a: 1\n}" as String {mimeType: "application/lina"},
+  "1" as String {mimeType: "application/json"},
+  "x" as String {mimeType: "text/plain"}
+]

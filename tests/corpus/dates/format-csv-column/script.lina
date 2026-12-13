@@ -1,0 +1,5 @@
+%lina 0.1
+output application/csv
+---
+payload
+  map ((p) -> { patient: p.id, visit: (p.visit as LocalDateTime) as String { format: "MM/dd/yyyy hh:mm a" } })

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+payload update {
+  c at .customer -> c update {
+    n at .name -> upper(n)
+  }
+}

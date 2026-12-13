@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  leftLonger: [1, 2, 3] zip ["a"],
+  rightLonger: [1] zip ["a", "b"]
+}

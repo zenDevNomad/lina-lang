@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+payload reduce ((t, acc = { open: 0, closed: 0 }) -> if (t.state == "open")
+  acc update {
+    .open -> acc.open + 1
+  }
+else
+  acc update {
+    .closed -> acc.closed + 1
+  })

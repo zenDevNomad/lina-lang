@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  plusOne: "123456789012345678901234567890" as Number + 1,
+  huge: "1e400" as Number,
+  decimals: "0.1" as Number + "0.2" as Number,
+  scaled: "99999999999999999999.99" as Number * 100,
+  negative: "-98765432109876543210" as Number - 1
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "dtd",
+    "error"
+  ],
+  "notes": "A public identifier cannot contain `[` (XML 1.0 \u00a72.3, PubidChar)."
+}

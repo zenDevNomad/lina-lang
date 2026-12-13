@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { try, orElse } from "lina::Runtime"
+---
+try(() -> "12a" as Number) orElse 0

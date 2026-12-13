@@ -1,0 +1,6 @@
+{
+  hours: |PT10H30M|,
+  crossOffset: |PT1H|,
+  negative: |PT-26H-30M-15S|,
+  days: |PT216H|
+}

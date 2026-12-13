@@ -1,0 +1,10 @@
+%lina 0.1
+output application/csv
+---
+[
+  {
+    a: "",
+    b: " ",
+    c: "c"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "success": false,
+    "error": {
+      "message": "`<x>&amp;</x>` is not a MIME type: it has no subtype"
+    }
+  },
+  {
+    "success": false,
+    "error": {
+      "message": "`a;b/c` is not a MIME type: it has no subtype"
+    }
+  },
+  {
+    "success": true,
+    "result": {
+      "type": "a",
+      "subtype": "b",
+      "parameters": {
+        "c": "d/e"
+      }
+    }
+  }
+]

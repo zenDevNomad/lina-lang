@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`with` and `match` call the functions of those names infix when they follow an operand and no `{` follows them: `text replace /-/ with \"+\"` calls `with` with `replace(text, /-/)` and `\"+\"`, and `\"abc\" match /b/` calls `match` with `\"abc\"` and `/b/`."
+}

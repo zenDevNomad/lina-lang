@@ -1,0 +1,10 @@
+import try from lina::Runtime
+import fromRadixNumber from lina::core::Numbers
+import toUri from lina::util::Coercions
+---
+[
+  try(() -> sqrt(-4)).error.kind,
+  try(() -> sqrt(-4)).error.message,
+  try(() -> fromRadixNumber("zz", 2)).error.kind,
+  try(() -> toUri("a b")).error.kind
+]

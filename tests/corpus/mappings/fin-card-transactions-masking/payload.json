@@ -1,0 +1,4 @@
+[
+  {"id": "CTX-1", "pan": "4111 1111 1111 1111", "cvv": "123", "amountMinor": 4599, "merchant": "Bergbahn Ticket"},
+  {"id": "CTX-2", "pan": "5500-0000-0000-0004", "cvv": "987", "amountMinor": 120, "merchant": "Kiosk am Ring"}
+]

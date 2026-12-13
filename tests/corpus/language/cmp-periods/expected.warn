@@ -1,0 +1,2 @@
+LC017 `<` cannot compare `Period` with `Period`: Period values have no order
+LC017 `>` cannot compare `Period` with `Period`: Period values have no order

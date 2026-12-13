@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "object",
+    "conditional"
+  ],
+  "notes": "A parenthesized pair followed by if is a one-member object with a conditional member."
+}

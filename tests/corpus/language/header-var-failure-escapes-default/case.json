@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "var",
+    "default",
+    "coercion",
+    "error"
+  ],
+  "notes": "Header variables are evaluated before the body, so `default` in the body cannot catch their failure."
+}

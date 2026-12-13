@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "replace",
+    "regex"
+  ],
+  "notes": "The result would be 1 MiB; replace stops when it passes 64 KiB. Text is a replacement the function `replace` returns takes, so the checker does not warn.",
+  "flags": [
+    "--max-string-size=64K"
+  ]
+}

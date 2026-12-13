@@ -1,0 +1,1 @@
+<!DOCTYPE a [<!ENTITY e SYSTEM "file:///nonexistent/lina-missing.txt">]><a>&e;</a>

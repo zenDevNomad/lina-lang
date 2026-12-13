@@ -1,0 +1,6 @@
+{
+  "payments": [
+    {"id": "PM-1", "currency": "MXN", "amount": 15800, "beneficiary": "Talleres Ruiz SA de CV", "date": "2026-10-21"},
+    {"id": "PM-2", "currency": "USD", "amount": 940.5, "beneficiary": "Gulfstream Parts LLC", "date": "2026-10-22"}
+  ]
+}

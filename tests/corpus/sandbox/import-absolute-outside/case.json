@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "import",
+    "sandbox",
+    "error"
+  ],
+  "notes": "A path outside the module roots and the script's directory is refused whether or not a file is there."
+}

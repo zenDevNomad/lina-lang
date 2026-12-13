@@ -1,0 +1,10 @@
+command: eval
+module: partition_null_eval.lina
+payload:
+  file: partition_null_eval.payload.json
+expect:
+  json: partition_null_eval.expected.json
+tags:
+- collections
+covers:
+- collections

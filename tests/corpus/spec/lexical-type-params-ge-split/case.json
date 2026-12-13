@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.operators",
+  "claim": "A `>=` that closes type parameters or arguments is split, so `type Box<T>={ value: T }` works. Type parameter bounds `<:` are `<` followed by `:`."
+}

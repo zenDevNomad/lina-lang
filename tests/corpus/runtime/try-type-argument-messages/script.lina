@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+import Types from "lina::core::Types"
+import Tree from "lina::util::Tree"
+var any = (v: Any) -> v
+---
+[
+  try(() -> Types.literalValueOf(any("a"))).error.message,
+  try(() -> Tree.isObjectType(any(1))).error.message
+]

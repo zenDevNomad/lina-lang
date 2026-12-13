@@ -1,0 +1,16 @@
+import Arrays from "lina::core::Arrays"
+---
+{
+  takeWhileCall: takeWhile(payload.missing, (item) -> item.active),
+  takeWhileInfix: payload.missing takeWhile ((item) -> item.active),
+  takeWhileQualified: Arrays.takeWhile(payload.missing, (item) -> item.active),
+  takeWhileItems: takeWhile(payload.items, (item) -> item.active),
+  dropWhileCall: dropWhile(payload.missing, (item) -> item.active),
+  dropWhileQualified: Arrays.dropWhile(payload.missing, (item) -> item.active),
+  someCall: some(payload.missing, (item) -> item.active),
+  someQualified: Arrays.some(payload.missing, (item) -> item.active),
+  everyCall: every(payload.missing, (item) -> item.active),
+  everyQualified: Arrays.every(payload.missing, (item) -> item.active),
+  distinctByCall: distinctBy(payload.missing, (item) -> item.id),
+  distinctByInfix: payload.missing distinctBy ((item) -> item.id)
+}

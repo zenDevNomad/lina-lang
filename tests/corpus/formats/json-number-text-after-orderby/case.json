@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "numbers",
+    "orderBy"
+  ],
+  "notes": "A value that goes through orderBy keeps the input number text even when the input is read once."
+}

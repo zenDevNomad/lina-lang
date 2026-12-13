@@ -1,0 +1,4 @@
+{
+  dateText: "2024-03-10" as String {format: "dd/MM"},
+  numText: "3.14159" as String {format: "0.0"}
+}

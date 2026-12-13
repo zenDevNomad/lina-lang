@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.rules",
+  "claim": "A `Date` never equals a `DateTime`, even at midnight UTC. DateTimes compare by instant … Times compare by their time of day in UTC, wrapping at midnight: `|01:00:00+02:00| == |23:00:00Z|` is `true`. … Periods compare by their components: `|PT1H| == |PT60M|` is `true`, `|P1D| == |PT24H|` and `|P12M| == |P1Y|` are `false`."
+}

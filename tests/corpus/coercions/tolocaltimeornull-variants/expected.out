@@ -1,0 +1,5 @@
+{
+  ok: |07:45:00|,
+  custom: |07:45:00| as LocalTime {format: "HHmm"},
+  bad: null
+}

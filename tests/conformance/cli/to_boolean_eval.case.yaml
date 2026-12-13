@@ -1,0 +1,10 @@
+command: eval
+module: to_boolean_eval.lina
+payload:
+  file: to_boolean_eval.payload.json
+expect:
+  json: to_boolean_eval.expected.json
+tags:
+- coercions
+covers:
+- coercions

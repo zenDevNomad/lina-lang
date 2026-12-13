@@ -1,0 +1,2 @@
+LR001
+cannot compare Period `|P1D|` with Period `|P2D|`: Period values have no order

@@ -1,0 +1,20 @@
+%lina 0.1
+output application/json
+var customers = vars.customers
+var defaultTerms = vars.defaults.paymentTerms
+---
+payload.orders
+  map ((o) -> do {
+    var c = customers[(o.customerId)]
+    ---
+    {
+      orderId: o.id,
+      customerId: o.customerId,
+      customerName: c.name ?? "UNKNOWN CUSTOMER",
+      segment: c.segment ?? "unclassified",
+      paymentTerms: c.paymentTerms ?? defaultTerms,
+      total: o.total,
+      (creditCheck: "REQUIRED") if c == null || o.total > (c.creditLimit ?? 0),
+      (vip: true) if c.segment == "key-account"
+    }
+  })

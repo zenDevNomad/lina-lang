@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`match` and `if` are recognized only at the start of an expression: `1 + if (c) 1 else 2` is an error; `1 + (if (c) 1 else 2)` is fine."
+}

@@ -1,0 +1,16 @@
+input payload: {
+  value: String,
+  count: Number,
+  negative: Number,
+  empty: Null,
+  ordinal: Number,
+  teenOrdinal: Number
+}
+---
+{
+  repeated: repeat(payload.value, payload.count),
+  negativeRepeat: repeat(payload.value, payload.negative),
+  nullRepeat: repeat(payload.empty, payload.count),
+  ordinal: ordinalize(payload.ordinal),
+  teenOrdinal: ordinalize(payload.teenOrdinal)
+}

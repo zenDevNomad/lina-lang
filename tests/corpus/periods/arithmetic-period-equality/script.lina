@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  dayVsHours: |P1D| == |PT24H|,
+  sameDays: |P7D| == |P7D|,
+  monthsVsYear: |P12M| == |P1Y|,
+  minutes: |PT60M| == |PT1H|
+}

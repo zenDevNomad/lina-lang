@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "when the checker cannot see the function, the call fails with `LR001` when it runs (`fs[payload](1, 2)` with `var fs = { f: (a) -> a }` and the payload `\"f\"`: \"the function takes 1 argument, but was called with 2 arguments\")."
+}

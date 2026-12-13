@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ v: payload.id!, nested: payload.meta.source! }

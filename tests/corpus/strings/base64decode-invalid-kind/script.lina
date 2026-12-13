@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import try from lina::Runtime
+---
+{
+  badCharacter: try(() -> base64Decode("Zm9v!")).error.kind,
+  incomplete: try(() -> base64Decode("Zm9vY")).error.kind,
+  notUtf8: try(() -> base64Decode("gA==")).error.kind,
+  spaced: base64Decode("Zm9v　YmFy")
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "sku": "TEE-SAND-M",
+    "parent": "TEE",
+    "position": 1,
+    "slug": "coastline-organic-tee-sand-m",
+    "title": "Coastline Organic Tee (color: Sand, size: M)",
+    "price": 39.95,
+    "onSale": false,
+    "currency": "AUD",
+    "inStock": true,
+    "sizeRank": 2,
+    "attributes": {
+      "material": "organic cotton",
+      "color": "Sand",
+      "size": "M"
+    }
+  },
+  {
+    "sku": "TEE-KELP-M",
+    "parent": "TEE",
+    "position": 3,
+    "slug": "coastline-organic-tee-kelp-m",
+    "title": "Coastline Organic Tee (color: Kelp, size: M)",
+    "price": 34.95,
+    "onSale": true,
+    "currency": "AUD",
+    "inStock": true,
+    "sizeRank": 2,
+    "attributes": {
+      "material": "organic cotton",
+      "color": "Kelp",
+      "size": "M"
+    }
+  },
+  {
+    "sku": "TEE-SAND-L",
+    "parent": "TEE",
+    "position": 2,
+    "slug": "coastline-organic-tee-sand-l",
+    "title": "Coastline Organic Tee (color: Sand, size: L)",
+    "price": 39.95,
+    "onSale": false,
+    "currency": "AUD",
+    "inStock": false,
+    "sizeRank": 3,
+    "attributes": {
+      "material": "organic cotton",
+      "color": "Sand",
+      "size": "L"
+    }
+  },
+  {
+    "sku": "CAP-NAVY",
+    "parent": "CAP",
+    "position": 1,
+    "slug": "reef-cap-navy",
+    "title": "Reef Cap (color: Navy)",
+    "price": 24,
+    "onSale": false,
+    "currency": "AUD",
+    "inStock": false,
+    "sizeRank": -1,
+    "attributes": {
+      "color": "Navy"
+    }
+  }
+]

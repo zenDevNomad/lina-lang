@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "unzip",
+    "error",
+    "kind"
+  ],
+  "notes": "An item of unzip that is not an array is a TypeMismatch, as any value of the wrong type is."
+}

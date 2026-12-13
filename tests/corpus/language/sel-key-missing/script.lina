@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  missing: payload.notThere,
+  deepMissing: payload.a.b.c,
+  typeOf: typeOf(payload.notThere)
+}

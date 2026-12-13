@@ -1,0 +1,4 @@
+input payload application/xml supportDtd=true, maxEntityCount=2
+output application/xml
+---
+payload

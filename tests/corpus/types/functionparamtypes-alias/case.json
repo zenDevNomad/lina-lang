@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "functionParamTypes",
+    "function"
+  ],
+  "notes": "parameters of an unnamed function type get synthetic names param_0, param_1, ..."
+}

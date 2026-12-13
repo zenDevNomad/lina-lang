@@ -1,0 +1,21 @@
+---
+import Navigation from "./Navigation.astro";
+import Search from "@astrojs/starlight/components/Search.astro";
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+<Navigation current="Docs" docs={hasSidebar}>
+  {!hasSidebar && <Search/>}
+</Navigation>
+
+<script>
+  // Keep the search name in sync with the platform-specific shortcut.
+  for (const button of document.querySelectorAll("site-search button[data-open-modal]")) {
+    const label = button.querySelector("span");
+    const keys = button.querySelector("kbd");
+    if (label && keys) {
+      label.id = "docs-search-label";
+      keys.id = "docs-search-keys";
+      button.setAttribute("aria-labelledby", label.id+" "+keys.id);
+    }
+  }
+</script>

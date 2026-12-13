@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "eval",
+    "steps"
+  ],
+  "notes": "the steps of the scripts that `eval` starts count against the run's step limit",
+  "flags": [
+    "--max-steps=3000"
+  ]
+}

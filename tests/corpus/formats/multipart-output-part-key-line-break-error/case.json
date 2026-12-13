@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "multipart",
+    "error"
+  ],
+  "notes": "A part key becomes the generated name parameter, so a line break in it is an error too."
+}

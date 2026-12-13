@@ -1,0 +1,180 @@
+{
+  "format": "application/yaml",
+  "cases": [
+    {
+      "id": "default-doc",
+      "script": "%lina 0.1\noutput application/yaml\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "%YAML 1.2\n---\na: 1\nb:\n  - 1\n  - x\n  - null\n  - true\nc:\n  d: null\n  e f: 1.5\ng: []\nh: {}"
+    },
+    {
+      "id": "default-scalars",
+      "script": "%lina 0.1\noutput application/yaml\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "%YAML 1.2\n---\n- 0\n- 0\n- 1E+3\n- 0.000001\n- 😀\n- 2024-02-29\n- PT1H\n- null"
+    },
+    {
+      "id": "default-string",
+      "script": "%lina 0.1\noutput application/yaml\n---\n\"a \\\"quoted\\\" ü\"\n",
+      "out": "%YAML 1.2\n---\na \"quoted\" ü"
+    },
+    {
+      "id": "writeDeclaration-true-doc",
+      "script": "%lina 0.1\noutput application/yaml writeDeclaration=true\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "%YAML 1.2\n---\na: 1\nb:\n  - 1\n  - x\n  - null\n  - true\nc:\n  d: null\n  e f: 1.5\ng: []\nh: {}"
+    },
+    {
+      "id": "writeDeclaration-true-scalars",
+      "script": "%lina 0.1\noutput application/yaml writeDeclaration=true\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "%YAML 1.2\n---\n- 0\n- 0\n- 1E+3\n- 0.000001\n- 😀\n- 2024-02-29\n- PT1H\n- null"
+    },
+    {
+      "id": "writeDeclaration-false-doc",
+      "script": "%lina 0.1\noutput application/yaml writeDeclaration=false\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "a: 1\nb:\n  - 1\n  - x\n  - null\n  - true\nc:\n  d: null\n  e f: 1.5\ng: []\nh: {}"
+    },
+    {
+      "id": "writeDeclaration-false-scalars",
+      "script": "%lina 0.1\noutput application/yaml writeDeclaration=false\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "- 0\n- 0\n- 1E+3\n- 0.000001\n- 😀\n- 2024-02-29\n- PT1H\n- null"
+    },
+    {
+      "id": "encoding-utf-8-doc",
+      "script": "%lina 0.1\noutput application/yaml encoding=\"UTF-8\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "%YAML 1.2\n---\na: 1\nb:\n  - 1\n  - x\n  - null\n  - true\nc:\n  d: null\n  e f: 1.5\ng: []\nh: {}"
+    },
+    {
+      "id": "encoding-utf-8-scalars",
+      "script": "%lina 0.1\noutput application/yaml encoding=\"UTF-8\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "%YAML 1.2\n---\n- 0\n- 0\n- 1E+3\n- 0.000001\n- 😀\n- 2024-02-29\n- PT1H\n- null"
+    },
+    {
+      "id": "encoding-utf-16-doc",
+      "script": "%lina 0.1\noutput application/yaml encoding=\"UTF-16\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out_b64": "/v8AJQBZAEEATQBMACAAMQAuADIACgAtAC0ALQAKAGEAOgAgADEACgBiADoACgAgACAALQAgADEACgAgACAALQAgAHgACgAgACAALQAgAG4AdQBsAGwACgAgACAALQAgAHQAcgB1AGUACgBjADoACgAgACAAZAA6ACAAbgB1AGwAbAAKACAAIABlACAAZgA6ACAAMQAuADUACgBnADoAIABbAF0ACgBoADoAIAB7AH0="
+    },
+    {
+      "id": "encoding-utf-16-scalars",
+      "script": "%lina 0.1\noutput application/yaml encoding=\"UTF-16\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out_b64": "/v8AJQBZAEEATQBMACAAMQAuADIACgAtAC0ALQAKAC0AIAAwAAoALQAgADAACgAtACAAMQBFACsAMwAKAC0AIAAwAC4AMAAwADAAMAAwADEACgAtACDYPd4AAAoALQAgADIAMAAyADQALQAwADIALQAyADkACgAtACAAUABUADEASAAKAC0AIABuAHUAbABs"
+    },
+    {
+      "id": "encoding-iso-8859-1-doc",
+      "script": "%lina 0.1\noutput application/yaml encoding=\"ISO-8859-1\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "%YAML 1.2\n---\na: 1\nb:\n  - 1\n  - x\n  - null\n  - true\nc:\n  d: null\n  e f: 1.5\ng: []\nh: {}"
+    },
+    {
+      "id": "encoding-iso-8859-1-scalars",
+      "script": "%lina 0.1\noutput application/yaml encoding=\"ISO-8859-1\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "%YAML 1.2\n---\n- 0\n- 0\n- 1E+3\n- 0.000001\n- \"\\U0001F600\"\n- 2024-02-29\n- PT1H\n- null"
+    },
+    {
+      "id": "encoding-bogus-doc",
+      "script": "%lina 0.1\noutput application/yaml encoding=\"bogus\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "encoding-bogus-scalars",
+      "script": "%lina 0.1\noutput application/yaml encoding=\"bogus\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "skipNullOn-everywhere-doc",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"everywhere\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "%YAML 1.2\n---\na: 1\nb:\n  - 1\n  - x\n  - true\nc:\n  e f: 1.5\ng: []\nh: {}"
+    },
+    {
+      "id": "skipNullOn-everywhere-scalars",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"everywhere\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "%YAML 1.2\n---\n- 0\n- 0\n- 1E+3\n- 0.000001\n- 😀\n- 2024-02-29\n- PT1H"
+    },
+    {
+      "id": "skipNullOn-elements-doc",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"elements\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`elements` is not a valid value for the writer property `skipNullOn`: expected one of `arrays`, `objects`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-elements-scalars",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"elements\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LC002",
+        "message": "`elements` is not a valid value for the writer property `skipNullOn`: expected one of `arrays`, `objects`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-attributes-doc",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"attributes\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "`attributes` is not a valid value for the writer property `skipNullOn`: expected one of `arrays`, `objects`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-attributes-scalars",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"attributes\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LC002",
+        "message": "`attributes` is not a valid value for the writer property `skipNullOn`: expected one of `arrays`, `objects`, `everywhere`"
+      }
+    },
+    {
+      "id": "skipNullOn-objects-doc",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"objects\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "%YAML 1.2\n---\na: 1\nb:\n  - 1\n  - x\n  - null\n  - true\nc:\n  e f: 1.5\ng: []\nh: {}"
+    },
+    {
+      "id": "skipNullOn-objects-scalars",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"objects\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "%YAML 1.2\n---\n- 0\n- 0\n- 1E+3\n- 0.000001\n- 😀\n- 2024-02-29\n- PT1H\n- null"
+    },
+    {
+      "id": "skipNullOn-arrays-doc",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"arrays\"\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "out": "%YAML 1.2\n---\na: 1\nb:\n  - 1\n  - x\n  - true\nc:\n  d: null\n  e f: 1.5\ng: []\nh: {}"
+    },
+    {
+      "id": "skipNullOn-arrays-scalars",
+      "script": "%lina 0.1\noutput application/yaml skipNullOn=\"arrays\"\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "out": "%YAML 1.2\n---\n- 0\n- 0\n- 1E+3\n- 0.000001\n- 😀\n- 2024-02-29\n- PT1H"
+    },
+    {
+      "id": "deferred-true-doc",
+      "script": "%lina 0.1\noutput application/yaml deferred=true\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for YAML; known properties are `writeDeclaration`, `encoding`, `skipNullOn`"
+      }
+    },
+    {
+      "id": "deferred-true-scalars",
+      "script": "%lina 0.1\noutput application/yaml deferred=true\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for YAML; known properties are `writeDeclaration`, `encoding`, `skipNullOn`"
+      }
+    },
+    {
+      "id": "deferred-false-doc",
+      "script": "%lina 0.1\noutput application/yaml deferred=false\n---\n{\n  a: 1,\n  b: [\n    1,\n    \"x\",\n    null,\n    true\n  ],\n  c: { d: null, \"e f\": 1.50 },\n  g: [],\n  h: {}\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for YAML; known properties are `writeDeclaration`, `encoding`, `skipNullOn`"
+      }
+    },
+    {
+      "id": "deferred-false-scalars",
+      "script": "%lina 0.1\noutput application/yaml deferred=false\n---\n[\n  0,\n  -0,\n  1e3,\n  0.000001,\n  \"😀\",\n  |2024-02-29|,\n  |PT1H|,\n  null\n]\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for YAML; known properties are `writeDeclaration`, `encoding`, `skipNullOn`"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  y: Periods.years(3),
+  m: Periods.months(14),
+  d: Periods.days(10),
+  zeroDays: Periods.days(0),
+  negDays: Periods.days(-7)
+}

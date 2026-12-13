@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  dashes: Strings.camelize("customer-account-number"),
+  spaces: Strings.camelize("billing street name"),
+  dots: Strings.camelize("invoice.total.amount"),
+  mixed: Strings.camelize("Flight_Number-code"),
+  upperSnake: Strings.camelize("TOTAL_DUE_AMOUNT"),
+  digits: Strings.camelize("line_2_address")
+}

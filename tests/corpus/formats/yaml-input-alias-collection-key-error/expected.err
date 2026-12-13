@@ -1,0 +1,2 @@
+LR007
+cannot read the input `payload` as YAML: a mapping key must be a scalar, and this alias names a collection (line 2, column 1)

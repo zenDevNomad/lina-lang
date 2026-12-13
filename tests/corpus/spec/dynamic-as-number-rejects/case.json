@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "The text needs a digit before or after the point: `\".\"`, `\"-.\"` and `\".e5\"` fail. Padding (`\" 15 \"`), hex (`\"0x1F\"`) and `Infinity` fail."
+}

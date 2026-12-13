@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+payload.payments
+  map ((p) -> {
+    ref: p.ref,
+    amount: p.amount,
+    booked: p.booked,
+    fee: p.fee
+  })

@@ -1,0 +1,13 @@
+{
+  "currency": "AUD",
+  "products": [
+    {"code": "TEE", "name": "Coastline Organic Tee", "basePrice": 39.95, "attributes": {"material": "organic cotton"},
+     "variants": [
+       {"options": {"color": "Sand", "size": "M"}, "stock": 14},
+       {"options": {"color": "Sand", "size": "L"}, "stock": 0},
+       {"options": {"color": "Kelp", "size": "M"}, "price": 34.95, "stock": 3}
+     ]},
+    {"code": "CAP", "name": "Reef Cap", "basePrice": 24, "attributes": {},
+     "variants": [{"options": {"color": "Navy"}}]}
+  ]
+}

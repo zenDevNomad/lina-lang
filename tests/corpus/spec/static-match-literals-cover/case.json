@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.gating.lina",
+  "claim": "literal cases cover their value, so `\"open\"` and `\"closed\"` cover `\"open\" | \"closed\"` and `true` and `false` cover Boolean; guards and regex cases cover nothing"
+}

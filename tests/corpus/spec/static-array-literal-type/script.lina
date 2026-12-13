@@ -1,0 +1,3 @@
+var f = (x: Array<String>) -> x
+---
+f([1, 2])

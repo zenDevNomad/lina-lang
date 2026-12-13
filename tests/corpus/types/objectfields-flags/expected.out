@@ -1,0 +1,26 @@
+[
+  {
+    "name": "ref",
+    "required": true,
+    "repeated": false,
+    "value": "String"
+  },
+  {
+    "name": "note",
+    "required": false,
+    "repeated": false,
+    "value": "String"
+  },
+  {
+    "name": "label",
+    "required": true,
+    "repeated": true,
+    "value": "String"
+  },
+  {
+    "name": "weight",
+    "required": true,
+    "repeated": false,
+    "value": "Number"
+  }
+]

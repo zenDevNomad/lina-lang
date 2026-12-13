@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "format",
+    "edge"
+  ],
+  "notes": "grouping separators must group the integer digits as the pattern does, so a decimal comma under #,##0.00 fails instead of reading 100 times too large; ungrouped digits fit too."
+}

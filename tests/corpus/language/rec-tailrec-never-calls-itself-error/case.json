@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "recursion",
+    "tailrec",
+    "error"
+  ],
+  "notes": "a function marked @TailRec must call itself."
+}

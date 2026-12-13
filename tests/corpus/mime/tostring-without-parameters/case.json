@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "mime",
+    "tostring",
+    "types"
+  ],
+  "notes": "a MimeType may leave out its parameters, as toString documents; the checker warned that such an object is no MimeType."
+}

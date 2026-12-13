@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "mapObject"
+  ],
+  "notes": "the key passed to mapObject is a Key, not a String."
+}

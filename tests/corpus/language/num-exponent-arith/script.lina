@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  a: 1e3 + 0,
+  b: 1E-5 * 1,
+  c: 1e20 * 1,
+  d: 1.5e-10 + 0
+}

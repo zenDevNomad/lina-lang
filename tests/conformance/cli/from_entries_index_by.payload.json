@@ -1,0 +1,10 @@
+{
+  "entries": [
+    { "key": "region", "value": "eu" },
+    { "key": "tier", "value": "gold" }
+  ],
+  "items": [
+    { "id": 1, "name": "Ada" },
+    { "id": 2, "name": "Grace" }
+  ]
+}

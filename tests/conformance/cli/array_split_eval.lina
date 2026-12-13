@@ -1,0 +1,11 @@
+input payload: {
+  items: Array<Number>,
+  empty: Null
+}
+---
+{
+  atTwo: splitAt(payload.items, 2),
+  whereThree: splitWhere(payload.items, (item) -> item >= 3),
+  nullAt: splitAt(payload.empty, 1),
+  nullWhere: splitWhere(payload.empty, (item) -> true)
+}

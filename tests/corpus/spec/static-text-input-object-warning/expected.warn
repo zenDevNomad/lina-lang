@@ -1,0 +1,3 @@
+LC025 the input `payload` can never have its declared type: the field `a` is declared as Object, but Java properties values are text and cannot be read as Object
+LC025 the input `form` can never have its declared type: the field `a` is declared as Object, but a URL-encoded form values are text and cannot be read as Object
+LC025 the input `text` can never have its declared type: plain text is read as text, which cannot be read as Array

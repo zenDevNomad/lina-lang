@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "update", "edge"
+  ],
+  "notes": "a negative index counts from the end, as it does in the update operator"
+}

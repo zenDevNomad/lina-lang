@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "pagination",
+    "error",
+    "type-check",
+    "max",
+    "function-param-type"
+  ],
+  "notes": "max returns a type that includes Null, so passing it straight to a Number-typed parameter is rejected by the static type check even though the value is 20",
+  "params": {
+    "offset": "40",
+    "limit": "20"
+  }
+}

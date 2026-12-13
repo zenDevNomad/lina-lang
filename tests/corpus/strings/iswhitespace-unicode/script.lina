@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  nbsp: Strings.isWhitespace(" "),
+  emSpace: Strings.isWhitespace(" "),
+  ideographic: Strings.isWhitespace("　"),
+  zeroWidth: Strings.isWhitespace("​"),
+  formFeed: Strings.isWhitespace("\f")
+}

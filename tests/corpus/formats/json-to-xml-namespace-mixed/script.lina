@@ -1,0 +1,6 @@
+%lina 0.1
+output application/xml
+ns s http://schemas.xmlsoap.org/soap/envelope/
+ns t urn:telco:provisioning
+---
+{ s#Envelope: { s#Header: null, s#Body: { t#ActivateSim: { t#iccid: payload.iccid, plan: payload.plan } } } }

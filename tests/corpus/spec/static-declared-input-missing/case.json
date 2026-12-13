@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.names",
+  "claim": "An input that an `input` directive declares is different: a run that does not give it fails before the script runs (`LI007`, [5.1.3](formats.md#formats.common.inputs))."
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "format",
+    "as-string",
+    "week"
+  ],
+  "notes": "e and c count from Sunday under the default en-US locale; u is the proleptic year, not a weekday."
+}

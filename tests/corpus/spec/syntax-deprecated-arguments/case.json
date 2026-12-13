@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "Arguments are checked like those of a declared annotation (below): `@Deprecated()` is `LC002` \"`@Deprecated` takes 1 to 2 arguments, but was given 0\"."
+}

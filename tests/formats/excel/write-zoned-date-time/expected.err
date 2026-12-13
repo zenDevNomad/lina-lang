@@ -1,0 +1,1 @@
+error[LR007]: cannot write a DateTime with a time zone to Excel: a cell has no time zone; write a LocalDateTime or LocalTime instead (at Sheet1[0].at)

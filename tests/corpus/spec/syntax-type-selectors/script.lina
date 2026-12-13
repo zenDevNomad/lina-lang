@@ -1,0 +1,11 @@
+type User = { address: { city: String } }
+type City = User.address.city
+type Id = util.Customer.id
+import util from "./modules/util.lina"
+---
+[
+  "x" is City,
+  1 is City,
+  { id: 1 } is util.Customer,
+  1 is Id
+]

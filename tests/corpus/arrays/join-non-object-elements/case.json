@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "join",
+    "error"
+  ],
+  "notes": "join takes items that are Objects or carry XML attributes; a Number item fails with TypeMismatch. The checker cannot tell whether a value carries attributes, so it gives no warning."
+}

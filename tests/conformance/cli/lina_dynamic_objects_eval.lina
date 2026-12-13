@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+var key = "dyn"
+var flags = { on: true, off: false }
+var extra = { e1: 7, e2: 8 }
+---
+{
+  (key): 1,
+  `k${1 + 1}`: 2,
+  (shown: 3) if flags.on,
+  (hidden: 4) if flags.off,
+  ((key ++ "2"): 5) if true,
+  (key ++ "3"): 6,
+  (extra),
+  ([{ a1: 10 }, { a2: 11 }])
+}

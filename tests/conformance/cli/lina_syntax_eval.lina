@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+var pad = (text, width = 5, fill = "0") -> leftPad(text, width, fill)
+var kind = (value) -> match (value) {
+  12 -> "twelve",
+  n: Number -> "number",
+  n if n == "x" -> "x",
+  s: String -> "string " ++ s,
+  _ -> "other"
+}
+---
+{
+  amount: 1234.5 as String { format: "#,##0.00" },
+  padded: [pad("7"), pad("7", 3), pad("7", 3, "-")],
+  kinds: [12, 3, "x", "y", true] map kind,
+  shifted: (("2024-01-01T10:00:00Z" as DateTime) >> "+02:00") as String
+}

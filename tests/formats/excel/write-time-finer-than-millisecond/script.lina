@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xlsx
+---
+[{ at: |2024-03-05T10:30:15.123456789| }]

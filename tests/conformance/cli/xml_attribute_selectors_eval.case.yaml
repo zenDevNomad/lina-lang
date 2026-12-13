@@ -1,0 +1,13 @@
+command: eval
+module: xml_attribute_selectors_eval.lina
+payload:
+  file: xml_contract_eval.payload.xml
+expect:
+  json: xml_attribute_selectors_eval.expected.json
+tags:
+- selectors
+- xml
+covers:
+- formats
+- selectors
+- xml

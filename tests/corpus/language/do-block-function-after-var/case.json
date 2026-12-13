@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "do",
+    "function",
+    "scope"
+  ],
+  "notes": "A function declared after a var of its block sees that var, and a var after functions can call them."
+}

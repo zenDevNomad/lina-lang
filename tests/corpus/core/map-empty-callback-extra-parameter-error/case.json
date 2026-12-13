@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "map",
+    "error",
+    "function"
+  ],
+  "notes": "A mapper that needs a third argument fails, also for an empty array whose mapper is never called."
+}

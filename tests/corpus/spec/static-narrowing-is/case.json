@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.narrowing",
+  "claim": "`x is T` splits `x` into the members that are `T` and the rest."
+}

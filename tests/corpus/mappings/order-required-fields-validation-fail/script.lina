@@ -1,0 +1,36 @@
+%lina 0.1
+output application/json
+import { fail } from "lina::Runtime"
+var required = [
+  "orderId",
+  "customerId",
+  "currency",
+  "lines"
+]
+var allowedCurrencies = ["CHF", "EUR"]
+var missing = required
+  filter ((k) -> isEmpty(payload[(k)]))
+var badCurrency = !(allowedCurrencies contains payload.currency ?? "")
+var problems = ((missing
+  map "missing " ++ $)) ++ ((if (badCurrency)
+  ["unsupported currency"]
+else
+  []))
+var toErpLine = (l, i) -> {
+  posnr: (i + 1) * 10,
+  matnr: upper(l.sku),
+  kwmeng: l.qty
+}
+---
+if (!isEmpty(problems))
+  fail("Order rejected: " ++ (problems joinBy "; "))
+else
+  {
+    header: {
+      vbeln: payload.orderId,
+      kunnr: payload.customerId,
+      waerk: payload.currency
+    },
+    items: payload.lines
+      map ((l, i) -> toErpLine(l, i))
+  }

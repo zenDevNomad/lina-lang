@@ -1,0 +1,6 @@
+{
+  offset: |10:15:30+02:00|,
+  utc: |10:15:00Z|,
+  custom: |10:15:00+01:00| as Time {format: "HH.mm Z"},
+  localized: |15:15:00+01:00| as Time {format: "hh:mm a XXX", locale: "en"}
+}

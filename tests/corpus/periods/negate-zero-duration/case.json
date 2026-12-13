@@ -1,0 +1,4 @@
+{
+  "tags": ["period", "arithmetic", "negation", "edge"],
+  "notes": "Negating a zero duration keeps it a duration; a zero period of days stays one of days."
+}

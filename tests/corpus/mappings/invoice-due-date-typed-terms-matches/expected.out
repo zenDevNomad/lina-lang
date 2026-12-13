@@ -1,0 +1,37 @@
+[
+  {
+    "invoice": "S-1001",
+    "terms": "NET30",
+    "due": "19 Sep 2026",
+    "status": "OVERDUE",
+    "daysOverdue": 26,
+    "discountUntil": "2026-08-30"
+  },
+  {
+    "invoice": "S-1002",
+    "terms": "NET14",
+    "due": "12 Oct 2026",
+    "status": "OVERDUE",
+    "daysOverdue": 3
+  },
+  {
+    "invoice": "S-1003",
+    "terms": "EOM",
+    "due": "30 Sep 2026",
+    "status": "PAID"
+  },
+  {
+    "invoice": "S-1004",
+    "terms": "COD",
+    "due": "14 Oct 2026",
+    "status": "OVERDUE",
+    "daysOverdue": 1
+  },
+  {
+    "invoice": "S-1005",
+    "terms": "UNKNOWN",
+    "due": "31 Jul 2026",
+    "status": "OVERDUE",
+    "daysOverdue": 76
+  }
+]

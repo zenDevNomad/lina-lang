@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "formats",
+    "urlencoded"
+  ],
+  "notes": "A leading BOM is skipped and empty pairs from && are skipped."
+}

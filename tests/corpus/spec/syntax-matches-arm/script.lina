@@ -1,0 +1,8 @@
+var re = toRegex("([a-z]+)")
+---
+["abc", "1"]
+  map ((v) -> match (v) {
+    m matches re -> m[1],
+    matches /(\d)/ -> $[1],
+    _ -> "other"
+  })

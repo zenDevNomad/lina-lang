@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+input payload: Array<{ id: Number, name: String, region: String, active?: Boolean }> format text/csv
+---
+payload map ((row) -> {
+  id: row.id,
+  name: row.name,
+  region: row.region
+})

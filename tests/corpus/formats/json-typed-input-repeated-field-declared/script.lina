@@ -1,0 +1,3 @@
+input payload: { n*: Number } format application/json
+---
+payload.*n

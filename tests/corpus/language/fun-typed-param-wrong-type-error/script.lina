@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var vat = (amount: Number, rate: Number): Number -> amount * rate
+---
+vat({ x: 1 }, 0.2)

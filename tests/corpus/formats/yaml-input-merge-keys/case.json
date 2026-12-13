@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "formats",
+    "yaml"
+  ],
+  "notes": "A plain << key merges the anchored mapping, the mapping's own keys winning; a quoted \"<<\" is an ordinary key."
+}

@@ -1,0 +1,17 @@
+{
+  "specversion": "1.0",
+  "id": "evt-BO-559102-3",
+  "source": "/prod/shop/orders",
+  "type": "com.bergland-outdoor.order.confirmed",
+  "subject": "BO-559102",
+  "time": "2026-10-19T21:40:05.120Z",
+  "datacontenttype": "application/json",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "data": {
+    "orderNumber": "BO-559102",
+    "customerRef": "CU-77810",
+    "totalGross": 260.8,
+    "lineCount": 2,
+    "localTime": "19.10.2026 23:40 +0200"
+  }
+}

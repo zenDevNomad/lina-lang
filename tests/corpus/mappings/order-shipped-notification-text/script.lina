@@ -1,0 +1,11 @@
+%lina 0.1
+output text/plain
+import { leftPad, rightPad } from "lina::core::Strings"
+var o = payload
+var eta = o.eta as Date
+var trackingUrl = "https://track.nordfrakt.example/?id=" ++ o.carrier.tracking
+var row = (name: String, qty: Number, price: Number): String -> rightPad(name, 24) ++ leftPad(qty as String, 3) ++ " x " ++ leftPad(price as String { format: "0.00" }, 8)
+---
+"Hello " ++ o.customer.firstName ++ ",\n\nyour order " ++ o.number ++ " has left our warehouse in " ++ o.origin ++ ".\nCarrier: " ++ o.carrier.name ++ " (tracking " ++ o.carrier.tracking ++ ")\nTrack your parcel: " ++ trackingUrl ++ "\nExpected delivery: " ++ eta as String { format: "EEEE, d MMMM yyyy" } ++ "\n\n" ++ (((o.items
+  map row($.name, $.qty, $.price))) joinBy "\n") ++ "\n" ++ rightPad("Total", 30) ++ leftPad(sum(o.items
+  map $.qty * $.price) as String { format: "0.00" }, 8) ++ " " ++ o.currency ++ "\n\nItems in this parcel: " ++ sum(o.items.qty) as String ++ "\nQuestions? Reply to this e-mail and quote " ++ o.number ++ ".\n\nKind regards,\nLindqvist Outdoor Supply"

@@ -1,0 +1,10 @@
+command: analyze
+module: take_drop_while.lina
+expect:
+  ok: true
+tags:
+- predicates
+- transforms
+covers:
+- analysis
+- transforms

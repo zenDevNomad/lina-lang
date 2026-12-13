@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "flatfile",
+    "copybook"
+  ],
+  "notes": "An absent binary field is written as NUL bytes, which read as 0, whatever missingValues says."
+}

@@ -1,0 +1,13 @@
+{
+  "empty": [],
+  "nullInput": null,
+  "caseSensitive": [
+    "a",
+    "A",
+    "aa"
+  ],
+  "accents": [
+    "éé",
+    "è"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "`headerLineNumber=n` skips `n - 1` lines before the header; records then start on line `bodyStartLineNumber=m`, or right after the header when the header ends past line `m - 1`"
+}

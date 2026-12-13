@@ -1,0 +1,1 @@
+error[LR007]: cannot write a Number as the Avro type `string` (at [0].tags[0])

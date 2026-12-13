@@ -1,0 +1,5 @@
+var f = (x: Number) -> "n"
+var f = (x: String) -> "s"
+var g = (x: Number | String) -> f(x)
+---
+[g(1), g("a")]

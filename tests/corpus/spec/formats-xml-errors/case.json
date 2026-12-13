@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "Malformed XML, an empty document, a second root, duplicate attributes, more than 1000 nested elements, more than 1000 attributes on an element, and an attribute longer than `maxAttributeSize` are errors."
+}

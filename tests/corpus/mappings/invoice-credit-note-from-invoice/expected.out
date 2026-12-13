@@ -1,0 +1,33 @@
+{
+  "documentType": "CREDIT_NOTE",
+  "number": "CN-00941",
+  "references": {
+    "invoiceNumber": "INV-2026-00941",
+    "invoiceDate": "2026-08-03"
+  },
+  "issueDate": "2026-08-17",
+  "customer": {
+    "name": "Papeterie Duval SARL",
+    "vatId": "FR40123456789",
+    "address": {
+      "street": "12 rue des Lilas",
+      "city": "Nantes"
+    }
+  },
+  "lines": [
+    {
+      "lineId": "L2",
+      "sku": "INK-CART-BK",
+      "quantity": -4,
+      "amount": -111.6
+    },
+    {
+      "lineId": "L3",
+      "sku": "STAPLER-HD",
+      "quantity": -1,
+      "amount": -34.9
+    }
+  ],
+  "total": -146.5,
+  "reason": "Goods damaged in transit"
+}

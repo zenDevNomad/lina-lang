@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  five: Numbers.toBinary(5),
+  byte: Numbers.toBinary(255),
+  zero: Numbers.toBinary(0),
+  pow: Numbers.toBinary(1024)
+}

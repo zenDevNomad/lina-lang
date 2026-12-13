@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+[
+  1 onNull (() -> sqrt(-2)),
+  null onNull (() -> "fallback")
+]

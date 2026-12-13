@@ -1,0 +1,12 @@
+[
+  {
+    "id": "SH-100",
+    "weightKg": 2.5,
+    "express": true
+  },
+  {
+    "id": "SH-101",
+    "weightKg": 0.75,
+    "express": false
+  }
+]

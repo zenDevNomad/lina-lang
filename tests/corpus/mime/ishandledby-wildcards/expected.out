@@ -1,0 +1,7 @@
+{
+  "appHandlesJson": true,
+  "appHandlesCsv": false,
+  "allHandlesCsv": true,
+  "jsonHandlesAny": false,
+  "exact": true
+}

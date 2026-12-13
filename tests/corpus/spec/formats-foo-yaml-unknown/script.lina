@@ -1,0 +1,4 @@
+import try from lina::Runtime
+---
+["foo/yaml", "foo/plain", "foo/octet-stream"]
+  map try(() -> read("a", $)).success

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  host: payload.db.host,
+  ports: payload.db.ports,
+  second: payload.db.ports[(1)],
+  typePort: typeOf(payload.db.ports[(0)]),
+  flag: payload.db.ssl
+}

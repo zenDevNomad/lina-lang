@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+[
+  "Red",
+  "red",
+  "RED",
+  "blue"
+]
+  groupBy lower($)

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "annotation",
+    "error"
+  ],
+  "notes": "Lina evaluates every var eagerly, so it has no @Lazy."
+}

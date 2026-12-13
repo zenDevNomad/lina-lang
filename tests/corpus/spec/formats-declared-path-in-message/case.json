@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "a value that does not meet it is `LI006` ([errors](errors.md#errors.catalogue)), whose message names the input, the path into the value (`payload[2].qty` for row 2, column `qty`"
+}

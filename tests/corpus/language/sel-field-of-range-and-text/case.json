@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "range",
+    "dates"
+  ],
+  "notes": "Text that reads as a date, time or period is selected as one; a range selects from its numbers."
+}

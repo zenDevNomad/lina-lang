@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.keySet({
+  carrier: "DHL",
+  weightKg: 12.5,
+  fragile: false
+})

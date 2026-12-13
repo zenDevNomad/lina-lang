@@ -1,0 +1,2 @@
+LC002
+unknown content type `application/edifact`; supported content types are `application/avro`, `application/csv`, `application/flatfile`, `application/json`, `application/lina`, `application/octet-stream`, `application/protobuf`, `application/x-ndjson`, `application/x-www-form-urlencoded`, `application/xlsx`, `application/xml`, `application/yaml`, `multipart/form-data`, `text/plain`, `text/x-java-properties`

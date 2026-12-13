@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.leftJoin([{ dept: "HR" }, { dept: "OPS" }], [{ dept: "HR", emp: "Ida" }, { dept: "HR", emp: "Oskar" }], (l) -> l.dept, (r) -> r.dept)

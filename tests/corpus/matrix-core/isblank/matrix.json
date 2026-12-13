@@ -1,0 +1,555 @@
+{
+  "module": "lina::Core",
+  "function": "isBlank",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank([null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank([[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank([3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank([{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank([\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(|2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(|2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Number `1.5`"
+      }
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(|PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Boolean `false`"
+      }
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Null`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Null`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Number `2`"
+      }
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"k\" as Key)\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(|2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(|10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(-3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Number `-3`"
+      }
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(-2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Number `-2.5`"
+      }
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(-0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Number `0`"
+      }
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(null)\n",
+      "out": "true"
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank({ a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank({ a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(|P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(/a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"a😀b\")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"é\")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"2024-02-29\")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"-1.5\")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"123\")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"İı\")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"\")\n",
+      "out": "true"
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"Straße\")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"  a b  \")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"hello World\")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(|10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(|-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Number `0.000001`"
+      }
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Number `0`"
+      }
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nisBlank(\"abc\")\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nisBlank(ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`isBlank` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

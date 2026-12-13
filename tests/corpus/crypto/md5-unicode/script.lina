@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+{
+  umlaut: Crypto.MD5("Bäckerei Groß"),
+  emoji: Crypto.MD5("🧾"),
+  latin1: Crypto.MD5("Bäckerei" as Binary { encoding: "ISO-8859-1" })
+}

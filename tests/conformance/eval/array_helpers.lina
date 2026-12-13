@@ -1,0 +1,5 @@
+---
+{
+  chunks: divideBy(payload.tags, 2),
+  zipped: zip(payload.ids, payload.tags)
+}

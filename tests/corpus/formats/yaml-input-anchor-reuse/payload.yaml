@@ -1,0 +1,6 @@
+defaults: &d {retries: 3, timeout: 30}
+base: &b 5
+a: *b
+c: *b
+svc1: *d
+svc2: *d

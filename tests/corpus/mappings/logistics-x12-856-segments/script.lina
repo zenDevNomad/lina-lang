@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+var segs = trim(payload) splitBy "~"
+  map (trim($) splitBy "*")
+var segsOf = (id) -> segs
+  filter $[(0)] == id
+var bsn = segsOf("BSN")[(0)]
+var dtm = segsOf("DTM")[(0)]
+---
+{
+  transaction: segsOf("ST")[(0)][(1)],
+  shipmentId: bsn[(2)],
+  shipDate: (dtm[(2)] ++ (dtm[(3)] ?? "0000")) as LocalDateTime { format: "yyyyMMddHHmm" },
+  carrier: segsOf("TD5")[(0)][(3)],
+  items: segsOf("LIN")
+    map ((lin, i) -> {
+      line: lin[(1)] as Number,
+      buyerPart: lin[(3)],
+      vendorPart: lin[(5)] ?? null,
+      shipped: segsOf("SN1")[(i)][(2)] as Number,
+      uom: segsOf("SN1")[(i)][(3)]
+    }),
+  totalUnits: segsOf("SN1") reduce ((s, acc = 0) -> acc + s[(2)] as Number),
+  segmentCount: sizeOf(segs)
+}

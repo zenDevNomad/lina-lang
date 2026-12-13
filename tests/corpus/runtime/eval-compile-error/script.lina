@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+do {
+  var r = Runtime.eval("main.lina", { "main.lina": "1 +" })
+  ---
+  {
+    success: r.success,
+    kind: r.error.kind,
+    line: r.error.location.start.line,
+    column: r.error.location.start.column
+  }
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var transformAll = (xs: Array<Number>, f: (Number) -> Number): Array<Number> -> xs
+  map f($)
+---
+transformAll([1, 2, 3], (n) -> n * n)

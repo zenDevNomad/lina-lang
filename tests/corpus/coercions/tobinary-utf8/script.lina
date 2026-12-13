@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  ascii: Coercions.toBinary("ticket", "UTF-8"),
+  accented: Coercions.toBinary("café", "UTF-8"),
+  empty: Coercions.toBinary("", "UTF-8")
+}

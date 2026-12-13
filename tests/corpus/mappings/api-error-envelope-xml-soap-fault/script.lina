@@ -1,0 +1,27 @@
+%lina 0.1
+output application/xml
+ns soap http://schemas.xmlsoap.org/soap/envelope/
+ns tns http://services.wienwasser.example/billing
+---
+{
+  soap#Envelope: {
+    soap#Body: {
+      soap#Fault: {
+        faultcode: "soap:" ++ ((if (payload.status >= 500)
+          "Server"
+        else
+          "Client")),
+        faultstring: payload.title,
+        detail: {
+          tns#BillingFault: {
+            tns#Code: payload.code,
+            tns#Problems: {
+              (payload.errors
+                map { tns#Problem @(field: $.pointer splitBy "/" then $[(-1)]): $.detail })
+            }
+          }
+        }
+      }
+    }
+  }
+}

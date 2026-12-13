@@ -1,0 +1,20 @@
+{
+  "noSlash": {
+    "success": false,
+    "error": {
+      "message": "`jsondata` is not a MIME type: it has no subtype"
+    }
+  },
+  "empty": {
+    "success": false,
+    "error": {
+      "message": "the empty string is not a MIME type"
+    }
+  },
+  "trailingSlash": {
+    "success": false,
+    "error": {
+      "message": "`text/` is not a MIME type: the subtype is empty"
+    }
+  }
+}

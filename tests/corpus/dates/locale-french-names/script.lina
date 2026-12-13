@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  month: |2024-08-15| as String { format: "MMMM", locale: "fr" },
+  shortMonth: |2024-08-15| as String { format: "MMM", locale: "fr" },
+  day: |2024-08-15| as String { format: "EEEE", locale: "fr" },
+  full: |2024-08-15| as String { format: "EEEE d MMMM yyyy", locale: "fr-FR" }
+}

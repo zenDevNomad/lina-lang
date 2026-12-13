@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "array",
+    "edge"
+  ],
+  "notes": "Key selection maps over an array of objects only one level deep; an array of arrays yields null, while descendants still find the keys."
+}

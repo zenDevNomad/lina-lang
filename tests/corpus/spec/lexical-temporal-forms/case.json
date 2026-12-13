@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "The text between the bars MUST have one of these forms, which determine the value's type"
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "regex",
+    "coercion"
+  ],
+  "notes": "A regex case matches only text, so a number falls through to the next case."
+}

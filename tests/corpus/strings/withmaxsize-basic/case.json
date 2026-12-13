@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "withMaxSize"
+  ],
+  "notes": "A maximum size of 0 gives the empty string."
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  allDigits: Strings.everyCharacter("20240630", (c) -> Strings.isNumeric(c)),
+  notAll: Strings.everyCharacter("2024-06-30", (c) -> Strings.isNumeric(c)),
+  vowels: Strings.everyCharacter("aeiou", (c) -> "aeiou" contains c),
+  empty: Strings.everyCharacter("", (c) -> false)
+}

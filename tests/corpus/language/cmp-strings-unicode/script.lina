@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  accent: "é" > "z",
+  umlaut: "Ä" < "B",
+  cjk: "日" > "a"
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output text/plain
+---
+"Order " ++ payload.id ++ " shipped to " ++ payload.city

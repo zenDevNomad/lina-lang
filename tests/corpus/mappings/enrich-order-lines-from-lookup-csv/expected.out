@@ -1,0 +1,44 @@
+{
+  "orderNo": "B2B-2026-1187",
+  "lines": [
+    {
+      "sku": "VLV-BALL-22",
+      "description": "Ball valve 22mm",
+      "category": "VALVES",
+      "qty": 12,
+      "unitPrice": 14.9,
+      "lineTotal": 178.8,
+      "found": true
+    },
+    {
+      "sku": "PIPE-CU-22-3M",
+      "description": "Copper pipe 22mm, 3m",
+      "category": "PIPES",
+      "qty": 5,
+      "unitPrice": 27.35,
+      "lineTotal": 136.75,
+      "found": true
+    },
+    {
+      "sku": "SEAL-KIT-X",
+      "description": "** not in catalogue **",
+      "category": "MISC",
+      "qty": 1,
+      "unitPrice": 0,
+      "lineTotal": 0,
+      "found": false
+    },
+    {
+      "sku": "FIT-ELB-22",
+      "description": "Elbow 90deg 22mm",
+      "category": "FITTINGS",
+      "qty": 30,
+      "unitPrice": 1.333,
+      "lineTotal": 39.99,
+      "found": true
+    }
+  ],
+  "missingSkus": [
+    "SEAL-KIT-X"
+  ]
+}

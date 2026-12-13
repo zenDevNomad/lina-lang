@@ -1,0 +1,8 @@
+{
+  "countries": [
+    {"name": "Netherlands", "iso": "NL"},
+    {"name": "United Kingdom", "iso": "GB"},
+    {"name": "Switzerland", "iso": "CH"},
+    {"name": "Germany", "iso": "DE"}
+  ]
+}

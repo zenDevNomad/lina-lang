@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{
+  params: Types.functionParamTypes(typeOf((sku: String, qty: Number) -> qty)),
+  untyped: Types.functionParamTypes(typeOf((a) -> a)),
+  returns: Types.functionReturnType(typeOf((sku: String) -> 1))
+}

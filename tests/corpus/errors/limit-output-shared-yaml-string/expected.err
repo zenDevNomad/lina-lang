@@ -1,0 +1,2 @@
+LR010
+the output would exceed the string size limit of 1048576 bytes (`max_string_bytes`)

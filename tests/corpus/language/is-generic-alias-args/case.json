@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "is",
+    "types",
+    "generics",
+    "alias"
+  ],
+  "notes": "Type arguments of a generic alias are tested, array items included."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "otherwise its text, always a String, never a number; … null, under the default `nullValueOn=\"blank\"`, when that text is empty or whitespace only (`<b/>`, `<b>  </b>`)."
+}

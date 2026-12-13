@@ -1,0 +1,4 @@
+%lina 0.1
+export var strict = (s: String): String -> s
+export var loose = (x: String | Null) -> strict(x)
+export var ok = () -> "fine"

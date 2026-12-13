@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+type Refund = { refundId: String }
+type Charge = { chargeId: String, amount: Number }
+var classify = (t) -> match (t) {
+  Charge -> "charge " ++ t.chargeId,
+  Refund -> "refund " ++ t.refundId,
+  Null -> "none",
+  _ -> "unknown"
+}
+---
+payload
+  map classify($)

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+var countDown = (n, acc = []) -> if (n == 0)
+  acc
+else
+  countDown(n - 1, acc << n)
+---
+countDown(8)

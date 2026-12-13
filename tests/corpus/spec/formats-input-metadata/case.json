@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.metadata",
+  "claim": "With a `.txt` input holding `{\"a\":1}`: `\"{\\\"a\\\":1}\" as String {encoding: \"UTF-8\", mediaType: \"text/plain\"}`."
+}

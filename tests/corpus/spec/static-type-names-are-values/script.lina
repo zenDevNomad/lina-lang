@@ -1,0 +1,4 @@
+type Nums = Array<Number>
+import * from lina::core::Types
+---
+[isArrayType(Nums), isArrayType(String), nameOf(Nums)]

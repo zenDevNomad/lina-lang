@@ -1,0 +1,11 @@
+command: eval
+module: group_by_variants_eval.lina
+payload:
+  file: group_by_variants_eval.payload.json
+expect:
+  json: group_by_variants_eval.expected.json
+tags:
+- shaping
+- transforms
+covers:
+- transforms

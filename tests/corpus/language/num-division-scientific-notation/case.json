@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "number",
+    "arithmetic"
+  ],
+  "notes": "some quotients are printed in scientific notation (e.g. 120 / 1.2 gives 1.0E+2) depending on the operands' scale."
+}

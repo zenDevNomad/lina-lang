@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.metadata",
+  "claim": "Metadata does not affect type tests or equality: `([1] <~ {k: 1}) == [1]` is `true`."
+}

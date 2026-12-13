@@ -1,0 +1,16 @@
+{
+  "base": {
+    "customer": {
+      "name": "Ada",
+      "region": "eu"
+    },
+    "active": false
+  },
+  "override": {
+    "customer": {
+      "tier": "gold",
+      "region": "us"
+    },
+    "active": true
+  }
+}

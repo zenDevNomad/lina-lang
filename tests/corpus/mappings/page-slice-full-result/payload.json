@@ -1,0 +1,12 @@
+[
+  {"code": "VIE", "name": "Vienna"},
+  {"code": "BER", "name": "Berlin"},
+  {"code": "OSL", "name": "Oslo"},
+  {"code": "LIS", "name": "Lisbon"},
+  {"code": "ZRH", "name": "Zurich"},
+  {"code": "PRG", "name": "Prague"},
+  {"code": "DUB", "name": "Dublin"},
+  {"code": "MAD", "name": "Madrid"},
+  {"code": "HEL", "name": "Helsinki"},
+  {"code": "ATH", "name": "Athens"}
+]

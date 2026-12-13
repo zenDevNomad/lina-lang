@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  boxes: [{ id: 1 }, { id: 2, sealed: false }]
+    map ($ with {
+      sealed: true
+    }),
+  crate: { label: null } with {
+    label.text: "C7"
+  }
+}

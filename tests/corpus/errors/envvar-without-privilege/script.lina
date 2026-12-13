@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { envVar } from "lina::System"
+---
+{ region: envVar("SHOP_REGION") ?? "eu" }

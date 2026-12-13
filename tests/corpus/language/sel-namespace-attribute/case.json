@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selector",
+    "namespace",
+    "attribute",
+    "xml"
+  ],
+  "notes": "The reader consumes xsi:nil (it is absent from the attributes), and an unqualified attribute name matches the namespaced type attribute first."
+}

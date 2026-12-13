@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selector",
+    "timezone"
+  ],
+  "notes": "offsetSeconds of a date-time with offset."
+}

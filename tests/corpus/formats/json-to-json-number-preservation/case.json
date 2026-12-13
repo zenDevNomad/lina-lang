@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "json",
+    "numbers"
+  ],
+  "notes": "numbers read from a JSON input and written unchanged keep their text (1.10, 1e2, -0), even when the input is used once."
+}

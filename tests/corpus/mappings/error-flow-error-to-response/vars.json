@@ -1,0 +1,9 @@
+{
+  "transactionId": "TX-88123",
+  "receivedAt": "2026-10-19T14:02:11.250+02:00",
+  "error": {
+    "errorType": {"namespace": "HTTP", "identifier": "TIMEOUT"},
+    "description": "HTTP GET on resource 'http://inventory-sys:8081/stock' failed: Timeout exceeded.",
+    "failingComponent": "get-stock-flow/processors/2"
+  }
+}

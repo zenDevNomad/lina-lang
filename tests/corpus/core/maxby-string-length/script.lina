@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+[
+  "ox",
+  "giraffe",
+  "cat",
+  "panther"
+] maxBy sizeOf($)

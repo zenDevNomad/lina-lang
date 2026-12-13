@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "An input the script never uses is never parsed, so a malformed one does not fail the run"
+}

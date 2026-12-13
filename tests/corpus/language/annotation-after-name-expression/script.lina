@@ -1,0 +1,22 @@
+%lina 0.1
+output application/json
+var g = (a) -> a
+@TailRec
+var f = (n, acc = 0) -> if (n == 0)
+  acc
+else
+  f(n - 1, acc + n)
+var b = 2
+var a = b
+@TailRec
+var h = (n) -> if (n == 0)
+  0
+else
+  h(n - 1)
+---
+{
+  f: f(100000),
+  g: g(1),
+  h: h(10),
+  k @(x: 1): a
+}

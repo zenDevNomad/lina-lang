@@ -1,0 +1,10 @@
+ns s urn:s
+var o = { s#item @(id: "1"): "a", s#item: "b" }
+var v = o.s#item
+---
+[
+  v.#,
+  v.@id,
+  o.*item.#,
+  o..#
+]

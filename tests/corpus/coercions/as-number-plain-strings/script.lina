@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  int: "1234" as Number,
+  decimal: "1234.50" as Number,
+  negative: "-0.5" as Number,
+  plus: "+5" as Number,
+  leadingDot: ".5" as Number,
+  trailingDot: "5." as Number,
+  zeros: "007" as Number
+}

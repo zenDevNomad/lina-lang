@@ -1,0 +1,4 @@
+{
+  "tags": ["output", "properties", "csv", "error"],
+  "notes": "A word that is no name=value pair is an error; it was dropped, and the header written."
+}

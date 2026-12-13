@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.propagate",
+  "claim": "while index and field selectors stay null-safe (`(payload.missing)[0]` is `null`"
+}

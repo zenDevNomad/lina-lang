@@ -1,0 +1,14 @@
+{
+  "month": "2026-09",
+  "team": "Service Desk Rotterdam",
+  "slaHours": 8,
+  "tickets": [
+    {"id": 1, "category": "access", "resolvedHours": 1.5},
+    {"id": 2, "category": "hardware", "resolvedHours": 26},
+    {"id": 3, "category": "access", "resolvedHours": 0.75},
+    {"id": 4, "category": "network", "resolvedHours": null},
+    {"id": 5, "category": "access", "resolvedHours": 6},
+    {"id": 6, "category": "hardware", "resolvedHours": 9.5},
+    {"id": 7, "category": "software", "resolvedHours": 3.25}
+  ]
+}

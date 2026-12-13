@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  s: typeOf("x"),
+  n: typeOf(3),
+  arr: typeOf([1]),
+  nul: typeOf(null)
+}

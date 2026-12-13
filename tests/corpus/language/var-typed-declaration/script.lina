@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var limit: Number = 50
+var label: String = "cap"
+---
+{ (label): limit }

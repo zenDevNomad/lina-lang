@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.urlencoded.reader",
+  "claim": "`a=1&b=x+y%20z&a=2&flag&&e=` reads as `{\"a\":\"1\",\"b\":\"x y z\",\"a\":\"2\",\"flag\":null,\"e\":\"\"}`: the empty piece between `&&` is skipped."
+}

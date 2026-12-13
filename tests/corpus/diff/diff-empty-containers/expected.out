@@ -1,0 +1,30 @@
+{
+  "objs": {
+    "matches": true,
+    "diffs": []
+  },
+  "arrs": {
+    "matches": true,
+    "diffs": []
+  },
+  "objVsEmpty": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "an object of 0 entries",
+        "actual": "an object of 1 entry",
+        "path": "(root)"
+      }
+    ]
+  },
+  "emptyVsArr": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "an array of 1 item",
+        "actual": "an array of 0 items",
+        "path": "(root)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "A declaration annotated `@AnnotationTarget(targets = [\"Parameter\", …])` may annotate only those targets (`Function`, `Variable`, `Parameter`, `Annotation`); elsewhere it is `LC002` \"`@Unit` can only be used on `Parameter`\"."
+}

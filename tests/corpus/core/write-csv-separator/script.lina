@@ -1,0 +1,4 @@
+%lina 0.1
+output text/plain
+---
+write([{ city: "Bergen", temp: 7.5 }, { city: "Tromsø", temp: -2 }], "application/csv", { separator: ";" })

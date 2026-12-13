@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  t: Number,
+  list: [String, Object, Array],
+  same: read(write({ t: Date }, "application/lina"), "application/lina") == { t: Date }
+}

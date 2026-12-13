@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "format",
+    "as-string",
+    "week",
+    "locale"
+  ],
+  "notes": "Week-based year and week number follow the locale's week rules (Sunday start in en-US, ISO rules in de-DE)."
+}

@@ -1,0 +1,42 @@
+{
+  "rateDate": "2026-10-16",
+  "base": "EUR",
+  "lines": [
+    {
+      "id": "T-1",
+      "original": "1250 USD",
+      "rate": 1.0842,
+      "eur": 1152.92,
+      "display": "1,152.92 EUR"
+    },
+    {
+      "id": "T-2",
+      "original": "980.35 CHF",
+      "rate": 0.9378,
+      "eur": 1045.37,
+      "display": "1,045.37 EUR"
+    },
+    {
+      "id": "T-3",
+      "original": "15000 JPY",
+      "rate": 162.31,
+      "eur": 92.42,
+      "display": "92.42 EUR"
+    },
+    {
+      "id": "T-4",
+      "original": "42.5 EUR",
+      "rate": 1,
+      "eur": 42.5,
+      "display": "42.50 EUR"
+    },
+    {
+      "id": "T-5",
+      "original": "333.33 GBP",
+      "rate": 0.8551,
+      "eur": 389.81,
+      "display": "389.81 EUR"
+    }
+  ],
+  "totalEur": "2,723.02"
+}

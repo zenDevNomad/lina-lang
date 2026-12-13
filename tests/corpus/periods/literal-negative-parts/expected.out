@@ -1,0 +1,6 @@
+{
+  negYear: |P-1Y|,
+  negDays: |P-10D|,
+  negHours: |PT-6H|,
+  mixedSign: |P1Y-2M|
+}

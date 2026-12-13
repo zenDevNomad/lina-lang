@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.writer",
+  "claim": "Other roots are errors (\"cannot write a Number as CSV: expected an Array of Objects or an Object\")."
+}

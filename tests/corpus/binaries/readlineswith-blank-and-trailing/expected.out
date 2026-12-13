@@ -1,0 +1,16 @@
+{
+  "trailing": [
+    "p1",
+    "p2"
+  ],
+  "blanks": [
+    "p1",
+    "",
+    "",
+    "p2"
+  ],
+  "empty": [],
+  "onlyNewline": [
+    ""
+  ]
+}

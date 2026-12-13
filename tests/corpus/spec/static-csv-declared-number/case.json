@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.lina",
+  "claim": "an input in a format that has only text, such as CSV or XML, is read as the declared type before the script runs … so a CSV column declared `qty: Number` holds Numbers."
+}

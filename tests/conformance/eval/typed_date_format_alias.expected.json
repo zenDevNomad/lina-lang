@@ -1,0 +1,14 @@
+[
+  {
+    "booked": "24.12.2024",
+    "month": 12,
+    "format": "dd.MM.yyyy",
+    "doubled": 2501
+  },
+  {
+    "booked": "01.01.2025",
+    "month": 1,
+    "format": "dd.MM.yyyy",
+    "doubled": 6
+  }
+]

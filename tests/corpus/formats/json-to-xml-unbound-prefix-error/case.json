@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "xml",
+    "errors"
+  ],
+  "notes": "A key with a prefix but no namespace needs the prefix bound; otherwise the output would not be namespace-correct."
+}

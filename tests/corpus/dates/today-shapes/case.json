@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "today",
+    "tomorrow",
+    "yesterday"
+  ],
+  "notes": "Only types and relative distances are checked, never the actual date; Date minus Date yields a period of days (P2D)."
+}

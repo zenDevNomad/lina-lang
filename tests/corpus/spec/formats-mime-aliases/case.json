@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.mime",
+  "claim": "The format name is case-insensitive and ends at the first `;`. … The canonical type or an alias selects its format. … Any `multipart/*` type selects multipart."
+}

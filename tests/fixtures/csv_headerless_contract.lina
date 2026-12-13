@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+input payload: Array<Array<Any>> format text/csv,delimiter=";",header=false
+---
+payload map ((row) -> {
+  id: row[0],
+  name: row[1],
+  active: row[2]
+})

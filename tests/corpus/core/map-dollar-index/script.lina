@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+["north", "south", "east"]
+  map { pos: $$, depot: $ }

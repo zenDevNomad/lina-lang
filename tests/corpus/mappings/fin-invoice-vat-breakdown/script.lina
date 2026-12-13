@@ -1,0 +1,30 @@
+%lina 0.1
+output application/json
+var r2 = (n: Number) -> round(n * 100) / 100
+var lines = payload.lines
+  map ((l) -> l ++ { net: r2(l.qty * l.unitNet * (1 - (l.discountPct ?? 0) / 100)) })
+var byRate = lines
+  groupBy $.vatRate as String
+var breakdown = byRate pluck ((ls, rate) -> do {
+  var net = sum(ls.net)
+  ---
+  {
+    rate: rate as Number,
+    net: r2(net),
+    vat: r2(net * rate as Number / 100),
+    lines: sizeOf(ls)
+  }
+})
+  orderBy -$.rate
+---
+{
+  invoice: payload.number,
+  lines: lines
+    map { pos: $.pos, net: $.net },
+  vat: breakdown,
+  totals: {
+    net: r2(sum(breakdown.net)),
+    vat: r2(sum(breakdown.vat)),
+    gross: r2(sum(breakdown.net) + sum(breakdown.vat))
+  }
+}

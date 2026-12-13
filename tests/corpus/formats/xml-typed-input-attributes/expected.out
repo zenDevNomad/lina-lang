@@ -1,0 +1,11 @@
+{
+  "next": 42,
+  "rush": true,
+  "vip": false,
+  "qty": 7,
+  "skus": [
+    "0012",
+    "0013"
+  ],
+  "weight": null
+}

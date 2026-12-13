@@ -1,0 +1,10 @@
+command: eval
+module: regression_format_date_pattern.lina
+expect:
+  error_contains: "`formatDate` pattern `yyyy-bb` is invalid: `b` is not a date pattern letter"
+tags:
+- formatting
+- regression
+- temporal
+covers:
+- temporal

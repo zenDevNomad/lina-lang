@@ -1,0 +1,8 @@
+{
+  "intOne": true,
+  "decOne": true,
+  "half": true,
+  "quotient": true,
+  "sci": true,
+  "decimalQuotient": true
+}

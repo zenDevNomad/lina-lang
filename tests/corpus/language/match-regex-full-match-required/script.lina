@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+["xxINV-1yy", "INV-1"]
+  map (match ($) {
+    matches /INV-\d/ -> "hit",
+    _ -> "miss"
+  })

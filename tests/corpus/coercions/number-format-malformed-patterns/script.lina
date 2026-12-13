@@ -1,0 +1,29 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+var t = (f) -> Runtime.try(f) then ((if ($.success)
+  $.result
+else
+  $.error.message))
+---
+[
+  t(() -> 1 as String { format: "EEE, d MMM yyyy" }),
+  t(() -> 1 as String { format: "a,b" }),
+  t(() -> 1 as String { format: "#.#.#" }),
+  t(() -> 1 as String { format: "0," }),
+  t(() -> 1 as String { format: "#,##0.0,0" }),
+  t(() -> 1 as String { format: "'x'#" }),
+  t(() -> 1 as String { format: "x,#" }),
+  t(() -> 1 as String { format: "#;" }),
+  t(() -> 1 as String { format: "##0.0E0E" }),
+  t(() -> 1 as String { format: "0.0%%" }),
+  t(() -> 1 as String { format: "0#" }),
+  t(() -> 1 as String { format: "#0.#0" }),
+  t(() -> 1 as String { format: ".," }),
+  t(() -> 1 as String { format: "EEE" }),
+  t(() -> 1 as String { format: ", d" }),
+  t(() -> 1 as String { format: ";#" }),
+  t(() -> 1 as String { format: "E0" }),
+  t(() -> 1 as String { format: "0E" }),
+  t(() -> 1 as String { format: "'x" })
+]

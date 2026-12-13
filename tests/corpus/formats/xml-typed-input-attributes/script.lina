@@ -1,0 +1,20 @@
+%lina 0.1
+output application/json
+input payload: {
+  order @(id: Number, rush: Boolean): {
+    customer: { "@vip": Boolean, "#text": String },
+    line*: { "@sku": String, qty: Number },
+    weight: Number | Null
+  }
+} format application/xml
+---
+{
+  next: payload.order.@id + 1,
+  rush: payload.order.@rush,
+  vip: payload.order.customer.@vip,
+  qty: sum(payload.order.*line
+    map ((line) -> line.qty)),
+  skus: payload.order.*line
+    map ((line) -> line.@sku),
+  weight: payload.order.weight
+}

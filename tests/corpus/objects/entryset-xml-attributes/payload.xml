@@ -1,0 +1,5 @@
+<patient mrn="12345">
+  <name given="Lea" family="Kraus"/>
+  <allergy severity="high">Penicillin</allergy>
+  <allergy>Latex</allergy>
+</patient>

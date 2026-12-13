@@ -1,0 +1,4 @@
+@Since(ver = "1")
+var f = 1
+---
+f

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "errors.families",
+  "claim": "Compilation reports the first error of each file, and MAY report several warnings."
+}

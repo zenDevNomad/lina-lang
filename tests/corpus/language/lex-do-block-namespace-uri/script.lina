@@ -1,0 +1,5 @@
+do {
+  ns h http://example.com/h
+  ---
+  { h#a: 1 }.h#a
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+ns atom http://www.w3.org/2005/Atom
+---
+{ q: payload.atom#feed.atom#title, u: payload.feed.title }

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.encodings",
+  "claim": "in CSV, plain text, URL-encoded forms and flat files it MUST be an error (\"cannot write the character `€` (U+20AC) in ISO-8859-1\")"
+}

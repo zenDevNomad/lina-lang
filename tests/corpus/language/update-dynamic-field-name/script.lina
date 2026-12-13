@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+var field = "price"
+---
+{ price: 10, qty: 2 } update {
+  p at ["$field"] -> p + 1
+}

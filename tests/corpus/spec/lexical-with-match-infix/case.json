@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.keywords",
+  "claim": "The keywords `with` and `match` also name functions: after an operand and before anything but `{`, they call the function of that name infix (`text replace /a/ with \"b\"`, `\"abc\" match /b/`)."
+}

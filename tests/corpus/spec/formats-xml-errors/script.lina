@@ -1,0 +1,9 @@
+import try from lina::Runtime
+---
+[
+  "<a>",
+  "",
+  "<a/><b/>",
+  "<a x=\"1\" x=\"2\"/>"
+]
+  map try(() -> read($, "xml")).success

@@ -1,0 +1,40 @@
+%lina 0.1
+output application/json
+import { entrySet } from "lina::core::Objects"
+var technical = [
+  "voltage",
+  "wattage",
+  "weightKg",
+  "ipRating"
+]
+var units = {
+  voltage: "V",
+  wattage: "W",
+  weightKg: "kg"
+}
+var isTechnical = (k) -> technical contains k as String
+var withUnit = (v, k) -> if (units[(k as String)] != null)
+  "$v $((units[((k as String))]))"
+else
+  v as String
+---
+payload
+  map ((p) -> {
+    productId: p.id,
+    marketing: p
+      filterObject ((v, k) -> !(isTechnical(k) && k as String != "id")),
+    specsWithUnits: p
+      filterObject ((v, k) -> isTechnical(k))
+      mapObject ((v, k) -> { (k): withUnit(v, k) }),
+    missingSpecs: technical
+      filter ((t) -> p[(t)] == null),
+    specs: ((p
+      filterObject ((v, k) -> technical contains k as String))) pluck ((v, k) -> {
+      name: k as String,
+      value: v as String,
+      dataType: typeOf(v) as String
+    }),
+    specLine: ((entrySet(p)
+      filter (technical contains $.key as String)
+      map "$(($.key))=$(($.value))")) joinBy "; "
+  })

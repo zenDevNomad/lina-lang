@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "isHandledBy", "fromString", "edge"
+  ],
+  "notes": "media type names are case-insensitive"
+}

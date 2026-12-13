@@ -1,0 +1,2 @@
+LR002
+cannot convert Binary `"/w==" as Binary {base: "64"}` to String: the bytes are not valid UTF-8: byte 0 starts a bad sequence

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+input payload: Array<{ id: Number, active: Boolean, name: String }>
+---
+every(payload, (item) -> item.id < 4)

@@ -1,0 +1,8 @@
+[
+  {"code": "OU-100", "name": "Management Board", "parent": null, "manager": "E-0001", "headcount": 3},
+  {"code": "OU-210", "name": "Finance", "parent": "OU-100", "manager": "E-0040", "headcount": 6},
+  {"code": "OU-211", "name": "Accounts Payable", "parent": "OU-210", "headcount": 4},
+  {"code": "OU-212", "name": "Controlling", "parent": "OU-210", "manager": "E-0077", "headcount": 3},
+  {"code": "OU-300", "name": "Operations", "parent": "OU-100", "manager": "E-0012", "headcount": 18},
+  {"code": "OU-310", "name": "Warehouse Enns", "parent": "OU-300", "headcount": 41}
+]

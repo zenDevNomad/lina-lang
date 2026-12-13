@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  boolean: Coercions.toString(false),
+  key: Coercions.toString("carrier" as Key),
+  uri: Coercions.toString("https://track.example/p?id=9" as Uri),
+  regex: Coercions.toString(/ab+/),
+  period: Coercions.toString(|PT2H|),
+  zone: Coercions.toString(|Z|),
+  namedZone: Coercions.toString("Asia/Tokyo" as TimeZone)
+}

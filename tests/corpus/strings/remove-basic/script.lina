@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  dashes: Strings.remove("DE-89-3704-0044", "-"),
+  word: Strings.remove("express express delivery", "express "),
+  notFound: Strings.remove("parcel", "z"),
+  all: Strings.remove("aaaa", "aa"),
+  caseSensitive: Strings.remove("Tax tax TAX", "tax")
+}

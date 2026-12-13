@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Core from "lina::Core"
+var upper = (s) -> "mine " ++ s
+---
+{ local: upper("abc"), core: Core.upper("abc") }

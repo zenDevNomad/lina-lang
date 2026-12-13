@@ -1,0 +1,6 @@
+{
+  dmy: |2024-03-05| as Date {format: "dd/MM/yyyy"},
+  iso: |2024-03-05|,
+  dt: |2024-03-05T08:15:00+01:00|,
+  lt: |08:15:00| as LocalTime {format: "HH:mm"}
+}

@@ -1,0 +1,18 @@
+%lina 0.1
+output application/json
+---
+{
+  reversed: [
+    10,
+    20,
+    30,
+    40
+  ][-1 to 0],
+  partial: [
+    10,
+    20,
+    30,
+    40
+  ][2 to 0],
+  strRev: "kayak-boat"[-1 to 0]
+}

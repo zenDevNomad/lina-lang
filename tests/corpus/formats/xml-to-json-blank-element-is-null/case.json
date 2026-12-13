@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "xml",
+    "json",
+    "whitespace",
+    "null"
+  ],
+  "notes": "elements with only whitespace text read as null, while text with content keeps its whitespace."
+}

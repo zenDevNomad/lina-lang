@@ -1,0 +1,217 @@
+{
+  "module": "lina::Prelude",
+  "function": "urlDecode",
+  "cases": [
+    {
+      "id": "typical",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(\"blue%20mug%26cup\")\n",
+      "out": "\"blue mug&cup\""
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take null"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(\"A1\")\n",
+      "out": "\"A1\""
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(\"\")\n",
+      "out": "\"\""
+    },
+    {
+      "id": "a0-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(42)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `42`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Number `42`"
+      }
+    },
+    {
+      "id": "a0-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Number `2.5`"
+      }
+    },
+    {
+      "id": "a0-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(-3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Number `-3`"
+      }
+    },
+    {
+      "id": "a0-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "a0-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode([\"A1\", \"B2\", \"A1\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode({sku: \"A1\", qty: 2})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(|2024-03-15T09:30:00+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take DateTime `|2024-03-15T09:30:00+01:00|`"
+      }
+    },
+    {
+      "id": "a0-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(|2024-03-15T23:59:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take LocalDateTime `|2024-03-15T23:59:30|`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode(|09:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a0-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\nurlDecode((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`decodeURIComponent` cannot take Function `(x:Any) -> …`"
+      }
+    }
+  ]
+}

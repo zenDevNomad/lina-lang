@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.recursion",
+  "claim": "except a function's call to itself in tail position (the result of the body, also through `if`, `match` and `do`), which reuses the current level"
+}

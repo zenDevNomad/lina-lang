@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "decimal text, with optional sign and exponent: `\"12\"`, `\"+5\"`, `\".5\"`, `\"5.\"` (is `5`), `\"007\"`, `\"1e3\"` (prints `1E+3`)."
+}

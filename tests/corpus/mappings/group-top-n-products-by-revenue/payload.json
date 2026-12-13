@@ -1,0 +1,11 @@
+{
+  "store": "Marktplatz Kassel",
+  "lines": [
+    {"productCode": "ESP-500", "productName": "Espresso blend 500g", "qty": 14, "unitPrice": 11.9},
+    {"productCode": "DRP-1", "productName": "Pour-over dripper", "qty": 3, "unitPrice": 24.0},
+    {"productCode": "ESP-500", "productName": "Espresso blend 500g", "qty": 6, "unitPrice": 11.9},
+    {"productCode": "GRD-C2", "productName": "Burr grinder C2", "qty": 2, "unitPrice": 139.0},
+    {"productCode": "FLT-100", "productName": "Paper filters x100", "qty": 40, "unitPrice": 3.5},
+    {"productCode": "CUP-CER", "productName": "Ceramic cup", "qty": 9, "unitPrice": 8.0}
+  ]
+}

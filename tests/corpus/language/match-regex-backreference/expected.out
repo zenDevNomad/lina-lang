@@ -1,0 +1,11 @@
+[
+  {
+    "repeated": "ab"
+  },
+  {
+    "plain": "abcd"
+  },
+  {
+    "repeated": "xy"
+  }
+]

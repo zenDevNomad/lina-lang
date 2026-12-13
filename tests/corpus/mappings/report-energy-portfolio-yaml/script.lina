@@ -1,0 +1,27 @@
+%lina 0.1
+output application/yaml
+var fmt = (n: Number) -> n as String { format: "#,##0.0" }
+---
+{
+  report: "Monthly generation " ++ payload.month,
+  plants: payload.plants
+    map ((p) -> do {
+      var mwh = sum(p.daily)
+      ---
+      {
+        name: p.name,
+        technology: p.tech,
+        generationMWh: fmt(mwh),
+        capacityFactor: (mwh / (p.capacityMW * 24 * sizeOf(p.daily))) as String { format: "0.0%" },
+        bestDay: max(p.daily),
+        worstDay: min(p.daily),
+        avgDay: fmt(avg(p.daily))
+      }
+    }),
+  byTechnology: payload.plants
+    groupBy $.tech
+    mapObject ((ps, tech) -> {
+      (tech): fmt(sum(ps
+        flatMap $.daily))
+    })
+}

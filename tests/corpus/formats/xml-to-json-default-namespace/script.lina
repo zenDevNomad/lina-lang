@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+ns m urn:telco:meter
+---
+{ withNs: payload.m#reading.m#value, plain: payload.reading.value }

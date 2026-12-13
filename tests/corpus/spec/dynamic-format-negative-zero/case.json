@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.ops",
+  "claim": "A negative value that the pattern rounds to zero prints no sign, as `-0` and `formatNumber` print none: `(-0.001) as String {format: \"0.00\"}` is `\"0.00\"`, and so is the negative subpattern of `\"0.00;(0.00)\"`."
+}

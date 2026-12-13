@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ none: { a: { b: 1 } }..zzz, scalarsOnly: [1, 2]..x }

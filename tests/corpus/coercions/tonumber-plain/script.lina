@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  int: Coercions.toNumber("42"),
+  decimal: Coercions.toNumber("12.50"),
+  negative: Coercions.toNumber("-0.75"),
+  sci: Coercions.toNumber("6.02E23"),
+  plus: Coercions.toNumber("+3")
+}

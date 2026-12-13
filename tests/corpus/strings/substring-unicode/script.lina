@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  accents: Strings.substring("Ålesund–Bergen", 0, 7),
+  emoji: Strings.substring("🛫✈️🛬", 0, 2),
+  cjk: Strings.substring("東京羽田空港", 2, 4)
+}

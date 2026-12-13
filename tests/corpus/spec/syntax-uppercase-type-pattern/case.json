@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "An identifier that starts with an upper-case letter begins a type pattern (`String`, `Number | String`, or a declared type such as `Item`); any other identifier binds. An unknown type name is `LC003`."
+}

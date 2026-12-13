@@ -1,0 +1,8 @@
+[
+  "TypeMismatch",
+  "InvalidNumber",
+  "DivisionByZero",
+  "UnresolvedReference",
+  "MissingValue",
+  "UserFailure"
+]

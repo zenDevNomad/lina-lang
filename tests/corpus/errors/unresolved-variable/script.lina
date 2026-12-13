@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var taxRate = 0.2
+---
+payload.net * taxrate

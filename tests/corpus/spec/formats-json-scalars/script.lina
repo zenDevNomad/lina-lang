@@ -1,0 +1,15 @@
+output application/json indent=false
+---
+[
+  |2024-01-01|,
+  |PT1H|,
+  /a+/,
+  keysOf({ k: 1 })[0],
+  Number,
+  1 to 2,
+  "hi" as Binary,
+  "hi" as Binary <~ { base: "16" },
+  [],
+  {},
+  |2024-03-05| as Date { format: "dd.MM.yyyy" }
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.lina.reader",
+  "claim": "The input MUST be UTF-8 without a BOM."
+}

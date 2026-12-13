@@ -1,0 +1,124 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/lina-value",
+  "crates/lina-formats",
+  "crates/lina-tree",
+  "crates/lina-runtime",
+  "crates/lina-schema",
+  "crates/lina-lower",
+  "crates/lina",
+  "crates/lina-capi",
+  "crates/lina-cli",
+  "crates/lina-lsp",
+  "crates/lina-diagnostics",
+  "crates/lina-syntax",
+  "crates/lina-lexer",
+  "crates/lina-parser",
+  "crates/lina-formatter",
+  "crates/lina-ast",
+  "crates/lina-wasm",
+  "crates/lina-packages",
+  "xtask",
+]
+# Language bindings with their own toolchains (maturin, napi-rs) are
+# separate workspaces; `cargo run -p xtask -- ci` checks them too and
+# fails when their tools are missing.
+exclude = ["bindings/python", "bindings/node", "tree-sitter-lina"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+version = "0.1.0-rc1"
+authors = ["Lina Contributors"]
+repository = "https://github.com/zenDevNomad/lina-lang"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1"
+base64 = "0.22"
+bigdecimal = "0.4"
+cap-std = "4"
+clap = { version = "4.5", features = ["derive"] }
+digest = "0.10"
+encoding_rs = "0.8"
+flate2 = "1.1"
+granit-parser = "2"
+hmac = "0.12"
+md-5 = "0.10"
+md2 = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+sha3 = "0.10"
+jiff = "0.2"
+libc = "0.2"
+libm = "0.2"
+memchr = "2"
+num-bigint = "0.4"
+num-traits = "0.2"
+rowan = "0.16"
+roxmltree = "0.20"
+simdutf8 = "0.1"
+proptest = "1.6"
+regex = "1"
+regex-automata = { version = "0.4", default-features = false, features = ["std", "syntax", "hybrid", "unicode"] }
+triomphe = { version = "0.1", default-features = false, features = ["std"] }
+fancy-regex = "0.21"
+foldhash = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+stacker = "0.1"
+strsim = "0.11"
+serde-saphyr = { version = "2", default-features = false, features = ["deserialize", "serialize"] }
+tempfile = "3.27"
+thiserror = "2"
+tokio = { version = "1.50", features = ["io-std", "macros", "rt-multi-thread"] }
+tower-lsp = "0.20"
+tower-service = "0.3"
+zip = { version = "9.0.5", default-features = false, features = ["deflate-flate2"] }
+
+# simdutf8 checks large inputs as UTF-8 between two checks of a run's
+# deadline; unoptimised, its SIMD code is many times slower than in a
+# release build, so debug builds optimise it too.
+[profile.dev.package.simdutf8]
+opt-level = 3
+
+# Release binaries (`cargo build --profile dist`), built by
+# .github/workflows/release.yml. The workflow also passes
+# `--remap-path-prefix` in RUSTFLAGS so that binaries do not embed the build
+# machine's paths (Cargo's `trim-paths` is not stable yet). Unwinding stays
+# on: the C ABI turns panics into errors with `catch_unwind`.
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+# The release targets: the single source of truth for
+# .github/workflows/release.yml (the build matrix) and about.toml (the
+# licence bundle), checked by `cargo run -p xtask -- dist-prep`. The keys
+# follow cargo-dist's schema, but the release workflow is hand-written
+# (signing, notarization, the container and the tap need more than dist's
+# generated workflow offers), so `allow-dirty = ["ci"]` keeps `dist init`
+# from overwriting it. See docs/releasing.md.
+[workspace.metadata.dist]
+targets = [
+  "x86_64-unknown-linux-gnu",
+  "x86_64-unknown-linux-musl",
+  "aarch64-unknown-linux-gnu",
+  "aarch64-unknown-linux-musl",
+  "x86_64-apple-darwin",
+  "aarch64-apple-darwin",
+  "x86_64-pc-windows-msvc",
+  "aarch64-pc-windows-msvc",
+]
+allow-dirty = ["ci"]
+
+# Both WebAssembly engines. Smaller functions reduce the playground download
+# and leave more space for recursive calls on the browser's fixed stack.
+# Optimising for size keeps functions small enough for the JVM to JIT-compile
+# the bytecode Chicory generates from them; at opt-level 3 runs are slower.
+[profile.wasm]
+inherits = "release"
+opt-level = "s"

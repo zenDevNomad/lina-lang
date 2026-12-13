@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "format",
+    "locale",
+    "edge",
+    "error"
+  ],
+  "notes": "A tag with an underscore is not a language tag: it fails instead of formatting with other data, and the message names the tag to write."
+}

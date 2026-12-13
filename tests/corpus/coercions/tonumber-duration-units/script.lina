@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  noUnit: Coercions.toNumber(|PT1H30M|),
+  hours: Coercions.toNumber(|PT1H30M|, "hours"),
+  minutes: Coercions.toNumber(|PT1H30M|, "minutes"),
+  seconds: Coercions.toNumber(|PT1H30M|, "seconds"),
+  millis: Coercions.toNumber(|PT1H30M|, "milliseconds"),
+  nanos: Coercions.toNumber(|PT1H|, "nanos"),
+  halfSecond: Coercions.toNumber(|PT0.5S|),
+  halfSecondMillis: Coercions.toNumber(|PT0.5S|, "milliseconds")
+}

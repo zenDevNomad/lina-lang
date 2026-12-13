@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "period",
+    "coercion",
+    "edge"
+  ],
+  "notes": "Unlike the literal syntax, string coercion accepts the week designator."
+}

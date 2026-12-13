@@ -1,0 +1,33 @@
+%lina 0.1
+output application/xml
+ns pr http://pim.saltmarsh-retail.example/pricechange/1
+var pct = (old, new) -> round((new - old) / old * 1000) / 10
+var approvalThreshold = 15
+var changed = payload.prices
+  filter $.newPrice != $.oldPrice
+var increases = changed
+  filter $.newPrice > $.oldPrice
+var decreases = changed
+  filter $.newPrice < $.oldPrice
+---
+{
+  pr#PriceChangeBatch @(effective: payload.effective, store: payload.store): {
+    (changed
+      map ((p) -> {
+        pr#Change @(sku: p.sku, direction: if (p.newPrice > p.oldPrice)
+          "UP"
+        else
+          "DOWN"): {
+          pr#Old: p.oldPrice as String { format: "0.00" },
+          pr#New: p.newPrice as String { format: "0.00" },
+          pr#DeltaPct: pct(p.oldPrice, p.newPrice),
+          (pr#ApprovalRequired: true) if abs(pct(p.oldPrice, p.newPrice)) >= approvalThreshold
+        }
+      })),
+    pr#Summary @(up: sizeOf(increases), down: sizeOf(decreases)): {
+      pr#Unchanged: sizeOf(payload.prices) - sizeOf(changed),
+      pr#NetChange: sum(changed
+        map $.newPrice - $.oldPrice) as String { format: "0.00" }
+    }
+  }
+}

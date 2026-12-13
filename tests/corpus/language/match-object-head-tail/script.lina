@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+---
+match ({
+  sku: "A1",
+  qty: 3,
+  price: 9.5
+}) {
+  { (k): v, ...rest } -> {
+    firstKey: k,
+    firstValue: v,
+    rest: rest
+  },
+  it if it ~= {} -> "empty"
+}

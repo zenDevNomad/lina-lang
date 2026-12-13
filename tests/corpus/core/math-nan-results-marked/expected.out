@@ -1,0 +1,7 @@
+[
+  null as Null {NaN: true, inf: "negative"},
+  null as Null {NaN: true},
+  null as Null {NaN: true, inf: "negative"},
+  null as Null {NaN: true},
+  null as Null {NaN: true}
+]

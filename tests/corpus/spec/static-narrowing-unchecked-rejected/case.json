@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.narrowing",
+  "claim": "is accepted, while `f(max([1, 2]))` is rejected"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "import",
+    "fun"
+  ],
+  "notes": "a locally declared function with the same name as an imported one."
+}

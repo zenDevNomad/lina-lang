@@ -1,0 +1,4 @@
+%lina 0.1
+var missing = null
+---
+{ "key_$missing": 1 }

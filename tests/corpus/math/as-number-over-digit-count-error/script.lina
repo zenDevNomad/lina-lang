@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { repeat } from "lina::core::Strings"
+---
+repeat("9", 100001) as Number

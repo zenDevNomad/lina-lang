@@ -1,0 +1,8 @@
+{
+  "p": "P1Y2M3D",
+  "d": "PT1H30M",
+  "dt": "PT36H",
+  "neg": "PT-45M",
+  "zero": "PT0S",
+  "frac": "PT1.5S"
+}

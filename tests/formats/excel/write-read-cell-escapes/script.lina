@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read(write([{ t: "x\u0001y" }, { t: "_x0041_" }], "application/xlsx"), "application/xlsx")

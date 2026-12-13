@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("host=db01\nport=5432\n# comment\nuser = ops", "text/x-java-properties")

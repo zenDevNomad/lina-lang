@@ -1,0 +1,18 @@
+import order from "./modules/Order.lina"
+---
+{
+  param: [{ total: 10 }, { total: 20 }]
+    map ((order) -> order.total),
+  block: do {
+    var order = { total: 5 }
+    ---
+    order.total
+  },
+  pattern: match ({ total: 6 }) {
+    order -> order.total
+  },
+  update: { a: { total: 7 } } update {
+    order at .a -> order.total
+  },
+  module: order.total
+}

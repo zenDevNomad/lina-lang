@@ -1,0 +1,3 @@
+type T = { a*: Number, b?: String }
+---
+[{ a: 1, a: 2 } is T, {} is T, { a: 1, b: 2 } is T]

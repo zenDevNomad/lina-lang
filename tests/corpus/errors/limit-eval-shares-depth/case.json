@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "eval",
+    "depth"
+  ],
+  "notes": "a script that `eval` starts counts its calls on from the depth of the `eval` call",
+  "flags": [
+    "--max-depth=50"
+  ]
+}

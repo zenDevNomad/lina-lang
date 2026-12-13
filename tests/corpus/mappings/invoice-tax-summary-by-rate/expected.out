@@ -1,0 +1,29 @@
+{
+  "invoice": "FV-24/0517",
+  "taxBreakdown": [
+    {
+      "code": "S",
+      "description": "Standard rate",
+      "rate": 21,
+      "taxableBase": "421.19",
+      "taxAmount": 88.45,
+      "lineCount": 3
+    },
+    {
+      "code": "R",
+      "description": "Reduced rate",
+      "rate": 9,
+      "taxableBase": "24.80",
+      "taxAmount": 2.23,
+      "lineCount": 2
+    },
+    {
+      "code": "Z",
+      "description": "Zero rated export",
+      "rate": 0,
+      "taxableBase": "25.00",
+      "taxAmount": 0,
+      "lineCount": 1
+    }
+  ]
+}

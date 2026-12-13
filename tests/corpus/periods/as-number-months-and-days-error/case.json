@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "period",
+    "coercion",
+    "error"
+  ],
+  "notes": "A period with both months and days has no single number without a unit."
+}

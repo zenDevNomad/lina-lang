@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Amount = Number
+type Code = String
+---
+{ amt: "19.90" as Amount, code: 404 as Code }

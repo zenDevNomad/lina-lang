@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<warehouse>
+  <zone name="A">
+    <bin>A-01</bin>
+    <bin>A-02</bin>
+  </zone>
+  <zone name="B">
+    <bin>B-07</bin>
+  </zone>
+</warehouse>

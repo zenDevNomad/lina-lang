@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "onNull",
+    "error",
+    "implicit-lambda"
+  ],
+  "notes": "The fallback of onNull is a function without parameters, so a constant after infix onNull is a compile error, as after map."
+}

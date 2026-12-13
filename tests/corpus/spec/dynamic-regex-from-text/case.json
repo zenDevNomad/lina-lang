@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.other",
+  "claim": "`\"re\" as Regex` builds one at run time; a pattern that does not compile fails there, and is `LC006` as a literal."
+}

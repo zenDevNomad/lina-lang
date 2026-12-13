@@ -1,0 +1,20 @@
+do {
+  ns ns0 urn:d
+  ---
+  {
+    ns0#r @(id: "7"): do {
+      ns p urn:p
+      ---
+      {
+        p#a @(p#k: "v"): "1.50",
+        ns0#b: null,
+        ns0#c: {
+          "__text": "text ",
+          ns0#i: "in",
+          "__text": " tail"
+        },
+        ns0#d: "<x>" as String {cdata: true}
+      }
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

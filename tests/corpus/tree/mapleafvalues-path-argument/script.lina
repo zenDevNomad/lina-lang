@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.mapLeafValues({ a: [1, { b: 2 }], c: "x" }, (v, p) -> {
+  v: v,
+  depth: sizeOf(p),
+  kinds: p.kind
+})

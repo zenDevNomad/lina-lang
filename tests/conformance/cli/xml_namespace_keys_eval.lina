@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+ns h http://example.com/html
+---
+{ h#root: { h#tag: 6, plain: 7 } }

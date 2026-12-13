@@ -1,0 +1,10 @@
+{
+  "type": "application/json",
+  "encoding": "UTF-8",
+  "raw": "e3g=",
+  "keys": [
+    "raw",
+    "encoding",
+    "mediaType"
+  ]
+}

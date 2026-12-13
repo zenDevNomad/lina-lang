@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "type",
+    "generics"
+  ],
+  "notes": "is checks the item type of Array<Number>, so a mixed array does not pass."
+}

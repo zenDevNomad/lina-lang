@@ -1,0 +1,7 @@
+{
+  r: /a+b/,
+  r2: /a\/b/,
+  g: 1 to 3,
+  g2: 3 to 1,
+  t: String
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

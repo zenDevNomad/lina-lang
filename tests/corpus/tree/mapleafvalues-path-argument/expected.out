@@ -1,0 +1,30 @@
+{
+  "a": [
+    {
+      "v": 1,
+      "depth": 2,
+      "kinds": [
+        "Object",
+        "Array"
+      ]
+    },
+    {
+      "b": {
+        "v": 2,
+        "depth": 3,
+        "kinds": [
+          "Object",
+          "Array",
+          "Object"
+        ]
+      }
+    }
+  ],
+  "c": {
+    "v": "x",
+    "depth": 1,
+    "kinds": [
+      "Object"
+    ]
+  }
+}

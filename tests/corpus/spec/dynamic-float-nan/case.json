@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.overflow",
+  "claim": "A NaN result fails with `LR003` too (`sqrt(-4)`, `(-8) pow 0.5`)."
+}

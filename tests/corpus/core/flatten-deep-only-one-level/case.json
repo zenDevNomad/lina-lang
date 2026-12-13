@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "flatten"
+  ],
+  "notes": "flatten removes only a single level of nesting."
+}

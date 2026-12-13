@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "reverse",
+    "edge",
+    "null",
+    "empty",
+    "unicode"
+  ],
+  "notes": "reverse works on characters, so an emoji stays whole."
+}

@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<invoice currency="EUR" number="INV-9">
+  <total>120.00</total>
+</invoice>

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+ns acme http://example.com/acme
+---
+xsiType("person", acme)

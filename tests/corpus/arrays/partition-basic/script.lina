@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.partition([
+  120,
+  15,
+  300,
+  42,
+  7
+], (amount) -> amount >= 100)

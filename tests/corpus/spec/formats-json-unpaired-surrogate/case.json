@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.reader",
+  "claim": "An unpaired surrogate escape (`\"\\ud83d\"`) is an error, as is malformed UTF-8 (\"the string ending here is not valid UTF-8\")."
+}

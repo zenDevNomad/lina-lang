@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.names",
+  "claim": "A namespace prefix used without an `ns` declaration (`{ x#a: 1 }`) is `LC007`."
+}

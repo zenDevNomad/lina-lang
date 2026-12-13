@@ -1,0 +1,16 @@
+input payload: { a?: Number, b?: Number }
+---
+[
+  if (payload.a != null && payload.b != null)
+    payload.a + payload.b
+  else
+    0,
+  if (!(payload.a == null))
+    payload.a + 1
+  else
+    0,
+  match (payload.a) {
+    null -> 0,
+    n -> n + 1
+  }
+]

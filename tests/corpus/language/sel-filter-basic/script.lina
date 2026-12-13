@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+payload.accounts[? $.balance > 1000]

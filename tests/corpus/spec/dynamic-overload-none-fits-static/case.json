@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.overloads",
+  "claim": "Arguments are never converted to fit an overload ([4.7.1](#dyn.coercion.implicit)): `f(true)` fails, as neither `Number` nor `String` takes a Boolean"
+}

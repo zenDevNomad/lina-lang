@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  octal: Numbers.toRadixNumber(511, 8),
+  base36: Numbers.toRadixNumber(1295, 36),
+  base3: Numbers.toRadixNumber(10, 3),
+  hex: Numbers.toRadixNumber(48879, 16)
+}

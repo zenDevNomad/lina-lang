@@ -1,0 +1,11 @@
+{
+  "module": "lina::Runtime",
+  "function": "version",
+  "cases": [
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.version()\n",
+      "out": "\"0.1\""
+    }
+  ]
+}

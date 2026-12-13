@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+payload.items
+  filter true
+  groupBy $.k
+  mapObject ((v, k) -> { (k): v.p })

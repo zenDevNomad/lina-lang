@@ -1,0 +1,13 @@
+var f = (n: Number) -> n + 1
+var m = max([1, 2])
+---
+[
+  if (m != null)
+    f(m)
+  else
+    0,
+  if (m == null)
+    0
+  else
+    f(m)
+]

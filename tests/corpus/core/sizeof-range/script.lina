@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  up: sizeOf(to(1, 10)),
+  down: sizeOf(to(10, 1)),
+  one: sizeOf(to(0, 0))
+}

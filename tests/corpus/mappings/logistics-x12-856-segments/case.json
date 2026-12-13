@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "logistics",
+    "edi",
+    "x12",
+    "splitBy",
+    "reduce",
+    "text-input",
+    "date-format-retained"
+  ],
+  "notes": "shipDate is printed in the yyyyMMddHHmm form it was parsed with, not as ISO"
+}

@@ -1,0 +1,8 @@
+%lina 0.1
+var field = "tariff"
+---
+{
+  (field): "standard",
+  ("zone_" ++ "b"): 2,
+  (upper("eur")): 1.0
+}

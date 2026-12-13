@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "When none applies, the `match` fails with `LR005`: `match (5) { 1 -> 1 }` fails with \"no case of the `match` matches Number `5`\"."
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{
+  text: typeOf("parcel"),
+  count: typeOf(12),
+  price: typeOf(4.75),
+  express: typeOf(false),
+  missing: typeOf(null)
+}

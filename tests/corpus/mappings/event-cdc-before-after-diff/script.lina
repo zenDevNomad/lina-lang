@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+var before = payload.before ?? {}
+var after = payload.after ?? {}
+var allKeys = keysOf(before) ++ keysOf(after)
+  distinctBy $
+var changed = allKeys
+  filter ((k) -> before[(k)] != after[(k)])
+---
+{
+  table: payload.source.schema ++ "." ++ payload.source.table,
+  primaryKey: after.id ?? before.id,
+  operation: payload.op,
+  changedColumns: changed
+    map $ as String,
+  changes: changed
+    map ((k) -> {
+      column: k as String,
+      old: before[(k)],
+      new: after[(k)]
+    }),
+  unchanged: ((after
+    filterObject ((v, k) -> !(changed contains k)))) pluck $$ as String
+}

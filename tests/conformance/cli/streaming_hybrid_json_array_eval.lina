@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+payload
+  filter ((item) -> item.active)
+  orderBy ((item) -> item.name)
+  map ((item) -> { name: item.name, id: item.id })

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  down: round(1.4),
+  up: round(1.6),
+  half: round(2.5),
+  halfOdd: round(3.5),
+  negHalf: round(-2.5),
+  negHalfOdd: round(-1.5),
+  int: round(9)
+}

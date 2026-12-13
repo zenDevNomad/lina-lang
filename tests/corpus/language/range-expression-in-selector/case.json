@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "range",
+    "selectors"
+  ],
+  "notes": "a range expression as the index selects a slice."
+}

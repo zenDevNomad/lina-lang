@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  direct: null.name,
+  nested: null.a.b,
+  index: null[(0)],
+  multi: null.*name
+}

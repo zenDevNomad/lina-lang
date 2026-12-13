@@ -1,0 +1,2 @@
+LR007
+the record has the key `extra`, which is not a column; the columns come from the first record: `id`, `name`

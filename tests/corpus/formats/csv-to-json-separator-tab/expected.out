@@ -1,0 +1,12 @@
+[
+  {
+    "station": "SUB-01",
+    "kwh": "1840.5",
+    "peak": "yes"
+  },
+  {
+    "station": "SUB-02",
+    "kwh": "977.0",
+    "peak": "no"
+  }
+]

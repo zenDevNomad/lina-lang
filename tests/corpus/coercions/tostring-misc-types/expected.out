@@ -1,0 +1,9 @@
+{
+  "boolean": "false",
+  "key": "carrier",
+  "uri": "https://track.example/p?id=9",
+  "regex": "ab+",
+  "period": "PT2H",
+  "zone": "Z",
+  "namedZone": "Asia/Tokyo"
+}

@@ -1,0 +1,4 @@
+var f = (x: Number) -> "num"
+var f = (x: String) -> "str"
+---
+f(true)

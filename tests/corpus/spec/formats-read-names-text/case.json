@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "and `read` of a String names the text and the format first: ``cannot read `<text>` as JSON: …``."
+}

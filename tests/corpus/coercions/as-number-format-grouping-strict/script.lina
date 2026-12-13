@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+{
+  decimalComma: "12,50" as Number { format: "#,##0.00" } ?? "no match",
+  shortGroup: "1,2,3" as Number { format: "#,##0" } ?? "no match",
+  doubled: "1,,5" as Number { format: "#,##0" } ?? "no match",
+  longGroup: "1234,567" as Number { format: "#,##0" } ?? "no match",
+  deDecimalPoint: "1234.5" as Number { format: "#,##0.00", locale: "de" } ?? "no match",
+  grouped: "1,234,567.5" as Number { format: "#,##0.0" },
+  ungrouped: "1234567.5" as Number { format: "#,##0.0" },
+  deGrouped: "1.234,5" as Number { format: "#,##0.0", locale: "de" }
+}

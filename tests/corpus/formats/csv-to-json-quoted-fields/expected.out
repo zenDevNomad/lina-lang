@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1",
+    "address": "Hauptstr. 5, 10115 Berlin",
+    "note": "ok"
+  },
+  {
+    "id": "2",
+    "address": "Rue de Rivoli 12, Paris",
+    "note": "fragile"
+  }
+]

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+[1, "two", null]
+  map (if ($ is Number)
+    $ * 10
+  else if ($ is String)
+    upper($)
+  else
+    [])

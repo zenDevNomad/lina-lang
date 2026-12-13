@@ -1,0 +1,4 @@
+{
+  "tags": ["input", "properties", "csv", "error"],
+  "notes": "A word on an input line that is no name=value pair is an error."
+}

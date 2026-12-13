@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[{ k: "a", v: 1 }, { k: "b", v: 2 }, { k: "a", v: 3 }] reduce ((e, acc = {}) -> acc ++ { (e.k): e.v })

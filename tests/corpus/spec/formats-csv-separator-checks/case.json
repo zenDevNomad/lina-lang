@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "The quote, escape and separator characters MUST differ, and none may be a line break; otherwise reading and writing fail."
+}

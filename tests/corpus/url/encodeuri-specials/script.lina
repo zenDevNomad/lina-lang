@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+{
+  percent: URL.encodeURI("100%"),
+  quote: URL.encodeURI("a\"b"),
+  brackets: URL.encodeURI("[x]{y}"),
+  backslash: URL.encodeURI("a\\b"),
+  pipe: URL.encodeURI("a|b^c`d"),
+  lt: URL.encodeURI("<tag>")
+}

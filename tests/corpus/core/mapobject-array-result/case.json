@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "mapobject",
+    "arrays",
+    "error"
+  ],
+  "notes": "The function of mapObject must give an object; an array of objects fails rather than being merged."
+}

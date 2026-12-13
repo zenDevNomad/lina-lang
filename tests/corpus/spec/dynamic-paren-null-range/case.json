@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.propagate",
+  "claim": "A parenthesized selection is a value of its own: `(payload.missing)[0 to 1]` and `(payload.missing)..x` fail as they do on a variable, while index and field selectors stay null-safe (`(payload.missing)[0]` is `null`"
+}

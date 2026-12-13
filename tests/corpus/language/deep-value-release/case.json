@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "depth",
+    "metadata",
+    "closure",
+    "edge"
+  ],
+  "notes": "releasing a value of any depth, also one held in metadata or by closures, does not recurse."
+}

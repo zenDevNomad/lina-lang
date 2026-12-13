@@ -1,0 +1,8 @@
+{
+  "cap": 5000,
+  "all": {
+    "capacity": 5000,
+    "fuel": "diesel"
+  },
+  "value": "T-9"
+}

@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "flatten",
+    "unflatten",
+    "csv",
+    "splitBy",
+    "reduce",
+    "recursion",
+    "mergeWith",
+    "Objects"
+  ],
+  "notes": "inverse of dot-key flattening: dotted CSV column names become nested objects."
+}

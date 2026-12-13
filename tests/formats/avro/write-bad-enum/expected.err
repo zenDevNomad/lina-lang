@@ -1,0 +1,1 @@
+error[LR007]: `LOST` is not a symbol of the Avro enum `shop.Status` (at [0].status)

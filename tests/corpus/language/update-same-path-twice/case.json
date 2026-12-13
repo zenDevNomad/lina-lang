@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "update"
+  ],
+  "notes": "when two cases target the same path, the second applies to the result of the first."
+}

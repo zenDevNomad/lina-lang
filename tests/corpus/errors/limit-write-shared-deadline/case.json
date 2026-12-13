@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "write",
+    "timeout"
+  ],
+  "notes": "the writer of `write` checks the run's deadline as it writes",
+  "flags": [
+    "--timeout=20ms",
+    "--max-string-size=1G"
+  ]
+}

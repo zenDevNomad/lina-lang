@@ -1,0 +1,11 @@
+%lina 0.1
+output application/xml
+---
+{
+  times: {
+    d: |2024-02-29|,
+    dt: |2024-02-29T13:45:00Z|,
+    lt: |09:30:00|,
+    fmt: |2024-02-29| as String { format: "dd.MM.yyyy" }
+  }
+}

@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  pallet: Strings.singularize("pallet"),
+  person: Strings.singularize("person"),
+  child: Strings.singularize("child"),
+  bus: Strings.singularize("bus"),
+  status: Strings.singularize("status"),
+  glass: Strings.singularize("glass"),
+  analysis: Strings.singularize("analysis")
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  size: sizeOf(uuid()),
+  pattern: uuid() matches /[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/,
+  distinct: uuid() != uuid(),
+  t: typeOf(uuid()) as String
+}

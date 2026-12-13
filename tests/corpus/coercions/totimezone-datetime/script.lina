@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+[Coercions.toTimeZone(|2024-06-01T08:00:00+05:30|), Coercions.toTimeZone(|10:15:00-03:00|)]

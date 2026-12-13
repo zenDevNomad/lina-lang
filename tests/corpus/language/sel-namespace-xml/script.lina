@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+ns soap http://schemas.xmlsoap.org/soap/envelope/
+ns acc http://bank.example.com/accounts
+---
+{ balance: payload.soap#Envelope.soap#Body.acc#balanceResponse.acc#amount, unqualified: payload.Envelope.Body.balanceResponse.amount }

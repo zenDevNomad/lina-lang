@@ -1,0 +1,21 @@
+{
+  "orders": [
+    {
+      "number": "SO-77810",
+      "placedAt": "2026-10-03T09:41:12Z",
+      "customer": {"id": "C-301", "name": "Fjordline Outfitters; Bergen"},
+      "items": [
+        {"sku": "TENT-2P", "qty": 2, "price": 189.9, "tags": ["outdoor", "bulky"]},
+        {"sku": "MAT-XL", "qty": 4, "price": 39.5}
+      ]
+    },
+    {
+      "number": "SO-77811",
+      "placedAt": "2026-10-03T10:02:55Z",
+      "customer": {"id": "C-118", "name": "Peak \"Summit\" Sports"},
+      "items": [
+        {"sku": "LAMP-H", "qty": 10, "price": 24.0, "tags": []}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "An annotation MUST name one of the language's annotations or one an `annotation` declaration of the module declares; another name is `LC003`"
+}

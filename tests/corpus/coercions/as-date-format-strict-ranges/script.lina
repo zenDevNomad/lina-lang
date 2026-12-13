@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  dayPastMonthEnd: "31.02.2024" as Date { format: "dd.MM.yyyy" } ?? "no date",
+  notLeap: "29.02.2023" as Date { format: "dd.MM.yyyy" } ?? "no date",
+  leap: ("29.02.2024" as Date { format: "dd.MM.yyyy" }) as String,
+  hour24: "2024-02-28 24:30" as LocalDateTime { format: "yyyy-MM-dd HH:mm" } ?? "no time",
+  clockHour24: ("24:30" as LocalTime { format: "kk:mm" }) as String,
+  twoDigitYear: ("15.03.99" as Date { format: "dd.MM.yy" }) as String
+}

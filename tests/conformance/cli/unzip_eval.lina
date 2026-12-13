@@ -1,0 +1,9 @@
+input payload: {
+  rows: Array<Array<String | Number>>,
+  ragged: Array<Array<String | Number>>
+}
+---
+{
+  transposed: unzip(payload.rows),
+  raggedUnzipped: unzip(payload.ragged)
+}

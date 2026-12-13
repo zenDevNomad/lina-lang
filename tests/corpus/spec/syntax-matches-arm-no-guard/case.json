@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "A `matches` arm takes no guard (`m matches re if c -> …` is `LP001`); test the groups in the arm's body instead."
+}

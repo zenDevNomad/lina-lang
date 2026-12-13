@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  hour: |PT1H| as Number,
+  mixed: |PT1H30M15S| as Number,
+  dayTime: |P1DT1H| as Number
+}

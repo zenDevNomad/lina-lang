@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Multipart from "lina::module::Multipart"
+---
+{ json: Multipart.field("meta", { batch: 7, region: "emea" }, "application/json"), text: Multipart.field("note", "fragile", "text/plain") }

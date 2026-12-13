@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "countBy",
+    "error"
+  ],
+  "notes": "countBy only accepts a one-parameter criteria; an (item, index) lambda is rejected"
+}

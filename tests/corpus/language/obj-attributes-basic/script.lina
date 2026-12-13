@@ -1,0 +1,6 @@
+%lina 0.1
+output application/xml
+---
+{
+  booking @(ref: "BK-77", status: "confirmed"): { guest @(vip: true): "Mara Lind", nights: 3 }
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+{
+  md5: Crypto.HMACWith("k1", "payload", "HmacMD5"),
+  sha384: Crypto.HMACWith("k1", "payload", "HmacSHA384"),
+  sha512: Crypto.HMACWith("k1", "payload", "HmacSHA512")
+}

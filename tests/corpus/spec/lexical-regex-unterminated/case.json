@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.regex",
+  "claim": "An unterminated regex MUST be reported as an error. A regex literal ends at the end of its line."
+}

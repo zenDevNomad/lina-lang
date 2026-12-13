@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ minusDays: |2024-03-10| + |P-10D|, minusHours: |2024-03-10T05:00:00Z| + |PT-6H| }

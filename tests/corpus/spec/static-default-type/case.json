@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.static",
+  "claim": "`x as T` has the type `T`; `x is T` is `Boolean`; `a default b` (and `a ?? b`) is the non-null part of `a` united with `b`; `if`/`else` and `match` give the union of their branches."
+}

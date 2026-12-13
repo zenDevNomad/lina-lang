@@ -1,0 +1,4 @@
+input payload application/xml
+---
+payload.rows.*row
+  map ((row) -> row.name)

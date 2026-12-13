@@ -1,0 +1,16 @@
+single: 'it''s'
+single_key_''q'': 1
+'k''q': 2
+double: "tab\tnl\nq\"bs\\ \u00e9 \x41 \U0001F600"
+quoted_num: '123'
+quoted_bool: "true"
+quoted_null: 'null'
+folded_single: 'a
+  b
+
+  c'
+folded_double: "x
+  y"
+escaped_break: "ab\
+  cd"
+yaml_escapes: "\0\a\e\N\_\L\P\/"

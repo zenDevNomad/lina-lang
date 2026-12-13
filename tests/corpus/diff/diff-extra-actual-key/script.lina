@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Diff from "lina::util::Diff"
+---
+{ ordered: Diff.diff({ sku: "A1", color: "red" }, { sku: "A1" }), unordered: Diff.diff({ sku: "A1", color: "red" }, { sku: "A1" }, { unordered: true }) }

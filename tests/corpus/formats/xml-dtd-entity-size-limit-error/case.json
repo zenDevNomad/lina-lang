@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "xml",
+    "dtd",
+    "entity",
+    "limit",
+    "error"
+  ],
+  "notes": "three expansions of a 10-byte entity add 30 bytes, more than maxEntitySize allows."
+}

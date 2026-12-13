@@ -1,0 +1,4 @@
+{
+  "tags": ["period", "as-number", "coercion", "edge"],
+  "notes": "A duration converts to a number truncated toward zero, so a negative fraction does not round down."
+}

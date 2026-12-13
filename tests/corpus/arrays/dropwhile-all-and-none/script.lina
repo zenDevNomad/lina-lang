@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  all: Arrays.dropWhile([1, 2, 3], (n) -> n < 10),
+  none: Arrays.dropWhile([1, 2, 3], (n) -> n > 1)
+}

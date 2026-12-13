@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  matches: "SHIP-0042" matches Coercions.toRegex("SHIP-\\d{4}"),
+  split: "a.b.c" splitBy Coercions.toRegex("\\."),
+  replaced: "Route 66" replace Coercions.toRegex("\\d+") with ((it, index) -> "X"),
+  back: Coercions.toString(Coercions.toRegex("^[a-z]+\$"))
+}

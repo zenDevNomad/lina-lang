@@ -1,0 +1,1 @@
+<!DOCTYPE a [<!ATTLIST a x CDATA "d" y CDATA #FIXED "f" z (p|q) "q" w CDATA #IMPLIED><!ATTLIST b n NMTOKENS "  p   q  "><!ATTLIST a x CDATA "ignored" v CDATA "v">]><a y="1"><b/><b n=" s  t "/></a>

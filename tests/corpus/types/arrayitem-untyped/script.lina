@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+type Bag = Array
+import Types from "lina::core::Types"
+---
+{
+  declared: Types.arrayItem(Bag),
+  value: Types.arrayItem(typeOf([1, 2])),
+  isAny: Types.isAnyType(Types.arrayItem(Bag))
+}

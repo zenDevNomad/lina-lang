@@ -1,0 +1,2 @@
+LR005
+no case of the `match` matches Object `{kind: "box", size: [2, 3]}`

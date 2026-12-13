@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "finance",
+    "number",
+    "json",
+    "passthrough",
+    "comparison",
+    "edge"
+  ],
+  "notes": "payload is referenced more than once, so untouched JSON numbers keep their source text (1450.00, 1.5e0); the comparison inside filter does not change the values selected again by map"
+}

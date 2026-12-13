@@ -1,0 +1,7 @@
+{
+  "zero": "PT0S",
+  "same": true,
+  "notDays": false,
+  "cancelled": "PT0S",
+  "days": "P0D"
+}

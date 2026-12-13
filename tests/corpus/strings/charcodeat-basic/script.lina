@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  first: Strings.charCodeAt("Berlin", 0),
+  third: Strings.charCodeAt("Berlin", 2),
+  last: Strings.charCodeAt("Berlin", 5),
+  accent: Strings.charCodeAt("Málaga", 1)
+}

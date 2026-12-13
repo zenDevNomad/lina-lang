@@ -1,0 +1,8 @@
+match (payload) {
+  { customer: { name }, tags: [first, second] } -> {
+    customer: name,
+    firstTag: first,
+    secondTag: second
+  },
+  _ -> { customer: "unknown", firstTag: null, secondTag: null }
+}

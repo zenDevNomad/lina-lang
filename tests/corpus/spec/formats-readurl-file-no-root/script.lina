@@ -1,0 +1,1 @@
+readUrl("file:/etc/hosts", "text/plain")

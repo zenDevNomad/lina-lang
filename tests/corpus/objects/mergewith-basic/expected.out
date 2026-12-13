@@ -1,0 +1,6 @@
+{
+  "host": "db.local",
+  "port": 6432,
+  "ssl": true,
+  "pool": 10
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "csv",
+    "json",
+    "quote",
+    "escape"
+  ],
+  "notes": "by default (RFC 4180) a doubled quote inside a quoted field is one quote."
+}

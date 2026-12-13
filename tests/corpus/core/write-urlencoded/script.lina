@@ -1,0 +1,8 @@
+%lina 0.1
+output text/plain
+---
+write({
+  q: "red shoes",
+  page: 2,
+  sort: "price&asc"
+}, "application/x-www-form-urlencoded")

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  t: "true" as Boolean,
+  f: "false" as Boolean,
+  upper: "TRUE" as Boolean,
+  already: false as Boolean
+}

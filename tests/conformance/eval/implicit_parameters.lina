@@ -1,0 +1,20 @@
+input payload application/json
+var by = (items, fn: (Object) -> Number) -> items map (item) -> fn(item)
+---
+{
+  names: payload.items map $.name,
+  indexed: payload.items map "$$: $($.name)",
+  rows: payload.items map { n: upper($.name), i: $$ },
+  cheap: payload.items filter $.price < 3,
+  sorted: (payload.items orderBy $.price) map $.name,
+  byType: payload.items groupBy $.type mapObject ($$): sizeOf($),
+  total: payload.items map $.price reduce ($$ + $),
+  inStock: payload.stock filterObject $ > 0,
+  keys: payload.stock pluck $$,
+  first: payload.items[?($.price > 1 && $$ > 0)] map $.name,
+  matched: match ("SKU-42") { matches /SKU-(\d+)/ -> $[1], _ -> null },
+  rest: match (7) { 1 -> "one", _ -> $ + 1 },
+  doubled: payload.items by $.price * 2,
+  constant: [1, 2] map (x) -> 0,
+  named: payload.items map (item, index) -> item.name ++ (index as String)
+}

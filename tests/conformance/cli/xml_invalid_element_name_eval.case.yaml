@@ -1,0 +1,8 @@
+command: eval
+module: xml_invalid_element_name_eval.lina
+expect:
+  error_contains: 'cannot write the key `a b` as an XML element: it is not a valid XML name'
+tags:
+- output
+covers:
+- formats

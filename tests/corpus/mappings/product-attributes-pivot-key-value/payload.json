@@ -1,0 +1,4 @@
+[
+  {"id": "HTR-2000", "name": "Ceramic fan heater", "color": "white", "voltage": 230, "wattage": 2000, "weightKg": 1.8, "ipRating": "IP21"},
+  {"id": "LED-STRIP-5M", "name": "LED strip 5m warm", "voltage": 12, "wattage": 24, "dimmable": true}
+]

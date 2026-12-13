@@ -1,0 +1,15 @@
+{
+  "tags": [
+    "mapping",
+    "enrich",
+    "lookup",
+    "yaml",
+    "xml",
+    "firstWith",
+    "Arrays",
+    "default",
+    "attributes",
+    "multiple-inputs"
+  ],
+  "notes": "the JSON input number 48.0 is written to XML as 48, whereas the JSON writer would keep 48.0."
+}

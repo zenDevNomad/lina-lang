@@ -1,0 +1,10 @@
+ns a urn:a
+ns b urn:b
+var merged = deepMerge({
+  a#v: { i: 1 },
+  a#v: { i: 2 },
+  a#v: { i: 3 },
+  b#v: { i: 4 }
+}, { a#v: { x: 5 }, a#v: { x: 6 } })
+---
+[merged.*a#v, merged.*b#v]

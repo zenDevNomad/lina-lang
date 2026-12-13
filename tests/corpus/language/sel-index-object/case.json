@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "index",
+    "object"
+  ],
+  "notes": "Indexing an object yields the value at that position."
+}

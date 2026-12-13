@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+payload
+  map ((card) -> Strings.first(card.pan, 4) ++ " **** **** " ++ Strings.last(card.pan, 4))

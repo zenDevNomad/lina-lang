@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "readUrl",
+    "sandbox",
+    "error"
+  ],
+  "notes": "Every scheme but classpath: and file: is refused, without any network access; the scheme is case-sensitive."
+}

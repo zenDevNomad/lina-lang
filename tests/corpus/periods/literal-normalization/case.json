@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "literal",
+    "period",
+    "edge"
+  ],
+  "notes": "Durations are normalized into hours/minutes/seconds; date-based periods keep their components."
+}

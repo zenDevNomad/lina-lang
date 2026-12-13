@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  ward: payload.hospital.ward.name,
+  beds: payload.hospital.ward.beds,
+  bedsPlus: payload.hospital.ward.beds + 1,
+  typeBeds: typeOf(payload.hospital.ward.beds)
+}

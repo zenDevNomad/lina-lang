@@ -1,0 +1,237 @@
+{
+  "name": "lina-vscode",
+  "displayName": "Lina",
+  "description": "Lina transformation language: syntax highlighting, diagnostics, completion, hover, navigation, debugging and running scripts with sample data",
+  "version": "0.1.0",
+  "publisher": "ralsr",
+  "license": "Apache-2.0",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zenDevNomad/lina-lang",
+    "directory": "editors/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/zenDevNomad/lina-lang/issues"
+  },
+  "homepage": "https://github.com/zenDevNomad/lina-lang/tree/main/editors/vscode",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "lina",
+    "transformation"
+  ],
+  "activationEvents": [
+    "onLanguage:lina",
+    "onCommand:lina.restartLanguageServer",
+    "onCommand:lina.runWithSampleData",
+    "onCommand:lina.chooseSampleData",
+    "onDebugResolve:lina"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In untrusted workspaces, lina.serverPath and lina.cliPath are only used when they are absolute paths or commands on PATH; relative paths are not resolved against the workspace.",
+      "restrictedConfigurations": [
+        "lina.serverPath",
+        "lina.cliPath",
+        "lina.autoDetectServerPath"
+      ]
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "lina",
+        "aliases": [
+          "Lina",
+          "lina"
+        ],
+        "extensions": [
+          ".lina"
+        ],
+        "firstLine": "^\\s*%lina\\b",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lina",
+        "scopeName": "source.lina",
+        "path": "./syntaxes/lina.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "lina.restartLanguageServer",
+        "title": "Restart Language Server",
+        "category": "Lina"
+      },
+      {
+        "command": "lina.runWithSampleData",
+        "title": "Run with Sample Data",
+        "category": "Lina",
+        "icon": "$(play)"
+      },
+      {
+        "command": "lina.chooseSampleData",
+        "title": "Choose Sample Data and Run",
+        "category": "Lina",
+        "icon": "$(list-selection)"
+      }
+    ],
+    "configuration": {
+      "title": "Lina",
+      "properties": {
+        "lina.serverPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path to the lina-lsp executable: an absolute path, a path starting with ~ or ${userHome}, a command name looked up on PATH, or a path relative to the workspace folder (also ${workspaceFolder}; not resolved in untrusted workspaces). Empty uses the server bundled with the extension, then lina-lsp on PATH."
+        },
+        "lina.cliPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path to the lina command-line tool, used by Run with Sample Data and debugging; resolved like lina.serverPath. Empty uses the lina bundled with the extension, then lina on PATH."
+        },
+        "lina.autoDetectServerPath": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "When the extension has no bundled lina-lsp or lina, use the binaries built in the Lina repository that contains this extension (target/debug, then target/release) before looking on PATH, for developing Lina itself."
+        },
+        "lina.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace level for Lina language-server traffic."
+        },
+        "lina.run.timeout": {
+          "type": "string",
+          "default": "30s",
+          "description": "Wall-clock limit for Run with Sample Data, as for lina run --timeout: 500ms, 10s, 2m, or seconds."
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "lina.runWithSampleData",
+          "when": "resourceScheme == file && resourceLangId == lina",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "lina.chooseSampleData",
+          "when": "resourceScheme == file && resourceLangId == lina"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "lina.runWithSampleData",
+          "when": "resourceLangId == lina",
+          "group": "navigation@90"
+        },
+        {
+          "command": "lina.chooseSampleData",
+          "when": "resourceLangId == lina",
+          "group": "navigation@91"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "lina.runWithSampleData",
+          "when": "editorLangId == lina"
+        },
+        {
+          "command": "lina.chooseSampleData",
+          "when": "editorLangId == lina"
+        }
+      ]
+    },
+    "breakpoints": [
+      {
+        "language": "lina"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "lina",
+        "label": "Lina",
+        "languages": [
+          "lina"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "The script to debug.",
+                "default": "${file}"
+              },
+              "inputs": {
+                "type": "object",
+                "description": "Input name to file, such as {\"payload\": \"${workspaceFolder}/samples/order.json\"}; the media type comes from the extension.",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Module directories, as `lina run --path`."
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Stop at the first expression.",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "lina",
+            "request": "launch",
+            "name": "Debug script",
+            "program": "${file}"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "check": "node --check extension.js && node --check src/debug.js && node --check src/sampleRun.js && node --check lib/paths.js && node --check lib/samples.js && node scripts/test-grammars.mjs",
+    "test": "node --test test/paths.test.js test/samples.test.js test/package.test.mjs test/extension.test.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.12"
+    }
+  }
+}

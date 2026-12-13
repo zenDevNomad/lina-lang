@@ -1,0 +1,10 @@
+[
+  {
+    "device": "router-a",
+    "flags": 10
+  },
+  {
+    "device": "router-b",
+    "flags": 7
+  }
+]

@@ -1,0 +1,15 @@
+type AnyNum = { _: Number }
+type Spaced = { n#a: Number }
+type WithAttrs = {
+  a @(id: String, lang?: String): Number
+}
+ns n urn:n
+---
+[
+  { x: 1, y: 2 } is AnyNum,
+  { x: "a" } is AnyNum,
+  { n#a: 1 } is Spaced,
+  { a: 1 } is Spaced,
+  { a @(id: "1"): 1 } is WithAttrs,
+  { a: 1 } is WithAttrs
+]

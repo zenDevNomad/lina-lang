@@ -1,0 +1,10 @@
+{
+  "validTo": true,
+  "validFrom": true,
+  "local": true,
+  "latest": "9999-12-31",
+  "ordered": [
+    "2024-01-01T00:00:00Z",
+    "9999-12-31"
+  ]
+}

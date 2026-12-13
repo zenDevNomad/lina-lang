@@ -1,0 +1,12 @@
+%lina 0.1
+output application/flatfile schemaPath="resources/orders.ffd" recordTerminator="crlf"
+---
+[
+  {
+    id: 1,
+    customer: "Zoe",
+    total: 3.5,
+    paid: true,
+    placed: |2024-01-31|
+  }
+]

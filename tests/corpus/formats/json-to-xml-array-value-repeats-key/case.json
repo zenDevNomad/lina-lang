@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "xml",
+    "array"
+  ],
+  "notes": "an array value under a key is written as that key repeated once per element."
+}

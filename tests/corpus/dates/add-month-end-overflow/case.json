@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "arithmetic",
+    "date",
+    "edge"
+  ],
+  "notes": "Adding a month to the 31st clamps to the last day of the shorter month."
+}

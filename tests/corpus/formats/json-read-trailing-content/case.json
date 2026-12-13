@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "read",
+    "error"
+  ],
+  "notes": "read takes one JSON value; text after it fails."
+}

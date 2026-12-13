@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TrafficReport cell="LTE-OSL-0471" date="2026-10-17">
+  <Totals calls="5" answered="4">
+    <Seconds>1561</Seconds>
+    <AnswerRate>80%</AnswerRate>
+  </Totals>
+  <Hour slot="08:00">
+    <Calls>3</Calls>
+    <Answered>2</Answered>
+    <TotalSeconds>226</TotalSeconds>
+    <LongestMsisdn>4791234001</LongestMsisdn>
+  </Hour>
+  <Hour slot="09:00">
+    <Calls>1</Calls>
+    <Answered>1</Answered>
+    <TotalSeconds>1260</TotalSeconds>
+    <LongestMsisdn>4790087652</LongestMsisdn>
+  </Hour>
+  <Hour slot="11:00">
+    <Calls>1</Calls>
+    <Answered>1</Answered>
+    <TotalSeconds>75</TotalSeconds>
+    <LongestMsisdn>4799911223</LongestMsisdn>
+  </Hour>
+</TrafficReport>

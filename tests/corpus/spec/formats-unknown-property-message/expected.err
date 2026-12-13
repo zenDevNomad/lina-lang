@@ -1,0 +1,2 @@
+LR007
+unknown writer property `bogus` for JSON; known properties are `writeAttributes`, `indent`, `encoding`, `skipNullOn`, `deferred`, `duplicateKeyAsArray`

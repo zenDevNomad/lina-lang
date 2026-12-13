@@ -1,0 +1,7 @@
+node_modules/
+# Rust and node-gyp build output.
+/target/
+/Cargo.lock
+/build/
+/prebuilds/
+*.wasm

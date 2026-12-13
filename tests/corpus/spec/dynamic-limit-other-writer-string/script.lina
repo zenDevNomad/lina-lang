@@ -1,0 +1,4 @@
+output application/yaml
+---
+1 to 100
+  map ((i) -> "item")

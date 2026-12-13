@@ -1,0 +1,12 @@
+command: eval
+module: streaming_csv_terminal_eval.lina
+payload:
+  file: streaming_csv_terminal_eval.payload.csv
+expect:
+  json: streaming_csv_terminal_eval.expected.json
+tags:
+- csv
+- streaming
+covers:
+- formats
+- streaming

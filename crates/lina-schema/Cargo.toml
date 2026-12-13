@@ -1,0 +1,15 @@
+[package]
+name = "lina-schema"
+description = "External schema contracts for Lina: JSON Schema, OpenAPI and XSD as Lina types"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+lina-tree = { path = "../lina-tree" }
+regex.workspace = true
+roxmltree.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true

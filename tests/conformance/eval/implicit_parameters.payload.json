@@ -1,0 +1,1 @@
+{"items": [{"name": "pen", "price": 2, "type": "office"}, {"name": "cup", "price": 5, "type": "kitchen"}, {"name": "ink", "price": 1, "type": "office"}], "stock": {"pen": 3, "cup": 0, "ink": 7}}

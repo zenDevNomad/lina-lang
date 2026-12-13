@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  wrap: |23:30:00| + |PT1H|,
+  back: |00:10:00| - |PT20M|,
+  plain: |08:00:00| + |PT8H30M|
+}

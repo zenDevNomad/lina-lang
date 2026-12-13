@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toNumber",
+    "period",
+    "overload"
+  ],
+  "notes": "the default unit for durations is seconds; conversions truncate, so 90 minutes is 1 hour."
+}

@@ -1,0 +1,10 @@
+command: eval
+module: repeat_eval.lina
+payload:
+  file: repeat_eval.payload.json
+expect:
+  json: repeat_eval.expected.json
+tags:
+- strings
+covers:
+- strings

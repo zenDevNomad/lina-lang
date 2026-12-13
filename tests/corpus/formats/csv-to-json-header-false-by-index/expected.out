@@ -1,0 +1,20 @@
+[
+  {
+    "from": "FRA",
+    "to": "LHR",
+    "keys": [
+      "column_0",
+      "column_1",
+      "column_2"
+    ]
+  },
+  {
+    "from": "MUC",
+    "to": "CDG",
+    "keys": [
+      "column_0",
+      "column_1",
+      "column_2"
+    ]
+  }
+]

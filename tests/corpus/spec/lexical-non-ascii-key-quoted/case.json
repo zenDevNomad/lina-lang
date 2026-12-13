@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.identifiers",
+  "claim": "Letters outside ASCII are not identifier characters; a key such as `über` MUST be quoted (`\"über\": 1`)."
+}

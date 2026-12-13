@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.number",
+  "claim": "A literal with an exponent prints in scientific notation, so `1e3` prints as `1E+3`, until arithmetic gives a new value. Leading zeros are allowed (`007` is `7`)."
+}

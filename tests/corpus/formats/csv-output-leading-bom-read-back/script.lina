@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var rows = [{ "﻿sku": "﻿A-1", qty: "3" }]
+var bare = write(rows, "application/csv", { header: false })
+---
+{ same: read(write(rows, "application/csv"), "application/csv") == rows, bareSame: read(bare, "application/csv", { header: false }) == [{ column_0: "﻿A-1", column_1: "3" }] }

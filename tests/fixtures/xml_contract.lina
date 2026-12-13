@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+input payload: { customer: { "@id": Number, name: String, active: Boolean } } format application/xml
+---
+{
+  id: payload.customer["@id"],
+  name: payload.customer.name,
+  active: payload.customer.active
+}

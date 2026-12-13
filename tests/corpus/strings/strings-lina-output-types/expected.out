@@ -1,0 +1,12 @@
+{
+  code: 90,
+  count: 3,
+  numeric: true,
+  groups: [
+    "aa",
+    "b"
+  ],
+  dist: 1,
+  hamming: 1,
+  noHamming: null
+}

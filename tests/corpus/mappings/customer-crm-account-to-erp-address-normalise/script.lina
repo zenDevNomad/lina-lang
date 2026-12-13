@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+import { capitalize } from "lina::core::Strings"
+var countries = vars.countries
+var iso2 = (name) -> ((countries
+  filter ((c) -> lower(c.name) == lower(trim(name ?? "")))))[(0)].iso ?? "XX"
+var titleWords = (s) -> ((trim(s ?? "") splitBy /\s+/
+  map capitalize($))) joinBy " "
+var postal = (code, cc) -> match (cc) {
+  "NL" -> upper(code replace /\s/ with ((it, index) -> "")) replace /^(\d{4})([A-Z]{2})$/ with ((m) -> m[(1)] ++ " " ++ m[(2)]),
+  "GB" -> upper(trim(code)),
+  _ -> trim(code)
+}
+---
+payload.records
+  map ((acc) -> do {
+    var cc = iso2(acc.BillingCountry)
+    ---
+    {
+      KUNNR: acc.ERP_Number__c ?? "NEW-" ++ acc.Id[-6 to -1],
+      NAME1: trim(acc.Name),
+      STRAS: titleWords(acc.BillingStreet),
+      ORT01: titleWords(acc.BillingCity),
+      PSTLZ: postal(acc.BillingPostalCode, cc),
+      LAND1: cc,
+      SPRAS: if (["DE", "AT", "CH"] contains cc)
+        "DE"
+      else
+        "EN"
+    }
+  })

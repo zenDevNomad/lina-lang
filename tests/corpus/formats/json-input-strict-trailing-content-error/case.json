@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "malformed",
+    "error"
+  ],
+  "notes": "JSON inputs are read strictly: content after the value is an error."
+}

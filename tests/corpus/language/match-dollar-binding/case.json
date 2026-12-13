@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "match",
+    "dollar"
+  ],
+  "notes": "A match case without a binding name binds $ to the value (the groups for a regex case)."
+}

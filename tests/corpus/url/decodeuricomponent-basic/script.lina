@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+{
+  query: URL.decodeURIComponent("from%3DMAD%26to%3DLIS"),
+  slash: URL.decodeURIComponent("2024%2FQ3"),
+  unicode: URL.decodeURIComponent("S%C3%A3o%20Paulo"),
+  plus: URL.decodeURIComponent("a+b")
+}

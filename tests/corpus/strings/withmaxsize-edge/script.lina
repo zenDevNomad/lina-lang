@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.withMaxSize("", 3),
+  nullInput: Strings.withMaxSize(null, 3),
+  emoji: Strings.withMaxSize("👍👍👍👍", 2),
+  accents: Strings.withMaxSize("crème brûlée", 8)
+}

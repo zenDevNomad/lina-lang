@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+var parsed = [payload.when as Date]
+---
+try(() -> parsed).success

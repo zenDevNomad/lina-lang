@@ -1,0 +1,5 @@
+annotation Unit(name: String, scale: Number)
+@Unit("cm")
+var width = 1
+---
+width

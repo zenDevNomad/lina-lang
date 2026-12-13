@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.fail",
+  "claim": "The condition MAY be an implicit lambda: `5 failIf ($ > 1)` fails with `the check failed`."
+}

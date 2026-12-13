@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "var",
+    "try",
+    "coercion",
+    "error"
+  ],
+  "notes": "Header variables are evaluated before the body, so `try` in the body cannot catch their failure."
+}

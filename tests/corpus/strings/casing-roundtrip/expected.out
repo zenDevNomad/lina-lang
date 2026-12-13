@@ -1,0 +1,34 @@
+[
+  {
+    "original": "roamingCharges",
+    "camel": "roamingCharges",
+    "under": "roaming_charges",
+    "dash": "roaming-charges",
+    "cap": "Roaming Charges",
+    "camelOfUnder": "roamingCharges"
+  },
+  {
+    "original": "sim_card_status",
+    "camel": "simCardStatus",
+    "under": "sim_card_status",
+    "dash": "sim-card-status",
+    "cap": "Sim Card Status",
+    "camelOfUnder": "simCardStatus"
+  },
+  {
+    "original": "data-plan-tier",
+    "camel": "data-plan-tier",
+    "under": "data_plan_tier",
+    "dash": "data-plan-tier",
+    "cap": "Data Plan Tier",
+    "camelOfUnder": "dataPlanTier"
+  },
+  {
+    "original": "Contract End Date",
+    "camel": "contract End Date",
+    "under": "contract_end_date",
+    "dash": "contract-end-date",
+    "cap": "Contract End Date",
+    "camelOfUnder": "contractEndDate"
+  }
+]

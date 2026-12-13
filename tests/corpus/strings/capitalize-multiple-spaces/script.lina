@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  multi: Strings.capitalize("  gate   b12   departures "),
+  tabs: Strings.capitalize("terminal\tthree"),
+  newline: Strings.capitalize("line one\nline two")
+}

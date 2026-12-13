@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.propagate",
+  "claim": "`upper`, `lower`, `trim` and most `lina::core::Strings` functions give `null` for a null string."
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  strPlusNum: "1" as Number + 1,
+  numPlusStr: 1 + "2" as Number,
+  strPlusStr: "1" + "2",
+  decStr: "2.5" as Number * 2,
+  strDiv: "9" / "3"
+}

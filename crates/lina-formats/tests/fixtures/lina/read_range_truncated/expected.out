@@ -1,0 +1,12 @@
+{
+  r: [
+    1,
+    2,
+    3
+  ],
+  s: [
+    1,
+    2,
+    3
+  ]
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

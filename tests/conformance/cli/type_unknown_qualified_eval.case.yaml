@@ -1,0 +1,8 @@
+command: eval
+module: type_unknown_qualified_eval.lina
+expect:
+  error_contains: 'the type `Shop` is not defined'
+tags:
+- contract
+covers:
+- contracts

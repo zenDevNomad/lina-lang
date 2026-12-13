@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "parse",
+    "format",
+    "xml"
+  ],
+  "notes": "Unlike JSON, XML output ignores the parse format and writes the ISO form."
+}

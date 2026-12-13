@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ seconds: |2024-01-01T00:00:00.789Z| as Number { unit: "seconds" }, millis: |2024-01-01T00:00:00.789Z| as Number { unit: "milliseconds" } }

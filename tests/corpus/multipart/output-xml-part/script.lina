@@ -1,0 +1,5 @@
+%lina 0.1
+output multipart/form-data boundary="xmlpart"
+import Multipart from "lina::module::Multipart"
+---
+Multipart.form([Multipart.field("order", { order: { id: "SO-9", total: "45.00" } }, "application/xml")])

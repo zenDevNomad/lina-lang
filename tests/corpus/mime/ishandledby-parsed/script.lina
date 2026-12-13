@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+Mime.isHandledBy(Mime.fromString("application/*").result as Mime.MimeType, Mime.fromString("application/vnd.api+json").result as Mime.MimeType)

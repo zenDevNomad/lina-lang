@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "multipart"
+  ],
+  "notes": "Outside form-data a Content-Disposition object is written with its subtype."
+}

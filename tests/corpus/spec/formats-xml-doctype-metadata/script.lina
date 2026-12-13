@@ -1,0 +1,1 @@
+read("<!DOCTYPE r SYSTEM \"r.dtd\"><r/>", "xml").^docType

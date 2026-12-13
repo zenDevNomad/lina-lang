@@ -1,0 +1,11 @@
+output application/json indent=false
+---
+[
+  map([1, 2], (x) -> x + 1),
+  flatMap([1, 2], (x) -> [x, x]),
+  filter([1, 2, 3], (x) -> x > 1),
+  groupBy(["a", "bb"], (s) -> sizeOf(s) as String),
+  orderBy([3, 1, 2], (x) -> x),
+  [1, 2]
+    map $ * 2
+]

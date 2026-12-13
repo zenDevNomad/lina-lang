@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.multipart.reader",
+  "claim": "A body without a closing boundary line, or that ends inside a part's headers, is an error (\"the multipart body has no closing boundary: part 1 runs to the end of the input without a line `--B--`\")."
+}

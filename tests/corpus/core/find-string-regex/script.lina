@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+find("call 0151-334 or 0171-22", /\d{4}-\d+/)

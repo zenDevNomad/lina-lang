@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+write({a: "é€"}, "application/json", {encoding: "US-ASCII", indent: false}) as String {encoding: "US-ASCII"}

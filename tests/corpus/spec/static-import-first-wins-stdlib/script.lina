@@ -1,0 +1,16 @@
+import * from lina::core::Dates
+import * from lina::util::Timer
+---
+[
+  typeOf(time({
+    hour: 1,
+    minutes: 2,
+    seconds: 3,
+    timeZone: |Z|
+  })),
+  do {
+    import * from lina::util::Timer
+    ---
+    typeOf(time(() -> 1).result)
+  }
+]

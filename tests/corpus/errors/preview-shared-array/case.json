@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "error",
+    "message",
+    "upper"
+  ],
+  "notes": "the message shows the start of a value of 2^40 shared leaves, without writing the rest"
+}

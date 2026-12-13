@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "They have no prefix form: `match(…)` starts a match expression and `with(…)` is no expression, so both are `LP001`"
+}

@@ -1,0 +1,7 @@
+%lina 0.1
+var ops = {
+  double: (x) -> x * 2,
+  greet: (n) -> "Hi " ++ n
+}
+---
+{ d: ops.double(21), g: ops.greet("Noor") }

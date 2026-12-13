@@ -1,0 +1,130 @@
+---
+// "On this page", with a button above it that copies the page as Markdown,
+// for pasting into a chat or an issue. The menu next to it opens the
+// Markdown or hands the page to an AI assistant.
+import Default from "@astrojs/starlight/components/TableOfContents.astro";
+import { withBase } from "../site.mjs";
+
+const home = withBase("/").replace(/\/$/, "");
+const page = Astro.url.pathname.replace(/\/$/, "");
+const markdown = page === home ? `${home}/index.md` : `${page}.md`;
+---
+
+<lina-copy-page class="lina-copy-page" data-markdown={markdown}>
+  <button type="button" class="copy">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+      <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+    </svg>
+    <span class="label">Copy as Markdown</span>
+  </button>
+  <details>
+    <summary aria-label="More ways to use this page">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"></path>
+      </svg>
+    </summary>
+    <ul>
+      <li><a href={markdown} target="_blank">View as Markdown</a></li>
+      <li><a data-ai="https://claude.ai/new?q=" target="_blank" rel="noopener">Open in Claude</a></li>
+      <li><a data-ai="https://chatgpt.com/?q=" target="_blank" rel="noopener">Open in ChatGPT</a></li>
+    </ul>
+  </details>
+</lina-copy-page>
+<Default />
+
+<script>
+  class LinaCopyPage extends HTMLElement {
+    connectedCallback() {
+      const markdown = new URL(this.dataset.markdown!, location.href).href;
+      const button = this.querySelector<HTMLButtonElement>("button.copy")!;
+      const label = button.querySelector(".label")!;
+      button.addEventListener("click", async () => {
+        try {
+          const response = await fetch(markdown);
+          await navigator.clipboard.writeText(await response.text());
+          label.textContent = "Copied";
+        } catch {
+          label.textContent = "Copy failed";
+        }
+        setTimeout(() => (label.textContent = "Copy as Markdown"), 2000);
+      });
+      for (const link of this.querySelectorAll<HTMLAnchorElement>("a[data-ai]")) {
+        const prompt = `Read ${markdown} and answer questions about it.`;
+        link.href = link.dataset.ai + encodeURIComponent(prompt);
+      }
+      const details = this.querySelector("details")!;
+      document.addEventListener("click", (event) => {
+        if (!details.contains(event.target as Node)) details.open = false;
+      });
+    }
+  }
+  customElements.define("lina-copy-page", LinaCopyPage);
+</script>
+
+<style>
+  .lina-copy-page {
+    position: relative;
+    display: flex;
+    margin-block-end: 1.25rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 0.25rem;
+    color: var(--sl-color-accent);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+  }
+  .copy,
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .copy {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+  }
+  details {
+    border-inline-start: 1px solid var(--sl-color-accent);
+  }
+  summary {
+    height: 100%;
+    padding: 0 0.6rem;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .copy:hover,
+  summary:hover {
+    background: var(--sl-color-accent-low);
+  }
+  ul {
+    position: absolute;
+    z-index: 10;
+    inset-inline-end: -1px;
+    top: calc(100% + 0.25rem);
+    min-width: 12rem;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.25rem;
+    background: var(--sl-color-bg);
+    box-shadow: var(--sl-shadow-md);
+  }
+  ul a {
+    display: block;
+    padding: 0.45rem 0.9rem;
+    color: var(--sl-color-white) !important;
+    font-size: var(--sl-text-sm) !important;
+    font-weight: 500;
+  }
+  ul a:hover {
+    background: var(--sl-color-gray-6);
+  }
+</style>

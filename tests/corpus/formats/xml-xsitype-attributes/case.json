@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "xsiType",
+    "xml",
+    "namespace",
+    "attributes"
+  ],
+  "notes": "The type's namespace is declared before the xsi namespace."
+}

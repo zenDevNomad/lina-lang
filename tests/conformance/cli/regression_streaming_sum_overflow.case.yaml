@@ -1,0 +1,13 @@
+command: eval
+module: regression_streaming_sum_overflow.lina
+payload:
+  file: regression_streaming_sum_overflow.payload.ndjson
+expect:
+  json: regression_streaming_sum_overflow.expected.json
+tags:
+- numeric
+- regression
+- streaming
+covers:
+- numeric
+- streaming

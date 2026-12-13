@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "filterObjectLeafs",
+    "edge"
+  ],
+  "notes": "Only object leaf values are tested; nested objects and arrays stay even when they end up empty."
+}

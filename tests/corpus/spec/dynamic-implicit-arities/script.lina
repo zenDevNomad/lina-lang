@@ -1,0 +1,19 @@
+{
+  filter: [5, 6, 7]
+    filter $$ > 0,
+  orderBy: [5, 6]
+    orderBy -$$,
+  groupBy: [5, 6]
+    groupBy $$ as String,
+  distinctBy: [5, 6]
+    distinctBy ($$ mod 1),
+  flatMap: [5, 6]
+    flatMap [$, $$],
+  maxBy: [5, 6] maxBy -$$,
+  minBy: [5, 6] minBy -$$,
+  reduce: [1, 2, 3] reduce $ + $$,
+  every: [1, 2]
+    every $ > 0,
+  some: [1, 2]
+    some $ > 1
+}

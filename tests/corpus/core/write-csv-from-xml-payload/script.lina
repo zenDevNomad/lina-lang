@@ -1,0 +1,5 @@
+%lina 0.1
+output text/plain
+---
+write(payload.roster.*nurse
+  map { name: $.@name, shift: $ }, "application/csv", { separator: "\t" })

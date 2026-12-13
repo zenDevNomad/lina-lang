@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.properties",
+  "claim": "`nullValueOn` | String | `\"blank\"` | `\"blank\"`: blank text is null; `\"empty\"`: only empty text is null and all whitespace is kept; `\"none\"`: nothing is null."
+}

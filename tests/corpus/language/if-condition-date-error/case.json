@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "if",
+    "checker",
+    "dates",
+    "error"
+  ],
+  "notes": "A date condition fails: the checker warns, and the run stops with LR001."
+}

@@ -1,0 +1,30 @@
+%lina 0.1
+output application/json
+var asOf = |2026-10-15|
+var dueDate = (d: Date, terms: String): Date -> match (terms) {
+  t matches /NET(\d+)/ -> d + "P$((t[(1)]))D" as Period,
+  "EOM" -> d + |P1M| - "P$((((d + |P1M|) as String {format: "d"}) as Number))D" as Period,
+  "COD" -> d,
+  _ -> d + |P30D|
+}
+---
+payload
+  map ((inv) -> do {
+    var issued = inv.issued as Date
+    var due = dueDate(issued, inv.terms)
+    var overdueDays = daysBetween(due, asOf)
+    ---
+    {
+      invoice: inv.no,
+      terms: inv.terms,
+      due: due as String { format: "dd MMM yyyy" },
+      status: if (inv.paid)
+        "PAID"
+      else if (overdueDays > 0)
+        "OVERDUE"
+      else
+        "OPEN",
+      (daysOverdue: overdueDays) if !(inv.paid && overdueDays > 0),
+      (discountUntil: (issued + |P10D|) as String) if inv.terms == "NET30"
+    }
+  })

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+var limit = 100
+---
+[50, 150]
+  map (match ($) {
+    x if x > limit -> "over",
+    _ -> "under"
+  })

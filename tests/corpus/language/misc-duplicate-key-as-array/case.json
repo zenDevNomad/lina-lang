@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "misc",
+    "writer"
+  ],
+  "notes": "the grouped array is printed with unusual indentation (elements not indented relative to the bracket)."
+}

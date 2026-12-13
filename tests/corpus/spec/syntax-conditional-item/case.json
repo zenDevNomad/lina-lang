@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`[a, (b) if c]` keeps the item `b` only when `c` is true; `b` is evaluated only then."
+}

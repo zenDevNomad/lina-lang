@@ -1,0 +1,4 @@
+input payload application/yaml maxEntityCount=-2
+output application/json
+---
+payload

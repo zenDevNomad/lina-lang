@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"line one\nline two\n  indented"

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.arrays",
+  "claim": "`\"ab\".k` and `{a: 1}[0 to 1]` fail with `LR001`."
+}

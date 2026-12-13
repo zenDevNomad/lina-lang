@@ -1,0 +1,1 @@
+{"tags": ["levels", "deprecated", "warning"], "notes": "A quoted level still runs, with the deprecation warning LC022. The script is left unformatted: lina fmt writes the level unquoted."}

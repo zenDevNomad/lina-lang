@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  phrase: Strings.pluralize("purchase order"),
+  snake: Strings.pluralize("line_item"),
+  camel: Strings.pluralize("salesPerson"),
+  dashed: Strings.pluralize("sub-category"),
+  trailingSpace: Strings.pluralize("route ")
+}

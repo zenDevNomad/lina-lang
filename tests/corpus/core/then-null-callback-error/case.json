@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "then",
+    "null",
+    "error"
+  ],
+  "notes": "then checks its callback also for a null value, which it does not call it for."
+}

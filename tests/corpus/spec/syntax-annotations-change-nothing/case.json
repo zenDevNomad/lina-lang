@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "Except for `@TailRec`, annotations change nothing when the script runs."
+}

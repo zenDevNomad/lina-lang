@@ -1,0 +1,10 @@
+{
+  "format": "text/x-java-properties",
+  "cases": [
+    {
+      "id": "default-flat",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a=1\\nb : x\\\\\\n  y\\n# c\\nd\\n\", \"text/x-java-properties\")\n",
+      "out": "{\n  a: \"1\",\n  b: \"xy\",\n  d: \"\"\n}"
+    }
+  ]
+}

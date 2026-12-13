@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.mapLeafValues([[1, 2], [3, [4]]], (v, p) -> v * 10 + p[(-1)].selector)

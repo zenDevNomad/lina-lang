@@ -1,0 +1,10 @@
+import try from lina::Runtime
+var f = (x) -> x
+var n = payload.missing
+---
+[
+  try(() -> onNull("a", f)).success,
+  try(() -> then(n, n)).success,
+  try(() -> maxBy([], (a, b, c) -> a)).success,
+  try(() -> n replace "b" with 1).success
+]

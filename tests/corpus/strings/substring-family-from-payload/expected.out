@@ -1,0 +1,20 @@
+[
+  {
+    "bank": "NORDBANK",
+    "number": "4410-2290-07",
+    "branch": "NORDBANK:4410-2290",
+    "check": "07"
+  },
+  {
+    "bank": "ALPINE",
+    "number": "88-1",
+    "branch": "ALPINE:88",
+    "check": "1"
+  },
+  {
+    "bank": "",
+    "number": "",
+    "branch": "",
+    "check": ""
+  }
+]

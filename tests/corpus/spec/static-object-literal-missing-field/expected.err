@@ -1,0 +1,2 @@
+LC017
+expected `{a: Number, b: Number}` for the variable, got `{|a: 1|}`

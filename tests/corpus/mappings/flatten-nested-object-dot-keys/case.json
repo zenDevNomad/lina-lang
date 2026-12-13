@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "mapping",
+    "flatten",
+    "recursion",
+    "mapObject",
+    "match",
+    "type-check",
+    "dot-notation"
+  ],
+  "notes": "recursive flattening of a nested configuration document into dotted keys; arrays use index suffixes."
+}

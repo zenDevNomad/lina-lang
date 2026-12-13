@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "elsewhere `|` separates the members of a union type (`Array<String> | Null`), and `||` is always the logical or."
+}

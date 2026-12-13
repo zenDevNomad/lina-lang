@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.types",
+  "claim": "`{` after a type, on the same line, attaches metadata (`type Euro = Number { format: \"#.00\" }`), except after the type of `as`, where the braces are the coercion options (`x as Number { format: \"#.00\" }`); `x as (Number { format: \"#.00\" })` puts metadata on the type there."
+}

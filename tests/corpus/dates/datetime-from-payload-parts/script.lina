@@ -1,0 +1,21 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+payload
+  map ((r) -> {
+    at: Dates.dateTime({
+      year: r.y,
+      month: r.m,
+      day: r.d,
+      hour: r.h,
+      minutes: 0,
+      seconds: 0,
+      timeZone: |+01:00|
+    }),
+    day: Dates.date({
+      year: r.y,
+      month: r.m,
+      day: r.d
+    })
+  })

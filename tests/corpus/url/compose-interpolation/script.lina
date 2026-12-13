@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+do {
+  var city = "Den Haag"
+  var ref = "A/B 12"
+  ---
+  URL.compose(["https://weather.example.com/forecast/", "/station/", ""], [city, ref])
+}

@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "xml",
+    "write",
+    "depth",
+    "error",
+    "edge"
+  ],
+  "notes": "a script can build values of any depth; writers stop at 1000 levels."
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var tagged = [1, 2] <~ { batch: "B7" }
+var alias = tagged
+---
+alias.^batch

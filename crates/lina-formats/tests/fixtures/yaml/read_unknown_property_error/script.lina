@@ -1,0 +1,4 @@
+input payload application/yaml encoding="UTF-8"
+output application/json
+---
+payload

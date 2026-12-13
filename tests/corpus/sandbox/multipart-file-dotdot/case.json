@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "file",
+    "multipart",
+    "sandbox",
+    "error"
+  ],
+  "notes": "Multipart::file reads only the classpath and reports every other path as not found."
+}

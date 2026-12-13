@@ -1,0 +1,22 @@
+---
+import { withBase } from "../site.mjs";
+---
+<a class="lina-brand" href={withBase("/")} aria-label="Lina home">
+  <img src={withBase("/favicon.svg")} width="49" height="37" alt="" />
+  Lina
+</a>
+
+<style>
+  .lina-brand {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    font: 800 2.125rem/.98 var(--display);
+    color: var(--ink);
+    letter-spacing: -.05em; font-variation-settings: 'opsz' 27;
+    text-decoration: none;
+    width: fit-content;
+  }
+  img { width: 1.32em; height: auto; transition: transform .24s; }
+  .lina-brand:hover img { transform: translateY(-2px) rotate(6deg); }
+</style>

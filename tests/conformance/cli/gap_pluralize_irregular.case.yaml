@@ -1,0 +1,8 @@
+command: eval
+module: gap_pluralize_irregular.lina
+expect:
+  json: gap_pluralize_irregular.expected.json
+tags:
+- strings
+covers:
+- strings

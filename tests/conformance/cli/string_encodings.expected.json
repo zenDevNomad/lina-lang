@@ -1,0 +1,6 @@
+{
+  "base64": "dmlwLWN1c3RvbWVy",
+  "plain": "vip-customer",
+  "encodedUrl": "vip%20customer%2Feu%3Fgold%3Dtrue",
+  "decodedUrl": "vip customer/eu?gold=true"
+}

@@ -1,0 +1,23 @@
+{
+  "topic": "grid.meter-readings.v2",
+  "partition": 4,
+  "offset": 918273,
+  "key": "MTR-AT-004711",
+  "eventType": "meter.reading.created",
+  "schemaVersion": 2,
+  "tenant": "stadtwerke-steyr",
+  "payload": {
+    "meterId": "MTR-AT-004711",
+    "readings": [
+      {
+        "at": "2026-10-19T00:15:00Z",
+        "kwh": 0.42
+      },
+      {
+        "at": "2026-10-19T00:30:00Z",
+        "kwh": 0.38
+      }
+    ],
+    "sumKwh": 0.8
+  }
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Diff from "lina::util::Diff"
+---
+Diff.diff({ lines: [{ sku: "b", qty: 2 }, { sku: "a", qty: 1 }] }, { lines: [{ qty: 1, sku: "a" }, { sku: "b", qty: 2 }] }, { unordered: true })

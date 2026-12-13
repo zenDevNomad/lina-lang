@@ -1,0 +1,3 @@
+output application/xml indent=false, writeDeclaration=false
+---
+{ b: "hi" as Binary }

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  yes: "container terminal" contains "term",
+  no: "container terminal" contains "Term",
+  empty: "abc" contains "",
+  emptyIn: "" contains "a"
+}

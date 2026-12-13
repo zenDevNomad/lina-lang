@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  plain: Coercions.toNumberOrNull("12", [{}]),
+  de: Coercions.toNumberOrNull("1.234,5", [{ format: "#,##0.0", locale: "de" }]),
+  fallback: Coercions.toNumberOrNull("7,5", [{ format: "#", locale: "en" }, { format: "#,#", locale: "de" }]),
+  bad: Coercions.toNumberOrNull("abc", [{}]),
+  empty: Coercions.toNumberOrNull("", [{}]),
+  noFormatters: Coercions.toNumberOrNull("5", [])
+}

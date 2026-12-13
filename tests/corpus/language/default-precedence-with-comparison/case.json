@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "default",
+    "precedence"
+  ],
+  "notes": "default binds looser than comparison, so the comparison becomes the fallback expression."
+}

@@ -1,0 +1,1 @@
+read("base: &base {a: 1, b: 2}\nx: {<<: *base, b: 9}\ny: {\"<<\": 3}\n1: z", "yaml") - "base"

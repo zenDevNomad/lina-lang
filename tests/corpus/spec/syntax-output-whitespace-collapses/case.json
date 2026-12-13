@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "`output` takes the rest of the line as the format and its properties, for example `output application/json indent=false`. Whitespace runs inside the format text collapse to one space."
+}

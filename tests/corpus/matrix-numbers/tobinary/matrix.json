@@ -1,0 +1,594 @@
+{
+  "module": "lina::core::Numbers",
+  "function": "toBinary",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary([null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary([[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary([3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary([{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary([\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(|2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(|2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(1.5)\n",
+      "err": {
+        "code": "LR003",
+        "message": "cannot write 1.5 as a binary number: it is not a whole number"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(|PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(123456789012345678901234567890)\n",
+      "out": "\"1100011101110100100001111111101101100001101110011111000001110111001001110001111110000101011010010\""
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(|2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(|10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(-3)\n",
+      "out": "\"-11\""
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(-2.5)\n",
+      "err": {
+        "code": "LR003",
+        "message": "cannot write -2.5 as a binary number: it is not a whole number"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(-0)\n",
+      "out": "\"0\""
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(null)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary({ a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary({ a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(|P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(/a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(\"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(|10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(|-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(0.000001)\n",
+      "err": {
+        "code": "LR003",
+        "message": "cannot write 0.000001 as a binary number: it is not a whole number"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(0)\n",
+      "out": "\"0\""
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\n---\nNumbers.toBinary(2)\n",
+      "out": "\"10\""
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Numbers from \"lina::core::Numbers\"\nns ns0 http://example.com/ns0\n---\nNumbers.toBinary(ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toBinary` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

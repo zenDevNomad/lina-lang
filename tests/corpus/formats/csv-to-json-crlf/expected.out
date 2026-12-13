@@ -1,0 +1,12 @@
+[
+  {
+    "ward": "A1",
+    "beds": "24",
+    "occupied": "19"
+  },
+  {
+    "ward": "B2",
+    "beds": "18",
+    "occupied": "18"
+  }
+]

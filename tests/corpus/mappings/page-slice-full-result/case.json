@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "pagination",
+    "range-selector",
+    "params",
+    "slice",
+    "edge"
+  ],
+  "notes": "a page beyond the end yields an empty data array instead of failing",
+  "params": {
+    "page": "3",
+    "size": "4"
+  }
+}

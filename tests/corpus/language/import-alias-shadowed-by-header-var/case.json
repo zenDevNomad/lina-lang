@@ -1,0 +1,4 @@
+{
+  "tags": ["import", "alias", "scope"],
+  "notes": "The module own declarations win over its imports, for alias.name too."
+}

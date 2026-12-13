@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.divideBy({
+  mon: 8,
+  tue: 7,
+  wed: 9,
+  thu: 6,
+  fri: 5
+}, 2)

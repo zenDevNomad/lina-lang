@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "types",
+    "literal"
+  ],
+  "notes": "A literal type used as a value coerces as its literal."
+}

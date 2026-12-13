@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  hasCity: payload.city?,
+  hasZip: payload.zip?,
+  hasNull: payload.region?,
+  nestedMissing: payload.a.b?
+}

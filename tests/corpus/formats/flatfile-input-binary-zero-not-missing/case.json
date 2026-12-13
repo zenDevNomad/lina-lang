@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "flatfile",
+    "copybook"
+  ],
+  "notes": "A binary field holding 0 is all NUL, but it is never missing: it reads as 0, while an all-NUL text field is missing."
+}

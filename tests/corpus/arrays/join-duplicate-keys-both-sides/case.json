@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "join",
+    "edge"
+  ],
+  "notes": "duplicate keys on both sides yield the cross product, ordered by left element then right element"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "PI",
+    "E"
+  ],
+  "notes": "the constants are decimals with 20 fractional digits, not doubles."
+}

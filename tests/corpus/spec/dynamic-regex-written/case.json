@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.other",
+  "claim": "`/re/` is a Regex value. It is written to JSON as its pattern and to `application/lina` as `/re/`."
+}

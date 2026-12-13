@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "operator",
+    "logical"
+  ],
+  "notes": "The right side is not evaluated when the left side already decides the result."
+}

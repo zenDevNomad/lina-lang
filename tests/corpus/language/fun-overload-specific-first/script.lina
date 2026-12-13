@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var pick = (v: String) -> "string"
+var pick = (v: Any) -> "any"
+---
+[pick("s"), pick(1)]

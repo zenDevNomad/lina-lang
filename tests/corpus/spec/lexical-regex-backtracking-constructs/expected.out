@@ -1,0 +1,37 @@
+{
+  "backref": true,
+  "named": true,
+  "ahead": [
+    [
+      "a"
+    ]
+  ],
+  "notAhead": [
+    [
+      "ab"
+    ]
+  ],
+  "behind": [
+    [
+      "a"
+    ]
+  ],
+  "notBehind": [
+    [
+      "a"
+    ]
+  ],
+  "varBehind": [
+    [
+      "b"
+    ]
+  ],
+  "atomic": true,
+  "atomicFails": false,
+  "possessive": [
+    false,
+    true,
+    true,
+    true
+  ]
+}

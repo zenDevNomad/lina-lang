@@ -1,0 +1,2 @@
+read(((1 to 100001
+  map ((i) -> "9"))) joinBy "", "json")

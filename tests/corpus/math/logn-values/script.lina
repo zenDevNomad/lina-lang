@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{
+  e: Math.logn(Math.E),
+  one: Math.logn(1),
+  ten: Math.logn(10),
+  small: Math.logn(0.5)
+}

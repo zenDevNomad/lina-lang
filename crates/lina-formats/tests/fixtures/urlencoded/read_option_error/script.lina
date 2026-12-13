@@ -1,0 +1,4 @@
+input payload application/x-www-form-urlencoded separator=";"
+output application/json
+---
+payload

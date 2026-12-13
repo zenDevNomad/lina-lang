@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  hasVat: payload.price.@vat?,
+  hasDiscount: payload.price.@discount?,
+  hasPrice: payload.price?,
+  hasCost: payload.cost?
+}

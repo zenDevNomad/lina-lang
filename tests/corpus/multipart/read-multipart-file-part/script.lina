@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  names: keysOf(payload.parts),
+  file: payload.parts.attachment.headers."Content-Disposition",
+  text: payload.parts.attachment.content
+}

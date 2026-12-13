@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.reader",
+  "claim": "A number too large for Lina's numbers (`1e999999999`) is an error that says so."
+}

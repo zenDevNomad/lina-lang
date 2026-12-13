@@ -1,0 +1,4 @@
+{
+  "planned": [{"route": "R1", "stops": 12}, {"route": "R2", "stops": 8}],
+  "actual": [{"route": "R3", "stops": 5}, {"route": "R1", "stops": 11}]
+}

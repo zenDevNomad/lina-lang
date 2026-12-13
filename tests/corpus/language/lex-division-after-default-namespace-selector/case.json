@@ -1,0 +1,4 @@
+{
+  "tags": ["literal", "regex", "selector", "namespace"],
+  "notes": "A selected name ends an operand after .# as after .@."
+}

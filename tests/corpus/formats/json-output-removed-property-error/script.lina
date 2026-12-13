@@ -1,0 +1,3 @@
+output application/json bufferSize=16
+---
+{a: 1}

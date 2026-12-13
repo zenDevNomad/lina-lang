@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.inputs",
+  "claim": "The reader properties of an `input` directive apply to that input."
+}

@@ -1,0 +1,7 @@
+[
+  1.50 as String,
+  true as String,
+  keysOf({ k: 1 })[0] as String,
+  |PT90M| as String,
+  Number as String
+]

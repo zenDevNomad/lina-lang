@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Mapper = (Number) -> Number
+var run = (f: Mapper, v: Number) -> f(v)
+---
+run((x) -> x + 0.5, 2)

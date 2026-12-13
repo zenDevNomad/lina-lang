@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+import { firstWith } from "lina::core::Arrays"
+var patients = payload.entry.resource
+  filter $.resourceType == "Patient"
+var officialName = (p) -> (p.name ?? [] firstWith ((it, index) -> it.use == "official")) ?? p.name[(0)]
+---
+{
+  source: payload.id,
+  total: sizeOf(patients),
+  patients: patients
+    map ((p) -> do {
+      var n = officialName(p)
+      ---
+      {
+        id: p.id,
+        displayName: (n.given ?? [] joinBy " ") ++ " " ++ n.family,
+        gender: p.gender ?? "unknown",
+        birthDate: p.birthDate,
+        ssn: (p.identifier ?? [] firstWith ((it, index) -> it.system == "urn:oid:1.2.40.0.10.1.4.3.1")).value,
+        phone: (p.telecom ?? [] firstWith ((it, index) -> it.system == "phone")).value ?? null,
+        deceased: p.deceasedBoolean ?? false
+      }
+    })
+}

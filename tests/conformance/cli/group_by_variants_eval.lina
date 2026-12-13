@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+input payload: Any
+---
+{
+  arrayGroups: payload.items groupBy ((item) -> item.region),
+  objectGroups: payload.meta groupBy ((value) -> upper(value)),
+  stringGroups: payload.code groupBy ((char, index) -> if (index < 2) "left" else "right"),
+  nullGroups: payload.empty groupBy ((value) -> "unused")
+}

@@ -1,0 +1,7 @@
+{
+  "nextPort": 8081,
+  "secure": true,
+  "host": "0001.example",
+  "ttlHours": 6,
+  "size": null
+}

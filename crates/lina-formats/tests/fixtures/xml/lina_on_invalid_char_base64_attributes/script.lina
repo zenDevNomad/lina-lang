@@ -1,0 +1,3 @@
+output application/xml onInvalidChar="base64"
+---
+payload

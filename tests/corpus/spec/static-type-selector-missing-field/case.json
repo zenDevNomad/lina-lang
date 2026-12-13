@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.objects",
+  "claim": "A selector naming a field `T` does not have is `LC003` (\"the type `User.address` has no field `zip`\")"
+}

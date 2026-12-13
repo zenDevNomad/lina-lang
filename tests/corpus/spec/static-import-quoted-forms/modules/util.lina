@@ -1,0 +1,4 @@
+ns u urn:u
+export var twice = (n) -> n * 2
+export var label = "doubled"
+export type Item = { id: Number }

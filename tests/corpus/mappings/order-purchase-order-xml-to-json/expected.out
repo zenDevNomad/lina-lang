@@ -1,0 +1,30 @@
+{
+  "poNumber": "PO-55120",
+  "issued": "27.02.2026",
+  "buyer": "BUY-017",
+  "deliverTo": {
+    "name": "Krämer Bau GmbH",
+    "street": "Lastenstraße 4",
+    "city": "Linz",
+    "country": "AT"
+  },
+  "lines": [
+    {
+      "lineNo": 1,
+      "article": "ANCHOR-M12-ZN",
+      "quantity": 12,
+      "unit": "BOX",
+      "netPrice": 18.4,
+      "lineTotal": 220.8
+    },
+    {
+      "lineNo": 2,
+      "article": "DRILL-BIT-SDS-10",
+      "quantity": 25,
+      "unit": "EA",
+      "netPrice": 3.15,
+      "lineTotal": 78.75
+    }
+  ],
+  "urgent": true
+}

@@ -1,0 +1,2 @@
+LR001
+the argument `x` of `f` must be Box, got Object `{value: 1}`

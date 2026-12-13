@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  p: |P1Y2M3D|,
+  d: |PT1H30M|,
+  dt: |P1DT12H|,
+  neg: |PT-45M|,
+  zero: |PT0S|,
+  frac: |PT1.5S|
+}

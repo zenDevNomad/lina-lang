@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "fromBase64",
+    "edge"
+  ],
+  "notes": "Spaces inside the base64 text are skipped by the decoder."
+}

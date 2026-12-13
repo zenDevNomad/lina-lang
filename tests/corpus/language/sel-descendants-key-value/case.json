@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selectors",
+    "descendants",
+    "key-value"
+  ],
+  "notes": "..&k gives the pairs named k of every descendant object; .&k on an array skips items without pairs."
+}

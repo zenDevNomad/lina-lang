@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "csv",
+    "quote"
+  ],
+  "notes": "a value with a newline is quoted, so the line break stays inside the field."
+}

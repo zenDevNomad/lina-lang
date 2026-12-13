@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  c: ceil(2.1),
+  f: floor(2.9),
+  cn: ceil(-2.1),
+  fInt: floor(7)
+}

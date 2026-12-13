@@ -1,0 +1,5 @@
+{
+  millis: |2023-11-14T22:13:20.123Z| as DateTime {unit: "milliseconds"},
+  seconds: |2023-11-14T22:13:20Z| as DateTime {unit: "seconds"},
+  zeroMillis: |1970-01-01T00:00:00Z| as DateTime {unit: "milliseconds"}
+}

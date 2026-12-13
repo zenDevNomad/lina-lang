@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.propagate",
+  "claim": "A range or descendant selector on a null value held by a variable or a parameter (`var f = (n) -> n[0 to 1] --- f(null)`), or on the literal `null` (`null[0 to 1]`), fails"
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  h: Periods.hours(30),
+  m: Periods.minutes(125),
+  s: Periods.seconds(3725),
+  negH: Periods.hours(-2),
+  zeroS: Periods.seconds(0)
+}

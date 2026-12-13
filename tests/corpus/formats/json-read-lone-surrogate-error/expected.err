@@ -1,0 +1,2 @@
+LR007
+cannot read `{"a": "\ud83d"}` as JSON: the escape `\uD83D` is half of a surrogate pair, without its other half (line 1, column 14)

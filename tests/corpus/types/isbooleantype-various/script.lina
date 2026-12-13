@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+type Yes = true
+import Types from "lina::core::Types"
+---
+{
+  value: Types.isBooleanType(typeOf(true)),
+  builtin: Types.isBooleanType(Boolean),
+  literal: Types.isBooleanType(Yes),
+  nullType: Types.isBooleanType(Null)
+}

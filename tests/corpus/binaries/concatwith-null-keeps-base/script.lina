@@ -1,0 +1,5 @@
+%lina 0.1
+output text/plain
+import Binaries from "lina::core::Binaries"
+---
+Binaries.concatWith(null, Binaries.fromHex("cafe00"))

@@ -1,0 +1,111 @@
+{
+  "runs": 5,
+  "max_time_ratio": 1.3,
+  "streaming_max_rss_mib": 64,
+  "cases": [
+    {
+      "name": "customer_rollup_medium",
+      "module": "tests/perf/workloads/customer_rollup.lina",
+      "rows": 10000,
+      "mode": "materialized",
+      "max_rss_factor": 6.5
+    },
+    {
+      "name": "customer_reduce_index_large",
+      "module": "tests/perf/workloads/customer_reduce_index.lina",
+      "rows": 50000,
+      "mode": "materialized",
+      "max_rss_factor": 6.5
+    },
+    {
+      "name": "materialized_json_rollup_100mb",
+      "module": "tests/perf/workloads/customer_rollup.lina",
+      "rows": 1100000,
+      "mode": "materialized",
+      "max_rss_factor": 5.7
+    },
+    {
+      "name": "materialized_csv_read",
+      "module": "tests/perf/workloads/customer_csv_read.lina",
+      "rows": 800000,
+      "format": "csv",
+      "mode": "materialized",
+      "max_rss_factor": 13.5
+    },
+    {
+      "name": "materialized_xml_read",
+      "module": "tests/perf/workloads/customer_xml_read.lina",
+      "rows": 225000,
+      "format": "xml",
+      "mode": "materialized",
+      "max_rss_factor": 9.7
+    },
+    {
+      "name": "customer_stream_sum_large",
+      "module": "tests/perf/workloads/customer_stream_sum_by.lina",
+      "rows": 50000,
+      "mode": "streaming"
+    },
+    {
+      "name": "customer_stream_count_xlarge",
+      "module": "tests/perf/workloads/customer_stream_count_active.lina",
+      "rows": 100000,
+      "mode": "streaming"
+    },
+    {
+      "name": "stream_json_map_100mb",
+      "module": "tests/perf/streaming/json_map.lina",
+      "rows": 1100000,
+      "command": "run_stream",
+      "mode": "streaming"
+    },
+    {
+      "name": "stream_json_path_avg_100mb",
+      "module": "tests/perf/streaming/json_path_avg.lina",
+      "rows": 1100000,
+      "format": "json_object",
+      "command": "run_stream",
+      "mode": "streaming"
+    },
+    {
+      "name": "stream_ndjson_to_xml_100mb",
+      "module": "tests/perf/streaming/ndjson_to_xml.lina",
+      "rows": 1400000,
+      "format": "ndjson",
+      "command": "run_stream",
+      "mode": "streaming"
+    },
+    {
+      "name": "stream_csv_filter_100mb",
+      "module": "tests/perf/streaming/csv_filter.lina",
+      "rows": 3200000,
+      "format": "csv",
+      "command": "run_stream",
+      "mode": "streaming"
+    },
+    {
+      "name": "stream_xml_to_json_100mb",
+      "module": "tests/perf/streaming/xml_to_json.lina",
+      "rows": 900000,
+      "format": "xml",
+      "command": "run_stream",
+      "mode": "streaming"
+    },
+    {
+      "name": "stream_csv_read_100mb",
+      "module": "tests/perf/streaming/csv_read.lina",
+      "rows": 3200000,
+      "format": "csv",
+      "command": "run_stream",
+      "mode": "streaming"
+    },
+    {
+      "name": "stream_xml_read_100mb",
+      "module": "tests/perf/streaming/xml_read.lina",
+      "rows": 900000,
+      "format": "xml",
+      "command": "run_stream",
+      "mode": "streaming"
+    }
+  ]
+}

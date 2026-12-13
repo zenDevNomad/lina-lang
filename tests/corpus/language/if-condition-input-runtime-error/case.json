@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "if",
+    "input",
+    "error"
+  ],
+  "notes": "A condition from an input fails when it runs, with the value in the message."
+}

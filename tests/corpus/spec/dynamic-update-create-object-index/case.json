@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.update",
+  "claim": "and out of an object's range, since a new member needs a key (`{a: 1} update { [1]! -> 9 }`; write `.name!`)."
+}

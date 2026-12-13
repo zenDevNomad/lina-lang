@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  leading: " a b" splitBy /\s+/,
+  trailing: "a b " splitBy /\s+/,
+  empty: "" splitBy /x/
+}

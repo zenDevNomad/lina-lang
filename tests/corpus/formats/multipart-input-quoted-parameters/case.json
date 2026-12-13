@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "multipart"
+  ],
+  "notes": "A quoted parameter value takes the character after a backslash as it is, and a ; inside quotes is part of it (RFC 2045)."
+}

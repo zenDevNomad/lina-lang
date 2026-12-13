@@ -1,0 +1,9 @@
+command: analyze
+module: regression_unknown_escape.lina
+expect:
+  error_contains: 'unknown escape `\q`'
+tags:
+- regression
+- strings
+covers:
+- strings

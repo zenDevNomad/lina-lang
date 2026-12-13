@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml
+---
+{ order @(id: 7, (draft: true) if false, status: "open"): { line @(n: 1): "a" } }

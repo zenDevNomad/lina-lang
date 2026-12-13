@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "++",
+    "reduce",
+    "object"
+  ],
+  "notes": "++ on objects is checked against the collection limit as the accumulator grows",
+  "flags": [
+    "--max-items=1000"
+  ]
+}

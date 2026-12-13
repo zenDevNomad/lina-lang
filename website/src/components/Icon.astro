@@ -1,0 +1,17 @@
+---
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+
+interface Props {
+  name: string;
+  weight?: "regular" | "bold" | "fill" | "duotone";
+  size?: number;
+  class?: string;
+}
+const { name, weight = "regular", size = 20, class: className } = Astro.props;
+const file = weight === "regular" ? name : `${name}-${weight}`;
+const resolve = createRequire(import.meta.url).resolve;
+const source = readFileSync(resolve(`@phosphor-icons/core/assets/${weight}/${file}.svg`), "utf8");
+---
+<svg class:list={["glyph", className]} width={size} height={size} viewBox="0 0 256 256" fill="currentColor"
+  aria-hidden="true" focusable="false" set:html={source.slice(source.indexOf(">") + 1, source.lastIndexOf("</svg>"))}/>

@@ -1,0 +1,19 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  upperEven: Strings.mapString("logistics", (c, i) -> if (i % 2 == 0)
+    upper(c)
+  else
+    c),
+  mask: Strings.mapString("4111222233334444", (c, i) -> if (i < 12)
+    "*"
+  else
+    c),
+  doubled: Strings.mapString("abc", (c, i) -> c ++ c),
+  dropVowels: Strings.mapString("container", (c, i) -> if ("aeiou" contains c)
+    ""
+  else
+    c)
+}

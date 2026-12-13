@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.paths",
+  "claim": "A module path that names no standard library module and no file is `LC013` (\"there is no module `Nope`\")."
+}

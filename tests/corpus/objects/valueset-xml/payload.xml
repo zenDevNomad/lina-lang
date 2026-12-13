@@ -1,0 +1,5 @@
+<meter serial="E-100">
+  <reading unit="kWh">120.5</reading>
+  <reading unit="kWh">98.1</reading>
+  <tariff><name>Night</name></tariff>
+</meter>

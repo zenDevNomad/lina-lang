@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "A literal argument is checked by value: `var f = (x: \"a\" | \"b\") -> …` rejects `f(\"c\")`; `var f = (x: Object) -> …` rejects `f(\"a\")`, and `upper(1)` is rejected because nothing but text fits `String`; `upper(null)` is accepted."
+}

@@ -1,0 +1,4 @@
+[
+  "a/b" splitBy /\//,
+  "a.b" splitBy /\./
+]

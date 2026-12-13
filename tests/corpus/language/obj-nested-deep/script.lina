@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ l1: { l2: { l3: { l4: { l5: "deep", arr: [{ l6: [1, { l7: true }] }] } } } } }

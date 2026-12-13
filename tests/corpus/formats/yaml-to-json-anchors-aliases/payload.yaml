@@ -1,0 +1,6 @@
+defaults: &defaults
+  timeout: 30
+  retries: 2
+primary: *defaults
+backup:
+  host: backup.internal

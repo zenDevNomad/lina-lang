@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  a: 1,
+  b: 2,
+  c: 1,
+  d: 3
+}
+  distinctBy $

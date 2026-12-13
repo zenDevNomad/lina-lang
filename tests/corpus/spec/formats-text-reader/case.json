@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.text.reader",
+  "claim": "The input becomes one String: the bytes decoded in `encoding` (default UTF-8). … Input that is not valid in the encoding is an error at its byte offset (\"the input is not valid UTF-8 (offset 3)\"); nothing is dropped or replaced."
+}

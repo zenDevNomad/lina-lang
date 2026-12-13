@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.selectors",
+  "claim": "or \"… is not declared on every member of `…`\" for a union of object types that declare it only in part."
+}

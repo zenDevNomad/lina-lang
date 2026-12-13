@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "distinctBy",
+    "timeout"
+  ],
+  "notes": "hashing a value whose parts are shared checks the deadline as it walks it",
+  "flags": [
+    "--timeout=20ms"
+  ]
+}

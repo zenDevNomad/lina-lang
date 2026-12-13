@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "write",
+    "json"
+  ],
+  "notes": "written JSON is pretty-printed by default and returned as a string."
+}

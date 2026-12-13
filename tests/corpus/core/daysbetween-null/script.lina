@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+daysBetween(null, |2026-01-01|)

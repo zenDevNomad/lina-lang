@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.entrySet({
+  iban: "DE89370400440532013000",
+  currency: "EUR",
+  balance: 1520.75
+})

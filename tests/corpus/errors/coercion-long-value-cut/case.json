@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercion",
+    "error",
+    "message"
+  ],
+  "notes": "A value longer than 80 characters is cut to 77 and `...`."
+}

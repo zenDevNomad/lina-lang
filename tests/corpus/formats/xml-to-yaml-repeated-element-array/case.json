@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "yaml",
+    "selectors"
+  ],
+  "notes": "The repeated elements collected into an array write as a YAML sequence."
+}

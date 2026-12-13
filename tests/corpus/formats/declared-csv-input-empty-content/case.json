@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "input",
+    "csv",
+    "edge"
+  ],
+  "notes": "A declared input given as empty content reads as empty: an empty CSV is []."
+}

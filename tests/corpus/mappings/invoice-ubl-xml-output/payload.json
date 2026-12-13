@@ -1,0 +1,12 @@
+{
+  "number": "NO-2026-3310",
+  "issued": "2026-10-01",
+  "currency": "NOK",
+  "taxPercent": 25,
+  "seller": "Fjellstue Kontorservice AS",
+  "buyer": "Bergvik Havbruk AS",
+  "lines": [
+    {"name": "Office chair ergonomic", "unit": "C62", "qty": 4, "price": 2890},
+    {"name": "Desk lamp LED", "unit": "C62", "qty": 6, "price": 449.9}
+  ]
+}

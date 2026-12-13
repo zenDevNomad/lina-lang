@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  arabicIndic: Strings.isNumeric("٣٤٥"),
+  fullwidth: Strings.isNumeric("１２３"),
+  superscript: Strings.isNumeric("²"),
+  roman: Strings.isNumeric("Ⅻ"),
+  exponent: Strings.isNumeric("1e5")
+}

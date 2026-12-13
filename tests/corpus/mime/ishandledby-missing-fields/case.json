@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "mime",
+    "objects"
+  ],
+  "notes": "A media type object needs a type and a subtype; one without them is rejected."
+}

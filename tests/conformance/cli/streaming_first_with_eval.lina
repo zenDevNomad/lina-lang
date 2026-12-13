@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+(payload filter ((item) -> item.active)) find ((item) -> contains(item.name, "a"))

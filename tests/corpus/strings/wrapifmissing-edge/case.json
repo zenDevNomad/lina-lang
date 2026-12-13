@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "wrapIfMissing",
+    "edge",
+    "null",
+    "empty"
+  ],
+  "notes": "an empty text gets only one wrapper, and a text equal to the wrapper counts as already wrapped"
+}

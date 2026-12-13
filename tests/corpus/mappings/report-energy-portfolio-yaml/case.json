@@ -1,0 +1,16 @@
+{
+  "tags": [
+    "mapping",
+    "report",
+    "energy",
+    "yaml",
+    "groupBy",
+    "pluck",
+    "avg",
+    "max",
+    "min",
+    "as-string-format",
+    "percentages"
+  ],
+  "notes": "the YAML writer quotes formatted strings that look like numbers (\"439.9\") but not ones with grouping commas (1,977.2)."
+}

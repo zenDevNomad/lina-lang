@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var multiplier = (k) -> (x) -> x * k
+var triple = multiplier(3)
+---
+[triple(5), multiplier(10)(7)]

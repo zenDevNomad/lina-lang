@@ -1,0 +1,4 @@
+%lina 0.1
+ns p http://p
+---
+{p#a: null}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+do {
+  var depot = "Rotterdam"
+  ---
+  Runtime.location(depot)
+}

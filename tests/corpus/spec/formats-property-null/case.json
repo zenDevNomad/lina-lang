@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "a property whose value is `null` has the wrong type for all of them."
+}

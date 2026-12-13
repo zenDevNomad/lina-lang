@@ -1,0 +1,1 @@
+LC017 `maxBy` cannot take `Array<Nothing>` and `(item, index, extra) -> …`

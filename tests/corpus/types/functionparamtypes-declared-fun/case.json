@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "functionParamTypes",
+    "functionReturnType",
+    "function"
+  ],
+  "notes": "a parameter with a default value is reported as optional."
+}

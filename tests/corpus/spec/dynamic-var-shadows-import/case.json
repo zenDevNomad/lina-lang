@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.scoping",
+  "claim": "A header `var` shadows an imported name and a `lina::Core` function of the same name. With `import capitalize from lina::core::Strings` and `var capitalize = (s) -> \"mine:\" ++ s`, `capitalize(\"a\")` is `\"mine:a\"`."
+}

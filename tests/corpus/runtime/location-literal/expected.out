@@ -1,0 +1,15 @@
+{
+  "start": {
+    "index": 91,
+    "line": 5,
+    "column": 18
+  },
+  "end": {
+    "index": 95,
+    "line": 5,
+    "column": 22
+  },
+  "locationString": "\n5| Runtime.location(true)\n                    ^^^^",
+  "text": "Runtime.location(true)",
+  "sourceIdentifier": "script"
+}

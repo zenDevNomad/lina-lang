@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "capitalize",
+    "whitespace",
+    "edge"
+  ],
+  "notes": "tabs and newlines between words become single spaces while runs of spaces are kept"
+}

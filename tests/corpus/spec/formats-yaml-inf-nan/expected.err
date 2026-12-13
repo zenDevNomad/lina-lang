@@ -1,0 +1,2 @@
+LR007
+cannot read `a: .inf` as YAML: `.inf` is not a number Lina can represent: Lina numbers are exact decimals, without infinities or NaN; quote it to read it as text (line 1, column 4)

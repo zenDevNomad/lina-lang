@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+Values.update(payload, [Values.field("legs"), Values.index(0), Values.field("gate")]) with ((it, index2) -> "C14")

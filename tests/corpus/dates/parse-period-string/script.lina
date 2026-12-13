@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  p: "P1Y2M3D" as Period,
+  d: "PT36H" as Period,
+  kind: typeOf("P2D" as Period)
+}

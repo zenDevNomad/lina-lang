@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "pluralize",
+    "null",
+    "empty"
+  ],
+  "notes": "a blank string has no word, so it stays as it is"
+}

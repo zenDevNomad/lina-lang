@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  mmm: |2024-09-05| as String { format: "MMM" },
+  mmmm: |2024-09-05| as String { format: "MMMM" },
+  full: |2024-09-05| as String { format: "d MMMM yyyy" },
+  mmmmm: |2024-09-05| as String { format: "MMMMM" }
+}

@@ -1,0 +1,18 @@
+{
+  "parts": [
+    "region",
+    "customer",
+    "id"
+  ],
+  "beforeSlash": "region",
+  "afterSlash": "customer/id",
+  "beforeLastDot": "archive.tar",
+  "afterLastDot": "gz",
+  "missingBefore": "",
+  "missingAfter": "",
+  "nullParts": null,
+  "nullBefore": null,
+  "nullAfter": null,
+  "nullBeforeLast": null,
+  "nullAfterLast": null
+}

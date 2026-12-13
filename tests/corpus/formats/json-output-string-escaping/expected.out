@@ -1,0 +1,9 @@
+{
+  "q": "say \"hi\"",
+  "bs": "a\\b",
+  "nl": "x\ny",
+  "tab": "a\tb",
+  "ctrl": "\u0001",
+  "slash": "a/b",
+  "uni": "é😀"
+}

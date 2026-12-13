@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "time",
+    "timezone",
+    "error"
+  ],
+  "notes": "A Time carries a fixed offset, so a region zone is rejected; the zone is a TimeZone, since a String that names one is not converted."
+}

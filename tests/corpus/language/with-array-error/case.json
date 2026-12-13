@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "with",
+    "array",
+    "error"
+  ],
+  "notes": "`with` sets paths in Objects only; on an Array it would have to guess, so it fails as on a Number."
+}

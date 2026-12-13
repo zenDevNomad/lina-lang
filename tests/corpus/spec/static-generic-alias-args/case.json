@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.generics",
+  "claim": "Type arguments of a generic alias are applied where the alias is used: `{ value: \"a\" } is Box<Number>` is `false` and `x: Box<String>` checks the field"
+}

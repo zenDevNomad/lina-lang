@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  two: Arrays.drop([
+    "mon",
+    "tue",
+    "wed",
+    "thu"
+  ], 2),
+  zero: Arrays.drop([1, 2, 3], 0),
+  all: Arrays.drop([1, 2, 3], 3)
+}

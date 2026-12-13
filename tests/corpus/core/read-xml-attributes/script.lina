@@ -1,0 +1,8 @@
+%lina 0.1
+var doc = read("<pkg id='P9'><weight unit='kg'>4.2</weight></pkg>", "application/xml")
+---
+{
+  id: doc.pkg.@id,
+  unit: doc.pkg.weight.@unit,
+  w: doc.pkg.weight
+}

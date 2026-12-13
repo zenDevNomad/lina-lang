@@ -1,0 +1,12 @@
+command: eval
+module: string_slicing.lina
+payload:
+  file: string_slicing.payload.json
+expect:
+  json: string_slicing.expected.json
+tags:
+- collections
+- strings
+covers:
+- collections
+- strings

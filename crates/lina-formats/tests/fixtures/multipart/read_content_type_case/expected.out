@@ -1,0 +1,16 @@
+{
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        },
+        "Content-Type": "Application/JSON ; charset=utf-8"
+      },
+      content: {
+        a: 1
+      } as Object {raw: "eyJhIjogMX0=" as Binary {base: "64"}, encoding: "utf-8", mediaType: "Application/JSON ; charset=utf-8", mimeType: "application/json"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

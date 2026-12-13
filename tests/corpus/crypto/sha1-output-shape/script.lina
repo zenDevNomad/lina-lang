@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+{
+  sha1Len: sizeOf(Crypto.SHA1("x")),
+  md5Len: sizeOf(Crypto.MD5("x")),
+  lower: Crypto.SHA1("x") == lower(Crypto.SHA1("x"))
+}

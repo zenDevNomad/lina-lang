@@ -1,0 +1,22 @@
+{
+  "params": [
+    {
+      "paramType": "String",
+      "name": "sku",
+      "optional": false
+    },
+    {
+      "paramType": "Number",
+      "name": "qty",
+      "optional": false
+    }
+  ],
+  "untyped": [
+    {
+      "paramType": "Any",
+      "name": "a",
+      "optional": false
+    }
+  ],
+  "returns": null
+}

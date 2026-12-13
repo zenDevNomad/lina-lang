@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ k: |00:30:00| as String { format: "k:mm" }, K: |12:30:00| as String { format: "K:mm a" } }

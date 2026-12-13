@@ -1,0 +1,6 @@
+{
+  "after": "a1 bX c3 bX",
+  "notAfter": "foo.bar BAR",
+  "bounded": "x# xx# xxx# xxxx4",
+  "lambda": "EUR10 USD40"
+}

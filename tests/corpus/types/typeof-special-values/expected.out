@@ -1,0 +1,8 @@
+{
+  pattern: Regex,
+  blob: Binary,
+  key: Key,
+  link: Uri,
+  typeValue: Type,
+  typeOfType: Type
+}

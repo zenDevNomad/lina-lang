@@ -1,0 +1,24 @@
+--XB
+Content-Disposition: form-data; name="s"
+
+héllo
+--XB
+Content-Disposition: form-data; name="b"
+
+hi
+--XB
+Content-Type: image/png
+Content-Disposition: form-data; name="p"
+
+x
+--XB
+Content-Type: application/octet-stream
+Content-Disposition: form-data; name="o"
+
+y
+--XB
+Content-Type: text/plain
+Content-Disposition: form-data; name="t"
+
+hi
+--XB--

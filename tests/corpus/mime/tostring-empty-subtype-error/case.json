@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toString",
+    "mime",
+    "error"
+  ],
+  "notes": "Writing a MIME type without a subtype is an error."
+}

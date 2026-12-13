@@ -1,0 +1,8 @@
+%lina 0.1
+var field = "postcode"
+---
+{
+  dynamic: payload[(field)],
+  concat: payload[("post" ++ "code")],
+  fromVar: payload[(vars.f)]
+}

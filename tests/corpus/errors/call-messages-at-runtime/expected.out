@@ -1,0 +1,7 @@
+[
+  "`dateTime` cannot take Object `{}`",
+  "`toHex` cannot take String `\"a\"`",
+  "`namesOf` cannot take Array `[]`",
+  "`keysOf` cannot take Number `1`",
+  "`mergeWith` cannot take Number `1` and Object `{}`"
+]

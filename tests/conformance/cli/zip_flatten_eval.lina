@@ -1,0 +1,11 @@
+input payload: {
+  ids: Array<Number>,
+  tags: Array<String>,
+  groups: Array<Array<Number>>
+}
+---
+{
+  zipped: zip(payload.ids, payload.tags),
+  flat: flatten(payload.groups),
+  nullFlat: flatten(null)
+}

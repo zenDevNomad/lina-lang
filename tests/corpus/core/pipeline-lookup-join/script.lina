@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+var tariffs = payload.tariffs
+  groupBy $.code
+---
+payload.contracts
+  map ((c) -> { msisdn: c.msisdn, tariff: tariffs[(c.tariff)][(0)].name ?? "unknown" })

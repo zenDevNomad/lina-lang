@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload.catalog.*book
+  map { title: $.title, year: $.year as Number }

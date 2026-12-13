@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  offset: |-03:00|,
+  zulu: |Z|,
+  kind: typeOf(|+11:00|)
+}

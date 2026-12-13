@@ -1,0 +1,5 @@
+<roster>
+  <employee role="dev">Ana</employee>
+  <employee role="dev">Ben</employee>
+  <employee role="lead">Chen</employee>
+</roster>

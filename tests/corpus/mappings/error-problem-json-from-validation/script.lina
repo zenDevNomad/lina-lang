@@ -1,0 +1,32 @@
+%lina 0.1
+output application/problem+json
+import { some } from "lina::core::Arrays"
+var failed = payload.results
+  filter ((r) -> !r.valid)
+var errorBase = "https://errors.alpenstrom-energy.example"
+var severity = (field: String) -> match (field) {
+  "meterId" -> "fatal",
+  "readingKwh" -> "fatal",
+  _ -> "warning"
+}
+---
+{
+  type: errorBase ++ "/validation",
+  title: "Meter reading upload failed validation",
+  status: if (failed
+    some ((it) -> severity(it.field) == "fatal"))
+    422
+  else
+    400,
+  detail: "$(sizeOf(failed)) of $(sizeOf((payload.results))) checks failed for meter reading upload",
+  instance: "/meter-readings/" ++ payload.batchId,
+  "invalid-params": failed
+    map ((r) -> {
+      name: r.field,
+      reason: r.message,
+      severity: severity(r.field),
+      (rejectedValue: r.value) if r.value != null
+    }),
+  fatalCount: sizeOf(failed
+    filter severity($.field) == "fatal")
+}

@@ -1,0 +1,36 @@
+%lina 0.1
+output application/json
+import { countBy, sumBy } from "lina::core::Arrays"
+var bucket = (t) -> match (t.priority) {
+  p if p startsWith "P1" -> "critical",
+  p matches /P[23].*/ -> "normal",
+  _ -> "low"
+}
+var isOpen = (t) -> t.status != "CLOSED"
+---
+{
+  byPriority: payload
+    groupBy bucket($)
+    mapObject ((rows, b) -> {
+      (b): {
+        open: rows countBy ((it) -> isOpen(it)),
+        closed: rows countBy ((it) -> !isOpen(it)),
+        effortHours: rows sumBy ((it) -> it.effortHours)
+      }
+    }),
+  byStatus: payload
+    groupBy $.status
+    mapObject ((rows, s) -> { (s): rows.key }),
+  oldestOpen: ((payload
+    filter isOpen($)
+    orderBy $.openedAt))[(0)].key,
+  assignees: payload
+    groupBy $.assignee ?? "unassigned"
+    mapObject ((rows, who) -> {
+      (who): {
+        tickets: sizeOf(rows),
+        openEffort: ((rows
+          filter isOpen($))) sumBy ((it) -> it.effortHours)
+      }
+    })
+}

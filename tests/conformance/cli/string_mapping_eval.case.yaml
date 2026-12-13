@@ -1,0 +1,10 @@
+command: eval
+module: string_mapping_eval.lina
+payload:
+  file: string_mapping_eval.payload.json
+expect:
+  json: string_mapping_eval.expected.json
+tags:
+- strings
+covers:
+- strings

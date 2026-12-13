@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Timer from "lina::util::Timer"
+---
+if (sizeOf(payload) > 5)
+  Timer.duration(sum(payload))
+else
+  "short"

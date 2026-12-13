@@ -1,0 +1,29 @@
+{
+  "customer": "0000550123",
+  "inSync": false,
+  "action": "REVIEW",
+  "criticalChanged": [
+    "name"
+  ],
+  "changedFields": [
+    "name",
+    "email"
+  ],
+  "patch": {
+    "NAME1": "Holloway & Daughters Ltd",
+    "SMTP_ADDR": "accounts@holloway.example"
+  },
+  "previous": {
+    "NAME1": "Holloway & Sons Ltd",
+    "SMTP_ADDR": "ap@holloway.example"
+  },
+  "unmappedCrmFields": [
+    "segment",
+    "owner"
+  ],
+  "audit": {
+    "comparedFields": 5,
+    "changedCount": 2,
+    "owner": "t.ashford"
+  }
+}

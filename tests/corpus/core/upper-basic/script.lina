@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  word: upper("invoice"),
+  mixed: upper("Ship-To Address 42"),
+  empty: upper(""),
+  already: upper("EUR")
+}

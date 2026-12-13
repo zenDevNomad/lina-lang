@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "write",
+    "yaml"
+  ],
+  "notes": "2^40 shared leaves: the YAML writer stops at the string size limit as it builds its text",
+  "flags": [
+    "--max-string-size=1K"
+  ]
+}

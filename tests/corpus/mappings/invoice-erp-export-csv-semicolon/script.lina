@@ -1,0 +1,36 @@
+%lina 0.1
+output application/csv separator=";" header=true
+var taxRates = {
+  A0: 0,
+  A1: 19,
+  A2: 7
+}
+var sapDate = (d: String): String -> (d as Date) as String { format: "dd.MM.yyyy" }
+var kunnr = (ref: String): String -> do {
+  var parts = ref splitBy ":"
+  ---
+  if (parts[(0)] == "SAP")
+    parts[(1)]
+  else
+    "ONE-TIME"
+}
+---
+payload.invoices
+  flatMap ((inv) -> inv.items
+    map ((it, idx) -> do {
+      var net = it.qty * it.price
+      var key = it.taxKey ?? "A1"
+      ---
+      {
+        BELNR: inv.id,
+        POSNR: (idx + 1) * 10,
+        BLDAT: sapDate(inv.date),
+        KUNNR: kunnr(inv.customerRef),
+        MATNR: it.material,
+        MENGE: it.qty as String { format: "0.000" },
+        NETWR: net as String { format: "0.00" },
+        MWSKZ: key,
+        MWSBP: (net * (taxRates[(key)] ?? 0) / 100) as String { format: "0.00" },
+        WAERS: inv.currency
+      }
+    }))

@@ -1,0 +1,11 @@
+output application/json indent=false
+var pattern = "#,##0.00;#,##0.00-"
+var printed = (-1234.5) as String { format: pattern, locale: "de" }
+---
+[
+  printed,
+  printed as Number { format: pattern, locale: "de" },
+  "1.25-" as Number { format: "0.00;0.00-" },
+  "12.00 CR" as Number { format: "0.00' DR';0.00' CR'" },
+  "12300" as Number { format: "0'00'" }
+]

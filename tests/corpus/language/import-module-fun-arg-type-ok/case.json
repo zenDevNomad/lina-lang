@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "import",
+    "types",
+    "module",
+    "coercion"
+  ],
+  "notes": "Arguments of an imported module function pass the check when they fit its declared parameter types; a Number is written as text with interpolation."
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+payload.template replace /\{(\w+)\}/ with ((m) -> payload.values[(m[(1)])] ?? "?")

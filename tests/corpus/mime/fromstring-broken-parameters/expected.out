@@ -1,0 +1,24 @@
+{
+  "trailing": {
+    "success": true,
+    "result": {
+      "type": "text",
+      "subtype": "plain",
+      "parameters": {
+        "charset": "utf-8"
+      }
+    }
+  },
+  "noEquals": {
+    "success": false,
+    "error": {
+      "message": "`text/plain; utf-8` is not a MIME type: a parameter has no `=`"
+    }
+  },
+  "noName": {
+    "success": false,
+    "error": {
+      "message": "`text/plain; =utf-8` is not a MIME type: a parameter name is empty"
+    }
+  }
+}

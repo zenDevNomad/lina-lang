@@ -1,0 +1,40 @@
+%lina 0.1
+output application/json
+ns s http://schemas.xmlsoap.org/soap/envelope/
+ns t http://ws.tarifa-energia.example/quote
+var body = payload.s#Envelope.s#Body
+var periodHours = {
+  punta: 8,
+  llano: 8,
+  valle: 8
+}
+var tariffs = (q) -> q.*t#Tariff
+  map ((tr) -> {
+    name: tr.@name,
+    kwhPrice: tr as Number,
+    hoursPerDay: periodHours[(tr.@name)] ?? 0
+  })
+---
+match (body) {
+  b if b.s#Fault? -> { status: "FAULT", reason: b.s#Fault.faultstring },
+  b if b.t#QuoteResponse? -> do {
+    var q = b.t#QuoteResponse
+    var ts = tariffs(q)
+    ---
+    {
+      status: "OK",
+      quoteId: q.t#QuoteId,
+      monthly: q.t#Monthly as Number,
+      yearly: q.t#Monthly as Number * 12,
+      tariffs: ts,
+      cheapest: (ts minBy $.kwhPrice).name,
+      weightedAvgKwh: round(sum(ts
+        map $.kwhPrice * $.hoursPerDay) / 24 * 10000) / 10000
+    }
+  },
+  it -> {
+    status: "UNEXPECTED",
+    elements: keysOf(body)
+      map $ as String
+  }
+}

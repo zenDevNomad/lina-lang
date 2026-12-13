@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  inc: payload.stock.level + 1,
+  gt: payload.stock.level > 50,
+  concat: payload.stock.level ++ " units"
+}

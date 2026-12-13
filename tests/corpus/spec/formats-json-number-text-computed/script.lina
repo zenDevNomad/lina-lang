@@ -1,0 +1,9 @@
+output application/json indent=false
+---
+[
+  sum([payload[0]]),
+  payload[0] * 1,
+  payload[1] as String,
+  read("[2.0]", "json"),
+  payload[2]
+]

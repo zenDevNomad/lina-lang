@@ -1,0 +1,7 @@
+{
+  seconds: 1704103200,
+  millis: 1704103200000 as Number {unit: "milliseconds"},
+  fromSeconds: |2024-01-01T10:00:00Z|,
+  fromMillis: |2024-01-01T10:00:00Z| as DateTime {unit: "milliseconds"},
+  duration: 5400
+}

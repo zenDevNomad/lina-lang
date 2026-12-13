@@ -1,0 +1,1 @@
+read(lina::core::Binaries::fromHex("610A3132FF"), "csv")

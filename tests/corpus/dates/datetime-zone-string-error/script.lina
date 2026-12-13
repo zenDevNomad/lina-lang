@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+Dates.dateTime({ year: 2024, month: 7, day: 14, hour: 9, minutes: 30, seconds: 0, timeZone: "Europe/Paris" })

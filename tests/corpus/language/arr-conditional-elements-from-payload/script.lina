@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[(payload.mobile) if payload.mobile?, (payload.landline) if payload.landline?, (payload.fax) if payload.fax != null]

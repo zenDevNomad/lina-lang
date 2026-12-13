@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "distinctBy",
+    "edge"
+  ],
+  "notes": "object equality is sensitive to key order."
+}

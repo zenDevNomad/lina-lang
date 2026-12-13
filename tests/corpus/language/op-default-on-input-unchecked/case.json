@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "checker",
+    "input",
+    "default"
+  ],
+  "notes": "An operand built from an input with default has no known type."
+}

@@ -1,0 +1,8 @@
+%lina 0.1
+var tank = { tank @(capacity: 5000, fuel: "diesel"): "T-9" }
+---
+{
+  cap: tank.tank.@capacity,
+  all: tank.tank.@,
+  value: tank.tank
+}

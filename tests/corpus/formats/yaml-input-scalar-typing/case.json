@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "yaml",
+    "json",
+    "scalars"
+  ],
+  "notes": "YAML 1.2 core scalars: decimal, hex and octal integers of any size, floats keeping their scale, booleans in any letter case; other text stays a String."
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ str: find("logistics", "zz"), rx: find("logistics", /\d/) }

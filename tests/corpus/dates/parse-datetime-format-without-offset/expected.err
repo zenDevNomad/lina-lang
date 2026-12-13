@@ -1,0 +1,2 @@
+LR002
+cannot convert String `"2024-03-07 10:20"` to DateTime with the format `yyyy-MM-dd HH:mm`: the pattern gives no time zone or offset

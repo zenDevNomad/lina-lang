@@ -1,0 +1,5 @@
+%lina 0.1
+export var twice = (n) -> n * step
+var step = 2
+export type Customer = { name: String }
+type Secret = { s: String }

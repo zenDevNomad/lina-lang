@@ -1,0 +1,4 @@
+<root xmlns:h="http://example.com/html" xmlns:f="http://example.com/furniture">
+  <h:table h:id="1">A</h:table>
+  <f:table f:id="2">B</f:table>
+</root>

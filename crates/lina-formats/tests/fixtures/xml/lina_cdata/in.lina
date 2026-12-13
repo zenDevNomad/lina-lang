@@ -1,0 +1,1 @@
+{a: {b: "x<y" as String {cdata: true}, c: "x]]>y" as String {cdata: true}, d: "" as String {cdata: true}, e: " " as String {cdata: true}, f: "x" as String {cdata: false}, g: 5 as Number {cdata: true}}}

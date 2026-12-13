@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+var nextDay = (d: Date): Date -> d + |P1D|
+---
+nextDay("2024-02-28")

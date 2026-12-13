@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "excel"
+  ],
+  "notes": "A carriage return is written as _x000D_, since XML parsers turn a literal one into a line feed."
+}

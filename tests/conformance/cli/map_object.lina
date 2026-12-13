@@ -1,0 +1,3 @@
+input payload: { meta: { region: String, secret: String, tier: String } }
+---
+mapObject(payload.meta, (value, key, index) -> { key: `${key}_${index}`, value: upper(value) })

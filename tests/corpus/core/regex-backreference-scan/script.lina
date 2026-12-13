@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  doubled: "hello aabb xyz" scan /(\w)\1/,
+  repeated: "abab" matches /(ab)\1/,
+  notRepeated: "abac" matches /(ab)\1/,
+  groups: "abab" match /(a)(b)\1\2/,
+  named: "2024-2024" matches /(?<y>\d{4})-\k<y>/,
+  tags: "<b>bold</b> <i>it</b>" scan /<(\w)>[^<]*<\/\1>/
+}

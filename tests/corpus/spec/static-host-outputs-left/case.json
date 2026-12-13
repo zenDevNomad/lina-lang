@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.compile",
+  "claim": "(a host's native outputs `application/java` and `application/vnd.lina.value` are left to the host)"
+}

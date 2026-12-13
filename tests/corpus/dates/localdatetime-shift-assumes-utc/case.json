@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "timezone",
+    "shift",
+    "localdatetime",
+    "edge"
+  ],
+  "notes": "Shifting a LocalDateTime treats it as UTC, regardless of the machine zone."
+}

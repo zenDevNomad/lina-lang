@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "and decoding bytes that are not valid in it (the byte `FF` as UTF-8) fail with `LR002`"
+}

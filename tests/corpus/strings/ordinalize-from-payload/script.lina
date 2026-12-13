@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { ordinalize } from "lina::core::Strings"
+---
+payload
+  map ((row) -> "$((row.runner)) finished $(ordinalize(((row.place) as Number)))")

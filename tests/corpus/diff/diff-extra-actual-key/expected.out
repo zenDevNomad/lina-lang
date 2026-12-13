@@ -1,0 +1,22 @@
+{
+  "ordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "an object of 1 entry",
+        "actual": "an object of 2 entries",
+        "path": "(root)"
+      }
+    ]
+  },
+  "unordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "an object of 1 entry",
+        "actual": "an object of 2 entries",
+        "path": "(root)"
+      }
+    ]
+  }
+}

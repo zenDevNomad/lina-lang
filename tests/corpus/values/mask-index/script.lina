@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+{
+  top: Values.mask([1, [2, 3], 4], 0) with ((it, index) -> "x"),
+  nested: Values.mask({ list: ["a", "b"] }, 1) with ((it, index) -> "?")
+}

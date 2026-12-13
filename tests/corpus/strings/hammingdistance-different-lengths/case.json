@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "hammingDistance",
+    "edge"
+  ],
+  "notes": "strings of different length give null rather than an error"
+}

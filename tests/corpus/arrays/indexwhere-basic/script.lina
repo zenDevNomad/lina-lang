@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  found: Arrays.indexWhere([
+    "draft",
+    "draft",
+    "posted",
+    "posted"
+  ], (s) -> s == "posted"),
+  missing: Arrays.indexWhere([1, 2, 3], (n) -> n > 3),
+  infix: Arrays.indexWhere([10, 20, 30], (it) -> it >= 20)
+}

@@ -1,0 +1,5 @@
+[
+  isEmpty(null),
+  null contains "a",
+  null find "x"
+]

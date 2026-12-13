@@ -1,0 +1,8 @@
+{
+  "account": "AT611904300234573201",
+  "transactions": [
+    {"ref": "INV-2026-0931", "amount": 1450.00, "valueDate": "2026-10-18"},
+    {"ref": "INV-2026-0940", "amount": 312.40, "valueDate": "2026-10-18"},
+    {"ref": "UNKNOWN-7781", "amount": 75.00, "valueDate": "2026-10-19"}
+  ]
+}

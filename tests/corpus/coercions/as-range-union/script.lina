@@ -1,0 +1,1 @@
+[(1 to 3) as Array<Number> | Null, (1 to 3) as Array<Number> | Range is Range, (1 to 3) as Array<String> | Null ?? "wrong item type"]

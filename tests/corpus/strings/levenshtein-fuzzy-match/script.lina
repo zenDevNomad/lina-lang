@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+import { levenshteinDistance } from "lina::core::Strings"
+var cities = [
+  "Amsterdam",
+  "Antwerp",
+  "Athens",
+  "Ankara"
+]
+---
+payload
+  map ((typo) -> {
+    typed: typo,
+    best: cities minBy ((c) -> levenshteinDistance(lower(typo), lower(c)))
+  })

@@ -1,0 +1,2 @@
+LR001
+the option `locale` of `as` must be a String, got Number `5`

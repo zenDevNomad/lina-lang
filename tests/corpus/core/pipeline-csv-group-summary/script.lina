@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+((payload
+  groupBy $.dept)) pluck ((rows, dept) -> {
+  dept: dept,
+  headcount: sizeOf(rows),
+  maxSalary: max(rows
+    map $.salary as Number)
+})

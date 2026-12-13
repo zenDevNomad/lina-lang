@@ -1,0 +1,13 @@
+{
+  "customer": "Okonkwo Builders Ltd",
+  "tiers": [
+    {"name": "GOLD", "minQty": 500, "pct": 12},
+    {"name": "BRONZE", "minQty": 50, "pct": 3},
+    {"name": "SILVER", "minQty": 200, "pct": 7}
+  ],
+  "lines": [
+    {"sku": "CEMENT-25KG", "qty": 240, "listPrice": 6.85},
+    {"sku": "REBAR-12MM-6M", "qty": 35, "listPrice": 11.4},
+    {"sku": "SAND-BULK-T", "qty": 520, "listPrice": 1.95}
+  ]
+}

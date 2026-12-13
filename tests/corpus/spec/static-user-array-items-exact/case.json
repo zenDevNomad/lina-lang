@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.assignability",
+  "claim": "For arguments of user functions the item types are compared exactly: `Array<1 | 2>` does not fit `Array<String>`."
+}

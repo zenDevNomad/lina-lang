@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "properties",
+    "json"
+  ],
+  "notes": "The properties reader keeps the file order of keys."
+}

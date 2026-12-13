@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.other",
+  "claim": "Function values are equal only to themselves: `f == f` is `true`, and two lambdas written alike are not equal."
+}

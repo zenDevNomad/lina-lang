@@ -1,0 +1,8 @@
+{
+  "fromValue": true,
+  "builtin": true,
+  "alias": true,
+  "union": false,
+  "literal": false,
+  "number": false
+}

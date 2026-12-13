@@ -1,0 +1,22 @@
+{
+  "longer": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "an array of 3 items",
+        "actual": "an array of 2 items",
+        "path": "(root)"
+      }
+    ]
+  },
+  "shorter": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "an array of 1 item",
+        "actual": "an array of 3 items",
+        "path": "(root)"
+      }
+    ]
+  }
+}

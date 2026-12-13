@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+payload.servers
+  map ((s) -> {
+    host: s.host,
+    unparenthesised: s.usedGb / s.totalGb * 100 as String { format: "0.0" } ++ "%",
+    parenthesised: (s.usedGb / s.totalGb * 100) as String { format: "0.0" } ++ "%",
+    rounded: round(s.usedGb / s.totalGb * 1000) / 10
+  })

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "types",
+    "checker"
+  ],
+  "notes": "Text where a type is expected passes the check, so an untaken branch does not fail."
+}

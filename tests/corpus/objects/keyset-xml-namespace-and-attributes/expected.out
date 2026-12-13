@@ -1,0 +1,21 @@
+{
+  "names": [
+    "carrier",
+    "carrier",
+    "weight"
+  ],
+  "namespaces": [
+    "urn:example:track",
+    "urn:example:track",
+    ""
+  ],
+  "attributes": [
+    {
+      "code": "DHL"
+    },
+    null,
+    {
+      "unit": "kg"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.binary.mapping",
+  "claim": "The reader returns the input bytes unchanged as one Binary. The writer writes a Binary as its bytes and a String as its UTF-8 bytes."
+}

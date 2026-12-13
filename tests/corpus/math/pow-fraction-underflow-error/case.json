@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "pow",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "the result is below the range of a double, so it is not given as 0."
+}

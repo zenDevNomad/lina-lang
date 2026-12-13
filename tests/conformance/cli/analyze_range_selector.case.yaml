@@ -1,0 +1,10 @@
+command: analyze
+module: analyze_range_selector.lina
+expect:
+  error_contains: 'a range selector needs an Array, a String or a Binary, got `Number`'
+tags:
+- analysis
+- selectors
+covers:
+- analysis
+- selectors

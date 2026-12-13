@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "avro",
+    "error"
+  ],
+  "notes": "A time-millis holds whole milliseconds; a finer time is an error, not truncated."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.similar",
+  "claim": "`1 ~= \"1\"`, `1 ~= \"1.0\"`, `true ~= \"true\"`, `|2024-01-01| ~= \"2024-01-01\"`, `({x: 1} pluck $$)[0] ~= \"x\"` and `typeOf(1) ~= \"Number\"` are all `true`. Arrays are compared item by item with `~=` (`[1] ~= [\"1\"]` is `true`). `null ~= \"null\"` is `false`."
+}

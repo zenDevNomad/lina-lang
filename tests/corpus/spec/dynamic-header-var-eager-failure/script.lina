@@ -1,0 +1,3 @@
+var unused = 1 / 0
+---
+"ok"

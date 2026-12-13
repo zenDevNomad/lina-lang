@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "healthcare",
+    "hl7",
+    "not",
+    "precedence",
+    "boolean",
+    "splitBy"
+  ],
+  "notes": "`not` has lower precedence than `and`, so the unparenthesised form negates the whole conjunction"
+}

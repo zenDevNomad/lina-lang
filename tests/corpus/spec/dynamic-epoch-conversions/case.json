@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "Number | DateTime | seconds since the epoch, or the `unit` given … fractional seconds are dropped … DateTime | Number | seconds since the epoch, or the `unit` given (only DateTime converts to Number); a fraction rounds toward negative infinity, so before 1970 `\\|1969-12-31T23:59:59.5Z\\| as Number` is `-1`"
+}

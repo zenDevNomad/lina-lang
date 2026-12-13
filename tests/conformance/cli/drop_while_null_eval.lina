@@ -1,0 +1,9 @@
+input payload: {
+  items: Array<Number>,
+  none: Null
+}
+---
+{
+  dropped: dropWhile(payload.items, (item) -> item < 3),
+  nullDropped: dropWhile(payload.none, (item) -> true)
+}

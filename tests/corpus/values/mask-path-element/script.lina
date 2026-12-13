@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+Values.mask([
+  { iban: "DE1", owner: "a" },
+  {
+    iban: "DE2",
+    owner: "b",
+    sub: { iban: "DE3" }
+  }
+], Values.field("iban")) with ((it, index) -> "***")

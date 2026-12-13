@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+ns xsi http://www.w3.org/2001/XMLSchema-instance
+---
+{ policy @(xsi#nil: "true", plain: "y"): null }

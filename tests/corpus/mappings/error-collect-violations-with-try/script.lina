@@ -1,0 +1,40 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+var required = [
+  "employeeId",
+  "startDate",
+  "salary",
+  "costCenter"
+]
+var missing = (rec) -> required
+  filter ((f) -> isBlank(rec[(f)] as String ?? ""))
+var checkDate = (rec) -> do {
+  var r = try(() -> rec.startDate as Date { format: "yyyy-MM-dd" })
+  ---
+  if (rec.startDate == null || r.success)
+    []
+  else
+    [{ field: "startDate", problem: "not an ISO date: " ++ rec.startDate }]
+}
+var checkSalary = (rec) -> do {
+  var r = try(() -> rec.salary as Number)
+  ---
+  if (rec.salary == null || r.success)
+    []
+  else
+    [{ field: "salary", problem: "not numeric" }]
+}
+---
+payload
+  map ((rec, idx) -> do {
+    var violations = ((missing(rec)
+      map { field: $, problem: "required" })) ++ checkDate(rec) ++ checkSalary(rec)
+    ---
+    {
+      row: idx + 1,
+      employeeId: rec.employeeId,
+      valid: isEmpty(violations),
+      violations: violations
+    }
+  })

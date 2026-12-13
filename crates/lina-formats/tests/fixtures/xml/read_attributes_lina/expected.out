@@ -1,0 +1,6 @@
+{
+  a @(x: "1", y: "2", e: ""): {
+    b @(z: "3"): "t",
+    c @(q: "<&\"'>"): null
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

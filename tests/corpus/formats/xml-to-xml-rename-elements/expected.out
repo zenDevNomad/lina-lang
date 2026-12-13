@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Order>
+  <OrderId>77</OrderId>
+  <Lines>
+    <Line no="1">Widget</Line>
+    <Line no="2">Gadget</Line>
+  </Lines>
+</Order>

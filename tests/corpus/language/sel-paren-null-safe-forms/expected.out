@@ -1,0 +1,14 @@
+{
+  "unparenthesized": null,
+  "index": null,
+  "field": null,
+  "present": [
+    {
+      "sku": "a"
+    },
+    {
+      "sku": "b"
+    }
+  ],
+  "nested": "b"
+}

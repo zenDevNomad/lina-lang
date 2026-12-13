@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml
+---
+{ booking @(ref: "BK-77", on: |2024-11-08| as String { format: "dd/MM/yyyy" }): { checkIn: |2024-11-08T15:00:00+01:00| as String { format: "EEE HH:mm" } } }

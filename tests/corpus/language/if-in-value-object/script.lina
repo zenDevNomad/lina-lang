@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+---
+payload
+  map {
+    id: $.id,
+    tier: if ($.spend > 1000)
+      "gold"
+    else
+      "basic",
+    flag: if ($.spend == 0)
+      null
+    else
+      true
+  }

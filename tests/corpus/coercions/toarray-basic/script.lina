@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  code: Coercions.toArray("GATE"),
+  empty: Coercions.toArray(""),
+  spaced: Coercions.toArray(" a b "),
+  digits: Coercions.toArray("2024")
+}

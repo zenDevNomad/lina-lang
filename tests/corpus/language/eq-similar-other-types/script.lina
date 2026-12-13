@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  boolStr: "true" ~= true,
+  caseDiff: "abc" ~= "ABC",
+  nulls: null ~= null,
+  nullStr: null ~= "null",
+  dates: |2024-01-01| ~= "2024-01-01"
+}

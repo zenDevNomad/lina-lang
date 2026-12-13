@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.encodings",
+  "claim": "An unknown name is an error (\"unknown character encoding `NAME`\")."
+}

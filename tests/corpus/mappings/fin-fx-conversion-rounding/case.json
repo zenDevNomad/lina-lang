@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "finance",
+    "fx",
+    "rounding",
+    "lookup",
+    "multiple-inputs",
+    "format-number",
+    "reduce"
+  ],
+  "notes": "the rates input is a second JSON document keyed by currency; half-up rounding is done through the number format"
+}

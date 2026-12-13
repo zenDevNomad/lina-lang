@@ -1,0 +1,9 @@
+[
+  camelize("a_b"),
+  countBy([1, 2, 3], (n) -> n > 1),
+  keySet({ a: 1 }),
+  fromHex("ff"),
+  isLeapYear(|2024-01-01|),
+  toNumber("5"),
+  toHex("A" as Binary)
+]

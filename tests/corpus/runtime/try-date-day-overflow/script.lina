@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Runtime from "lina::Runtime"
+---
+Runtime.try(() -> "31-02-2025" as Date { format: "dd-MM-yyyy" })

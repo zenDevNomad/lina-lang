@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "Every header `var` of the main script is evaluated, so one that fails makes the script fail even when nothing uses it"
+}

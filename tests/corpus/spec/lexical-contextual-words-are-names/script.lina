@@ -1,0 +1,19 @@
+var some = 1
+var to = 2
+var is = 3
+var matches = 4
+var do = 5
+var schema = 6
+var format = 7
+var annotation = 8
+---
+[
+  some,
+  to,
+  is,
+  matches,
+  do,
+  schema,
+  format,
+  annotation
+]

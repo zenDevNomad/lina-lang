@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  csv: write([{ a: 1 as Number { format: "#,##0.00" }, b: 0.333 as Number { format: "#.#" } }], "application/csv"),
+  xml: write({ r: { a: 1234.5 as Number { format: "#,##0.00" } } }, "application/xml"),
+  text: write(0.000001 as Number { format: "#.#" }, "text/plain"),
+  json: write({ a: 1 as Number { format: "#,##0.00" } }, "application/json"),
+  yaml: write({ a: 1 as Number { format: "#,##0.00" } }, "application/yaml")
+}

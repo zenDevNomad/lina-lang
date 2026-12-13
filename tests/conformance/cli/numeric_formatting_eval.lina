@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  banker: withScale(toNumber(payload.bankers), 2, "halfEven"),
+  display: formatNumber(toNumber(payload.amount), 2),
+  displayUp: formatNumber(toNumber(payload.bankers), 2, "up"),
+  stored: withScale(toNumber(payload.amount), 2)
+}

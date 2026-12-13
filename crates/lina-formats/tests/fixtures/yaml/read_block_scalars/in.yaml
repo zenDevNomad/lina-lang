@@ -1,0 +1,24 @@
+lit: |
+  line1
+  line2
+lit_strip: |-
+  x
+  y
+
+lit_keep: |+
+  x
+
+
+fold: >
+  folded
+  text
+
+  para
+  more
+fold_strip: >-
+  a
+  b
+indented: |2
+    two extra
+   one extra
+last: end

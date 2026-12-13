@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+{
+  hasNegative: Tree.nodeExists(payload, (v, p) -> v is Number && v < 0),
+  hasRefund: Tree.nodeExists(payload, (v, p) -> v == "refund"),
+  hasZero: Tree.nodeExists(payload, (v, p) -> v == 0)
+}

@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+// A value keeps the namespace of its key when it is an item of a
+// multi-value selection or a value that an object function passes on.
+ns inv http://example.com/invoice
+var doc = { inv#lines: { inv#line: "A", inv#line: "B", note: "x" } }
+---
+{
+  items: doc.lines.*line map (line) -> line.#,
+  values: doc.lines mapObject (value, key) -> { (key): value.# },
+  single: doc.lines.line.#,
+  several: doc.lines.*line.#,
+  descendants: doc..#
+}

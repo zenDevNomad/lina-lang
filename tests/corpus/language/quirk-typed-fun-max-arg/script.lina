@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+var offset = params.offset as Number
+var limit = params.limit as Number
+var link = (off: Number): String -> "/v2/orders?offset=" ++ off as String ++ "&limit=" ++ limit as String
+---
+{ self: link(offset), prev: link(max([offset - limit, 0])) }

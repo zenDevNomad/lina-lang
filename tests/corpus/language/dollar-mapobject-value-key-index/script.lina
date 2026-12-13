@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+{ north: 12, south: 7 }
+  mapObject { ($$ as String): { qty: $, idx: $$$ } }

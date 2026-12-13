@@ -1,0 +1,15 @@
+[
+  {
+    "city": "Graz",
+    "residents": [
+      "Lea",
+      "Ida"
+    ]
+  },
+  {
+    "city": "Linz",
+    "residents": [
+      "Tom"
+    ]
+  }
+]

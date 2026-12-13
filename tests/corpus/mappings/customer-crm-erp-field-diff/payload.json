@@ -1,0 +1,4 @@
+{
+  "crm": {"name": "Holloway & Daughters Ltd", "city": "Bristol", "zip": "BS1 4DJ", "vatId": "GB123456789", "email": "accounts@holloway.example", "segment": "SMB", "owner": "t.ashford"},
+  "erp": {"KUNNR": "0000550123", "NAME1": "Holloway & Sons Ltd", "ORT01": "Bristol", "PSTLZ": "BS1 4DJ", "STCEG": "GB123456789", "SMTP_ADDR": "ap@holloway.example"}
+}

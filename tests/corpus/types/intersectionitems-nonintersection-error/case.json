@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "intersectionItems",
+    "error"
+  ],
+  "notes": "the error message names Union although an intersection was expected."
+}

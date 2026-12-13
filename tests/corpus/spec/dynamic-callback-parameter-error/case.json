@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "A builtin checks callback parameters just as a direct call does. The checker reports `LC017` when it knows the argument has the wrong type. Otherwise the call fails with `LR001` when it receives such a value."
+}

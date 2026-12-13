@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  yes: ["GOLD", "SILVER"] contains "GOLD",
+  no: ["GOLD", "SILVER"] contains "gold"
+}

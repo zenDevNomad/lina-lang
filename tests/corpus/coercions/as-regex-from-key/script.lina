@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"kab" scan ("a(b)" as Key) as Regex

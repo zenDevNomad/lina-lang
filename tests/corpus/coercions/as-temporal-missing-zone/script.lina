@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  fromString: "2024-03-10T10:00:00" as DateTime,
+  fromLocal: |2024-03-10T10:00:00| as DateTime,
+  timeFromString: "10:00:00" as Time,
+  timeFromLocal: |10:00:00| as Time
+}

@@ -1,0 +1,29 @@
+{
+  minimal: {
+    headers: {
+      "Content-Disposition": {
+        name: "ref"
+      }
+    },
+    content: "R-1"
+  },
+  withMime: {
+    headers: {
+      "Content-Type": "text/plain",
+      "Content-Disposition": {
+        name: "ref"
+      }
+    },
+    content: "R-1"
+  },
+  withFile: {
+    headers: {
+      "Content-Type": "application/octet-stream",
+      "Content-Disposition": {
+        name: "scan",
+        filename: "scan.bin"
+      }
+    },
+    content: "abc"
+  }
+}

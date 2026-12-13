@@ -1,0 +1,37 @@
+{
+  "invoiceNo": "RE-2026-01877",
+  "currency": "CHF",
+  "lines": [
+    {
+      "pos": 1,
+      "item": "Consulting hours",
+      "gross": "1237.50",
+      "discount": "0.00",
+      "net": "1237.50",
+      "vatRate": 8.1,
+      "vat": "100.24"
+    },
+    {
+      "pos": 2,
+      "item": "Travel flat rate",
+      "gross": "120.00",
+      "discount": "60.00",
+      "net": "60.00",
+      "vatRate": 8.1,
+      "vat": "4.86"
+    },
+    {
+      "pos": 3,
+      "item": "Training manual",
+      "gross": "127.05",
+      "discount": "15.88",
+      "net": "111.17",
+      "vatRate": 2.6,
+      "vat": "2.89"
+    }
+  ],
+  "totalNet": "1408.67",
+  "totalVat": "107.99",
+  "totalGross": "1516.66",
+  "payable": "1516.65"
+}

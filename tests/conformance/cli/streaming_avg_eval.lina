@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+input payload: Array<Number>
+---
+avg(payload map ((item) -> item + 1))

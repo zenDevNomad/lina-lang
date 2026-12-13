@@ -1,0 +1,24 @@
+%lina 0.1
+// XML text and attributes, read as the declared types: attributes as
+// `@name` fields and with `key @(name: T)`, nested and repeated elements.
+input payload: {
+  order @(id: Number, rush: Boolean): {
+    placed: DateTime,
+    customer: { "@vip": Boolean, "#text": String },
+    line*: { "@sku": String, qty: Number, price: Number },
+    weight?: Number | Null
+  }
+} format application/xml
+output application/json
+var order = payload.order
+---
+{
+  id: order.@id + 1,
+  rush: order.@rush,
+  placedYear: order.placed.year,
+  vip: order.customer.@vip,
+  customer: order.customer,
+  total: sum(order.*line map (line) -> line.qty * line.price),
+  skus: order.*line map (line) -> line.@sku,
+  weight: order.weight
+}

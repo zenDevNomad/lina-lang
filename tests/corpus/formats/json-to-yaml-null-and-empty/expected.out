@@ -1,0 +1,6 @@
+%YAML 1.2
+---
+nothing: null
+emptyArr: []
+emptyObj: {}
+zero: 0

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+to(0, sizeOf(payload.slots) - 1)
+  map ((i) -> { pos: i, slot: payload.slots[(i)] })

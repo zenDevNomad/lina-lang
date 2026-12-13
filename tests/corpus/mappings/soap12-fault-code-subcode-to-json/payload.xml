@@ -1,0 +1,14 @@
+<env:Envelope xmlns:env="http://www.w3.org/2003/05/soap-envelope" xmlns:hr="urn:sundial-hr:ws">
+  <env:Body>
+    <env:Fault>
+      <env:Code>
+        <env:Value>env:Receiver</env:Value>
+        <env:Subcode><env:Value>hr:Throttled</env:Value></env:Subcode>
+      </env:Code>
+      <env:Reason>
+        <env:Text xml:lang="en">Too many requests, retry later</env:Text>
+        <env:Text xml:lang="de">Zu viele Anfragen, bitte später erneut versuchen</env:Text>
+      </env:Reason>
+    </env:Fault>
+  </env:Body>
+</env:Envelope>

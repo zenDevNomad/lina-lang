@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  joined: Coercions.toString(["GB", "-", "LON"]),
+  empty: Coercions.toString([]),
+  single: Coercions.toString(["x"])
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "var",
+    "types",
+    "error"
+  ],
+  "notes": "a failed var type check names the variable."
+}

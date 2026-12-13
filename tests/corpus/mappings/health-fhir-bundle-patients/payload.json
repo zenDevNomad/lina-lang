@@ -1,0 +1,14 @@
+{
+  "resourceType": "Bundle",
+  "id": "bundle-ward-int-20261019",
+  "type": "searchset",
+  "entry": [
+    {"resource": {"resourceType": "Patient", "id": "pat-1001", "gender": "female", "birthDate": "1978-05-23",
+      "name": [{"use": "maiden", "family": "Lehner", "given": ["Theresa"]}, {"use": "official", "family": "Wagner", "given": ["Theresa", "Maria"]}],
+      "identifier": [{"system": "urn:oid:1.2.40.0.10.1.4.3.1", "value": "1234230578"}],
+      "telecom": [{"system": "email", "value": "t.wagner@example.org"}, {"system": "phone", "value": "+43 2732 55501"}]}},
+    {"resource": {"resourceType": "Encounter", "id": "enc-77", "status": "in-progress"}},
+    {"resource": {"resourceType": "Patient", "id": "pat-1002", "birthDate": "1941-11-02", "deceasedBoolean": true,
+      "name": [{"family": "Kraus", "given": ["Alois"]}]}}
+  ]
+}

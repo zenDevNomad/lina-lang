@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "filterTree",
+    "edge"
+  ],
+  "notes": "The root value itself is never removed, even when the criteria rejects it."
+}

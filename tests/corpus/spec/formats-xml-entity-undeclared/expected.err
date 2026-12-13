@@ -1,0 +1,2 @@
+LR007
+cannot read `<r>&foo;</r>` as XML: the entity `&foo;` is not declared (line 1, column 4)

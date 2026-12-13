@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "String | Date, Time, LocalTime, DateTime, LocalDateTime | ISO-8601 text; a DateTime or Time without an offset gets `Z`"
+}

@@ -1,0 +1,4 @@
+{
+  "tags": ["literal", "regex"],
+  "notes": "Only a header line that starts with ns holds a namespace URI."
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toBoolean",
+    "error",
+    "edge"
+  ],
+  "notes": "surrounding whitespace is not trimmed."
+}

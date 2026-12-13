@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "is",
+    "generics",
+    "edge"
+  ],
+  "notes": "is Array<String> checks every item."
+}

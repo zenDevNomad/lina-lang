@@ -1,0 +1,7 @@
+{
+  "defaults": {"paymentTerms": "NET30"},
+  "customers": {
+    "K-301": {"name": "Sørlandet Marine AS", "segment": "key-account", "paymentTerms": "NET60", "creditLimit": 50000},
+    "K-118": {"name": "Brightwater Hotels", "segment": "smb", "creditLimit": 10000}
+  }
+}

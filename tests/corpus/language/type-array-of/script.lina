@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+type Ids = Array<Number>
+---
+{
+  nums: [1, 2] is Ids,
+  mixed: [1, "2"] is Ids,
+  empty: [] is Ids
+}

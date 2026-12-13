@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{
+  zero: Math.cos(0),
+  pi: Math.cos(Math.PI),
+  halfPi: Math.cos(Math.PI / 2),
+  one: Math.cos(1),
+  negative: Math.cos(-1)
+}

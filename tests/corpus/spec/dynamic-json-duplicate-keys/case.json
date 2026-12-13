@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.objects",
+  "claim": "Writers emit members in order; the JSON writer writes duplicate keys as they are."
+}

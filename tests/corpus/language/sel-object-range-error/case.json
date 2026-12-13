@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selectors",
+    "range",
+    "checker",
+    "error"
+  ],
+  "notes": "An object cannot be selected by a range."
+}

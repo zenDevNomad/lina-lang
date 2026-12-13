@@ -1,0 +1,5 @@
+{
+  "anyNegative": true,
+  "anyHuge": false,
+  "byKey": true
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+indexWhere(payload filter ((item) -> item.active), (item) -> contains(item.name, "a"))

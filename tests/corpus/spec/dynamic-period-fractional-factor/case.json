@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.arith",
+  "claim": "A fractional factor fails with `LR001` (half a month has no single meaning), and a period cannot be divided."
+}

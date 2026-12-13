@@ -1,0 +1,17 @@
+%lina 0.1
+output application/lina
+---
+{
+  date: |2024-02-29|,
+  time: |23:59:59|,
+  timeZoned: |08:15:00-03:00|,
+  localDateTime: |2024-02-29T12:00:00|,
+  dateTime: |2024-02-29T12:00:00Z|,
+  dateTimeOffset: |2024-02-29T12:00:00+05:30|,
+  millis: |2024-02-29T12:00:00.123Z|,
+  nanos: |2024-02-29T12:00:00.123456789+01:00|,
+  zone: |+02:00|,
+  period: |P1Y2M3D|,
+  duration: |PT1H30M|,
+  mixed: |P1DT2H|
+}

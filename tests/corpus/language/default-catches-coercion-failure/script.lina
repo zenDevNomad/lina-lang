@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ bad: payload.code as Number ?? -1, good: payload.qty as Number ?? -1 }

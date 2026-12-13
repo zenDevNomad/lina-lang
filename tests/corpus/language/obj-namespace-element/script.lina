@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+ns ord http://shop.example.com/orders
+---
+{ ord#order: { ord#id: "SO-55", total: 18.2 } }

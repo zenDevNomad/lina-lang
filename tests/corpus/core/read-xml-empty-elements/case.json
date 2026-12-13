@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "read",
+    "xml",
+    "null"
+  ],
+  "notes": "empty and whitespace-only elements both read as null even without reader properties."
+}

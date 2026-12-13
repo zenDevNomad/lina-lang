@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  found: Arrays.indexOf(["ZRH", "FRA", "LHR"], "LHR"),
+  missing: Arrays.indexOf(["ZRH", "FRA"], "CDG"),
+  firstOfDuplicates: Arrays.indexOf([
+    7,
+    3,
+    7,
+    3
+  ], 3)
+}

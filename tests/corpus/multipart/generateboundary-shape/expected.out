@@ -1,0 +1,6 @@
+{
+  defaultLength: 70,
+  customLength: 12,
+  alphabetOk: true,
+  differ: true
+}

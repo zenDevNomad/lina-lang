@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "Only a lambda that a builtin calls may declare fewer parameters than it is passed (`xs map (item) -> …` ignores the index)."
+}

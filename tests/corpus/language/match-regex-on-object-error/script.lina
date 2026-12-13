@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match ({ id: 1 }) {
+  parts matches /\d+/ -> parts,
+  _ -> "none"
+}

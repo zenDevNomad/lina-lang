@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "An arm that binds no name binds `$`: the value for a literal, a type and the `_` arm, the match and its groups for `matches re -> $[1]`. In an `update` case without a binding, `$` is the value at the path."
+}

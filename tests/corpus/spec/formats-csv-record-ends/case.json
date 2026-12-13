@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "A record ends at `\\n`, `\\r` or `\\r\\n` outside quotes, or at the end of the input. A line break at the very end starts no further record."
+}

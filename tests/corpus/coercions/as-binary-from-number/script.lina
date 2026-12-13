@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import { toHex } from "lina::core::Binaries"
+---
+[
+  0,
+  -3,
+  1.5,
+  256,
+  255,
+  2.9,
+  -0.5
+]
+  map toHex($ as Binary)

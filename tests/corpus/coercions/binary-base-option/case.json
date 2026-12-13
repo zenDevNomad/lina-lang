@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "binary",
+    "base"
+  ],
+  "notes": "The base option decodes and encodes the text of a Binary coercion; JSON writes the Binary results in their base."
+}

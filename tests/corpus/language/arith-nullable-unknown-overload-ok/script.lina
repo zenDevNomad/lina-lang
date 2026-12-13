@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var count = sizeOf(payload)
+---
+{ last: min([count, 10]) - 1, scaled: (max([count]) ?? 0) * 2 }

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "asin",
+    "null",
+    "edge"
+  ],
+  "notes": "results that are NaN in floating point come back as null."
+}

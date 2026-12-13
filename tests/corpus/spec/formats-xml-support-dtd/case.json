@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "Only with `supportDtd=true` are internal general entities (the first declaration wins), internal parameter entities holding complete declarations, and `ATTLIST` defaults and `#FIXED` values applied."
+}

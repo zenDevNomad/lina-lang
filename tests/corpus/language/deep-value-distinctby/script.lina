@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var a = (1 to 200000) reduce (i, acc = 1) -> { a: acc }
+var b = (1 to 200000) reduce (i, acc = 1) -> { a: acc }
+---
+sizeOf([a, b] distinctBy $)

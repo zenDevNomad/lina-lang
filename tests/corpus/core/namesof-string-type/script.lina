@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+---
+namesOf({ a: 1 })
+  map typeOf($)

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "Parsing with a format is strict: the whole text must fit the pattern (`\"12abc\" as Number {format: \"#\"}` and `\"1.5.5\" as Number {format: \"#.#\"}` fail with `LR002`)"
+}

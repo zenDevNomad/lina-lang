@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.mapping",
+  "claim": "an array item that is an array is an error (\"cannot write an Array as XML text\")"
+}

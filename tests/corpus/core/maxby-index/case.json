@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "maxBy",
+    "index"
+  ],
+  "notes": "The criteria of maxBy gets the item and its index, as that of orderBy does."
+}

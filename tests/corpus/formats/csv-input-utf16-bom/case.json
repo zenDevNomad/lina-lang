@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "csv",
+    "encoding"
+  ],
+  "notes": "A UTF-16 byte order mark chooses the encoding of a CSV input."
+}

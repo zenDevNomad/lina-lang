@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "namesOf",
+    "xml"
+  ],
+  "notes": "namesOf drops namespace prefixes, keeping only local names."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.compound",
+  "claim": "a declared parameter of type `Array<String>` rejects `[1, 2]`."
+}

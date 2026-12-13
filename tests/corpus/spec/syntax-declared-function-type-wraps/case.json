@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "A `var` bound to a lambda whose second parameter has a function type, `var by = (xs, f: (Item) -> Number) -> …`, wraps with that type's arity"
+}

@@ -1,0 +1,9 @@
+{
+  "fruit": {
+    "apple": "fruit",
+    "pear": "fruit"
+  },
+  "veg": {
+    "carrot": "veg"
+  }
+}

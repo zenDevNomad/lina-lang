@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+var t = |2024-12-31T23:30:00Z| >> "Asia/Tokyo"
+---
+{
+  year: t.year,
+  day: t.day,
+  hour: t.hour,
+  dayOfWeek: t.dayOfWeek
+}

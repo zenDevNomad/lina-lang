@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml encoding="US-ASCII"
+---
+{ city: "Łódź" }

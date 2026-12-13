@@ -1,0 +1,903 @@
+{
+  "module": "lina::util::Tree",
+  "function": "mapLeafValues",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues([], (x, y) -> x)\n",
+      "out": "[]"
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues([null, 1, \"x\"], (x, y) -> x)\n",
+      "out": "[\n  null,\n  1,\n  \"x\"\n]"
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues([[1], [2, 3]], (x, y) -> x)\n",
+      "out": "[\n  [\n    1\n  ],\n  [\n    2,\n    3\n  ]\n]"
+    },
+    {
+      "id": "a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues([3, 1, 2], (x, y) -> x)\n",
+      "out": "[\n  3,\n  1,\n  2\n]"
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues([{ a: 1 }, { a: 2, b: \"x\" }], (x, y) -> x)\n",
+      "out": "[\n  {\n    a: 1\n  },\n  {\n    a: 2,\n    b: \"x\"\n  }\n]"
+    },
+    {
+      "id": "a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues([\"b\", \"a\", \"c\"], (x, y) -> x)\n",
+      "out": "[\n  \"b\",\n  \"a\",\n  \"c\"\n]"
+    },
+    {
+      "id": "a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\" as Binary, (x, y) -> x)\n",
+      "out": "\"YWJj\" as Binary {base: \"64\"}"
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(|2024-02-29|, (x, y) -> x)\n",
+      "out": "|2024-02-29|"
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(|2024-02-29T10:20:30Z|, (x, y) -> x)\n",
+      "out": "|2024-02-29T10:20:30Z|"
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(|2024-03-10T02:30:00.5-05:00|, (x, y) -> x)\n",
+      "out": "|2024-03-10T02:30:00.5-05:00|"
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(1.5, (x, y) -> x)\n",
+      "out": "1.5"
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(|PT1H30M|, (x, y) -> x)\n",
+      "out": "|PT1H30M|"
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(false, (x, y) -> x)\n",
+      "out": "false"
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(upper, (x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues((x) -> x, (x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues((x, y) -> x, (x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(123456789012345678901234567890, (x, y) -> x)\n",
+      "out": "123456789012345678901234567890"
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(2, (x, y) -> x)\n",
+      "out": "2"
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"k\" as Key, (x, y) -> x)\n",
+      "out": "\"k\""
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(|2024-02-29T10:20:30|, (x, y) -> x)\n",
+      "out": "|2024-02-29T10:20:30|"
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(|10:20:30|, (x, y) -> x)\n",
+      "out": "|10:20:30|"
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(-3, (x, y) -> x)\n",
+      "out": "-3"
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(-2.5, (x, y) -> x)\n",
+      "out": "-2.5"
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(-0, (x, y) -> x)\n",
+      "out": "0"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(null, (x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues({ a: 1, b: \"x\" }, (x, y) -> x)\n",
+      "out": "{\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues({}, (x, y) -> x)\n",
+      "out": "{}"
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues({ a: { b: [1, null] }, c: null }, (x, y) -> x)\n",
+      "out": "{\n  a: {\n    b: [\n      1,\n      null\n    ]\n  },\n  c: null\n}"
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(|P1Y2M3D|, (x, y) -> x)\n",
+      "out": "|P1Y2M3D|"
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(to(1, 3), (x, y) -> x)\n",
+      "out": "1 to 3"
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(/a(b)?/, (x, y) -> x)\n",
+      "out": "/a(b)?/"
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"a😀b\", (x, y) -> x)\n",
+      "out": "\"a😀b\""
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"é\", (x, y) -> x)\n",
+      "out": "\"é\""
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"2024-02-29\", (x, y) -> x)\n",
+      "out": "\"2024-02-29\""
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"-1.5\", (x, y) -> x)\n",
+      "out": "\"-1.5\""
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"123\", (x, y) -> x)\n",
+      "out": "\"123\""
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"İı\", (x, y) -> x)\n",
+      "out": "\"İı\""
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"\", (x, y) -> x)\n",
+      "out": "\"\""
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"Straße\", (x, y) -> x)\n",
+      "out": "\"Straße\""
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"  a b  \", (x, y) -> x)\n",
+      "out": "\"  a b  \""
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"hello World\", (x, y) -> x)\n",
+      "out": "\"hello World\""
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(|10:20:30+01:00|, (x, y) -> x)\n",
+      "out": "|10:20:30+01:00|"
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(|-05:00|, (x, y) -> x)\n",
+      "out": "|-05:00|"
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(0.000001, (x, y) -> x)\n",
+      "out": "0.000001"
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(true, (x, y) -> x)\n",
+      "out": "true"
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(0, (x, y) -> x)\n",
+      "out": "0"
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Array `[]`"
+      }
+    },
+    {
+      "id": "a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: Any, path: Path) -> Any, got `Binary`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Number `1.5`"
+      }
+    },
+    {
+      "id": "a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Boolean `false`"
+      }
+    },
+    {
+      "id": "a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", upper)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the function passed to `mapLeafValues` must take 2 parameters, the value and its path, but takes 1"
+      }
+    },
+    {
+      "id": "a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", (x) -> x)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the function passed to `mapLeafValues` must take 2 parameters, the value and its path, but takes 1"
+      }
+    },
+    {
+      "id": "a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Number `2`"
+      }
+    },
+    {
+      "id": "a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: Any, path: Path) -> Any, got `Key`"
+      }
+    },
+    {
+      "id": "a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Number `-3`"
+      }
+    },
+    {
+      "id": "a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and null"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"\"`"
+      }
+    },
+    {
+      "id": "a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take null and null"
+      }
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\n---\nTree.mapLeafValues(\"abc\", (x, y) -> x)\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\nns ns0 http://example.com/ns0\n---\nTree.mapLeafValues(ns0, (x, y) -> x)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  uri: \"http://example.com/ns0\",\n  prefix: \"ns0\"\n} as Namespace"
+    },
+    {
+      "id": "a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Tree from \"lina::util::Tree\"\nns ns0 http://example.com/ns0\n---\nTree.mapLeafValues(\"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, path: Path) -> Any, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapLeafValues` cannot take String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

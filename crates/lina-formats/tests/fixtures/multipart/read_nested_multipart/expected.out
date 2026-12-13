@@ -1,0 +1,23 @@
+{
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        },
+        "Content-Type": "multipart/mixed; boundary=IN"
+      },
+      content: {
+        parts: {
+          part0: {
+            headers: {
+              "Content-Type": "text/plain"
+            },
+            content: "inner" as String {raw: "aW5uZXI=" as Binary {base: "64"}, mediaType: "text/plain", mimeType: "text/plain"}
+          }
+        }
+      } as Object {raw: "LS1JTg0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluDQoNCmlubmVyDQotLUlOLS0=" as Binary {base: "64"}, mediaType: "multipart/mixed; boundary=IN", mimeType: "multipart/mixed"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

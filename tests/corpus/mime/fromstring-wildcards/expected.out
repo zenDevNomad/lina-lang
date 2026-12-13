@@ -1,0 +1,18 @@
+{
+  "sub": {
+    "success": true,
+    "result": {
+      "type": "image",
+      "subtype": "*",
+      "parameters": {}
+    }
+  },
+  "all": {
+    "success": true,
+    "result": {
+      "type": "*",
+      "subtype": "*",
+      "parameters": {}
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "tags": ["underscore", "dasherize", "capitalize", "camelize", "unicode", "edge"],
+  "notes": "Each text is in decomposed form: a combining mark belongs to the letter before it, so the case of that letter decides the camel-case split."
+}

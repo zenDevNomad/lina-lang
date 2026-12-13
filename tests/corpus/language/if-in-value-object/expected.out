@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "tier": "gold",
+    "flag": true
+  },
+  {
+    "id": 2,
+    "tier": "basic",
+    "flag": null
+  },
+  {
+    "id": 3,
+    "tier": "basic",
+    "flag": true
+  }
+]

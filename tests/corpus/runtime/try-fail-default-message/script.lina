@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+{
+  fail: Runtime.try(() -> Runtime.fail()).error.message,
+  failIf: Runtime.try(() -> Runtime.failIf(1, (x) -> true)).error.message,
+  emptyGiven: Runtime.try(() -> Runtime.fail("")).error.message
+}

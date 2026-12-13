@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "By default there is no escape character (RFC 4180), so a backslash is an ordinary character. With an `escape` character, it makes the next character literal when that is the separator, the quote, the escape itself, `\\n` or `\\r`; before anything else it stays."
+}

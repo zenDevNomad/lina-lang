@@ -1,0 +1,5 @@
+[
+  "abc" matches /b/,
+  "abc" matches /a.c/,
+  "aXaXbaX" scan /\GaX/
+]

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "lambda",
+    "higher-order",
+    "error"
+  ],
+  "notes": "in prefix call form a function with fewer parameters than the callback signature is rejected."
+}

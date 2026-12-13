@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "string",
+    "interpolation",
+    "error"
+  ],
+  "notes": "Interpolation formats a part as `as String` does, so a part with no text form is a coercion error (LR002), which `default` catches."
+}

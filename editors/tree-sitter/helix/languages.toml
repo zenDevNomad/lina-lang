@@ -1,0 +1,16 @@
+[[language]]
+name = "lina"
+scope = "source.lina"
+file-types = ["lina"]
+comment-tokens = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 2, unit = "  " }
+roots = []
+language-servers = ["lina-lsp"]
+
+[language-server.lina-lsp]
+command = "lina-lsp"
+
+[[grammar]]
+name = "lina"
+source = { git = "https://github.com/zenDevNomad/lina-lang", rev = "grammar-0.1.0", subpath = "tree-sitter-lina" }

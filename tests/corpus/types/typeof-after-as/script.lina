@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{
+  asNumber: typeOf("15" as Number),
+  asString: typeOf(15 as String),
+  asDate: typeOf("2024-02-10" as Date)
+}

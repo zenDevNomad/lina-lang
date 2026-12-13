@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "key",
+    "edge"
+  ],
+  "notes": "The single-value selector returns the first matching key when an object has duplicates."
+}

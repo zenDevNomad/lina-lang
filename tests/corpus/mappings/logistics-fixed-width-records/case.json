@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "logistics",
+    "fixed-width",
+    "substring",
+    "core-strings",
+    "trim",
+    "text-input",
+    "range-selector"
+  ],
+  "notes": "each record type has its own column layout; positions are cut with substring and the range selector"
+}

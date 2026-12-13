@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "union"
+  ],
+  "notes": "a value that already matches one union member is returned unchanged."
+}

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  plain: "2024-03-07T10:20:30" as LocalDateTime,
+  frac: "2024-03-07T10:20:30.5" as LocalDateTime,
+  kind: typeOf("2024-03-07T10:20:30" as LocalDateTime)
+}

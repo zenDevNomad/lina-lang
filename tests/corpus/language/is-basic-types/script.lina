@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+{
+  str: "a" is String,
+  num: 1.5 is Number,
+  bool: false is Boolean,
+  nul: null is Null,
+  arr: [] is Array,
+  obj: {} is Object,
+  any: null is Any,
+  regex: /x+/ is Regex
+}

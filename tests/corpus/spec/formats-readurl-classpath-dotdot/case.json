@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.resources",
+  "claim": "`readUrl` reads `classpath://` URLs from the host's classpath; a path with `..`, or one that leads out of the classpath through a link, is `LR009`."
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "types",
+    "check",
+    "arithmetic",
+    "error"
+  ],
+  "notes": "A variable bound to a literal keeps the literal type for the checker."
+}

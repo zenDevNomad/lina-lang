@@ -1,0 +1,7 @@
+import try from lina::Runtime
+var spin = (n) -> if (n < 0)
+  n
+else
+  spin(n + 1)
+---
+try(() -> spin(0)) ?? 1

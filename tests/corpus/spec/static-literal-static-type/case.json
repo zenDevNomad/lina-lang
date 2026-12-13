@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.static",
+  "claim": "A `var` without a declared type has the type of its value, so `var s = \"a\"` makes `s` have the type `\"a\"`."
+}

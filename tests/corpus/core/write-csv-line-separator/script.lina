@@ -1,0 +1,4 @@
+%lina 0.1
+output text/plain
+---
+write([{ a: 1, b: 2 }, { a: 3, b: 4 }], "application/csv", { lineSeparator: "\r\n" }) replace "\r" with ((it, index) -> "<CR>")

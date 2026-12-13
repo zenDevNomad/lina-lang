@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json skipNullOn="arrays"
+---
+{
+  a: 1,
+  b: null,
+  list: [1, null, 3],
+  deep: [[null], null]
+}

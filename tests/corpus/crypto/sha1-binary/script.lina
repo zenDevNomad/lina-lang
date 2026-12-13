@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+{
+  msg: Crypto.SHA1("meter reading 4471 kWh" as Binary),
+  empty: Crypto.SHA1("" as Binary),
+  single: Crypto.SHA1("a")
+}

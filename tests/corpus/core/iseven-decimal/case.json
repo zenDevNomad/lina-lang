@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "isEven",
+    "edge"
+  ],
+  "notes": "a non-integral number is not even, and therefore counts as odd."
+}

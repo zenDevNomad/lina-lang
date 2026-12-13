@@ -1,0 +1,30 @@
+[package]
+name = "lina-python"
+description = "Python binding of Lina: run Lina transformation scripts"
+version = "0.1.0-rc1"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+publish = false
+
+# Built by maturin on its own, outside the repository's workspace.
+[workspace]
+
+[lib]
+# The extension module `lina._lina`; `python/lina/__init__.py` re-exports it.
+name = "_lina"
+crate-type = ["cdylib"]
+
+[dependencies]
+# Every format, as for the CLI and the C ABI.
+lina = { package = "ralsr-lina", path = "../../crates/lina", features = ["xlsx", "avro", "protobuf"] }
+lina-formats = { path = "../../crates/lina-formats" }
+lina-value = { path = "../../crates/lina-value" }
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"] }
+
+[build-dependencies]
+pyo3-build-config = "0.30"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

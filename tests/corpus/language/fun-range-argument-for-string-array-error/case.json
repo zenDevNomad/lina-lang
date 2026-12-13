@@ -1,0 +1,4 @@
+{
+  "tags": ["function", "range", "types", "error"],
+  "notes": "A Range passes for an Array parameter only where its items, Numbers, fit the item type."
+}

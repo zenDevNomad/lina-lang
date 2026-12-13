@@ -1,0 +1,9 @@
+{
+  "huge": 1E+400,
+  "tiny": 1.5E-10,
+  "hundred": 1E+2,
+  "twelveTenths": 1.2,
+  "mantissa": 1.0E+20,
+  "five": 5,
+  "negSmall": -0.001
+}

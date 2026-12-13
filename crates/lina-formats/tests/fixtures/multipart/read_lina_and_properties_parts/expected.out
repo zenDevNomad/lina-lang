@@ -1,0 +1,29 @@
+{
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/lina"
+      },
+      content: {
+        a: |2020-01-01|
+      } as Object {raw: "e2E6IHwyMDIwLTAxLTAxfH0=" as Binary {base: "64"}, mediaType: "application/lina", mimeType: "application/lina"}
+    },
+    p: {
+      headers: {
+        "Content-Disposition": {
+          name: "p",
+          subtype: "form-data"
+        },
+        "Content-Type": "text/x-java-properties"
+      },
+      content: {
+        b: "1",
+        a: "2"
+      } as Object {raw: "Yj0xCmE9Mg==" as Binary {base: "64"}, mediaType: "text/x-java-properties", mimeType: "text/x-java-properties"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

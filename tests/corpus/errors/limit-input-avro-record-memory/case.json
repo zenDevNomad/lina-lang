@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "input",
+    "memory",
+    "avro"
+  ],
+  "notes": "the Avro reader checks the watch for every value, so one record of 20 million booleans stops at the memory limit while it is decoded",
+  "flags": [
+    "--max-memory=16M"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "id": 1, "name": "Ada", "score": 7 },
+    { "id": 2, "name": "Lin", "score": 3 },
+    { "id": 3, "name": "Max", "score": 11 }
+  ],
+  "empty": [],
+  "none": null
+}

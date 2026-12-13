@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.catching",
+  "claim": "It does not catch division by zero (`(payload.n / 0) default 5` fails)"
+}

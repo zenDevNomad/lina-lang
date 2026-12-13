@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+var catalogue = lookup
+  groupBy $.sku
+var price = (sku: String): Number -> (catalogue[(sku)][(0)].listPrice ?? "0") as Number
+---
+{
+  orderNo: payload.orderNo,
+  lines: payload.lines
+    map ((l) -> do {
+      var item = catalogue[(l.sku)][(0)]
+      ---
+      {
+        sku: l.sku,
+        description: item.description ?? "** not in catalogue **",
+        category: item.category ?? "MISC",
+        qty: l.qty,
+        unitPrice: price(l.sku),
+        lineTotal: round(price(l.sku) * l.qty * 100) / 100,
+        found: item != null
+      }
+    }),
+  missingSkus: ((payload.lines
+    filter catalogue[($.sku)] == null)).sku
+}

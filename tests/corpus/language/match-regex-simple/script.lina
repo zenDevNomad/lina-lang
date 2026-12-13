@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+["INV-2024", "PO-77", "hello"]
+  map (match ($) {
+    matches /INV-\d+/ -> "invoice",
+    matches /PO-\d+/ -> "order",
+    _ -> "other"
+  })

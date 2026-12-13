@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "mod"
+  ],
+  "notes": "the result takes the sign of the dividend (truncating remainder)."
+}

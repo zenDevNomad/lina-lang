@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+ns soap http://schemas.xmlsoap.org/soap/envelope/
+ns acc urn:ledgerline:accounts:v5
+var resp = payload.soap#Envelope.soap#Body.acc#GetBalancesResponse
+---
+{
+  requestId: payload.soap#Envelope.soap#Header.acc#RequestId,
+  customer: resp.acc#CustomerNo,
+  asOf: resp.acc#AsOf as Date,
+  accounts: resp.acc#Accounts.*acc#Account
+    map ((a) -> {
+      iban: a.@iban,
+      kind: a.@kind,
+      currency: a.acc#Balance.@currency,
+      balance: a.acc#Balance as Number,
+      overdraftLimit: a.acc#Overdraft as Number ?? 0,
+      available: a.acc#Balance as Number + (a.acc#Overdraft as Number ?? 0)
+    }),
+  totalByCurrency: resp.acc#Accounts.*acc#Account
+    groupBy $.acc#Balance.@currency
+    mapObject ((accts, ccy) -> {
+      (ccy): sum(accts
+        map $.acc#Balance as Number)
+    })
+}

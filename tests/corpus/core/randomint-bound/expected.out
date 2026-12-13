@@ -1,0 +1,6 @@
+{
+  "one": 0,
+  "zero": "the bound must be at least 1, got 0",
+  "negative": "the bound must be at least 1, got -1",
+  "fraction": "the bound must be a whole number, got 1.5"
+}

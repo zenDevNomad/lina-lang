@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+var start = |2024-03-09T15:30:00Z| >> "America/New_York"
+---
+{
+  start: start,
+  plusDay: start + |P1D|,
+  plus24h: start + |PT24H|,
+  plus12h: start + |PT12H|
+}

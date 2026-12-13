@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "check",
+    "fun",
+    "arity",
+    "error"
+  ],
+  "notes": "A function whose parameters are all typed is checked even when it is never called."
+}

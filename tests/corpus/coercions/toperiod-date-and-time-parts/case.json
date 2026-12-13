@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toPeriod",
+    "period",
+    "edge"
+  ],
+  "notes": "A period string may combine year and month parts with time parts."
+}

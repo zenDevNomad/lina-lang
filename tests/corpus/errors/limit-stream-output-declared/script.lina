@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+input payload application/json streaming=true
+---
+payload
+  map { id: $.id, name: $.name }

@@ -1,0 +1,56 @@
+{
+  "inner": [
+    {
+      "l": {
+        "id": "1",
+        "name": "Ada"
+      },
+      "r": {
+        "ownerId": "1",
+        "name": "Compiler"
+      }
+    }
+  ],
+  "left": [
+    {
+      "l": {
+        "id": "1",
+        "name": "Ada"
+      },
+      "r": {
+        "ownerId": "1",
+        "name": "Compiler"
+      }
+    },
+    {
+      "l": {
+        "id": "2",
+        "name": "Linus"
+      }
+    }
+  ],
+  "outer": [
+    {
+      "l": {
+        "id": "1",
+        "name": "Ada"
+      },
+      "r": {
+        "ownerId": "1",
+        "name": "Compiler"
+      }
+    },
+    {
+      "l": {
+        "id": "2",
+        "name": "Linus"
+      }
+    },
+    {
+      "r": {
+        "ownerId": "3",
+        "name": "Debugger"
+      }
+    }
+  ]
+}

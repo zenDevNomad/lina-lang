@@ -1,0 +1,33 @@
+[
+  {
+    sku: "HDPH-NC-700",
+    price: 249,
+    priceText: "249.00",
+    launch: |2025-02-03| as Date {format: "d/M/yyyy"},
+    discontinued: null,
+    lifetime: null,
+    active: true,
+    launchYear: 2025,
+    tags: [
+      "audio",
+      "wireless"
+    ],
+    stock: 18,
+    stockType: String
+  },
+  {
+    sku: "SPK-MINI-2",
+    price: 39.5,
+    priceText: "39.5",
+    launch: |2024-11-15| as Date {format: "d/M/yyyy"},
+    discontinued: |2026-06-30| as Date {format: "d/M/yyyy"},
+    lifetime: |P592D|,
+    active: false,
+    launchYear: 2024,
+    tags: [
+      "audio"
+    ],
+    stock: 0,
+    stockType: String
+  }
+]

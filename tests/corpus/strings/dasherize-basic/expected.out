@@ -1,0 +1,8 @@
+{
+  "camel": "customer-account-number",
+  "pascal": "invoice-line-item",
+  "snake": "meter-reading-value",
+  "spaces": "peak-load-hours",
+  "already": "grid-node-id",
+  "acronym": "xml-http-request"
+}

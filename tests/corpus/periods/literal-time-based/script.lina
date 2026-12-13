@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  hours: |PT36H|,
+  minutes: |PT90M|,
+  seconds: |PT3600S|,
+  mixed: |PT1H30M|,
+  all: |PT2H3M4S|,
+  frac: |PT0.5S|
+}

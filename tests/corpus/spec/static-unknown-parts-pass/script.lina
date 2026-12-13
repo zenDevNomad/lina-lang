@@ -1,0 +1,4 @@
+var g = (x) -> x
+var s: String = g(payload)
+---
+s

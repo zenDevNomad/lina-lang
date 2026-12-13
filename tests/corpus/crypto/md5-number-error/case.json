@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "MD5",
+    "error"
+  ],
+  "notes": "Hashes take a Binary or a String; a Number has no single byte form to hash."
+}

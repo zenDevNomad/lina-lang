@@ -1,0 +1,2 @@
+---
+payload flatMap ((item) -> item.tags)

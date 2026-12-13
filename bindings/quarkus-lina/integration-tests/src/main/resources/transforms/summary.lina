@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  count: sizeOf(payload.items),
+  names: payload.items map ((item) -> upper(item.name))
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.ops",
+  "claim": "`a mod 0` fails with `LR003`."
+}

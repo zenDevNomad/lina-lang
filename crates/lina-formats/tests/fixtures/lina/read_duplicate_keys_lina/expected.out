@@ -1,0 +1,4 @@
+{
+  a: 1,
+  a: 2
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/avro schemaUrl="resources/order.avsc"
+---
+[
+  {
+    id: 1,
+    status: "PAID",
+    amount: 1,
+    placed: |2024-03-05|,
+    tags: ["a", "b"]
+  }
+]

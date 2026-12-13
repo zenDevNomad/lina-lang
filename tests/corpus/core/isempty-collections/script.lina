@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  emptyArr: isEmpty([]),
+  arr: isEmpty([null]),
+  emptyObj: isEmpty({}),
+  obj: isEmpty({ a: null })
+}

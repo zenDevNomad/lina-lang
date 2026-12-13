@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  mixed: Strings.isAlphanumeric("SKU4410"),
+  letters: Strings.isAlphanumeric("abc"),
+  digits: Strings.isAlphanumeric("12345"),
+  dash: Strings.isAlphanumeric("SKU-4410"),
+  space: Strings.isAlphanumeric("A 1"),
+  empty: Strings.isAlphanumeric(""),
+  nullInput: Strings.isAlphanumeric(null)
+}

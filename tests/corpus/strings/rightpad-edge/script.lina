@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  negative: Strings.rightPad("Q", -1, "."),
+  empty: Strings.rightPad("", 2, "#"),
+  nullInput: Strings.rightPad(null, 3, "."),
+  nullDefaultChar: Strings.rightPad(null, 3)
+}

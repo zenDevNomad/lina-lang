@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "In a period, each number MAY be negative (`|P-1Y|`, `|PT-45M|`), the whole period MAY be negated (`|-P1D|`)"
+}

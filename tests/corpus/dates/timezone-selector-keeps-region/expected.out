@@ -1,0 +1,8 @@
+{
+  shifted: |Australia/Sydney|,
+  later: |Australia/Sydney|,
+  laterOffset: 36000,
+  converted: |Australia/Sydney|,
+  fixed: |+11:00|,
+  utc: |UTC|
+}

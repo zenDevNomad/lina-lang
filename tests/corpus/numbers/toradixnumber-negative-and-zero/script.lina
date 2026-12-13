@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  neg36: Numbers.toRadixNumber(-35, 36),
+  negOctal: Numbers.toRadixNumber(-8, 8),
+  zero: Numbers.toRadixNumber(0, 7)
+}

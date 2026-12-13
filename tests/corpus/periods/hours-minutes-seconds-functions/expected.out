@@ -1,0 +1,7 @@
+{
+  h: |PT30H|,
+  m: |PT2H5M|,
+  s: |PT1H2M5S|,
+  negH: |PT-2H|,
+  zeroS: |PT0S|
+}

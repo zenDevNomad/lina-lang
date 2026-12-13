@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "timezone",
+    "shift",
+    "time",
+    "error"
+  ],
+  "notes": "The shift operator is not defined for Time values; the checker warns and the run fails."
+}

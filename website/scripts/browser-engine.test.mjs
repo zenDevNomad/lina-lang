@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { test } from "node:test";
+import { load } from "../.playground/lina.js";
+import functions from "../src/generated/functions.json" with { type: "json" };
+import { lessons } from "../src/lessons/index.mjs";
+import { projectFor, matches, target } from "../src/lessons/cases.mjs";
+import { data, pack, run, unpack, validate, workspace } from "../src/lib/workspace.mjs";
+import { examplesOfFile, projectFor as docProject } from "./examples-lib.mjs";
+import { library } from "./library.mjs";
+
+const engine = await load(readFileSync("public/playground/lina.wasm"));
+
+function open(project) {
+  const part = new URLSearchParams(pack(project));
+  const decoded = unpack(part.get("workspace"));
+  assert.deepEqual(decoded,validate(project));
+  return decoded;
+}
+
+function execute(project, label) {
+  const result = run(engine, open(project));
+  assert.ok(result.ok, `${label}: ${result.error?.rendered}`);
+  return result;
+}
+
+test("all starters run and each exercise distinguishes its solution from its starter", t => {
+  const ids = new Set();
+  let checks = 0;
+  for (const lesson of lessons) {
+    assert.ok(!ids.has(lesson.id),lesson.id);
+    ids.add(lesson.id);
+    const start = execute(projectFor(lesson,lesson.starter), lesson.id);
+    assert.ok(!matches(lesson,start),`${lesson.id} starts out solved`);
+    for (const [i] of lesson.cases.entries()) {
+      const result = execute(projectFor(lesson,lesson.solution,i), lesson.id);
+      assert.ok(matches(lesson,result,i),`${lesson.id} case ${i+1}: ${result.output} vs ${target(lesson,i)}`);
+      checks++;
+    }
+  }
+  t.diagnostic(`${ids.size} lessons, ${checks} answer checks`);
+});
+
+test("example library and film run in the browser engine", t => {
+  const ids = new Set();
+  for (const sample of library()) {
+    assert.ok(!ids.has(sample.id),sample.id);
+    ids.add(sample.id);
+    const result = execute(sample.project,sample.id);
+    if (sample.expected === undefined) continue;
+    if (result.mime === "application/json") assert.deepEqual(JSON.parse(result.output),sample.expected,sample.id);
+    else assert.equal(result.output.trimEnd(),sample.expected.trimEnd(),sample.id);
+  }
+  const {project, expected} = library().find(item=>item.id === "mail");
+  const story = readFileSync("public/film/transcript.txt","utf8").replace(/^       /gm,"");
+  for (const text of [project.inputs[0].text,project.script,expected]) assert.ok(story.includes(text),text);
+  t.diagnostic(`${ids.size} examples`);
+});
+
+test("every function has a distinct lookup key and its example runs as advertised", t => {
+  const ids = new Set();
+  let runnable=0;
+  for (const item of functions) {
+    const id = item.page+"/"+item.name;
+    assert.ok(item.description && item.signature && item.example.script,id);
+    assert.ok(!ids.has(id),id);
+    ids.add(id);
+    if (item.cliOnly) continue;
+    const result = execute(item.example,id);
+    if (item.output != null) assert.equal(result.output?.trimEnd(),item.output.trimEnd(),id);
+    runnable++;
+  }
+  t.diagnostic(`${ids.size} entries, ${runnable} browser examples`);
+});
+
+test("all documentation playground links reconstruct complete runnable projects", t => {
+  let total = 0, diagnostics = 0;
+  for (const path of readdirSync("src/content/docs",{recursive:true})) {
+    if (!/\.mdx?$/.test(path)) continue;
+    for (const [id,example] of examplesOfFile("src/content/docs/"+path)) {
+      const project = docProject(example);
+      if (!project) continue;
+      const result = run(engine, open(project));
+      const label = path+"#"+id;
+      if (example.error) {
+        assert.equal(result.ok,false,label);
+        const code = example.error.code.match(/\bL[A-Z]\d{3}\b/);
+        if (code) assert.equal(result.error.code,code[0],label);
+        diagnostics++;
+      } else {
+        assert.ok(result.ok, label+": "+result.error?.rendered);
+      }
+      total++;
+    }
+  }
+  assert.ok(total >= functions.length);
+  t.diagnostic(`${total} project links, including ${diagnostics} intentional errors`);
+});
+
+test("sharing preserves text, binary files and Unicode, and validates names", () => {
+  const project = workspace("payload", [
+    data("payload",{to:"Ålesund ↝ 大阪 ✈️"}),
+    data("vars",{rate:1.75}),
+    data("attributes",{id:12}),
+  ],[{name:"lib/data.bin",text:"AAEC/w==",binary:true}]);
+  assert.deepEqual(open(project),project);
+  assert.throws(()=>unpack("bad-link"),/complete Lina/);
+  assert.throws(()=>validate({...project,inputs:[...project.inputs,project.inputs[0]]}),/invalid/);
+  assert.throws(()=>validate({...project,files:[{name:"../one.lina",text:""}]}),/invalid/);
+  assert.throws(()=>validate({...project,files:[{name:"main.lina",text:""}]}),/invalid/);
+});

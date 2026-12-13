@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+[
+  "UP",
+  "DOWN",
+  "CEILING",
+  "FLOOR",
+  "HALF_UP",
+  "HALF_DOWN",
+  "HALF_EVEN"
+]
+  map ((mode) -> {
+    mode: mode,
+    values: [
+      2.5,
+      -2.5,
+      1.6,
+      -1.1,
+      0.5,
+      3.5
+    ]
+      map Coercions.toString($, "0", null, mode)
+  })

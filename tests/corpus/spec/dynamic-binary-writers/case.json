@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.binary",
+  "claim": "Writers decide how bytes appear: JSON writes them as Base64 text (hexadecimal with `base: \"16\"`), `application/lina` as `\"…\" as Binary {base: \"64\"}`."
+}

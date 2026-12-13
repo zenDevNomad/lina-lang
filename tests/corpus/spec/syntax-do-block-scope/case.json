@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`do { var x = 1 --- x + 1 }` is a `do` block: its declarations are visible in the declarations after them and in the body, and nowhere else, and they shadow names of the same spelling outside."
+}

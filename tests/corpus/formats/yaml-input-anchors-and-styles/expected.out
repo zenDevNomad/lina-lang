@@ -1,0 +1,22 @@
+{
+  "base": {
+    "kind": "box",
+    "size": 2
+  },
+  "copy": {
+    "kind": "box",
+    "size": 2
+  },
+  "literal": "line one\nline two\n",
+  "folded": "folded text\n",
+  "nothing": null,
+  "also": null,
+  "flag": true,
+  "quoted": "1.50",
+  "tagged": "42",
+  "list": [
+    1,
+    "two",
+    3
+  ]
+}

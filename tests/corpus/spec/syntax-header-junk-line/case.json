@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "A line that continues no declaration must start one or be `---`; anything else is `LP001` (\"expected a declaration or `---`\")."
+}

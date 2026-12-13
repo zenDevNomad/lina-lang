@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "csv",
+    "input",
+    "contract",
+    "error",
+    "null"
+  ],
+  "notes": "an empty field for a type that does not take null fails."
+}

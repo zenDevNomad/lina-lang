@@ -1,0 +1,12 @@
+type U = { a: Number } | { a: String }
+type I = { b: Boolean } & { a: Number } & { a: String }
+type UA = U.a
+type IA = I.a
+---
+[
+  1 is UA,
+  "x" is UA,
+  true is UA,
+  1 is IA,
+  "x" is IA
+]

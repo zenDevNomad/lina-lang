@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "operators",
+    "types",
+    "null",
+    "overloads",
+    "input"
+  ],
+  "notes": "An overloaded builtin applied to an input has no known result type, so the nullable min result is not rejected."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selector",
+    "descendants"
+  ],
+  "notes": "An object's own matching fields come before the matches inside its fields."
+}

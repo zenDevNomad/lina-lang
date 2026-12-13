@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.aliases",
+  "claim": "A type MAY carry metadata, `T { key: value, ... }`. The metadata are the options of `as` with that type and are visible through `.^` (and `metadataOf`). Metadata of nested aliases combine, the outermost keys first."
+}

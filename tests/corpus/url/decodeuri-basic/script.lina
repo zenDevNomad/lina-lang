@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+{
+  space: URL.decodeURI("https://example.com/winter%20boots"),
+  keepsReserved: URL.decodeURI("a%3Fb%26c%2Fd%23e"),
+  unicode: URL.decodeURI("/st%C3%A4dte")
+}

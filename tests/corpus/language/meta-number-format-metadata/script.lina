@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+"1,250.5" as Number { format: "#,##0.0" }

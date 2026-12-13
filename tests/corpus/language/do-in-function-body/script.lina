@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+var shippingCost = (weightKg) -> do {
+  var base = 4.9
+  var perKg = 1.2
+  ---
+  base + perKg * weightKg
+}
+---
+[1, 5, 12]
+  map shippingCost($)

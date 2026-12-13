@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "arithmetic",
+    "precision"
+  ],
+  "notes": "numbers are decimals, so 0.1 + 0.2 is exactly 0.3."
+}

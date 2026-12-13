@@ -1,0 +1,3 @@
+output application/yaml
+---
+{lead: " é", emoji: "😀", nel: "a\u0085b", key: {"<<": 1}}

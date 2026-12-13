@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join([{ id: 1 }, { id: 2 }], [{ id: "1" }, { id: 2 }, { id: "02" }], (l) -> l.id, (r) -> r.id)

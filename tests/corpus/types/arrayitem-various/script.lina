@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+type Skus = Array<String>
+type Matrix = Array<Array<Number>>
+type Pallet = { id: String }
+type Pallets = Array<Pallet>
+import Types from "lina::core::Types"
+---
+{
+  skus: Types.arrayItem(Skus),
+  matrixRow: Types.arrayItem(Matrix),
+  matrixCell: Types.arrayItem(Types.arrayItem(Matrix)),
+  pallets: Types.arrayItem(Pallets),
+  palletIsObject: Types.isObjectType(Types.arrayItem(Pallets))
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "Region-based zones are not literal forms: `|Europe/Berlin|` and `|2020-01-01T00:00:00Z[Europe/Berlin]|` are rejected; use a string with a coercion instead."
+}

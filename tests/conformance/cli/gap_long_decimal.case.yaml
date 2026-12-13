@@ -1,0 +1,10 @@
+command: eval
+module: gap_long_decimal.lina
+payload:
+  file: gap_long_decimal.payload.json
+expect:
+  json: gap_long_decimal.expected.json
+tags:
+- numeric
+covers:
+- numeric

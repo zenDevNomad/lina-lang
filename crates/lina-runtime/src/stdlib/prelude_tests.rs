@@ -1,0 +1,300 @@
+//! Tests of Lina's prelude, `lina::Prelude`.
+
+use std::collections::HashMap;
+
+use crate::{CompileOptions, NoModules, RunOptions, compile, run};
+
+fn eval(parsed: lina_tree::Parsed) -> Result<String, String> {
+    assert!(parsed.errors.is_empty(), "{:?}", parsed.errors);
+    let program = compile(&parsed.module, &NoModules, &CompileOptions::default())
+        .map_err(|errors| errors[0].message.clone())?;
+    run(&program, &HashMap::new(), &RunOptions::default())
+        .map(|value| format!("{value:?}"))
+        .map_err(|error| error.message)
+}
+
+fn lina(body: &str) -> String {
+    eval(lina_lower::parse(&format!("%lina 0.1\n---\n{body}")))
+        .unwrap_or_else(|error| panic!("{body}: {error}"))
+}
+
+#[test]
+fn helpers_have_their_documented_meaning() {
+    assert_eq!(
+        lina("deepMerge({ a: { x: 1, y: 2 }, b: 1 }, { a: { y: 3 }, c: 4 })"),
+        "{\"b\": 1, \"a\": {\"x\": 1, \"y\": 3}, \"c\": 4}"
+    );
+    assert_eq!(lina("distinct([1, 2, 1, \"1\"])"), "[1, 2, \"1\"]");
+    assert_eq!(
+        lina("fromEntries([{ key: \"a\", value: 1 }])"),
+        "{\"a\": 1}"
+    );
+    assert_eq!(
+        lina("indexBy([{ id: 1, v: \"a\" }, { id: 1, v: \"b\" }], (item) -> item.id as String)"),
+        "{\"1\": {\"id\": 1, \"v\": \"b\"}}"
+    );
+    assert_eq!(lina("pick({ a: 1, b: 2 }, [\"b\"])"), "{\"b\": 2}");
+    assert_eq!(lina("omit({ a: 1, b: 2 }, [\"b\"])"), "{\"a\": 1}");
+    assert_eq!(
+        lina("mapValues({ a: 1 }, (value, key, index) -> value + index)"),
+        "{\"a\": 1}"
+    );
+    assert_eq!(lina("formatNumber(19.995, 2)"), "\"20.00\"");
+    assert_eq!(lina("withScale(2.345, 2, \"halfEven\")"), "2.34");
+    assert_eq!(lina("scaleOf(toNumber(\"1.2300\"))"), "4");
+    assert_eq!(lina("base64Decode(base64Encode(\"é\"))"), "\"é\"");
+    assert_eq!(
+        lina("formatDate(toDate(\"2020-03-05\"), \"dd.MM.yyyy\")"),
+        "\"05.03.2020\""
+    );
+    assert_eq!(lina("addDays(toDate(\"2020-02-28\"), 2)"), "|2020-03-01|");
+    assert_eq!(lina("quarter(toDate(\"2020-08-01\"))"), "3");
+    assert_eq!(lina("dayOfWeek(toDate(\"2026-03-15\"))"), "7");
+    assert_eq!(lina("atEndOfWeek(toDate(\"2026-03-15\"))"), "|2026-03-21|");
+}
+
+#[test]
+fn shared_names_dispatch_on_the_argument() {
+    assert_eq!(lina("divideBy([1, 2, 3], 2)"), "[[1, 2], [3]]");
+    assert_eq!(
+        lina("divideBy({ a: 1, b: 2 }, 1)"),
+        "[{\"a\": 1}, {\"b\": 2}]"
+    );
+    assert_eq!(lina("toBinary(5)"), "\"101\"");
+}
+
+#[test]
+fn helpers_reject_out_of_range_amounts() {
+    let error = eval(lina_lower::parse(
+        "%lina 0.1\n---\naddHours(toDateTime(\"2020-01-01T00:00:00Z\"), 9000000000000000)",
+    ))
+    .unwrap_err();
+    assert!(error.contains("out of range"), "{error}");
+}
+
+/// Functions that rebuild a date-time from its wall clock keep the
+/// instant's own offset in the hour that repeats when clocks go back, and
+/// move forward over the hour that is skipped when they go forward.
+#[test]
+fn wall_clock_functions_keep_the_offset_in_daylight_saving_changes() {
+    let at = |call: &str, text: &str| {
+        lina(&format!(
+            "{call}(\"{text}[Europe/Berlin]\" as DateTime) as String"
+        ))
+    };
+    // Clocks go back on 2024-10-27: 02:00 to 02:59 happens at +02:00, then
+    // again at +01:00.
+    let second = "2024-10-27T02:30:00+01:00";
+    let first = "2024-10-27T02:30:00+02:00";
+    assert_eq!(
+        at("atBeginningOfHour", second),
+        "\"2024-10-27T02:00:00+01:00\""
+    );
+    assert_eq!(at("atEndOfHour", second), "\"2024-10-27T02:59:59+01:00\"");
+    assert_eq!(
+        at("atBeginningOfHour", first),
+        "\"2024-10-27T02:00:00+02:00\""
+    );
+    assert_eq!(at("atEndOfHour", first), "\"2024-10-27T02:59:59+02:00\"");
+    // Moving to another day takes the offset the zone has there.
+    assert_eq!(
+        at("atBeginningOfDay", second),
+        "\"2024-10-27T00:00:00+02:00\""
+    );
+    assert_eq!(at("atEndOfDay", second), "\"2024-10-27T23:59:59+01:00\"");
+    assert_eq!(
+        at("atBeginningOfWeek", second),
+        "\"2024-10-27T00:00:00+02:00\""
+    );
+    assert_eq!(at("atEndOfWeek", second), "\"2024-11-02T23:59:59+01:00\"");
+    assert_eq!(
+        at("atBeginningOfMonth", second),
+        "\"2024-10-01T00:00:00+02:00\""
+    );
+    assert_eq!(at("atEndOfMonth", second), "\"2024-10-31T23:59:59+01:00\"");
+    assert_eq!(
+        at("atBeginningOfYear", second),
+        "\"2024-01-01T00:00:00+01:00\""
+    );
+    assert_eq!(at("atEndOfYear", second), "\"2024-12-31T23:59:59+01:00\"");
+    // Clocks go forward on 2024-03-31: 02:00 to 02:59 does not exist.
+    let after = "2024-03-31T03:30:00+02:00";
+    assert_eq!(
+        at("atBeginningOfHour", after),
+        "\"2024-03-31T03:00:00+02:00\""
+    );
+    assert_eq!(at("atEndOfHour", after), "\"2024-03-31T03:59:59+02:00\"");
+    let before = "2024-03-31T01:30:00+01:00";
+    assert_eq!(
+        at("atBeginningOfHour", before),
+        "\"2024-03-31T01:00:00+01:00\""
+    );
+    assert_eq!(at("atEndOfHour", before), "\"2024-03-31T01:59:59+01:00\"");
+    assert_eq!(
+        at("atBeginningOfDay", after),
+        "\"2024-03-31T00:00:00+01:00\""
+    );
+    assert_eq!(at("atEndOfDay", before), "\"2024-03-31T23:59:59+02:00\"");
+    // A date period landing in the repeated hour takes the earlier offset,
+    // from either side.
+    assert_eq!(
+        lina("((\"2024-10-26T02:30:00+02:00[Europe/Berlin]\" as DateTime) + |P1D|) as String"),
+        "\"2024-10-27T02:30:00+02:00\""
+    );
+    assert_eq!(
+        lina("((\"2024-10-28T02:30:00+01:00[Europe/Berlin]\" as DateTime) - |P1D|) as String"),
+        "\"2024-10-27T02:30:00+02:00\""
+    );
+}
+
+#[test]
+fn ordinals_are_exact_for_any_whole_number() {
+    assert_eq!(lina("ordinalize(2147483648)"), "\"2147483648th\"");
+    assert_eq!(lina("ordinalize(4294967297)"), "\"4294967297th\"");
+    assert_eq!(lina("ordinalize(1e21)"), "\"1000000000000000000000th\"");
+    assert_eq!(lina("ordinalize(-111)"), "\"-111th\"");
+    assert_eq!(lina("ordinalize(-22)"), "\"-22nd\"");
+    assert_eq!(lina("ordinalize(3.0)"), "\"3rd\"");
+    let error = eval(lina_lower::parse("%lina 0.1\n---\nordinalize(1.5)")).unwrap_err();
+    assert_eq!(error, "`ordinalize` takes a whole number, got 1.5");
+}
+
+#[test]
+fn date_factories_take_whole_fields_and_keep_fractional_seconds() {
+    assert_eq!(
+        lina("localTime({ hour: 9, minutes: 30, seconds: 14.49 }) as String"),
+        "\"09:30:14.49\""
+    );
+    assert_eq!(
+        lina(
+            "dateTime({ year: 2024, month: 3, day: 15, hour: 9, minutes: 30, seconds: 12.5, timeZone: |Z| }) as String"
+        ),
+        "\"2024-03-15T09:30:12.5Z\""
+    );
+    let error =
+        |body: &str| eval(lina_lower::parse(&format!("%lina 0.1\n---\n{body}"))).unwrap_err();
+    assert_eq!(
+        error("date({ year: 2024, month: 1, day: 15.7 })"),
+        "the day must be a whole number, got 15.7"
+    );
+    assert_eq!(
+        error("localTime({ hour: 1.5, minutes: 0, seconds: 0 })"),
+        "the hour must be a whole number, got 1.5"
+    );
+    assert_eq!(
+        error("localTime({ hour: 1, minutes: 0, seconds: 59.9999999999 })"),
+        "the second 59.9999999999 is finer than a nanosecond"
+    );
+    assert_eq!(
+        error("localTime({ hour: 1, minutes: 0, seconds: 60 })"),
+        "the second 60 is out of range (0 to 59)"
+    );
+}
+
+#[test]
+fn character_callbacks_may_leave_out_the_index() {
+    assert_eq!(lina("mapString(\"ab\", (c) -> upper(c))"), "\"AB\"");
+    assert_eq!(
+        lina("lina::core::Strings::substringBy(\"a1b\", (c) -> c == \"1\")"),
+        "[\"a\", \"b\"]"
+    );
+    assert_eq!(lina("mapString(\"ab\", (c, i) -> \"$(i)\")"), "\"01\"");
+}
+
+#[test]
+fn factories_reject_unknown_fields() {
+    let error =
+        |body: &str| eval(lina_lower::parse(&format!("%lina 0.1\n---\n{body}"))).unwrap_err();
+    assert_eq!(
+        error("lina::core::Periods::duration({ minute: 5 })"),
+        "a duration has no field `minute`"
+    );
+    assert_eq!(
+        error("lina::core::Periods::period({ weeks: 1 })"),
+        "a period has no field `weeks`"
+    );
+    assert_eq!(
+        error("localTime({ hour: 9, minute: 30, seconds: 0 })"),
+        "a LocalTime has no part `minute`"
+    );
+    assert_eq!(
+        lina("lina::core::Periods::duration({ minutes: 5 })"),
+        "|PT5M|"
+    );
+}
+
+#[test]
+fn options_and_formatters_are_checked() {
+    let error =
+        |body: &str| eval(lina_lower::parse(&format!("%lina 0.1\n---\n{body}"))).unwrap_err();
+    assert_eq!(
+        error("1234.5 as String { format: \"#,##0.00\", locale: 5 }"),
+        "the option `locale` of `as` must be a String, got Number `5`"
+    );
+    assert_eq!(
+        error("lina::util::Coercions::toDateOrNull(\"2024-01-01\", [{ nope: 1 }])"),
+        "a formatter has no field `nope`"
+    );
+    // A pattern that is not valid fails rather than make every result null.
+    assert_eq!(
+        error(
+            "lina::util::Coercions::toDateOrNull(\"2024-01-01\", [{ format: \"yyyy-MM-dd\" }, { format: \"Bx\" }])"
+        ),
+        "`Bx` is not a valid pattern: `B` is not a date pattern letter"
+    );
+    assert_eq!(
+        error("lina::util::Coercions::toNumberOrNull(\"1.5\", [{ format: \"0.0.0\" }])"),
+        "`0.0.0` is not a valid pattern: the number pattern has more than one `.`"
+    );
+    // A Binary converts to a Number only when it is one byte.
+    assert_eq!(
+        lina("lina::core::Binaries::fromHex(\"ff10\")[0] as Number"),
+        "255"
+    );
+    assert!(
+        error("lina::core::Binaries::fromHex(\"ff10\") as Number")
+            .ends_with("only a Binary of one byte converts to a Number")
+    );
+}
+
+#[test]
+fn square_roots_beyond_the_double_range_overflow() {
+    let fails =
+        |body: &str| eval(lina_lower::parse(&format!("%lina 0.1\n---\n{body}"))).expect_err(body);
+    assert_eq!(fails("sqrt(1e400)"), "numeric overflow");
+    assert_eq!(fails("sqrt(4e-400)"), "numeric overflow");
+    assert_eq!(lina("sqrt(9)"), "3");
+    assert_eq!(lina("sqrt(0)"), "0");
+    assert_eq!(lina("sqrt(1e300) == 1e150"), "true");
+}
+
+#[test]
+fn the_prelude_module_is_named_lina_prelude() {
+    let run = |src: &str| eval(lina_lower::parse(src));
+    assert_eq!(
+        run("%lina 0.1\nimport lina::Prelude as P\n---\nP::pick({ a: 1, b: 2 }, [\"b\"])"),
+        Ok("{\"b\": 2}".to_string())
+    );
+    // The module has one name; there is no alias for an earlier one.
+    let old = ["lina::", "Com", "pat"].concat();
+    let error = run(&format!("%lina 0.1\nimport * from {old}\n---\n1")).unwrap_err();
+    assert!(error.contains("no module"), "{error}");
+}
+
+#[test]
+fn base64_decode_reports_invalid_encoding() {
+    let kind = |text: &str| {
+        crate::stdlib::util::call_builtin(
+            "lina::Prelude",
+            "base64Decode",
+            &[lina_value::Value::string(text)],
+            &RunOptions::default(),
+        )
+        .map_err(|error| (error.code(), error.kind_name()))
+        .err()
+    };
+    assert_eq!(kind("QQ!"), Some(("LR002", "InvalidEncoding")));
+    assert_eq!(kind("QUFBA"), Some(("LR002", "InvalidEncoding")));
+    assert_eq!(kind("/w=="), Some(("LR002", "CoercionFailed")));
+    assert_eq!(kind("QQ=="), None);
+}

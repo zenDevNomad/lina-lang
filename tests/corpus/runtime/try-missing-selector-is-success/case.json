@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "try",
+    "null"
+  ],
+  "notes": "Selecting a missing path yields null, so it is not a failure."
+}

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<d:Debitors xmlns:d="http://schemas.alder-erp.example/debitor/v2" source="CRM" count="2">
+  <d:Debitor id="CRM-5501" vip="true">
+    <d:Name>Ballymore Cheese Co.</d:Name>
+    <d:VatNumber>IE6388047V</d:VatNumber>
+    <d:Address>
+      <d:Line1>Unit 4, Creamery Lane</d:Line1>
+      <d:Postcode>P72 X221</d:Postcode>
+      <d:Town>Macroom</d:Town>
+      <d:Country>IE</d:Country>
+    </d:Address>
+    <d:CreditLimit currency="EUR">25000</d:CreditLimit>
+  </d:Debitor>
+  <d:Debitor id="CRM-5502">
+    <d:Name>Seaview Holiday Lets</d:Name>
+    <d:VatNumber xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/>
+    <d:Address>
+      <d:Line1>22 Esplanade</d:Line1>
+      <d:Line2>Flat 3</d:Line2>
+      <d:Postcode>TR18 4NP</d:Postcode>
+      <d:Town>Penzance</d:Town>
+      <d:Country>GB</d:Country>
+    </d:Address>
+    <d:CreditLimit currency="GBP">0</d:CreditLimit>
+  </d:Debitor>
+</d:Debitors>

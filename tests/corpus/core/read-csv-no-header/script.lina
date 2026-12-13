@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("A1,3\nB2,5", "application/csv", { header: false })

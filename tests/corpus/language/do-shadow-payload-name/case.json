@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "do"
+  ],
+  "notes": "a local var named like an input shadows it."
+}

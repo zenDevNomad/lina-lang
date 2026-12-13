@@ -1,0 +1,8 @@
+a: |
+  keep
+  lines
+b: >
+  folded
+  text
+c: |-
+  strip

@@ -1,0 +1,1 @@
+{a @(x: "x<" as String {cdata: true}): 1}

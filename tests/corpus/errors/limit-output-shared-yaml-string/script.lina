@@ -1,0 +1,6 @@
+%lina 0.1
+output application/yaml
+---
+{
+  root: 1 to 50 reduce ((i, acc = "ab") -> [acc, acc])
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  ff: Binaries.toBase64(Binaries.fromHex("ffffff")),
+  mixed: Binaries.toBase64(Binaries.fromHex("fbff3e")),
+  zeros: Binaries.toBase64(Binaries.fromHex("000000"))
+}

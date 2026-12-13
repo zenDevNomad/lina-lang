@@ -1,0 +1,23 @@
+[package]
+name = "lina-capi"
+description = "C ABI for embedding Lina in other languages (Java FFM, C, …)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "lina_capi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+# Every format, as for the CLI: the Java, Camel and Quarkus hosts load this library.
+lina = { package = "ralsr-lina", path = "../lina", features = ["xlsx", "avro", "protobuf"] }
+lina-runtime = { path = "../lina-runtime" }
+lina-value = { path = "../lina-value" }
+jiff.workspace = true
+
+[dev-dependencies]
+serde-saphyr.workspace = true
+serde_json.workspace = true

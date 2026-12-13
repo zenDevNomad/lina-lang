@@ -1,0 +1,8 @@
+output application/yaml writeDeclaration=false
+---
+[
+  [1, 2],
+  { a: { b: [] } },
+  "😀é",
+  "hi" as Binary
+]

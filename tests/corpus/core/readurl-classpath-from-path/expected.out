@@ -1,0 +1,7 @@
+{
+  "config": {
+    "max": 3,
+    "unit": "items"
+  },
+  "inferred": 3
+}

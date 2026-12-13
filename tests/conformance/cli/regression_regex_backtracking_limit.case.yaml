@@ -1,0 +1,9 @@
+command: eval
+module: regression_regex_backtracking_limit.lina
+expect:
+  error_contains: "the regular expression /(x+)(x+x+)+\\1y/ needs more than 1000000 backtracking steps on this input"
+tags:
+- regression
+- strings
+covers:
+- strings

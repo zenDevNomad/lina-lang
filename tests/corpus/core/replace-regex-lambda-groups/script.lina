@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"DE:Berlin, FR:Paris" replace /([A-Z]{2}):(\w+)/ with ((m) -> m[(2)] ++ "(" ++ lower(m[(1)]) ++ ")")

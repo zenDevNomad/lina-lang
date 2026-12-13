@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ nickname: null }.nickname onNull "n/a"

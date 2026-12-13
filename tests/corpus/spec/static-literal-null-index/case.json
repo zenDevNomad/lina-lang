@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.compile",
+  "claim": "an index that is literally `null`, `xs[null]` (`LC015`)"
+}

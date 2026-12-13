@@ -1,0 +1,12 @@
+%lina 0.1
+var premium = false
+---
+[
+  "base",
+  ("gold") if premium,
+  ("silver") if !premium,
+  if (premium)
+    "lounge"
+  else
+    "gate"
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.lina.writer",
+  "claim": "Keys are bare when they are ASCII identifiers starting with a letter and not reserved words (`\"if\"` is quoted). Strings use double quotes and escape `\"`, `\\`, `$`, the usual control escapes"
+}

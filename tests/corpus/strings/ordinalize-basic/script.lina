@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  one: Strings.ordinalize(1),
+  two: Strings.ordinalize(2),
+  three: Strings.ordinalize(3),
+  four: Strings.ordinalize(4),
+  nine: Strings.ordinalize(9),
+  ten: Strings.ordinalize(10)
+}

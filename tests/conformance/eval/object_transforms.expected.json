@@ -1,0 +1,14 @@
+{
+  "remapped": {
+    "key": "region_0",
+    "value": "EU",
+    "key": "secret_1",
+    "value": "DROP",
+    "key": "tier_2",
+    "value": "GOLD"
+  },
+  "filtered": {
+    "region": "eu",
+    "tier": "gold"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "parse",
+    "coercion",
+    "datetime",
+    "edge"
+  ],
+  "notes": "Without an offset in the text the value is taken as UTC (independent of the machine zone)."
+}

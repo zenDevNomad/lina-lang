@@ -1,0 +1,49 @@
+{
+  "source": "HIS-EXPORT/enriched",
+  "patients": [
+    {
+      "mrn": "MRN-00048812",
+      "name": "Ruth Abebe",
+      "allergies": [
+        {
+          "code": "PEN",
+          "label": "Penicillin"
+        },
+        {
+          "code": "LAT",
+          "label": "Latex"
+        }
+      ],
+      "ward": "B3"
+    },
+    {
+      "mrn": "MRN-00001207",
+      "name": "Kenji Watanabe",
+      "allergies": [],
+      "ward": "ADMISSIONS"
+    },
+    {
+      "mrn": "MRN-00990014",
+      "name": "Clara Moos",
+      "allergies": [
+        {
+          "code": "NUT",
+          "label": "Tree nuts"
+        },
+        {
+          "code": "XYZ",
+          "label": "unmapped"
+        }
+      ],
+      "ward": "ADMISSIONS"
+    }
+  ],
+  "quality": {
+    "unmappedCodes": [
+      "XYZ"
+    ],
+    "patientsWithoutAllergies": [
+      "Kenji Watanabe"
+    ]
+  }
+}

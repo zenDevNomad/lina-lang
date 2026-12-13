@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "Null, Arrays, Objects and Functions have no text form and fail as `as String` does, with the coercion error `LR002` (kind `CoercionFailed`), which `default` catches: `\"x$([1])\" default \"c\"` is `\"c\"`"
+}

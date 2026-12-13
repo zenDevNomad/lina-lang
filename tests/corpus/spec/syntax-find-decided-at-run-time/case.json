@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "When the right operand is a name or another expression, which of the two applies is decided when the script runs."
+}

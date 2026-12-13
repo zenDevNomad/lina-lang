@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var body = write({parts: {t: {headers: {"Content-Type": "text/plain"}, content: "line1\n--B\nnot a boundary"}}}, "multipart/mixed")
+---
+read(body, "multipart/mixed").parts.part0.content

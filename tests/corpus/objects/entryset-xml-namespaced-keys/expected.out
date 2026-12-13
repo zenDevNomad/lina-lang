@@ -1,0 +1,16 @@
+[
+  {
+    "key": "msgId",
+    "nsUri": "urn:example:header",
+    "attrs": {
+      "priority": "1"
+    },
+    "value": "M-1"
+  },
+  {
+    "key": "payload",
+    "nsUri": "urn:example:body",
+    "attrs": {},
+    "value": "data"
+  }
+]

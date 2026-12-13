@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{ north: 3, south: 5 }
+  mapObject ((n, region) -> [
+    { (region): n }
+  ])

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "the product 1.0E+100000 has 100,001 integer digits, though only two are written."
+}

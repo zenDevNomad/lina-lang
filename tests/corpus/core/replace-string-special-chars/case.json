@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "replace",
+    "edge"
+  ],
+  "notes": "the string overload treats the pattern literally, including regex metacharacters."
+}

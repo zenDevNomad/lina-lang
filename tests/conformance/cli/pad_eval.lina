@@ -1,0 +1,8 @@
+input payload: { value: String, size: Number, pad: String, empty: Null }
+---
+{
+  left: leftPad(payload.value, payload.size, payload.pad),
+  right: rightPad(payload.value, payload.size, payload.pad),
+  defaultLeft: leftPad(payload.value, 5),
+  nullLeft: leftPad(payload.empty, payload.size, payload.pad)
+}

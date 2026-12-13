@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex",
+  "claim": "Outside string literals and comments, only ASCII is allowed: any other character outside a string or comment MUST be reported as an error (\"unexpected character\")."
+}

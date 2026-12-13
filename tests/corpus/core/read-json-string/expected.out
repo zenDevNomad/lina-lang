@@ -1,0 +1,8 @@
+{
+  "flight": "LX318",
+  "seats": [
+    12,
+    14
+  ],
+  "delayed": false
+}

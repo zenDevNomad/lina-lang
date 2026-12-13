@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "division",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "the quotient 1E-10000002 has a scale above 10,000,000, as 1E-9999999 * 0.001 does."
+}

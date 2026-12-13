@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "dates",
+    "literal",
+    "offset"
+  ],
+  "notes": "A date literal with an offset and no time is a Date; the offset is dropped."
+}

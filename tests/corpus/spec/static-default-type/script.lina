@@ -1,0 +1,8 @@
+var c = payload
+var a: Number = "1" as Number ?? 2
+var b: String = if (c)
+  "x"
+else
+  1
+---
+b

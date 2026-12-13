@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<h:root xmlns:h="http://example.com/html">
+  <h:tag>6</h:tag>
+  <plain>7</plain>
+</h:root>

@@ -1,0 +1,12 @@
+command: eval
+module: streaming_join_by_eval.lina
+payload:
+  file: "../../fixtures/streaming_customers.ndjson"
+expect:
+  json: streaming_join_by_eval.expected.json
+tags:
+- collections
+- streaming
+covers:
+- collections
+- streaming

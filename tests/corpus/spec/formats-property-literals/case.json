@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "A directive value is `true`, `false`, a number (optionally negated), a double-quoted string with the escapes of [2.1](syntax.md#syntax.header)"
+}

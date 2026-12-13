@@ -1,0 +1,11 @@
+{
+  "defaults": {
+    "retries": 3,
+    "timeout": 30
+  },
+  "nightly": {
+    "retries": 3,
+    "timeout": 120
+  },
+  "<<": "plain key"
+}

@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "eval"
+  ],
+  "notes": "Module files in the fs dictionary may be keyed with or without a leading slash."
+}

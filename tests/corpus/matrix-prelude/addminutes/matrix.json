@@ -1,0 +1,394 @@
+{
+  "module": "lina::Prelude",
+  "function": "addMinutes",
+  "cases": [
+    {
+      "id": "typical",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, 45)\n",
+      "out": "|10:15:00|"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(null, 45)\n",
+      "out": "null"
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(\"A1\", 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take String `\"A1\"` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(\"\", 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take String `\"\"` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-num",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(42, 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `42`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Number `42` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(2.5, 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Number `2.5` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(-3, 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Number `-3` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(true, 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Boolean `true` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes([], 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Array `[]` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes([\"A1\", \"B2\", \"A1\"], 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Array `[\"A1\", \"B2\", \"A1\"]` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes({}, 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Object `{}` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes({sku: \"A1\", qty: 2}, 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Object `{sku: \"A1\", qty: 2}` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|2024-02-29|, 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Date `|2024-02-29|` and Number `45`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|2024-03-15T09:30:00+01:00|, 45)\n",
+      "out": "|2024-03-15T10:15:00+01:00|"
+    },
+    {
+      "id": "a0-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|2024-03-15T23:59:30|, 45)\n",
+      "out": "|2024-03-16T00:44:30|"
+    },
+    {
+      "id": "a0-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes((x) -> x, 45)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | LocalDateTime | Time | LocalTime`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` cannot take Function `(x:Any) -> …` and Number `45`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got null"
+      }
+    },
+    {
+      "id": "a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, \"A1\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"A1\"`"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"\"`"
+      }
+    },
+    {
+      "id": "a1-num",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, 42)\n",
+      "out": "|10:12:00|"
+    },
+    {
+      "id": "a1-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, 2.5)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`addMinutes` amount 2.5 is not a whole number"
+      }
+    },
+    {
+      "id": "a1-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, -3)\n",
+      "out": "|09:27:00|"
+    },
+    {
+      "id": "a1-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[]`"
+      }
+    },
+    {
+      "id": "a1-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, [\"A1\", \"B2\", \"A1\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, {sku: \"A1\", qty: 2})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, |2024-03-15T09:30:00+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got DateTime `|2024-03-15T09:30:00+01:00|`"
+      }
+    },
+    {
+      "id": "a1-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, |2024-03-15T23:59:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got LocalDateTime `|2024-03-15T23:59:30|`"
+      }
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, |09:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a1-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\naddMinutes(|09:30:00|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Function `(x:Any) -> …`"
+      }
+    }
+  ]
+}

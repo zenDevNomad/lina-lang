@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "text",
+    "encoding"
+  ],
+  "notes": "The plain text reader's encoding property decodes a Latin-1 file; one trailing line break is kept."
+}

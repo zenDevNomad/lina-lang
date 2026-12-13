@@ -1,0 +1,33 @@
+{
+  "arrayGroups": {
+    "eu": [
+      {
+        "name": "Ada",
+        "region": "eu"
+      },
+      {
+        "name": "Linus",
+        "region": "eu"
+      }
+    ],
+    "us": [
+      {
+        "name": "Grace",
+        "region": "us"
+      }
+    ]
+  },
+  "objectGroups": {
+    "B": {
+      "a": "b"
+    },
+    "D": {
+      "c": "d"
+    }
+  },
+  "stringGroups": {
+    "left": "ab",
+    "right": "cd"
+  },
+  "nullGroups": null
+}

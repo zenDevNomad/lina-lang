@@ -1,0 +1,3 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE a [<!ENTITY e "v &lt; w">]>
+<a x="v &lt; w">v &lt; w</a>

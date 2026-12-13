@@ -1,0 +1,10 @@
+do {
+  ns a urn:a
+  ns b urn:b
+  ---
+  {
+    x @(a#q: 1, b#r: 2, s: 3): {
+      a#y: 1
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

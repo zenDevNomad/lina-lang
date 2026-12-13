@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  found: Arrays.firstWith([{ id: "P1", ward: "A" }, { id: "P2", ward: "B" }, { id: "P3", ward: "B" }], (p, i) -> p.ward == "B"),
+  missing: Arrays.firstWith([1, 2, 3], (n, i) -> n > 5)
+}

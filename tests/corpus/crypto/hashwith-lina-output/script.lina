@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Crypto from "lina::Crypto"
+---
+Crypto.hashWith("abc" as Binary, "MD5")

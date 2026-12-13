@@ -1,0 +1,4 @@
+output application/lina
+---
+[1] ++ [2] <~ { n: 2 }
+  map ((x) -> x)

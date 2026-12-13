@@ -1,0 +1,10 @@
+{
+  "matches": true,
+  "split": [
+    "a",
+    "b",
+    "c"
+  ],
+  "replaced": "Route X",
+  "back": "^[a-z]+$"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.ops",
+  "claim": "`a mod b` has the sign of the dividend: `-7 mod 3` is `-1`, `7 mod -3` is `1`, `7.5 mod 2` is `1.5`. … `a pow b` with a non-negative integer exponent is exact (`1.5 pow 2` is `2.25`, `0 pow 0` is `1`)."
+}

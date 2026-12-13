@@ -1,0 +1,6 @@
+{
+  "all": "a/b/c",
+  "none": "abc",
+  "remove": "1000000",
+  "multi": "baz bar baz"
+}

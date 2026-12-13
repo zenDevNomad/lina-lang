@@ -1,0 +1,3 @@
+var other = { x: 1 }
+---
+{ ((other)) if true }

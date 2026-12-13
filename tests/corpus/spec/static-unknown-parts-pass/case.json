@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.declared",
+  "claim": "Parts whose type is not known (inputs, results of functions with untyped parameters) never fail."
+}

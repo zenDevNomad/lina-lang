@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.divideBy([
+  "pallet-1",
+  "pallet-2",
+  "pallet-3",
+  "pallet-4"
+], 2)

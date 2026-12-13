@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+schema CustomerXml from "./customer_faceted.xsd" format application/xml
+input payload schema CustomerXml
+---
+{
+  age: payload.customer.age,
+  kind: payload.customer.kind,
+  name: payload.customer.name
+}

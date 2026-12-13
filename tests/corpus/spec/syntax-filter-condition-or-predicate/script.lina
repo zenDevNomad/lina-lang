@@ -1,0 +1,14 @@
+var xs = [{ price: 1 }, { price: 2 }]
+---
+{
+  cond: xs[? $.price > 1],
+  index: [5, 6, 7][? $$ > 0],
+  key: { a: 1, b: 2 }[? $$ == "b"],
+  pred: [1, 2, 3][? (x) -> x > 1],
+  upd: [1, 2, 3] update {
+    [? $ > 1] -> 0
+  },
+  updPred: [1, 2, 3] update {
+    [? (x) -> x > 2] -> 0
+  }
+}

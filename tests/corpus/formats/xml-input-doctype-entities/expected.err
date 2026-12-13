@@ -1,0 +1,2 @@
+LR007
+cannot read the input `payload` as XML: the entity `&greet;` is declared in the DTD, but the DTD is not applied: set `supportDtd=true` to use it (line 6, column 7)

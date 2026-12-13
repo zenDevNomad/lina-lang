@@ -1,0 +1,9 @@
+[
+  { c: 3, a: 1 }
+    orderBy $$,
+  [{ k: 1, n: "a" }, { k: 0, n: "b" }, { k: 1, n: "c" }]
+    orderBy $.k
+    map $.n,
+  [3, 1, 2]
+    orderBy -$
+]

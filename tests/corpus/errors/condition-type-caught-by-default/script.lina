@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+var any = (v: Any) -> v
+---
+[
+  any([{}])[? $] ?? 1,
+  ((match (1) {
+    m if any([]) -> 1,
+    _ -> 2
+  })) ?? 3
+]

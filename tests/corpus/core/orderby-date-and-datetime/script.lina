@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.shipments
+  orderBy ((s) -> if (s.at contains "T")
+    s.at as DateTime
+  else
+    s.at as Date)
+  map $.ref

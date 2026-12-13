@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{ latin: read(Binaries::fromBase64("6XTpMDA3"), "application/flatfile", { schemaPath: "item.cpy", encoding: "ISO-8859-1" }), utf8: read("été007", "application/flatfile", { schemaPath: "item.cpy" }) }

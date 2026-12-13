@@ -1,0 +1,7 @@
+[
+  {"id": "cus_01", "name": "Lindner Bau", "status": "active", "createdAt": "2025-02-11", "address": {"country": "AT"}},
+  {"id": "cus_02", "name": "Pollak Optik", "status": "inactive", "createdAt": "2025-07-30", "address": {"country": "AT"}},
+  {"id": "cus_03", "name": "Hofer Mühle", "status": "active", "createdAt": "2026-01-05", "address": {"country": "AT"}},
+  {"id": "cus_04", "name": "Weber Elektro", "status": "active", "createdAt": "2024-11-19", "address": {"country": "DE"}},
+  {"id": "cus_05", "name": "Strauss Café", "status": "Active", "createdAt": "2025-09-02", "address": {"country": "AT"}}
+]

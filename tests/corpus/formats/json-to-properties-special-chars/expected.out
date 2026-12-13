@@ -1,0 +1,6 @@
+[
+  "with\\ space=a b",
+  "colon\\:key=x\\=y",
+  "unicode=Grüße",
+  "path=C\\:\\\\tmp"
+]

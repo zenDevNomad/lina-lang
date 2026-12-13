@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+[
+  -1,
+  -2,
+  -3,
+  -4,
+  -11,
+  -12,
+  -13,
+  -21,
+  -102,
+  -111
+]
+  map Strings.ordinalize($)

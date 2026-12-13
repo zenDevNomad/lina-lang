@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "object",
+    "conditional",
+    "error"
+  ],
+  "notes": "A parenthesized object followed by if is not accepted as a conditional group of fields."
+}

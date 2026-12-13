@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "leap years count, so `|2024-02-29|` is valid and `|2023-02-29|` is not"
+}

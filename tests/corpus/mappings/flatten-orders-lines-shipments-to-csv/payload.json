@@ -1,0 +1,24 @@
+[
+  {
+    "orderId": "WEB-310045",
+    "date": "2026-10-11",
+    "customer": {"id": "CU-5512", "address": {"city": "Ghent", "country": "BE"}},
+    "lines": [
+      {"lineNo": 1, "sku": "KETTLE-STL", "quantity": 1, "unitPrice": 49.95},
+      {"lineNo": 2, "sku": "MUG-SET-4", "quantity": 2, "unitPrice": 18.5},
+      {"lineNo": 3, "sku": "TEA-EARLGREY", "quantity": 6, "unitPrice": 4.2}
+    ],
+    "shipments": [
+      {"tracking": "1Z88A0441", "carrier": "UPS", "lines": [1, 2]},
+      {"tracking": "1Z88A0442", "carrier": "UPS", "lines": [2]}
+    ]
+  },
+  {
+    "orderId": "WEB-310046",
+    "date": "2026-10-12",
+    "customer": {"id": "CU-0091", "address": {"city": "Zwolle"}},
+    "lines": [
+      {"lineNo": 1, "sku": "GRINDER-MAN", "quantity": 1, "unitPrice": 34.0}
+    ]
+  }
+]

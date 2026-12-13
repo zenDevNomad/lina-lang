@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  minusOne: Numbers.toHex(-1),
+  minus255: Numbers.toHex(-255),
+  minus4096: Numbers.toHex(-4096)
+}

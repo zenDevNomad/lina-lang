@@ -1,0 +1,37 @@
+{
+  "asOf": "2026-10-15",
+  "totalOpen": "7,056.49",
+  "buckets": [
+    {
+      "bucket": "current",
+      "items": 2,
+      "amount": "2,250.00",
+      "share": "31.89%"
+    },
+    {
+      "bucket": "1-30",
+      "items": 1,
+      "amount": "615.50",
+      "share": "8.72%"
+    },
+    {
+      "bucket": "31-60",
+      "items": 1,
+      "amount": "3,200.00",
+      "share": "45.35%"
+    },
+    {
+      "bucket": "61-90",
+      "items": 0,
+      "amount": "0.00",
+      "share": "0.00%"
+    },
+    {
+      "bucket": "90+",
+      "items": 1,
+      "amount": "990.99",
+      "share": "14.04%"
+    }
+  ],
+  "worstDebtor": "Quayside Cafés Ltd"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.catching",
+  "claim": "type errors on non-null values (`(payload.s + 1) default \"c\"` fails when `payload.s` is `\"x\"`)"
+}

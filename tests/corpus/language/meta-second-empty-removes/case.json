@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "metadata",
+    "edge"
+  ],
+  "notes": "A second `<~` replaces the metadata, so an empty Object removes it, given literally or through a name."
+}

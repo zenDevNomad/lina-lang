@@ -1,0 +1,1 @@
+{"tags": ["match", "exhaustiveness", "warning"], "notes": "The checker warns that no case matches false (LC023); this payload gives true, so the run succeeds."}

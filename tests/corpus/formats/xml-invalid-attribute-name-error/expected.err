@@ -1,0 +1,2 @@
+LR007
+cannot write `a" admin="true` as an XML attribute: it is not a valid XML name (at .r.@"a\" admin=\"true")

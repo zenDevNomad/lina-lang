@@ -1,0 +1,4 @@
+input payload application/csv headerLineNumber=2.9
+output application/json indent=false
+---
+payload

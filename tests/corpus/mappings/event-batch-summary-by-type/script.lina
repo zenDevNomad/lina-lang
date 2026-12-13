@@ -1,0 +1,27 @@
+%lina 0.1
+output application/json
+import { countBy } from "lina::core::Arrays"
+var byType = payload.events
+  groupBy $.type
+var failed = payload.events
+  filter $.status == "FAILED"
+---
+{
+  batchId: payload.batchId,
+  eventCount: sizeOf(payload.events),
+  failedCount: payload.events countBy ((it) -> it.status == "FAILED"),
+  failureRate: (sizeOf(failed) / sizeOf(payload.events)) as String { format: "0.0%" },
+  deadLetter: failed
+    map ((e) -> { key: e.source ++ "/" ++ e.type, at: e.time }),
+  types: byType
+    mapObject ((evts, t) -> {
+      (t): {
+        count: sizeOf(evts),
+        firstAt: (evts minBy $.time).time,
+        lastAt: (evts maxBy $.time).time,
+        sources: evts.source
+          distinctBy $
+          orderBy $
+      }
+    })
+}

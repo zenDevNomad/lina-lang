@@ -1,0 +1,42 @@
+[
+  {
+    "singular": "patient",
+    "plural": "patients",
+    "back": "patient"
+  },
+  {
+    "singular": "nurse",
+    "plural": "nurses",
+    "back": "nurse"
+  },
+  {
+    "singular": "pharmacy",
+    "plural": "pharmacies",
+    "back": "pharmacy"
+  },
+  {
+    "singular": "diagnosis",
+    "plural": "diagnoses",
+    "back": "diagnosis"
+  },
+  {
+    "singular": "vaccine",
+    "plural": "vaccines",
+    "back": "vaccine"
+  },
+  {
+    "singular": "thermometer",
+    "plural": "thermometers",
+    "back": "thermometer"
+  },
+  {
+    "singular": "child",
+    "plural": "children",
+    "back": "child"
+  },
+  {
+    "singular": "staff",
+    "plural": "staffs",
+    "back": "staff"
+  }
+]

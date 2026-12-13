@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json duplicateKeyAsArray=true
+ns acme http://example.com/acme
+---
+{
+  code: 1,
+  acme#code: 2,
+  code: 3
+}

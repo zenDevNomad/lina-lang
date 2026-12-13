@@ -1,0 +1,1275 @@
+{
+  "module": "lina::Core",
+  "function": "minBy",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([], (x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([null, 1, \"x\"], (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `minBy` must return `Comparable`, but returns `Null | 1 | \"x\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot compare Number `1` with null"
+      }
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([[1], [2, 3]], (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `minBy` must return `Comparable`, but returns `Array<1> | Array<2 | 3>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot compare Array `[2, 3]` with Array `[1]`: Array values have no order"
+      }
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([{ a: 1 }, { a: 2, b: \"x\" }], (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `minBy` must return `Comparable`, but returns `{|a: 1|} | {|a: 2, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "cannot compare Object `{a: 2, b: \"x\"}` with Object `{a: 1}`: Object values have no order"
+      }
+    },
+    {
+      "id": "a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([\"b\", \"a\", \"c\"], (x) -> x)\n",
+      "out": "\"a\""
+    },
+    {
+      "id": "a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"abc\" as Binary, (x) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Binary`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(|2024-02-29|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(|2024-02-29T10:20:30Z|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(|2024-03-10T02:30:00.5-05:00|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(1.5, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Number `1.5`"
+      }
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(|PT1H30M|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(false, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Boolean `false`"
+      }
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(upper, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy((x) -> x, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy((x, y) -> x, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(123456789012345678901234567890, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(2, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Number `2`"
+      }
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"k\" as Key, (x) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<T>`, got `Key`"
+      }
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(|2024-02-29T10:20:30|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(|10:20:30|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(-3, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Number `-3`"
+      }
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(-2.5, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(-0, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Number `0`"
+      }
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(null, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got null"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy({ a: 1, b: \"x\" }, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy({}, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy({ a: { b: [1, null] }, c: null }, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(|P1Y2M3D|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(to(1, 3), (x) -> x)\n",
+      "out": "1"
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(/a(b)?/, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"a😀b\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"é\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"é\"`"
+      }
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"2024-02-29\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"-1.5\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"123\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"123\"`"
+      }
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"İı\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"\"`"
+      }
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"Straße\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"  a b  \", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(\"hello World\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(|10:20:30+01:00|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(|-05:00|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(0.000001, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(true, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(0, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Number `0`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Array `[]`"
+      }
+    },
+    {
+      "id": "a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (item: T, index: Number) -> Comparable, got `Binary`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Number `1.5`"
+      }
+    },
+    {
+      "id": "a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Boolean `false`"
+      }
+    },
+    {
+      "id": "a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], upper)\n",
+      "err": {
+        "code": "LC017",
+        "message": "minBy passes 3 | 1 | 2 to callback parameter 1, which expects String | Null"
+      }
+    },
+    {
+      "id": "a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], (x, y) -> x)\n",
+      "out": "1"
+    },
+    {
+      "id": "a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Number `2`"
+      }
+    },
+    {
+      "id": "a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (item: T, index: Number) -> Comparable, got `Key`"
+      }
+    },
+    {
+      "id": "a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Number `-3`"
+      }
+    },
+    {
+      "id": "a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Number `0`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and null"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"\"`"
+      }
+    },
+    {
+      "id": "a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Number `0`"
+      }
+    },
+    {
+      "id": "all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Null`; expected (item: T, index: Number) -> Comparable, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take null and null"
+      }
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nminBy([3, 1, 2], (x) -> x)\n",
+      "out": "1"
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nminBy(ns0, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<T>`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nminBy([3, 1, 2], ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (item: T, index: Number) -> Comparable, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`minBy` cannot take Array `[3, 1, 2]` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

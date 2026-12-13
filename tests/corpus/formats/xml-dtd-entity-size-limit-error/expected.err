@@ -1,0 +1,2 @@
+LR007
+cannot read the input `payload` as XML: the document's entity expansions add more than 25 bytes, the limit set by `maxEntitySize` (line 1, column 49)

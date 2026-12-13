@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+import { substringBefore, substringAfter, capitalize } from "lina::core::Strings"
+var languageNames = {
+  ja: "Japanese",
+  en: "English",
+  sv: "Swedish",
+  de: "German",
+  yo: "Yoruba"
+}
+var nameCase = (s: String): String -> capitalize(lower(trim(s)))
+var valid = payload
+  filter !isBlank($.EMAIL)
+---
+{
+  records: valid
+    map ((row) -> {
+      attributes: { type: "Contact", referenceId: "ref" ++ row.KUNNR[-3 to -1] },
+      FirstName: nameCase(substringAfter(row.NAME, ", ")),
+      LastName: nameCase(substringBefore(row.NAME, ",")),
+      Email: lower(row.EMAIL),
+      Account: { ExternalId__c: row.KUNNR },
+      MailingCity: nameCase(row.CITY),
+      Languages__c: ((row.LANGS splitBy "|"
+        map languageNames[($)] ?? upper($))) joinBy ";",
+      DoNotCall: row.NO_CALL == "X",
+      Domain__c: substringAfter(row.EMAIL, "@")
+    }),
+  skipped: payload -- valid
+    map { kunnr: $.KUNNR, reason: "no e-mail address" }
+}

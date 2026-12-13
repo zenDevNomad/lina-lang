@@ -1,0 +1,313 @@
+name: ci
+
+on:
+  # Runs on demand for pull requests (Actions minutes are limited); run
+  # `cargo run -p xtask -- ci` locally before pushing.
+  workflow_dispatch:
+  # The release workflow runs CI on the tagged commit before publishing.
+  workflow_call:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # Keep assertions enabled without storing debug symbols in temporary builds.
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  lint:
+    name: terms, fmt, clippy, dependency policy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      # No tracked file may name a term hashed in website/scripts/terms.mjs.
+      - run: node --test website/scripts/terms.test.mjs
+      - run: node website/scripts/check-terms.mjs --repo
+      # Installs the toolchain pinned in rust-toolchain.toml.
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-deny@0.20.2
+      - run: cargo deny --locked check
+      - run: cargo deny --manifest-path fuzz/Cargo.toml --locked check
+      - run: cargo run --locked -q -p xtask -- npm-audit
+
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test --workspace --locked --no-fail-fast
+      - run: cargo run --locked -q -p lina-cli -- test
+
+  msrv:
+    name: minimum supported Rust version
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      # `rust-version` in Cargo.toml; `1.95` means 1.95.0.
+      - name: Read the MSRV
+        run: |
+          msrv="$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml)"
+          case "${msrv}" in
+            *.*.*) ;;
+            *) msrv="${msrv}.0" ;;
+          esac
+          echo "MSRV=${msrv}" >> "$GITHUB_ENV"
+      - run: rustup toolchain install "${MSRV}" --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo "+${MSRV}" check --workspace --locked
+
+  corpus:
+    name: Lina corpus
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            .
+            bindings/node
+            bindings/python
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      # PyYAML: the formats oracle reads the YAML writer's output with it.
+      - run: python -m pip install pyyaml
+      # Every case of tests/corpus must pass.
+      - run: cargo run --locked -q -p xtask -- corpus
+      # The corpus in one process, every case run 8 times at once from a
+      # pool of threads; every run must give the case's expected result.
+      - run: cargo run --locked -q -p xtask -- concurrency
+      # The corpus round after round through the facade and the C ABI, with
+      # failing, cancelled and streamed runs; no handle, heap or resident
+      # set may grow after the warm-up.
+      - run: cargo run --locked -q -p xtask -- soak
+      # The language server reports the CLI's compile errors for every case.
+      - run: cargo run --locked -q -p xtask -- lsp-parity
+      # The java and docs jobs check the other three hosts.
+      - run: cargo run --locked -q -p xtask -- hosts --host node --host python
+      # The JSON and YAML readers against public conformance suites; only
+      # the cases listed in tests/suites/ may fail.
+      - run: cargo run --locked -q -p xtask -- suites
+      # Lina against reference implementations (tests/oracles); only the
+      # cases listed in each area's known-failures.txt may fail.
+      - run: cargo run --locked -q -p xtask -- oracles
+
+  bindings:
+    name: Python and Node bindings
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      # rust-toolchain.toml adds wasm32-wasip1 for lina-capi's WebAssembly build.
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            .
+            bindings/node
+            bindings/python
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-deny@0.20.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      # rustfmt, clippy and cargo-deny on both bindings and the wasm32-wasip1
+      # build of lina-capi, then their own suites: `node --test` and pytest.
+      - run: cargo run --locked -q -p xtask -- bindings
+
+  java:
+    name: JVM bindings and integrations
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      # rust-toolchain.toml adds wasm32-wasip1 for lina-java-wasm.
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      # lina-java, lina-java-wasm, camel-lina, quarkus-lina,
+      # camel-quarkus-lina (with its JVM-mode integration tests) and the
+      # Spring Boot starter, with every test.
+      - run: cargo run --locked -q -p xtask -- java test
+      - run: cargo run --locked -q -p xtask -- hosts --host java --host java-wasm
+
+  docs:
+    name: docs, website and browser engine
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # docs/error-codes.md must list every code defined in crates/*/src.
+      - run: cargo run --locked -q -p xtask -- error-codes
+      # Every case of tests/corpus/spec quotes its section of docs/spec, the
+      # equivalences in tests/spec lower alike, and the coverage list is current.
+      - run: cargo run --locked -q -p xtask -- spec-claims
+      # Test the browser build and validate links before releasing.
+      - run: rustup target add wasm32-unknown-unknown
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            website/package-lock.json
+            playground/package-lock.json
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-about@0.9.2
+      - run: cargo run --locked -q -p xtask -- playground --smoke
+      - run: cargo run --locked -q -p xtask -- hosts --host wasm
+      - run: cargo run --locked -q -p xtask -- website
+
+  wasm:
+    name: WebAssembly (wasm32-wasip1)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install && rustup target add wasm32-wasip1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo build --locked --release --target wasm32-wasip1 -p lina-cli
+      # The WASI library that the Chicory backend of lina-java loads.
+      - run: cargo build --locked --release --target wasm32-wasip1 -p lina-capi
+      - uses: bytecodealliance/actions/wasmtime/setup@9152e710e9f7182e4c29ad218e4f335a7b203613 # v1.1.3
+      - name: Run a script under wasmtime
+        run: |
+          printf '{"items":[{"id":1},{"id":2}]}' > payload.json
+          out=$(wasmtime run --dir=. target/wasm32-wasip1/release/lina.wasm run -i payload=payload.json 'output application/json indent=false --- payload.items.id')
+          test "$out" = '[1,2]'
+
+  tree-sitter:
+    name: tree-sitter grammar
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: tree-sitter-lina
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: rustup toolchain install
+      - run: npm ci
+      - run: npm run generate
+      - name: Generated parser is up to date
+        run: git diff --exit-code -- .
+      - run: npm test
+      - run: npm run test:node
+      # Lina's parser and the grammar agree on every script; see
+      # test/expected-failures.txt.
+      - name: The grammar agrees with Lina's parser
+        working-directory: .
+        run: cargo run --locked -q -p xtask -- grammar-parity
+      - name: Rust binding
+        run: cargo test
+      - name: Editor query copies are in sync
+        run: node ../editors/tree-sitter/sync-queries.mjs --check
+
+  vscode:
+    name: VS Code extension (linux-x64)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo build --locked --release -p lina-lsp -p lina-cli
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Check, test and package
+        working-directory: editors/vscode
+        # Packages without publishing; see editors/vscode/PUBLISHING.md.
+        run: |
+          npm ci
+          npm run check
+          npm test
+          npm run package -- --target linux-x64 \
+            --server ../../target/release/lina-lsp --cli ../../target/release/lina
+          # Fails when the server or the CLI is not in the package.
+          unzip -Z1 lina-vscode-linux-x64.vsix extension/server/lina-lsp extension/server/lina
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lina-vscode-linux-x64
+          path: editors/vscode/lina-vscode-linux-x64.vsix
+          if-no-files-found: error
+
+  fuzz:
+    name: fuzz smoke
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: rustup toolchain install
+        working-directory: fuzz
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            .
+            fuzz
+      - run: cargo install --locked --version 0.13.1 cargo-fuzz
+      - run: cargo run --locked -q -p xtask -- fuzz-seed
+      - run: cargo run --locked -q -p xtask -- fuzz-check
+      - run: cargo run --locked -q -p xtask -- fuzz-smoke 10
+
+  perf:
+    name: perf gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo run --locked -q -p xtask -- perf-check

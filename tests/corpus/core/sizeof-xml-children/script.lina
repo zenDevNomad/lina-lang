@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  children: sizeOf(payload.manifest),
+  repeated: sizeOf(payload.manifest.*crate),
+  text: sizeOf(payload.manifest.vessel)
+}

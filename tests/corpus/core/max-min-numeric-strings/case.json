@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "max",
+    "min",
+    "coercion"
+  ],
+  "notes": "numeric strings are compared lexically."
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+payload update {
+  z at .customer.address.zip -> "AT-" ++ z
+}

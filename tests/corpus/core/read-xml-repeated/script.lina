@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("<list><it>a</it><it>b</it><it>c</it></list>", "application/xml").list.*it

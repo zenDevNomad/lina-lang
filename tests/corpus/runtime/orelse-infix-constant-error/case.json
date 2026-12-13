@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "orElse",
+    "try",
+    "error",
+    "implicit-lambda"
+  ],
+  "notes": "A constant after infix orElse is a compile error: write `orElse () -> 0`."
+}

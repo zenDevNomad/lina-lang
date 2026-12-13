@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  twoPointZero: Numbers.toHex(2.0),
+  exponent: Numbers.toHex(1e3),
+  deadBeef: Numbers.toHex(3735928559)
+}

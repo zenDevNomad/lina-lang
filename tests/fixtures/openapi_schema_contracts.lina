@@ -1,0 +1,4 @@
+%lina 0.1
+export schema CustomerApi from "./customer_openapi.yaml#/components/schemas/Customer" format application/json
+---
+null

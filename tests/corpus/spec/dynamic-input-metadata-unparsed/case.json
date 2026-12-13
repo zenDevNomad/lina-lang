@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "The metadata of an input that does not depend on its content is available without parsing it: `input.^mediaType`, `input.^encoding` and `input.^raw` … `input.^` parses the input and, when it cannot be parsed, gives just those three entries"
+}

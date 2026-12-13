@@ -1,0 +1,4 @@
+input payload application/csv separator="\t"
+output application/csv separator=";"
+---
+payload

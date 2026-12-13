@@ -1,0 +1,24 @@
+{
+  "employee": {
+    "id": "E-3302",
+    "status": "REVIEW",
+    "leave": {
+      "entitlement": 25,
+      "taken": 15,
+      "remaining": 10,
+      "carryOver": 0
+    },
+    "audit": {
+      "lastChange": {
+        "at": "2026-01-02T08:00:00Z",
+        "by": "leave-sync",
+        "reason": "approved requests"
+      }
+    }
+  },
+  "forecast": {
+    "pendingDays": 4,
+    "remainingAfterPending": 6,
+    "workingDaysLeftFromLastRequest": 7
+  }
+}

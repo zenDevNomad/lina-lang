@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "string"
+  ],
+  "notes": "probing whether backtick-quoted strings are accepted."
+}

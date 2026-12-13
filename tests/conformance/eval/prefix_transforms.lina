@@ -1,0 +1,4 @@
+{
+  leadingActive: payload.items takeWhile ((item) -> item.active),
+  afterSkipped: payload.items dropWhile ((item) -> item.skip)
+}

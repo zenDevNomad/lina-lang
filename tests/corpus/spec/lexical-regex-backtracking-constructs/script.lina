@@ -1,0 +1,17 @@
+{
+  backref: "abab" matches /(ab)\1/,
+  named: "xx" matches /(?<c>x)\k<c>/,
+  ahead: "ab ac" scan /a(?=c)/,
+  notAhead: "ab ac" scan /a(?!c)./,
+  behind: "xa ya" scan /(?<=y)a/,
+  notBehind: "xa ya" scan /(?<!y)a/,
+  varBehind: "aab b" scan /(?<=a|aa)b/,
+  atomic: "aaab" matches /(?>a+)b/,
+  atomicFails: "aaa" matches /(?>a+)a/,
+  possessive: [
+    "aaa" matches /a*+a/,
+    "aa" matches /a++/,
+    "a" matches /a?+/,
+    "aaa" matches /a{2,3}+/
+  ]
+}

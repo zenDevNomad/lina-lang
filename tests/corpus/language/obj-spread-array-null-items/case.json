@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "object",
+    "spread",
+    "null"
+  ],
+  "notes": "A null item of a spread Array spreads nothing, as a null spread does."
+}

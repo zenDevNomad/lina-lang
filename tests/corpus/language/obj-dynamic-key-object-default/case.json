@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "objects",
+    "keys",
+    "default"
+  ],
+  "notes": "A key must be a String; an object key is a type mismatch, which default does not catch."
+}

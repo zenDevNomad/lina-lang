@@ -1,0 +1,2 @@
+---
+["person", "child", "sheep"] map ((word) -> pluralize(word))

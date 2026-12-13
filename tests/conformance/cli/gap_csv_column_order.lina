@@ -1,0 +1,3 @@
+output text/csv
+---
+payload map ((row) -> { customer_id: row.customer_id, zip: row.zip, active: row.active })

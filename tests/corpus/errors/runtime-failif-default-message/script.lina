@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { failIf } from "lina::Runtime"
+---
+payload.temp failIf ((it) -> it > 8)

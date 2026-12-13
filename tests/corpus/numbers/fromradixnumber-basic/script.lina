@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  octal: Numbers.fromRadixNumber("777", 8),
+  base36Lower: Numbers.fromRadixNumber("zz", 36),
+  base36Upper: Numbers.fromRadixNumber("ZZ", 36),
+  base3: Numbers.fromRadixNumber("101", 3)
+}

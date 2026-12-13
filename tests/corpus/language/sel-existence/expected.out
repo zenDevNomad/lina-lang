@@ -1,0 +1,6 @@
+{
+  "hasCity": true,
+  "hasZip": false,
+  "hasNull": true,
+  "nestedMissing": false
+}

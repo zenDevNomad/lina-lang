@@ -1,0 +1,3 @@
+var b = "ab" as Binary
+---
+[b[0] as Number, b as Number]

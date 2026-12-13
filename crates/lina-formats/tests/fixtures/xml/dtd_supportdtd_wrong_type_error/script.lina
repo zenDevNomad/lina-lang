@@ -1,0 +1,4 @@
+input payload application/xml supportDtd="yes"
+output application/json indent=false
+---
+payload

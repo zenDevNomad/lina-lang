@@ -1,0 +1,3 @@
+output application/xml
+---
+{ user: { "a b": 1 } }

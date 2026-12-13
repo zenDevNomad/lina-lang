@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.writer",
+  "claim": "With an `escape` character (other than the quote), values are not quoted for their content: the escape is put before every separator, quote, escape character, `\\n` and `\\r`"
+}

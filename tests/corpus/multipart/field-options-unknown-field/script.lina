@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Multipart from "lina::module::Multipart"
+---
+Multipart.field({ name: "doc", value: "abc", filename: "a.txt" })

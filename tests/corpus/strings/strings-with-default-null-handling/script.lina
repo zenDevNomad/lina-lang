@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { capitalize, camelize } from "lina::core::Strings"
+---
+payload
+  map ((c) -> { name: capitalize(c.name) ?? "UNKNOWN", key: camelize(c.key) ?? "none" })

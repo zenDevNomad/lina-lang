@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+payload
+  map ((d) -> {
+    day: d,
+    weekBased: (d as Date) as String { format: "YYYY-'W'ww", locale: "en-US" },
+    isoLike: (d as Date) as String { format: "YYYY-'W'ww-e", locale: "en-US" },
+    german: (d as Date) as String { format: "YYYY-'W'ww-e", locale: "de-DE" }
+  })

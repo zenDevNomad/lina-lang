@@ -1,0 +1,4 @@
+%lina 0.1
+output application/avro schemaUrl="t.avsc"
+---
+{ at: |10:00:00.0005| }

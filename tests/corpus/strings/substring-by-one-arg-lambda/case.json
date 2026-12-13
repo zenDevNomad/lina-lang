@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "substringBy",
+    "error"
+  ],
+  "notes": "a predicate may take the character alone"
+}

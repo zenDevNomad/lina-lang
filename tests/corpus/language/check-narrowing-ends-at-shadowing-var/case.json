@@ -1,0 +1,4 @@
+{
+  "tags": ["types", "checker", "narrowing", "do"],
+  "notes": "x == null narrows the parameter, not the do-block var that shadows it."
+}

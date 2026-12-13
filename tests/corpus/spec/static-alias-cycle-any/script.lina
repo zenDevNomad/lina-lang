@@ -1,0 +1,11 @@
+type A = B
+type B = A
+type C = C | Number
+type D = D & { a: Number }
+---
+[
+  "x" is A,
+  "x" is C,
+  { a: 1 } is D,
+  { a: "x" } is D
+]

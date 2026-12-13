@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  third: Arrays.firstWith([
+    "a",
+    "b",
+    "c",
+    "d"
+  ], (x, i) -> i == 2),
+  afterFirst: Arrays.firstWith([5, 5, 6], (x, i) -> i > 0 && x == 5)
+}

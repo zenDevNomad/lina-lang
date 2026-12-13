@@ -1,0 +1,12 @@
+defaultCutOff: "16:00"
+sites:
+  - code: DUS1
+    name: Düsseldorf Hub
+    country: DE
+    cutOff: "18:30"
+    maxParcelKg: 31.5
+  - code: LYS2
+    name: Lyon Saint-Exupéry
+    country: FR
+    cutOff: "17:00"
+    maxParcelKg: 25

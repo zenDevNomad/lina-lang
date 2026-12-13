@@ -1,0 +1,23 @@
+%lina 0.1
+output application/json
+type Booking = {
+  ref: String,
+  seats: Number,
+  note?: String
+}
+---
+{
+  exact: { ref: "B1", seats: 2 } is Booking,
+  withOptional: {
+    ref: "B1",
+    seats: 2,
+    note: "aisle"
+  } is Booking,
+  extra: {
+    ref: "B1",
+    seats: 2,
+    meal: "veg"
+  } is Booking,
+  missing: { ref: "B1" } is Booking,
+  wrongType: { ref: "B1", seats: "2" } is Booking
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn",
+  "claim": "a one-line example such as `var x = 1 --- x` puts the header and the body on one line, as `lina run` accepts them."
+}

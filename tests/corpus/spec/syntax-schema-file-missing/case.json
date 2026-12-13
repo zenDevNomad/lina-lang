@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "A file found nowhere, or outside them, is `LC020`, whose message names the file relative to the first place looked in."
+}

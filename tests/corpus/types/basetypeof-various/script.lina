@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+type Weight = Number { unit: "kg" }
+type Ref = String
+type Lane = "north" | "south"
+import Types from "lina::core::Types"
+---
+{
+  weight: Types.baseTypeOf(Weight),
+  ref: Types.baseTypeOf(Ref),
+  lane: Types.baseTypeOf(Lane),
+  builtin: Types.baseTypeOf(Boolean)
+}

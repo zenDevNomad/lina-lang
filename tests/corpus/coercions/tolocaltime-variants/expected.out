@@ -1,0 +1,7 @@
+{
+  short: |10:15:00|,
+  seconds: |23:59:59|,
+  nanos: |06:00:00.123456789|,
+  custom: |10:15:00| as LocalTime {format: "HH.mm"},
+  ampm: |15:05:00| as LocalTime {format: "h:mm a", locale: "en"}
+}

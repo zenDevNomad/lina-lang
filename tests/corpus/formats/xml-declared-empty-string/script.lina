@@ -1,0 +1,4 @@
+input payload: { rows: { row: Array<{ label: String, qty?: Number }> } } format application/xml
+---
+payload.rows.*row
+  map ((row) -> [row.label, row.qty])

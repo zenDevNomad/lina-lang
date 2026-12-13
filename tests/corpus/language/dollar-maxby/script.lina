@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[{ city: "Graz", t: 21 }, { city: "Wien", t: 25 }, { city: "Linz", t: 19 }] maxBy $.t

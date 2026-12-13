@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+---
+{
+  pattern: typeOf(/[A-Z]{3}-\d+/),
+  blob: typeOf("manifest" as Binary),
+  key: typeOf("carrier" as Key),
+  link: typeOf("https://tracking.example/abc" as Uri),
+  typeValue: typeOf(String),
+  typeOfType: typeOf(typeOf(1))
+}

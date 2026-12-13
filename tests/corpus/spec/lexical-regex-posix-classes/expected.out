@@ -1,0 +1,16 @@
+{
+  "alpha": "_1_!",
+  "digit": "a_B!",
+  "alnum": "___!",
+  "upper": "a1_!",
+  "lower": "_1B!",
+  "punct": "a1B_",
+  "space": "a_b",
+  "xdigit": "_g",
+  "ascii": "_é",
+  "javaLower": "_B",
+  "javaUpper": "a_",
+  "quoted": true,
+  "quotedDot": false,
+  "h": "a_b_c"
+}

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  dec: sizeOf(1.50),
+  neg: sizeOf(-12),
+  bool: sizeOf(true)
+}

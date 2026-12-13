@@ -1,0 +1,9 @@
+{
+  "date": true,
+  "dtIsLdt": false,
+  "tz": true,
+  "period": true,
+  "duration": true,
+  "time": true,
+  "ltime": false
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml
+---
+{ order: { id: 1 }, customer: { id: 2 } }

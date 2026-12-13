@@ -1,0 +1,8 @@
+{
+  "kind": "UserFailure",
+  "message": "too big: 5",
+  "stack": [
+    "check (script:3:3)",
+    "main (script:7:11)"
+  ]
+}

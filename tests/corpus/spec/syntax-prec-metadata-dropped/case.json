@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.prec",
+  "claim": "`[1] ++ [2] <~ {n: 2} map (x) -> x` | `(([1] ++ [2]) <~ {n: 2}) map ((x) -> x)` | `[1, 2]`, without the metadata"
+}

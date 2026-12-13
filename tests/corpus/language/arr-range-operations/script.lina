@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  mapped: to(1, 4)
+    map $ * $,
+  size: sizeOf(to(0, 99)),
+  sum: sum(to(1, 100)),
+  sel: to(10, 20)[(2)]
+}

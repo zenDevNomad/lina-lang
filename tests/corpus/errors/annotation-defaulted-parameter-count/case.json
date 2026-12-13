@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "annotation",
+    "error"
+  ],
+  "notes": "The message counts the arguments given and the range the annotation takes."
+}

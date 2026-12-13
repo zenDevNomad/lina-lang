@@ -1,0 +1,10 @@
+{
+  "cities": "city",
+  "companies": "company",
+  "movies": "movie",
+  "shelves": "shelf",
+  "knives": "knife",
+  "wives": "wife",
+  "halves": "half",
+  "lives": "life"
+}

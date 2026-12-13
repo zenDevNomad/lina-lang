@@ -1,0 +1,11 @@
+{
+  lastItem: payload.items[-1],
+  secondLast: payload.items[-2],
+  middle: payload.items[1 to 2],
+  lastThree: payload.items[-3 to -1],
+  wholeWord: payload.word[-50 to 99],
+  prefix: payload.word[0 to 2],
+  suffix: payload.word[-4 to -1],
+  nestedWindow: payload.nested.values[1 to 3],
+  missing: payload.items[-10]
+}

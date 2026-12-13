@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+import { repeat } from "lina::core::Strings"
+---
+Numbers.fromRadixNumber(repeat("1", 400000), 2)

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { camelize } from "lina::core::Strings"
+---
+dasherize("seatMap")

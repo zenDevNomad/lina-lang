@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  a: (10 + 7) % 3,
+  b: 2 * 7 % 4,
+  c: 7 % (4 * 2)
+}

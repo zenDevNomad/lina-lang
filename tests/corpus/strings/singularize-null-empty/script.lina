@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.singularize(""),
+  nullInput: Strings.singularize(null),
+  blank: Strings.singularize(" "),
+  justS: Strings.singularize("s")
+}

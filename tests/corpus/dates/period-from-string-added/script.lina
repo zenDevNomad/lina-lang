@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+---
+payload
+  map ((row) -> { due: row.issued as Date + row.terms as Period })

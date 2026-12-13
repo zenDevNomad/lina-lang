@@ -1,0 +1,6 @@
+<script is:inline>
+  document.documentElement.dataset.theme = "light";
+  try {
+    if (localStorage.getItem("starlight-theme") === "dark") document.documentElement.dataset.theme = "dark";
+  } catch {}
+</script>

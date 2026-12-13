@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.encodings",
+  "claim": "No writer loses a character the charset cannot represent: JSON, NDJSON and properties write it as `\\uXXXX` escapes (a surrogate pair above U+FFFF)"
+}

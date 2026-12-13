@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.aliases",
+  "claim": "Type declarations are compiled in the order of their dependencies, so a type selector may name a type declared later (`type City = Address.city` before `type Address = …`)."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "equality",
+    "attribute"
+  ],
+  "notes": "Attributes take part in equality: the same value with or without (or with different) attributes is not equal."
+}

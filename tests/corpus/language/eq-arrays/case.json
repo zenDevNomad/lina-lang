@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "equality",
+    "array",
+    "range"
+  ],
+  "notes": "A range literal is not equal to the array with the same elements."
+}

@@ -1,0 +1,4 @@
+{
+  "tab": "a%09b",
+  "newline": "line1%0Aline2"
+}

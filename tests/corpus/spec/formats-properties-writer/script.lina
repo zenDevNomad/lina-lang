@@ -1,0 +1,8 @@
+output text/x-java-properties
+---
+{
+  "a b": " x",
+  "k=": 1,
+  z: 2,
+  z: 3
+}

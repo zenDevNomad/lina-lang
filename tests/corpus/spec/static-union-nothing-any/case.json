@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.unions",
+  "claim": "Unions are flattened and deduplicated; `Nothing` disappears from a union and `Any` absorbs it."
+}

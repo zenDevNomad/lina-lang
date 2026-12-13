@@ -1,0 +1,3 @@
+{
+  a @(x: "AB<"): "<>&'\"AB😀é"
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

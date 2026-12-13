@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<depots>
+  <depot code="HAM">
+    <truck>HH-LG-101</truck>
+    <truck>HH-LG-305</truck>
+  </depot>
+  <depot code="BRE">
+    <truck>HB-LG-22</truck>
+  </depot>
+</depots>

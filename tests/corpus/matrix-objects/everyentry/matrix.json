@@ -1,0 +1,2525 @@
+{
+  "module": "lina::core::Objects",
+  "function": "everyEntry",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([null, 1, \"x\"], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([[1], [2, 3]], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([3, 1, 2], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([{ a: 1 }, { a: 2, b: \"x\" }], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([\"b\", \"a\", \"c\"], (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"abc\" as Binary, (x, y) -> true)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|2024-02-29|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|2024-02-29T10:20:30Z|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|2024-03-10T02:30:00.5-05:00|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(1.5, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|PT1H30M|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(false, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(upper, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry((x) -> x, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry((x, y) -> x, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(123456789012345678901234567890, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(2, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"k\" as Key, (x, y) -> true)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|2024-02-29T10:20:30|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|10:20:30|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(-3, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(-2.5, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(-0, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `0`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, (x, y) -> true)\n",
+      "out": "true"
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({}, (x, y) -> true)\n",
+      "out": "true"
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: { b: [1, null] }, c: null }, (x, y) -> true)\n",
+      "out": "true"
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|P1Y2M3D|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(to(1, 3), (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(/a(b)?/, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"abc\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"a😀b\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"é\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"2024-02-29\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"-1.5\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"123\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"İı\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"Straße\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"  a b  \", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"hello World\", (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|10:20:30+01:00|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|-05:00|, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(0.000001, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(true, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(0, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `0`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: Any, key: Key) -> Boolean, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, upper)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, (x) -> x)\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got Number `1`"
+      }
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, (x, y) -> x)\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got Number `1`"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: Any, key: Key) -> Boolean, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and null"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and null"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, (x, y) -> true)\n",
+      "out": "true"
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([null, 1, \"x\"], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([[1], [2, 3]], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([3, 1, 2], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([{ a: 1 }, { a: 2, b: \"x\" }], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry([\"b\", \"a\", \"c\"], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"abc\" as Binary, (x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|2024-02-29|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|2024-02-29T10:20:30Z|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|2024-03-10T02:30:00.5-05:00|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(1.5, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|PT1H30M|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(false, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(upper, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry((x) -> x, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry((x, y) -> x, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(123456789012345678901234567890, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(2, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `2`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"k\" as Key, (x, y) -> x)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Key`"
+      }
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|2024-02-29T10:20:30|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|10:20:30|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(-3, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(-2.5, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(-0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `0`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({}, (x, y) -> x)\n",
+      "out": "true"
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry({ a: { b: [1, null] }, c: null }, (x, y) -> x)\n",
+      "err": {
+        "code": "LR001",
+        "message": "expected Boolean, got Object `{b: [1, null]}`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|P1Y2M3D|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(to(1, 3), (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(/a(b)?/, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"a😀b\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"é\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"é\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"2024-02-29\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"-1.5\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"123\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"123\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"İı\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"Straße\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"  a b  \", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(\"hello World\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|10:20:30+01:00|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(|-05:00|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(0.000001, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(true, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Number `0`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, upper)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, (x) -> x)\n",
+      "out": "true"
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Number `2`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Key`"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Object `{}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.everyEntry(null, (x, y) -> x)\n",
+      "out": "true"
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\nns ns0 http://example.com/ns0\n---\nObjects.everyEntry(ns0, (x, y) -> true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\nns ns0 http://example.com/ns0\n---\nObjects.everyEntry({ a: 1, b: \"x\" }, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Any, key: Key) -> Boolean, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take Object `{a: 1, b: \"x\"}` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\nns ns0 http://example.com/ns0\n---\nObjects.everyEntry(ns0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Object, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\nns ns0 http://example.com/ns0\n---\nObjects.everyEntry(null, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing) -> Boolean, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`everyEntry` cannot take null and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

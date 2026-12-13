@@ -1,0 +1,38 @@
+%lina 0.1
+output application/json
+var topN = 3
+var money = (n: Number): String -> n as String { format: "#,##0.00" }
+---
+do {
+  var ranked = ((payload.lines
+    groupBy $.productCode)) pluck ((rows, code) -> {
+    productCode: code as String,
+    name: rows[(0)].productName,
+    unitsSold: sum(rows.qty),
+    revenue: sum(rows
+      map $.qty * $.unitPrice)
+  })
+    orderBy -$.revenue
+  var total = sum(ranked.revenue)
+  var rest = ranked[topN to -1] ?? []
+  ---
+  {
+    store: payload.store,
+    productsSold: sizeOf(ranked),
+    top: ranked[0 to topN - 1]
+      map ((p, i) -> {
+        rank: i + 1,
+        (p),
+        revenueFormatted: money(p.revenue),
+        share: (p.revenue / total) as String { format: "0.0%" }
+      }),
+    rest: {
+      products: sizeOf(rest),
+      revenue: money(sum(rest.revenue)),
+      names: rest.name
+        orderBy $
+    },
+    bestSellerByUnits: ((ranked
+      orderBy -$.unitsSold))[(0)].productCode
+  }
+}

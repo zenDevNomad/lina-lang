@@ -1,0 +1,35 @@
+{
+  "gateway": "gw-ostend-03",
+  "samples": [
+    {
+      "deviceId": "TH-1102",
+      "site": "cold-store-A",
+      "at": "2026-10-18T06:00:00Z",
+      "tempC": -18.4,
+      "humidity": 61,
+      "breach": false
+    },
+    {
+      "deviceId": "TH-1102",
+      "site": "cold-store-A",
+      "at": "2026-10-18T06:15:00Z",
+      "tempC": -17.6,
+      "humidity": 62,
+      "breach": true
+    },
+    {
+      "deviceId": "TH-1107",
+      "site": "loading-bay",
+      "at": "2026-10-18T06:00:00Z",
+      "tempC": 4.9,
+      "humidity": 78,
+      "doorOpen": 1,
+      "breach": false
+    }
+  ],
+  "measureNames": [
+    "tempC",
+    "humidity",
+    "doorOpen"
+  ]
+}

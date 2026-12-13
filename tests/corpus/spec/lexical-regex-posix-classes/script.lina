@@ -1,0 +1,16 @@
+{
+  alpha: "a1B!" replace /\p{Alpha}/ with "_",
+  digit: "a1B!" replace /\p{Digit}/ with "_",
+  alnum: "a1B!" replace /\p{Alnum}/ with "_",
+  upper: "a1B!" replace /\p{Upper}/ with "_",
+  lower: "a1B!" replace /\p{Lower}/ with "_",
+  punct: "a1B!" replace /\p{Punct}/ with "_",
+  space: "a b" replace /\p{Space}/ with "_",
+  xdigit: "fg" replace /\p{XDigit}/ with "_",
+  ascii: "aé" replace /\p{ASCII}/ with "_",
+  javaLower: "aB" replace /\p{javaLowerCase}/ with "_",
+  javaUpper: "aB" replace /\p{javaUpperCase}/ with "_",
+  quoted: "a.b" matches /\Qa.b\E/,
+  quotedDot: "axb" matches /\Qa.b\E/,
+  h: "a\tb c" replace /\h/ with "_"
+}

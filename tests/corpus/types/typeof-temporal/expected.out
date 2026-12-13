@@ -1,0 +1,9 @@
+{
+  shipDate: Date,
+  slot: LocalTime,
+  slotZoned: Time,
+  pickup: LocalDateTime,
+  delivered: DateTime,
+  transit: Period,
+  zone: TimeZone
+}

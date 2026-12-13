@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "Any type ([2.6](#syntax.types)) may follow, including literal types (`x is \"a\"`), object types (`x is { id: Number }`), function types (`f is (Number) -> String`, which compares the number of parameters) and unions."
+}

@@ -1,0 +1,2 @@
+---
+{ first: indexOf("straße-x", "-"), last: lastIndexOf("ßß-x", "-") }

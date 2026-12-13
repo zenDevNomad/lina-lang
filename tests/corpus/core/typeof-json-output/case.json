@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "typeOf"
+  ],
+  "notes": "types are written as their names when output as JSON."
+}

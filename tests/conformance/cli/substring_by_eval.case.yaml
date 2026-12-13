@@ -1,0 +1,10 @@
+command: eval
+module: substring_by_eval.lina
+payload:
+  file: substring_by_eval.payload.json
+expect:
+  json: substring_by_eval.expected.json
+tags:
+- strings
+covers:
+- strings

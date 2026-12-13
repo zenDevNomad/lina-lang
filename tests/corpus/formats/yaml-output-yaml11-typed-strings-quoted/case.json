@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "yaml",
+    "quoting"
+  ],
+  "notes": "Strings a YAML 1.1 reader would read as Booleans, numbers, base-60 numbers or timestamps are quoted, the key yes too; a Date value stays plain."
+}

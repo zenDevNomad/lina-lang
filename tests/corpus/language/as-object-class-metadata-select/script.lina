@@ -1,0 +1,8 @@
+%lina 0.1
+var o = { id: 9 } as Object { class: "org.bank.Account" }
+---
+{
+  cls: o.^class,
+  id: o.id,
+  json: o
+}

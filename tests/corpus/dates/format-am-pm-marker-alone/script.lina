@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ am: |09:00:00| as String { format: "a" }, pm: |21:00:00| as String { format: "a" } }

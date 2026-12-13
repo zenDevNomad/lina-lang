@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "`onNull(\"a\", (x) -> x)`, `then(null, null)`, `maxBy([], (a, b, c) -> a)` and `null replace \"b\" with 1` fail although the function or the replacement would never be called."
+}

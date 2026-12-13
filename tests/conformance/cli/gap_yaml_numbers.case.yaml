@@ -1,0 +1,10 @@
+command: eval
+module: gap_yaml_numbers.lina
+payload:
+  file: gap_yaml_numbers.payload.json
+expect:
+  text: gap_yaml_numbers.expected.txt
+tags:
+- formats
+covers:
+- formats

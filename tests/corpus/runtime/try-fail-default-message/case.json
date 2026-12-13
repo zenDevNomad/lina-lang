@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "fail",
+    "failIf",
+    "try",
+    "overload"
+  ],
+  "notes": "fail() without an argument produces an empty message, while failIf without a message uses \"Failed\"."
+}

@@ -1,0 +1,6 @@
+{
+  key: "tracking",
+  numKey: "12",
+  uri: "https://ex.example/x" as Uri,
+  keyType: Key
+}

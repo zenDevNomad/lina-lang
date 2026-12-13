@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.multipart.writer",
+  "claim": "Parts without `content` are skipped; no remaining part is an error."
+}

@@ -1,0 +1,8 @@
+command: analyze
+module: analyze_level_newer.lina
+expect:
+  error_contains: 'language level `9.0` is newer than this Lina release supports'
+tags:
+- analysis
+covers:
+- analysis

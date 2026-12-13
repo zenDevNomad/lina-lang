@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.aliases",
+  "claim": "A cycle of aliases with nothing in between … is not an error: each reference that closes the cycle stands for `Any`, so `C` accepts every value and `type D = D & { a: Number }` is `{ a: Number }`."
+}

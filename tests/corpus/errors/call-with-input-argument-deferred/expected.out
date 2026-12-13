@@ -1,0 +1,5 @@
+[
+  "`lines` cannot take Array `[{\"type\": \"text\", subtype: \"plain\", parameters: {}} as Obje…`",
+  "`--` cannot take Number `1` and Object `{\"type\": \"text\", subtype: \"plain\", parameters: {}}`",
+  "`fromHex` cannot take Object `{id: {\"type\": \"text\", subtype: \"plain\", parameters: {}} as …`"
+]

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  groups: "ABCDEFGHIJ" splitBy /(?<=\G.{3})/,
+  leading: "aaabaa" scan /\Ga/,
+  replaced: "aab" replace /\Ga/ with ((it, index) -> "X"),
+  pairs: "1234567" splitBy /(?<=\G..)/
+}

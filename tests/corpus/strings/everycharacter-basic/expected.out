@@ -1,0 +1,6 @@
+{
+  "allDigits": true,
+  "notAll": false,
+  "vowels": true,
+  "empty": true
+}

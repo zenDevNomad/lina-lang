@@ -1,0 +1,12 @@
+command: eval
+module: streaming_csv_eval.lina
+payload:
+  file: "../../fixtures/streaming_customers.csv"
+expect:
+  text: streaming_csv_eval.expected.ndjson
+tags:
+- csv
+- streaming
+covers:
+- formats
+- streaming

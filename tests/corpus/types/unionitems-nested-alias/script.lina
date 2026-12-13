@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+type Id = String | Number
+type OptId = Id | Null
+import Types from "lina::core::Types"
+---
+{
+  items: Types.unionItems(OptId)
+    map Types.nameOf($),
+  inner: Types.unionItems(Types.unionItems(OptId)[(0)])
+    map Types.nameOf($)
+}

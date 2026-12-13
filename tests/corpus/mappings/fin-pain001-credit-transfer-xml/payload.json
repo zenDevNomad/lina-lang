@@ -1,0 +1,10 @@
+{
+  "batchId": "PAY-20261019-003",
+  "createdAt": "2026-10-19T07:45:12Z",
+  "executionDate": "2026-10-21",
+  "debtor": {"name": "Saalach Energie GmbH", "iban": "AT611904300234573201"},
+  "payments": [
+    {"e2e": "INV-77120", "creditor": "Alpenblick Druck KG", "iban": "AT02 2011 1000 0000 1234", "amount": 1830.5, "currency": "EUR", "reference": "Invoice 77120"},
+    {"creditor": "Bergmann Elektrotechnik", "iban": "DE89 3704 0044 0532 0130 00", "amount": 249, "currency": "EUR"}
+  ]
+}

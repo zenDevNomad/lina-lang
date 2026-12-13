@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "yaml",
+    "error",
+    "flow"
+  ],
+  "notes": "The lines of a flow sequence must be indented more than the block mapping that holds it."
+}

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Dispatch wave="W-2026-10-19-02" shipments="3">
+  <Shipment id="SHP-90031" origin="DUS1">
+    <OriginName>Düsseldorf Hub</OriginName>
+    <Country>DE</Country>
+    <CutOff>18:30</CutOff>
+    <Dock>PARCEL</Dock>
+    <Weight unit="kg">4.2</Weight>
+  </Shipment>
+  <Shipment id="SHP-90032" origin="LYS2">
+    <OriginName>Lyon Saint-Exupéry</OriginName>
+    <Country>FR</Country>
+    <CutOff>17:00</CutOff>
+    <Dock>FREIGHT</Dock>
+    <Weight unit="kg">48</Weight>
+  </Shipment>
+  <Shipment id="SHP-90033" origin="XXX9">
+    <OriginName>Unknown site</OriginName>
+    <Country>??</Country>
+    <CutOff>16:00</CutOff>
+    <Dock>PARCEL</Dock>
+    <Weight unit="kg">12.5</Weight>
+  </Shipment>
+  <Exceptions>
+    <UnknownOrigin>XXX9</UnknownOrigin>
+  </Exceptions>
+</Dispatch>

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.takeWhile([
+  3,
+  5,
+  8,
+  2,
+  1
+], (n) -> n < 8)

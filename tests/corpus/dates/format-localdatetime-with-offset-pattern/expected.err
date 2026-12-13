@@ -1,0 +1,2 @@
+LR002
+cannot format LocalDateTime `|2024-09-05T10:00:00|` with the pattern `yyyy-MM-dd'T'HH:mmXXX`: the value has no offset

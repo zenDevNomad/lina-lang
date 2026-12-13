@@ -1,0 +1,15 @@
+{
+  "type": "t",
+  "as": 1,
+  "default": true,
+  "from": "f",
+  "nested": 1,
+  "event": "in",
+  "updated": {
+    "if": 2
+  },
+  "matched": "t",
+  "transforms": [
+    2
+  ]
+}

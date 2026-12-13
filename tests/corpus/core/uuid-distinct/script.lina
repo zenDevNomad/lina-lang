@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+sizeOf(to(1, 5)
+  map ((it, index) -> uuid())
+  distinctBy $)

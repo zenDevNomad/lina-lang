@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+type Row = {
+  sku: String,
+  qty: Number,
+  price: Number,
+  active: Boolean,
+  shipped: Date,
+  discount: Number | Null
+}
+input payload: Array<Row> format application/csv
+---
+payload
+  map ((row) -> {
+    sku: row.sku,
+    total: row.qty * row.price,
+    active: !row.active,
+    year: row.shipped.year,
+    discount: row.discount,
+    types: [
+      typeOf(row.qty),
+      typeOf(row.active),
+      typeOf(row.shipped),
+      typeOf(row.sku)
+    ]
+  })

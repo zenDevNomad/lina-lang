@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  codes: payload.manifest.*container.@id,
+  count: sizeOf(payload.manifest.*container),
+  single: payload.manifest.container.@id
+}

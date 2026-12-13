@@ -1,0 +1,7 @@
+<depot>
+  <truck plate="HH-AB-12" driver="d1"/>
+  <truck plate="HH-CD-34" driver="d3"/>
+  <truck plate="HH-EF-56" driver="d2"/>
+  <driver id="d1">Mira</driver>
+  <driver id="d2">Jonas</driver>
+</depot>

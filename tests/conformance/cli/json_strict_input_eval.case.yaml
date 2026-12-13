@@ -1,0 +1,10 @@
+command: eval
+module: json_strict_input_eval.lina
+payload:
+  file: json_strict_input_eval.payload.json
+expect:
+  error_contains: 'unexpected character `2`, expected `,` or `]`'
+tags:
+- inputs
+covers:
+- formats

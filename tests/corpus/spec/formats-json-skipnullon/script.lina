@@ -1,0 +1,1 @@
+[write({ a: null, b: [1, null] }, "json", { indent: false, skipNullOn: "objects" }), write({ a: null, b: [1, null] }, "json", { indent: false, skipNullOn: "everywhere" })]

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sla>
+  <response>PT4H</response>
+  <resolution>P3D</resolution>
+  <review>P1Y</review>
+</sla>

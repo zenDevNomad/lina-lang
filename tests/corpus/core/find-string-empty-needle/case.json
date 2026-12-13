@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "find",
+    "overload",
+    "edge"
+  ],
+  "notes": "an empty needle matches at every index except the end of the string."
+}

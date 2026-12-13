@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+var tiers = payload.tiers
+  orderBy $.minQty
+var tierFor = (qty: Number) -> ((tiers
+  filter $.minQty <= qty))[(-1)]
+---
+{
+  customer: payload.customer,
+  lines: payload.lines
+    map ((l) -> do {
+      var t = tierFor(l.qty)
+      var gross = l.qty * l.listPrice
+      ---
+      {
+        sku: l.sku,
+        qty: l.qty,
+        tier: t.name ?? "NONE",
+        discountPct: t.pct ?? 0,
+        net: round(gross * (100 - (t.pct ?? 0))) / 100
+      }
+    }),
+  bestTierReached: (((payload.lines
+    map tierFor($.qty))) maxBy $.pct ?? 0 then $.name) ?? "NONE",
+  savings: payload.lines reduce ((l, acc = 0) -> acc + round(l.qty * l.listPrice * (tierFor(l.qty).pct ?? 0)) / 100)
+}

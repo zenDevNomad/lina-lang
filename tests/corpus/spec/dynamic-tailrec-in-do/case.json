@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.recursion",
+  "claim": "otherwise compilation fails with `LC016` … also on a local function of a `do` block."
+}

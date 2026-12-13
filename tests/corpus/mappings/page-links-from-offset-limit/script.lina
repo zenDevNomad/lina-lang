@@ -1,0 +1,39 @@
+%lina 0.1
+output application/json
+var offset = (params.offset ?? "0") as Number
+var limit = (params.limit ?? "20") as Number
+var total = payload.totalCount as Number
+var baseUrl = "https://api.northwind-freight.example/v2/shipments"
+var link = (off: Number): String -> baseUrl ++ "?offset=" ++ off as String ++ "&limit=" ++ limit as String
+var lastOffset = if (total == 0)
+  0
+else
+  floor((total - 1) / limit) * limit
+---
+{
+  data: payload.records
+    map ((r) -> {
+      id: r.shipmentId,
+      status: lower(r.state),
+      origin: r.route.from,
+      destination: r.route.to
+    }),
+  meta: {
+    offset: offset,
+    limit: limit,
+    total: total,
+    page: floor(offset / limit) + 1,
+    pageCount: ceil(total / limit),
+    returned: sizeOf(payload.records)
+  },
+  links: {
+    self: link(offset),
+    first: link(0),
+    last: link(lastOffset),
+    (prev: link(if (offset > limit)
+      offset - limit
+    else
+      0)) if offset > 0,
+    (next: link(offset + limit)) if offset + limit < total
+  }
+}

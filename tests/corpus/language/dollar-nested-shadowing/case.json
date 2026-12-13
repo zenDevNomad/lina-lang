@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "dollar",
+    "map"
+  ],
+  "notes": "inner lambda's $ shadows the outer one; outer element must be captured by name."
+}

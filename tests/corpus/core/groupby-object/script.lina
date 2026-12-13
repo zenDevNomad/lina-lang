@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  apple: "fruit",
+  carrot: "veg",
+  pear: "fruit"
+}
+  groupBy $

@@ -1,0 +1,2851 @@
+{
+  "module": "lina::Core",
+  "function": "write",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([])\n",
+      "out": "\"[]\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([null, 1, \"x\"])\n",
+      "out": "\"[\\n  null,\\n  1,\\n  \\\"x\\\"\\n]\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([[1], [2, 3]])\n",
+      "out": "\"[\\n  [\\n    1\\n  ],\\n  [\\n    2,\\n    3\\n  ]\\n]\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([3, 1, 2])\n",
+      "out": "\"[\\n  3,\\n  1,\\n  2\\n]\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "\"[\\n  {\\n    a: 1\\n  },\\n  {\\n    a: 2,\\n    b: \\\"x\\\"\\n  }\\n]\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([\"b\", \"a\", \"c\"])\n",
+      "out": "\"[\\n  \\\"b\\\",\\n  \\\"a\\\",\\n  \\\"c\\\"\\n]\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\" as Binary)\n",
+      "out": "\"\\\"YWJj\\\" as Binary {base: \\\"64\\\"}\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-02-29|)\n",
+      "out": "\"|2024-02-29|\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-02-29T10:20:30Z|)\n",
+      "out": "\"|2024-02-29T10:20:30Z|\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-03-10T02:30:00.5-05:00|)\n",
+      "out": "\"|2024-03-10T02:30:00.5-05:00|\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(1.5)\n",
+      "out": "\"1.5\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|PT1H30M|)\n",
+      "out": "\"|PT1H30M|\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(false)\n",
+      "out": "\"false\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(upper)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite((x) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite((x, y) -> x)\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write a Function as Lina: a function has no literal form"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(123456789012345678901234567890)\n",
+      "out": "\"123456789012345678901234567890\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(2)\n",
+      "out": "\"2\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"k\" as Key)\n",
+      "out": "\"\\\"k\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-02-29T10:20:30|)\n",
+      "out": "\"|2024-02-29T10:20:30|\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|10:20:30|)\n",
+      "out": "\"|10:20:30|\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(-3)\n",
+      "out": "\"-3\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(-2.5)\n",
+      "out": "\"-2.5\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(-0)\n",
+      "out": "\"0\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(null)\n",
+      "out": "\"null\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite({ a: 1, b: \"x\" })\n",
+      "out": "\"{\\n  a: 1,\\n  b: \\\"x\\\"\\n}\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite({})\n",
+      "out": "\"{}\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite({ a: { b: [1, null] }, c: null })\n",
+      "out": "\"{\\n  a: {\\n    b: [\\n      1,\\n      null\\n    ]\\n  },\\n  c: null\\n}\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|P1Y2M3D|)\n",
+      "out": "\"|P1Y2M3D|\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(to(1, 3))\n",
+      "out": "\"1 to 3\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(/a(b)?/)\n",
+      "out": "\"/a(b)?/\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"a😀b\")\n",
+      "out": "\"\\\"a😀b\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"é\")\n",
+      "out": "\"\\\"é\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"2024-02-29\")\n",
+      "out": "\"\\\"2024-02-29\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"-1.5\")\n",
+      "out": "\"\\\"-1.5\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"123\")\n",
+      "out": "\"\\\"123\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"İı\")\n",
+      "out": "\"\\\"İı\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"\")\n",
+      "out": "\"\\\"\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"Straße\")\n",
+      "out": "\"\\\"Straße\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"  a b  \")\n",
+      "out": "\"\\\"  a b  \\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"hello World\")\n",
+      "out": "\"\\\"hello World\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|10:20:30+01:00|)\n",
+      "out": "\"|10:20:30+01:00|\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|-05:00|)\n",
+      "out": "\"|-05:00|\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(0.000001)\n",
+      "out": "\"0.000001\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(true)\n",
+      "out": "\"true\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(0)\n",
+      "out": "\"0\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\")\n",
+      "out": "\"\\\"abc\\\"\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([], \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([null, 1, \"x\"], \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([[1], [2, 3]], \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([3, 1, 2], \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-02-29|, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(1.5, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|PT1H30M|, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(false, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(upper, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite((x) -> x, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite((x, y) -> x, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(123456789012345678901234567890, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(2, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-02-29T10:20:30|, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|10:20:30|, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(-3, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(-2.5, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(-0, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(null, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite({ a: 1, b: \"x\" }, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite({}, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|P1Y2M3D|, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(to(1, 3), \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(/a(b)?/, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"a😀b\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"é\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"2024-02-29\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"-1.5\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"123\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"İı\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"Straße\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"  a b  \", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"hello World\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|10:20:30+01:00|, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|-05:00|, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(0.000001, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(true, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(0, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Number `2`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"k\" as Key)\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `k`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o1-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and null"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Object `{}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"a😀b\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `a😀b`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"é\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `é`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"2024-02-29\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `2024-02-29`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"-1.5\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `-1.5`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"123\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `123`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"İı\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `İı`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format ``; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"Straße\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `Straße`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"  a b  \")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `  a b  `; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"hello World\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `hello World`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o1-all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take null and null"
+      }
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([null, 1, \"x\"], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([[1], [2, 3]], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([3, 1, 2], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite([\"b\", \"a\", \"c\"], \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\" as Binary, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-02-29|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-02-29T10:20:30Z|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-03-10T02:30:00.5-05:00|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(1.5, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|PT1H30M|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(false, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(upper, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite((x) -> x, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite((x, y) -> x, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(123456789012345678901234567890, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(2, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"k\" as Key, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|2024-02-29T10:20:30|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|10:20:30|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(-3, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(-2.5, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(-0, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(null, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite({ a: 1, b: \"x\" }, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite({}, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite({ a: { b: [1, null] }, c: null }, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|P1Y2M3D|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(to(1, 3), \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(/a(b)?/, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"a😀b\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"é\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"2024-02-29\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"-1.5\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"123\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"İı\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"Straße\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"  a b  \", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"hello World\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|10:20:30+01:00|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(|-05:00|, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(0.000001, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(true, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(0, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Array `[]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [null, 1, \"x\"], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Array `[null, 1, \"x\"]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [[1], [2, 3]], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Array `[[1], [2, 3]]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [3, 1, 2], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Array `[3, 1, 2]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Array `[{a: 1}, {a: 2, b: \"x\"}]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", [\"b\", \"a\", \"c\"], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Array `[\"b\", \"a\", \"c\"]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\" as Binary, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o2-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |2024-02-29|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Date `|2024-02-29|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |2024-02-29T10:20:30Z|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, DateTime `|2024-02-29T10:20:30Z|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |2024-03-10T02:30:00.5-05:00|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, DateTime `|2024-03-10T02:30:00.5-05:00|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 1.5, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Number `1.5` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |PT1H30M|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Period `|PT1H30M|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", false, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Boolean `false` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", upper, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Function `(text:String) -> …` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", (x) -> x, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Function `(x:Any) -> …` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", (x, y) -> x, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Function `(x:Any, y:Any) -> …` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 123456789012345678901234567890, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Number `123456789012345678901234567890` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 2, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Number `2` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"k\" as Key, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `k`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |2024-02-29T10:20:30|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, LocalDateTime `|2024-02-29T10:20:30|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |10:20:30|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, LocalTime `|10:20:30|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", -3, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Number `-3` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", -2.5, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Number `-2.5` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", -0, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Number `0` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", null, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, null and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", { a: 1, b: \"x\" }, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Object `{a: 1, b: \"x\"}` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", {}, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Object `{}` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", { a: { b: [1, null] }, c: null }, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Object `{a: {b: [1, null]}, c: null}` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |P1Y2M3D|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Period `|P1Y2M3D|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", to(1, 3), { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Range `[1, 2, 3]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", /a(b)?/, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Regex `/a(b)?/` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"a😀b\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `a😀b`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"é\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `é`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"2024-02-29\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `2024-02-29`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"-1.5\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `-1.5`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"123\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `123`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"İı\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `İı`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format ``; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"Straße\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `Straße`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"  a b  \", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `  a b  `; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"hello World\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `hello World`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |10:20:30+01:00|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Time `|10:20:30+01:00|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", |-05:00|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, TimeZone `|-05:00|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 0.000001, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Number `0.000001` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", true, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Boolean `true` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", 0, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Number `0` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Array `[]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o2-a2-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Binary`"
+      }
+    },
+    {
+      "id": "o2-a2-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o2-a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o2-a2-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a2-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o2-a2-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o2-a2-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o2-a2-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o2-a2-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object | Null`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o2-a2-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object | Null`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o2-a2-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o2-a2-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Number `2`"
+      }
+    },
+    {
+      "id": "o2-a2-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Key`"
+      }
+    },
+    {
+      "id": "o2-a2-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a2-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a2-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Number `-3`"
+      }
+    },
+    {
+      "id": "o2-a2-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o2-a2-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o2-a2-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", null)\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", {})\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a2-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", { a: { b: [1, null] }, c: null })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a2-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o2-a2-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o2-a2-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o2-a2-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o2-a2-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o2-a2-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o2-a2-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a2-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o2-a2-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o2-a2-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Number `0`"
+      }
+    },
+    {
+      "id": "o2-all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(null, null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take null, null and null"
+      }
+    },
+    {
+      "id": "o2-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nwrite(\"abc\", \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nwrite(ns0)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n\"{\\n  uri: \\\"http://example.com/ns0\\\",\\n  prefix: \\\"ns0\\\"\\n} as Namespace\" as String {mimeType: \"application/lina\"}"
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nwrite(ns0, \"abc\")\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nwrite(\"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nwrite(ns0, \"abc\", { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown data format `abc`; supported formats are `avro`, `binary`, `csv`, `excel`, `flatfile`, `json`, `lina`, `multipart`, `ndjson`, `properties`, `protobuf`, `text`, `urlencoded`, `xml`, `yaml`"
+      }
+    },
+    {
+      "id": "o2-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nwrite(\"abc\", ns0, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a2-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nwrite(\"abc\", \"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`write` cannot take String `\"abc\"`, String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

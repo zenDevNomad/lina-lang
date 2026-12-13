@@ -1,0 +1,13 @@
+{
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        }
+      },
+      content: "hi" as String {raw: "aGk=" as Binary {base: "64"}, mediaType: "text/plain", mimeType: "text/plain"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

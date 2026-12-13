@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  nums: max([3, 9, -2]),
+  single: max([5]),
+  empty: max([]),
+  strings: max(["pear", "apple", "zucchini"]),
+  decs: max([1.5, 1.25])
+}

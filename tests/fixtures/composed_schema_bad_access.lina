@@ -1,0 +1,5 @@
+%lina 0.1
+import contracts from "./composed_schema_contracts.lina"
+input payload schema contracts.CustomerComposed
+---
+payload.unknownField

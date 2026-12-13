@@ -1,0 +1,2 @@
+LR001
+`endsWith` cannot take Number `1.5` and String `"5"`

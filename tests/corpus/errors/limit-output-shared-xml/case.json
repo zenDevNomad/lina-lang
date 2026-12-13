@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "output",
+    "xml"
+  ],
+  "notes": "the error names the output limit that stopped the writer",
+  "flags": [
+    "--max-output-size=1024"
+  ]
+}

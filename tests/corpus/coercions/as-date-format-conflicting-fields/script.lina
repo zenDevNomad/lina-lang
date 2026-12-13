@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  dayOfYear: ("2024-03-15" as Date { format: "yyyy-MM-DD" }) as String ?? "no match",
+  monthTwice: ("2024-03-05 12" as Date { format: "yyyy-MM-dd MM" }) as String ?? "no match",
+  hourAndMarker: ("10:00 PM" as LocalTime { format: "HH:mm a" }) as String ?? "no match",
+  hourAndMarkerAgree: ("22:00 PM" as LocalTime { format: "HH:mm a" }) as String,
+  quarter: ("2024-03-15 Q4" as Date { format: "yyyy-MM-dd 'Q'Q" }) as String ?? "no match",
+  offsetAndZone: ("2024-03-05T10:00:00+05:00 Europe/Berlin" as DateTime { format: "yyyy-MM-dd'T'HH:mm:ssXXX VV" }) as String
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.reader",
+  "claim": "Untagged plain scalars are typed"
+}

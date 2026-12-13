@@ -1,0 +1,6 @@
+var p = "a("
+---
+[
+  "ab" matches "a." as Regex,
+  p as Regex
+]

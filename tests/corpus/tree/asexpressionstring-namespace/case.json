@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "asExpressionString",
+    "xml"
+  ],
+  "notes": "A namespace is written as its prefix instead of being left out."
+}

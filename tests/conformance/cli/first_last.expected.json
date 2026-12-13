@@ -1,0 +1,16 @@
+{
+  "firstItem": {
+    "id": 1
+  },
+  "lastItem": {
+    "id": 3
+  },
+  "firstText": "cus",
+  "zeroFirstText": "",
+  "nullFirstText": null,
+  "lastText": "mer",
+  "zeroLastText": "",
+  "nullLastText": null,
+  "emptyFirst": null,
+  "emptyLast": null
+}

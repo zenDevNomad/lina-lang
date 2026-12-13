@@ -1,0 +1,15 @@
+{
+  "httpStatus": 503,
+  "headers": {"x-correlation-id": "c0a8012e-7f31-4e7b-9a52-3e0d1b2c4f10", "content-type": "application/json"},
+  "body": {
+    "fault": {
+      "faultstring": "Account service temporarily unavailable",
+      "detail": {
+        "errors": [
+          {"reason": "connection pool exhausted"},
+          {"path": "accountId", "reason": "lookup timed out after 3000ms"}
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+import try from lina::Runtime
+---
+[
+  try(() -> "a" ++ payload.n).success,
+  try(() -> sizeOf(payload.big)).success,
+  try(() -> payload.n[0]).success,
+  try(() -> payload.xs joinBy "-").success,
+  try(() -> { (payload.n): "a" }).success,
+  try(() -> payload.xs
+    groupBy ($ mod 2)).success
+]

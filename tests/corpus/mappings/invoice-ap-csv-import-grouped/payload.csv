@@ -1,0 +1,5 @@
+InvoiceNo,Vendor,InvDate,GL,CostCenter,Text,Amount
+4711-A, Hoffmann Druckerei ,02.09.2026,640100,CC-200,Flyer print run,"1250,00"
+4711-A, Hoffmann Druckerei ,02.09.2026,640100,CC-210,Poster A1,"318,40"
+4711-A, Hoffmann Druckerei ,02.09.2026,680500,CC-200,Delivery,"45,00"
+9920,Elektro Sauer KG,15.09.2026,620300,CC-500,Cable trays,"912,75"

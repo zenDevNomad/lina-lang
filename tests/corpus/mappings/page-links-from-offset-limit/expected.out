@@ -1,0 +1,37 @@
+{
+  "data": [
+    {
+      "id": "SHP-10041",
+      "status": "in_transit",
+      "origin": "Rotterdam",
+      "destination": "Basel"
+    },
+    {
+      "id": "SHP-10042",
+      "status": "delivered",
+      "origin": "Hamburg",
+      "destination": "Linz"
+    },
+    {
+      "id": "SHP-10043",
+      "status": "pending",
+      "origin": "Antwerp",
+      "destination": "Graz"
+    }
+  ],
+  "meta": {
+    "offset": 40,
+    "limit": 20,
+    "total": 87,
+    "page": 3,
+    "pageCount": 5,
+    "returned": 3
+  },
+  "links": {
+    "self": "https://api.northwind-freight.example/v2/shipments?offset=40&limit=20",
+    "first": "https://api.northwind-freight.example/v2/shipments?offset=0&limit=20",
+    "last": "https://api.northwind-freight.example/v2/shipments?offset=80&limit=20",
+    "prev": "https://api.northwind-freight.example/v2/shipments?offset=20&limit=20",
+    "next": "https://api.northwind-freight.example/v2/shipments?offset=60&limit=20"
+  }
+}

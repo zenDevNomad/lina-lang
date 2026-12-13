@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "literal",
+    "period",
+    "duration"
+  ],
+  "notes": "A day count combined with a time part becomes a duration of hours."
+}

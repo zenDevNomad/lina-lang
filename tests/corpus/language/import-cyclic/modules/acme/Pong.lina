@@ -1,0 +1,3 @@
+%lina 0.1
+import * from "acme::Ping"
+export var pong = () -> 2

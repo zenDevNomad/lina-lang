@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{
+  zero: Math.asin(0),
+  one: Math.asin(1),
+  minusOne: Math.asin(-1),
+  half: Math.asin(0.5)
+}

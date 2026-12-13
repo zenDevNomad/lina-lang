@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "urlencoded",
+    "reader",
+    "encoding"
+  ],
+  "notes": "The reader decodes the escaped bytes in its `encoding`, by the same rule as the writer, so `%FE%FF` in UTF-16 is the character U+FEFF."
+}

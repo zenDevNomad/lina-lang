@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+"A1-B2-C3"
+  filter !($ matches /[0-9-]/)

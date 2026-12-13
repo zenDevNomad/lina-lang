@@ -1,0 +1,4 @@
+{
+  "tags": ["literal", "namespace", "do"],
+  "notes": "In a do block before its ---, an ns line holds a URI."
+}

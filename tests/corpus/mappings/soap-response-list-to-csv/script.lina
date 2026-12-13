@@ -1,0 +1,30 @@
+%lina 0.1
+output application/csv
+ns soap http://schemas.xmlsoap.org/soap/envelope/
+ns inv http://stock.harbourline.example/ws
+var items = payload.soap#Envelope.soap#Body.inv#StockLevelsResponse.*inv#Item
+var defaultMin = 10
+var num = (x) -> x as Number ?? 0
+var available = (i) -> num(i.inv#OnHand) - num(i.inv#Reserved)
+var minLevel = (i) -> i.@min as Number ?? defaultMin
+var reorderQty = (i) -> if (available(i) < minLevel(i))
+  minLevel(i) * 2 - available(i)
+else
+  0
+---
+items
+  orderBy $.@sku
+  map ((i) -> {
+    sku: i.@sku,
+    location: i.inv#Location,
+    onHand: num(i.inv#OnHand),
+    reserved: num(i.inv#Reserved),
+    available: available(i),
+    minLevel: minLevel(i),
+    reorder: if (reorderQty(i) > 0)
+      "Y"
+    else
+      "N",
+    reorderQty: reorderQty(i),
+    zone: (i.inv#Location splitBy " ")[(0)] ?? ""
+  })

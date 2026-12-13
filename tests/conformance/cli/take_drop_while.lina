@@ -1,0 +1,6 @@
+input payload: { items: Array<{ name: String, score: Number }> }
+---
+{
+  leading: takeWhile(payload.items, (item) -> item.score < 10),
+  trailing: dropWhile(payload.items, (item) -> item.score < 10)
+}

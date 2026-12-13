@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+var upKeys = (v) -> match (v) {
+  o: Object -> o
+    mapObject ((val, key) -> { (upper(key as String)): upKeys(val) }),
+  a: Array -> a
+    map upKeys($),
+  _ -> v
+}
+---
+upKeys(payload)

@@ -1,0 +1,17 @@
+var total = (xs) -> match (xs) {
+  [h, ...t] -> h + total(t),
+  [] -> 0
+}
+var keys = (o) -> match (o) {
+  { (k): _, ...rest } -> [k] ++ keys(rest),
+  _ -> []
+}
+---
+[
+  total([1, 2, 3]),
+  keys({ a: 1, b: 2 }),
+  match ([]) {
+    [h, ..._] -> "some",
+    _ -> "none"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "json",
+    "properties"
+  ],
+  "notes": "The properties writer writes the entries in the object's order and nothing else, so the output never changes between runs."
+}

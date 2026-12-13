@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.limits",
+  "claim": "Brackets, parentheses, braces, unary operators, lambdas and other constructs that contain an expression, a type or a pattern nest at most 64 levels (\"nesting limit of 64 levels exceeded\")."
+}

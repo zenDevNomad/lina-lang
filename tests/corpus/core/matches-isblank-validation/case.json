@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "matches",
+    "isBlank",
+    "precedence"
+  ],
+  "notes": "not binds looser than and, so the whole conjunction is negated and every row comes out true."
+}

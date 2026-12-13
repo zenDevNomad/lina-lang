@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "camelize",
+    "capitalize",
+    "pluralize"
+  ],
+  "notes": "Strings functions with two parameters can be used in infix position"
+}

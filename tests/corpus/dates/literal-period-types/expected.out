@@ -1,0 +1,4 @@
+{
+  dateBased: Period,
+  timeBased: Period
+}

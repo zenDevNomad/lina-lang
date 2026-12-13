@@ -1,0 +1,19 @@
+%lina 0.1
+output application/json
+import Dates from "lina::core::Dates"
+import Timer from "lina::util::Timer"
+import Coercions from "lina::util::Coercions"
+import Crypto from "lina::Crypto"
+import Binaries from "lina::core::Binaries"
+var any = (v: Any) -> v
+---
+{
+  leap: isLeapYear(any(1)),
+  leapText: isLeapYear(any("2020-01-01")),
+  day: Dates.atBeginningOfDay(any("2020-01-01T10:00:00Z")),
+  ms: Timer.toMilliseconds(any(1.7)),
+  num: Coercions.toNumber(any(1.5)),
+  md5: Crypto.MD5(any(2)),
+  b64: Binaries.toBase64(any(255)),
+  upperBin: upper("abc" as Binary)
+}

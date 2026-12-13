@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  grouped: 1234.5 as String { format: "#,##0.00" },
+  optionalDigits: 1234.5 as String { format: "0.###" },
+  padded: 42 as String { format: "000000" },
+  percent: 0.256 as String { format: "0%" },
+  scientific: 12345 as String { format: "0.##E0" },
+  negativePattern: (-1234.5) as String { format: "#,##0.00;(#,##0.00)" },
+  literalText: 9.5 as String { format: "'EUR' 0.00" }
+}

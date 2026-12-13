@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.unions",
+  "claim": "`typeOf(\"A\")` is `String`: a literal type prints as the type of its value."
+}

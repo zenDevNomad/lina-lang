@@ -1,0 +1,4 @@
+%lina 0.1
+type Address = { city: String }
+---
+{ city: 5 } as Address

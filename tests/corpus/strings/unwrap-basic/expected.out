@@ -1,0 +1,8 @@
+{
+  "quotes": "Madrid",
+  "single": "Madrid",
+  "notWrapped": "Madrid",
+  "onlyStart": "'Madrid",
+  "onlyEnd": "Madrid'",
+  "multi": "tag"
+}

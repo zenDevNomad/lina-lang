@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  empty: Objects.everyEntry({}, (v, k) -> false),
+  nullInput: Objects.everyEntry(null, (v, k) -> false)
+}

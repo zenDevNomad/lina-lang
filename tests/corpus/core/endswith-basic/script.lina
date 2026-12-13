@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  yes: "report.pdf" endsWith ".pdf",
+  no: "report.pdf" endsWith ".PDF",
+  empty: "abc" endsWith "",
+  unicode: "café" endsWith "é"
+}

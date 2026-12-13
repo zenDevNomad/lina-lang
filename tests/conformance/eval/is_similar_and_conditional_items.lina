@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+type Item = { id: Number }
+---
+{
+  tests: [
+    payload.id is Number,
+    payload is Item,
+    payload.name is "box",
+    payload.name is String | Null,
+    ((x) -> x) is (Any) -> Any,
+    ((a, b) -> a) is (Any) -> Any,
+    1 + 1 is Number == true
+  ],
+  similar: [payload.id ~= "7", [1, "2"] ~= ["1", 2], "a" ~= "b"],
+  items: [1, (2) if payload.id > 5, (3) if payload.id > 10, 4]
+}

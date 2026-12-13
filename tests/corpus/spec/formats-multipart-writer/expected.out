@@ -1,0 +1,12 @@
+--B
+Content-Type: application/json
+Content-Disposition: form-data; name="p1"
+
+{
+  "a": 1
+}
+--B
+Content-Disposition: form-data; name="p2"
+
+txt
+--B--

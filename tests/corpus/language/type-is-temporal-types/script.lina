@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  date: |2024-01-31| is Date,
+  dtIsLdt: |2024-01-31T10:00:00Z| is LocalDateTime,
+  tz: |+01:00| is TimeZone,
+  period: |P2M| is Period,
+  duration: |PT5M| is Period,
+  time: |10:00:00+01:00| is Time,
+  ltime: |10:00:00| is Time
+}

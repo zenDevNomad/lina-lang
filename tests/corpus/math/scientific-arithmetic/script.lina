@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  plusOne: 1E20 + 1,
+  plusZero: 1e3 + 0,
+  times: 2e3 * 2,
+  divided: 1e3 / 4
+}

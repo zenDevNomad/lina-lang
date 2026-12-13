@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "regex",
+    "error"
+  ],
+  "notes": "a matches arm takes no guard."
+}

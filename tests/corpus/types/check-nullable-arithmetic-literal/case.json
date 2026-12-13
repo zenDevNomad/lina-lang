@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "types",
+    "check",
+    "min",
+    "null",
+    "error"
+  ],
+  "notes": "min of literals has a type with Null, which `-` does not take."
+}

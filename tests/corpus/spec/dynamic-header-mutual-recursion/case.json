@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "Functions declared in the same header (or in the same `do` block) can call each other, so mutual recursion works."
+}

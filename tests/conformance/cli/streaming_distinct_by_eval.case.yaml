@@ -1,0 +1,14 @@
+command: eval
+module: streaming_distinct_by_eval.lina
+payload:
+  file: "../../fixtures/streaming_distinct_by.json"
+expect:
+  text: streaming_distinct_by_eval.expected.ndjson
+tags:
+- formats
+- streaming
+- transforms
+covers:
+- formats
+- streaming
+- transforms

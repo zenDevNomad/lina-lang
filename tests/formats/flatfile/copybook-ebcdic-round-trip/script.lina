@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+var wprops = {
+  schemaPath: "resources/account.cpy",
+  recordTerminator: "none",
+  encoding: "IBM037"
+}
+var rprops = {
+  schemaPath: "resources/account.cpy",
+  recordParsing: "noTerminator",
+  encoding: "IBM037"
+}
+var records = [
+  {
+    "ACCT-ID": 7,
+    NAME: "ZED",
+    BALANCE: 1234.56,
+    FLAGS: -300,
+    DELTA: -42,
+    ITEMS: [{ CODE: "Q1" }, { CODE: "R2" }, { CODE: "S3" }]
+  }
+]
+var bytes = write(records, "application/flatfile", wprops)
+---
+{ hex: Binaries.toHex(bytes), back: read(bytes, "application/flatfile", rprops) }

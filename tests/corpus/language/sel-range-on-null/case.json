@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selector",
+    "range",
+    "null",
+    "error"
+  ],
+  "notes": "Unlike index and key selection, a range selector on null fails."
+}

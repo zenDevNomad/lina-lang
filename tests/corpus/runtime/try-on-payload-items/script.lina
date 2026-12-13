@@ -1,0 +1,18 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+payload
+  map ((row) -> do {
+    var r = Runtime.try(() -> row.amount as Number)
+    ---
+    {
+      id: row.id,
+      ok: r.success,
+      value: if (r.success)
+        r.result
+      else
+        null,
+      kind: r.error.kind
+    }
+  })

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+var from_ = |2024-04-01|
+var to = |2024-06-30|
+---
+payload
+  filter ((c) -> c.signed as Date >= from_ && c.signed as Date <= to)
+  map $.contract

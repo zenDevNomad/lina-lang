@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.division",
+  "claim": "Division of two integers that fit in 32 bits gives the exact quotient when it has a finite expansion."
+}

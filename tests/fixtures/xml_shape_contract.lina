@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+input payload: {
+  customer: {
+    "@id": Number,
+    name: String,
+    tag: Array<String>,
+    note: { "@lang": String, "#text": String }
+  }
+} format application/xml
+---
+{
+  id: payload.customer["@id"],
+  language: payload.customer.note["@lang"],
+  note: payload.customer.note["#text"],
+  tags: payload.customer.tag
+}

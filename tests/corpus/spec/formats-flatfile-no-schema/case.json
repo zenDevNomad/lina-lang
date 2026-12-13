@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.flatfile",
+  "claim": "reading or writing without one is an error (\"the property `schemaPath` is required\")."
+}

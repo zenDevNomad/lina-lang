@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var withVat = (net: Number) -> net * 1.19
+---
+withVat("100 EUR")

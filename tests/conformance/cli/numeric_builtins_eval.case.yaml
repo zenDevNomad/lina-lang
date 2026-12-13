@@ -1,0 +1,11 @@
+command: eval
+module: numeric_builtins_eval.lina
+payload:
+  file: numeric_builtins_eval.payload.json
+expect:
+  json: numeric_builtins_eval.expected.json
+tags:
+- decimal
+- numeric
+covers:
+- numeric

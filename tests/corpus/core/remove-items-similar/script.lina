@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+[
+  Objects.keySet({ a: 1 }) -- ["a"],
+  ["a" as Key] -- ["a"],
+  ["a"] -- ["a" as Key],
+  [1] -- ["1"],
+  ["1"] -- [1],
+  [1.0] -- [1],
+  [{ a: 1 }] -- [{ a: 1 }],
+  [|2024-01-01|] -- ["2024-01-01"],
+  [true] -- ["true"],
+  [1, 2] -- ["x"]
+]

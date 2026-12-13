@@ -1,0 +1,4 @@
+{
+  "tags": ["base64Decode", "try", "error"],
+  "notes": "Invalid Base64 is InvalidEncoding, as in Binaries::fromBase64; decoded bytes that are not UTF-8 are CoercionFailed; whitespace between the characters is skipped."
+}

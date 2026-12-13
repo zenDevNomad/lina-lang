@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  basic: 10 % 3,
+  exact: 9 % 3,
+  negLeft: -7 % 3,
+  negRight: 7 % -3,
+  dec: 5.5 % 2,
+  smaller: 2 % 5
+}

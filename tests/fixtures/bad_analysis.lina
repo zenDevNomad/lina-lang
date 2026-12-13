@@ -1,0 +1,6 @@
+%lina 0.1
+---
+match (payload.kind) {
+  other -> other,
+  "vip" -> missingName
+}

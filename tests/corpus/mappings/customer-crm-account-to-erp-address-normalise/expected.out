@@ -1,0 +1,29 @@
+[
+  {
+    "KUNNR": "0000210044",
+    "NAME1": "Tulpenhof Kwekerij",
+    "STRAS": "Dorpsstraat 112",
+    "ORT01": "Den Haag",
+    "PSTLZ": "2511 CV",
+    "LAND1": "NL",
+    "SPRAS": "EN"
+  },
+  {
+    "KUNNR": "NEW-T8bBBG",
+    "NAME1": "Greystone Pharmacy",
+    "STRAS": "14 High Street",
+    "ORT01": "Aberdeen",
+    "PSTLZ": "AB10 1XY",
+    "LAND1": "GB",
+    "SPRAS": "EN"
+  },
+  {
+    "KUNNR": "NEW-T9cCCH",
+    "NAME1": "Sennerei Bergblick AG",
+    "STRAS": "Alpweg 3",
+    "ORT01": "Chur",
+    "PSTLZ": "7000",
+    "LAND1": "CH",
+    "SPRAS": "DE"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "Otherwise a name declared twice is `LC001`, and so is a second `input` of the same name, a second `output` or a second `%lina`."
+}

@@ -1,0 +1,6 @@
+[
+  "https://[2001:db8::7]:8443/a?b=1#c",
+  "mailto:ops@example.org",
+  "//host_name/x",
+  "urn:isbn:0451450523"
+]

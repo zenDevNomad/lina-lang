@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.writer",
+  "claim": "a key that is not a column MUST be an error (\"the record has the key `c`, which is not a column; the columns come from the first record: `a`, `b`\", data path `[1].c`)."
+}

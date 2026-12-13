@@ -1,0 +1,3 @@
+schema Order from "missing-order.json" format application/json
+---
+1

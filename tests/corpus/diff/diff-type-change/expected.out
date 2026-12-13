@@ -1,0 +1,42 @@
+{
+  "numVsString": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "\"1\"",
+        "actual": "1",
+        "path": "(root).n"
+      }
+    ]
+  },
+  "objVsArray": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "a value of type Array",
+        "actual": "a value of type Object",
+        "path": "(root).x"
+      }
+    ]
+  },
+  "nullVsValue": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "0",
+        "actual": "null",
+        "path": "(root).x"
+      }
+    ]
+  },
+  "boolVsString": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "\"true\"",
+        "actual": "true",
+        "path": "(root)"
+      }
+    ]
+  }
+}

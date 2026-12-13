@@ -1,0 +1,12 @@
+%lina 0.1
+output application/xml
+---
+{
+  Order: {
+    OrderId: payload.ord.id,
+    Lines: {
+      (payload.ord.*ln
+        map { Line @(no: $$ + 1): $ })
+    }
+  }
+}

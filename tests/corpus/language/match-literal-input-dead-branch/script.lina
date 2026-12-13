@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+{
+  net: 100,
+  tax: 20,
+  note: "x"
+}
+  mapObject ((v, k) -> match (k as String) {
+    "note" -> { (k): upper(v) },
+    _ -> { (k): v * 2 }
+  })

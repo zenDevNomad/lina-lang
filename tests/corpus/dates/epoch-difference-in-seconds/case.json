@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "epoch",
+    "as-number",
+    "arithmetic"
+  ],
+  "notes": "Elapsed seconds computed from epoch numbers."
+}

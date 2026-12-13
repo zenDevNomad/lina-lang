@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<invoice currency="USD">
+  <total>99.90</total>
+  <memo>net 30</memo>
+</invoice>

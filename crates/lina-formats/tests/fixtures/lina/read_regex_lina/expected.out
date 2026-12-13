@@ -1,0 +1,1 @@
+/^[a-z]+\d*$/ as Regex {encoding: "UTF-8", mediaType: "application/lina"}

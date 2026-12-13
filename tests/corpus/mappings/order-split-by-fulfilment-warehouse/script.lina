@@ -1,0 +1,34 @@
+%lina 0.1
+output application/json
+var stockIdx = lookup
+  groupBy $.sku
+var whOf = (sku) -> stockIdx[(sku)][(0)].warehouse ?? "DROPSHIP"
+var onHand = (sku) -> (stockIdx[(sku)][(0)].onHand ?? "0") as Number
+var grouped = payload.lines
+  groupBy whOf($.sku)
+var carriers = {
+  "WH-ROTTERDAM": "DHL-NL",
+  "WH-ANTWERP": "BPOST",
+  DROPSHIP: "VENDOR"
+}
+---
+{
+  orderRef: payload.ref,
+  shipmentCount: sizeOf(grouped),
+  shipments: grouped pluck ((lines, wh) -> {
+    warehouse: wh as String,
+    carrier: carriers[(wh as String)] ?? "TBD",
+    shipmentRef: payload.ref ++ "-" ++ wh as String,
+    items: lines
+      map {
+        sku: $.sku,
+        qty: $.qty,
+        backorder: $.qty > onHand($.sku) && wh as String != "DROPSHIP"
+      },
+    totalUnits: sum(lines.qty),
+    firstLineIndex: payload.lines.sku indexOf lines[(0)].sku
+  })
+    orderBy $.warehouse,
+  unknownSkus: ((payload.lines
+    filter stockIdx[($.sku)] == null)).sku
+}

@@ -1,0 +1,8 @@
+command: eval
+module: as_object_type_rejects_eval.lina
+expect:
+  error_contains: 'cannot convert Object `{city: 5}` to {city: String}'
+tags:
+- coercions
+covers:
+- coercions

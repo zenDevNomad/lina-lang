@@ -1,0 +1,10 @@
+{
+  "users": [
+    { "id": "1", "name": "Ada" },
+    { "id": "2", "name": "Linus" }
+  ],
+  "products": [
+    { "ownerId": "1", "name": "Compiler" },
+    { "ownerId": "3", "name": "Debugger" }
+  ]
+}

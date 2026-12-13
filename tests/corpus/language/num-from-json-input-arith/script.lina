@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  a: payload.a + 0,
+  b: payload.b * 1,
+  c: payload.c + 1
+}

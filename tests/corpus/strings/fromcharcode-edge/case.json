@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "fromCharCode",
+    "edge",
+    "unicode"
+  ],
+  "notes": "probes code points above the BMP and zero"
+}

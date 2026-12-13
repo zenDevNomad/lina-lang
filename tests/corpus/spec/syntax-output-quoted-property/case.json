@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "A quoted property value reads the escapes `\\t`, `\\n`, `\\r`, `\\\"`, `\\\\` and `\\uXXXX` and may hold spaces and commas: `separator=\"\\t\"`."
+}

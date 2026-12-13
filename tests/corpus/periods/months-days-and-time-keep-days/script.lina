@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  literal: |P1M1DT2H|,
+  parsed: "P1M1DT2H" as Period,
+  hours: |P1M1DT2H| == |P1MT26H|,
+  summed: |P1M| + |P1D| + |PT2H| == |P1M1DT2H|,
+  noMonths: |P1DT2H|
+}

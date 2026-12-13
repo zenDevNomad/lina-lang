@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "real files fill far fewer, so a file whose rows all lack their last field reads at any length"
+}

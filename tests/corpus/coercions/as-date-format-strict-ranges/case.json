@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "format",
+    "temporal",
+    "edge"
+  ],
+  "notes": "parsing with a date format checks every field's range: no day clamping, no hour 24 under HH; kk 24 is midnight; yy reads as 2000-2099."
+}

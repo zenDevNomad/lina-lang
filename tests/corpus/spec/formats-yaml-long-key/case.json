@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.writer",
+  "claim": "A key whose written form is longer than 1024 characters, the limit YAML sets for implicit keys, is an explicit key: `? key` on one line and `: value` on the next, at the same indentation."
+}

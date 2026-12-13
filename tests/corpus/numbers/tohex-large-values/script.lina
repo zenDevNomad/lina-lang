@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  longMax: Numbers.toHex(9223372036854775807),
+  pastLong: Numbers.toHex(9223372036854775808),
+  huge: Numbers.toHex(123456789012345678901234567890)
+}

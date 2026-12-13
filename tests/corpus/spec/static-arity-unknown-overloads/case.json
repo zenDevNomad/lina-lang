@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "A function whose parameters are not known, such as a builtin with overloads of different arities stored in a `var`, is not checked."
+}

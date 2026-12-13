@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.reader",
+  "claim": "An empty stream, or one with only comments and `...` document end markers, is null."
+}

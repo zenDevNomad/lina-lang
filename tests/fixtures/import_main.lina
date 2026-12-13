@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import util from "./util.lina"
+---
+{
+  label: util.label(payload.name),
+  prefix: util.prefix,
+  merged: { region: payload.region } ++ util.extras
+}

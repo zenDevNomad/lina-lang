@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import { try, orElse } from "lina::Runtime"
+var text = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+var attempt = try(() -> text contains /(x+)(x+x+)+\1y/)
+---
+{
+  success: attempt.success,
+  kind: attempt.error.kind,
+  orElse: try(() -> text scan /(x+)(x+x+)+\1y/) orElse () -> [],
+  linear: text contains /(x+x+)+y/
+}

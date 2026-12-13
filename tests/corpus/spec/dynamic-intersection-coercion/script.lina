@@ -1,0 +1,1 @@
+[{ a: 1, b: 2 } as { a: Number } & { b: Number }, "5" as Number & Any]

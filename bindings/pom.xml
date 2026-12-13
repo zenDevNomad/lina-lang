@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Builds every JVM binding in dependency order:
+
+    mvn install -f bindings/pom.xml
+
+  lina-java runs `cargo build -p lina-capi` first, lina-java-wasm the same for
+  wasm32-wasip1; see docs/hosts.md.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>de.ralsr.lina</groupId>
+  <artifactId>lina-bindings</artifactId>
+  <version>0.1.0-rc1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>Lina :: JVM bindings</name>
+
+  <modules>
+    <module>java</module>
+    <module>java-wasm</module>
+    <module>camel-lina</module>
+    <module>quarkus-lina</module>
+    <module>camel-quarkus-lina</module>
+  </modules>
+
+  <profiles>
+    <!-- The Spring Boot starter is optional: -Dlina.spring.skip leaves it out. -->
+    <profile>
+      <id>spring-boot</id>
+      <activation>
+        <property>
+          <name>!lina.spring.skip</name>
+        </property>
+      </activation>
+      <modules>
+        <module>lina-spring-boot-starter</module>
+      </modules>
+    </profile>
+  </profiles>
+</project>

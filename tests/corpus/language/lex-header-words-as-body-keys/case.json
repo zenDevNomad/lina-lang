@@ -1,0 +1,4 @@
+{
+  "tags": ["literal", "regex", "temporal", "keys"],
+  "notes": "A body line that starts with a header word is no header line: its regex and date literals are literals."
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  t: typeOf(Binaries.fromHex("01")),
+  isBin: Binaries.fromHex("01") is Binary,
+  isStr: Binaries.fromHex("01") is String,
+  strIsBin: "01" is Binary
+}

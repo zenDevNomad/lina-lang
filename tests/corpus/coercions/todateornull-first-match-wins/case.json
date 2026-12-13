@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toDateOrNull",
+    "dates",
+    "overload"
+  ],
+  "notes": "formatters are tried in order and the first one that parses supplies the metadata."
+}

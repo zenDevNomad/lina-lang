@@ -1,0 +1,6 @@
+{
+  "with space": 1,
+  "dash-key": 2,
+  normal: "quote \" and \\ backslash",
+  "1abc": "\n"
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+{written: Mime.toString({"type": "text", subtype: "plain", parameters: {empty: "", accent: "é", quote: "q\"t", plain: "UTF-8"}}), roundTrip: Mime.fromString(Mime.toString({"type": "text", subtype: "plain", parameters: {quote: "a;\"b\\"}})).result.parameters}

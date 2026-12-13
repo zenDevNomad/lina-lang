@@ -1,0 +1,22 @@
+%lina 0.1
+output application/json
+---
+{
+  otherwise: match ("b") {
+    "a" -> 1,
+    it -> "got " ++ it
+  },
+  typed: match (3) {
+    it: String -> it,
+    it: Number -> it + 1
+  },
+  regex: match ("x-42") {
+    it matches /x-(\d+)/ -> it[(1)],
+    _ -> null
+  },
+  named: [{ x: 2 }]
+    map (match ($.x) {
+      y: Number -> $,
+      _ -> 0
+    })
+}

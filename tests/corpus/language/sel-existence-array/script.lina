@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  some: [{ x: 1 }, { y: 2 }].x?,
+  none: [{ y: 2 }].x?,
+  empty: [].x?
+}

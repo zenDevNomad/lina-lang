@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "dateTime",
+    "timezone",
+    "error"
+  ],
+  "notes": "A region zone gives a DateTime in that zone, at its offset on that date."
+}

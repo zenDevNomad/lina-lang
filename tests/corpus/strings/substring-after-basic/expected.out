@@ -1,0 +1,7 @@
+{
+  "email": "carrier.example",
+  "firstOnly": "b/c/d",
+  "multiChar": "VALUE::REST",
+  "notFound": "",
+  "atEnd": ""
+}

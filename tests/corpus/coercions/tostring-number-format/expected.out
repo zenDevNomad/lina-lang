@@ -1,0 +1,8 @@
+{
+  plain: "12",
+  pi: "3.14" as String {format: "#.##"},
+  grouped: "1,234,567.89" as String {format: "#,##0.00"},
+  de: "1.234.567,89" as String {format: "#,##0.00", locale: "de"},
+  padded: "007" as String {format: "000"},
+  nullArgs: "2.5"
+}

@@ -1,0 +1,2 @@
+[{ name: "Ann" }, { name: "Bo", nickname: "B" }]
+  map ($.nickname onNull $.name)

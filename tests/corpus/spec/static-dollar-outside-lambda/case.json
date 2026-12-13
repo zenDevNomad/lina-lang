@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.names",
+  "claim": "`$`, `$$` and `$$$` outside an implicit lambda match nothing and are `LC003`, in the main script too."
+}

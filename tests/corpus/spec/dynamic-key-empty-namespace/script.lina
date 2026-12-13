@@ -1,0 +1,1 @@
+[read("<r><a>1</a></r>", "application/xml") == { r: { a: "1" } }, keysOf({ a: 1 })[0].#]

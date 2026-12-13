@@ -1,0 +1,12 @@
+command: eval
+module: map_object.lina
+payload:
+  file: map_object.payload.json
+expect:
+  json: map_object.expected.json
+tags:
+- objects
+- shaping
+covers:
+- objects
+- transforms

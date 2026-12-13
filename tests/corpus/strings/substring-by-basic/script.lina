@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  digits: Strings.substringBy("AB12CD3EF", (c, i) -> Strings.isNumeric(c)),
+  dashes: Strings.substringBy("2024-06-30", (c, i) -> c == "-"),
+  noMatch: Strings.substringBy("parcel", (c, i) -> c == "#")
+}

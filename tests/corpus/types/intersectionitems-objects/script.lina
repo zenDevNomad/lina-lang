@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+type Base = { id: String }
+type Audit = { createdBy: String }
+type Record = Base & Audit
+import Types from "lina::core::Types"
+---
+{
+  items: Types.intersectionItems(Record),
+  names: Types.intersectionItems(Record)
+    map Types.nameOf($),
+  fields: Types.intersectionItems(Record)
+    map Types.objectFields($).key.name.localName
+}

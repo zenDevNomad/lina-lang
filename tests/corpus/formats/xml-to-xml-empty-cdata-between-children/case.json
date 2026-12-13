@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "cdata",
+    "edge"
+  ],
+  "notes": "Only non-blank text between child elements is a __text entry: blank CDATA sections add nothing, so no <__text/> element is written back."
+}

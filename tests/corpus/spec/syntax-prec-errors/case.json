@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.prec",
+  "claim": "`1 + 2 as String` | `1 + (2 as String)` | error: `+` takes no String"
+}

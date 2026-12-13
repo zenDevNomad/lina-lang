@@ -1,0 +1,9 @@
+var f = (x) -> x > 1
+var s = "an"
+---
+[
+  [1, 2]
+    find f,
+  "banana"
+    find s
+]

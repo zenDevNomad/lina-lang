@@ -1,0 +1,23 @@
+%lina 0.1
+output application/json
+var fromMillis = (ms: Number) -> (ms / 1000) as DateTime { unit: "seconds" }
+var lagClass = (seconds: Number) -> match (seconds) {
+  s if s < 1 -> "realtime",
+  s if s < 60 -> "delayed",
+  _ -> "late"
+}
+var mapped = payload
+  map ((e) -> do {
+    var lag = (e.receivedTs - e.ts) / 1000
+    ---
+    {
+      id: e.id,
+      occurredUtc: fromMillis(floor(e.ts)) as String { format: "yyyy-MM-dd'T'HH:mm:ss'Z'" },
+      occurredVienna: (fromMillis(floor(e.ts)) >> "Europe/Vienna") as String { format: "yyyy-MM-dd HH:mm:ss xxx" },
+      epochSeconds: fromMillis(floor(e.ts)) as Number,
+      receivedLag: lag,
+      lagClass: lagClass(lag)
+    }
+  })
+---
+{ readings: mapped, maxLagSeconds: max(mapped.receivedLag) }

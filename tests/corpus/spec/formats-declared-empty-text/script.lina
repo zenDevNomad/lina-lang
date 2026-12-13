@@ -1,0 +1,7 @@
+input payload: Array<{
+  a: Number | Null,
+  b?: Number,
+  c: String
+}> format application/csv
+---
+payload

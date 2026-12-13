@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "json",
+    "errors"
+  ],
+  "notes": "A property that changed nothing is gone and is rejected like any unknown property."
+}

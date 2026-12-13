@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  pallet: Strings.pluralize("pallet"),
+  invoice: Strings.pluralize("invoice"),
+  truck: Strings.pluralize("truck"),
+  ticket: Strings.pluralize("ticket"),
+  meter: Strings.pluralize("meter")
+}

@@ -1,0 +1,24 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+type Address = { city: String, zip?: Number }
+type Tagged = { id: Number } & { tag: String }
+type Euro = Number { format: "#.00" }
+type Day = Date { format: "dd.MM.yyyy" }
+type Nums = Array<Number>
+var identity = <T>(x: T): T -> x
+---
+{
+  address: { city: "Graz", extra: true } as Address,
+  repeated: { a: 1, a: 2 } as { a*: Number },
+  tagged: { id: 1, tag: "x" } as Tagged,
+  items: [1, 2] as Array<Number>,
+  union: { a: 1 } as { a: Number } | String,
+  day: "24.12.2024" as Day,
+  dayMeta: ("24.12.2024" as Day).^,
+  euroText: 3.14159 as Euro as String,
+  euroMeta: Types.metadataOf(Euro),
+  typeValues: [Types.isArrayType(Nums), Types.arrayItem(Nums), typeOf([1]) == Array, Types.nameOf(Nums)],
+  identity: identity("same"),
+  tests: [{ city: 5 } is Address, [1] is Array, "1" is Array]
+}

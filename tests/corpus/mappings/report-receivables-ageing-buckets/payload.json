@@ -1,0 +1,10 @@
+{
+  "asOf": "2026-10-15",
+  "openItems": [
+    {"doc": "INV-30112", "debtor": "Quayside Cafés Ltd", "dueDate": "2026-10-30", "amount": 1840.0},
+    {"doc": "INV-29877", "debtor": "Marlow Print Co", "dueDate": "2026-09-28", "amount": 615.5},
+    {"doc": "INV-29540", "debtor": "Hartfield Dental", "dueDate": "2026-08-31", "amount": 3200.0},
+    {"doc": "INV-28812", "debtor": "Quayside Cafés Ltd", "dueDate": "2026-06-30", "amount": 990.99},
+    {"doc": "INV-30020", "debtor": "Norbury Joinery", "dueDate": "2026-10-15", "amount": 410.0}
+  ]
+}

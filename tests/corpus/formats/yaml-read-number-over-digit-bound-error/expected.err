@@ -1,0 +1,2 @@
+LR007
+cannot read `n: 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff…` as YAML: the number `0xffffffffffffffffffffffffffffffffffffff…` has more than 100000 digits, the most a Lina number has (line 1, column 4)

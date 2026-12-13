@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "match",
+    "coercion"
+  ],
+  "notes": "a string literal case against a numeric value."
+}

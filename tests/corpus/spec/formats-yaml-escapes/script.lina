@@ -1,0 +1,3 @@
+output application/yaml writeDeclaration=false, encoding="US-ASCII"
+---
+["a\u0001", "\u2028", "é", "😀"]

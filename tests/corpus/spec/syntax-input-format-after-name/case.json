@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "`input payload application/json` names the input's format right after its name, with optional reader properties (`input payload application/csv separator=\";\"`), and declares no type"
+}

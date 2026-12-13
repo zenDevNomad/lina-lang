@@ -1,0 +1,17 @@
+{
+  "resourceType": "Bundle",
+  "entry": [
+    {"resource": {"resourceType": "Observation", "status": "final", "subject": {"reference": "Patient/pat-1001"},
+      "code": {"coding": [{"system": "http://loinc.org", "code": "8867-4", "display": "Heart rate"}]},
+      "effectiveDateTime": "2026-10-19T06:00:00+02:00", "valueQuantity": {"value": 88, "unit": "/min"}}},
+    {"resource": {"resourceType": "Observation", "status": "final", "subject": {"reference": "Patient/pat-1001"},
+      "code": {"coding": [{"system": "http://loinc.org", "code": "8867-4", "display": "Heart rate"}]},
+      "effectiveDateTime": "2026-10-19T10:30:00+02:00", "valueQuantity": {"value": 76, "unit": "/min"}}},
+    {"resource": {"resourceType": "Observation", "status": "final", "subject": {"reference": "Patient/pat-1001"},
+      "code": {"coding": [{"system": "http://loinc.org", "code": "8310-5", "display": "Body temperature"}]},
+      "effectiveDateTime": "2026-10-19T09:15:00+02:00", "valueQuantity": {"value": 37.9, "unit": "Cel"}}},
+    {"resource": {"resourceType": "Observation", "status": "entered-in-error", "subject": {"reference": "Patient/pat-1001"},
+      "code": {"coding": [{"system": "http://loinc.org", "code": "8310-5", "display": "Body temperature"}]},
+      "effectiveDateTime": "2026-10-19T11:00:00+02:00", "valueQuantity": {"value": 39.9, "unit": "Cel"}}}
+  ]
+}

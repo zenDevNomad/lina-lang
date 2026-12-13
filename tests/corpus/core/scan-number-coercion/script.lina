@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+1020304 scan /0(\d)/

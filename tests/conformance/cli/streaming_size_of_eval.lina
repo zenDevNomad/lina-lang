@@ -1,0 +1,5 @@
+%lina 0.1
+input payload: Array<{ id: Number, active: Boolean, name: String }>
+output application/json
+---
+sizeOf(payload filter ((item) -> item.active))

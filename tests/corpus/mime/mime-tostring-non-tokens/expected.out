@@ -1,0 +1,6 @@
+{
+  "written": "text/plain;empty=\"\";accent=\"é\";quote=\"q\\\"t\";plain=UTF-8",
+  "roundTrip": {
+    "quote": "a;\"b\\"
+  }
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+schema Sku from "sku.json" format application/json
+---
+"A-17" as Sku

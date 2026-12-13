@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ deep: { a: { b: 1, c: { b: 2 } } }..&b, mixed: [{ b: 1 }, 2, { c: 3 }].&b }

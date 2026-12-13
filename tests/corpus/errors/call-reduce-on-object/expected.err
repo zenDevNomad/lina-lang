@@ -1,0 +1,2 @@
+LR001
+`reduce` cannot take Object `{a: 1}` and Function `($:Any, $$:Any) -> …`

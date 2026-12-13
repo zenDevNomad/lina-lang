@@ -1,0 +1,3 @@
+import acme::Util
+---
+1 is Util::Nope

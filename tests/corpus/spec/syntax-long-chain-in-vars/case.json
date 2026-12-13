@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.limits",
+  "claim": "Long chains fit in `var` declarations: `var head = a ++ b ++ c` and then `head ++ d ++ e`."
+}

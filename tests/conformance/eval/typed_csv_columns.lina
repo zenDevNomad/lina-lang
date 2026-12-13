@@ -1,0 +1,23 @@
+%lina 0.1
+// A declared input type reads the text of CSV fields as its scalar types.
+type Row = {
+  sku: String,
+  qty: Number,
+  price: Number,
+  active: Boolean,
+  shipped: Date,
+  discount: Number | Null,
+  note?: Number
+}
+input payload: Array<Row> format application/csv
+output application/json
+---
+payload map (row) -> {
+  sku: row.sku,
+  total: row.qty * row.price,
+  active: !row.active,
+  shippedYear: row.shipped.year,
+  discount: row.discount,
+  note: row.note,
+  types: [typeOf(row.qty), typeOf(row.active), typeOf(row.shipped), typeOf(row.sku)]
+}

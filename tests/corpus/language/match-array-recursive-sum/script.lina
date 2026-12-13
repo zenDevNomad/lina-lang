@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+var total = (xs) -> match (xs) {
+  [] -> 0,
+  [h, ...t] -> h + total(t)
+}
+---
+total([
+  4,
+  8,
+  15,
+  16,
+  23,
+  42
+])

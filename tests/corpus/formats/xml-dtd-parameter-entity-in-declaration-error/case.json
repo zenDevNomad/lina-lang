@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "dtd",
+    "error"
+  ],
+  "notes": "In the internal subset a parameter entity reference may stand between declarations, never inside one (XML 1.0 \u00a72.8)."
+}

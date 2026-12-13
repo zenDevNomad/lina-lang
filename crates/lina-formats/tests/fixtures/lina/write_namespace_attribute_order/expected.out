@@ -1,0 +1,12 @@
+{
+  a: do {
+    ns m urn:m
+    ns z urn:z
+    ns b urn:b
+    ---
+    {
+      z#a @(m#x: 1): 1,
+      b#q: 1
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

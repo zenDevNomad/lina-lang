@@ -1,0 +1,26 @@
+{
+  "mid": [
+    "tue",
+    "wed",
+    "thu"
+  ],
+  "all": [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+  ],
+  "tail": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+  ],
+  "single": [
+    "fri"
+  ]
+}

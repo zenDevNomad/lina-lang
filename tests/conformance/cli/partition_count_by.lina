@@ -1,0 +1,8 @@
+input payload: { items: Array<{ active: Boolean, region: String }> }
+---
+{
+  regions: mapValues(payload.items groupBy ((item) -> item.region), (items) -> sizeOf(items)),
+  activeCount: countBy(payload.items, (item) -> item.active),
+  nullCount: countBy(null, (item) -> true),
+  grouped: partition(payload.items, (item) -> item.active)
+}

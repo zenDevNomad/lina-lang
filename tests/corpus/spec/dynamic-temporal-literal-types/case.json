@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.types",
+  "claim": "`\\|10:00:00\\|` | `LocalTime` … `\\|2024-01-01T10:00:00\\|` | `LocalDateTime` … `\\|+01:00\\|` | `TimeZone` … `\\|P1D\\|`, `\\|PT1H\\|` | `Period`"
+}

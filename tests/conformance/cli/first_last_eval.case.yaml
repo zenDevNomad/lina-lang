@@ -1,0 +1,12 @@
+command: eval
+module: first_last.lina
+payload:
+  file: first_last.payload.json
+expect:
+  json: first_last.expected.json
+tags:
+- access
+- collections
+covers:
+- collections
+- selectors

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "errors.families",
+  "claim": "Warnings never change the result or the exit code. In particular, `LC017` is a warning in untyped code and an error in typed code or under `--strict`"
+}

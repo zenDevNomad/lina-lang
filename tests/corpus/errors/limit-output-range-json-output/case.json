@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "output",
+    "range"
+  ],
+  "notes": "the JSON writer takes a range's numbers one at a time, so the output limit stops it",
+  "flags": [
+    "--max-output-size=1K"
+  ]
+}

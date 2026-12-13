@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  take: Arrays.take(null, []),
+  drop: Arrays.drop(null, "x"),
+  splitAt: Arrays.splitAt(null, {}),
+  slice: Arrays.slice(null, [], 1),
+  divideBy: Arrays.divideBy(null, true)
+}

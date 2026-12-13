@@ -1,0 +1,5 @@
+import acme::Counter
+import acme::Counter as C
+import * from acme::Counter
+---
+[Counter::n, C::n, n]

@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "log",
+    "logInfo",
+    "logDebug",
+    "logWarn",
+    "logError",
+    "logWith"
+  ],
+  "notes": "Each returns its value; the message goes to the host's log."
+}

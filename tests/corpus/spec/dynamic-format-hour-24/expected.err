@@ -1,0 +1,2 @@
+LR002
+cannot convert String `"24:00"` to LocalTime with the format `HH:mm`: the hour of the day 24 is out of range (0 to 23)

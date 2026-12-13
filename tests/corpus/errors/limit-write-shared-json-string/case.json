@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "write",
+    "json"
+  ],
+  "notes": "2^40 shared leaves: the JSON writer stops at the string size limit as it writes",
+  "flags": [
+    "--max-string-size=1K"
+  ]
+}

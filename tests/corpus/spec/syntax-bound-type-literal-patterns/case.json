@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "`s: String -> …` and `x: \"a\" -> …` bind the value of a type or literal pattern."
+}

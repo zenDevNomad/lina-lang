@@ -1,0 +1,12 @@
+%lina 0.1
+output application/xml skipNullOn="elements"
+---
+{
+  root: {
+    price @(tags: ""): null,
+    b: null,
+    c @(x: null, y: 1): null,
+    d @(x: null): 1,
+    e @(x: null): { f: null }
+  }
+}

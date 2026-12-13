@@ -1,0 +1,7 @@
+{
+  "query": "torque wrench",
+  "items": [
+    {"sku": "HT-TW-040", "name": "Torque wrench 40-200 Nm", "price": {"amount": 189.0, "currency": "EUR"}, "stock": 14},
+    {"sku": "HT-TW-010", "name": "Torque wrench 5-25 Nm", "price": {"amount": 129.5, "currency": "EUR"}, "stock": null, "discontinued": true}
+  ]
+}

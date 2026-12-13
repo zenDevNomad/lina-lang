@@ -1,0 +1,37 @@
+---
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import Site from "../layouts/Site.astro";
+import { withBase } from "../site.mjs";
+
+const packages = [
+  "@astrojs/starlight", "astro", "@phosphor-icons/core", "crelt", "diff", "style-mod", "w3c-keyname",
+  "@marijn/find-cluster-break", "@fontsource/instrument-serif", "@fontsource-variable/bricolage-grotesque",
+  "@fontsource-variable/dm-sans", "@fontsource-variable/jetbrains-mono",
+  ...["@codemirror","@lezer"].flatMap(scope => readdirSync(join("node_modules",scope)).filter(s=>!s.startsWith(".")).map(name=>scope+"/"+name)),
+];
+const notices = new Map<string,string[]>();
+for (const name of packages.sort()) {
+  const license = readFileSync(join("node_modules",name,"LICENSE"),"utf8").trim();
+  notices.set(license,[...(notices.get(license)??[]),name]);
+}
+---
+<Site title="Licenses" description="License terms and third-party notices for Lina, its browser engine, fonts and other web components.">
+  <article class="read-width">
+    <h1>Licenses</h1>
+    <p>Lina is distributed under the Apache License, Version 2.0. The CLI and language server archives include notices for their dependencies.</p>
+    <details><summary>Lina license</summary><pre>{readFileSync("../LICENSE","utf8")}</pre></details>
+    <details><summary>Lina notices</summary><pre>{readFileSync("../NOTICE","utf8")}</pre></details>
+    <p><a href={withBase("/playground/THIRD-PARTY-LICENSES.html")}>Third-party licenses for the WebAssembly engine</a></p>
+    <h2>Website components</h2>
+    {Array.from(notices).map(([text,names])=><details><summary>{names.join(", ")}</summary><pre>{text}</pre></details>)}
+  </article>
+</Site>
+<style>
+  article { padding-block:64px; max-width:860px; overflow-wrap:anywhere; }
+  p { margin:20px 0; }
+  details { border-bottom:1px solid var(--line); padding:16px 0; }
+  summary { color:var(--ink); font-weight:650; }
+  pre { font-size:.84rem; white-space:pre-wrap; padding:16px 0; }
+  h2 { margin:48px 0 16px; font-size:2rem; }
+</style>

@@ -1,0 +1,1 @@
+error[LR007]: the value `12.345` has more decimal places than the field's 2 (record 1, field `total`)

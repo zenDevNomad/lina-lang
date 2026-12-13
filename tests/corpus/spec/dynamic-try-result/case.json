@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.catching",
+  "claim": "`error.kind` is the error's kind name, `error.message` the message. … `error.stack` lists frames as `name (source:line:column)`, innermost first, ending with `main`. `location` points at the call of `fail`."
+}

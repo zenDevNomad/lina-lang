@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  left: Binaries.toHex(Binaries.concatWith(Binaries.fromHex(""), Binaries.fromHex("aa"))),
+  right: Binaries.toHex(Binaries.concatWith(Binaries.fromHex("bb"), Binaries.fromHex(""))),
+  both: Binaries.toHex(Binaries.concatWith(Binaries.fromHex(""), Binaries.fromHex("")))
+}

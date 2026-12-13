@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "check",
+    "fun",
+    "operator"
+  ],
+  "notes": "An impossible operator call in the body of an uncalled function with untyped parameters is not reported."
+}

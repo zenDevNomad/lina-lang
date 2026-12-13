@@ -1,0 +1,4 @@
+%lina 0.1
+output text/plain
+---
+write([{ note: "has, comma" }, { note: "has \"quote\"" }, { note: "plain" }], "application/csv")

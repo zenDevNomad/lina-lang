@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.compound",
+  "claim": "Only type names are values: a builtin type, a declared `type` (`type Nums = Array<Number>`, then `isArrayType(Nums)`) or a type of a module."
+}

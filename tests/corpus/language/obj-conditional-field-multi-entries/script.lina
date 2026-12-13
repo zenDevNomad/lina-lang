@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var express = true
+---
+{ parcel: "PX-3", ({ surcharge: 9.5, priority: "high" }) if express, ({ slow: true }) if !express }

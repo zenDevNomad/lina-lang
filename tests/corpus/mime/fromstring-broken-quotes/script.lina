@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+{
+  closed: Mime.fromString("text/plain; charset=\"utf-8\"").success,
+  textAfter: Mime.fromString("text/plain; charset=\"utf-8\"junk"),
+  unclosed: Mime.fromString("text/plain; charset=\"utf-8"),
+}

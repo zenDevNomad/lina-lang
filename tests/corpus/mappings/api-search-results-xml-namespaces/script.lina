@@ -1,0 +1,27 @@
+%lina 0.1
+output application/xml
+ns cat http://schemas.hartmann-tools.example/catalog/v3
+ns xsi http://www.w3.org/2001/XMLSchema-instance
+var availability = (stock) -> match (stock) {
+  s: Null -> "UNKNOWN",
+  s if s == 0 -> "OUT_OF_STOCK",
+  s if s < 5 -> "LOW",
+  _ -> "AVAILABLE"
+}
+---
+{
+  cat#SearchResponse @(query: payload.query, hits: sizeOf(payload.items)): {
+    cat#Items: {
+      (payload.items
+        map ((it) -> {
+          cat#Item @(sku: it.sku, (discontinued: true) if it.discontinued ?? false): {
+            cat#Name: it.name,
+            cat#Price @(currency: it.price.currency): it.price.amount,
+            cat#Stock @((xsi#nil: true) if it.stock == null): it.stock,
+            cat#Availability: availability(it.stock)
+          }
+        }))
+    },
+    cat#Facets: { cat#PriceRange @(min: min(payload.items.price.amount), max: max(payload.items.price.amount)): null }
+  }
+}

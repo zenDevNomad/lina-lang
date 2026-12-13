@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.numbers",
+  "claim": "With the input `[1.50, 1e30, -0]` this writes `[[1.50,1e30,-0],[1.50,1e30,-0]]`, and the script `payload` alone writes `[1.50,1e30,-0]`"
+}

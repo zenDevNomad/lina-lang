@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package shop;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/wrappers.proto";
+
+enum Status {
+  STATUS_UNKNOWN = 0;
+  NEW = 1;
+  PAID = 2;
+}
+
+message Line {
+  string sku = 1;
+  int32 quantity = 2;
+  double price = 3;
+}
+
+message Order {
+  int64 id = 1;
+  string customer = 2;
+  Status status = 3;
+  repeated Line lines = 4;
+  repeated int32 codes = 5;
+  map<string, int64> counts = 6;
+  google.protobuf.Timestamp placed = 7;
+  google.protobuf.Duration wait = 8;
+  google.protobuf.Struct extra = 9;
+  google.protobuf.StringValue note = 10;
+  optional int32 priority = 11;
+  oneof payment {
+    string card = 12;
+    bytes token = 13;
+  }
+  sint64 delta = 14;
+  fixed32 crc = 15;
+  uint64 big = 16;
+  bool rush = 17;
+}

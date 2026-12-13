@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "namespaces",
+    "error"
+  ],
+  "notes": "No prefix can be bound to the namespace reserved for xmlns (Namespaces in XML 1.0 \u00a73)."
+}

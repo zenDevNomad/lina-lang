@@ -1,0 +1,9 @@
+{
+  "leading": {
+    "alpha": "A",
+    "beta": "B"
+  },
+  "earlyStop": {
+    "alpha": "A"
+  }
+}

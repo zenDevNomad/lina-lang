@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  emptyText: Strings.countMatches("", "a"),
+  nullInput: Strings.countMatches(null, "a"),
+  nullRegex: Strings.countMatches(null, /a/),
+  emoji: Strings.countMatches("⭐x⭐y⭐", "⭐")
+}

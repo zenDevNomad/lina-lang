@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "groupBy"
+  ],
+  "notes": "group order follows the first appearance of each key."
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+var none = {}
+var stamped = 42 <~ { batch: "B9" }
+---
+[
+  ({ sku: "A1" } <~ { lot: 7 } <~ {}).^,
+  ("crate" <~ { lot: 7 } <~ {}).^lot,
+  (stamped <~ none).^,
+  ([3, 4] <~ { lot: 7 } <~ none).^lot
+]

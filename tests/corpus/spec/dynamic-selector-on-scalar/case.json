@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.arrays",
+  "claim": "`5.k` fails with \"cannot select `.k` from Number `5`\""
+}

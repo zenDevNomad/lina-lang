@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "match",
+    "regex"
+  ],
+  "notes": "match needs the regex to cover the whole string; a partial hit gives an empty array."
+}

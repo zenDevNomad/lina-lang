@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "if",
+    "precedence"
+  ],
+  "notes": "The else branch extends as far right as possible, so a trailing + belongs to it."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "splitBy",
+    "edge"
+  ],
+  "notes": "trailing empty pieces are dropped, so a string made only of separators yields an empty array."
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type MaybeNumber = Number | Null
+---
+payload
+  map $ is MaybeNumber

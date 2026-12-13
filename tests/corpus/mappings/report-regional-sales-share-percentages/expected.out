@@ -1,0 +1,38 @@
+{
+  "title": "Net sales by region, Q3 2026",
+  "grandTotal": "467,646.90",
+  "regions": [
+    {
+      "region": "DACH",
+      "net": 226440.75,
+      "netFormatted": "226,440.75",
+      "share": "48.4%",
+      "sharePoints": 48.4,
+      "deals": 2
+    },
+    {
+      "region": "France",
+      "net": 120875.75,
+      "netFormatted": "120,875.75",
+      "share": "25.8%",
+      "sharePoints": 25.8,
+      "deals": 1
+    },
+    {
+      "region": "UK&I",
+      "net": 111540,
+      "netFormatted": "111,540.00",
+      "share": "23.9%",
+      "sharePoints": 23.9,
+      "deals": 2
+    },
+    {
+      "region": "Nordics",
+      "net": 8790.4,
+      "netFormatted": "8,790.40",
+      "share": "1.9%",
+      "sharePoints": 1.9,
+      "deals": 1
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  camel: Strings.underscore("employeeStartDate"),
+  pascal: Strings.underscore("PayrollCycle"),
+  dashed: Strings.underscore("cost-center-code"),
+  spaces: Strings.underscore("annual leave balance"),
+  already: Strings.underscore("tax_id"),
+  acronym: Strings.underscore("HRSystemID")
+}

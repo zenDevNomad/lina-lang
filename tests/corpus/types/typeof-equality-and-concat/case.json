@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "typeOf",
+    "coercion"
+  ],
+  "notes": "Type values compare equal to the referenced builtin type; a Type is not text, so ++ rejects it."
+}

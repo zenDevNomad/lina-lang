@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "The `read` and `write` functions take the properties as an object whose values may be computed (`write(x, \"json\", {indent: 1 == 2})`)."
+}

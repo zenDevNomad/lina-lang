@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { runUrl } from "lina::Runtime"
+---
+runUrl("classpath://scripts/rows.lina").result.mimeType

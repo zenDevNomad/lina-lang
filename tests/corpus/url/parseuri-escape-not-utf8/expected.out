@@ -1,0 +1,4 @@
+{
+  "isValid": false,
+  "raw": "http://shop.example/a%FFb?q=1"
+}

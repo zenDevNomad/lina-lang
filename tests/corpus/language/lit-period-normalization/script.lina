@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+---
+{
+  a: |PT90M|,
+  b: |P14D|,
+  c: |PT3600S|,
+  d: |P0D|,
+  e: |PT0.5S|
+}

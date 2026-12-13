@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "array",
+    "range",
+    "edge"
+  ],
+  "notes": "A decimal start is accepted and stepped by one while staying at or below the end."
+}

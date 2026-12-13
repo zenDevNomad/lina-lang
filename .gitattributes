@@ -1,0 +1,18 @@
+# The CLI compares text output byte for byte, including line endings.
+tests/conformance/** text=auto eol=lf
+tests/fixtures/** text=auto eol=lf
+
+# Review the grammar and scanner directly. CI regenerates the parse tables.
+tree-sitter-lina/src/parser.c linguist-generated
+tree-sitter-lina/src/grammar.json linguist-generated
+tree-sitter-lina/src/node-types.json linguist-generated
+
+# Generated from the registry, the specification and the release notes.
+docs/reference/stdlib.md linguist-generated
+tests/spec/coverage.md linguist-generated
+website/src/content/docs/reference/stdlib/*.md linguist-generated
+website/src/content/docs/reference/spec/*.md linguist-generated
+website/src/content/docs/reference/changelog.md linguist-generated
+website/src/content/docs/reference/error-codes.md linguist-generated
+website/src/generated/formats.json linguist-generated
+website/src/generated/functions.json linguist-generated

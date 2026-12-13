@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var prefix = "SKU-"
+var code = (n) -> prefix ++ n as String
+---
+[code(1), code(22)]

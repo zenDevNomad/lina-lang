@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "orderby",
+    "objects",
+    "duplicate-keys"
+  ],
+  "notes": "An object whose value repeats a key is still an object to the checker."
+}

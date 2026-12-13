@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.compile",
+  "claim": "one that never calls itself is `LC016` (\"`f` is marked `@TailRec` but never calls itself\")."
+}

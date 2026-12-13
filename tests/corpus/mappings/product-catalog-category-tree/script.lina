@@ -1,0 +1,35 @@
+%lina 0.1
+output application/json
+import { some } from "lina::core::Arrays"
+var tree = (items, depth) -> do {
+  var withPath = items
+    filter sizeOf($.path) > depth
+  var groups = withPath
+    groupBy $.path[(depth)]
+  ---
+  groups pluck ((members, name) -> {
+    name: name as String,
+    productCount: sizeOf(members),
+    (products: ((members
+      filter sizeOf($.path) == depth + 1)).sku
+      orderBy $) if members
+      some ((it) -> sizeOf(it.path) == depth + 1),
+    (children: tree(members, depth + 1)) if members
+      some ((it) -> sizeOf(it.path) > depth + 1)
+  })
+    orderBy $.name
+}
+var items = payload
+  map ((p) -> {
+    sku: p.sku,
+    path: p.category splitBy " > "
+  })
+var depths = items
+  map sizeOf($.path)
+---
+{
+  rootCount: sizeOf(items
+    distinctBy $.path[(0)]),
+  maxDepth: max(depths),
+  categories: tree(items, 0)
+}

@@ -1,0 +1,27 @@
+%lina 0.1
+output application/json
+ns inv http://schemas.example.org/invoice/v3
+var defaultVat = 19
+var vatRateOf = (l) -> (l.inv#Net.@vatRate ?? defaultVat) as Number
+var grossOf = (l) -> do {
+  var net = l.inv#Net as Number
+  ---
+  round(net * (100 + vatRateOf(l))) / 100
+}
+---
+payload.inv#Invoices.*inv#Invoice
+  flatMap ((i) -> i.inv#Lines.*inv#Line
+    map ((l, idx) -> {
+      invoiceNo: i.@number,
+      issueDate: i.inv#IssueDate as Date,
+      supplier: i.inv#Supplier,
+      supplierVat: i.inv#Supplier.@vatId,
+      position: idx + 1,
+      article: l.inv#Article,
+      quantity: l.inv#Qty as Number,
+      net: l.inv#Net as Number,
+      unitNet: l.inv#Net as Number / l.inv#Qty as Number,
+      vatRate: vatRateOf(l),
+      gross: grossOf(l),
+      reducedRate: vatRateOf(l) < defaultVat
+    }))

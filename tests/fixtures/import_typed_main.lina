@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import util from "./util_types.lina"
+input payload: util.Customer
+---
+{
+  label: util.label(payload),
+  prefix: util.prefix,
+  firstTag: payload.tags[0]
+}

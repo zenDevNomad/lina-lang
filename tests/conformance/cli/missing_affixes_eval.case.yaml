@@ -1,0 +1,10 @@
+command: eval
+module: missing_affixes_eval.lina
+payload:
+  file: missing_affixes_eval.payload.json
+expect:
+  json: missing_affixes_eval.expected.json
+tags:
+- strings
+covers:
+- strings

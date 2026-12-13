@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.writer",
+  "claim": "Dates, times, periods, regexes (their source), keys, types (their name) and other scalars write as JSON strings of their Lina text, in their `format` metadata when they have one. Ranges write as arrays. Binaries write as Base64 text (`\"aGk=\"`), or as upper-case hexadecimal when their metadata has `base: \"16\"`, so no bytes are lost. Empty arrays and objects write as `[]` and `{}`."
+}

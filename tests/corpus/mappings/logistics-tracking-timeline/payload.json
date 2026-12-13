@@ -1,0 +1,11 @@
+{
+  "awb": "4471 2290 8813",
+  "trackingEvents": [
+    {"code": "AR", "occurredAt": "2026-10-17T22:05:00+02:00", "location": {"city": "Leipzig", "country": "DE"}},
+    {"code": "PU", "occurredAt": "2026-10-17T15:40:00+01:00", "location": {"city": "Coventry", "country": "GB"}},
+    {"code": "XD", "occurredAt": "2026-10-18T09:12:00+02:00", "location": {"city": "Leipzig", "country": "DE"}, "remark": "Customs documents incomplete"},
+    {"code": "DP", "occurredAt": "2026-10-18T16:30:00+02:00", "location": {"city": "Leipzig", "country": "DE"}},
+    {"code": "OD", "occurredAt": "2026-10-19T07:55:00+02:00", "location": {"city": "Wien", "country": "AT"}},
+    {"code": "DL", "occurredAt": "2026-10-19T11:20:00+02:00", "location": {"city": "Wien", "country": "AT"}}
+  ]
+}

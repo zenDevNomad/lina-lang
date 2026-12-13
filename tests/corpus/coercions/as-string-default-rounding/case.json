@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "format",
+    "rounding"
+  ],
+  "notes": "format rounding defaults to HALF_UP on the exact decimal value (not HALF_EVEN, not binary floating point)."
+}

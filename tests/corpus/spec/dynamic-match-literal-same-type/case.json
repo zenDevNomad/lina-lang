@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "`match` literal cases, `--` on arrays | equal values of the same type, as `==` compares | `\"1\"` does not match `case 1`; `[42] -- [\"42\"]` removes nothing"
+}

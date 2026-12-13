@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import { every, some } from "lina::core::Arrays"
+import { isNumeric } from "lina::core::Strings"
+---
+{
+  all: ["1", "22"]
+    every ((it) -> isNumeric(it)),
+  any: ["x", "3"]
+    some ((it) -> isNumeric(it))
+}

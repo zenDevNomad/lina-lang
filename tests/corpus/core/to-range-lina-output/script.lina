@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ r: to(2, 4), t: typeOf(to(2, 4)) }

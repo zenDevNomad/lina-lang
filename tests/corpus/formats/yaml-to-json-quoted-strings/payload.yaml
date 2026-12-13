@@ -1,0 +1,4 @@
+single: 'it''s ok'
+double: "tab\there"
+colon: "key: value"
+yes_string: "yes"

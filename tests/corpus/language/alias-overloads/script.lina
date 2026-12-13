@@ -1,0 +1,7 @@
+type Box<T> = { value: T }
+type Text = Box<String>
+type Amount = Box<Number>
+var label = (x: Text) -> "text"
+var label = (x: Amount) -> "amount"
+---
+[label({ value: "42" }), label({ value: 42 })]

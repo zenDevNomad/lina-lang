@@ -1,0 +1,15 @@
+{
+  "tags": [
+    "mapping",
+    "enrich",
+    "lookup",
+    "fx",
+    "currency",
+    "default",
+    "round",
+    "as-string-format",
+    "sum",
+    "multiple-inputs"
+  ],
+  "notes": "amounts are converted with a rates table; a currency without a rate is flagged and left unconverted."
+}

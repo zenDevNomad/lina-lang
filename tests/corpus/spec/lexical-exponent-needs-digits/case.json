@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.number",
+  "claim": "An exponent is taken only when digits follow: `1.5e3` is one literal, `1e` is `1` followed by the name `e`."
+}

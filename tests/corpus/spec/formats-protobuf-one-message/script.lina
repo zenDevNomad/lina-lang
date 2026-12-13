@@ -1,0 +1,7 @@
+%lina 0.1
+output application/protobuf descriptorUrl="lab.desc", messageType="lab.Reading"
+input payload application/protobuf descriptorUrl="lab.desc", messageType="lab.Reading"
+---
+payload update {
+  x at .id -> 3
+}

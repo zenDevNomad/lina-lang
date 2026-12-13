@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+sizeOf({ a: 1, b: 2 }
+  mapObject ((v, k) -> 1 to 600 reduce ((i, acc = {}) -> acc ++ { "k$(i)": v })))

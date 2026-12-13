@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.inputs",
+  "claim": "An unknown file extension therefore requires an `input` directive."
+}

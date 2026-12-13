@@ -1,0 +1,4 @@
+input payload application/csv encoding="ISO-8859-1"
+output application/json
+---
+payload

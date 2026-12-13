@@ -1,0 +1,9 @@
+%lina 0.1
+type Customer = { name: String, tags: Array<String> }
+var prefix: String = "VIP"
+var label: (Customer) -> String = (customer: Customer): String -> `${prefix}:${upper(customer.name)}`
+---
+{
+  prefix: prefix,
+  label: label
+}

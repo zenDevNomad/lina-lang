@@ -1,0 +1,9 @@
+{
+  "lit": "line1\nline2\n",
+  "lit_strip": "x\ny",
+  "lit_keep": "x\n\n\n",
+  "fold": "folded text\npara more\n",
+  "fold_strip": "a b",
+  "indented": "  two extra\n one extra\n",
+  "last": "end"
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  asStr: payload.r.n == "5",
+  asNum: payload.r.n == 5,
+  similar: payload.r.n ~= 5,
+  attr: payload.r.@flag == "true"
+}

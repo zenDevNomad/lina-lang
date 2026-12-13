@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "test",
+    "error",
+    "function"
+  ],
+  "notes": "A test body that needs an argument fails the call instead of being reported as a failed test."
+}

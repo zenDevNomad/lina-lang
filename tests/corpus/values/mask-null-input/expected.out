@@ -1,0 +1,6 @@
+{
+  "nil": null,
+  "nested": {
+    "x": "set"
+  }
+}

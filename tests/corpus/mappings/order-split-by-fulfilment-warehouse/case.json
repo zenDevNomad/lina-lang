@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "order",
+    "groupBy",
+    "pluck",
+    "sum",
+    "lookup",
+    "csv-input",
+    "indexOf",
+    "orderBy"
+  ]
+}

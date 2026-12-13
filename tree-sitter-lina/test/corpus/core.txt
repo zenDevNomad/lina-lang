@@ -1,0 +1,785 @@
+================================================================================
+module with transforms
+================================================================================
+
+%lina 0.1
+output application/json
+input payload: Array<{ id: Number, name: String, active: Boolean }>
+var prefix: String = "VIP"
+---
+payload
+  filter ((item) -> item.active)
+  distinctBy ((item) -> item.region)
+  flatMap ((item) -> item.tags)
+  orderBy ((item) -> item.priority)
+  map ((item) -> {
+    id: item.id,
+    name: `${prefix}:${item.name}`
+  })
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (version_directive
+      (number)))
+  (header_item
+    (output_directive
+      (format_spec)))
+  (header_item
+    (input_declaration
+      (identifier)
+      (type_expression
+        (array_type
+          (type_expression
+            (object_type
+              (object_type_field
+                (identifier)
+                (type_expression
+                  (primitive_type)))
+              (object_type_field
+                (identifier)
+                (type_expression
+                  (primitive_type)))
+              (object_type_field
+                (identifier)
+                (type_expression
+                  (primitive_type)))))))))
+  (header_item
+    (variable_declaration
+      (identifier)
+      (type_expression
+        (primitive_type))
+      (string)))
+  (transform_expression
+    (transform_expression
+      (transform_expression
+        (transform_expression
+          (transform_expression
+            (identifier)
+            (parenthesized_expression
+              (lambda_expression
+                (parameter
+                  (identifier))
+                (member_expression
+                  (identifier)
+                  (identifier)))))
+          (parenthesized_expression
+            (lambda_expression
+              (parameter
+                (identifier))
+              (member_expression
+                (identifier)
+                (identifier)))))
+        (parenthesized_expression
+          (lambda_expression
+            (parameter
+              (identifier))
+            (member_expression
+              (identifier)
+              (identifier)))))
+      (parenthesized_expression
+        (lambda_expression
+          (parameter
+            (identifier))
+          (member_expression
+            (identifier)
+            (identifier)))))
+    (parenthesized_expression
+      (lambda_expression
+        (parameter
+          (identifier))
+        (object
+          (object_field
+            (identifier)
+            (member_expression
+              (identifier)
+              (identifier)))
+          (object_field
+            (identifier)
+            (string)))))))
+
+================================================================================
+match and update
+================================================================================
+
+match (payload) {
+  { customer: { name }, tags: [first, second] } -> payload with {
+    meta.region: "eu",
+    active: true
+  },
+  _ -> { customer: "unknown" }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (match_expression
+    (identifier)
+    (match_arm
+      (pattern
+        (object_pattern
+          (object_pattern_field
+            (identifier)
+            (pattern
+              (object_pattern
+                (object_pattern_field
+                  (identifier)))))
+          (object_pattern_field
+            (identifier)
+            (pattern
+              (array_pattern
+                (pattern
+                  (identifier))
+                (pattern
+                  (identifier)))))))
+      (update_expression
+        (identifier)
+        (update_field
+          (path
+            (identifier)
+            (identifier))
+          (string))
+        (update_field
+          (path
+            (identifier))
+          (boolean))))
+    (match_arm
+      (pattern)
+      (object
+        (object_field
+          (identifier)
+          (string))))))
+
+================================================================================
+selector variants
+================================================================================
+
+{
+  ids: payload.orders.*id,
+  values: payload.meta.*,
+  customerName: payload."customer-name",
+  lineIds: payload.orders.*"line-id",
+  errorCodes: payload.."error-code",
+  codes: payload..code,
+  everything: payload..*
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (identifier)))
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))))
+    (object_field
+      (identifier)
+      (member_expression
+        (identifier)
+        (string)))
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (string)))
+    (object_field
+      (identifier)
+      (descendant_selector_expression
+        (identifier)
+        (string)))
+    (object_field
+      (identifier)
+      (descendant_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (descendant_selector_expression
+        (identifier)))))
+
+================================================================================
+filter selectors
+================================================================================
+
+{
+  active: payload.items[? ((item) -> item.active)],
+  public: payload.meta[? ((value, key) -> key != "secret")]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (filter_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (parenthesized_expression
+          (lambda_expression
+            (parameter
+              (identifier))
+            (member_expression
+              (identifier)
+              (identifier))))))
+    (object_field
+      (identifier)
+      (filter_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (parenthesized_expression
+          (lambda_expression
+            (parameter
+              (identifier))
+            (parameter
+              (identifier))
+            (binary_expression
+              (identifier)
+              (string))))))))
+
+================================================================================
+key-value selectors
+================================================================================
+
+{
+  customerPair: payload.&"customer-name",
+  codePairs: payload..&code
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (immediate_key_value_selector_expression
+        (identifier)
+        (string)))
+    (object_field
+      (identifier)
+      (descendant_key_value_selector_expression
+        (identifier)
+        (identifier)))))
+
+================================================================================
+attribute selectors
+================================================================================
+
+{
+  attrs: payload.customer.@,
+  id: payload.customer.@id,
+  langs: payload.customer.note.@lang
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (attributes_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))))
+    (object_field
+      (identifier)
+      (attribute_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (identifier)))
+    (object_field
+      (identifier)
+      (attribute_selector_expression
+        (member_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (identifier))
+        (identifier)))))
+
+================================================================================
+dynamic selectors
+================================================================================
+
+{
+  names: payload.items[(key)],
+  codes: payload.items[*(key)],
+  langs: payload.items.note[@(attr)],
+  pairs: payload.items[&(key)]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (dynamic_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (identifier)))
+    (object_field
+      (identifier)
+      (dynamic_multi_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (identifier)))
+    (object_field
+      (identifier)
+      (dynamic_attribute_selector_expression
+        (member_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (identifier))
+        (identifier)))
+    (object_field
+      (identifier)
+      (dynamic_key_value_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (identifier)))))
+
+================================================================================
+selector modifiers
+================================================================================
+
+{
+  hasName: payload.name?,
+  name: payload.name!,
+  hasLang: payload.note.@lang?
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (present_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))))
+    (object_field
+      (identifier)
+      (assert_present_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))))
+    (object_field
+      (identifier)
+      (present_selector_expression
+        (attribute_selector_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (identifier))))))
+
+================================================================================
+namespace selectors
+================================================================================
+
+{
+  htmlId: payload.root.h#table.@h#id,
+  furniture: payload..f#table,
+  htmlChildren: payload.root.*h#table
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (attribute_selector_expression
+        (member_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (namespace_selector_name
+            (identifier)
+            (identifier)))
+        (namespace_selector_name
+          (identifier)
+          (identifier))))
+    (object_field
+      (identifier)
+      (descendant_selector_expression
+        (identifier)
+        (namespace_selector_name
+          (identifier)
+          (identifier))))
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (namespace_selector_name
+          (identifier)
+          (identifier))))))
+
+================================================================================
+default namespace selectors
+================================================================================
+
+{
+  id: payload.#root.#table.@id,
+  tables: payload..#table,
+  immediate: payload.*#table
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (attribute_selector_expression
+        (member_expression
+          (member_expression
+            (identifier)
+            (namespace_selector_name
+              (identifier)))
+          (namespace_selector_name
+            (identifier)))
+        (identifier)))
+    (object_field
+      (identifier)
+      (descendant_selector_expression
+        (identifier)
+        (namespace_selector_name
+          (identifier))))
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (identifier)
+        (namespace_selector_name
+          (identifier))))))
+
+================================================================================
+range selectors
+================================================================================
+
+{
+  lastItem: payload.items[-1],
+  recent: payload.items[-3 to -1],
+  prefix: payload.name[0 to 2]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (subscript_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (unary_expression
+          (number))))
+    (object_field
+      (identifier)
+      (subscript_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (binary_expression
+          (unary_expression
+            (number))
+          (unary_expression
+            (number)))))
+    (object_field
+      (identifier)
+      (subscript_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (binary_expression
+          (number)
+          (number))))))
+
+================================================================================
+schemas and imports
+================================================================================
+
+export schema CustomerXml from "./customer.xsd" format application/xml
+import contracts from "./contracts_schema.lina"
+input payload schema contracts.CustomerXml
+---
+if (payload.customer.active)
+  contracts.default
+else
+  null
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (schema_declaration
+      (identifier)
+      (string)
+      (format_spec)))
+  (header_item
+    (import_declaration
+      (identifier)
+      (string)))
+  (header_item
+    (input_declaration
+      (identifier)
+      (qualified_name
+        (identifier)
+        (identifier))))
+  (if_expression
+    (member_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (identifier))
+    (member_expression
+      (identifier)
+      (identifier))
+    (null)))
+
+================================================================================
+object transforms
+================================================================================
+
+payload.meta
+  mapObject ((value, key) -> { key: `${key}_x`, value: upper(value) })
+  filterObject ((value, key) -> key != "secret")
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (transform_expression
+    (transform_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (parenthesized_expression
+        (lambda_expression
+          (parameter
+            (identifier))
+          (parameter
+            (identifier))
+          (object
+            (object_field
+              (identifier)
+              (string))
+            (object_field
+              (identifier)
+              (call_expression
+                (identifier)
+                (identifier)))))))
+    (parenthesized_expression
+      (lambda_expression
+        (parameter
+          (identifier))
+        (parameter
+          (identifier))
+        (binary_expression
+          (identifier)
+          (string))))))
+
+================================================================================
+prefix transforms
+================================================================================
+
+payload.items
+  dropWhile ((item) -> item.skip)
+  takeWhile ((item) -> item.active)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (transform_expression
+    (transform_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (parenthesized_expression
+        (lambda_expression
+          (parameter
+            (identifier))
+          (member_expression
+            (identifier)
+            (identifier)))))
+    (parenthesized_expression
+      (lambda_expression
+        (parameter
+          (identifier))
+        (member_expression
+          (identifier)
+          (identifier))))))
+
+================================================================================
+terminal transforms
+================================================================================
+
+payload.items
+  some ((item) -> item.active)
+  every ((item) -> item.active)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (transform_expression
+    (transform_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (parenthesized_expression
+        (lambda_expression
+          (parameter
+            (identifier))
+          (member_expression
+            (identifier)
+            (identifier)))))
+    (parenthesized_expression
+      (lambda_expression
+        (parameter
+          (identifier))
+        (member_expression
+          (identifier)
+          (identifier))))))
+
+================================================================================
+do blocks, is, ~=, conditional items and head-tail patterns
+================================================================================
+
+var do = 1
+---
+[
+  do {
+    var f = (n) -> if (n <= 1) 1 else n * f(n - 1)
+    ---
+    f(do)
+  },
+  (2) if 1 is Number,
+  "1" ~= 1,
+  match ([1]) {
+    [h, ...t] -> h,
+    { (k): v, ...r } -> k,
+    g: (Number) -> String -> 1,
+    _ -> 0
+  }
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (variable_declaration
+      (identifier)
+      (number)))
+  (array
+    (do_expression
+      (local_declaration
+        (variable_declaration
+          (identifier)
+          (lambda_expression
+            (parameter
+              (identifier))
+            (if_expression
+              (binary_expression
+                (identifier)
+                (number))
+              (number)
+              (binary_expression
+                (identifier)
+                (call_expression
+                  (identifier)
+                  (binary_expression
+                    (identifier)
+                    (number))))))))
+      (call_expression
+        (identifier)
+        (identifier)))
+    (conditional_item
+      (number)
+      (is_expression
+        (number)
+        (type_expression
+          (primitive_type))))
+    (binary_expression
+      (string)
+      (number))
+    (match_expression
+      (array
+        (number))
+      (match_arm
+        (pattern
+          (array_pattern
+            (pattern
+              (identifier))
+            (rest_pattern
+              (identifier))))
+        (identifier))
+      (match_arm
+        (pattern
+          (object_pattern
+            (key_value_pattern
+              (identifier)
+              (identifier))
+            (rest_pattern
+              (identifier))))
+        (identifier))
+      (match_arm
+        (pattern
+          (bound_pattern
+            (identifier)
+            (pattern
+              (function_type
+                (function_type_parameter
+                  (type_expression
+                    (primitive_type)))
+                (type_expression
+                  (primitive_type))))))
+        (number))
+      (match_arm
+        (pattern)
+        (number)))))
+
+================================================================================
+removal operator
+================================================================================
+
+[1, 2] -- [1] ++ { a: 1 } -- ["a"]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binary_expression
+    (binary_expression
+      (binary_expression
+        (array
+          (number)
+          (number))
+        (array
+          (number)))
+      (object
+        (object_field
+          key: (identifier)
+          value: (number))))
+    (array
+      (string))))

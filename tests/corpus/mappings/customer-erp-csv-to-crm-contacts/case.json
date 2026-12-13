@@ -1,0 +1,15 @@
+{
+  "notes": "capitalize treats non-ASCII letters as letters, so BJÖRKLUND becomes Björklund.",
+  "tags": [
+    "customer",
+    "csv-input",
+    "unicode",
+    "splitBy",
+    "substringBefore",
+    "substringAfter",
+    "Strings",
+    "capitalize",
+    "filter",
+    "isBlank"
+  ]
+}

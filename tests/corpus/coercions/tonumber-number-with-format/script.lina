@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { toNumber } from "lina::util::Coercions"
+---
+[toNumber(12, "#.00"), toNumber(1.5)]

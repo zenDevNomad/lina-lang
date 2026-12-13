@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+type FAILED = "FAILED"
+type DONE = "DONE"
+type Status = DONE | FAILED
+---
+{ status: FAILED as Status, text: FAILED as String }

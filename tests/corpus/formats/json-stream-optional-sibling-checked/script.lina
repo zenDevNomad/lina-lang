@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json indent=false
+input payload: { orders: Array<{ id: Number }>, n?: String } format application/json
+---
+payload.orders
+  map $.id

@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  remapped: payload.meta mapObject ((value, key, index) -> { key: `${key}_${index}`, value: upper(value) }),
+  filtered: payload.meta filterObject ((value, key) -> key != "secret" && value != "drop")
+}

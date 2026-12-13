@@ -1,0 +1,15 @@
+{
+  "merged": {
+    "age": 99,
+    "name": "Mrhaki",
+    "city": "Amsterdam"
+  },
+  "leftNull": {
+    "name": "Mrhaki",
+    "city": "Amsterdam"
+  },
+  "rightNull": {
+    "name": "Manik",
+    "age": 99
+  }
+}

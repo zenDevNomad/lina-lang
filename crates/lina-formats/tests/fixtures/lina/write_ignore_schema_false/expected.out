@@ -1,0 +1,5 @@
+{
+  a: [
+    1
+  ]
+} as Object {encoding: "UTF-8", mediaType: "application/json"}

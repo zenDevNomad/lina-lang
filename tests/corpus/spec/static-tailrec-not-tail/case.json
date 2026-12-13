@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.compile",
+  "claim": "A function annotated `@TailRec()` that calls itself outside a tail position is `LC016` (\"`f` is marked `@TailRec` but calls itself outside a tail position\")"
+}

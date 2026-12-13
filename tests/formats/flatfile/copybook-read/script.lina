@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+input payload application/flatfile schemaPath="resources/account.cpy" recordParsing="noTerminator" truncateDependingOn=true encoding="ISO-8859-1"
+---
+payload

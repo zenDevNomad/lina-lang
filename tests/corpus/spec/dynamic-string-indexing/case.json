@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "Indexing out of range gives `null`; negative indices count from the end (`\"hello\"[-1]` is `\"o\"`); a reversed range reverses (`\"hello\"[3 to 1]` is `\"lle\"`)"
+}

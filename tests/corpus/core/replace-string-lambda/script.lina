@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"x-y-x" replace "x" with ((m) -> "[" ++ m[(0)] ++ "]")

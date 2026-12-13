@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+type A = B
+type B = A
+type C = C | Number
+type D = D & { a: Number }
+var x: A = "anything"
+---
+{
+  x: x,
+  a: [1 is A, "s" is B],
+  c: [1 is C, "s" is C],
+  d: [{ a: 1 } is D, {} is D]
+}

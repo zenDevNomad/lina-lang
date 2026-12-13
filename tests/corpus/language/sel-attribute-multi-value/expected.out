@@ -1,0 +1,10 @@
+{
+  "multiAttr": null,
+  "viaMultiElement": [
+    "100"
+  ],
+  "all": {
+    "reading": "100",
+    "unit": "kWh"
+  }
+}

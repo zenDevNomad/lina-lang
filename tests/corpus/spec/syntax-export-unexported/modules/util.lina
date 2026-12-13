@@ -1,0 +1,2 @@
+export var shown = 1
+var hidden = 2

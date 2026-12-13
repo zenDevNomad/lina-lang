@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  lit: null ?? "fallback",
+  missing: payload.missing ?? "n/a",
+  deep: payload.a.b.c ?? 0,
+  present: payload.name ?? "anon"
+}

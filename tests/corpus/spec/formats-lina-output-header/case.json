@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.outputs",
+  "claim": "When an `application/lina` output is written for a script that declares namespaces, the output starts with a header (`%lina 0.1`, one `ns prefix uri` line per declared namespace, `---`, each on its own line)"
+}

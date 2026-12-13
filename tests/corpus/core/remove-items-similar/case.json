@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "--",
+    "arrays",
+    "equality"
+  ],
+  "notes": "Array removal compares items as == does: a Key equals text of its name and 1.0 equals 1, but text never equals a Number, a Date or a Boolean."
+}

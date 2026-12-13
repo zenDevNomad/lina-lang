@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  leapEnd: |2024-12-31|.dayOfYear,
+  commonEnd: |2023-12-31|.dayOfYear,
+  march1Leap: |2024-03-01|.dayOfYear,
+  march1Common: |2023-03-01|.dayOfYear
+}

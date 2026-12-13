@@ -1,0 +1,11 @@
+import try from lina::Runtime
+---
+[
+  ".",
+  "-.",
+  ".e5",
+  " 15 ",
+  "0x1F",
+  "Infinity"
+]
+  map try(() -> $ as Number).error.kind

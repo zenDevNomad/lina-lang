@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+var extra = (xs) -> {
+  (items: xs
+    map $ * 2) if !isEmpty(xs ?? [])
+}
+---
+{
+  a: 1,
+  (extra([1, 2])),
+  (extra([])),
+  ({ (b: { c: 2 }) if true }),
+  ({ (d: 3) if false })
+}

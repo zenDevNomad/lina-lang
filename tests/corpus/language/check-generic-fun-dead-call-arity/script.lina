@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+var pair = (left) -> sizeOf()
+---
+if (false)
+  pair(1)
+else
+  0

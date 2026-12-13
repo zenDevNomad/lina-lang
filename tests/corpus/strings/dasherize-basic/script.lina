@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  camel: Strings.dasherize("customerAccountNumber"),
+  pascal: Strings.dasherize("InvoiceLineItem"),
+  snake: Strings.dasherize("meter_reading_value"),
+  spaces: Strings.dasherize("Peak Load Hours"),
+  already: Strings.dasherize("grid-node-id"),
+  acronym: Strings.dasherize("XMLHttpRequest")
+}

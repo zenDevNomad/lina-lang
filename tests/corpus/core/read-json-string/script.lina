@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("{\"flight\": \"LX318\", \"seats\": [12, 14], \"delayed\": false}", "application/json")

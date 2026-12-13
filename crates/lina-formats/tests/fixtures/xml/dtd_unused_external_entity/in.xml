@@ -1,0 +1,1 @@
+<!DOCTYPE a [<!ENTITY e SYSTEM "missing.txt"><!NOTATION n SYSTEM "x"><!ENTITY u SYSTEM "x" NDATA n><!ELEMENT a ANY>]><a>1</a>

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "leftPad",
+    "edge"
+  ],
+  "notes": "a multi-character pad string is repeated once per missing character, overshooting the requested size"
+}

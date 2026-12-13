@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  text: payload.meter.reading is String,
+  num: payload.meter.reading is Number,
+  obj: payload.meter is Object,
+  attr: payload.meter.@id is String
+}

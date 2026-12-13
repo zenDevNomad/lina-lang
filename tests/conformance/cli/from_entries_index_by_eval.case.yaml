@@ -1,0 +1,11 @@
+command: eval
+module: from_entries_index_by.lina
+payload:
+  file: from_entries_index_by.payload.json
+expect:
+  json: from_entries_index_by.expected.json
+tags:
+- shaping
+- transforms
+covers:
+- transforms

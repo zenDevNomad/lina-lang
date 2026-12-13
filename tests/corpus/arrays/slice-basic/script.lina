@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  middle: Arrays.slice([
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ], 1, 3),
+  head: Arrays.slice([1, 2, 3], 0, 1),
+  sameIndex: Arrays.slice([1, 2, 3], 2, 2)
+}

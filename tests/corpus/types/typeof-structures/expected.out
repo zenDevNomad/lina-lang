@@ -1,0 +1,8 @@
+{
+  "obj": "Object",
+  "emptyObj": "Object",
+  "arr": "Array",
+  "emptyArr": "Array",
+  "range": "Range",
+  "lambda": "Function"
+}

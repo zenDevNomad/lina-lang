@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+payload
+  groupBy $.carrier
+  mapObject ((items, carrier) -> { (carrier): { count: sizeOf(items), kg: sum(items.kg) } })

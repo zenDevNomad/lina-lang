@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+input payload application/xml supportDtd=true
+---
+{ customer: payload.order.customer, item: payload.order.item.@ }

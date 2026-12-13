@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "firstWith",
+    "error"
+  ],
+  "notes": "firstWith requires a two-parameter (item, index) condition; a one-parameter lambda is rejected"
+}

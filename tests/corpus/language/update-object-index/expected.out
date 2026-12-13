@@ -1,0 +1,22 @@
+{
+  "second": {
+    "north": 1,
+    "south": 20,
+    "east": 3
+  },
+  "last": {
+    "north": 1,
+    "south": 2,
+    "east": 30
+  },
+  "outside": {
+    "north": 1
+  },
+  "repeated": {
+    "bin": 1,
+    "bin": "two"
+  },
+  "created": {
+    "north": 5
+  }
+}

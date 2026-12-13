@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  selfClosing: payload.r.a,
+  openClose: payload.r.b,
+  blank: payload.r.c,
+  types: [typeOf(payload.r.a), typeOf(payload.r.b), typeOf(payload.r.c)]
+}

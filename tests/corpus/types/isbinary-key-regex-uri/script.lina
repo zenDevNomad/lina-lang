@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{
+  binary: Types.isBinaryType(typeOf("ab" as Binary)),
+  key: Types.isKeyType(typeOf("k" as Key)),
+  regex: Types.isRegexType(typeOf(/x+/)),
+  uri: Types.isUriType(typeOf("urn:isbn:123" as Uri)),
+  stringIsNotUri: Types.isUriType(String)
+}

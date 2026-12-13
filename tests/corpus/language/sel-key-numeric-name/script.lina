@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ "404": "not found", "200": "ok" }."200"

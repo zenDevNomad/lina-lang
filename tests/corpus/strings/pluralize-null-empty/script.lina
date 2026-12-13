@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.pluralize(""),
+  nullInput: Strings.pluralize(null),
+  blank: Strings.pluralize(" ")
+}

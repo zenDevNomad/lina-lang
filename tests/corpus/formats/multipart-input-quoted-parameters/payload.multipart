@@ -1,0 +1,6 @@
+--b1
+Content-Disposition: form-data; name="say \"hi\""; filename="a;b \\ c.txt"
+Content-Type: text/plain; charset="UTF-8"
+
+hello
+--b1--

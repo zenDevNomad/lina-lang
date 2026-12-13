@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  tenths: Arrays.sumBy([0.1, 0.2, 0.3], (n) -> n),
+  big: Arrays.sumBy([9007199254740993, 1], (n) -> n)
+}

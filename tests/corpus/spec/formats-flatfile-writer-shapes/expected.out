@@ -1,0 +1,13 @@
+{
+  "records": [
+    {
+      "CODE": "AB",
+      "QTY": 7
+    },
+    {
+      "CODE": "CD",
+      "QTY": 120
+    }
+  ],
+  "back": "AB 007CD 120"
+}

@@ -1,0 +1,20 @@
+{
+  "params": [
+    {
+      "paramType": "String",
+      "name": "zone",
+      "optional": false
+    },
+    {
+      "paramType": "Number",
+      "name": "kg",
+      "optional": true
+    },
+    {
+      "paramType": "Boolean",
+      "name": "express",
+      "optional": true
+    }
+  ],
+  "returns": "Number"
+}

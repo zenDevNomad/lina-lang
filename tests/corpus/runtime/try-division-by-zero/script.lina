@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+Runtime.try(() -> 10 / 0)

@@ -1,0 +1,2 @@
+LR001
+the `if` condition must be a Boolean, got String `"yes"`

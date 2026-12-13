@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+input payload: Any format application/xml
+---
+{
+  rootAttrs: payload.#root.@,
+  id: payload.#root.#table.@id,
+  text: payload.#root.#table,
+  attrs: payload.#root.#table.@,
+  tables: payload..#table
+}

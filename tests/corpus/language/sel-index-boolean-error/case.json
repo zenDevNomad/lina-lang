@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selectors",
+    "checker",
+    "error"
+  ],
+  "notes": "No selector takes a Boolean index."
+}

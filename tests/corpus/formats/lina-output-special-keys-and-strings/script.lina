@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  "with space": 1,
+  "dash-key": 2,
+  normal: "quote \" and \\ backslash",
+  "1abc": "\n"
+}

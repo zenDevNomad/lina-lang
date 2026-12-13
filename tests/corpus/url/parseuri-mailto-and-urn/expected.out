@@ -1,0 +1,16 @@
+{
+  "mail": {
+    "isValid": true,
+    "raw": "mailto:dispatch@example.org",
+    "scheme": "mailto",
+    "isAbsolute": true,
+    "isOpaque": true
+  },
+  "urn": {
+    "isValid": true,
+    "raw": "urn:isbn:9780000000000",
+    "scheme": "urn",
+    "isAbsolute": true,
+    "isOpaque": true
+  }
+}

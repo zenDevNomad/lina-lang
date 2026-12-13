@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<staff>
+  <member id="1">
+    <name>Riya Shah</name>
+    <role>nurse</role>
+  </member>
+  <member id="2">
+    <name>Omar Haddad</name>
+    <role>physician</role>
+  </member>
+</staff>

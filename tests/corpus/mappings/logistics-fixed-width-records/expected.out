@@ -1,0 +1,29 @@
+{
+  "sender": "DANUBEXPRS",
+  "fileDate": "20261019",
+  "pickups": [
+    {
+      "reference": "REF-00001234",
+      "postcode": "4020",
+      "parcels": 3,
+      "weightKg": 12.5,
+      "service": "EXP"
+    },
+    {
+      "reference": "REF-00001235",
+      "postcode": "1100",
+      "parcels": 1,
+      "weightKg": 0.75,
+      "service": "STD"
+    },
+    {
+      "reference": "REF-00001236",
+      "postcode": "8010",
+      "parcels": 12,
+      "weightKg": 480,
+      "service": "FRT"
+    }
+  ],
+  "trailerCount": 3,
+  "countMatches": true
+}

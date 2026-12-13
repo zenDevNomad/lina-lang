@@ -1,0 +1,9 @@
+{
+  date: |2024-02-29|,
+  localTime: |10:00:00|,
+  time: |10:00:00-04:00|,
+  period: |P3D|,
+  dateTime: |2024-01-01T00:00:00+01:00|,
+  localDateTime: |2024-01-01T08:00:00|,
+  zone: |Europe/Oslo|
+}

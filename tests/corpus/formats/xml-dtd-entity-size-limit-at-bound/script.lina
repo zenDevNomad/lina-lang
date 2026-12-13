@@ -1,0 +1,5 @@
+%lina 0.1
+input payload application/xml supportDtd=true maxEntitySize=30
+output application/json
+---
+payload

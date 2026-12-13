@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.encodings",
+  "claim": "`UTF-16` (reads a BOM, big endian without one; writes a big-endian BOM before the first character, so an empty document is no bytes)"
+}

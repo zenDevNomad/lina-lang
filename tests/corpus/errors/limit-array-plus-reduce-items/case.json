@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "+",
+    "reduce",
+    "array"
+  ],
+  "notes": "+ on an array is checked against the collection limit as the accumulator grows",
+  "flags": [
+    "--max-items=1000"
+  ]
+}

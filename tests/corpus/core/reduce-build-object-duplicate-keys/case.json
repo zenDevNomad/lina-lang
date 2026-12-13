@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "reduce"
+  ],
+  "notes": "++ on objects keeps both entries when keys repeat."
+}

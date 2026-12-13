@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { wait } from "lina::Runtime"
+---
+wait([1, 2], 0)

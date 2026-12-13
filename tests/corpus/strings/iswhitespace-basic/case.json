@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "isWhitespace"
+  ],
+  "notes": "the empty string counts as whitespace, unlike isAlpha/isNumeric which are false for it"
+}

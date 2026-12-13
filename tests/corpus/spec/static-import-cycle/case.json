@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.errors",
+  "claim": "A module that imports itself, directly or through other modules, is an error (`LC010`, \"the module `M` imports itself\"), reported as itself at the script's import"
+}

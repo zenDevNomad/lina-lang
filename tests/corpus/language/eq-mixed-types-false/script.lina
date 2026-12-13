@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  arrObj: [] == {},
+  strArr: "a" == ["a"],
+  numDate: 0 == |1970-01-01|
+}

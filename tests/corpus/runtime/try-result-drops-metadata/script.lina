@@ -1,0 +1,16 @@
+%lina 0.1
+output application/lina
+import Runtime from "lina::Runtime"
+---
+Runtime.try(() -> [
+  |2024-01-01| as Date { f: 1 },
+  true as Boolean { f: 1 },
+  [1] as Array { f: 1 },
+  { a: "x" as String { f: 1 } } as Object { f: 1 },
+  "x" as String { f: 1 },
+  1 as Number { f: 1 },
+  "2024-01-01" as Date { format: "yyyy-MM-dd" },
+  "1" as Number { format: "#" },
+  1 as String { format: "#" },
+  ("a" as Binary) as Binary { f: 1 }
+])

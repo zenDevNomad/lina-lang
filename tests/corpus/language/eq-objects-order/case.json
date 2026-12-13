@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "equality",
+    "object"
+  ],
+  "notes": "Object equality is order-sensitive."
+}

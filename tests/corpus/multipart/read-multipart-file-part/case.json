@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "reader",
+    "multipart"
+  ],
+  "notes": "Line breaks inside a part keep their CRLF bytes."
+}

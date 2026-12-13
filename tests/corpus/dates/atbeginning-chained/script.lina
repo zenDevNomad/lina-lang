@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+Dates.atBeginningOfWeek(Dates.atBeginningOfMonth(|2024-09-18|))

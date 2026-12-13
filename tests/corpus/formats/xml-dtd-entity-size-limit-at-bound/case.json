@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "xml",
+    "dtd",
+    "entity",
+    "limit",
+    "edge"
+  ],
+  "notes": "the bound of maxEntitySize is inclusive."
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{ big: Strings.ordinalize(123456789012), bigTeen: Strings.ordinalize(9999999999913) }

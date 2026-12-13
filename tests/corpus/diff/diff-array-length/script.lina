@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Diff from "lina::util::Diff"
+---
+{ longer: Diff.diff([1, 2], [1, 2, 3]), shorter: Diff.diff([1, 2, 3], [1]) }

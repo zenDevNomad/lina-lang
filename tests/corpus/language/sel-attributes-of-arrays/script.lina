@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+---
+{
+  literal: [
+    { a @(x: 1): 1 }
+  ].@,
+  field: { r @(x: 1): [1] }.r.@,
+  multi: {
+    r @(x: 1): 1,
+    r: 2,
+    r @(y: 2): 3
+  }.*r.@,
+  none: { r: 1, r: 2 }.*r.@
+}

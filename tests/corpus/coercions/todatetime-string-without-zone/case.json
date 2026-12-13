@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toDateTime",
+    "dates",
+    "edge"
+  ],
+  "notes": "a string without offset is accepted and gets the Z offset."
+}

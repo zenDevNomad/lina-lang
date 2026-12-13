@@ -1,0 +1,12 @@
+command: eval
+module: numeric_formatting_eval.lina
+payload:
+  file: numeric_formatting_eval.payload.json
+expect:
+  json: numeric_formatting_eval.expected.json
+tags:
+- enterprise
+- formatting
+- numeric
+covers:
+- numeric

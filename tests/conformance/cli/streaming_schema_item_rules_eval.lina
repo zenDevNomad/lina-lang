@@ -1,0 +1,6 @@
+%lina 0.1
+output application/x-ndjson
+schema Names from "./streaming_schema_names.schema.json" format application/x-ndjson
+input payload schema Names
+---
+payload map ((item) -> item.name)

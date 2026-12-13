@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "decodeURI",
+    "edge"
+  ],
+  "notes": "Unlike JavaScript, decodeURI turns a plus sign into a space."
+}

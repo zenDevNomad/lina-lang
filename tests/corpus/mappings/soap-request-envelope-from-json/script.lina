@@ -1,0 +1,31 @@
+%lina 0.1
+output application/xml
+ns soapenv http://schemas.xmlsoap.org/soap/envelope/
+ns ship http://carrier.velocargo.example/ws/shipment/2024
+ns com http://carrier.velocargo.example/ws/common
+---
+{
+  soapenv#Envelope: {
+    soapenv#Header: { com#AuthHeader: { com#ClientId: payload.account.clientId, com#Locale: payload.account.locale ?? "en_GB" } },
+    soapenv#Body: {
+      ship#CreateShipmentRequest @(version: "3.2"): {
+        ship#Reference: payload.orderId,
+        ship#ShipDate: (payload.shipAt as DateTime >> "+00:00") as String { format: "yyyy-MM-dd'T'HH:mm:ssXXX" },
+        ship#Service @(code: upper(payload.service)): null,
+        ship#Consignee: {
+          com#Name: payload.to.name,
+          com#Street: payload.to.street,
+          com#PostalCode: payload.to.zip,
+          com#City: payload.to.city,
+          com#CountryCode: payload.to.country
+        },
+        ship#Parcels @(count: sizeOf(payload.parcels)): {
+          (payload.parcels
+            map ((p, i) -> {
+              ship#Parcel @(seq: i + 1): { ship#WeightKg: p.weightGrams / 1000, ship#Dimensions @(unit: "cm"): "$((p.l))x$((p.w))x$((p.h))" }
+            }))
+        }
+      }
+    }
+  }
+}

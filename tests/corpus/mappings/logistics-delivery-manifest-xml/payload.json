@@ -1,0 +1,10 @@
+{
+  "routeId": "R-LNZ-07",
+  "date": "2026-10-20",
+  "vehicle": {"plate": "L-4471 DX", "driver": "Ivana Horvat"},
+  "deliveries": [
+    {"id": "C-9003", "stop": 1, "address": "Landstrasse 21, 4020 Linz", "recipient": "Optik Mayr", "kg": 2.4},
+    {"id": "C-9001", "stop": 1, "address": "Landstrasse 21, 4020 Linz", "recipient": "Buchhandlung Ecker", "kg": 11.0, "cashOnDelivery": 89.9},
+    {"id": "C-9007", "stop": 2, "address": "Hafenstrasse 3, 4020 Linz", "recipient": "Kaffeerösterei Huber", "kg": 25.75}
+  ]
+}

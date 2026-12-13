@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+var key = (c) -> lower(trim(c.email))
+var groups = payload
+  groupBy key($)
+---
+{
+  inputCount: sizeOf(payload),
+  uniqueCount: sizeOf(payload
+    distinctBy key($)),
+  customers: groups pluck ((dupes, email) -> do {
+    var latest = dupes maxBy $.updatedAt as DateTime
+    ---
+    {
+      email: email as String,
+      name: latest.name,
+      source: latest.source,
+      mergedFrom: ((dupes
+        orderBy $.id)).id,
+      phones: dupes.phone
+        filter $ != null
+        distinctBy $
+    }
+  })
+    orderBy $.email
+}

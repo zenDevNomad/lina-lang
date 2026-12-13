@@ -1,0 +1,13 @@
+{
+  "notes": "A zone-less timestamp coerced with as DateTime gets the Z offset, and Date minus Date is a period of days.",
+  "tags": [
+    "invoice",
+    "lina-output",
+    "types",
+    "dates",
+    "coercion",
+    "as-number",
+    "as-date",
+    "Period"
+  ]
+}

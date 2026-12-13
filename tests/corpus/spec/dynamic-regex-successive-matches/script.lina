@@ -1,0 +1,6 @@
+[
+  "aaa" replace /a*/ with "X",
+  "ABCDEFG" splitBy /(?<=\G.{3})/,
+  "ab" match /a|ab/,
+  "abc" scan /x*/
+]

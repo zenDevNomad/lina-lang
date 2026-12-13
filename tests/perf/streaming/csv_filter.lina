@@ -1,0 +1,6 @@
+%lina 0.1
+output application/csv
+---
+payload
+  filter $.region == "eu"
+  map { id: $.id, score: $.score }

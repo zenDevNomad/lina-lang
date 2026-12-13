@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "update",
+    "object",
+    "index"
+  ],
+  "notes": "`[n]` updates the n-th member, as `o[n]` selects it; out of range it does nothing."
+}

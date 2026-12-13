@@ -1,0 +1,7 @@
+@TailRec
+var f = (n) -> if (n == 0)
+  0
+else
+  1 + f(n - 1)
+---
+f(3)

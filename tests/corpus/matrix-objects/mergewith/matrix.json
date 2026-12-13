@@ -1,0 +1,2491 @@
+{
+  "module": "lina::core::Objects",
+  "function": "mergeWith",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([null, 1, \"x\"], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[null, 1, \"x\"]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([[1], [2, 3]], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[[1], [2, 3]]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([3, 1, 2], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[3, 1, 2]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([{ a: 1 }, { a: 2, b: \"x\" }], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([\"b\", \"a\", \"c\"], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"abc\" as Binary, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|2024-02-29|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Date `|2024-02-29|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|2024-02-29T10:20:30Z|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take DateTime `|2024-02-29T10:20:30Z|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|2024-03-10T02:30:00.5-05:00|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(1.5, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `1.5` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|PT1H30M|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Period `|PT1H30M|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(false, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Boolean `false` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(upper, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Function `(text:String) -> …` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith((x) -> x, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Function `(x:Any) -> …` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith((x, y) -> x, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Function `(x:Any, y:Any) -> …` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(123456789012345678901234567890, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `123456789012345678901234567890` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(2, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `2` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"k\" as Key, { a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|2024-02-29T10:20:30|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|10:20:30|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take LocalTime `|10:20:30|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(-3, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `-3` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(-2.5, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `-2.5` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(-0, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `0` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, { a: 1, b: \"x\" })\n",
+      "out": "{\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({}, { a: 1, b: \"x\" })\n",
+      "out": "{\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: { b: [1, null] }, c: null }, { a: 1, b: \"x\" })\n",
+      "out": "{\n  c: null,\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|P1Y2M3D|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Period `|P1Y2M3D|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(to(1, 3), { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Range `[1, 2, 3]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(/a(b)?/, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Regex `/a(b)?/` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"abc\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"a😀b\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"a😀b\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"é\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"é\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"2024-02-29\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"2024-02-29\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"-1.5\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"-1.5\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"123\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"123\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"İı\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"İı\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"Straße\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"Straße\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"  a b  \", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"  a b  \"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"hello World\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"hello World\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|10:20:30+01:00|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Time `|10:20:30+01:00|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|-05:00|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take TimeZone `|-05:00|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(0.000001, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `0.000001` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(true, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Boolean `true` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(0, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `0` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, null)\n",
+      "out": "{\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, {})\n",
+      "out": "{\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, { a: { b: [1, null] }, c: null })\n",
+      "out": "{\n  b: \"x\",\n  a: {\n    b: [\n      1,\n      null\n    ]\n  },\n  c: null\n}"
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`mergeWith` cannot take `Null` and `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and null"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, { a: 1, b: \"x\" })\n",
+      "out": "{\n  a: 1,\n  b: \"x\"\n}"
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Number `2`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Key`"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, {})\n",
+      "out": "{}"
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, { a: { b: [1, null] }, c: null })\n",
+      "out": "{\n  a: {\n    b: [\n      1,\n      null\n    ]\n  },\n  c: null\n}"
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(null, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[]` and null"
+      }
+    },
+    {
+      "id": "o2-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([null, 1, \"x\"], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[null, 1, \"x\"]` and null"
+      }
+    },
+    {
+      "id": "o2-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([[1], [2, 3]], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[[1], [2, 3]]` and null"
+      }
+    },
+    {
+      "id": "o2-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([3, 1, 2], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[3, 1, 2]` and null"
+      }
+    },
+    {
+      "id": "o2-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([{ a: 1 }, { a: 2, b: \"x\" }], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and null"
+      }
+    },
+    {
+      "id": "o2-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith([\"b\", \"a\", \"c\"], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Array `[\"b\", \"a\", \"c\"]` and null"
+      }
+    },
+    {
+      "id": "o2-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"abc\" as Binary, null)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Binary`"
+      }
+    },
+    {
+      "id": "o2-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|2024-02-29|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Date `|2024-02-29|` and null"
+      }
+    },
+    {
+      "id": "o2-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|2024-02-29T10:20:30Z|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take DateTime `|2024-02-29T10:20:30Z|` and null"
+      }
+    },
+    {
+      "id": "o2-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|2024-03-10T02:30:00.5-05:00|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and null"
+      }
+    },
+    {
+      "id": "o2-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(1.5, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `1.5` and null"
+      }
+    },
+    {
+      "id": "o2-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|PT1H30M|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Period `|PT1H30M|` and null"
+      }
+    },
+    {
+      "id": "o2-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(false, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Boolean `false` and null"
+      }
+    },
+    {
+      "id": "o2-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(upper, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Function `(text:String) -> …` and null"
+      }
+    },
+    {
+      "id": "o2-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith((x) -> x, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Function `(x:Any) -> …` and null"
+      }
+    },
+    {
+      "id": "o2-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith((x, y) -> x, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Function `(x:Any, y:Any) -> …` and null"
+      }
+    },
+    {
+      "id": "o2-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(123456789012345678901234567890, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `123456789012345678901234567890` and null"
+      }
+    },
+    {
+      "id": "o2-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(2, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `2` and null"
+      }
+    },
+    {
+      "id": "o2-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"k\" as Key, null)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Object`, got `Key`"
+      }
+    },
+    {
+      "id": "o2-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|2024-02-29T10:20:30|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take LocalDateTime `|2024-02-29T10:20:30|` and null"
+      }
+    },
+    {
+      "id": "o2-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|10:20:30|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take LocalTime `|10:20:30|` and null"
+      }
+    },
+    {
+      "id": "o2-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(-3, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `-3` and null"
+      }
+    },
+    {
+      "id": "o2-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(-2.5, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `-2.5` and null"
+      }
+    },
+    {
+      "id": "o2-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(-0, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `0` and null"
+      }
+    },
+    {
+      "id": "o2-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({}, null)\n",
+      "out": "{}"
+    },
+    {
+      "id": "o2-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith({ a: { b: [1, null] }, c: null }, null)\n",
+      "out": "{\n  a: {\n    b: [\n      1,\n      null\n    ]\n  },\n  c: null\n}"
+    },
+    {
+      "id": "o2-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|P1Y2M3D|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Period `|P1Y2M3D|` and null"
+      }
+    },
+    {
+      "id": "o2-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(to(1, 3), null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Range `[1, 2, 3]` and null"
+      }
+    },
+    {
+      "id": "o2-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(/a(b)?/, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Regex `/a(b)?/` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"abc\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"abc\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"a😀b\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"a😀b\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"é\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"é\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"2024-02-29\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"2024-02-29\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"-1.5\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"-1.5\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"123\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"123\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"İı\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"İı\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"Straße\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"Straße\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"  a b  \", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"  a b  \"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(\"hello World\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take String `\"hello World\"` and null"
+      }
+    },
+    {
+      "id": "o2-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|10:20:30+01:00|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Time `|10:20:30+01:00|` and null"
+      }
+    },
+    {
+      "id": "o2-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(|-05:00|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take TimeZone `|-05:00|` and null"
+      }
+    },
+    {
+      "id": "o2-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(0.000001, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `0.000001` and null"
+      }
+    },
+    {
+      "id": "o2-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(true, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Boolean `true` and null"
+      }
+    },
+    {
+      "id": "o2-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\n---\nObjects.mergeWith(0, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Number `0` and null"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\nns ns0 http://example.com/ns0\n---\nObjects.mergeWith(ns0, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\nns ns0 http://example.com/ns0\n---\nObjects.mergeWith({ a: 1, b: \"x\" }, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Object `{a: 1, b: \"x\"}` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\nns ns0 http://example.com/ns0\n---\nObjects.mergeWith(null, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take null and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Objects from \"lina::core::Objects\"\nns ns0 http://example.com/ns0\n---\nObjects.mergeWith(ns0, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Object`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mergeWith` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and null"
+      }
+    }
+  ]
+}

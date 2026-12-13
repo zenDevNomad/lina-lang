@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import contracts from "./composed_schema_contracts.lina"
+input payload schema contracts.CustomerComposed
+---
+{
+  id: payload.id,
+  kind: payload.kind,
+  name: payload.name,
+  tags: payload.tags
+}

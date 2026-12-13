@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  count: sizeOf(payload.parts),
+  first: payload.parts[(0)].content,
+  second: payload.parts[(1)].content
+}

@@ -1,0 +1,4 @@
+<roster>
+  <employee id="E1" dept="ops"><name>Kai Nakamura</name></employee>
+  <employee id="E2" dept="hr"><name>Lena Vogt</name></employee>
+</roster>

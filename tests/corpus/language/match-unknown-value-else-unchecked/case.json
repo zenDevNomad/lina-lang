@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "checker",
+    "input"
+  ],
+  "notes": "On a value of no known type, only the bodies of `is` and literal cases are checked before the script runs."
+}

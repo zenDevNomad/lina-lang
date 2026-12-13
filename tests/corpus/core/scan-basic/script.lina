@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"SKU A12, SKU B7, SKU C330" scan /SKU ([A-Z])(\d+)/

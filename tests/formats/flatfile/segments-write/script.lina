@@ -1,0 +1,4 @@
+%lina 0.1
+output application/flatfile schemaPath="resources/segments.ffd"
+---
+[{ HDR: { batch: 1, source: "x" } }, { NTE: { text: "hi" } }, { TRL: { count: 0 } }]

@@ -1,0 +1,10 @@
+var k = "dyn"
+var other = [{ x: 1 }, { y: 2 }]
+---
+{
+  (a: 1) if true,
+  (b: 2) if false,
+  ((k): 3) if true,
+  (q: 4) if true,
+  (other)
+}

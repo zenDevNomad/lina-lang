@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Diff from "lina::util::Diff"
+---
+{
+  objs: Diff.diff({}, {}),
+  arrs: Diff.diff([], []),
+  objVsEmpty: Diff.diff({ a: 1 }, {}),
+  emptyVsArr: Diff.diff([], [0])
+}

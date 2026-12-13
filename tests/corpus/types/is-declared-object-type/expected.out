@@ -1,0 +1,7 @@
+{
+  "exact": true,
+  "withOptional": true,
+  "extra": true,
+  "missing": false,
+  "wrongType": false
+}

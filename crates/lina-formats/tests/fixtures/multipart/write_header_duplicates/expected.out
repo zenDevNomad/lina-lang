@@ -1,0 +1,9 @@
+--XB
+X-A: 1
+X-A: 2
+subject: s1
+Subject: s2
+Content-Disposition: form-data; name="n"
+
+x
+--XB--

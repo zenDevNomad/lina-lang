@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  hm: |19:05:30.25| as String { format: "HH:mm" },
+  ampm: |19:05:30.25| as String { format: "hh:mm:ss a" },
+  millis: |19:05:30.25| as String { format: "HH:mm:ss.SSS" }
+}

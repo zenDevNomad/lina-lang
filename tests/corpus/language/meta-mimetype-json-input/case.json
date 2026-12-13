@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "metadata",
+    "null"
+  ],
+  "notes": "inputs carry mediaType, not mimeType, so this selector yields null."
+}

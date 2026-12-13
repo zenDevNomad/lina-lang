@@ -1,0 +1,4 @@
+%lina 0.1
+ns p http://p
+---
+{a @("xmlns:p": "http://p"): {p#b: 1}}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  allFilled: Objects.everyEntry({ name: "Kofi", city: "Accra" }, (v, k) -> !isEmpty(v)),
+  notAll: Objects.everyEntry({ name: "Kofi", city: "" }, (v, k) -> !isEmpty(v)),
+  keyCheck: Objects.everyEntry({ a_1: 1, a_2: 2 }, (v, k) -> k as String startsWith "a_")
+}

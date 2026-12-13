@@ -1,0 +1,26 @@
+{
+  "same": {
+    "matches": true,
+    "diffs": []
+  },
+  "other": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "|2024-05-02|",
+        "actual": "|2024-05-01|",
+        "path": "(root)"
+      }
+    ]
+  },
+  "dateVsString": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "\"2024-05-01\"",
+        "actual": "|2024-05-01|",
+        "path": "(root)"
+      }
+    ]
+  }
+}

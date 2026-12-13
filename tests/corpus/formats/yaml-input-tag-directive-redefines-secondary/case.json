@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "yaml",
+    "tags"
+  ],
+  "notes": "Once %TAG redefines !!, !!int is a custom tag, so the value resolves as an untagged plain scalar."
+}

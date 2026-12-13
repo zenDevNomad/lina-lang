@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "group",
+    "unflatten",
+    "composite-key",
+    "groupBy",
+    "pluck",
+    "distinctBy",
+    "csv",
+    "nested-output"
+  ],
+  "notes": "flat order-line rows are rebuilt into orders keyed on company code plus order number."
+}

@@ -1,0 +1,7 @@
+%lina 0.1
+input payload: Array<{ id: Number, region: String }> format application/json
+output application/x-ndjson
+---
+payload
+  distinctBy ((item) -> item.region)
+  map ((item) -> { id: item.id, region: item.region })

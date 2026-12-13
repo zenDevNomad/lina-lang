@@ -1,0 +1,12 @@
+command: eval
+module: object_take_while_eval.lina
+payload:
+  file: object_take_while_eval.payload.json
+expect:
+  json: object_take_while_eval.expected.json
+tags:
+- objects
+- predicates
+covers:
+- objects
+- transforms

@@ -1,0 +1,10 @@
+command: eval
+module: object_divide_by_eval.lina
+payload:
+  file: object_divide_by_eval.payload.json
+expect:
+  json: object_divide_by_eval.expected.json
+tags:
+- objects
+covers:
+- objects

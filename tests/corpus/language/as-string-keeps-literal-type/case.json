@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "as",
+    "checker",
+    "format"
+  ],
+  "notes": "A value that already has the type keeps its own type, so a non-numeric text is rejected where a Number is expected."
+}

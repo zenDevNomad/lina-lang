@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "format",
+    "edge"
+  ],
+  "notes": "with a format, the whole text must fit the pattern; a plain space stands for the fr no-break space grouping separator."
+}

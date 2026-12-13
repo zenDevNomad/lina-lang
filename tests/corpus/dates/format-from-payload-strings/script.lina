@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.shipments
+  map ((s) -> {
+    ref: s.ref,
+    label: (s.pickedUp as DateTime >> "Europe/Berlin") as String { format: "dd.MM.yyyy HH:mm" },
+    day: (s.pickedUp as DateTime) as String { format: "EEE" }
+  })

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  allInStock: Arrays.every(payload.items, (i) -> i.stock > 0),
+  allPriced: Arrays.every(payload.items, (i) -> i.price != null)
+}

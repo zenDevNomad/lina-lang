@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Parcel = { id: String, weight: Number }
+var ship = (p: Parcel) -> p.id
+---
+ship({ id: "P1" })

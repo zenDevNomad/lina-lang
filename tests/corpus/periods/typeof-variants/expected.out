@@ -1,0 +1,6 @@
+{
+  dateBased: Period,
+  timeBased: Period,
+  fromString: Period,
+  fromFunction: Period
+}

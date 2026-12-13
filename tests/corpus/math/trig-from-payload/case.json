@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "sin",
+    "cos",
+    "toRadians",
+    "json"
+  ],
+  "notes": "equirectangular distance between two coordinates, rounded for stability."
+}

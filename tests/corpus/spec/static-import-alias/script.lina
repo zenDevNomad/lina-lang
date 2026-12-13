@@ -1,0 +1,3 @@
+import lina::core::Strings as S
+---
+S::capitalize("x")

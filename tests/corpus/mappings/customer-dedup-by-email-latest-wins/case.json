@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "customer",
+    "dedup",
+    "distinctBy",
+    "groupBy",
+    "orderBy",
+    "lower",
+    "trim",
+    "maxBy",
+    "pluck"
+  ]
+}

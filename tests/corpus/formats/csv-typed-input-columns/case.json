@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "csv",
+    "input",
+    "contract"
+  ],
+  "notes": "a declared input type reads CSV text as Numbers, Booleans and Dates; an empty field of a nullable column is null."
+}

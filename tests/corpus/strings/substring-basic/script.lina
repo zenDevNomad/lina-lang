@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  middle: Strings.substring("FLIGHT-LH4521-FRA", 7, 13),
+  fromStart: Strings.substring("FLIGHT-LH4521-FRA", 0, 6),
+  toEnd: Strings.substring("FLIGHT-LH4521-FRA", 14, 17),
+  emptyRange: Strings.substring("FLIGHT", 3, 3)
+}

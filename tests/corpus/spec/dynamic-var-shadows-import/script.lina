@@ -1,0 +1,5 @@
+import capitalize from lina::core::Strings
+var capitalize = (s) -> "mine:" ++ s
+var upper = (s) -> "mine too"
+---
+[capitalize("a"), upper("a")]

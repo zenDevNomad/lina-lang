@@ -1,0 +1,4 @@
+{
+  "queryParams": {"status": "ACTIVE", "country": "at", "fields": "id, name,createdAt,rating", "sort": "-createdAt"},
+  "requestPath": "/api/customers"
+}

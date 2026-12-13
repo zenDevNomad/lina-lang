@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "a `var` whose value calls a function declared after that `var` fails with `LR004` (\"a function of the `do` block is used before its declaration\")."
+}

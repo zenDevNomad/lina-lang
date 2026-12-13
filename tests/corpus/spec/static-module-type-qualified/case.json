@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.aliases",
+  "claim": "Types of a module are exported with it and can be named qualified (`Module::Type`) or imported."
+}

@@ -1,0 +1,3 @@
+de.ralsr.lina.spring.boot.LinaAutoConfiguration
+de.ralsr.lina.spring.boot.LinaMetricsAutoConfiguration
+de.ralsr.lina.spring.boot.LinaHealthAutoConfiguration

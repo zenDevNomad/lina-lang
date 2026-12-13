@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+{
+  plain: Mime.toString({
+    type: "text",
+    subtype: "plain",
+    parameters: {}
+  }),
+  params: Mime.toString({
+    type: "application",
+    subtype: "xml",
+    parameters: { charset: "UTF-8", q: "0.9" }
+  })
+}

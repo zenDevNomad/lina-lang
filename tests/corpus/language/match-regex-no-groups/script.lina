@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match ("ABC") {
+  m matches /[A-Z]+/ -> m,
+  _ -> "none"
+}

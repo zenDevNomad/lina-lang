@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.gating.lina",
+  "claim": "Checking first (`if (payload.a != null) payload.a + 1 else 0`) or a `match` with a `null` arm is accepted."
+}

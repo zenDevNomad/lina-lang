@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "update",
+    "array"
+  ],
+  "notes": "a field step applied to an array does not map over its elements."
+}

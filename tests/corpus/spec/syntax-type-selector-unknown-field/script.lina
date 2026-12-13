@@ -1,0 +1,4 @@
+type User = { id: Number }
+type Zip = User.zip
+---
+1

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "nodeExists",
+    "xml",
+    "attribute"
+  ],
+  "notes": "Every attribute is tested, but only the first gets an Attribute path element; the others get Object ones."
+}

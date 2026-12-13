@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "null",
+    "edge"
+  ],
+  "notes": "Selecting a field the value does not have yields null instead of failing."
+}

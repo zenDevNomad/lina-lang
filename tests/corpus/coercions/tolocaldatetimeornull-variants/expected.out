@@ -1,0 +1,5 @@
+{
+  iso: |2024-05-01T07:45:00|,
+  custom: |2024-01-01T10:00:00| as LocalDateTime {format: "yyyy-MM-dd HH:mm"},
+  bad: null
+}

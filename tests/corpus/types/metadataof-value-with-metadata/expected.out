@@ -1,0 +1,8 @@
+{
+  kind: String,
+  meta: {
+    source: "crm",
+    version: 3
+  },
+  valueMeta: "crm"
+}

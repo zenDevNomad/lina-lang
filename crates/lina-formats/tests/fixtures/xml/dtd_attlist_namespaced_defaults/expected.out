@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE a [<!ATTLIST a xmlns:p CDATA "urn:p" p:x CDATA "d">]>
+<a xmlns:p="urn:p" p:x="d">
+  <p:b/>
+</a>

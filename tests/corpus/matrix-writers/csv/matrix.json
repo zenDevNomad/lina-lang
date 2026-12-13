@@ -1,0 +1,351 @@
+{
+  "format": "application/csv",
+  "cases": [
+    {
+      "id": "default-rows",
+      "script": "%lina 0.1\noutput application/csv\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "default-empty",
+      "script": "%lina 0.1\noutput application/csv\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "default-unicode",
+      "script": "%lina 0.1\noutput application/csv\n---\n[{ name: \"Straße 😀\", n: -0 }]\n",
+      "out": "name,n\nStraße 😀,0\n"
+    },
+    {
+      "id": "separator-empty-rows",
+      "script": "%lina 0.1\noutput application/csv separator=\",\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "separator-empty-empty",
+      "script": "%lina 0.1\noutput application/csv separator=\",\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "separator-empty-rows_",
+      "script": "%lina 0.1\noutput application/csv separator=\";\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a;b\n1;x,y\n;\"q\"\"r\"\n1.5;\n"
+    },
+    {
+      "id": "separator-empty-empty_",
+      "script": "%lina 0.1\noutput application/csv separator=\";\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "separator-t-rows",
+      "script": "%lina 0.1\noutput application/csv separator=\"\\t\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a\tb\n1\tx,y\n\t\"q\"\"r\"\n1.5\t\n"
+    },
+    {
+      "id": "separator-t-empty",
+      "script": "%lina 0.1\noutput application/csv separator=\"\\t\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "separator-empty-rows__",
+      "script": "%lina 0.1\noutput application/csv separator=\"||\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `separator` must be a single character"
+      }
+    },
+    {
+      "id": "separator-empty-empty__",
+      "script": "%lina 0.1\noutput application/csv separator=\"||\"\n---\n[]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `separator` must be a single character"
+      }
+    },
+    {
+      "id": "separator-empty-rows___",
+      "script": "%lina 0.1\noutput application/csv separator=\"\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the empty string is not a valid value for the property `separator`: expected a character"
+      }
+    },
+    {
+      "id": "separator-empty-empty___",
+      "script": "%lina 0.1\noutput application/csv separator=\"\"\n---\n[]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the empty string is not a valid value for the property `separator`: expected a character"
+      }
+    },
+    {
+      "id": "encoding-utf-8-rows",
+      "script": "%lina 0.1\noutput application/csv encoding=\"UTF-8\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "encoding-utf-8-empty",
+      "script": "%lina 0.1\noutput application/csv encoding=\"UTF-8\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "encoding-utf-16-rows",
+      "script": "%lina 0.1\noutput application/csv encoding=\"UTF-16\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out_b64": "/v8AYQAsAGIACgAxACwAIgB4ACwAeQAiAAoALAAiAHEAIgAiAHIAIgAKADEALgA1ACwACg=="
+    },
+    {
+      "id": "encoding-utf-16-empty",
+      "script": "%lina 0.1\noutput application/csv encoding=\"UTF-16\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "encoding-iso-8859-1-rows",
+      "script": "%lina 0.1\noutput application/csv encoding=\"ISO-8859-1\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "encoding-iso-8859-1-empty",
+      "script": "%lina 0.1\noutput application/csv encoding=\"ISO-8859-1\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "encoding-bogus-rows",
+      "script": "%lina 0.1\noutput application/csv encoding=\"bogus\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "encoding-bogus-empty",
+      "script": "%lina 0.1\noutput application/csv encoding=\"bogus\"\n---\n[]\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "quote-empty-rows",
+      "script": "%lina 0.1\noutput application/csv quote=\"'\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,'x,y'\n,q\"r\n1.5,\n"
+    },
+    {
+      "id": "quote-empty-empty",
+      "script": "%lina 0.1\noutput application/csv quote=\"'\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "quote-empty-rows_",
+      "script": "%lina 0.1\noutput application/csv quote=\"\\\\\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\\x,y\\\n,q\"r\n1.5,\n"
+    },
+    {
+      "id": "quote-empty-empty_",
+      "script": "%lina 0.1\noutput application/csv quote=\"\\\\\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "quote-empty-rows__",
+      "script": "%lina 0.1\noutput application/csv quote=\"\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot write `x,y` as a CSV field: it holds the separator or a line break, and the writer has neither a `quote` nor an `escape` character"
+      }
+    },
+    {
+      "id": "quote-empty-empty__",
+      "script": "%lina 0.1\noutput application/csv quote=\"\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "escape-empty-rows",
+      "script": "%lina 0.1\noutput application/csv escape=\"'\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,x',y\n,q'\"r\n1.5,\n"
+    },
+    {
+      "id": "escape-empty-empty",
+      "script": "%lina 0.1\noutput application/csv escape=\"'\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "escape-empty-rows_",
+      "script": "%lina 0.1\noutput application/csv escape=\"\\\\\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,x\\,y\n,q\\\"r\n1.5,\n"
+    },
+    {
+      "id": "escape-empty-empty_",
+      "script": "%lina 0.1\noutput application/csv escape=\"\\\\\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "escape-empty-rows__",
+      "script": "%lina 0.1\noutput application/csv escape=\"\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "escape-empty-empty__",
+      "script": "%lina 0.1\noutput application/csv escape=\"\"\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "lineSeparator-empty-rows",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\",\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "lineSeparator-empty-empty",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\",\"\n---\n[]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "lineSeparator-empty-rows_",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\";\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "lineSeparator-empty-empty_",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\";\"\n---\n[]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "lineSeparator-t-rows",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\"\\t\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "lineSeparator-t-empty",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\"\\t\"\n---\n[]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "lineSeparator-empty-rows__",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\"||\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "lineSeparator-empty-empty__",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\"||\"\n---\n[]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "lineSeparator-empty-rows___",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\"\"\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "lineSeparator-empty-empty___",
+      "script": "%lina 0.1\noutput application/csv lineSeparator=\"\"\n---\n[]\n",
+      "err": {
+        "code": "LR007",
+        "message": "the property `lineSeparator` must be LF, CRLF or CR"
+      }
+    },
+    {
+      "id": "header-true-rows",
+      "script": "%lina 0.1\noutput application/csv header=true\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "header-true-empty",
+      "script": "%lina 0.1\noutput application/csv header=true\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "header-false-rows",
+      "script": "%lina 0.1\noutput application/csv header=false\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "header-false-empty",
+      "script": "%lina 0.1\noutput application/csv header=false\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "quoteHeader-true-rows",
+      "script": "%lina 0.1\noutput application/csv quoteHeader=true\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "\"a\",\"b\"\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "quoteHeader-true-empty",
+      "script": "%lina 0.1\noutput application/csv quoteHeader=true\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "quoteHeader-false-rows",
+      "script": "%lina 0.1\noutput application/csv quoteHeader=false\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "quoteHeader-false-empty",
+      "script": "%lina 0.1\noutput application/csv quoteHeader=false\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "quoteValues-true-rows",
+      "script": "%lina 0.1\noutput application/csv quoteValues=true\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n\"1\",\"x,y\"\n\"\",\"q\"\"r\"\n\"1.5\",\"\"\n"
+    },
+    {
+      "id": "quoteValues-true-empty",
+      "script": "%lina 0.1\noutput application/csv quoteValues=true\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "quoteValues-false-rows",
+      "script": "%lina 0.1\noutput application/csv quoteValues=false\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "quoteValues-false-empty",
+      "script": "%lina 0.1\noutput application/csv quoteValues=false\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "deferred-true-rows",
+      "script": "%lina 0.1\noutput application/csv deferred=true\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "deferred-true-empty",
+      "script": "%lina 0.1\noutput application/csv deferred=true\n---\n[]\n",
+      "out": ""
+    },
+    {
+      "id": "deferred-false-rows",
+      "script": "%lina 0.1\noutput application/csv deferred=false\n---\n[{ a: 1, b: \"x,y\" }, { a: null, b: \"q\\\"r\" }, { a: 1.50, b: \"\" }]\n",
+      "out": "a,b\n1,\"x,y\"\n,\"q\"\"r\"\n1.5,\n"
+    },
+    {
+      "id": "deferred-false-empty",
+      "script": "%lina 0.1\noutput application/csv deferred=false\n---\n[]\n",
+      "out": ""
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "isLeapYear",
+    "null",
+    "error"
+  ],
+  "notes": "isLeapYear has no Null overload."
+}

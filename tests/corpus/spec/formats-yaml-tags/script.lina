@@ -1,0 +1,1 @@
+read("['it''s', !!str 12, !!int '7', !!float '1.5', !!bool 'true', !!null '', !!timestamp 2020-01-01, !custom 5, ! 12]", "yaml")

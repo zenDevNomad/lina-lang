@@ -1,0 +1,1 @@
+{"carrier": "dhl", "legs": [{"from": "fra", "to": "jfk", "km": 6200}, {"from": "jfk", "to": "ord", "km": 1190}], "insured": true}

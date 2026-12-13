@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import { charCodeAt, fromCharCode } from "lina::core::Strings"
+var text = "Kraków"
+---
+{
+  codes: to(0, sizeOf(text) - 1)
+    map d: ((to(0, 2)
+    map fromCharCode(charCodeAt("HAL", $) + 1))) joinBy ""
+}

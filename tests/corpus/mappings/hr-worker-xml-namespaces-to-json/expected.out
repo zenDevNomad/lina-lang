@@ -1,0 +1,34 @@
+[
+  {
+    "workerId": "21044",
+    "legalName": "Noah Haslinger",
+    "emails": [
+      {
+        "address": "noah.haslinger@peoplecore.example",
+        "primary": true
+      },
+      {
+        "address": "n.haslinger@mail.example",
+        "primary": false
+      }
+    ],
+    "hireDate": "2024-04-15",
+    "probation": false,
+    "supervisoryOrg": "Platform Engineering",
+    "referenceIds": {
+      "WID": "9f2c11d0aa",
+      "Employee_ID": "21044"
+    }
+  },
+  {
+    "workerId": "21107",
+    "legalName": "Elif Demir",
+    "emails": null,
+    "hireDate": "2026-09-01",
+    "probation": true,
+    "supervisoryOrg": "UNASSIGNED",
+    "referenceIds": {
+      "Employee_ID": "21107"
+    }
+  }
+]

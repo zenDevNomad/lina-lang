@@ -1,0 +1,9 @@
+command: eval
+module: strict_parsing_with_formats_eval.lina
+expect:
+  json: strict_parsing_with_formats_eval.expected.json
+tags:
+- coercions
+- temporal
+covers:
+- coercions

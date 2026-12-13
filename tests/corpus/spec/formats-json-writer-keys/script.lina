@@ -1,0 +1,8 @@
+output application/json indent=false
+ns n urn:n
+---
+{
+  n#a @(id: 1): "x",
+  b: 1,
+  b: 2
+}

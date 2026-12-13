@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "avro",
+    "numbers"
+  ],
+  "notes": "The shortest text of the largest float is within its range, numbers round to a float once, and a float reads back as its shortest text."
+}

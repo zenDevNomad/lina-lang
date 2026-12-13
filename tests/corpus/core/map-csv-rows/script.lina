@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload
+  map { name: upper($.name), total: $.qty as Number * $.price as Number }

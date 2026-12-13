@@ -1,0 +1,9 @@
+{
+  "number": "RE-2026-004812",
+  "lines": [
+    {"pos": 1, "text": "Espresso beans 1kg", "qty": 6, "unitNet": 21.9, "vatRate": 10},
+    {"pos": 2, "text": "Grinder service", "qty": 1, "unitNet": 145, "vatRate": 20},
+    {"pos": 3, "text": "Milk jug", "qty": 3, "unitNet": 12.49, "vatRate": 20, "discountPct": 15},
+    {"pos": 4, "text": "Sugar sticks", "qty": 2, "unitNet": 4.35, "vatRate": 10}
+  ]
+}

@@ -1,0 +1,17 @@
+%lina 0.1
+var stops = [
+  "HAM",
+  "BRE",
+  "HAN",
+  "KAS",
+  "FFM",
+  "MAN"
+]
+---
+{
+  middle: stops[1 to 3],
+  tail: stops[2 to -1],
+  last2: stops[-2 to -1],
+  reversed: stops[3 to 0],
+  whole: stops[0 to -1]
+}

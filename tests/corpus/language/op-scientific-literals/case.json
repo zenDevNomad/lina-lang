@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "operator",
+    "edge",
+    "decimal"
+  ],
+  "notes": "Exponent literals keep an exponent form in JSON output (1e3 prints as 1E+3)."
+}

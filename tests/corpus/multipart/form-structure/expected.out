@@ -1,0 +1,22 @@
+{
+  parts: {
+    account: {
+      headers: {
+        "Content-Disposition": {
+          name: "account"
+        }
+      },
+      content: "DE-4471"
+    },
+    statement: {
+      headers: {
+        "Content-Type": "text/plain",
+        "Content-Disposition": {
+          name: "statement",
+          filename: "stmt.txt"
+        }
+      },
+      content: "opening 120.00"
+    }
+  }
+}

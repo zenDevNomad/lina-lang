@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "pow",
+    "overflow",
+    "edge"
+  ],
+  "notes": "each result has fewer than 100,000 digits, so none is an overflow."
+}

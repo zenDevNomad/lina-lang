@@ -1,0 +1,9 @@
+{
+  t: Number,
+  list: [
+    String,
+    Object,
+    Array
+  ],
+  same: true
+}

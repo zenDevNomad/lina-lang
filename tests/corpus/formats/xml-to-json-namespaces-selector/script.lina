@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+ns soap http://schemas.xmlsoap.org/soap/envelope/
+ns bk http://example.org/banking/v2
+---
+{ ref: payload.soap#Envelope.soap#Body.bk#TransferRequest.bk#reference, amount: payload.soap#Envelope.soap#Body.bk#TransferRequest.bk#amount }

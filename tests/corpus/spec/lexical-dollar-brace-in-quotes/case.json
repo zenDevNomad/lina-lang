@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.string",
+  "claim": "In a double- or single-quoted string, `${` is not a template: it is `$` followed by the text `{`."
+}

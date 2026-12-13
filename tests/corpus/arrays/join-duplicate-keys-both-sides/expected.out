@@ -1,0 +1,42 @@
+[
+  {
+    "l": {
+      "acct": "A",
+      "tx": 1
+    },
+    "r": {
+      "acct": "A",
+      "branch": "north"
+    }
+  },
+  {
+    "l": {
+      "acct": "A",
+      "tx": 1
+    },
+    "r": {
+      "acct": "A",
+      "branch": "south"
+    }
+  },
+  {
+    "l": {
+      "acct": "A",
+      "tx": 2
+    },
+    "r": {
+      "acct": "A",
+      "branch": "north"
+    }
+  },
+  {
+    "l": {
+      "acct": "A",
+      "tx": 2
+    },
+    "r": {
+      "acct": "A",
+      "branch": "south"
+    }
+  }
+]

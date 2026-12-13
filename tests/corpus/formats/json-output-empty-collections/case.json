@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "json",
+    "empty"
+  ],
+  "notes": "Empty arrays and objects are printed as [] and {}."
+}

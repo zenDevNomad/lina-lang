@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.orders.*order
+  map ((o) -> {
+    id: o.id,
+    lines: o.lines.*line
+      map ((l) -> { sku: l.@sku, qty: l as Number })
+  })

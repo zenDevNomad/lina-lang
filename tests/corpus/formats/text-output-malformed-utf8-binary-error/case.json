@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "text",
+    "binary",
+    "error"
+  ],
+  "notes": "A Binary written as text must be UTF-8; its bytes are not replaced with U+FFFD."
+}

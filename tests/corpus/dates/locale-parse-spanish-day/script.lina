@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+"lunes, 20 mayo 2024" as Date { format: "EEEE, d MMMM yyyy", locale: "es" }

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+payload
+  filterObject ((v, k) -> k as String startsWith "x_")
+  mapObject ((v, k) -> { ((k as String)[2 to -1]): v })

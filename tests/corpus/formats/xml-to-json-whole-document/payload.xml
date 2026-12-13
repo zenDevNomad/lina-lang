@@ -1,0 +1,8 @@
+<invoice>
+  <number>INV-2207</number>
+  <customer>
+    <name>Halvorsen AS</name>
+    <country>NO</country>
+  </customer>
+  <total>1450.00</total>
+</invoice>

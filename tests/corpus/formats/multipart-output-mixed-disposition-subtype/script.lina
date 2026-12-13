@@ -1,0 +1,4 @@
+%lina 0.1
+output multipart/mixed boundary="b1"
+---
+{ parts: { a: { headers: { "Content-Disposition": { filename: "r.txt", subtype: "attachment" } }, content: "x" } } }

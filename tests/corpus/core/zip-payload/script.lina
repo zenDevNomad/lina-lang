@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload.codes zip payload.names
+  map { code: $[(0)], name: $[(1)] }

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.paths",
+  "claim": "A module path `a::b::C` names the file `a/b/C.lina` under a module root."
+}

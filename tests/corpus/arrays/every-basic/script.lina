@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  allPositive: Arrays.every([3, 8, 1], (n) -> n > 0),
+  notAll: Arrays.every([3, -8, 1], (n) -> n > 0),
+  infix: Arrays.every(["EUR", "USD"], (it) -> sizeOf(it) == 3)
+}

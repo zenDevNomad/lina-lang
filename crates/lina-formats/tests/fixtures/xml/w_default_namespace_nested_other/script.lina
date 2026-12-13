@@ -1,0 +1,4 @@
+input payload application/xml nullValueOn="empty"
+output application/xml defaultNamespace="urn:1"
+---
+payload

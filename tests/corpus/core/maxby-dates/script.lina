@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[|2024-05-01|, |2025-01-09|, |2023-11-30|] maxBy $

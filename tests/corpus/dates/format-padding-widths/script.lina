@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ d: |2024-01-02T03:04:05Z| as String { format: "d M H m s" }, dd: |2024-01-02T03:04:05Z| as String { format: "dd MM HH mm ss" } }

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "check",
+    "lambda",
+    "arity"
+  ],
+  "notes": "A lambda with an untyped parameter that is never called is not checked."
+}

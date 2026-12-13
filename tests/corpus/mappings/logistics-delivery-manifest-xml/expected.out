@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<m:Manifest xmlns:m="http://schemas.donaulog.example/manifest/2" route="R-LNZ-07" date="2026-10-20" vehicle="L-4471 DX">
+  <m:Driver>Ivana Horvat</m:Driver>
+  <m:Stops>
+    <m:Stop seq="1" parcels="2">
+      <m:Address>Landstrasse 21, 4020 Linz</m:Address>
+      <m:Consignments>
+        <m:Consignment id="C-9001" cod="89.9">
+          <m:Recipient>Buchhandlung Ecker</m:Recipient>
+          <m:WeightKg>11</m:WeightKg>
+        </m:Consignment>
+        <m:Consignment id="C-9003">
+          <m:Recipient>Optik Mayr</m:Recipient>
+          <m:WeightKg>2.4</m:WeightKg>
+        </m:Consignment>
+      </m:Consignments>
+    </m:Stop>
+    <m:Stop seq="2" parcels="1">
+      <m:Address>Hafenstrasse 3, 4020 Linz</m:Address>
+      <m:Consignments>
+        <m:Consignment id="C-9007">
+          <m:Recipient>Kaffeerösterei Huber</m:Recipient>
+          <m:WeightKg>25.75</m:WeightKg>
+        </m:Consignment>
+      </m:Consignments>
+    </m:Stop>
+  </m:Stops>
+  <m:Totals stops="2" kg="39.15"/>
+</m:Manifest>

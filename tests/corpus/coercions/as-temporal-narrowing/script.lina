@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+---
+{
+  date: |2024-01-01T10:00:00Z| as Date,
+  local: |2024-01-01T10:00:00Z| as LocalDateTime,
+  time: |2024-01-01T10:00:00+03:00| as Time,
+  localTime: |2024-01-01T10:00:00+03:00| as LocalTime,
+  ldtDate: |2024-01-01T10:00:00| as Date,
+  zone: |2024-01-01T10:00:00+03:00| as TimeZone
+}

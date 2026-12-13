@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.keywords",
+  "claim": "`and`, `or`, `not`, `case`, `fun`, `unless`, `using` and `update` are not keywords."
+}

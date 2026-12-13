@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.types",
+  "claim": "Selectors read fields: `.year`, `.month`, `.day`, `.hour`, `.minutes`, `.seconds`, `.nanoseconds`, `.timezone`, `.dayOfWeek` (Monday is 1), `.dayOfYear`, `.quarter`; a field the value lacks gives `null` (`|2024-03-05|.hour`)."
+}

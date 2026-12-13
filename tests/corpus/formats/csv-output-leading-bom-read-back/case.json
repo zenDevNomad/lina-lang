@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "formats",
+    "csv",
+    "writer",
+    "reader",
+    "roundtrip",
+    "bom"
+  ],
+  "notes": "With the leading U+FEFF quoted, the CSV output reads back as written, with and without a header."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.regex",
+  "claim": "Where an operand can start, a `/` starts a regex literal; after an operand it is the division operator, so `4 / 2` divides and `xs splitBy /,/` passes a regex."
+}

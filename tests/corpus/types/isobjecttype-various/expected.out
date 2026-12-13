@@ -1,0 +1,7 @@
+{
+  "value": true,
+  "alias": true,
+  "builtin": true,
+  "intersection": false,
+  "array": false
+}

@@ -1,0 +1,9 @@
+{
+  "orderNo": "B2B-2026-1187",
+  "lines": [
+    {"sku": "VLV-BALL-22", "qty": 12},
+    {"sku": "PIPE-CU-22-3M", "qty": 5},
+    {"sku": "SEAL-KIT-X", "qty": 1},
+    {"sku": "FIT-ELB-22", "qty": 30}
+  ]
+}

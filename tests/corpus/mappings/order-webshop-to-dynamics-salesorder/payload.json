@@ -1,0 +1,13 @@
+{
+  "id": "SO-88213",
+  "currency": "GBP",
+  "buyer": {"accountId": "6f1c2a90-3b1d-4e21-9a5e-0c4b7d1e2f33"},
+  "shipTo": {"countryCode": "IE", "city": "Galway"},
+  "requestedDelivery": "2026-04-02",
+  "note": "",
+  "items": [
+    {"sku": "BIKE-HELM-M", "quantity": 2, "price": 39.99, "discountPct": 10},
+    {"sku": "BIKE-LIGHT-USB", "quantity": 4, "price": 14.49},
+    {"sku": "BIKE-LOCK-U", "quantity": 1, "price": 27.333, "discountPct": 5}
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {"id": "AP-501", "supplier": "Kowalski Logistics", "currency": "PLN", "amount": 4300},
+  {"id": "AP-502", "supplier": "Haddad Textiles", "currency": "USD", "amount": 1275.4},
+  {"id": "AP-503", "supplier": "Kowalski Logistics", "currency": "PLN", "amount": 812.55},
+  {"id": "AP-504", "supplier": "Riverbend Print", "currency": "EUR", "amount": 300},
+  {"id": "AP-505", "supplier": "Haddad Textiles", "currency": "JPY", "amount": 98000},
+  {"id": "AP-506", "supplier": "Nordvik Media", "currency": "SEK", "amount": 2500}
+]

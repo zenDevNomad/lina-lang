@@ -1,0 +1,21 @@
+{
+  r: do {
+    ns ns0 urn:1
+    ns ns1 urn:2
+    ns p urn:4
+    ns p0 urn:5
+    ns p1 urn:6
+    ns p00 urn:7
+    ns ns00 urn:8
+    ---
+    {
+      ns0#a: null,
+      ns1#b: null,
+      p#d: null,
+      p0#e: null,
+      p1#f: null,
+      p00#g: null,
+      ns00#h: null
+    }
+  }
+}

@@ -1,0 +1,6 @@
+input payload: { label: String, items: Array<String> }
+---
+{
+  reversedLabel: reverse(payload.label),
+  reversedItems: payload.items[-1 to 0]
+}

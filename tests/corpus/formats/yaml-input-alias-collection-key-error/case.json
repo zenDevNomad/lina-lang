@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "yaml",
+    "alias",
+    "error"
+  ],
+  "notes": "An alias that names a collection cannot be a mapping key, since a key must be text."
+}

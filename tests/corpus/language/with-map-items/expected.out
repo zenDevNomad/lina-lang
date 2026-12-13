@@ -1,0 +1,17 @@
+{
+  "boxes": [
+    {
+      "id": 1,
+      "sealed": true
+    },
+    {
+      "id": 2,
+      "sealed": true
+    }
+  ],
+  "crate": {
+    "label": {
+      "text": "C7"
+    }
+  }
+}

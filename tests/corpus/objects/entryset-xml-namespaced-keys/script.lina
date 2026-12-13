@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.entrySet(payload.envelope)
+  map {
+    key: $.key as String,
+    nsUri: $.key.#,
+    attrs: $.attributes,
+    value: $.value
+  }

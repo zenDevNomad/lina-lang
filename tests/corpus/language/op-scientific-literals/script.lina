@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  e: 1e3,
+  eNeg: 2.5e-3,
+  sum: 1e2 + 1,
+  big: 1E20 * 10
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "operator",
+    "precedence",
+    "default"
+  ],
+  "notes": "default binds looser than ++ and also absorbs the failed String ++ Null call on the left."
+}

@@ -1,0 +1,21 @@
+{
+  "ticket": {
+    "disposition": {
+      "name": "ticket",
+      "subtype": "form-data"
+    },
+    "contentType": null,
+    "content": "SU5DLTU1MTAy"
+  },
+  "details": {
+    "disposition": {
+      "name": "details",
+      "subtype": "form-data"
+    },
+    "contentType": "application/json",
+    "content": {
+      "severity": 2,
+      "site": "Graz"
+    }
+  }
+}

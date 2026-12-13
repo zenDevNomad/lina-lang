@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.implicit",
+  "claim": "none for `onNull`, `orElse` and `orElseTry`, whose function is the fallback, called without arguments (`xs map ($.nickname onNull $.name)`: the `$` of the fallback is that of the outer lambda)"
+}

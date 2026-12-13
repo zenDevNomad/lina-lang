@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  toString: |P1Y2M3D| as String,
+  fromString: ("PT45M" as Period) as String,
+  normalizedDuration: ("PT90M" as Period) as String,
+  dayTime: ("P2DT3H" as Period) as String
+}

@@ -1,0 +1,11 @@
+command: eval
+module: "../eval/distinct_by_transform.lina"
+payload:
+  file: "../eval/distinct_by_transform.payload.json"
+expect:
+  json: "../eval/distinct_by_transform.expected.json"
+tags:
+- shaping
+- transforms
+covers:
+- transforms

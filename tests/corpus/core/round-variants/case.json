@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "round"
+  ],
+  "notes": "halves round away from zero (half-up), not to even."
+}

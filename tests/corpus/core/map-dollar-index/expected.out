@@ -1,0 +1,14 @@
+[
+  {
+    "pos": 0,
+    "depot": "north"
+  },
+  {
+    "pos": 1,
+    "depot": "south"
+  },
+  {
+    "pos": 2,
+    "depot": "east"
+  }
+]

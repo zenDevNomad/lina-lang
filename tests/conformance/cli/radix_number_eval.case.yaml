@@ -1,0 +1,10 @@
+command: eval
+module: radix_number_eval.lina
+payload:
+  file: radix_number_eval.payload.json
+expect:
+  json: radix_number_eval.expected.json
+tags:
+- numeric
+covers:
+- numeric

@@ -1,0 +1,2 @@
+LR001
+expected "Debug" | "Info" | "Warn" | "Error", got String `"NOPE"`

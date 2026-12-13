@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ dt: isLeapYear(|2028-03-01T10:00:00Z|), ldt: isLeapYear(|2027-03-01T10:00:00|) }

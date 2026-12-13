@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  trailing: "12abc" as Number { format: "#" } ?? "no match",
+  twoPoints: "1.5.5" as Number { format: "#.#" } ?? "no match",
+  frSpace: "1 234,5" as Number { format: "#,##0.0", locale: "fr" }
+}

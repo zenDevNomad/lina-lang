@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match (42) {
+  [first, ...rest] -> avg(),
+  _ -> "scalar"
+}

@@ -1,0 +1,12 @@
+output application/xml indent=false, writeDeclaration=false
+---
+{
+  r: {
+    a @(k: "v"): [1, 2],
+    e: [],
+    n: null,
+    s: "",
+    d: |2020-01-02|,
+    big: 1e30
+  }
+}

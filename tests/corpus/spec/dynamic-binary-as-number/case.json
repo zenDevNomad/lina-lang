@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "Binary | Number | the byte of a one-byte Binary, 0 to 255 (`b[0] as Number`); a longer or empty Binary fails"
+}

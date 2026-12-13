@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "errors.kinds",
+  "claim": "`default` replaces a failed coercion or a failure on a `null` value, but not, for example, a division by zero (`(1/0) default 5` fails with `LR003`)."
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  years: |P1Y2M3D|.years,
+  months: |P1Y2M3D|.months,
+  days: |P1Y2M3D|.days,
+  bigMonths: |P30M|.months
+}

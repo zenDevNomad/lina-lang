@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.static",
+  "claim": "Literal widening: the result of an operator keeps a literal type only when both operands are literals (`1 + 2` is `3`); otherwise a literal result is widened to its value's type (`n + 1`, with `n: Number`, is `Number`)."
+}

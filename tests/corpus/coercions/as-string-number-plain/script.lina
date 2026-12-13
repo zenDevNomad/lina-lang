@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+{
+  int: 1 as String,
+  trailingZero: 1.0 as String,
+  decimals: 1.50 as String,
+  exp: 1e3 as String,
+  huge: 100000000000000000000 as String,
+  tiny: 0.0000001 as String,
+  negZero: (-0) as String,
+  negDecimal: (-0.0) as String
+}

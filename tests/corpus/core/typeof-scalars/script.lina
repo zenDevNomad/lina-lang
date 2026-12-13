@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+---
+{
+  s: typeOf("x"),
+  n: typeOf(1),
+  d: typeOf(1.5),
+  b: typeOf(false),
+  nul: typeOf(null),
+  arr: typeOf([]),
+  obj: typeOf({})
+}

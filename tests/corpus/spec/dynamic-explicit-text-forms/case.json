@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "Three forms write a value as text explicitly: `x as String` (with the format options of [4.7.3](#dyn.coercion.explicit)), `toString(x)`, and interpolation, `\"$(x)\"` or `` `${x}` ``: a template is a request to format its parts, so it formats any scalar"
+}

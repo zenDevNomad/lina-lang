@@ -1,0 +1,8 @@
+int: 42
+neg: -7
+float: 3.5
+bool: false
+tilde: ~
+quotedNum: "42"
+date: 2024-06-30
+str: plain text

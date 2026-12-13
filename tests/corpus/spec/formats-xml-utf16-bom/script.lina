@@ -1,0 +1,1 @@
+read(lina::core::Binaries::fromHex("FFFE3C00610020003E003100" ++ "3C002F0061003E00"), "xml")

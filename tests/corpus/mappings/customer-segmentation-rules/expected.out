@@ -1,0 +1,34 @@
+[
+  {
+    "id": "A-1",
+    "name": "Ironbridge Robotics",
+    "segment": "KEY_ACCOUNT",
+    "revenue": 53500,
+    "lastOrder": "2026-06-14",
+    "priceList": "PL-NET-15"
+  },
+  {
+    "id": "A-3",
+    "name": "Tanaka Precision",
+    "segment": "GROWTH",
+    "revenue": 12300,
+    "lastOrder": "2026-08-30",
+    "priceList": "PL-NET-07"
+  },
+  {
+    "id": "A-4",
+    "name": "Blue Fjord Sailing",
+    "segment": "STANDARD",
+    "revenue": 640,
+    "lastOrder": "2026-07-07",
+    "priceList": "PL-LIST"
+  },
+  {
+    "id": "A-2",
+    "name": "Marisol Café",
+    "segment": "PROSPECT",
+    "revenue": 0,
+    "lastOrder": null,
+    "priceList": "PL-LIST"
+  }
+]

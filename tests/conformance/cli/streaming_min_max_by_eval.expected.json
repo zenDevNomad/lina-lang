@@ -1,0 +1,12 @@
+{
+  "lowest": {
+    "id": 1,
+    "active": true,
+    "name": "Ada"
+  },
+  "highest": {
+    "id": 3,
+    "active": true,
+    "name": "Grace"
+  }
+}

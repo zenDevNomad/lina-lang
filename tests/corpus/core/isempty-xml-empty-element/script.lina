@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  emptyElem: isEmpty(payload.r.e),
+  attrsOnly: isEmpty(payload.r.a),
+  blank: isEmpty(payload.r.b),
+  filled: isEmpty(payload.r.f),
+  missing: isEmpty(payload.r.g)
+}

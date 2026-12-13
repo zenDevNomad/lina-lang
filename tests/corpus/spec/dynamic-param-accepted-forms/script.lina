@@ -1,0 +1,6 @@
+[
+  sizeOf(1 to 3),
+  upper(keysOf({ a: 1 })[0]),
+  "a1" splitBy "1",
+  toBase64("hi")
+]

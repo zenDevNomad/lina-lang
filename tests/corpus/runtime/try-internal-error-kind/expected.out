@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "ArithmeticFailed",
+    "message": "cannot take the square root of the negative number -9",
+    "fields": [
+      "kind",
+      "message",
+      "location",
+      "stack"
+    ]
+  },
+  {
+    "kind": "InvalidArgument",
+    "message": "`qq` is not a binary number: `q` is not a binary digit",
+    "fields": [
+      "kind",
+      "message",
+      "location",
+      "stack"
+    ]
+  },
+  {
+    "kind": "InvalidArgument",
+    "message": "the radix 50 is out of range",
+    "fields": [
+      "kind",
+      "message",
+      "location",
+      "stack"
+    ]
+  },
+  {
+    "kind": "InvalidArgument",
+    "message": "`x y` is not a valid URI: a space at position 1 in the path",
+    "fields": [
+      "kind",
+      "message",
+      "location",
+      "stack"
+    ]
+  }
+]

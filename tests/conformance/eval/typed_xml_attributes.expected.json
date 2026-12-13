@@ -1,0 +1,13 @@
+{
+  "id": 42,
+  "rush": true,
+  "placedYear": 2024,
+  "vip": false,
+  "customer": "Ada",
+  "total": 19.25,
+  "skus": [
+    "0012",
+    "0013"
+  ],
+  "weight": null
+}

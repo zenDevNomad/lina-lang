@@ -1,0 +1,13 @@
+# Known differences of the playground's WebAssembly engine (crates/lina-wasm) from the CLI's
+# corpus results. One `<case id> <reason>` per line; `cargo run -p xtask -- hosts --host wasm`.
+formats/multipart-generated-boundary-reads-back the playground engine has no clock (docs/hosts.md, The playground engine): writing multipart without a `boundary` fails with LR007, as generating one needs the clock
+runtime/eval-captures-logs the playground engine has no clock (docs/hosts.md, The playground engine): the log timestamps of `Runtime::eval` fail with LR009
+runtime/timer-current-millis-positive the playground engine has no clock (docs/hosts.md, The playground engine): `Timer` and `wait` fail with LR009, naming the clock
+runtime/timer-current-millis-type the playground engine has no clock (docs/hosts.md, The playground engine): `Timer` and `wait` fail with LR009, naming the clock
+runtime/wait-returns-value the playground engine has no clock (docs/hosts.md, The playground engine): `Timer` and `wait` fail with LR009, naming the clock
+runtime/wait-zero-millis the playground engine has no clock (docs/hosts.md, The playground engine): `Timer` and `wait` fail with LR009, naming the clock
+spec/dynamic-deep-values the playground engine cannot grow its stack (docs/hosts.md, The playground engine): values 200,000 levels deep overflow the browser's stack
+spec/dynamic-depth-limit the playground engine's default call depth is 500 (docs/hosts.md, The playground engine), as it cannot grow its stack
+spec/dynamic-mutual-recursion-depth the playground engine's default call depth is 500 (docs/hosts.md, The playground engine), as it cannot grow its stack
+spec/dynamic-temporal-now-fixed the playground engine has no clock (docs/hosts.md, The playground engine): `Timer` and `wait` fail with LR009, naming the clock
+spec/static-import-first-wins-stdlib the playground engine has no clock (docs/hosts.md, The playground engine): `Timer::time` fails with LR009

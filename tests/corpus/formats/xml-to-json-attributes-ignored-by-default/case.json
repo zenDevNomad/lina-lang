@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "json",
+    "attributes"
+  ],
+  "notes": "the JSON writer drops XML attributes when the whole element is written."
+}

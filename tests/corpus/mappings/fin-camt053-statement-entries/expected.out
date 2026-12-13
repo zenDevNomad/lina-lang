@@ -1,0 +1,24 @@
+{
+  "account": "AT611904300234573201",
+  "statementId": "STMT-2026-10-18",
+  "openingBalance": 10500,
+  "entries": [
+    {
+      "bookingDate": "2026-10-18",
+      "amount": 1450,
+      "currency": "EUR",
+      "kind": "received-transfer",
+      "counterparty": "Zillertal Hotels AG",
+      "reference": "INV-2026-0931"
+    },
+    {
+      "bookingDate": "2026-10-18",
+      "amount": -248.7,
+      "currency": "EUR",
+      "kind": "card",
+      "counterparty": "Office Supply Online",
+      "reference": null
+    }
+  ],
+  "netMovement": 1201.3
+}

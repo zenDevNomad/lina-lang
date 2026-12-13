@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  halfHour: Periods.hours(0.5),
+  fracSeconds: Periods.seconds(1.25),
+  halfDay: Periods.days(1.5)
+}

@@ -1,0 +1,1 @@
+{r: {a: "k" as Key, b: {uri: "urn:a", prefix: "a"} as Namespace}}

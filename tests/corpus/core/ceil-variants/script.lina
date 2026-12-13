@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  up: ceil(1.2),
+  exact: ceil(3),
+  neg: ceil(-1.8),
+  tiny: ceil(0.0001),
+  negHalf: ceil(-0.5)
+}

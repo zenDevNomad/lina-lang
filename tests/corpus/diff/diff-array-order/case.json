@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "diff"
+  ],
+  "notes": "The unordered option only relaxes object key order; array elements are still compared by index."
+}

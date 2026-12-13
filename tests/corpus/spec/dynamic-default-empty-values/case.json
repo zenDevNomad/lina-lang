@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.bang",
+  "claim": "`x default y` gives `y` when `x` is `null`, and otherwise `x`; empty strings, arrays and objects are not null (`\"\" default 1` is `\"\"`). … `x ?? y` has the same meaning."
+}

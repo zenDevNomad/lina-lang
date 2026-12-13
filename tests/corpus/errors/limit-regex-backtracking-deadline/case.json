@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "matches",
+    "regex",
+    "timeout"
+  ],
+  "notes": "the deadline is checked before every search of a pattern that backtracks, so a loop of slow searches stops at the deadline",
+  "flags": [
+    "--timeout=300ms"
+  ]
+}

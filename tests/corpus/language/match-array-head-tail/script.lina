@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match ([10, 20, 30]) {
+  [head, ...tail] -> { head: head, tail: tail },
+  [] -> "empty"
+}

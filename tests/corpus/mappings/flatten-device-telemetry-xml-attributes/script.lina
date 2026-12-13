@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+var thresholds = { "cold-store-A": { maxTempC: -18.0 }, "loading-bay": { maxTempC: 6.0 } }
+var measures = (s) -> s.@
+  mapObject ((v, k) -> if (k as String == "ts")
+    {}
+  else
+    { (k): v as Number })
+var breach = (site: String, m: Object): Boolean -> (m.tempC ?? -999) > (thresholds[(site)].maxTempC ?? 999)
+---
+{
+  gateway: payload.telemetry.@gateway,
+  samples: payload.telemetry.*device
+    flatMap ((d) -> d.*sample
+      map ((s) -> do {
+        var m = measures(s)
+        ---
+        {
+          deviceId: d.@id,
+          site: d.@site,
+          at: s.@ts as DateTime,
+          (m),
+          breach: breach(d.@site, m)
+        }
+      })),
+  measureNames: payload.telemetry.*device
+    flatMap ((d) -> d.*sample
+      flatMap ((s) -> keysOf(measures(s))))
+    distinctBy $
+    map $ as String
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "Postfix `?` (exists) and `!` (required) follow a selector and do not end the chain; after another expression, such as a variable or a call, they are `LP001`."
+}

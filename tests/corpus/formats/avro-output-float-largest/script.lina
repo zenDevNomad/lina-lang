@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read(write([3.4028235E+38, -3.4028235E+38, 1.00000005960464477550], "application/avro", { schemaUrl: "f.avsc" }), "application/avro")

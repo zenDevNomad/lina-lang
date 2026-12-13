@@ -1,0 +1,6 @@
+%lina 0.1
+output application/lina
+import Values from "lina::util::Values"
+ns hr urn:hr:people
+---
+{ f: Values.field(hr, "employee"), a: Values.attr(hr, "grade") }

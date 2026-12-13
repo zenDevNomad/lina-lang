@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.ndjson.reader",
+  "claim": "An error reports the line number of the failing line."
+}

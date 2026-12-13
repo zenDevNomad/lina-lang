@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.fail",
+  "claim": "`lina::Runtime::fail(message)` raises `LR006` with that message (`fail()` has an empty message)."
+}

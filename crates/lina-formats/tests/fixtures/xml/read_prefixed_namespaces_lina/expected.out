@@ -1,0 +1,15 @@
+do {
+  ns p urn:p
+  ---
+  {
+    p#a: do {
+      ns q urn:q
+      ---
+      {
+        p#b: "1",
+        q#c: "2",
+        d: "3"
+      }
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

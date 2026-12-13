@@ -1,0 +1,10 @@
+{
+  fieldTypes: [
+    false,
+    false
+  ],
+  item: "Category",
+  itemIsRef: true,
+  nestedIsRef: true,
+  plain: false
+}

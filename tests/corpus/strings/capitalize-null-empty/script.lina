@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.capitalize(""),
+  nullInput: Strings.capitalize(null),
+  blanks: Strings.capitalize("   "),
+  digitsOnly: Strings.capitalize("2024")
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "arithmetic",
+    "dst",
+    "timezone"
+  ],
+  "notes": "Calendar day keeps wall-clock time; 24 hours shifts it by the skipped hour."
+}

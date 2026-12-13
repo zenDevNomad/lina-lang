@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "mime",
+    "tostring",
+    "error",
+    "edge"
+  ],
+  "notes": "a subtype with a line break is not a token and fails, instead of writing text that starts another header."
+}

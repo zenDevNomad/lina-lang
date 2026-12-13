@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "Nothing is read as another type either: a Number is not an epoch date-time (`isLeapYear(1)`, `5.year`) or a byte (`toBase64(2)`)"
+}

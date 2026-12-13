@@ -1,0 +1,6 @@
+--XB
+Content-Disposition: form-data; name="a"
+Content-Type: Application/JSON ; charset=utf-8
+
+{"a": 1}
+--XB--

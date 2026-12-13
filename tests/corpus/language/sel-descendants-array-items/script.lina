@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  x: [{ y: { k: 1 } }, { k: 4 }],
+  z: { k: 2 },
+  k: 0
+}..k

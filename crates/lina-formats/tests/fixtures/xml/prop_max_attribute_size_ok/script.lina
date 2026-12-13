@@ -1,0 +1,4 @@
+input payload application/xml maxAttributeSize=5
+output application/xml
+---
+payload

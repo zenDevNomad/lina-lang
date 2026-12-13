@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  offset: Coercions.toTimeZone("+05:30"),
+  utc: Coercions.toTimeZone("Z"),
+  region: Coercions.toTimeZone("America/New_York"),
+  negative: Coercions.toTimeZone("-03:00")
+}

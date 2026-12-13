@@ -1,0 +1,5 @@
+<shipment xmlns:t="urn:example:track" id="S-77">
+  <t:carrier code="DHL">DHL Express</t:carrier>
+  <t:carrier>UPS</t:carrier>
+  <weight unit="kg">12.5</weight>
+</shipment>

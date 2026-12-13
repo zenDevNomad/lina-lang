@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.propagate",
+  "claim": "Some functions define a non-null result: `isEmpty(null)` is `true`, `null contains \"a\"` is `false`, `null find \"x\"` is `[]`."
+}

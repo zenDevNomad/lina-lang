@@ -1,0 +1,6 @@
+%lina 0.1
+// JSON has typed values: text where a Number is declared is not converted.
+input payload: { qty: Number } format application/json
+output application/json
+---
+payload.qty

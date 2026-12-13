@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  digits: Strings.isNumeric("0042"),
+  decimal: Strings.isNumeric("12.5"),
+  negative: Strings.isNumeric("-3"),
+  plus: Strings.isNumeric("+3"),
+  space: Strings.isNumeric("1 000"),
+  empty: Strings.isNumeric(""),
+  nullInput: Strings.isNumeric(null)
+}

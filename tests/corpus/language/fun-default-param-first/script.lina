@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var tag = (prefix = "ID", value) -> prefix ++ "-" ++ value
+---
+{ one: tag("42"), two: tag("REF", "42") }

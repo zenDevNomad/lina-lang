@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.declared",
+  "claim": "with an argument whose items are only known at run time the call fails there (`LR001`)."
+}

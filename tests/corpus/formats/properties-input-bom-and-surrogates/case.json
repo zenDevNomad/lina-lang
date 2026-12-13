@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "formats",
+    "properties"
+  ],
+  "notes": "A leading BOM is skipped and a surrogate pair of \\u escapes is one character."
+}

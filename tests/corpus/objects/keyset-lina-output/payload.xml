@@ -1,0 +1,1 @@
+<order xmlns:p="urn:example:pay" status="open"><p:amount currency="EUR">10.00</p:amount><note/></order>

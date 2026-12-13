@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{
+  eq: typeOf("a") == String,
+  neq: typeOf(1) == String,
+  concat: "kind:" ++ typeOf(1),
+  asString: typeOf(true) as String
+}

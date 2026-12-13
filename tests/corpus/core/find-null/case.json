@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "find",
+    "null"
+  ],
+  "notes": "find on null returns an empty array rather than null."
+}

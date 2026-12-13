@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+var any = (v: Any) -> v
+---
+Runtime.try(() -> any({
+  items: "line break",
+  more: "some text to make this long",
+  list: [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}) as TimeZone).error.message

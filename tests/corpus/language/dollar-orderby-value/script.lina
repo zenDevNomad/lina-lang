@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+[{ n: "z", p: 3 }, { n: "a", p: 1 }, { n: "m", p: 2 }]
+  orderBy $.p

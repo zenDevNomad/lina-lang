@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.routes
+  map {
+    from: $.from,
+    to: $.to,
+    stops: sizeOf($.stops ?? [])
+  }

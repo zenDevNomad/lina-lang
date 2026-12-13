@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "finance",
+    "number",
+    "json",
+    "passthrough",
+    "edge"
+  ],
+  "notes": "payload is referenced only once and the JSON numbers still keep their text (1450.00, 1.50, 0.00), as for an input used more than once."
+}

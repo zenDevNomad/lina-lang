@@ -1,0 +1,10 @@
+--XB
+Content-Disposition: form-data; name="a"
+Content-Type: text/plain
+
+hello
+--XB
+Content-Disposition: form-data; name="b"
+
+raw
+--XB--

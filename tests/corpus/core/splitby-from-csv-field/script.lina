@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+payload
+  map {
+    id: $.id,
+    tags: $.tags splitBy "|"
+  }

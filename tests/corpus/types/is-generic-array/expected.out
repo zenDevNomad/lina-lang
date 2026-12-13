@@ -1,0 +1,6 @@
+{
+  "strings": true,
+  "mixed": false,
+  "numbers": false,
+  "notArray": false
+}

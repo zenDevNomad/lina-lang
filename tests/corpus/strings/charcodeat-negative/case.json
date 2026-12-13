@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "charCodeAt",
+    "edge"
+  ],
+  "notes": "a negative position counts from the end of the string"
+}

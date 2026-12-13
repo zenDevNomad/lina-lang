@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+Coercions.toUri("https://[fe80::1/status")

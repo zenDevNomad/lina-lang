@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.levels",
+  "claim": "or not a level at all (`%lina latest`)"
+}

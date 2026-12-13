@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.names",
+  "claim": "a top-level `var` of the module (declarations are visible in the whole module, before and after their position)"
+}

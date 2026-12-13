@@ -1,0 +1,10 @@
+import camelize, capitalize as cap from lina::core::Strings
+import lina::core::Strings
+import lina::core::Strings as S
+---
+[
+  camelize("a_b"),
+  cap("x"),
+  Strings::camelize("c_d"),
+  S::capitalize("y")
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.ndjson.reader",
+  "claim": "It is split at `\\n`; a trailing `\\r` is removed from each line; blank lines are skipped. Every other line is read as one JSON document in strict mode ([5.2.2](#formats.json.reader)), and the result is an array of these values. An error reports the line number of the failing line. Numbers keep no source text."
+}

@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+{
+  lastObject: Tree.isObjectType([
+    {
+      kind: Tree.ARRAY_TYPE,
+      selector: 0,
+      namespace: null
+    },
+    {
+      kind: Tree.OBJECT_TYPE,
+      selector: "sku",
+      namespace: null
+    }
+  ]),
+  lastArray: Tree.isObjectType([
+    {
+      kind: Tree.OBJECT_TYPE,
+      selector: "items",
+      namespace: null
+    },
+    {
+      kind: Tree.ARRAY_TYPE,
+      selector: 0,
+      namespace: null
+    }
+  ]),
+  empty: Tree.isObjectType([])
+}

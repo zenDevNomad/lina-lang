@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { repeat } from "lina::core::Strings"
+---
+read("n: 0x" ++ repeat("f", 90000), "application/yaml")

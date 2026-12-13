@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.keys",
+  "claim": "it does not convert to Date, Period or Binary."
+}

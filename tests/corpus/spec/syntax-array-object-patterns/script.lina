@@ -1,0 +1,6 @@
+[[1, 2, 3], { id: 1, extra: 2 }, { other: 1 }]
+  map ((v) -> match (v) {
+    [a, b] -> "two",
+    { id } -> "id $(id)",
+    _ -> "other"
+  })

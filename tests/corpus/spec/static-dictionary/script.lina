@@ -1,0 +1,1 @@
+[{ a: 1, b: 2 } is Dictionary<Number>, { a: 1, b: "x" } is Dictionary<Number>, {} is Dictionary<Number>]

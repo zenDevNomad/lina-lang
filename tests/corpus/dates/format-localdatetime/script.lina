@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ iso: |2023-12-24T19:05:00| as String { format: "yyyy-MM-dd HH:mm" }, wordy: |2023-12-24T19:05:00| as String { format: "EEEE d MMMM, h:mm a" } }

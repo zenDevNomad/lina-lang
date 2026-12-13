@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "error": {
+    "kind": "InvalidNumber",
+    "message": "cannot convert String `\"12,5 kg\"` to Number",
+    "location": "\n5| Runtime.try(() -> \"12,5 kg\" as Number)\n                     ^^^^^^^^^^^^^^^^^^^",
+    "stack": [
+      "main (script:5:19)"
+    ]
+  }
+}

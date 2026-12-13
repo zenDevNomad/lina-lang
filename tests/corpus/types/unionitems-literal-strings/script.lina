@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Lane = "north" | "south"
+import Types from "lina::core::Types"
+---
+Types.unionItems(Lane)

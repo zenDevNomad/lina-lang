@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.types",
+  "claim": "`Array` alone is `Array<Any>`"
+}

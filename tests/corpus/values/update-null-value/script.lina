@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+{
+  rootNull: Values.update(null, "a") with ((it, index) -> 1),
+  fieldNull: Values.update({ a: null }, "a") with ((it, index) -> "filled")
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "math",
+    "nan",
+    "metadata"
+  ],
+  "notes": "NaN and infinite results are null marked with NaN and inf metadata."
+}

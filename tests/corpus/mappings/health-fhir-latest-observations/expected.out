@@ -1,0 +1,21 @@
+{
+  "patient": "Patient/pat-1001",
+  "latest": [
+    {
+      "code": "8310-5",
+      "display": "Body temperature",
+      "value": 37.9,
+      "unit": "Cel",
+      "at": "2026-10-19T07:15:00Z",
+      "samples": 1
+    },
+    {
+      "code": "8867-4",
+      "display": "Heart rate",
+      "value": 76,
+      "unit": "/min",
+      "at": "2026-10-19T08:30:00Z",
+      "samples": 2
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+LC017 the function passed to `orderBy` must return `Comparable`, but returns `{|rank: 2|}`

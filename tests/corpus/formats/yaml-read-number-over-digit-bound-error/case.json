@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "yaml",
+    "read",
+    "number",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "a hexadecimal number of 90,000 digits has over 100,000 decimal digits."
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "multipart",
+    "boundary",
+    "error"
+  ],
+  "notes": "A boundary that occurs in a part's content is an error, since the body would not read back."
+}

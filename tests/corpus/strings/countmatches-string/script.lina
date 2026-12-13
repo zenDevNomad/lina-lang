@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  word: Strings.countMatches("late, late, on time, late", "late"),
+  char: Strings.countMatches("a,b,,c", ","),
+  overlapping: Strings.countMatches("aaaa", "aa"),
+  none: Strings.countMatches("roaming", "x"),
+  caseSensitive: Strings.countMatches("Late late LATE", "late")
+}

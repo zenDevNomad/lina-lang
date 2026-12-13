@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+payload
+  map {
+    id: $.id,
+    label: match ($.status) {
+      "A" -> "active",
+      "S" -> "suspended",
+      _ -> "closed"
+    }
+  }

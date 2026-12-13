@@ -1,0 +1,4 @@
+LI006
+expected Number, got "3"
+data path: payload.qty
+help: the input's format has typed values

@@ -1,0 +1,8 @@
+command: eval
+module: gap_date_pattern_format.lina
+expect:
+  json: gap_date_pattern_format.expected.json
+tags:
+- temporal
+covers:
+- temporal

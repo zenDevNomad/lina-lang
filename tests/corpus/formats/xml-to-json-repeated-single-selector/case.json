@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "json",
+    "selector"
+  ],
+  "notes": "a single-value selector on a repeated element returns only the first match."
+}

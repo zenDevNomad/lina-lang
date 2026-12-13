@@ -1,0 +1,21 @@
+{
+  "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+  ],
+  "similar": [
+    true,
+    true,
+    false
+  ],
+  "items": [
+    1,
+    2,
+    4
+  ]
+}

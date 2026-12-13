@@ -1,0 +1,8 @@
+form: FIXEDWIDTH
+id: order
+values:
+  - { name: id, type: Integer, length: 5 }
+  - { name: customer, length: 10 }
+  - { name: total, type: Decimal, length: 8, format: { implicit: 2 } }
+  - { name: paid, type: Boolean, length: 1 }
+  - { name: placed, type: Date, length: 8, format: { pattern: yyyyMMdd } }

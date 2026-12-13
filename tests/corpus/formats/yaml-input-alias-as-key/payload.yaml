@@ -1,0 +1,6 @@
+colours:
+  - &warm amber
+  - &cool teal
+stock:
+  *warm : 12
+  *cool : 4

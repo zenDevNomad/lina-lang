@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+URL.compose(["https://hr.example.com/employees/", "/", ""], [payload.dept, payload.name])

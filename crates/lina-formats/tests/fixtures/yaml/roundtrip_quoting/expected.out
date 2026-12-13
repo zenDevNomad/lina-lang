@@ -1,0 +1,9 @@
+%YAML 1.2
+---
+a: "true"
+b: "123"
+c: it's
+d: "x: y"
+e: "# not comment"
+f: ""
+g: "  pad  "

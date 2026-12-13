@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "equality",
+    "distinct",
+    "distinctBy",
+    "contains",
+    "indexOf",
+    "join",
+    "edge"
+  ],
+  "notes": "distinct, distinctBy, contains, indexOf, object -- and the joins compare as == does: key attributes count, a Range is not an Array, a Key equals a String of its name, a Regex equals only itself and DateTimes compare by instant."
+}

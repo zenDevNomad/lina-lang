@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec",
+    "error",
+    "dates"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "a literal that passes those checks but still cannot be built is reported as `LC005`.",
+  "notes": "The period's form and digits pass the parser; its day count does not fit a period."
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var v = 1 ?? 1 as Regex
+---
+v.qty

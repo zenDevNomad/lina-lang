@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+[
+  3,
+  9,
+  4,
+  12,
+  1
+] reduce ((item, best = 0) -> if (item > best)
+  item
+else
+  best)

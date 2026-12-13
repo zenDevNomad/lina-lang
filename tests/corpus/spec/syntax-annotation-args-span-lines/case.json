@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "The arguments of an annotation and the names of `import { … }` may span lines inside their brackets."
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+var rate = 0.2
+---
+{
+  net: 100,
+  vat: 100 * rate,
+  gross: 100 * (1 + rate),
+  label: "Total: " ++ 100 * (1 + rate) as String,
+  items: [1, 2, 3]
+    map $ * 2
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "String | Binary | UTF-8 bytes (or `encoding`); a character the encoding cannot represent fails, it is never replaced"
+}

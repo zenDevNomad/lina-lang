@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{ id: 1, total: 10 } update {
+  t at .total -> t * 1.2
+}

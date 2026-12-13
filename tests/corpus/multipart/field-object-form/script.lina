@@ -1,0 +1,18 @@
+%lina 0.1
+output application/lina
+import Multipart from "lina::module::Multipart"
+---
+{
+  minimal: Multipart.field({ name: "ref", value: "R-1" }),
+  withMime: Multipart.field({
+    name: "ref",
+    value: "R-1",
+    mime: "text/plain"
+  }),
+  withFile: Multipart.field({
+    name: "scan",
+    value: "abc",
+    mime: "application/octet-stream",
+    fileName: "scan.bin"
+  })
+}

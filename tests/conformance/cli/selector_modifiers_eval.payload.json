@@ -1,0 +1,14 @@
+{
+  "name": null,
+  "items": [
+    {
+      "name": "Ada"
+    },
+    {
+      "other": "skip"
+    }
+  ],
+  "customer": {
+    "@id": 7
+  }
+}

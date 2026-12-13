@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+type Level = "low" | "high"
+---
+["low", "high", "mid"]
+  map (match ($) {
+    Level -> "known",
+    _ -> "unknown"
+  })

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "`m matches re -> …` (or `matches re -> …`) applies when the value matches the regex `re`, such as `toRegex(\"([a-z]+)\")`, and binds `m` to the match and its groups."
+}

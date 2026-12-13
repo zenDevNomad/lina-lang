@@ -1,0 +1,33 @@
+%lina 0.1
+output application/json
+import { partition } from "lina::core::Arrays"
+var ledgerByRef = ledger
+  groupBy $.reference
+var matchFor = (tx) -> (ledgerByRef[(tx.ref)] ?? [])[(0)]
+var split = bank.transactions partition ((tx) -> matchFor(tx) != null)
+---
+{
+  matched: split.success
+    map ((tx) -> do {
+      var l = matchFor(tx)
+      ---
+      {
+        reference: tx.ref,
+        bankAmount: tx.amount,
+        ledgerAmount: l.amount,
+        difference: tx.amount - l.amount,
+        status: if (tx.amount == l.amount)
+          "MATCHED"
+        else
+          "AMOUNT_MISMATCH"
+      }
+    }),
+  unmatchedBank: split.failure
+    map {
+      reference: $.ref,
+      amount: $.amount,
+      valueDate: $.valueDate
+    },
+  openLedgerItems: ((ledger
+    filter ((l) -> !(bank.transactions.ref contains l.reference)))).reference
+}

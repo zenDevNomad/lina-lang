@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  camel: Strings.camelize("rate_plan_code"),
+  dash: Strings.dasherize("ratePlanCode"),
+  place: Strings.ordinalize(42)
+}

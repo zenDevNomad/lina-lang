@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "`x as String` of a temporal value ignores any `format` metadata the value already carries: `(\"5/3/2024\" as Date {format: \"d/M/yyyy\"}) as String` is `\"2024-03-05\"`, while the JSON writer prints that date as `\"5/3/2024\"`."
+}

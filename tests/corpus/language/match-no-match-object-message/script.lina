@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+match ({ kind: "box", size: [2, 3] }) {
+  "crate" -> 1
+}

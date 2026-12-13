@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "fromString",
+    "mime",
+    "edge"
+  ],
+  "notes": "A MIME type needs a type and a subtype."
+}

@@ -1,0 +1,8 @@
+[
+  {"orderNo": "A-1001", "region": "NORDICS", "soldOn": "2026-07-03", "amount": 1200.0, "units": 12},
+  {"orderNo": "A-1002", "region": "BENELUX", "soldOn": "2026-07-09", "amount": 380.5, "units": 4},
+  {"orderNo": "A-1003", "region": "NORDICS", "soldOn": "2026-08-14", "amount": 640.0, "units": 5},
+  {"orderNo": "A-1004", "region": "NORDICS", "soldOn": "2026-07-28", "amount": 99.9, "units": 1},
+  {"orderNo": "A-1005", "region": "IBERIA", "soldOn": "2026-08-01", "amount": 2210.0, "units": 30},
+  {"orderNo": "A-1006", "region": "BENELUX", "soldOn": "2026-08-19", "amount": 712.25, "units": 9}
+]

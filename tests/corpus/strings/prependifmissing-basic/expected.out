@@ -1,0 +1,7 @@
+{
+  "added": "/api/orders",
+  "present": "/api/orders",
+  "currency": "EUR 100.00",
+  "partial": "EUR UR 5",
+  "caseSensitive": "EUR eur 5"
+}

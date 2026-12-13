@@ -1,0 +1,6 @@
+%lina 0.1
+output application/xml
+ns env http://www.w3.org/2003/05/soap-envelope
+ns pay http://payments.example.net/v1
+---
+{ env#Envelope: { env#Body: { pay#transfer: { pay#iban: "DE89370400440532013000", pay#amount: 250 } } } }

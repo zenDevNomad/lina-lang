@@ -1,0 +1,19 @@
+%lina 0.1
+output multipart/form-data boundary="XyZ-77"
+---
+{
+  parts: {
+    meta: { headers: { "Content-Disposition": { name: "meta", subtype: "form-data" }, "Content-Type": "application/json" }, content: write({ batch: 7 }, "application/json", { indent: false }) },
+    report: {
+      headers: {
+        "Content-Disposition": {
+          name: "report",
+          filename: "report.csv",
+          subtype: "form-data"
+        },
+        "Content-Type": "text/csv"
+      },
+      content: [{ id: 1, v: 2 }, { id: 3, v: 4 }]
+    }
+  }
+}

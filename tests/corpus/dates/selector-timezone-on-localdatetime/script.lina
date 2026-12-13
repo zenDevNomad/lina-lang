@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+|2024-06-01T10:00:00|.timezone

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "epoch",
+    "coercion",
+    "edge"
+  ],
+  "notes": "Fractional epoch input is truncated for seconds and also for milliseconds."
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "sum",
+    "avg",
+    "coercion"
+  ],
+  "notes": "sum and avg take numbers only: strings are not coerced at run time either."
+}

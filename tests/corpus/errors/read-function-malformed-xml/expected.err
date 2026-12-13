@@ -1,0 +1,2 @@
+LR007
+cannot read `<a><b></a>` as XML: the end tag `</a>` does not match the start tag `<b>` (line 1, column 7)

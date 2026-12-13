@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  consecutive: Strings.substringBy("a,,b,", (c, i) -> c == ","),
+  allMatch: Strings.substringBy("---", (c, i) -> c == "-"),
+  empty: Strings.substringBy("", (c, i) -> true),
+  nullInput: Strings.substringBy(null, (c, i) -> true)
+}

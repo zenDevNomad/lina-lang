@@ -1,0 +1,8 @@
+minNursesPerShift: 2
+shifts:
+  - { staffId: N-114, ward: ICU, date: 2026-10-20, role: RN, hours: 12 }
+  - { staffId: N-208, ward: ICU, date: 2026-10-20, role: RN, hours: 12 }
+  - { staffId: A-031, ward: ICU, date: 2026-10-20, role: HCA, hours: 8 }
+  - { staffId: N-119, ward: MAT, date: 2026-10-20, role: RN, hours: 8 }
+  - { staffId: A-044, ward: MAT, date: 2026-10-20, role: HCA, hours: 8 }
+  - { staffId: N-114, ward: ICU, date: 2026-10-21, role: RN, hours: 12 }

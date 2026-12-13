@@ -1,0 +1,43 @@
+{
+  "batchId": "B-20261019-07",
+  "eventCount": 5,
+  "failedCount": 2,
+  "failureRate": "40.0%",
+  "deadLetter": [
+    {
+      "key": "hub-linz/parcel.scanned",
+      "at": "2026-10-19T07:30:00Z"
+    },
+    {
+      "key": "van-117/parcel.returned",
+      "at": "2026-10-19T11:05:00Z"
+    }
+  ],
+  "types": {
+    "parcel.scanned": {
+      "count": 3,
+      "firstAt": "2026-10-19T05:58:00Z",
+      "lastAt": "2026-10-19T07:30:00Z",
+      "sources": [
+        "hub-linz",
+        "hub-wels"
+      ]
+    },
+    "parcel.delivered": {
+      "count": 1,
+      "firstAt": "2026-10-19T10:41:00Z",
+      "lastAt": "2026-10-19T10:41:00Z",
+      "sources": [
+        "van-117"
+      ]
+    },
+    "parcel.returned": {
+      "count": 1,
+      "firstAt": "2026-10-19T11:05:00Z",
+      "lastAt": "2026-10-19T11:05:00Z",
+      "sources": [
+        "van-117"
+      ]
+    }
+  }
+}

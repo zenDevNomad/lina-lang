@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+var offset = params.offset as Number
+var limit = params.limit as Number
+var total = payload.total
+var hasNext = offset + limit < total
+var href = (o) -> "/customers?offset=$o&limit=$limit"
+---
+{
+  items: payload.items
+    map { id: $.id, name: $.displayName },
+  paging: {
+    total: total,
+    offset: offset,
+    limit: limit,
+    currentPage: offset / limit + 1,
+    totalPages: ceil(total / limit),
+    hasNext: hasNext,
+    hasPrevious: offset > 0,
+    links: {
+      self: href(offset),
+      (next: href(offset + limit)) if hasNext,
+      (previous: href(offset - limit)) if offset >= limit
+    }
+  }
+}

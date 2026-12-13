@@ -1,0 +1,28 @@
+{
+  "words": [
+    "hello",
+    "world",
+    "here",
+    "data-flow"
+  ],
+  "redacted": "$~~~",
+  "withoutDashes": "dataflowdata",
+  "replacedAll": "gold-eu-gold",
+  "hamming": 3,
+  "unevenHamming": null,
+  "levenshtein": 3,
+  "firstCode": 77,
+  "secondCode": 117,
+  "unicodeLetter": "u",
+  "wrapped": "#bat#",
+  "unwrapped": "bat",
+  "nullWords": null,
+  "nullMapped": null,
+  "nullRemoved": null,
+  "nullReplacedAll": null,
+  "nullCharCode": null,
+  "nullCharCodeAt": null,
+  "nullFromCharCode": null,
+  "nullWrapped": null,
+  "nullUnwrapped": null
+}

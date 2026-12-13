@@ -1,0 +1,6 @@
+{
+  b: "\b",
+  f: "\f",
+  c: "\u0001",
+  pair: "😀"
+} as Object {encoding: "UTF-8", mediaType: "application/json"}

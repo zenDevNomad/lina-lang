@@ -1,0 +1,104 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+import Tool from "../components/Tool.astro";
+import catalogue from "../generated/functions.json";
+import { withBase } from "../site.mjs";
+import "../styles/reference.css";
+
+const modules = Array.from(new Set(catalogue.map(row=>row.module))).sort();
+const functionCount = catalogue.filter(row=>!row.constant).length;
+const description = `Search ${functionCount} functions and ${catalogue.length-functionCount} constants across ${modules.length} Lina modules. See signatures, real inputs, results and examples you can run.`;
+---
+<Site app title="Function reference" current="Reference" description={description}>
+  <div class="reference">
+    <aside class="finder" aria-labelledby="finder-title">
+      <div class="finder-top">
+        <h1 id="finder-title">Function reference</h1>
+        <p>{functionCount} functions · {catalogue.length-functionCount} constants · {modules.length} modules</p>
+        <label class="find-function">
+          <Icon name="magnifying-glass" size={20}/>
+          <input id="function-query" type="search" placeholder="Search functions…" aria-label="Search functions" autocomplete="off" spellcheck="false"/>
+          <kbd>/</kbd>
+        </label>
+        <div class="module-picker">
+          <Icon name="stack" size={19}/>
+          <select aria-label="Module" id="module">
+            <option value="">All modules</option>
+            {modules.map(name=><option value={name}>{name}</option>)}
+          </select>
+          <Icon name="caret-down" size={15}/>
+        </div>
+      </div>
+      <div class="group-label"><span id="matches" role="status">All entries</span><button id="clear" hidden>Clear</button></div>
+      <nav class="function-list" id="function-list" aria-label="Functions and constants">
+        {catalogue.map(entry=>
+          <a href={`#${entry.page}/${encodeURIComponent(entry.name)}`} data-module={entry.module}>
+            <span>{entry.name}</span><small>{entry.module.split("::").pop()}</small>
+          </a>
+        )}
+      </nav>
+      <footer><a class="inline-link" href={withBase("/reference/overview/")}><Icon name="book-open" size={18}/> All reference docs <Icon name="arrow-up-right" size={15}/></a></footer>
+    </aside>
+    <div class="detail" id="detail">
+      <nav class="see-also" aria-label="More reference material">
+        <button class="inline-link" id="go-back"><Icon name="arrow-left" size={16}/> All functions</button>
+        <a href={withBase("/reference/spec/")}>Language spec</a>
+        <a href={withBase("/reference/error-codes/")}>Errors</a>
+        <a href={withBase("/formats/")}>Formats</a>
+      </nav>
+      <article id="entry" hidden>
+        <div class="entry-module"><a id="entry-module"></a><span id="access"></span></div>
+        <div class="entry-title">
+          <h2 id="entry-name" tabindex="-1"></h2>
+          <Tool id="copy-function" icon="link" label="Copy link to this function" size={22}/>
+        </div>
+        <p id="entry-description"></p>
+        <section>
+          <h3 id="signature-title">Signature</h3>
+          <pre id="signature" tabindex="0"></pre>
+          <button type="button" class="inline-link" id="show-overloads" hidden></button>
+        </section>
+        <section>
+          <h3>Example</h3>
+          <div class="example">
+            <div class="example-inputs" id="entry-inputs"></div>
+            <div class="example-heading">
+              <strong><img src={withBase("/favicon.svg")} width="25" height="19" alt=""/>Lina</strong>
+              <Tool id="copy-example" icon="copy" label="Copy example"/>
+            </div>
+            <pre id="entry-script" tabindex="0"></pre>
+            <div id="entry-result">
+              <div class="example-heading"><strong><Icon name="arrow-elbow-down-right" size={18}/>Result</strong></div>
+              <pre id="entry-output" tabindex="0"></pre>
+            </div>
+          </div>
+          <div class="example-actions">
+            <a class="action primary" id="try-function"><Icon name="play" weight="fill" size={15}/> Try in playground</a>
+            <a class="inline-link" href={withBase("/download/")} id="use-cli" hidden><Icon name="terminal-window" size={18}/>Run with the CLI</a>
+            <a class="inline-link" id="full-page">Parameters and examples <Icon name="arrow-right" size={17}/></a>
+          </div>
+        </section>
+        <section id="behavior">
+          <h3>Behavior</h3>
+          <dl>
+            <div><dt>Null first argument</dt><dd id="nulls"></dd></div>
+            <div><dt>Effects</dt><dd id="effects"></dd></div>
+            <div><dt>Streaming</dt><dd id="streams"></dd></div>
+          </dl>
+        </section>
+      </article>
+      <div class="no-entry" id="no-entry" hidden>
+        <Icon name="magnifying-glass" size={40}/>
+        <h2>No matches</h2>
+        <p>Try a shorter name or search in all modules.</p>
+        <button id="reset-search" class="action">Show all functions</button>
+      </div>
+      <noscript><a href={withBase("/reference/stdlib/")}>Read the full standard library, organized by module.</a></noscript>
+    </div>
+  </div>
+</Site>
+
+<script>
+  import "../client/reference";
+</script>

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "A type (of `type`, `schema`, `input`, and the annotation of a `var`) may start on the line after `=` or `:`, and continues across line breaks inside brackets (`{}`, `<>`, `()`) and after a `|` or `&` that ends a line."
+}

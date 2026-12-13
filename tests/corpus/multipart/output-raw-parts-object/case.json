@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "writer",
+    "multipart"
+  ],
+  "notes": "The writer keeps the headers in the order given and the name header overrides the parts key."
+}

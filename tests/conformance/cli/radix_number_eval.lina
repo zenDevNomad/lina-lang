@@ -1,0 +1,20 @@
+%lina 0.1
+output application/json
+input payload: {
+  integer: Number,
+  binary: String,
+  hexInteger: Number,
+  hexText: String,
+  radixInteger: Number,
+  radixText: String,
+  radixBase: Number
+}
+---
+{
+  binary: toBinary(payload.integer),
+  parsedBinary: fromBinary(payload.binary),
+  hex: toHex(payload.hexInteger),
+  parsedHex: fromHex(payload.hexText),
+  radix: toRadixNumber(payload.radixInteger, payload.radixBase),
+  parsedRadix: fromRadixNumber(payload.radixText, payload.radixBase)
+}

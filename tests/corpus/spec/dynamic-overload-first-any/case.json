@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.overloads",
+  "claim": "The first declared overload whose parameter types accept the arguments as they are wins. An untyped parameter or `Any` accepts everything, so an `Any` overload declared first hides later, more specific ones."
+}

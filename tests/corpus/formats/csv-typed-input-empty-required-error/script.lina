@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+input payload: Array<{ sku: String, qty: Number }> format application/csv
+---
+payload

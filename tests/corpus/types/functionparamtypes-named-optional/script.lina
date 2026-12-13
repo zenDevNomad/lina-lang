@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Quote = (origin: String, dest: String, kg?: Number) -> Number
+import Types from "lina::core::Types"
+---
+Types.functionParamTypes(Quote)

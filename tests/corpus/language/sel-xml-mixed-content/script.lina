@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  note: payload.note,
+  bold: payload.note.b,
+  typeNote: typeOf(payload.note)
+}

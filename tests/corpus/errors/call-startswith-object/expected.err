@@ -1,0 +1,2 @@
+LR001
+`startsWith` cannot take Object `{a: 1}` and String `"a"`

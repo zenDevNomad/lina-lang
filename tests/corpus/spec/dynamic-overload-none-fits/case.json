@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.overloads",
+  "claim": "If none fits, the call fails with `LR001`. When the arguments are known statically, the checker reports `LC017` instead."
+}

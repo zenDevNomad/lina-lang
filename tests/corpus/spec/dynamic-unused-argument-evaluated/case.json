@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.order",
+  "claim": "An argument the function never uses is still evaluated: `var k = (a, b) -> a --- k(1, 1 / 0)` fails with `LR003`."
+}

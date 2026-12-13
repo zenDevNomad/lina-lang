@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{ empty: Arrays.splitAt([], 1), nullInput: Arrays.splitAt(null, 1) }

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "Reader and writer lists differ: `encoding` is a writer property of JSON, but `input payload json encoding=\"UTF-8\"` is an error."
+}

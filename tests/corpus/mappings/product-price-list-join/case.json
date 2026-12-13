@@ -1,0 +1,17 @@
+{
+  "params": {
+    "pricelist": "WHOLESALE"
+  },
+  "tags": [
+    "product",
+    "pricelist",
+    "params",
+    "lookup",
+    "csv-input",
+    "leftJoin",
+    "Arrays",
+    "as-number",
+    "default",
+    "round"
+  ]
+}

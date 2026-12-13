@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "compose",
+    "coercion",
+    "error"
+  ],
+  "notes": "compose only accepts String interpolations; a Number is rejected rather than coerced."
+}

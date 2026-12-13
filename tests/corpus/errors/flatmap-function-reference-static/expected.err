@@ -1,0 +1,2 @@
+LR001
+expected an Array from the function of `flatMap`, got String `"A"`

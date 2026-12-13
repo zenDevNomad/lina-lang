@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  two: Strings.last("Rotterdam", 2),
+  zero: Strings.last("Rotterdam", 0),
+  all: Strings.last("Rotterdam", 9),
+  beyond: Strings.last("Rotterdam", 50),
+  emoji: Strings.last("🚢⚓🌊", 1)
+}

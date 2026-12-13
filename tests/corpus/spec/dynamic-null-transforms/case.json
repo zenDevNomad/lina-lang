@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.propagate",
+  "claim": "`map`, `filter`, `flatMap`, `mapObject`, `filterObject`, `pluck`, `groupBy`, `orderBy`, `distinctBy`, `reduce`, `splitBy`, `joinBy`, `sizeOf` on `null` give `null`."
+}

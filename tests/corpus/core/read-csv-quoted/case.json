@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "read",
+    "csv",
+    "edge"
+  ],
+  "notes": "a doubled quote inside a quoted field is one quote (RFC 4180)."
+}

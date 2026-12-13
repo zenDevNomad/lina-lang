@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toDateOrNull",
+    "error"
+  ],
+  "notes": "A formatter whose pattern is not valid fails instead of fitting no text, which would make every result null."
+}

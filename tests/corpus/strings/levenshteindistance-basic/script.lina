@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  classic: Strings.levenshteinDistance("kitten", "sitting"),
+  same: Strings.levenshteinDistance("Hamburg", "Hamburg"),
+  toEmpty: Strings.levenshteinDistance("Hamburg", ""),
+  fromEmpty: Strings.levenshteinDistance("", "Bremen"),
+  caseDiff: Strings.levenshteinDistance("PARIS", "paris"),
+  swap: Strings.levenshteinDistance("ab", "ba")
+}

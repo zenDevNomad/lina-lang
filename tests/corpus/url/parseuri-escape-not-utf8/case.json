@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "parseURI",
+    "url",
+    "edge"
+  ],
+  "notes": "An escape that does not decode to UTF-8 makes the URI invalid instead of emptying its path."
+}

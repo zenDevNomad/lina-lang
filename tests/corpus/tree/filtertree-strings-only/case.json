@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "filterTree"
+  ],
+  "notes": "Container nodes are tested too, so the criteria must also accept objects and arrays."
+}

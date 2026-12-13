@@ -1,0 +1,8 @@
+command: eval
+module: type_selector_unknown_field_eval.lina
+expect:
+  error_contains: 'the type `User.address` has no field `zip`'
+tags:
+- contract
+covers:
+- contracts

@@ -1,0 +1,7 @@
+%lina 0.1
+output application/xml
+import { takeWhile } from "lina::core::Objects"
+---
+{
+  kept: takeWhile(payload.cart, (v, k) -> k as String == "item")
+}

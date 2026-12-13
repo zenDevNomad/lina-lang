@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  spaced: payload."ship to",
+  dashed: payload."po-number",
+  dollar: payload."\$ref",
+  unicode: payload."größe"
+}

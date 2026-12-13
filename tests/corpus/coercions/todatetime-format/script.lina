@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  custom: Coercions.toDateTime("05/03/2024 10:11:12 +0100", "dd/MM/yyyy HH:mm:ss Z"),
+  compact: Coercions.toDateTime("20240305T101112Z", "yyyyMMdd'T'HHmmssX"),
+  localized: Coercions.toDateTime("mar., 5 mars 2024 10:11 +02:00", "EEE, d MMMM yyyy HH:mm XXX", "fr")
+}

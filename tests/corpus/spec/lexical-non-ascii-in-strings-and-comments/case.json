@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex",
+  "claim": "Source text is UTF-8. Outside string literals and comments, only ASCII is allowed"
+}

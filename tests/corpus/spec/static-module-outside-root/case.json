@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.paths",
+  "claim": "A path that leaves them is an error (`LC011`, \"resolves outside the allowed module directories\") whether or not a file is there"
+}

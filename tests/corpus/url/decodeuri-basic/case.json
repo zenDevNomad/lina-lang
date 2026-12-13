@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "decodeURI"
+  ],
+  "notes": "decodeURI also decodes escapes of reserved characters such as %2F and %23."
+}

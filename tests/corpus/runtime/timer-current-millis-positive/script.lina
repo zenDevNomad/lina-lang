@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { currentMilliseconds } from "lina::util::Timer"
+---
+currentMilliseconds() > 1700000000000

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.mime",
+  "claim": "For multipart output the given subtype (`multipart/mixed`, …) is kept for the body."
+}

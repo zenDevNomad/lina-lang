@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.writer",
+  "claim": "Namespaces are declared on the first element that needs them, reusing the most recent prefix bound to the URI; unprefixed keys in a default namespace declare `xmlns`, and a key without namespace inside a default namespace gets `xmlns=\"\"`."
+}

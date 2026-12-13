@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+var rev = (s: String): String -> if (sizeOf(s) <= 1)
+  s
+else
+  rev(s[1 to -1]) ++ s[(0)]
+---
+[rev("depot"), rev("a"), rev("")]

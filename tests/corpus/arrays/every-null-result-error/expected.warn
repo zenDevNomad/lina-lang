@@ -1,0 +1,1 @@
+LC017 the function passed to `every` must return `Boolean`, but returns `Null`

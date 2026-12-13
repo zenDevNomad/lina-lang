@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "the writers, `write` and the output fail with `LR007` past 1000 levels, as [5.1.8](formats.md#formats.common.limits) says"
+}

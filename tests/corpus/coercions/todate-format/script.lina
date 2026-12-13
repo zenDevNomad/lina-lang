@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  eu: Coercions.toDate("05/03/2024", "dd/MM/yyyy"),
+  us: Coercions.toDate("3/5/2024", "M/d/yyyy"),
+  compact: Coercions.toDate("20240305", "yyyyMMdd"),
+  ordinal: Coercions.toDate("2024-065", "yyyy-DDD")
+}

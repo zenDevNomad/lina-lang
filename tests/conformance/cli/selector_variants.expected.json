@@ -1,0 +1,94 @@
+{
+  "orderIds": [
+    1,
+    2
+  ],
+  "codes": [
+    "A",
+    "B",
+    "ROOT"
+  ],
+  "customerName": "Ada",
+  "lineIds": [
+    "L1",
+    "L2"
+  ],
+  "errorCodes": [
+    "E1",
+    "E2",
+    "TOP"
+  ],
+  "orderValues": [
+    1,
+    "L1",
+    {
+      "code": "A",
+      "error-code": "E1"
+    },
+    2,
+    "L2",
+    {
+      "code": "B",
+      "error-code": "E2"
+    }
+  ],
+  "allValues": [
+    "Ada",
+    [
+      {
+        "id": 1,
+        "line-id": "L1",
+        "nested": {
+          "code": "A",
+          "error-code": "E1"
+        }
+      },
+      {
+        "id": 2,
+        "line-id": "L2",
+        "nested": {
+          "code": "B",
+          "error-code": "E2"
+        }
+      }
+    ],
+    {
+      "id": 1,
+      "line-id": "L1",
+      "nested": {
+        "code": "A",
+        "error-code": "E1"
+      }
+    },
+    1,
+    "L1",
+    {
+      "code": "A",
+      "error-code": "E1"
+    },
+    "A",
+    "E1",
+    {
+      "id": 2,
+      "line-id": "L2",
+      "nested": {
+        "code": "B",
+        "error-code": "E2"
+      }
+    },
+    2,
+    "L2",
+    {
+      "code": "B",
+      "error-code": "E2"
+    },
+    "B",
+    "E2",
+    {
+      "code": "ROOT",
+      "error-code": "TOP"
+    },
+    "ROOT",
+    "TOP"
+  ]
+}

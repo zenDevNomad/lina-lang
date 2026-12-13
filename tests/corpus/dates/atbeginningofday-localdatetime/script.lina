@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{ plain: Dates.atBeginningOfDay(|2024-07-04T18:30:00|), withNanos: Dates.atBeginningOfDay(|2024-07-04T18:30:00.123456789|) }

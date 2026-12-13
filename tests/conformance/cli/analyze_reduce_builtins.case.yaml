@@ -1,0 +1,10 @@
+command: analyze
+module: analyze_reduce_builtins.lina
+expect:
+  ok: true
+tags:
+- higher-order
+- transforms
+covers:
+- analysis
+- transforms

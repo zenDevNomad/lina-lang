@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.compound",
+  "claim": "A type with arguments or an object type is not an expression; declare it with a name to pass it to a function."
+}

@@ -1,0 +1,9 @@
+{
+  "overrideWithNull": {
+    "a": null
+  },
+  "addNull": {
+    "a": 1,
+    "b": null
+  }
+}

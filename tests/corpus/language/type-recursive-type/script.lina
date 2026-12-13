@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Node = { name: String, kids?: Array<Node> }
+---
+{ name: "root", kids: [{ name: "leaf" }] } is Node

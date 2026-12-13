@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "An `xsi:nil` attribute (XML Schema instance namespace) is removed from the attributes; when its value is `true` in any case, the element is null"
+}

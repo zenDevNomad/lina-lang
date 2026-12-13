@@ -1,0 +1,32 @@
+{
+  "ordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "an array of 2 items",
+        "actual": "an array of 1 item",
+        "path": "(root)[1]"
+      },
+      {
+        "expected": "an array of 1 item",
+        "actual": "an array of 2 items",
+        "path": "(root)[0]"
+      }
+    ]
+  },
+  "unordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "an array of 2 items",
+        "actual": "an array of 1 item",
+        "path": "(root)[1]"
+      },
+      {
+        "expected": "an array of 1 item",
+        "actual": "an array of 2 items",
+        "path": "(root)[0]"
+      }
+    ]
+  }
+}

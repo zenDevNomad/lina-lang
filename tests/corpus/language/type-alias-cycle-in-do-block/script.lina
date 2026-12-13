@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+type A = { a: Number }
+---
+do {
+  type A = A | String
+  ---
+  [1 is A, "s" is A]
+}

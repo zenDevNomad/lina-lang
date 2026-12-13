@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+[
+  (-0.001) as String { format: "0.00" },
+  (-0.004) as String { format: "#,##0.00;(#,##0.00)" },
+  (-0.005) as String { format: "0.00" },
+  formatNumber(-0.001, 2)
+]

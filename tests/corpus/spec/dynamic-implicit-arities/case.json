@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.implicit",
+  "claim": "two for `map`, `filter`, `orderBy`, `groupBy`, `distinctBy`, `flatMap`, `maxBy`, `minBy`, `reduce` (`$` is the item, `$$` the index or, for `reduce`, the accumulator); three for `mapObject`, `filterObject`, `pluck` (`$` value, `$$` key, `$$$` index); one for `every`, `some` and similar"
+}

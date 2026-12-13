@@ -1,0 +1,5 @@
+output application/json deferred=true
+input payload application/json streaming=true
+---
+payload
+  map { n: $.n * 2 }

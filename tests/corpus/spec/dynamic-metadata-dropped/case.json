@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.metadata",
+  "claim": "Operations build new values without metadata: `map`, `++`, `upper` and similar drop it."
+}

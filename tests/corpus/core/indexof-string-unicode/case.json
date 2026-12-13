@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "indexOf",
+    "unicode"
+  ],
+  "notes": "Indexes count characters, so the emoji takes one position."
+}

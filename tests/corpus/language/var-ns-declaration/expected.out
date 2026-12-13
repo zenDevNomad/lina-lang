@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<inv:invoice xmlns:inv="http://example.org/invoice">
+  <inv:id>I-77</inv:id>
+</inv:invoice>

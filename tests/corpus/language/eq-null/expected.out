@@ -1,0 +1,8 @@
+{
+  "nulls": true,
+  "emptyStr": false,
+  "zero": false,
+  "notFalse": true,
+  "emptyArr": false,
+  "missing": true
+}

@@ -1,0 +1,5 @@
+[
+  ((s: String) -> s) is (Number) -> String,
+  ((a, b) -> a) is (Number) -> String,
+  ((a, b = 1) -> a) is (Number) -> String
+]

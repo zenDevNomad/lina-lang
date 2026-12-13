@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  patient: "P-1001",
+  age: 47,
+  insured: true,
+  allergies: [],
+  primary: null,
+  vitals: { bpm: 72, temp: 36.6 }
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "`\"a$(x)b\"` formats `x` as text, as `x as String` does: numbers print canonically (`\"$(1.50)\"` is `\"1.5\"`), Booleans as `true`/`false`, temporal values in ISO form, Keys as their name."
+}

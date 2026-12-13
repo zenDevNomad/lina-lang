@@ -1,0 +1,4 @@
+{
+  "tags": ["arithmetic", "date", "period", "edge", "error"],
+  "notes": "A Date takes no time period, even a zero one."
+}

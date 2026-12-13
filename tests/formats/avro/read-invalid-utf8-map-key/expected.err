@@ -1,0 +1,1 @@
+error[LR007]: cannot read the input `payload` as Avro: invalid Avro data: a string is not valid UTF-8 (offset 2)

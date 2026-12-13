@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+do {
+  var d = Runtime.dataFormatsDescriptor()
+  ---
+  {
+    isArray: d is Array,
+    nonEmpty: sizeOf(d) > 0,
+    keys: keysOf(d[(0)]),
+    hasJson: d.name contains "json"
+  }
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  plusDays: |2024-02-27| + |P3D|,
+  minusMonth: |2024-03-31| - |P1M|,
+  dateDiff: |2024-03-01| - |2024-02-01|,
+  timePlus: |23:30:00| + |PT1H|
+}

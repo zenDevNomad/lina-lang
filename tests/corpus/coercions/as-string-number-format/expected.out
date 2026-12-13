@@ -1,0 +1,9 @@
+{
+  "grouped": "1,234.50",
+  "optionalDigits": "1234.5",
+  "padded": "000042",
+  "percent": "26%",
+  "scientific": "1.23E4",
+  "negativePattern": "(1,234.50)",
+  "literalText": "EUR 9.50"
+}

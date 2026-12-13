@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  t: |2024-09-05T07:04:09Z| as String { format: "yyyy-MM-dd'T'HH:mm:ss'Z'" },
+  words: |2024-09-05| as String { format: "'Day' D 'of' yyyy" },
+  apostrophe: |2024-09-05| as String { format: "dd MMM ''yy" }
+}

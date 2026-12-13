@@ -1,0 +1,4 @@
+{
+  "tags": ["output", "properties", "json", "error"],
+  "notes": "name = value with spaces is three words, not a pair."
+}

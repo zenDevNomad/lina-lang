@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  one: Strings.hammingDistance("karolin", "kathrin"),
+  same: Strings.hammingDistance("GATTACA", "GATTACA"),
+  allDiff: Strings.hammingDistance("abc", "xyz"),
+  caseDiff: Strings.hammingDistance("abc", "ABC"),
+  empty: Strings.hammingDistance("", "")
+}

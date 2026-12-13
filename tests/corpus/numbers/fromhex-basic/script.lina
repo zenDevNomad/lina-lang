@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  lower: Numbers.fromHex("ff"),
+  upper: Numbers.fromHex("FF"),
+  mixed: Numbers.fromHex("DeadBeef"),
+  zero: Numbers.fromHex("0")
+}

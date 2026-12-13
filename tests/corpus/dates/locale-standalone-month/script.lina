@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  ruFormat: |2024-03-05| as String { format: "d MMMM", locale: "ru" },
+  ruStandalone: |2024-03-05| as String { format: "LLLL", locale: "ru" },
+  enStandalone: |2024-03-05| as String { format: "LLLL", locale: "en" }
+}

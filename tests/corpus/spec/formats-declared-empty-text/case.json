@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "**Empty text** stays empty where the declared type accepts a String. Otherwise it becomes `null` if the type takes `null` (`Number | Null`) or the field is optional (`qty?: Number`)."
+}

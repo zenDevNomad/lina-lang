@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+---
+{ unicodeSigningMaterial: Crypto.HMACWith("clé-秘密", "transfer", "HmacSHA256"), unicodeMessage: Crypto.HMACWith("key", "Überweisung €250", "HmacSHA256") }

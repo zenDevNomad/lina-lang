@@ -1,0 +1,12 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "number" },
+      "active": { "type": "boolean" },
+      "name": { "type": "string" }
+    },
+    "required": ["id", "active", "name"]
+  }
+}

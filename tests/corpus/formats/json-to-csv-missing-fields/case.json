@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "csv",
+    "edge"
+  ],
+  "notes": "the header comes from the first record; later records are written by position."
+}

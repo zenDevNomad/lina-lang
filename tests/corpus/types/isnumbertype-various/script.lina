@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+type Qty = Number { format: "0" }
+type Seven = 7
+import Types from "lina::core::Types"
+---
+{
+  value: Types.isNumberType(typeOf(3.2)),
+  builtin: Types.isNumberType(Number),
+  withMeta: Types.isNumberType(Qty),
+  literal: Types.isNumberType(Seven),
+  string: Types.isNumberType(String)
+}

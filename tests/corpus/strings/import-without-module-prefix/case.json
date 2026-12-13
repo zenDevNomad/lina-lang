@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "import",
+    "error"
+  ],
+  "notes": "importing the module alone does not bring its functions into unqualified scope"
+}

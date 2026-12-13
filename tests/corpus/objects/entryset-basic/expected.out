@@ -1,0 +1,17 @@
+[
+  {
+    "key": "iban",
+    "value": "DE89370400440532013000",
+    "attributes": {}
+  },
+  {
+    "key": "currency",
+    "value": "EUR",
+    "attributes": {}
+  },
+  {
+    "key": "balance",
+    "value": 1520.75,
+    "attributes": {}
+  }
+]

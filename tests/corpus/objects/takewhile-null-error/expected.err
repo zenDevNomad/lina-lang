@@ -1,0 +1,2 @@
+LR001
+`takeWhile` cannot take null and Function `(v, k) -> …`

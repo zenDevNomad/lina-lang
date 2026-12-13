@@ -1,0 +1,11 @@
+[
+  "a" is SimpleType,
+  true is SimpleType,
+  1 is SimpleType,
+  |2024-01-01| is SimpleType,
+  |PT1H| is SimpleType,
+  |Z| is SimpleType,
+  null is SimpleType,
+  [1] is SimpleType,
+  "a" as Binary is SimpleType
+]

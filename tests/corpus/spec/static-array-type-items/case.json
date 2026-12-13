@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.compound",
+  "claim": "At run time every item is tested: `[1, \"a\"] is Array<Number>` is `false`, `[1, 2] is Array<Number>` is `true`, and a declared parameter of type `Array<String>` rejects `[1, 2]`."
+}

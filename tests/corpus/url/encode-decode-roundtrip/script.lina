@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+do {
+  var raw = "Müller & Söhne / Lager #3?"
+  ---
+  { encoded: URL.encodeURIComponent(raw), back: URL.decodeURIComponent(URL.encodeURIComponent(raw)) == raw }
+}

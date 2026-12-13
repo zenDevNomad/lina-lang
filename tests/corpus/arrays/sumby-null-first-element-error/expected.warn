@@ -1,0 +1,1 @@
+LC017 the function passed to `sumBy` must return `Number`, but returns `Null | 1`

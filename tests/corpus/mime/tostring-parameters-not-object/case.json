@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toString",
+    "error"
+  ],
+  "notes": "Parameters that are no object fail instead of being left out."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "Keys come from the header record; duplicate and empty names are kept. Every row has a key for every column of the header: a shorter row gets the missing fields as empty strings … Fields beyond the header are named `column_<index>` (0-based)."
+}

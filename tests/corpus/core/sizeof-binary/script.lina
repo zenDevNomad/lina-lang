@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ ascii: sizeOf("abc" as Binary), utf8: sizeOf("é" as Binary) }

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  bigger: Objects.divideBy({
+    a: 1,
+    b: 2,
+    c: 3
+  }, 10),
+  one: Objects.divideBy({ a: 1, b: 2 }, 1)
+}

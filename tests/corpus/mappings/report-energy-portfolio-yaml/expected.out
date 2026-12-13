@@ -1,0 +1,28 @@
+%YAML 1.2
+---
+report: Monthly generation 2026-09 (first 5 days)
+plants:
+  - name: Windpark Hoher Kamm
+    technology: wind
+    generationMWh: 1,977.2
+    capacityFactor: 39.2%
+    bestDay: 655
+    worstDay: 120.4
+    avgDay: "395.4"
+  - name: Solarfeld Talaue
+    technology: solar
+    generationMWh: "439.9"
+    capacityFactor: 20.4%
+    bestDay: 101.3
+    worstDay: 54.6
+    avgDay: "88.0"
+  - name: Windpark Nordmole
+    technology: wind
+    generationMWh: 1,433.7
+    capacityFactor: 39.8%
+    bestDay: 512.8
+    worstDay: 95.25
+    avgDay: "286.7"
+byTechnology:
+  wind: 3,410.9
+  solar: "439.9"

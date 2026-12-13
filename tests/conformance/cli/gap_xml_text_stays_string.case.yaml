@@ -1,0 +1,10 @@
+command: eval
+module: gap_xml_text_stays_string.lina
+payload:
+  file: gap_xml_text_stays_string.payload.xml
+expect:
+  json: gap_xml_text_stays_string.expected.json
+tags:
+- xml
+covers:
+- xml

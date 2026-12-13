@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "shift",
+    "timezone"
+  ],
+  "notes": "Fields reflect the shifted wall clock."
+}

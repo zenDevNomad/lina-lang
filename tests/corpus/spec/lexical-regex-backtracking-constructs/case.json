@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.regex",
+  "claim": "Patterns that need backtracking run on a backtracking engine (`fancy-regex`) instead: backreferences (`\\1`, `\\k<name>`), lookahead and lookbehind (`(?=…)`, `(?!…)`, `(?<=…)`, `(?<!…)`, lookbehind also of bounded variable width), `\\G`, atomic groups (`(?>…)`) and possessive quantifiers (`a*+`, `a++`, `a?+`, `a{2,3}+`)."
+}

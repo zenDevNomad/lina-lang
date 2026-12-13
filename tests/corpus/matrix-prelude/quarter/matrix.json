@@ -1,0 +1,208 @@
+{
+  "module": "lina::Prelude",
+  "function": "quarter",
+  "cases": [
+    {
+      "id": "typical",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(|2024-08-15|)\n",
+      "out": "3"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take null"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(\"A1\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take String `\"A1\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(\"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take String `\"\"`"
+      }
+    },
+    {
+      "id": "a0-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(42)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `42`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take Number `42`"
+      }
+    },
+    {
+      "id": "a0-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take Number `2.5`"
+      }
+    },
+    {
+      "id": "a0-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(-3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take Number `-3`"
+      }
+    },
+    {
+      "id": "a0-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "a0-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter([\"A1\", \"B2\", \"A1\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter({sku: \"A1\", qty: 2})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(|2024-02-29|)\n",
+      "out": "1"
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(|2024-03-15T09:30:00+01:00|)\n",
+      "out": "1"
+    },
+    {
+      "id": "a0-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(|2024-03-15T23:59:30|)\n",
+      "out": "1"
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter(|09:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a0-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\nquarter((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date | DateTime | LocalDateTime`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`quarter` cannot take Function `(x:Any) -> …`"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.implicit",
+  "claim": "Implicit lambdas nest; an inner `$` refers to the innermost one (`[[1, 2], [3]] map ($ map $ * 10)`)."
+}

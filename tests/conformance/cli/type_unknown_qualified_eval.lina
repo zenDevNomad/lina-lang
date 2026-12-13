@@ -1,0 +1,4 @@
+%lina 0.1
+type Customer = Shop.Customer
+---
+{} is Customer

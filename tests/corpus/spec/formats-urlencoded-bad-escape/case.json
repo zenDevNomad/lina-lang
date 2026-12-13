@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.urlencoded.reader",
+  "claim": "A `%` without two hexadecimal digits after it, and escaped bytes that are not valid in the charset (`%e9` in UTF-8), are errors that give their byte offset (\"invalid escape: the escaped bytes are not UTF-8 (offset 6)\")."
+}

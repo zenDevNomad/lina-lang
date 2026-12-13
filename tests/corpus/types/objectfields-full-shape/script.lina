@@ -1,0 +1,6 @@
+%lina 0.1
+output application/lina
+type Driver = { licence: String, rating?: Number }
+import Types from "lina::core::Types"
+---
+Types.objectFields(Driver)

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.comments",
+  "claim": "A block comment without a closing `*/` MUST be reported as an error."
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import { countMatches } from "lina::core::Strings"
+---
+{
+  find: find("abcabc", /(?<=a)b/),
+  overlapping: find("aaaa", /(?=aa)/),
+  count: "aaaa" countMatches /(?=aa)/,
+  dynamic: "x-1 y-2" scan "(?<=-)\\d" as Regex
+}

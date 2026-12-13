@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "range",
+    "find",
+    "indexOf",
+    "limits",
+    "distinct",
+    "remove"
+  ],
+  "flags": [
+    "--max-items=32",
+    "--max-steps=1000"
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {"no": "S-1001", "issued": "2026-08-20", "terms": "NET30", "paid": false},
+  {"no": "S-1002", "issued": "2026-09-28", "terms": "NET14", "paid": false},
+  {"no": "S-1003", "issued": "2026-09-12", "terms": "EOM", "paid": true},
+  {"no": "S-1004", "issued": "2026-10-14", "terms": "COD", "paid": false},
+  {"no": "S-1005", "issued": "2026-07-01", "terms": "UNKNOWN", "paid": false}
+]

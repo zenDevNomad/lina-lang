@@ -1,0 +1,3 @@
+{
+  b: "6869" as Binary {base: "16"}
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

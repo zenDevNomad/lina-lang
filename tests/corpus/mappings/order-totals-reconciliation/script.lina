@@ -1,0 +1,22 @@
+%lina 0.1
+output application/json
+var r2 = (n) -> round(n * 100) / 100
+var computed = payload.items reduce ((it, acc = { net: 0, tax: 0 }) -> { net: acc.net + it.qty * it.price, tax: acc.tax + it.qty * it.price * it.taxRate })
+var shipping = payload.shipping ?? 0
+var grand = r2(computed.net + computed.tax + shipping)
+var diff = r2(grand - payload.declaredTotal)
+---
+{
+  orderId: payload.orderId,
+  net: r2(computed.net),
+  tax: r2(computed.tax),
+  shipping: shipping,
+  computedTotal: grand,
+  declaredTotal: payload.declaredTotal,
+  status: if (abs(diff) <= 0.01)
+    "MATCHED"
+  else
+    "MISMATCH",
+  (difference: diff) if abs(diff) > 0.01,
+  (reviewQueue: "FIN-ORDER-REVIEW") if abs(diff) > 1
+}

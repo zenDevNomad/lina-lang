@@ -1,0 +1,11 @@
+{
+  "names": [
+    "attachment"
+  ],
+  "file": {
+    "name": "attachment",
+    "filename": "readings.txt",
+    "subtype": "form-data"
+  },
+  "text": "m1=4.2\r\nm2=4.4"
+}

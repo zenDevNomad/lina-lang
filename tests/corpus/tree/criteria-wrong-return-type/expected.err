@@ -1,0 +1,2 @@
+LR001
+the criteria must return a Boolean, got Array `[{kind: "Array", selector: 0, namespace: null}]`

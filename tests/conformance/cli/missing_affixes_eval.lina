@@ -1,0 +1,20 @@
+input payload: {
+  value: String,
+  alreadySuffixed: String,
+  alreadyPrefixed: String,
+  alreadyWrapped: String,
+  suffix: String,
+  prefix: String,
+  wrapper: String,
+  empty: Null
+}
+---
+{
+  appended: appendIfMissing(payload.value, payload.suffix),
+  appendedExisting: appendIfMissing(payload.alreadySuffixed, payload.suffix),
+  prepended: prependIfMissing(payload.value, payload.prefix),
+  prependedExisting: prependIfMissing(payload.alreadyPrefixed, payload.prefix),
+  wrapped: wrapIfMissing(payload.value, payload.wrapper),
+  wrappedExisting: wrapIfMissing(payload.alreadyWrapped, payload.wrapper),
+  nullWrapped: wrapIfMissing(payload.empty, payload.wrapper)
+}

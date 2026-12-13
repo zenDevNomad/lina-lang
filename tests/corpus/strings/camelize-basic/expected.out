@@ -1,0 +1,8 @@
+{
+  "snake": "shipmentTrackingId",
+  "single": "warehouse",
+  "alreadyCamel": "orderLineItem",
+  "leadingUnderscore": "internalRef",
+  "trailingUnderscore": "cargoWeight",
+  "doubleUnderscore": "portOfCall"
+}

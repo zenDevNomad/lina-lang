@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "format"
+  ],
+  "notes": "Number formatting rounds half up (2.5 with pattern 0 gives 3), not half even."
+}

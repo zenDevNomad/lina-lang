@@ -1,0 +1,11 @@
+{
+  "current": {
+    "id": "venue-88",
+    "name": "Kulturhalle Nord",
+    "capacity": 450,
+    "accessible": false,
+    "contact": {"email": "office@kulturhalle-nord.example", "phone": "+43 1 555 0188", "fax": "+43 1 555 0189"},
+    "version": 6,
+    "updatedBy": "import-job"
+  }
+}

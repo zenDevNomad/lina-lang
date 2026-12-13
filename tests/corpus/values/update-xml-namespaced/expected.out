@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<t:bill xmlns:t="urn:telco:billing">
+  <t:msisdn>+4915100000</t:msisdn>
+  <t:amount>0.00</t:amount>
+</t:bill>

@@ -1,0 +1,13 @@
+{
+  "items": [
+    { "name": "Ada", "region": "eu" },
+    { "name": "Grace", "region": "us" },
+    { "name": "Linus", "region": "eu" }
+  ],
+  "meta": {
+    "a": "b",
+    "c": "d"
+  },
+  "code": "abcd",
+  "empty": null
+}

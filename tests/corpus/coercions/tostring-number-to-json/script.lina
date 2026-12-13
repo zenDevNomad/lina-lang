@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{
+  fr: Coercions.toString(1234.5, "#,##0.00", "fr"),
+  ch: Coercions.toString(1234.5, "#,##0.00", "de-CH"),
+  us: Coercions.toString(1234.5, "#,##0.00", "en-US"),
+  percent: Coercions.toString(0.256, "0%")
+}

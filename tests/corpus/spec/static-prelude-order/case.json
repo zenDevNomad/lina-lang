@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.stdlib",
+  "claim": "A module additionally sees, without an import and after `lina::Core`, the Lina prelude: the module `lina::Prelude` and then `lina::core::Arrays`, `lina::core::Strings`, `lina::core::Objects`, `lina::core::Numbers`, `lina::core::Dates`, `lina::util::Coercions` and `lina::core::Binaries`, looked up in that order."
+}

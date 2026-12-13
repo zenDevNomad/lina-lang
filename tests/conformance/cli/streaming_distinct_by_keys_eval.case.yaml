@@ -1,0 +1,12 @@
+command: eval
+module: streaming_distinct_by_keys_eval.lina
+payload:
+  file: streaming_distinct_by_keys_eval.payload.ndjson
+expect:
+  json: streaming_distinct_by_keys_eval.expected.json
+tags:
+- collections
+- streaming
+covers:
+- collections
+- streaming

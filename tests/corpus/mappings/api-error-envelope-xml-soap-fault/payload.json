@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "code": "BILL-0042",
+  "title": "Customer account is not billable",
+  "errors": [
+    {"pointer": "/customer/accountNumber", "detail": "account closed on 2026-06-30"},
+    {"pointer": "/period/end", "detail": "period end before start"}
+  ]
+}

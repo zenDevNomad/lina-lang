@@ -1,0 +1,12 @@
+--XB
+Content-Disposition: form-data; name="a"
+Content-Type: application/lina
+
+{a: |2020-01-01|}
+--XB
+Content-Disposition: form-data; name="p"
+Content-Type: text/x-java-properties
+
+b=1
+a=2
+--XB--

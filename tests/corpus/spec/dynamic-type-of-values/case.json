@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values",
+  "claim": "Every value has exactly one of the types below; `typeOf(v)` returns it as a Type value."
+}

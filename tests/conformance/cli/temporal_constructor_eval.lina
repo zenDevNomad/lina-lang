@@ -1,0 +1,30 @@
+%lina 0.1
+output application/json
+input payload: {
+  localTimeParts: { hour: Number, minutes: Number, seconds: Number },
+  localDateTimeParts: { year: Number, month: Number, day: Number, hour: Number, minutes: Number, seconds: Number },
+  dateParts: { year: Number, month: Number, day: Number },
+  timeParts: { hour: Number, minutes: Number, seconds: Number, timezone: String },
+  dateTimeParts: { year: Number, month: Number, day: Number, hour: Number, minutes: Number, seconds: Number, timezone: String }
+}
+---
+{
+  builtLocalTime: localTime(payload.localTimeParts),
+  builtLocalDateTime: localDateTime(payload.localDateTimeParts),
+  builtTime: time({
+    hour: payload.timeParts.hour,
+    minutes: payload.timeParts.minutes,
+    seconds: payload.timeParts.seconds,
+    timeZone: toTimeZone(payload.timeParts.timezone)
+  }),
+  builtDate: date(payload.dateParts),
+  builtDateTime: dateTime({
+    year: payload.dateTimeParts.year,
+    month: payload.dateTimeParts.month,
+    day: payload.dateTimeParts.day,
+    hour: payload.dateTimeParts.hour,
+    minutes: payload.dateTimeParts.minutes,
+    seconds: payload.dateTimeParts.seconds,
+    timeZone: toTimeZone(payload.dateTimeParts.timezone)
+  })
+}

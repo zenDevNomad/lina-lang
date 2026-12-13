@@ -1,0 +1,24 @@
+{
+  "amounts": [
+    [
+      "100"
+    ],
+    [
+      "5"
+    ]
+  ],
+  "notFollowed": [
+    [
+      "a1"
+    ],
+    [
+      "a3"
+    ]
+  ],
+  "contains": true,
+  "split": [
+    "camel",
+    "Case",
+    "Words"
+  ]
+}

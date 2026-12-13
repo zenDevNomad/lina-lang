@@ -1,0 +1,32 @@
+--XB
+Content-Type: application/xml
+Content-Disposition: form-data; name="a"
+
+<r>
+  <s>1</s>
+</r>
+--XB
+Content-Type: application/csv
+Content-Disposition: form-data; name="c"
+
+a,b
+1,2
+
+--XB
+Content-Type: application/x-www-form-urlencoded
+Content-Disposition: form-data; name="y"
+
+q=a+b
+--XB
+Content-Type: application/yaml
+Content-Disposition: form-data; name="m"
+
+a: 1
+--XB
+Content-Type: application/lina
+Content-Disposition: form-data; name="d"
+
+{
+  a: 1
+}
+--XB--

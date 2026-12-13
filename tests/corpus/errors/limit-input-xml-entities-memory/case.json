@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "input",
+    "memory",
+    "xml"
+  ],
+  "notes": "the XML reader checks the watch as entities expand, also when each replacement text is short",
+  "flags": [
+    "--max-memory=64M"
+  ]
+}

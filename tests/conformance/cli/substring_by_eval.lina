@@ -1,0 +1,6 @@
+input payload: { label: String, empty: Null }
+---
+{
+  segments: substringBy(payload.label, (char, index) -> char == "~" || char == "=" || char == "_"),
+  emptySegments: substringBy(payload.empty, (char, index) -> char == "_")
+}

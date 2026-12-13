@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 3f2ce0c630a7cc8d3df0ab366bf15f3d5ffb55acb8fd3164673d30c8828c16a9 # shrinks to source = "%lina 0.1\ninput payload: { id: Number }\n---\n{\n  a: upper(payload.as)\n}\n"
+cc 3fb17e1085d367dfc394c43f85fafbd3fcaea89aec36ac242d7379ccca3344b5 # shrinks to source = "---\nmatch ({ \"\\\\\": true }) { { \"\\\\\": value } -> value, _ -> null }\n"
+cc fd2e495c0e6e521f6f2311f7783e9c086ab9396dbcd87c72010d2c3143f4335d # shrinks to source = "%lina 0.1\ninput payload: { id: Number }\n---\n{\n  a: payload.name\n}\n"

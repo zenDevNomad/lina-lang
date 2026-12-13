@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+payload
+  map {
+    sku: $.sku,
+    qty: $.qty as Number,
+    price: $.price as Number,
+    active: $.active as Boolean,
+    types: [typeOf($.qty), typeOf($.active)]
+  }

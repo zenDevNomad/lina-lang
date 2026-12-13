@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "do",
+    "error"
+  ],
+  "notes": "a do block without declarations must not contain the --- separator."
+}

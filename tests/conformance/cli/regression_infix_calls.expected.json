@@ -1,0 +1,11 @@
+{
+  "joined": "a,b",
+  "chained": "a+b+c",
+  "starts": true,
+  "mapped": [
+    "A",
+    "B"
+  ],
+  "reduced": 6,
+  "multiline": "1-2-3"
+}

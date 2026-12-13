@@ -1,0 +1,8 @@
+{
+  "totalCount": 87,
+  "records": [
+    {"shipmentId": "SHP-10041", "state": "IN_TRANSIT", "route": {"from": "Rotterdam", "to": "Basel"}},
+    {"shipmentId": "SHP-10042", "state": "DELIVERED", "route": {"from": "Hamburg", "to": "Linz"}},
+    {"shipmentId": "SHP-10043", "state": "PENDING", "route": {"from": "Antwerp", "to": "Graz"}}
+  ]
+}

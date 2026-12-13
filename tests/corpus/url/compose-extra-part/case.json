@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "compose",
+    "error"
+  ],
+  "notes": "compose takes one text part more than its values; a part no value comes before fails rather than vanish."
+}

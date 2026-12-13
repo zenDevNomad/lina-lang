@@ -1,0 +1,10 @@
+command: eval
+module: string_prefix_suffix_null_eval.lina
+payload:
+  file: string_prefix_suffix_null_eval.payload.json
+expect:
+  json: string_prefix_suffix_null_eval.expected.json
+tags:
+- strings
+covers:
+- strings

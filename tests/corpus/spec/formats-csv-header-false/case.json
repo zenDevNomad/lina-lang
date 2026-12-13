@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "With `header=false` every field is named `column_<index>`, and the first row's fields are the columns that shorter rows are filled up to."
+}

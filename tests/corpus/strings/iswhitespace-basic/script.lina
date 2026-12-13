@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  spaces: Strings.isWhitespace("   "),
+  tabsNewlines: Strings.isWhitespace("\t\n\r "),
+  text: Strings.isWhitespace(" a "),
+  empty: Strings.isWhitespace(""),
+  nullInput: Strings.isWhitespace(null)
+}

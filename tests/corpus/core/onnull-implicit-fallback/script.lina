@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[{ nickname: null, name: "Ana" }, { nickname: "Bo", name: "Bob" }] map ($.nickname onNull $.name)

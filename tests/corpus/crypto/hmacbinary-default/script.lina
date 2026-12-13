@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Crypto from "lina::Crypto"
+---
+Crypto.HMACBinary("s3cr3t" as Binary, "batch-0091" as Binary)

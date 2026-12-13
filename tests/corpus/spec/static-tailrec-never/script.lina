@@ -1,0 +1,4 @@
+@TailRec
+var f = (n) -> n
+---
+f(3)

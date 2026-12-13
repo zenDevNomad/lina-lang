@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "join",
+    "edge"
+  ],
+  "notes": "merging l and r with ++ keeps both copies of overlapping keys"
+}

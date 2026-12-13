@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  accented: Strings.pluralize("café"),
+  german: Strings.pluralize("straße"),
+  emoji: Strings.pluralize("🚚"),
+  digits: Strings.pluralize("123"),
+  alnum: Strings.pluralize("sku42")
+}

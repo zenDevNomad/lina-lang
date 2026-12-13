@@ -1,0 +1,16 @@
+{
+  "carrier": "DHL",
+  "legs": [
+    {
+      "from": "FRA",
+      "to": "JFK",
+      "km": 6200
+    },
+    {
+      "from": "JFK",
+      "to": "ORD",
+      "km": 1190
+    }
+  ],
+  "insured": true
+}

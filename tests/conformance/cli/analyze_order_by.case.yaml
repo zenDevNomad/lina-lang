@@ -1,0 +1,10 @@
+command: analyze
+module: analyze_order_by.lina
+expect:
+  error_contains: the function passed to `orderBy` must return `Comparable`
+tags:
+- analysis
+- transforms
+covers:
+- analysis
+- transforms

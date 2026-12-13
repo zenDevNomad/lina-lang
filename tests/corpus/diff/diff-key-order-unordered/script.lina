@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Diff from "lina::util::Diff"
+---
+Diff.diff({ a: 1, b: 2 }, { b: 2, a: 1 }, { unordered: true })

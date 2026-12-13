@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.writer",
+  "claim": "An element with mixed content (a `__text` entry next to child elements) is written without any indentation inside it, since indentation would add text to it: `<p>a <b>x</b> z</p>`."
+}

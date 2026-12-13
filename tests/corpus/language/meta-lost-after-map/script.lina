@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+var tagged = [1, 2] <~ { batch: "B7" }
+---
+{
+  mapped: ((tagged
+    map $ * 2)).^,
+  plus: (tagged ++ [3]).^
+}

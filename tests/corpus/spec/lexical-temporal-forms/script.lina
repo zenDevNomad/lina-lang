@@ -1,0 +1,15 @@
+[
+  typeOf(|2024-02-29|),
+  typeOf(|2024-01-01T10:00|),
+  typeOf(|2024-01-01T10:00:00Z|),
+  typeOf(|10:00|),
+  typeOf(|10:00:00+02:00|),
+  typeOf(|Z|),
+  typeOf(|-05:00|),
+  typeOf(|P1Y2M3D|),
+  typeOf(|P2W|),
+  typeOf(|PT1H30M|),
+  typeOf(|PT1.5S|),
+  typeOf(|P1MT2H|),
+  |10:00:00.123456789|
+]

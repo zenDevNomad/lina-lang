@@ -1,0 +1,2 @@
+LR012
+the regular expression /(a|aa)+(?=c)/ needs more than 1000000 backtracking steps on this input

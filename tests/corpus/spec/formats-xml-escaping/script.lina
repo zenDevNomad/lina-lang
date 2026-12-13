@@ -1,0 +1,3 @@
+output application/xml indent=false, writeDeclaration=false, encoding="US-ASCII"
+---
+{ r @(q: "a\"b\tc\nd\re"): ">a]]>b<&\u0085\u0141" }

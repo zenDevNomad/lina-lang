@@ -1,0 +1,25 @@
+{
+  "docNumber": 4471235,
+  "orderRef": "4500019922",
+  "orderDate": "20260402",
+  "soldTo": "0000100234",
+  "shipTo": {
+    "id": "0000100299",
+    "name": "Mercator Depot Zwolle",
+    "city": "Zwolle"
+  },
+  "items": [
+    {
+      "position": 10,
+      "material": "HAMMER-CLAW-16",
+      "qty": 40,
+      "unit": "PCE"
+    },
+    {
+      "position": 20,
+      "material": "NAILS-GALV-60",
+      "qty": 2.5,
+      "unit": "KGM"
+    }
+  ]
+}

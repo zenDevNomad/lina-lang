@@ -1,0 +1,11 @@
+output application/json indent=false
+import lina::Runtime
+var fs = {
+  "lib/main.lina": "import * from \"./model/Total.lina\"\nschema N from \"amount.json\" format application/json\ninput payload schema N\n---\ntotal(payload)",
+  "lib/model/Total.lina": "export var total = (n) -> do {\n import * from \"../Offset.lina\"\n ---\n n + offset\n}",
+  "lib/Offset.lina": "export var offset = 2",
+  "Offset.lina": "export var offset = 100",
+  "lib/amount.json": "{\"type\":\"number\",\"minimum\":1}"
+}
+---
+[Runtime.eval("/lib/main.lina", fs, {}, { payload: 40 }).result.value, Runtime.eval("lib/main.lina", fs, {}, { payload: 0 }).success]

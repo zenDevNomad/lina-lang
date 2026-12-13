@@ -1,0 +1,11 @@
+command: eval
+module: partition_count_by.lina
+payload:
+  file: partition_count_by.payload.json
+expect:
+  json: partition_count_by.expected.json
+tags:
+- shaping
+- transforms
+covers:
+- transforms

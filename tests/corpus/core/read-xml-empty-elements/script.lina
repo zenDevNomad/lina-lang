@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ plain: read("<a><b/><c></c><d> </d></a>", "application/xml"), nullOnEmpty: read("<a><b/><c></c></a>", "application/xml", { nullValueOn: "empty" }) }

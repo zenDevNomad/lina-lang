@@ -1,0 +1,4 @@
+%lina 0.1
+output text/plain
+---
+write({ a: 1, b: [true, null] }, "application/json")

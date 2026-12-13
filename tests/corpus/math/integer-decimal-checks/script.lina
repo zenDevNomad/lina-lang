@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  intOne: isInteger(1),
+  decOne: isInteger(1.0),
+  half: isDecimal(0.5),
+  quotient: isInteger(10 / 2),
+  sci: isInteger(1e3),
+  decimalQuotient: isDecimal(7 / 2)
+}

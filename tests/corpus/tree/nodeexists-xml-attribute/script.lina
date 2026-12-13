@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+{
+  attr: Tree.nodeExists(payload, (v, p) -> Tree.isAttributeType(p) && v == "urgent"),
+  text: Tree.nodeExists(payload, (v, p) -> v == "urgent" && !Tree.isAttributeType(p))
+}

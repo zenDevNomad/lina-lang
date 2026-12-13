@@ -1,0 +1,10 @@
+command: eval
+module: xml_key_attributes_eval.lina
+expect:
+  text: xml_key_attributes_eval.expected.txt
+tags:
+- objects
+- xml
+covers:
+- objects
+- xml

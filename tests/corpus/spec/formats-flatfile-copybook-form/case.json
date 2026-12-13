@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.flatfile.copybook",
+  "claim": "A copybook is UTF-8 text, read as a schema of form `COPYBOOK`."
+}

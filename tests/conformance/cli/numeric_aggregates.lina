@@ -1,0 +1,6 @@
+input payload: { amounts: Array<Number> }
+---
+{
+  total: sum(payload.amounts),
+  average: avg(payload.amounts)
+}

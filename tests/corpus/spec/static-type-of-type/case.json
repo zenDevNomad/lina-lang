@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.compound",
+  "claim": "`Type<T>` is the type values describing `T`: `String is Type<String>` is `true`."
+}

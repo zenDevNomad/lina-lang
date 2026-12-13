@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "functions",
+    "types",
+    "array",
+    "error"
+  ],
+  "notes": "The items of an argument are checked against the declared item type, not coerced."
+}

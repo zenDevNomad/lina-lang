@@ -1,0 +1,10 @@
+do {
+  ns q urn:q
+  ---
+  {
+    q#a @(q#b: "1", c: 2): "v",
+    d: {
+      q#e: 1
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

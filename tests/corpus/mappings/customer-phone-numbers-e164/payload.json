@@ -1,0 +1,7 @@
+[
+  {"id": "C-01", "country": "DE", "phone": "(030) 1234-5678", "mobile": "0171 98 76 543"},
+  {"id": "C-02", "country": "FR", "phone": "+33 1 42 68 53 00", "mobile": null},
+  {"id": "C-03", "country": "US", "phone": "212.555.0147", "mobile": "1-646-555-0199"},
+  {"id": "C-04", "country": "IT", "phone": "0039 06 6982 1234", "mobile": ""},
+  {"id": "C-05", "country": "PL", "phone": "ext. 12", "mobile": "600 700 800"}
+]

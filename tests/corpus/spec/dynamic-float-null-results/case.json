@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.overflow",
+  "claim": "`Math::log10` and `Math::logn` of zero or a negative number, and `Math::asin` and `Math::acos` outside -1..1, are `null` instead"
+}

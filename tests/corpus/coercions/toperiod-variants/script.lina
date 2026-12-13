@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  ym: Coercions.toPeriod("P1Y2M"),
+  days: Coercions.toPeriod("P10D"),
+  weeks: Coercions.toPeriod("P2W"),
+  hours: Coercions.toPeriod("PT36H"),
+  fraction: Coercions.toPeriod("PT0.25S"),
+  negative: Coercions.toPeriod("-P1D")
+}

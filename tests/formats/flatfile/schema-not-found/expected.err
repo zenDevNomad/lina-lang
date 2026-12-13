@@ -1,0 +1,1 @@
+error[LR007]: cannot read the input `payload` as flat file: cannot find the resource `resources/missing.ffd`

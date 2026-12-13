@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "import",
+    "export",
+    "error"
+  ],
+  "notes": "import * binds only exported names; a private one is LC014, not an input."
+}

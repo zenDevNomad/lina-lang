@@ -1,0 +1,6 @@
+{
+  n: Number,
+  s: String,
+  d: Date,
+  b: Boolean
+}

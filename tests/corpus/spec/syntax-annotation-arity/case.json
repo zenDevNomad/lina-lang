@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "(`@Unit()` is \"`@Unit` takes 1 to 2 arguments, but was given 0\"; without defaults it is \"takes N arguments\")"
+}

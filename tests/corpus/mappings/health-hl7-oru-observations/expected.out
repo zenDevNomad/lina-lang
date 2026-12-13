@@ -1,0 +1,49 @@
+{
+  "orderId": "FL-88231",
+  "results": [
+    {
+      "seq": 1,
+      "code": "718-7",
+      "name": "Hemoglobin",
+      "value": 11.2,
+      "unit": "g/dL",
+      "referenceRange": {
+        "low": 12,
+        "high": 15.5
+      },
+      "abnormal": true
+    },
+    {
+      "seq": 2,
+      "code": "6690-2",
+      "name": "Leukocytes",
+      "value": 7.4,
+      "unit": "10*3/uL",
+      "referenceRange": {
+        "low": 4,
+        "high": 10
+      },
+      "abnormal": false
+    },
+    {
+      "seq": 3,
+      "code": "5778-6",
+      "name": "Urine color",
+      "value": "straw",
+      "unit": null,
+      "abnormal": false
+    },
+    {
+      "seq": 4,
+      "code": "777-3",
+      "name": "Platelets",
+      "value": null,
+      "unit": "10*3/uL",
+      "referenceRange": {
+        "low": 150,
+        "high": 400
+      },
+      "abnormal": false
+    }
+  ]
+}

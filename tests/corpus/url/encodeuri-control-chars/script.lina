@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+{ tab: URL.encodeURI("a\tb"), newline: URL.encodeURI("line1\nline2") }

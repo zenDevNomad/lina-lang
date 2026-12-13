@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+[
+  |2024-02-29| as Key,
+  |P1D| as Key,
+  ("abc" as Binary) as Key,
+  /a(b)?/ as Key,
+  |10:20| as Key
+]

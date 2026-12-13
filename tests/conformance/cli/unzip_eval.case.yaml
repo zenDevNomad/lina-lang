@@ -1,0 +1,10 @@
+command: eval
+module: unzip_eval.lina
+payload:
+  file: unzip_eval.payload.json
+expect:
+  json: unzip_eval.expected.json
+tags:
+- collections
+covers:
+- collections

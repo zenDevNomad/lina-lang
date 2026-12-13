@@ -1,0 +1,10 @@
+do {
+  ns ns0 urn:x
+  ---
+  {
+    ns0#a: {
+      ns0#b: "1",
+      c: "2"
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

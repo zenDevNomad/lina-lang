@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.declared",
+  "claim": "a CSV input is an array of rows whose fields are text, so `input payload: Array<{ address: { city: String } }> format application/csv` warns that the field `address` is declared as Object"
+}

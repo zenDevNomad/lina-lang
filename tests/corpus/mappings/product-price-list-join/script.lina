@@ -1,0 +1,37 @@
+%lina 0.1
+output application/json
+import { leftJoin } from "lina::core::Arrays"
+var listName = params.pricelist ?? "RETAIL"
+var prices = lookup
+  filter $.pricelist == listName
+var asOf = |2026-07-01|
+var gross = (net: Number, vat: Number): Number -> round(net * (1 + vat / 100) * 100) / 100
+var joined = leftJoin(payload, prices, (p) -> p.sku, (pr) -> pr.sku)
+---
+{
+  pricelist: listName,
+  asOf: asOf,
+  items: joined
+    map ((row) -> do {
+      var active = row.r? && row.r.validFrom as Date <= asOf
+      ---
+      {
+        sku: row.l.sku,
+        name: row.l.name,
+        listPrice: row.r.price as Number ?? null,
+        validFrom: row.r.validFrom ?? null,
+        priceWithVat: if (row.r?)
+          gross(row.r.price as Number, row.l.vat)
+        else
+          null,
+        status: if (!row.r?)
+          "MISSING_PRICE"
+        else if (active)
+          "PRICED"
+        else
+          "FUTURE_PRICE"
+      }
+    }),
+  missing: ((joined
+    filter !$.r?)).l.sku
+}

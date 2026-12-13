@@ -1,0 +1,1 @@
+"\n5| try(() -> 1 as Date).error.location\n             ^^^^^^^^^"

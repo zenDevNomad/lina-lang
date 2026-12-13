@@ -1,0 +1,10 @@
+{
+  "matches": false,
+  "diffs": [
+    {
+      "expected": "2",
+      "actual": "1",
+      "path": "payload.a"
+    }
+  ]
+}

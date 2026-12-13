@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  due: |2024-01-31| + Periods.months(1),
+  renewal: |2024-02-29| + Periods.years(1),
+  ship: |2024-12-30| + Periods.days(3),
+  alarm: |2024-06-01T22:00:00Z| + Periods.hours(3) + Periods.minutes(15)
+}

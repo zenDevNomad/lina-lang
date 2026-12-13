@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  hexToB64: Binaries.toBase64(Binaries.fromHex("1f8b0800")),
+  b64ToHex: Binaries.toHex(Binaries.fromBase64("H4sIAA==")),
+  roundtrip: Binaries.fromBase64(Binaries.toBase64("Ölhafen" as Binary)) as String
+}

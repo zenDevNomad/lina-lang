@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "assertion",
+    "error"
+  ],
+  "notes": "a postfix ! must follow a selector."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "flatten",
+    "null"
+  ],
+  "notes": "top-level null elements are kept as null instead of being dropped."
+}

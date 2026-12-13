@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "csv",
+    "encoding",
+    "errors"
+  ],
+  "notes": "Bytes that are not UTF-8 are an error with their offset, not U+FFFD."
+}

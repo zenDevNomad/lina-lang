@@ -1,0 +1,34 @@
+{
+  "int": {
+    "value": 42,
+    "kind": "Number"
+  },
+  "neg": {
+    "value": -7,
+    "kind": "Number"
+  },
+  "float": {
+    "value": 3.5,
+    "kind": "Number"
+  },
+  "bool": {
+    "value": false,
+    "kind": "Boolean"
+  },
+  "tilde": {
+    "value": null,
+    "kind": "Null"
+  },
+  "quotedNum": {
+    "value": "42",
+    "kind": "String"
+  },
+  "date": {
+    "value": "2024-06-30",
+    "kind": "String"
+  },
+  "str": {
+    "value": "plain text",
+    "kind": "String"
+  }
+}

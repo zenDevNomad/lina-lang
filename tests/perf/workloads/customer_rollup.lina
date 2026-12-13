@@ -1,0 +1,10 @@
+---
+payload
+  filter ((item) -> item.active && contains(item.tags, "vip"))
+  orderBy ((item) -> item.meta.score)
+  map ((item) -> {
+    id: item.id,
+    region: item.region,
+    score: item.meta.score,
+    tags: item.tags
+  })

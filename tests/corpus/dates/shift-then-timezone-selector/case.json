@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "timezone",
+    "shift",
+    "selector"
+  ],
+  "notes": "After shifting to a region, the timezone selector reports the region id; after shifting to an offset, the offset."
+}

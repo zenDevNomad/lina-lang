@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[{ zip: "10115" }, { zip: "80331" }] contains { zip: "80331" }

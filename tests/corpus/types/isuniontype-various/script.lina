@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+type Lane = "north" | "south"
+type Ref = String | Number
+type Plain = String
+import Types from "lina::core::Types"
+---
+{
+  literals: Types.isUnionType(Lane),
+  mixed: Types.isUnionType(Ref),
+  plain: Types.isUnionType(Plain),
+  valueType: Types.isUnionType(typeOf("north"))
+}

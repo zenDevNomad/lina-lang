@@ -1,0 +1,25 @@
+%lina 0.1
+output application/xml
+var hourOf = (ts: String): Number -> (ts as LocalDateTime).hour
+var slot = (h: Number): String -> h as String { format: "00" } ++ ":00"
+var answered = payload.cdrs
+  filter $.answered
+var byHour = ((payload.cdrs
+  groupBy hourOf($.start) as String)) pluck ((calls, h) -> { hour: h as Number, calls: calls })
+---
+{
+  TrafficReport @(cell: payload.cellId, date: payload.date): {
+    Totals @(calls: sizeOf(payload.cdrs), answered: sizeOf(answered)): { Seconds: sum(payload.cdrs.durationSec), AnswerRate: (sizeOf(answered) / sizeOf(payload.cdrs)) as String { format: "0%" } },
+    (byHour
+      orderBy $.hour
+      map ((b) -> {
+        Hour @(slot: slot(b.hour)): {
+          Calls: sizeOf(b.calls),
+          Answered: sizeOf(b.calls
+            filter $.answered),
+          TotalSeconds: sum(b.calls.durationSec),
+          LongestMsisdn: (b.calls maxBy $.durationSec).msisdn
+        }
+      }))
+  }
+}

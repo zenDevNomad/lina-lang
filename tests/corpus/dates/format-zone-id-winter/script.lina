@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+var t = |2024-01-05T07:04:09Z| >> "America/New_York"
+---
+{
+  vv: t as String { format: "VV" },
+  zzz: t as String { format: "zzz" },
+  local: t as String { format: "yyyy-MM-dd HH:mm z" }
+}

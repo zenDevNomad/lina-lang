@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="CustomerCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="vip"/>
+      <xs:enumeration value="standard"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DisplayName">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="3"/>
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="AdultAge">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="18"/>
+      <xs:maxInclusive value="99"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="customer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="kind" type="CustomerCode"/>
+        <xs:element name="name" type="DisplayName"/>
+        <xs:element name="age" type="AdultAge"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

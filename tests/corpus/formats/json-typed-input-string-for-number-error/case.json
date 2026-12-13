@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "json",
+    "input",
+    "contract",
+    "error"
+  ],
+  "notes": "JSON has typed values: text where a Number is declared is not converted."
+}

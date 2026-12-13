@@ -1,0 +1,6 @@
+{
+  "items": [
+    { "active": false, "name": "Ada", "score": 9 },
+    { "active": true, "name": "Grace", "score": 12 }
+  ]
+}

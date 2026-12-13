@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "String | Regex, Key, Uri, TimeZone | the text as pattern, key name, URI or zone … DateTime, Time | TimeZone | its zone, as `.timezone` gives it"
+}

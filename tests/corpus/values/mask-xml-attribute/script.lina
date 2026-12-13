@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+import Values from "lina::util::Values"
+---
+Values.mask(payload, Values.attr("pin")) with ((it, index) -> "0000")

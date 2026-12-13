@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.gating.coercion",
+  "claim": "The runtime converts nothing implicitly ([4.7.1](dynamic.md#dyn.coercion.implicit)): `\"1\" + 1`, `\"10\" > 9`, `if (\"true\")`, `abs(\"3\")` and `isLeapYear(1)` fail with `LR001`, and the help names the explicit form (`\"1\" as Number`)."
+}

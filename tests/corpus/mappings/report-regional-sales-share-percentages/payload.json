@@ -1,0 +1,11 @@
+{
+  "period": "Q3 2026",
+  "sales": [
+    {"region": "DACH", "net": 182340.5},
+    {"region": "UK&I", "net": 96210.0},
+    {"region": "DACH", "net": 44100.25},
+    {"region": "France", "net": 120875.75},
+    {"region": "UK&I", "net": 15330.0},
+    {"region": "Nordics", "net": 8790.4}
+  ]
+}

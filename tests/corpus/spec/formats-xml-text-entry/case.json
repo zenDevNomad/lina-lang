@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.mapping",
+  "claim": "An entry named `__text` (without namespace) writes its value as content of the enclosing element: text for scalars, children for objects, each item for arrays; an empty `__text` value is written as an element named `__text`. Under `defaultNamespace`, `__text` is an ordinary element."
+}

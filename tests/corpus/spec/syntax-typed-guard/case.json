@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "A guard follows a binding pattern: a name, or a name bound to a type or literal pattern, where the arm applies when the pattern matches and then the condition holds (`n: Number if n > 3 -> \"big\"`"
+}

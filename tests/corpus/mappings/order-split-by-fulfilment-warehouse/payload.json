@@ -1,0 +1,10 @@
+{
+  "ref": "OD-30419",
+  "lines": [
+    {"sku": "PAINT-WHT-10L", "qty": 2},
+    {"sku": "BRUSH-SET-5", "qty": 1},
+    {"sku": "ROLLER-25", "qty": 3},
+    {"sku": "LADDER-ALU-6", "qty": 1},
+    {"sku": "TAPE-MASK-50", "qty": 6}
+  ]
+}

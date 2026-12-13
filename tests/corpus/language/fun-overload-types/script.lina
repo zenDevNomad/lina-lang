@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+var describe = (v: String) -> "text " ++ v
+var describe = (v: Number) -> "number " ++ v as String
+var describe = (v: Boolean) -> "flag " ++ v as String
+var describe = (v: Array) -> "list of " ++ sizeOf(v) as String
+---
+[
+  describe("ok"),
+  describe(7),
+  describe(false),
+  describe([1, 2])
+]

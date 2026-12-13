@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+"P1Y2M3DT4H5M6S" as Period

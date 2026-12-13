@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.mergeWith({ address: { city: "Lyon", zip: "69001" }, name: "Rémy" }, { address: { zip: "69002" } })

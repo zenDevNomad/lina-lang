@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "json",
+    "writer",
+    "namespaces",
+    "duplicate-keys"
+  ],
+  "notes": "Keys in different namespaces are not grouped."
+}

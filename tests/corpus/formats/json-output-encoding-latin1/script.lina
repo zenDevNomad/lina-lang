@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json encoding="ISO-8859-1"
+---
+{ city: "Malmö" }

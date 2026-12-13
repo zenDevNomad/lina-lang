@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+var readingsFor = (rows) -> rows
+  orderBy $.ReadAt as LocalDateTime { format: "yyyy-MM-dd HH:mm" }
+var deltas = (rows) -> rows[1 to -1] ?? []
+  map ((r, i) -> {
+    from: rows[(i)].ReadAt,
+    to: r.ReadAt,
+    kWh: r.Value as Number - rows[(i)].Value as Number
+  })
+---
+((payload
+  groupBy $.MeterId)) pluck ((rows, meterId) -> do {
+  var ordered = readingsFor(rows)
+  var periods = deltas(ordered)
+  ---
+  {
+    meter: meterId as String,
+    tariff: ordered[(0)].Tariff,
+    readings: sizeOf(ordered),
+    periods: periods,
+    totalKWh: sum(periods.kWh),
+    peakPeriod: (periods maxBy $.kWh).to
+  }
+})

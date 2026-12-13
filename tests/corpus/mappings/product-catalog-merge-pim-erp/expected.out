@@ -1,0 +1,36 @@
+{
+  "products": [
+    {
+      "sku": "CHAIR-OAK-2",
+      "name": "Oak dining chair",
+      "color": "natural",
+      "erpMaterial": "CHAIR-OAK-2",
+      "netWeightKg": 6.4,
+      "salesUnit": "EA",
+      "blocked": false
+    },
+    {
+      "sku": "TABLE-OAK-180",
+      "name": "Oak table 180cm",
+      "color": "natural",
+      "erpMaterial": "TABLE-OAK-180",
+      "netWeightKg": 41,
+      "salesUnit": "EA",
+      "blocked": true
+    },
+    {
+      "sku": "BENCH-ASH-120",
+      "name": "Ash bench",
+      "color": "smoked",
+      "erpMaterial": null,
+      "netWeightKg": null,
+      "salesUnit": "EA",
+      "blocked": false
+    }
+  ],
+  "orphansInErp": null,
+  "blockedCount": 1,
+  "notInErp": [
+    "BENCH-ASH-120"
+  ]
+}

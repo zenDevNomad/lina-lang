@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "check",
+    "input",
+    "error",
+    "deferred"
+  ],
+  "notes": "A call with an argument read from an untyped input is checked when it runs."
+}

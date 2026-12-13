@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`x as String { format: \"#,##0.00\" }` passes coercion options. The object must start on the line of the type, so a header `var` followed by a body object on the next line is not read as options."
+}

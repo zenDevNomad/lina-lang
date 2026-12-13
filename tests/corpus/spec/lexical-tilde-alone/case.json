@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.operators",
+  "claim": "Lina has no `~`, `>>` or `<<` tokens; `~` alone is an error."
+}

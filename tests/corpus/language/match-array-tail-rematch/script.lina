@@ -1,0 +1,19 @@
+%lina 0.1
+output application/json
+---
+match ([
+  1,
+  2,
+  3,
+  4
+]) {
+  [a, ...rest] -> match (rest) {
+    [b, ...more] -> {
+      a: a,
+      b: b,
+      more: more
+    },
+    [] -> { a: a }
+  },
+  [] -> "empty"
+}

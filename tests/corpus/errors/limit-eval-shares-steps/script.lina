@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+import eval from lina::Runtime
+var nested = "---\nsum((1 to 300) map ((x) -> x + 1))"
+---
+sum(1 to 500
+  map ((i) -> eval("m", { m: nested }).result.value))

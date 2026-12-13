@@ -1,0 +1,29 @@
+[
+  {
+    "orderId": "PO-66120",
+    "customerId": "K-301",
+    "customerName": "Sørlandet Marine AS",
+    "segment": "key-account",
+    "paymentTerms": "NET60",
+    "total": 4800,
+    "vip": true
+  },
+  {
+    "orderId": "PO-66121",
+    "customerId": "K-118",
+    "customerName": "Brightwater Hotels",
+    "segment": "smb",
+    "paymentTerms": "NET30",
+    "total": 15250,
+    "creditCheck": "REQUIRED"
+  },
+  {
+    "orderId": "PO-66122",
+    "customerId": "K-999",
+    "customerName": "UNKNOWN CUSTOMER",
+    "segment": "unclassified",
+    "paymentTerms": "NET30",
+    "total": 120,
+    "creditCheck": "REQUIRED"
+  }
+]

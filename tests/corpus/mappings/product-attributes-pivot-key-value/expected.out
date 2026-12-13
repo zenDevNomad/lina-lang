@@ -1,0 +1,69 @@
+[
+  {
+    "productId": "HTR-2000",
+    "marketing": {
+      "id": "HTR-2000",
+      "name": "Ceramic fan heater",
+      "color": "white"
+    },
+    "specsWithUnits": {
+      "voltage": "230 V",
+      "wattage": "2000 W",
+      "weightKg": "1.8 kg",
+      "ipRating": "IP21"
+    },
+    "missingSpecs": [],
+    "specs": [
+      {
+        "name": "voltage",
+        "value": "230",
+        "dataType": "Number"
+      },
+      {
+        "name": "wattage",
+        "value": "2000",
+        "dataType": "Number"
+      },
+      {
+        "name": "weightKg",
+        "value": "1.8",
+        "dataType": "Number"
+      },
+      {
+        "name": "ipRating",
+        "value": "IP21",
+        "dataType": "String"
+      }
+    ],
+    "specLine": "voltage=230; wattage=2000; weightKg=1.8; ipRating=IP21"
+  },
+  {
+    "productId": "LED-STRIP-5M",
+    "marketing": {
+      "id": "LED-STRIP-5M",
+      "name": "LED strip 5m warm",
+      "dimmable": true
+    },
+    "specsWithUnits": {
+      "voltage": "12 V",
+      "wattage": "24 W"
+    },
+    "missingSpecs": [
+      "weightKg",
+      "ipRating"
+    ],
+    "specs": [
+      {
+        "name": "voltage",
+        "value": "12",
+        "dataType": "Number"
+      },
+      {
+        "name": "wattage",
+        "value": "24",
+        "dataType": "Number"
+      }
+    ],
+    "specLine": "voltage=12; wattage=24"
+  }
+]

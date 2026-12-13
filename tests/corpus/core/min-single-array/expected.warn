@@ -1,0 +1,1 @@
+LC017 the items must be `Comparable` (`String` | `Number` | `Boolean` | `DateTime` | `LocalDateTime` | `Date` | `LocalTime` | `Time` | `TimeZone`) for the type parameter `T`, got `Array<3 | 1>`

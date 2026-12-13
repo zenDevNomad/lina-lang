@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import toBinary from lina::util::Coercions
+---
+toBinary("Ω", "windows-1252")

@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+import * from lina::Runtime
+---
+[
+  "http://example.invalid/a.json",
+  "https://example.invalid/a.json",
+  "ftp://example.invalid/a.json",
+  "data:text/plain,hi",
+  "jar:file:/a.jar!/b.json",
+  "jndi:ldap://example.invalid/a",
+  "javascript:alert(1)",
+  "gopher://example.invalid/",
+  "CLASSPATH://data/ok.json"
+]
+  map ((url) -> try(() -> readUrl(url)).error.kind)

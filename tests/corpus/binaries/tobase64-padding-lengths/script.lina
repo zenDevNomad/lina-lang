@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  one: Binaries.toBase64("a" as Binary),
+  two: Binaries.toBase64("ab" as Binary),
+  three: Binaries.toBase64("abc" as Binary),
+  four: Binaries.toBase64("abcd" as Binary)
+}

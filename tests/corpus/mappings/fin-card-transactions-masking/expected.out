@@ -1,0 +1,26 @@
+[
+  {
+    "id": "CTX-1",
+    "pan": "************1111",
+    "cvv": "***",
+    "amountMinor": 45.99,
+    "merchant": "BERGBAHN TICKET.....",
+    "scheme": "VISA",
+    "sensitiveKeysMasked": [
+      "pan",
+      "cvv"
+    ]
+  },
+  {
+    "id": "CTX-2",
+    "pan": "************0004",
+    "cvv": "***",
+    "amountMinor": 1.2,
+    "merchant": "KIOSK AM RING.......",
+    "scheme": "MASTERCARD",
+    "sensitiveKeysMasked": [
+      "pan",
+      "cvv"
+    ]
+  }
+]

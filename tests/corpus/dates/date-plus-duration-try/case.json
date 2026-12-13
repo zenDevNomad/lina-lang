@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "dates",
+    "periods",
+    "try"
+  ],
+  "notes": "A date plus a duration fails when it runs, so try catches it."
+}

@@ -1,0 +1,2 @@
+[{"id": "SO-1", "customer": {"name": "Eva Lind", "address": {"city": "Uppsala"}}, "items": ["mug", "tea"]},
+ {"id": "SO-2", "customer": {"name": "Per Holm", "address": {"city": "Lund"}}, "items": ["kettle"]}]

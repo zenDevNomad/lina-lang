@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.string",
+  "claim": "Escapes are `\\n`, `\\r`, `\\t`, `\\b`, `\\f`, `\\\\`, `\\\"`, `\\'`, `` \\` ``, `\\$`, `\\/` and `\\uXXXX` with exactly four hex digits. Each of the quote escapes works in every style."
+}

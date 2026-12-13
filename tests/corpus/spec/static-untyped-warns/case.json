@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.gating.lina",
+  "claim": "`lina check` prints `` warning[LC017]: `*` cannot be applied to `\"a\"` and `2` ... `` and succeeds; `lina run` fails at run time with `LR001`."
+}

@@ -1,0 +1,21 @@
+%lina 0.1
+output application/json
+var rate = 10
+---
+payload map (order) -> do {
+  // Local names shadow the header's `rate` and are visible only here.
+  var rate = order.rate
+  var fact = (n) -> if (n <= 1) 1 else n * fact(n - 1)
+  var isEven = (n) -> if (n == 0) true else isOdd(n - 1)
+  var isOdd = (n) -> if (n == 0) false else isEven(n - 1)
+  type Count = Number
+  import S from "lina::core::Strings"
+  ---
+  {
+    id: S.capitalize(order.id),
+    total: order.qty * rate,
+    ways: fact(order.qty) as Count,
+    even: isEven(order.qty),
+    nested: do { rate }
+  }
+}

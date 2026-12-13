@@ -1,0 +1,383 @@
+{
+  "format": "application/csv",
+  "cases": [
+    {
+      "id": "default-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\")\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "streaming-true-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { streaming: true })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "streaming-false-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { streaming: false })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "separator-empty-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { separator: \",\" })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "separator-empty-rows_",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { separator: \";\" })\n",
+      "out": "[\n  {\n    \"a,b\": \"1,\\\"x,y\\\"\"\n  },\n  {\n    \"a,b\": \"2,\"\n  }\n]"
+    },
+    {
+      "id": "separator-t-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { separator: \"\\t\" })\n",
+      "out": "[\n  {\n    \"a,b\": \"1,\\\"x,y\\\"\"\n  },\n  {\n    \"a,b\": \"2,\"\n  }\n]"
+    },
+    {
+      "id": "separator-empty-rows__",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { separator: \"||\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `a,b"
+      }
+    },
+    {
+      "id": "separator-empty-rows___",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { separator: \"\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `a,b"
+      }
+    },
+    {
+      "id": "quote-empty-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { quote: \"'\" })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"\\\"x\",\n    column_2: \"y\\\"\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "quote-empty-rows_",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { quote: \"\\\\\" })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"\\\"x\",\n    column_2: \"y\\\"\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "quote-empty-rows__",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { quote: \"\" })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"\\\"x\",\n    column_2: \"y\\\"\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "escape-empty-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { escape: \"'\" })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "escape-empty-rows_",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { escape: \"\\\\\" })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "escape-empty-rows__",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { escape: \"\" })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "bodyStartLineNumber-0-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { bodyStartLineNumber: 0 })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "bodyStartLineNumber-2-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { bodyStartLineNumber: 2 })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "bodyStartLineNumber--1-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { bodyStartLineNumber: -1 })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "ignoreEmptyLine-true-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { ignoreEmptyLine: true })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "ignoreEmptyLine-false-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { ignoreEmptyLine: false })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "header-true-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { header: true })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "header-false-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { header: false })\n",
+      "out": "[\n  {\n    column_0: \"a\",\n    column_1: \"b\"\n  },\n  {\n    column_0: \"1\",\n    column_1: \"x,y\"\n  },\n  {\n    column_0: \"2\",\n    column_1: \"\"\n  }\n]"
+    },
+    {
+      "id": "headerLineNumber-0-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { headerLineNumber: 0 })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "headerLineNumber-2-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { headerLineNumber: 2 })\n",
+      "out": "[\n  {\n    \"1\": \"2\",\n    \"x,y\": \"\"\n  }\n]"
+    },
+    {
+      "id": "headerLineNumber--1-rows",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a,b\\n1,\\\"x,y\\\"\\n2,\\n\", \"application/csv\", { headerLineNumber: -1 })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"x,y\"\n  },\n  {\n    a: \"2\",\n    b: \"\"\n  }\n]"
+    },
+    {
+      "id": "default-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\")\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "streaming-true-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { streaming: true })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "streaming-false-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { streaming: false })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "separator-empty-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { separator: \",\" })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "separator-empty-semicolon_",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { separator: \";\" })\n",
+      "out": "[\n  {\n    a: \"1\",\n    b: \"2\"\n  }\n]"
+    },
+    {
+      "id": "separator-t-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { separator: \"\\t\" })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "separator-empty-semicolon__",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { separator: \"||\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `a;b"
+      }
+    },
+    {
+      "id": "separator-empty-semicolon___",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { separator: \"\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `a;b"
+      }
+    },
+    {
+      "id": "quote-empty-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { quote: \"'\" })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "quote-empty-semicolon_",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { quote: \"\\\\\" })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "quote-empty-semicolon__",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { quote: \"\" })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "escape-empty-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { escape: \"'\" })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "escape-empty-semicolon_",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { escape: \"\\\\\" })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "escape-empty-semicolon__",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { escape: \"\" })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "bodyStartLineNumber-0-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { bodyStartLineNumber: 0 })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "bodyStartLineNumber-2-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { bodyStartLineNumber: 2 })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "bodyStartLineNumber--1-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { bodyStartLineNumber: -1 })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "ignoreEmptyLine-true-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { ignoreEmptyLine: true })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "ignoreEmptyLine-false-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { ignoreEmptyLine: false })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "header-true-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { header: true })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "header-false-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { header: false })\n",
+      "out": "[\n  {\n    column_0: \"a;b\"\n  },\n  {\n    column_0: \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "headerLineNumber-0-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { headerLineNumber: 0 })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "headerLineNumber-2-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { headerLineNumber: 2 })\n",
+      "out": "[]"
+    },
+    {
+      "id": "headerLineNumber--1-semicolon",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"a;b\\n1;2\\n\", \"application/csv\", { headerLineNumber: -1 })\n",
+      "out": "[\n  {\n    \"a;b\": \"1;2\"\n  }\n]"
+    },
+    {
+      "id": "default-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\")\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "streaming-true-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { streaming: true })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "streaming-false-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { streaming: false })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "separator-empty-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { separator: \",\" })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "separator-empty-quoted_",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { separator: \";\" })\n",
+      "out": "[\n  {\n    \"a\\\"b,c\": \"'1',\\\"2\\\"\\\"\\\"\"\n  }\n]"
+    },
+    {
+      "id": "separator-t-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { separator: \"\\t\" })\n",
+      "out": "[\n  {\n    \"a\\\"b,c\": \"'1',\\\"2\\\"\\\"\\\"\"\n  }\n]"
+    },
+    {
+      "id": "separator-empty-quoted__",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { separator: \"||\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `\"a\"\"b\",c"
+      }
+    },
+    {
+      "id": "separator-empty-quoted___",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { separator: \"\" })\n",
+      "err": {
+        "code": "LR007",
+        "message": "cannot read `\"a\"\"b\",c"
+      }
+    },
+    {
+      "id": "quote-empty-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { quote: \"'\" })\n",
+      "out": "[\n  {\n    \"\\\"a\\\"\\\"b\\\"\": \"1\",\n    c: \"\\\"2\\\"\\\"\\\"\"\n  }\n]"
+    },
+    {
+      "id": "quote-empty-quoted_",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { quote: \"\\\\\" })\n",
+      "out": "[\n  {\n    \"\\\"a\\\"\\\"b\\\"\": \"'1'\",\n    c: \"\\\"2\\\"\\\"\\\"\"\n  }\n]"
+    },
+    {
+      "id": "quote-empty-quoted__",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { quote: \"\" })\n",
+      "out": "[\n  {\n    \"\\\"a\\\"\\\"b\\\"\": \"'1'\",\n    c: \"\\\"2\\\"\\\"\\\"\"\n  }\n]"
+    },
+    {
+      "id": "escape-empty-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { escape: \"'\" })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1,\\\"2\\\"\\\"\\\"\",\n    c: \"\"\n  }\n]"
+    },
+    {
+      "id": "escape-empty-quoted_",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { escape: \"\\\\\" })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "escape-empty-quoted__",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { escape: \"\" })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "bodyStartLineNumber-0-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { bodyStartLineNumber: 0 })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "bodyStartLineNumber-2-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { bodyStartLineNumber: 2 })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "bodyStartLineNumber--1-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { bodyStartLineNumber: -1 })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "ignoreEmptyLine-true-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { ignoreEmptyLine: true })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "ignoreEmptyLine-false-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { ignoreEmptyLine: false })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "header-true-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { header: true })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "header-false-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { header: false })\n",
+      "out": "[\n  {\n    column_0: \"a\\\"b\",\n    column_1: \"c\"\n  },\n  {\n    column_0: \"'1'\",\n    column_1: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "headerLineNumber-0-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { headerLineNumber: 0 })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    },
+    {
+      "id": "headerLineNumber-2-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { headerLineNumber: 2 })\n",
+      "out": "[]"
+    },
+    {
+      "id": "headerLineNumber--1-quoted",
+      "script": "%lina 0.1\noutput application/lina\n---\nread(\"\\\"a\\\"\\\"b\\\",c\\n'1',\\\"2\\\"\\\"\\\"\\n\", \"application/csv\", { headerLineNumber: -1 })\n",
+      "out": "[\n  {\n    \"a\\\"b\": \"'1'\",\n    c: \"2\\\"\"\n  }\n]"
+    }
+  ]
+}

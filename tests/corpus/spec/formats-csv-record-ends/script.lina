@@ -1,0 +1,1 @@
+read("a\r1\r\n2\n3\n", "csv")

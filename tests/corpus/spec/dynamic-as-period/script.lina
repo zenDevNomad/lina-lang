@@ -1,0 +1,9 @@
+[
+  "P1D" as Period,
+  "P2W" as Period,
+  "P1DT12H" as Period,
+  |PT1M| as Number,
+  |P1Y2M| as Number,
+  |P3D| as Number,
+  |PT-1.5S| as Number
+]

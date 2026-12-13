@@ -1,0 +1,6 @@
+import try from lina::Runtime
+---
+[
+  "x$([1])" ?? "c",
+  try(() -> "x$({})").error.kind
+]

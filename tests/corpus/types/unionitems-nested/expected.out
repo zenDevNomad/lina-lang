@@ -1,0 +1,11 @@
+{
+  "flat": [
+    "String",
+    "Number",
+    "Boolean"
+  ],
+  "alias": [
+    "Id",
+    "Boolean"
+  ]
+}

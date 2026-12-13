@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  upper: Strings.singularize("INVOICES"),
+  title: Strings.singularize("People"),
+  upperIrregular: Strings.singularize("CHILDREN"),
+  titleIes: Strings.singularize("Categories")
+}

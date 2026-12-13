@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "min",
+    "null",
+    "error"
+  ],
+  "notes": "Two nulls compare as values of one type that has no order."
+}

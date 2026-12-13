@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "A malformed input that is used fails at that point with `LR007` and the message it would have had when read up front (\"cannot read the input `vars` as JSON: …\")"
+}

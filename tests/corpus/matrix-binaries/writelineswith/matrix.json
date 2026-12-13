@@ -1,0 +1,1224 @@
+{
+  "module": "lina::core::Binaries",
+  "function": "writeLinesWith",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([], \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([null, 1, \"x\"], \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([[1], [2, 3]], \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([3, 1, 2], \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<String>`, got `Binary`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(|2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Number `1.5`"
+      }
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(|PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Boolean `false`"
+      }
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith((x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith((x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Number `2`"
+      }
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Array<String>`, got `Key`"
+      }
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(|2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(|10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(-3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Number `-3`"
+      }
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(-2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(-0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Number `0`"
+      }
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got null"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith({}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(|P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(to(1, 3), \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(/a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"a😀b\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"é\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"é\"`"
+      }
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"2024-02-29\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"-1.5\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"123\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"123\"`"
+      }
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"İı\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"\"`"
+      }
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"Straße\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"  a b  \", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(\"hello World\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(|10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(|-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Number `0`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Array `[]`"
+      }
+    },
+    {
+      "id": "a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Number `1.5`"
+      }
+    },
+    {
+      "id": "a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Boolean `false`"
+      }
+    },
+    {
+      "id": "a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Number `2`"
+      }
+    },
+    {
+      "id": "a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"k\" as Key)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`k` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Number `-3`"
+      }
+    },
+    {
+      "id": "a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Number `0`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and null"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"a😀b\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`a😀b` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"é\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`é` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"2024-02-29\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`2024-02-29` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"-1.5\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-1.5` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"123\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`123` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"İı\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`İı` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"Straße\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`Straße` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"  a b  \")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`  a b  ` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"hello World\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`hello World` is not a known charset"
+      }
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Number `0`"
+      }
+    },
+    {
+      "id": "all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `Null`; expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got null"
+      }
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`abc` is not a known charset"
+      }
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\nns ns0 http://example.com/ns0\n---\nBinaries.writeLinesWith(ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Array<String>`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Array<String>, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Binaries from \"lina::core::Binaries\"\nns ns0 http://example.com/ns0\n---\nBinaries.writeLinesWith([\"b\", \"a\", \"c\"], ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`writeLinesWith` cannot take Array `[\"b\", \"a\", \"c\"]` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

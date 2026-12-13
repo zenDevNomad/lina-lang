@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  upper: Strings.isUpperCase("EUR"),
+  mixed: Strings.isUpperCase("Eur"),
+  withDigits: Strings.isUpperCase("A320"),
+  withSpace: Strings.isUpperCase("NEW YORK"),
+  digitsOnly: Strings.isUpperCase("2024"),
+  empty: Strings.isUpperCase(""),
+  nullInput: Strings.isUpperCase(null)
+}

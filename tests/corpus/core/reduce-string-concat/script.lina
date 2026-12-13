@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+["re", "ver", "se"] reduce ((s, acc = "") -> s ++ acc)

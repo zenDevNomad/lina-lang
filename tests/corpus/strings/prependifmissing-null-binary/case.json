@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "strings",
+    "null",
+    "binaries"
+  ],
+  "notes": "On null, a binary second argument gives null."
+}

@@ -1,0 +1,29 @@
+var v0 = { x: 1, y: "a" }
+var v1 = { l: v0, r: v0 }
+var v2 = { l: v1, r: v1 }
+var v3 = { l: v2, r: v2 }
+var v4 = { l: v3, r: v3 }
+var v5 = { l: v4, r: v4 }
+var v6 = { l: v5, r: v5 }
+var v7 = { l: v6, r: v6 }
+var v8 = { l: v7, r: v7 }
+var v9 = { l: v8, r: v8 }
+var v10 = { l: v9, r: v9 }
+var v11 = { l: v10, r: v10 }
+var v12 = { l: v11, r: v11 }
+var v13 = { l: v12, r: v12 }
+var v14 = { l: v13, r: v13 }
+var v15 = { l: v14, r: v14 }
+var v16 = { l: v15, r: v15 }
+var v17 = { l: v16, r: v16 }
+var v18 = { l: v17, r: v17 }
+var v19 = { l: v18, r: v18 }
+var v20 = { l: v19, r: v19 }
+var v21 = { l: v20, r: v20 }
+var v22 = { l: v21, r: v21 }
+var v23 = { l: v22, r: v22 }
+var v24 = { l: v23, r: v23 }
+var v25 = { l: v24, r: v24 }
+var v26 = { l: v25, r: v25 }
+---
+[sizeOf(v26), v3.l.r.l.x]

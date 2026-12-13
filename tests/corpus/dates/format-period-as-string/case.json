@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "format",
+    "as-string",
+    "period"
+  ],
+  "notes": "The format property is ignored when coercing a Period to String."
+}

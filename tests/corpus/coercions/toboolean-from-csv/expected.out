@@ -1,0 +1,14 @@
+[
+  {
+    "id": "E-1",
+    "active": true
+  },
+  {
+    "id": "E-2",
+    "active": false
+  },
+  {
+    "id": "E-3",
+    "active": true
+  }
+]

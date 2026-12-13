@@ -1,0 +1,20 @@
+[
+  {
+    "id": "t1",
+    "ok": true,
+    "value": 19.99,
+    "kind": null
+  },
+  {
+    "id": "t2",
+    "ok": false,
+    "value": null,
+    "kind": "InvalidNumber"
+  },
+  {
+    "id": "t3",
+    "ok": true,
+    "value": -4E+2,
+    "kind": null
+  }
+]

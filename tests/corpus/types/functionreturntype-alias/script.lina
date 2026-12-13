@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+type Check = (Number) -> Boolean
+type Build = () -> Array<String>
+import Types from "lina::core::Types"
+---
+{ check: Types.functionReturnType(Check), build: Types.functionReturnType(Build) }

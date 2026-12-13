@@ -1,0 +1,12 @@
+{
+  "shipments": [
+    {
+      "id": "S1",
+      "carrier": "DHL"
+    },
+    {
+      "id": "S2",
+      "carrier": "UPS"
+    }
+  ]
+}

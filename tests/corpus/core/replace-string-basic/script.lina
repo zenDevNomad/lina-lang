@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  all: "a-b-c" replace "-" with ((it, index) -> "/"),
+  none: "abc" replace "x" with ((it, index) -> "y"),
+  remove: "1,000,000" replace "," with ((it, index) -> ""),
+  multi: "foo bar foo" replace "foo" with ((it, index) -> "baz")
+}

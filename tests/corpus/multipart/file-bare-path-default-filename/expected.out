@@ -1,0 +1,41 @@
+{
+  "plain": {
+    "headers": {
+      "Content-Type": "text/plain",
+      "Content-Disposition": {
+        "name": "upload",
+        "filename": "receipt.txt"
+      }
+    },
+    "content": "cGFpZAo="
+  },
+  "rooted": {
+    "headers": {
+      "Content-Type": "application/octet-stream",
+      "Content-Disposition": {
+        "name": "upload",
+        "filename": "receipt.txt"
+      }
+    },
+    "content": "cGFpZAo="
+  },
+  "named": {
+    "headers": {
+      "Content-Type": "text/plain",
+      "Content-Disposition": {
+        "name": "upload",
+        "filename": "r-17.txt"
+      }
+    },
+    "content": "cGFpZAo="
+  },
+  "unnamed": {
+    "headers": {
+      "Content-Type": "text/plain",
+      "Content-Disposition": {
+        "name": "upload"
+      }
+    },
+    "content": "cGFpZAo="
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "error",
+    "location",
+    "range"
+  ],
+  "notes": "An operator on a parenthesized operand is located from the parenthesis."
+}

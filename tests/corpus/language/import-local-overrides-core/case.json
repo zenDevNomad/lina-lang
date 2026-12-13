@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "import",
+    "fun"
+  ],
+  "notes": "a local function named like an auto-imported core function."
+}

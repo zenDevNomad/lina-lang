@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+Dates.localTime({
+  hour: 24,
+  minutes: 0,
+  seconds: 0
+})

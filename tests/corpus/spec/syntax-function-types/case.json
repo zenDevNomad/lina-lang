@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.types",
+  "claim": "`(T)` groups; `(T) -> R`, `(A, b?: B) -> R` and `() -> R` are function types"
+}

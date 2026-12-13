@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ first: payload.primary ?? payload.secondary ?? "none", second: payload.x ?? payload.y ?? payload.tertiary ?? "none" }

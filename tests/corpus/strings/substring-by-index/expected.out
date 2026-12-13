@@ -1,0 +1,12 @@
+{
+  "everyThird": [
+    "ab",
+    "de",
+    "gh",
+    "j"
+  ],
+  "atStart": [
+    "",
+    "ab"
+  ]
+}

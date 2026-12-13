@@ -1,0 +1,6 @@
+[
+  {"number": "AR-7001", "currency": "USD", "amount": 12500},
+  {"number": "AR-7002", "currency": "EUR", "amount": 830.4},
+  {"number": "AR-7003", "currency": "GBP", "amount": 2999.99},
+  {"number": "AR-7004", "currency": "ISK", "amount": 145000}
+]

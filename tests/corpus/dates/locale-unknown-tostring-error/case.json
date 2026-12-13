@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "tostring",
+    "format",
+    "locale",
+    "error"
+  ],
+  "notes": "A malformed locale argument fails as the option of `as` does; it printed root-locale short names."
+}

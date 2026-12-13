@@ -1,0 +1,2 @@
+LR002
+cannot convert Binary `"Yf8=" as Binary {base: "64"}` to String: the bytes are not valid UTF-8: byte 1 starts a bad sequence

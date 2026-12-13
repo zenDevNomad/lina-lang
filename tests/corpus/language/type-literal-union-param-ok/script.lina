@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Priority = "low" | "normal" | "urgent"
+var level = (p: Priority) -> upper(p)
+---
+level("normal")

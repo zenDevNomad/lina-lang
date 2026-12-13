@@ -1,0 +1,7 @@
+{
+  "grouped": "1,234,567.89",
+  "padded": "007",
+  "percent": "25.6%",
+  "noDec": "3",
+  "noDecOdd": "4"
+}

@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+input payload: {
+  customer: { name: String, tags: Array<String> },
+  meta: { region: String, tier: String, secret: String }
+}
+input config: { suffix: String, allowedRegion: String }
+---
+{
+  label: `${upper(payload.customer.name)}-${config.suffix}`,
+  tags: distinct(payload.customer.tags),
+  publicMeta: filterObject(payload.meta, (value, key) -> key != "secret"),
+  allowed: payload.meta.region == config.allowedRegion
+}

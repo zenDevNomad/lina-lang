@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  strNum: "1" is Number,
+  numStr: 1 is String,
+  nullObj: null is Object,
+  arrObj: [] is Object,
+  objArr: {} is Array,
+  nullStr: null is String
+}

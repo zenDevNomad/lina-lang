@@ -1,0 +1,8 @@
+var t = |2024-03-30T02:30:00+01:00| >> "Europe/Berlin"
+var o = |2024-10-26T02:30:00+02:00| >> "Europe/Berlin"
+---
+[
+  t + |P1D|,
+  o + |P1D|,
+  |2024-10-27T01:30:00Z| >> "Europe/Berlin" + |P0D|
+]

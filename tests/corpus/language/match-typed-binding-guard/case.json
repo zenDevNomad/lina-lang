@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "guard",
+    "type"
+  ],
+  "notes": "A name bound to a type or literal pattern takes a guard; the arm applies when the pattern matches and the guard holds."
+}

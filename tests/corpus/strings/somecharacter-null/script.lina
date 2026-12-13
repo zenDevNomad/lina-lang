@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  nullInput: Strings.someCharacter(null, (c) -> true)
+}

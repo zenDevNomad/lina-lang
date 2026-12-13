@@ -1,0 +1,54 @@
+{
+  "foreign": {
+    "downcalls": [
+      { "returnType": "void*", "parameterTypes": [] },
+      { "returnType": "jint", "parameterTypes": [] },
+      { "returnType": "void", "parameterTypes": ["void*"] },
+      { "returnType": "void*", "parameterTypes": ["void*", "jlong", "void*"] },
+      { "returnType": "jint", "parameterTypes": ["void*", "void*", "void*", "void*"] },
+      { "returnType": "void*", "parameterTypes": ["void*", "void*", "jlong", "void*", "void*", "void*"] },
+      { "returnType": "void*", "parameterTypes": ["void*"] },
+      { "returnType": "jlong", "parameterTypes": ["void*"] },
+      { "returnType": "void*", "parameterTypes": ["void*", "jlong"] },
+      { "returnType": "void*", "parameterTypes": ["void*", "void*", "jlong", "void*", "void*"] },
+      { "returnType": "jint", "parameterTypes": ["void*", "void*", "jlong", "void*", "jlong", "void*", "void*", "void*", "void*"] },
+      { "returnType": "void*", "parameterTypes": ["void*", "void*"] },
+      { "returnType": "void*", "parameterTypes": ["void*", "void*", "jlong", "void*"] },
+      { "returnType": "jint", "parameterTypes": ["void*"] }
+    ],
+    "upcalls": [
+      { "returnType": "void", "parameterTypes": ["jint", "void*", "void*", "void*"] },
+      { "returnType": "jlong", "parameterTypes": ["void*", "void*", "jlong"] },
+      { "returnType": "jint", "parameterTypes": ["void*", "void*", "jlong"] },
+      { "returnType": "void*", "parameterTypes": ["void*", "void*"] },
+      { "returnType": "void*", "parameterTypes": ["void*", "void*", "void*"] }
+    ]
+  },
+  "reflection": [
+    {
+      "type": "de.ralsr.lina.Ffi$Logs",
+      "methods": [
+        { "name": "onLog", "parameterTypes": ["int", "java.lang.foreign.MemorySegment", "java.lang.foreign.MemorySegment", "java.lang.foreign.MemorySegment"] }
+      ]
+    },
+    {
+      "type": "de.ralsr.lina.Ffi$Streams",
+      "methods": [
+        { "name": "onRead", "parameterTypes": ["java.lang.foreign.MemorySegment", "java.lang.foreign.MemorySegment", "long"] },
+        { "name": "onWrite", "parameterTypes": ["java.lang.foreign.MemorySegment", "java.lang.foreign.MemorySegment", "long"] }
+      ]
+    },
+    {
+      "type": "de.ralsr.lina.Ffi$Properties",
+      "methods": [
+        { "name": "onProperty", "parameterTypes": ["java.lang.foreign.MemorySegment", "java.lang.foreign.MemorySegment"] }
+      ]
+    },
+    {
+      "type": "de.ralsr.lina.Ffi$Modules",
+      "methods": [
+        { "name": "onModule", "parameterTypes": ["java.lang.foreign.MemorySegment", "java.lang.foreign.MemorySegment", "java.lang.foreign.MemorySegment"] }
+      ]
+    }
+  ]
+}

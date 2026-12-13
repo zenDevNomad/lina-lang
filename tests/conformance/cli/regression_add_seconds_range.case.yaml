@@ -1,0 +1,9 @@
+command: eval
+module: regression_add_seconds_range.lina
+expect:
+  error_contains: '`addSeconds` amount 10000000000000000000000000 is out of range'
+tags:
+- regression
+- temporal
+covers:
+- temporal

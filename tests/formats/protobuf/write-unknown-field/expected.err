@@ -1,0 +1,1 @@
+error[LR007]: `colour` is not a field of the Protobuf message `shop.Order` (at .colour)

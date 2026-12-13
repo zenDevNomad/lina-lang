@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  isUnit: payload.y == 1,
+  x: payload.x,
+  y: payload.y,
+  zPlusFee: payload.z + 0.25,
+  z: payload.z
+}

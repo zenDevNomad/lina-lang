@@ -1,0 +1,12 @@
+[
+  {
+    "dept": "Ops",
+    "headcount": 2,
+    "maxSalary": 4100
+  },
+  {
+    "dept": "Dev",
+    "headcount": 2,
+    "maxSalary": 6100
+  }
+]

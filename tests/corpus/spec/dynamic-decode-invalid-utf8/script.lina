@@ -1,0 +1,3 @@
+import fromHex from lina::core::Binaries
+---
+fromHex("FF") as String

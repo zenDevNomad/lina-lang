@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.keys",
+  "claim": "`as Number` and `as Boolean` convert a Key like its name; it does not convert to Date, Period or Binary."
+}

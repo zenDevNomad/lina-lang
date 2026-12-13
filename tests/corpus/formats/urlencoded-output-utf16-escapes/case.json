@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "urlencoded",
+    "writer",
+    "encoding"
+  ],
+  "notes": "`encoding` is the charset of the escaped bytes: UTF-16 escapes are big endian without a byte order mark, and the form itself stays ASCII."
+}

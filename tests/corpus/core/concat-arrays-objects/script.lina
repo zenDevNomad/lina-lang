@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  arr: [1, 2] ++ [3],
+  obj: { a: 1 } ++ { b: 2 },
+  dupe: { a: 1 } ++ { a: 2 }
+}

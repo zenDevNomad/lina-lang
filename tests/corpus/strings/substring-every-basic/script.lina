@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  pairs: Strings.substringEvery("A1B2C3D4", 2),
+  uneven: Strings.substringEvery("ABCDEFG", 3),
+  one: Strings.substringEvery("XYZ", 1),
+  wholeLength: Strings.substringEvery("XYZ", 3),
+  larger: Strings.substringEvery("XYZ", 10)
+}

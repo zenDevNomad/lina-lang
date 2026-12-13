@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.comments",
+  "claim": "Comments are not recognized inside string literals."
+}

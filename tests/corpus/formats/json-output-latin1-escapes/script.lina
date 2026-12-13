@@ -1,0 +1,3 @@
+output application/json encoding="ISO-8859-1", indent=false
+---
+{a: "é€😀"}

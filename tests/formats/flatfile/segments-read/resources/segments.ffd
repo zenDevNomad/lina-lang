@@ -1,0 +1,21 @@
+form: FLATFILE
+tag: { length: 3 }
+segments:
+  - id: HDR
+    tag: HDR
+    values:
+      - { name: batch, type: Integer, length: 4 }
+      - { name: source, length: 6 }
+  - id: ITM
+    tag: ITM
+    values:
+      - { name: sku, length: 6 }
+      - { name: qty, type: Integer, length: 3, format: { sign: LEADING } }
+  - id: NTE
+    tag: NTE
+    values:
+      - { name: text, length: 12 }
+  - id: TRL
+    tag: TRL
+    values:
+      - { name: count, type: Integer, length: 4 }

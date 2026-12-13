@@ -1,0 +1,6 @@
+{
+  value: |07:30:00|,
+  frac: |07:30:00.001|,
+  kind: LocalTime,
+  noSeconds: |07:30:00|
+}

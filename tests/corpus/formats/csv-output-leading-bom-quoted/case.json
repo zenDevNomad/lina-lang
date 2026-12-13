@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "formats",
+    "csv",
+    "writer",
+    "quote",
+    "bom"
+  ],
+  "notes": "The first field of the output is quoted when it starts with U+FEFF, which the reader would otherwise drop as a byte order mark; later fields are not."
+}

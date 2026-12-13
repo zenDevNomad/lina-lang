@@ -1,0 +1,8 @@
+import lina::core::Strings
+import Arrays from "lina::core::Arrays"
+---
+[
+  Strings::camelize("a_b"),
+  lina::core::Strings::capitalize("x"),
+  Arrays.sumBy([1], (x) -> x)
+]

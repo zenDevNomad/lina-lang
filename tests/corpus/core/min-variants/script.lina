@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  nums: min([3, 9, -2]),
+  single: min([5]),
+  empty: min([]),
+  strings: min(["pear", "Apple", "apple"]),
+  decs: min([1.5, 1.25])
+}

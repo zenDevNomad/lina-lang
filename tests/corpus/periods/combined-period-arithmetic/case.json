@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "period",
+    "arithmetic"
+  ],
+  "notes": "A period with date and time parts adds its date part first, then its time part."
+}

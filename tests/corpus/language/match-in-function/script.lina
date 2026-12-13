@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+var classify = (code: String) -> match (code) {
+  c if c startsWith "4" -> "client-error",
+  c if c startsWith "5" -> "server-error",
+  _ -> "ok"
+}
+---
+["200", "404", "503"]
+  map classify($)

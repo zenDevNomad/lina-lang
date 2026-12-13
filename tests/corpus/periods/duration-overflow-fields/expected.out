@@ -1,0 +1,5 @@
+{
+  bigHours: |PT49H|,
+  bigSeconds: |PT1H1M1S|,
+  negative: |PT-30M|
+}

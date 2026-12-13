@@ -1,0 +1,17 @@
+{
+  a: {
+    b: [
+      {
+        c: "x" as String {m: {
+          a: [
+            1,
+            2
+          ],
+          b: {
+            c: 1
+          }
+        }, n: [], o: {}, p: "s"}
+      }
+    ]
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

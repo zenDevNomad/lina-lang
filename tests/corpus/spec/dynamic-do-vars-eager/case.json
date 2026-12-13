@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "Variables declared in a `do` block are evaluated in order when the block is entered, whether or not the body uses them: `do { var x = 1 / payload.z --- \"ok\" }` fails with `LR003`."
+}

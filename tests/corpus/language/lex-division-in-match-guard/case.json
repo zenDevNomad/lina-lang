@@ -1,0 +1,4 @@
+{
+  "tags": ["literal", "regex", "match", "guard"],
+  "notes": "The parentheses after a guard if are an operand, so the slash divides."
+}

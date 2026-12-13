@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+type Contact = { name: String, phone?: String }
+---
+{
+  without: { name: "Ola" } is Contact,
+  with: { name: "Ola", phone: "1" } is Contact,
+  wrongPhone: { name: "Ola", phone: 1 } is Contact
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "In a selector it selects a slice: `xs[1 to 2]`. It calls the function `to`, so `to(1, 3)` is the same Range."
+}

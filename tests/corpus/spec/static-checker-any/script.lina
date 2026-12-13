@@ -1,0 +1,3 @@
+var f = (n: Number) -> n + 1
+---
+f(payload.deep.value)

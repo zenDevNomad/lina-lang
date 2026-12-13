@@ -1,0 +1,1 @@
+{"tags": ["error", "csv", "input", "types", "warning"], "notes": "The checker warns that a CSV field is never an object (LC025); the run then rejects the input (LI006)."}

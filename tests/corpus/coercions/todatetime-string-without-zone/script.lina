@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+Coercions.toDateTime("2024-03-05T10:00:00")

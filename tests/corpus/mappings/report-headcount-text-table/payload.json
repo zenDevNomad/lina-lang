@@ -1,0 +1,8 @@
+[
+  {"name": "A. Lindgren", "department": "Engineering", "fte": 1.0, "salary": 78000},
+  {"name": "M. Oduya", "department": "Engineering", "fte": 0.8, "salary": 69500},
+  {"name": "P. Sandoval", "department": "Sales", "fte": 1.0, "salary": 61000},
+  {"name": "R. Hakimi", "department": "Engineering", "fte": 1.0, "salary": 84250},
+  {"name": "C. Duval", "department": "Finance", "fte": 0.5, "salary": 58800},
+  {"name": "T. Brandvold", "department": "Sales", "fte": 1.0, "salary": 57300}
+]

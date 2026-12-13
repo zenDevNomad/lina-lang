@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+Values.mask({ ssn: "1", person: { ssn: "2", kids: [{ ssn: "3", name: "Ana" }] } }, "ssn") with ((it, index) -> "XXX")

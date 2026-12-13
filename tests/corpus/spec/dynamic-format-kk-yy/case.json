@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "`kk` counts hours 1 to 24, where 24 is midnight. A two-digit year (`yy`) reads as 2000 to 2099."
+}

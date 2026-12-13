@@ -1,0 +1,9 @@
+command: analyze
+module: null_narrowing_eval.lina
+expect:
+  ok: true
+tags:
+- analysis
+- narrowing
+covers:
+- analysis

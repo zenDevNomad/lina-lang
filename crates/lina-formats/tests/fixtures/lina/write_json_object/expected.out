@@ -1,0 +1,12 @@
+{
+  a: [
+    1,
+    {
+      b: "x"
+    }
+  ],
+  c: {},
+  d: [],
+  e: null,
+  f: true
+} as Object {encoding: "UTF-8", mediaType: "application/json"}

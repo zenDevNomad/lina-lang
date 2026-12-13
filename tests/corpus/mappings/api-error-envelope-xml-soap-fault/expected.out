@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Client</faultcode>
+      <faultstring>Customer account is not billable</faultstring>
+      <detail>
+        <tns:BillingFault xmlns:tns="http://services.wienwasser.example/billing">
+          <tns:Code>BILL-0042</tns:Code>
+          <tns:Problems>
+            <tns:Problem field="accountNumber">account closed on 2026-06-30</tns:Problem>
+            <tns:Problem field="end">period end before start</tns:Problem>
+          </tns:Problems>
+        </tns:BillingFault>
+      </detail>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>

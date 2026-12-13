@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "Text where a Number is declared is data typed wrongly at its source, so it stays `LI006` (\"expected Number, got \"3\"\"), and the help says that the format has typed values."
+}

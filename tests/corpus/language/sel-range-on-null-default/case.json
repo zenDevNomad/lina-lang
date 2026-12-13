@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selectors",
+    "null",
+    "range",
+    "default"
+  ],
+  "notes": "A range of a null literal fails when it runs, where default catches it."
+}

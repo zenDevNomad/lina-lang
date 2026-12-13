@@ -1,0 +1,42 @@
+{
+  "ordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "1",
+        "actual": "3",
+        "path": "(root)[2]"
+      },
+      {
+        "expected": "3",
+        "actual": "1",
+        "path": "(root)[0]"
+      }
+    ]
+  },
+  "unordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "1",
+        "actual": "3",
+        "path": "(root)[2]"
+      },
+      {
+        "expected": "3",
+        "actual": "1",
+        "path": "(root)[0]"
+      }
+    ]
+  },
+  "objects": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "3",
+        "actual": "2",
+        "path": "(root).b[1].c"
+      }
+    ]
+  }
+}

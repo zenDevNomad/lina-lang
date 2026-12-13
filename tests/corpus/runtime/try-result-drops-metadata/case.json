@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "try",
+    "metadata"
+  ],
+  "notes": "try drops the metadata of its result, except the format a conversion gives and a Binary's base."
+}

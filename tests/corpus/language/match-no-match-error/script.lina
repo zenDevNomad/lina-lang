@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+match ("Q") {
+  "A" -> 1,
+  "B" -> 2
+}

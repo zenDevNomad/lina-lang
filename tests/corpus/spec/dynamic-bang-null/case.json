@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.bang",
+  "claim": "and so does a field that is present with the value `null` (`{a: null}.a!`, \"the required selection is null\")"
+}

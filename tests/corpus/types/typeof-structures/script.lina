@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{
+  obj: typeOf({ crate: 1 }),
+  emptyObj: typeOf({}),
+  arr: typeOf([1, 2]),
+  emptyArr: typeOf([]),
+  range: typeOf(to(1, 5)),
+  lambda: typeOf((n) -> n * 2)
+}

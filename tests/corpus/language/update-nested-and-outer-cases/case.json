@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "update"
+  ],
+  "notes": "an outer case sees the change of an earlier inner case, and the reverse."
+}

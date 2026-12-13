@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+var settled = payload.payments
+  filter $.amount == $.booked
+---
+{
+  settledRefs: settled.ref,
+  payments: payload.payments
+    map ((p) -> {
+      ref: p.ref,
+      amount: p.amount,
+      booked: p.booked,
+      fee: p.fee
+    })
+}

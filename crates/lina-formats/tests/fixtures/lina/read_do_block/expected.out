@@ -1,0 +1,15 @@
+{
+  a: do {
+    ns p urn:p
+    ---
+    {
+      p#x: do {
+        ns p urn:other
+        ---
+        {
+          p#y: 1
+        }
+      }
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+do {
+  var r = Runtime.try(() -> Runtime.fail("Invoice total mismatch"))
+  ---
+  {
+    success: r.success,
+    keys: keysOf(r.error),
+    kind: r.error.kind,
+    message: r.error.message,
+    hasResult: r.result?
+  }
+}

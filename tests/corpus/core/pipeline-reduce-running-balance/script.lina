@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+payload reduce ((tx, acc = { balance: 0, history: [] }) -> { balance: acc.balance + tx, history: acc.history + (acc.balance + tx) })

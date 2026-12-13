@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  leapYear: Periods.between(|2025-02-28|, |2024-02-29|),
+  toLeapDay: Periods.between(|2028-02-29|, |2024-02-29|),
+  shortSpan: Periods.between(|2024-03-01|, |2024-02-28|)
+}

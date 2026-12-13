@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "binary",
+    "errors"
+  ],
+  "notes": "The binary writer rejects a number instead of writing one byte modulo 256."
+}

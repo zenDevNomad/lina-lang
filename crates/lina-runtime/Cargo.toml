@@ -1,0 +1,31 @@
+[package]
+name = "lina-runtime"
+description = "Compiler and evaluator for Lina programs, with the Lina standard library"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+lina-parser = { path = "../lina-parser" }
+lina-tree = { path = "../lina-tree" }
+lina-value = { path = "../lina-value" }
+digest.workspace = true
+encoding_rs.workspace = true
+hmac.workspace = true
+jiff.workspace = true
+libm.workspace = true
+md-5.workspace = true
+md2.workspace = true
+memchr.workspace = true
+num-bigint.workspace = true
+regex.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+sha3.workspace = true
+stacker.workspace = true
+strsim.workspace = true
+
+[dev-dependencies]
+lina-lower = { path = "../lina-lower" }

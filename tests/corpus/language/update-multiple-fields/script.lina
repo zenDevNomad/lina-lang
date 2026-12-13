@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  name: "ana",
+  city: "porto",
+  age: 30
+} update {
+  n at .name -> upper(n),
+  c at .city -> upper(c)
+}

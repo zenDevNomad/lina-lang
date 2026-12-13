@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "onNull",
+    "error",
+    "function"
+  ],
+  "notes": "The callback of onNull takes no arguments, so one with a parameter fails, also for a value that is not null."
+}

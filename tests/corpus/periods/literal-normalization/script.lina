@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  months: |P25M|,
+  days: |P400D|,
+  minutes: |PT150M|,
+  seconds: |PT7322S|
+}

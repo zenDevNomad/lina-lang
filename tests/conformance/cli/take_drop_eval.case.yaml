@@ -1,0 +1,12 @@
+command: eval
+module: take_drop.lina
+payload:
+  file: take_drop.payload.json
+expect:
+  json: take_drop.expected.json
+tags:
+- collections
+- strings
+covers:
+- collections
+- strings

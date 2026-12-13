@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{ overrideWithNull: Objects.mergeWith({ a: 1 }, { a: null }), addNull: Objects.mergeWith({ a: 1 }, { b: null }) }

@@ -1,0 +1,11 @@
+output application/csv
+---
+[
+  {
+    a: 1,
+    b: 2,
+    a: 3
+  },
+  { b: 5, a: 4 },
+  { a: 6, a: 7 }
+]

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "dollar",
+    "filter",
+    "error"
+  ],
+  "notes": "infix named functions like mod bind looser than ==, so this parses as $$ mod (2 == 0)."
+}

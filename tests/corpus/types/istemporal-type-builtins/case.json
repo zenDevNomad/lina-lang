@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "isDateType",
+    "isDateTimeType",
+    "isLocalDateTimeType",
+    "isLocalTimeType",
+    "isTimeType"
+  ]
+}

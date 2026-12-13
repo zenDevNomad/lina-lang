@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toDate",
+    "dates"
+  ],
+  "notes": "the JSON writer prints a parsed date using the format kept in its metadata, not ISO."
+}

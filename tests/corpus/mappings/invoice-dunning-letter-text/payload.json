@@ -1,0 +1,13 @@
+{
+  "debtor": "Ashgrove Veterinary Clinic Ltd",
+  "account": "C-008812",
+  "currency": "GBP",
+  "level": 2,
+  "items": [
+    {"ref": "INV-6610", "due": "2026-07-31", "open": 1840.5},
+    {"ref": "INV-6702", "due": "2026-09-30", "open": 312},
+    {"ref": "INV-6555", "due": "2026-06-15", "open": 0},
+    {"ref": "INV-6801", "due": "2026-10-31", "open": 95.25},
+    {"ref": "INV-6644", "due": "2026-08-25", "open": 10400}
+  ]
+}

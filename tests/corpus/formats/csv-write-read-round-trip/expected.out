@@ -1,0 +1,4 @@
+{
+  "csv": "\"a,b\",note,path,text\n\"x,y\",\"say \"\"hi\"\"\",C:\\tmp\\,\"two\nlines\"\n",
+  "same": true
+}

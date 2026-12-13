@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ secondsFraction: 1704067200.5 as DateTime, millisFraction: 1704067200789.9 as DateTime { unit: "milliseconds" } }

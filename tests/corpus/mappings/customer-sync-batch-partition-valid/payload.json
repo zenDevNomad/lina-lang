@@ -1,0 +1,6 @@
+[
+  {"id": "N-1", "name": "Zephyr Wind Services", "email": "info@zephyr-wind.example", "country": "DK"},
+  {"id": "N-2", "name": " ", "email": "no-at-sign.example", "country": "DK"},
+  {"id": "N-3", "name": "Altamira Textiles", "email": "ventas@altamira.example", "country": "mx"},
+  {"id": "N-4", "name": "Pohjola Bakery", "email": "tilaus@pohjola.example", "country": "FI"}
+]

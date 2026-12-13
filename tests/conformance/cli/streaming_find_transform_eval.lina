@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+input payload: Array<{ id: Number, active: Boolean, name: String }>
+---
+payload find ((item) -> item.name == "Grace")

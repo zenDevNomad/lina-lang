@@ -1,0 +1,6 @@
+if (payload.type == "a") payload.default else payload.*map
+// <- keyword
+//          ^ property
+//                                ^ property
+//                                        ^ keyword
+//                                                     ^ property

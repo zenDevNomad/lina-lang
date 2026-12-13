@@ -1,0 +1,14 @@
+{
+  "dropObjects": {
+    "id": 1,
+    "tags": [
+      "a"
+    ]
+  },
+  "dropArrays": {
+    "id": 1,
+    "addr": {
+      "zip": "1010"
+    }
+  }
+}

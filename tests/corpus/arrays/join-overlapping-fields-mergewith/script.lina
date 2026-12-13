@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+import { mergeWith } from "lina::core::Objects"
+---
+Arrays.join([
+  {
+    id: "S1",
+    name: "Sensor A",
+    unit: "C"
+  }
+], [{ id: "S1", name: "Site 4" }], (l) -> l.id, (r) -> r.id)
+  map ($.l mergeWith $.r)

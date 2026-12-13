@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "write",
+    "metadata",
+    "lina-format"
+  ],
+  "notes": "Written text carries its MIME type as metadata."
+}

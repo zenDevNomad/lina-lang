@@ -1,0 +1,12 @@
+{
+  "missingMiddle": {
+    "a": {
+      "b": 1
+    }
+  },
+  "missingIndex": {
+    "a": [
+      1
+    ]
+  }
+}

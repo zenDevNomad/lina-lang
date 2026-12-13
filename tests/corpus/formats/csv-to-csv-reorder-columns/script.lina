@@ -1,0 +1,5 @@
+%lina 0.1
+output application/csv
+---
+payload
+  map { qty: $.qty, sku: $.sku }

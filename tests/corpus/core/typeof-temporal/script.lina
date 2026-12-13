@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+---
+{
+  date: typeOf(|2026-10-19|),
+  dt: typeOf(|2026-10-19T10:00:00Z|),
+  ldt: typeOf(|2026-10-19T10:00:00|),
+  time: typeOf(|10:00:00Z|),
+  lt: typeOf(|10:00:00|),
+  tz: typeOf(|+01:00|),
+  period: typeOf(|P1D|)
+}

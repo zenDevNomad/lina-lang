@@ -1,0 +1,104 @@
+%YAML 1.2
+---
+"true": 0
+"false": 1
+"True": 2
+"TRUE": 3
+"yes": 4
+"no": 5
+"on": 6
+"null": 7
+"Null": 8
+"~": 9
+"": 10
+" ": 11
+"123": 12
+"-1.5": 13
+"1e3": 14
+"0x1F": 15
+0X1F: 16
+"0o17": 17
+".inf": 18
+"-.inf": 19
+".NaN": 20
+".nan": 21
+"1_000": 22
+"+1": 23
+"+1.5": 24
+".5": 25
+"00": 26
+"1.": 27
+"2020-01-01": 28
+"10:20": 29
+a:b: 30
+"a: b": 31
+a :b: 32
+"a:": 33
+":": 34
+"::": 35
+:a: 36
+": a": 37
+"a #b": 38
+a#b: 39
+"#a": 40
+"-": 41
+-a: 42
+"- a": 43
+--: 44
+"---": 45
+"...": 46
+"?": 47
+?a: 48
+"? a": 49
+"?:": 50
+"[a": 51
+a]: 52
+"]": 53
+"{a": 54
+"}": 55
+a{b}: 56
+",": 57
+a,b: 58
+"&a": 59
+"*a": 60
+"!a": 61
+"|": 62
+">a": 63
+"'a": 64
+"\"a": 65
+a'b: 66
+a"b: 67
+"%a": 68
+"@a": 69
+"`a": 70
+~a: 71
+"=": 72
+"<<": 73
+" lead": 74
+"trail ": 75
+in  ner: 76
+"\tx": 77
+"a\tb": 78
+a\b: 79
+\: 80
+it's: 81
+say "hi": 82
+café: 83
+日本語: 84
+😀: 85
+" é": 86
+ nbsp: 87
+"a\x85b": 88
+"a\u2028b": 89
+"\uFEFFbom": 90
+­: 91
+"\x01": 92
+"\x1F": 93
+"\x7F": 94
+"\x80": 95
+"\x9F": 96
+"\uFFFE": 97
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: 98
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end: 99
+"a\rb": 100
+"a\r\nb": 101

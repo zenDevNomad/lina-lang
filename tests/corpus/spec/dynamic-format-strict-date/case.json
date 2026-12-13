@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "a day the month does not have (`\"31.02.2024\" as Date {format: \"dd.MM.yyyy\"}`) and the hour 24 under `HH` fail, as they do in literals."
+}

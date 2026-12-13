@@ -1,0 +1,12 @@
+[
+  {
+    "route": "String",
+    "stops": "String",
+    "active": "String"
+  },
+  {
+    "route": "String",
+    "stops": "String",
+    "active": "String"
+  }
+]

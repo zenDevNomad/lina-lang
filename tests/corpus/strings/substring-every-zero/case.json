@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "substringEvery",
+    "edge"
+  ],
+  "notes": "A piece size below one is rejected."
+}

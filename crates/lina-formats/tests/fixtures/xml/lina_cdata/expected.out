@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<a>
+  <b><![CDATA[x<y]]></b>
+  <c><![CDATA[x]]]]><![CDATA[>y]]></c>
+  <d/>
+  <e><![CDATA[ ]]></e>
+  <f>x</f>
+  <g>5</g>
+</a>

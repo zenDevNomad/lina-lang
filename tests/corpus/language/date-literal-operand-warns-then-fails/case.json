@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "dates",
+    "checker",
+    "error"
+  ],
+  "notes": "a date literal is untyped: the checker warns and the run fails."
+}

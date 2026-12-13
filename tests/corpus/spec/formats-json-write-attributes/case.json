@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.properties",
+  "claim": "`writeAttributes` | Boolean | `false` | Writes key attributes as `\"@name\"` members, the value as `\"__text\"`."
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { prependIfMissing } from "lina::core::Strings"
+---
+prependIfMissing(null, "abc" as Binary)

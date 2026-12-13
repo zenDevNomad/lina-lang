@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "var",
+    "types",
+    "functions",
+    "input"
+  ],
+  "notes": "Declared var and result types are only checked statically; values from inputs pass unchanged at run time."
+}

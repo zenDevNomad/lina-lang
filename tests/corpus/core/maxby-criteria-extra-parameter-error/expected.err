@@ -1,0 +1,2 @@
+LR001
+`maxBy` cannot take Array `[]` and Function `(item, index, extra) -> …`

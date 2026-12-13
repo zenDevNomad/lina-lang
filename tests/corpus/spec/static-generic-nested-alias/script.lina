@@ -1,0 +1,9 @@
+type Box<T> = { value: T }
+type Text = Box<String>
+import * from lina::core::Types
+---
+[
+  { value: 1 } is Text,
+  objectFields(Text)
+    map nameOf($.value)
+]

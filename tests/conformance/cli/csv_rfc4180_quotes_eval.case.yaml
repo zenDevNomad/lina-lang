@@ -1,0 +1,10 @@
+command: eval
+module: csv_rfc4180_quotes_eval.lina
+payload:
+  file: csv_rfc4180_quotes_eval.payload.csv
+expect:
+  json: csv_rfc4180_quotes_eval.expected.json
+tags:
+- csv
+covers:
+- formats

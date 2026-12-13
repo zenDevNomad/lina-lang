@@ -1,0 +1,30 @@
+{
+  "lines": [
+    {
+      "sku": "GL-001",
+      "quantity": 12,
+      "quantityWasNumeric": true,
+      "requestedAt": "2026-10-19T08:15:00+02:00",
+      "note": "-"
+    },
+    {
+      "sku": "GL-002",
+      "quantity": 0,
+      "quantityWasNumeric": false,
+      "requestedAt": "2026-10-19T09:45:00",
+      "note": "manual entry"
+    },
+    {
+      "sku": "GL-003",
+      "quantity": 0,
+      "quantityWasNumeric": false,
+      "requestedAt": "unparseable",
+      "note": "-"
+    }
+  ],
+  "warnings": [
+    "line GL-002 needs manual review",
+    "line GL-003 needs manual review"
+  ],
+  "totalQuantity": 12
+}

@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+do {
+  var order = { sku: "A1", card: "4111" }
+  var keys = keysOf(order)
+  ---
+  {
+    updated: Values.update(order, keys[0]) with "B2",
+    masked: Values.mask(order, keys[1]) with "****"
+  }
+}

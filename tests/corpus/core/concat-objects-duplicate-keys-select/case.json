@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "++"
+  ],
+  "notes": "the selector returns the first value for a repeated key."
+}

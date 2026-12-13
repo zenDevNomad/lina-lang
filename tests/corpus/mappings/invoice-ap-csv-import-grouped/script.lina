@@ -1,0 +1,36 @@
+%lina 0.1
+output application/json
+var deNumber = (s: String): Number -> (s replace "." with ((it, index) -> "") replace "," with ((it, index) -> ".")) as Number
+var isoDate = (s: String): String -> (s as Date { format: "dd.MM.yyyy" }) as String { format: "yyyy-MM-dd" }
+var glNames = {
+  "640100": "Advertising",
+  "680500": "Freight",
+  "620300": "Maintenance"
+}
+---
+((payload
+  groupBy $.InvoiceNo)) pluck ((rows, no) -> do {
+  var total = sum(rows
+    map deNumber($.Amount))
+  ---
+  {
+    invoiceNumber: no as String,
+    vendor: trim(rows[(0)].Vendor),
+    invoiceDate: isoDate(rows[(0)].InvDate),
+    costCenters: ((rows
+      distinctBy $.CostCenter)).CostCenter,
+    lines: rows
+      map ((r, i) -> {
+        lineNo: i + 1,
+        glAccount: r.GL,
+        glName: glNames[(r.GL)] ?? "Unmapped",
+        text: r.Text,
+        amount: deNumber(r.Amount)
+      }),
+    total: total,
+    approvalLevel: if (total > 1000)
+      "MANAGER"
+    else
+      "CLERK"
+  }
+})

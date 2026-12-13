@@ -1,0 +1,2425 @@
+{
+  "total": 196,
+  "by_tag": {
+    "access": 2,
+    "analysis": 12,
+    "coercions": 4,
+    "collections": 29,
+    "contract": 6,
+    "csv": 8,
+    "decimal": 3,
+    "duration": 1,
+    "enterprise": 1,
+    "formats": 9,
+    "formatting": 3,
+    "higher-order": 2,
+    "inputs": 3,
+    "narrowing": 6,
+    "numeric": 18,
+    "object": 1,
+    "objects": 15,
+    "output": 3,
+    "predicates": 8,
+    "regression": 17,
+    "selectors": 12,
+    "shaping": 21,
+    "stdlib": 10,
+    "streaming": 36,
+    "strings": 35,
+    "temporal": 10,
+    "transforms": 38,
+    "xml": 9
+  },
+  "by_cover": {
+    "analysis": 30,
+    "coercions": 4,
+    "collections": 30,
+    "contracts": 7,
+    "formats": 24,
+    "numeric": 18,
+    "objects": 16,
+    "output": 2,
+    "selectors": 14,
+    "streaming": 36,
+    "strings": 35,
+    "temporal": 9,
+    "transforms": 50,
+    "xml": 9
+  },
+  "by_command": {
+    "analyze": 29,
+    "eval": 167
+  },
+  "cases": [
+    {
+      "case": "tests/conformance/cli/analyze_array_queries.case.yaml",
+      "module": "array_queries.lina",
+      "command": "analyze",
+      "tags": [
+        "predicates",
+        "transforms"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_deep_merge.case.yaml",
+      "module": "deep_merge.lina",
+      "command": "analyze",
+      "tags": [
+        "shaping",
+        "stdlib"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_distinct_by.case.yaml",
+      "module": "distinct_by.lina",
+      "command": "analyze",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_first_last.case.yaml",
+      "module": "first_last.lina",
+      "command": "analyze",
+      "tags": [
+        "access",
+        "collections"
+      ],
+      "covers": [
+        "analysis",
+        "collections",
+        "selectors"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_flat_map.case.yaml",
+      "module": "analyze_flat_map.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis",
+        "transforms"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_from_entries_index_by.case.yaml",
+      "module": "from_entries_index_by.lina",
+      "command": "analyze",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_level_newer.case.yaml",
+      "module": "analyze_level_newer.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_level_unknown.case.yaml",
+      "module": "analyze_level_unknown.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_map_object.case.yaml",
+      "module": "map_object.lina",
+      "command": "analyze",
+      "tags": [
+        "objects",
+        "shaping"
+      ],
+      "covers": [
+        "analysis",
+        "objects",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_null_check_wrong_branch.case.yaml",
+      "module": "analyze_null_check_wrong_branch.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis",
+        "narrowing"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_null_narrowing.case.yaml",
+      "module": "null_narrowing_eval.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis",
+        "narrowing"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_null_without_handling.case.yaml",
+      "module": "analyze_null_without_handling.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis",
+        "narrowing"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_numeric_aggregates.case.yaml",
+      "module": "numeric_aggregates.lina",
+      "command": "analyze",
+      "tags": [
+        "decimal",
+        "numeric"
+      ],
+      "covers": [
+        "analysis",
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_object_transforms.case.yaml",
+      "module": "../eval/object_transforms.lina",
+      "command": "analyze",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_object_type_names.case.yaml",
+      "module": "analyze_object_type_names.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_order_by.case.yaml",
+      "module": "analyze_order_by.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis",
+        "transforms"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_partition_count_by.case.yaml",
+      "module": "analyze_partition_count_by.lina",
+      "command": "analyze",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_range_selector.case.yaml",
+      "module": "analyze_range_selector.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis",
+        "selectors"
+      ],
+      "covers": [
+        "analysis",
+        "selectors"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_reduce_builtins.case.yaml",
+      "module": "analyze_reduce_builtins.lina",
+      "command": "analyze",
+      "tags": [
+        "higher-order",
+        "transforms"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_reverse_builtin.case.yaml",
+      "module": "reverse_builtin.lina",
+      "command": "analyze",
+      "tags": [
+        "collections",
+        "strings"
+      ],
+      "covers": [
+        "analysis",
+        "collections",
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_selector_input.case.yaml",
+      "module": "analyze_selector_input.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis",
+        "selectors"
+      ],
+      "covers": [
+        "analysis",
+        "selectors"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_string_delimiters.case.yaml",
+      "module": "string_delimiters.lina",
+      "command": "analyze",
+      "tags": [
+        "stdlib",
+        "strings"
+      ],
+      "covers": [
+        "analysis",
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_string_encodings.case.yaml",
+      "module": "string_encodings.lina",
+      "command": "analyze",
+      "tags": [
+        "stdlib",
+        "strings"
+      ],
+      "covers": [
+        "analysis",
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_string_slicing.case.yaml",
+      "module": "string_slicing.lina",
+      "command": "analyze",
+      "tags": [
+        "collections",
+        "strings"
+      ],
+      "covers": [
+        "analysis",
+        "collections",
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_take_drop.case.yaml",
+      "module": "take_drop.lina",
+      "command": "analyze",
+      "tags": [
+        "collections",
+        "strings"
+      ],
+      "covers": [
+        "analysis",
+        "collections",
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_take_drop_while.case.yaml",
+      "module": "take_drop_while.lina",
+      "command": "analyze",
+      "tags": [
+        "predicates",
+        "transforms"
+      ],
+      "covers": [
+        "analysis",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_union_access.case.yaml",
+      "module": "analyze_union_access.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis",
+        "narrowing"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/analyze_union_normalization.case.yaml",
+      "module": "analyze_union_normalization.lina",
+      "command": "analyze",
+      "tags": [
+        "analysis"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/array_extrema_helpers_eval.case.yaml",
+      "module": "array_extrema_helpers_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/array_join_eval.case.yaml",
+      "module": "array_join_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/array_queries_eval.case.yaml",
+      "module": "array_queries.lina",
+      "command": "eval",
+      "tags": [
+        "predicates",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/array_split_eval.case.yaml",
+      "module": "array_split_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/as_object_type_rejects_eval.case.yaml",
+      "module": "as_object_type_rejects_eval.lina",
+      "command": "eval",
+      "tags": [
+        "coercions"
+      ],
+      "covers": [
+        "coercions"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/casing_eval.case.yaml",
+      "module": "casing_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/csv_columns_by_key_eval.case.yaml",
+      "module": "csv_columns_by_key_eval.lina",
+      "command": "eval",
+      "tags": [
+        "csv"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/csv_escaped_separator_eval.case.yaml",
+      "module": "csv_escaped_separator_eval.lina",
+      "command": "eval",
+      "tags": [
+        "csv",
+        "output"
+      ],
+      "covers": [
+        "formats",
+        "output"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/csv_output_eval.case.yaml",
+      "module": "csv_output_eval.lina",
+      "command": "eval",
+      "tags": [
+        "csv",
+        "output"
+      ],
+      "covers": [
+        "formats",
+        "output"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/csv_rfc4180_quotes_eval.case.yaml",
+      "module": "csv_rfc4180_quotes_eval.lina",
+      "command": "eval",
+      "tags": [
+        "csv"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/deep_merge_eval.case.yaml",
+      "module": "deep_merge.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "stdlib"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/distinct_by_eval.case.yaml",
+      "module": "distinct_by.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/distinct_by_transform_eval.case.yaml",
+      "module": "../eval/distinct_by_transform.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/distinct_by_variants_eval.case.yaml",
+      "module": "distinct_by_variants_eval.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/drop_while_null_eval.case.yaml",
+      "module": "drop_while_null_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "predicates"
+      ],
+      "covers": [
+        "collections",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/dynamic_index_selectors_eval.case.yaml",
+      "module": "../eval/dynamic_index_selectors.lina",
+      "command": "eval",
+      "tags": [
+        "selectors",
+        "shaping"
+      ],
+      "covers": [
+        "selectors",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/dynamic_selectors_eval.case.yaml",
+      "module": "dynamic_selectors_eval.lina",
+      "command": "eval",
+      "tags": [
+        "selectors"
+      ],
+      "covers": [
+        "selectors"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/extrema_by_eval.case.yaml",
+      "module": "extrema_by_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/first_last_eval.case.yaml",
+      "module": "first_last.lina",
+      "command": "eval",
+      "tags": [
+        "access",
+        "collections"
+      ],
+      "covers": [
+        "collections",
+        "selectors"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/from_entries_index_by_eval.case.yaml",
+      "module": "from_entries_index_by.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_collapse_groups_runs.case.yaml",
+      "module": "gap_collapse_groups_runs.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_csv_column_order.case.yaml",
+      "module": "gap_csv_column_order.lina",
+      "command": "eval",
+      "tags": [
+        "csv"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_date_pattern_format.case.yaml",
+      "module": "gap_date_pattern_format.lina",
+      "command": "eval",
+      "tags": [
+        "temporal"
+      ],
+      "covers": [
+        "temporal"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_datetime_equality.case.yaml",
+      "module": "gap_datetime_equality.lina",
+      "command": "eval",
+      "tags": [
+        "temporal"
+      ],
+      "covers": [
+        "temporal"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_default_catches_coercion.case.yaml",
+      "module": "gap_default_catches_coercion.lina",
+      "command": "eval",
+      "tags": [
+        "coercions"
+      ],
+      "covers": [
+        "coercions"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_dynamic_keys.case.yaml",
+      "module": "gap_dynamic_keys.lina",
+      "command": "eval",
+      "tags": [
+        "objects"
+      ],
+      "covers": [
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_find_returns_indices.case.yaml",
+      "module": "gap_find_returns_indices.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_group_by_order.case.yaml",
+      "module": "gap_group_by_order.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_index_of_characters.case.yaml",
+      "module": "gap_index_of_characters.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_integer_arithmetic.case.yaml",
+      "module": "gap_integer_arithmetic.lina",
+      "command": "eval",
+      "tags": [
+        "numeric"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_integer_output.case.yaml",
+      "module": "gap_integer_output.lina",
+      "command": "eval",
+      "tags": [
+        "numeric"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_join_by_numbers.case.yaml",
+      "module": "gap_join_by_numbers.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_json_bom.case.yaml",
+      "module": "gap_json_bom.lina",
+      "command": "eval",
+      "tags": [
+        "formats"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_large_integer.case.yaml",
+      "module": "gap_large_integer.lina",
+      "command": "eval",
+      "tags": [
+        "numeric"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_long_decimal.case.yaml",
+      "module": "gap_long_decimal.lina",
+      "command": "eval",
+      "tags": [
+        "numeric"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_max_of_array.case.yaml",
+      "module": "gap_max_of_array.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_null_navigation.case.yaml",
+      "module": "gap_null_navigation.lina",
+      "command": "eval",
+      "tags": [
+        "selectors"
+      ],
+      "covers": [
+        "selectors"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_pluralize_irregular.case.yaml",
+      "module": "gap_pluralize_irregular.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_split_by_trailing_empty.case.yaml",
+      "module": "gap_split_by_trailing_empty.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_string_comparison.case.yaml",
+      "module": "gap_string_comparison.lina",
+      "command": "eval",
+      "tags": [
+        "predicates"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_substring_end_exclusive.case.yaml",
+      "module": "gap_substring_end_exclusive.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_utc_rendering.case.yaml",
+      "module": "gap_utc_rendering.lina",
+      "command": "eval",
+      "tags": [
+        "temporal"
+      ],
+      "covers": [
+        "temporal"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_xml_document_order.case.yaml",
+      "module": "gap_xml_document_order.lina",
+      "command": "eval",
+      "tags": [
+        "xml"
+      ],
+      "covers": [
+        "xml"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_xml_text_stays_string.case.yaml",
+      "module": "gap_xml_text_stays_string.lina",
+      "command": "eval",
+      "tags": [
+        "xml"
+      ],
+      "covers": [
+        "xml"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/gap_yaml_numbers.case.yaml",
+      "module": "gap_yaml_numbers.lina",
+      "command": "eval",
+      "tags": [
+        "formats"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/group_by_variants_eval.case.yaml",
+      "module": "group_by_variants_eval.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/hybrid_streaming_eval.case.yaml",
+      "module": "hybrid_streaming_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/index_lookup_eval.case.yaml",
+      "module": "index_lookup_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "strings"
+      ],
+      "covers": [
+        "collections",
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/join_by_null_eval.case.yaml",
+      "module": "join_by_null_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/json_strict_input_eval.case.yaml",
+      "module": "json_strict_input_eval.lina",
+      "command": "eval",
+      "tags": [
+        "inputs"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/json_unencodable_escape_eval.case.yaml",
+      "module": "json_unencodable_escape_eval.lina",
+      "command": "eval",
+      "tags": [
+        "formats"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/lina_annotation_argument_name.case.yaml",
+      "module": "lina_annotation_argument_name.lina",
+      "command": "eval",
+      "tags": [
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/lina_dynamic_objects_eval.case.yaml",
+      "module": "lina_dynamic_objects_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects"
+      ],
+      "covers": [
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/lina_syntax_eval.case.yaml",
+      "module": "lina_syntax_eval.lina",
+      "command": "eval",
+      "tags": [
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/lina_update_cases_eval.case.yaml",
+      "module": "lina_update_cases_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects"
+      ],
+      "covers": [
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/map_object_eval.case.yaml",
+      "module": "map_object.lina",
+      "command": "eval",
+      "tags": [
+        "objects",
+        "shaping"
+      ],
+      "covers": [
+        "objects",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/merge_with_eval.case.yaml",
+      "module": "merge_with_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects"
+      ],
+      "covers": [
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/metadata_assignment_eval.case.yaml",
+      "module": "metadata_assignment_eval.lina",
+      "command": "eval",
+      "tags": [
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/metadata_selectors_eval.case.yaml",
+      "module": "metadata_selectors_eval.lina",
+      "command": "eval",
+      "tags": [
+        "selectors"
+      ],
+      "covers": [
+        "selectors"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/missing_affixes_eval.case.yaml",
+      "module": "missing_affixes_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/named_inputs_eval.case.yaml",
+      "module": "named_inputs_eval.lina",
+      "command": "eval",
+      "tags": [
+        "inputs",
+        "object"
+      ],
+      "covers": [
+        "contracts",
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/ndjson_output_eval.case.yaml",
+      "module": "ndjson_output_eval.lina",
+      "command": "eval",
+      "tags": [
+        "formats",
+        "streaming"
+      ],
+      "covers": [
+        "formats",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/null_narrowing_absent_eval.case.yaml",
+      "module": "null_narrowing_eval.lina",
+      "command": "eval",
+      "tags": [
+        "narrowing"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/null_narrowing_eval.case.yaml",
+      "module": "null_narrowing_eval.lina",
+      "command": "eval",
+      "tags": [
+        "narrowing"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/numeric_aggregates_eval.case.yaml",
+      "module": "numeric_aggregates.lina",
+      "command": "eval",
+      "tags": [
+        "decimal",
+        "numeric"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/numeric_builtins_eval.case.yaml",
+      "module": "numeric_builtins_eval.lina",
+      "command": "eval",
+      "tags": [
+        "decimal",
+        "numeric"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/numeric_formatting_eval.case.yaml",
+      "module": "numeric_formatting_eval.lina",
+      "command": "eval",
+      "tags": [
+        "enterprise",
+        "formatting",
+        "numeric"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/object_divide_by_eval.case.yaml",
+      "module": "object_divide_by_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects"
+      ],
+      "covers": [
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/object_entry_predicates_eval.case.yaml",
+      "module": "object_entry_predicates_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects"
+      ],
+      "covers": [
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/object_helper_nulls_eval.case.yaml",
+      "module": "object_helper_nulls_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects"
+      ],
+      "covers": [
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/object_sets_eval.case.yaml",
+      "module": "object_sets_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects"
+      ],
+      "covers": [
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/object_subtract_eval.case.yaml",
+      "module": "object_subtract_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects"
+      ],
+      "covers": [
+        "objects"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/object_take_while_eval.case.yaml",
+      "module": "object_take_while_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects",
+        "predicates"
+      ],
+      "covers": [
+        "objects",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/object_transforms_eval.case.yaml",
+      "module": "../eval/object_transforms.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/pad_eval.case.yaml",
+      "module": "pad_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/partition_count_by_eval.case.yaml",
+      "module": "partition_count_by.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/partition_null_eval.case.yaml",
+      "module": "partition_null_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/prefix_transforms_eval.case.yaml",
+      "module": "../eval/prefix_transforms.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/radix_number_eval.case.yaml",
+      "module": "radix_number_eval.lina",
+      "command": "eval",
+      "tags": [
+        "numeric"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/range_selectors_eval.case.yaml",
+      "module": "../eval/range_selectors.lina",
+      "command": "eval",
+      "tags": [
+        "selectors",
+        "shaping"
+      ],
+      "covers": [
+        "selectors",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/reduce_builtins_eval.case.yaml",
+      "module": "reduce_builtins.lina",
+      "command": "eval",
+      "tags": [
+        "higher-order",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regex_backtracking_limit_caught_eval.case.yaml",
+      "module": "regex_backtracking_limit_caught_eval.lina",
+      "command": "eval",
+      "tags": [
+        "regression",
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_add_hours_range.case.yaml",
+      "module": "regression_add_hours_range.lina",
+      "command": "eval",
+      "tags": [
+        "regression",
+        "temporal"
+      ],
+      "covers": [
+        "temporal"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_add_overflow.case.yaml",
+      "module": "regression_add_overflow.lina",
+      "command": "eval",
+      "tags": [
+        "numeric",
+        "regression"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_add_seconds_range.case.yaml",
+      "module": "regression_add_seconds_range.lina",
+      "command": "eval",
+      "tags": [
+        "regression",
+        "temporal"
+      ],
+      "covers": [
+        "temporal"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_builtin_value.case.yaml",
+      "module": "regression_builtin_value.lina",
+      "command": "eval",
+      "tags": [
+        "regression",
+        "stdlib",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_dollar_interpolation.case.yaml",
+      "module": "regression_dollar_interpolation.lina",
+      "command": "eval",
+      "tags": [
+        "regression",
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_format_date_pattern.case.yaml",
+      "module": "regression_format_date_pattern.lina",
+      "command": "eval",
+      "tags": [
+        "formatting",
+        "regression",
+        "temporal"
+      ],
+      "covers": [
+        "temporal"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_format_number_scale.case.yaml",
+      "module": "regression_format_number_scale.lina",
+      "command": "eval",
+      "tags": [
+        "formatting",
+        "numeric",
+        "regression"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_infix_calls.case.yaml",
+      "module": "regression_infix_calls.lina",
+      "command": "eval",
+      "tags": [
+        "regression",
+        "stdlib"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_left_pad_limit.case.yaml",
+      "module": "regression_left_pad_limit.lina",
+      "command": "eval",
+      "tags": [
+        "regression",
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_number_literal_range.case.yaml",
+      "module": "regression_number_literal_range.lina",
+      "command": "eval",
+      "tags": [
+        "numeric",
+        "regression"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_payload_number_range.case.yaml",
+      "module": "regression_payload_number_range.lina",
+      "command": "eval",
+      "tags": [
+        "inputs",
+        "numeric",
+        "regression"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_regex_backtracking_limit.case.yaml",
+      "module": "regression_regex_backtracking_limit.lina",
+      "command": "eval",
+      "tags": [
+        "regression",
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_repeat_limit.case.yaml",
+      "module": "regression_repeat_limit.lina",
+      "command": "eval",
+      "tags": [
+        "regression",
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_streaming_sum_overflow.case.yaml",
+      "module": "regression_streaming_sum_overflow.lina",
+      "command": "eval",
+      "tags": [
+        "numeric",
+        "regression",
+        "streaming"
+      ],
+      "covers": [
+        "numeric",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_sum_overflow.case.yaml",
+      "module": "regression_sum_overflow.lina",
+      "command": "eval",
+      "tags": [
+        "numeric",
+        "regression",
+        "stdlib"
+      ],
+      "covers": [
+        "numeric"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/regression_unknown_escape.case.yaml",
+      "module": "regression_unknown_escape.lina",
+      "command": "analyze",
+      "tags": [
+        "regression",
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/repeat_eval.case.yaml",
+      "module": "repeat_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/repeated_dst_hour_eval.case.yaml",
+      "module": "repeated_dst_hour_eval.lina",
+      "command": "eval",
+      "tags": [
+        "stdlib",
+        "temporal"
+      ],
+      "covers": [
+        "temporal"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/reverse_builtin_eval.case.yaml",
+      "module": "reverse_builtin.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "strings"
+      ],
+      "covers": [
+        "collections",
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/selector_modifiers_eval.case.yaml",
+      "module": "selector_modifiers_eval.lina",
+      "command": "eval",
+      "tags": [
+        "selectors"
+      ],
+      "covers": [
+        "selectors"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/selector_variants_eval.case.yaml",
+      "module": "selector_variants.lina",
+      "command": "eval",
+      "tags": [
+        "selectors",
+        "shaping"
+      ],
+      "covers": [
+        "selectors",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/separators_eval.case.yaml",
+      "module": "separators_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_avg_eval.case.yaml",
+      "module": "streaming_avg_eval.lina",
+      "command": "eval",
+      "tags": [
+        "numeric",
+        "streaming"
+      ],
+      "covers": [
+        "numeric",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_contains_eval.case.yaml",
+      "module": "streaming_contains_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "streaming"
+      ],
+      "covers": [
+        "collections",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_count_by_boolean_eval.case.yaml",
+      "module": "streaming_count_by_boolean_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "streaming"
+      ],
+      "covers": [
+        "collections",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_count_by_eval.case.yaml",
+      "module": "streaming_count_by_eval.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "streaming"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_csv_eval.case.yaml",
+      "module": "streaming_csv_eval.lina",
+      "command": "eval",
+      "tags": [
+        "csv",
+        "streaming"
+      ],
+      "covers": [
+        "formats",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_csv_string_contract_eval.case.yaml",
+      "module": "streaming_csv_string_contract_eval.lina",
+      "command": "eval",
+      "tags": [
+        "contract",
+        "csv",
+        "streaming"
+      ],
+      "covers": [
+        "contracts",
+        "formats",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_csv_terminal_eval.case.yaml",
+      "module": "streaming_csv_terminal_eval.lina",
+      "command": "eval",
+      "tags": [
+        "csv",
+        "streaming"
+      ],
+      "covers": [
+        "formats",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_distinct_by_eval.case.yaml",
+      "module": "streaming_distinct_by_eval.lina",
+      "command": "eval",
+      "tags": [
+        "formats",
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "formats",
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_distinct_by_keys_eval.case.yaml",
+      "module": "streaming_distinct_by_keys_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "streaming"
+      ],
+      "covers": [
+        "collections",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_every_eval.case.yaml",
+      "module": "streaming_every_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_find_eval.case.yaml",
+      "module": "streaming_find_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_find_transform_eval.case.yaml",
+      "module": "streaming_find_transform_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_first_eval.case.yaml",
+      "module": "streaming_first_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_first_with_eval.case.yaml",
+      "module": "streaming_first_with_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_hybrid_json_array_eval.case.yaml",
+      "module": "streaming_hybrid_json_array_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_index_where_eval.case.yaml",
+      "module": "streaming_index_where_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_is_empty_eval.case.yaml",
+      "module": "streaming_is_empty_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "streaming"
+      ],
+      "covers": [
+        "collections",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_join_by_eval.case.yaml",
+      "module": "streaming_join_by_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "streaming"
+      ],
+      "covers": [
+        "collections",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_json_array_eval.case.yaml",
+      "module": "streaming_json_array_eval.lina",
+      "command": "eval",
+      "tags": [
+        "formats",
+        "streaming"
+      ],
+      "covers": [
+        "formats",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_last_eval.case.yaml",
+      "module": "streaming_last_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_min_max_by_eval.case.yaml",
+      "module": "streaming_min_max_by_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "streaming"
+      ],
+      "covers": [
+        "collections",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_ndjson_eval.case.yaml",
+      "module": "streaming_ndjson_eval.lina",
+      "command": "eval",
+      "tags": [
+        "formats",
+        "streaming"
+      ],
+      "covers": [
+        "formats",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_partition_eval.case.yaml",
+      "module": "streaming_partition_eval.lina",
+      "command": "eval",
+      "tags": [
+        "shaping",
+        "streaming"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_prefix_transforms.case.yaml",
+      "module": "streaming_prefix_transforms.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_reduce_eval.case.yaml",
+      "module": "streaming_reduce_eval.lina",
+      "command": "eval",
+      "tags": [
+        "numeric",
+        "streaming"
+      ],
+      "covers": [
+        "numeric",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_schema_array_rules_eval.case.yaml",
+      "module": "streaming_schema_array_rules_eval.lina",
+      "command": "eval",
+      "tags": [
+        "contract",
+        "streaming"
+      ],
+      "covers": [
+        "contracts",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_schema_eval.case.yaml",
+      "module": "streaming_schema_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming"
+      ],
+      "covers": [
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_schema_item_rules_eval.case.yaml",
+      "module": "streaming_schema_item_rules_eval.lina",
+      "command": "eval",
+      "tags": [
+        "contract",
+        "streaming"
+      ],
+      "covers": [
+        "contracts",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_size_of_eval.case.yaml",
+      "module": "streaming_size_of_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "streaming"
+      ],
+      "covers": [
+        "collections",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_some_eval.case.yaml",
+      "module": "streaming_some_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_sum_by_eval.case.yaml",
+      "module": "streaming_sum_by_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "streaming"
+      ],
+      "covers": [
+        "collections",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_sum_eval.case.yaml",
+      "module": "streaming_sum_eval.lina",
+      "command": "eval",
+      "tags": [
+        "numeric",
+        "streaming"
+      ],
+      "covers": [
+        "numeric",
+        "streaming"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/streaming_type_alias_eval.case.yaml",
+      "module": "streaming_type_alias_eval.lina",
+      "command": "eval",
+      "tags": [
+        "streaming",
+        "transforms"
+      ],
+      "covers": [
+        "streaming",
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/strict_parsing_with_formats_eval.case.yaml",
+      "module": "strict_parsing_with_formats_eval.lina",
+      "command": "eval",
+      "tags": [
+        "coercions",
+        "temporal"
+      ],
+      "covers": [
+        "coercions"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/string_delimiters_eval.case.yaml",
+      "module": "string_delimiters.lina",
+      "command": "eval",
+      "tags": [
+        "stdlib",
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/string_encodings_eval.case.yaml",
+      "module": "string_encodings.lina",
+      "command": "eval",
+      "tags": [
+        "stdlib",
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/string_escapes_eval.case.yaml",
+      "module": "string_escapes_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/string_iteration_eval.case.yaml",
+      "module": "string_iteration_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/string_mapping_eval.case.yaml",
+      "module": "string_mapping_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/string_prefix_suffix_null_eval.case.yaml",
+      "module": "string_prefix_suffix_null_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/string_slicing_eval.case.yaml",
+      "module": "string_slicing.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "strings"
+      ],
+      "covers": [
+        "collections",
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/substring_by_eval.case.yaml",
+      "module": "substring_by_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/take_drop_eval.case.yaml",
+      "module": "take_drop.lina",
+      "command": "eval",
+      "tags": [
+        "collections",
+        "strings"
+      ],
+      "covers": [
+        "collections",
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/take_drop_null_eval.case.yaml",
+      "module": "take_drop_null_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/take_drop_while_eval.case.yaml",
+      "module": "take_drop_while.lina",
+      "command": "eval",
+      "tags": [
+        "predicates",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/temporal_constructor_eval.case.yaml",
+      "module": "temporal_constructor_eval.lina",
+      "command": "eval",
+      "tags": [
+        "temporal"
+      ],
+      "covers": [
+        "temporal"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/temporal_duration_eval.case.yaml",
+      "module": "temporal_duration_eval.lina",
+      "command": "eval",
+      "tags": [
+        "duration",
+        "temporal"
+      ],
+      "covers": [
+        "temporal"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/terminal_transforms_eval.case.yaml",
+      "module": "../eval/terminal_transforms.lina",
+      "command": "eval",
+      "tags": [
+        "predicates",
+        "transforms"
+      ],
+      "covers": [
+        "transforms"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/to_array_eval.case.yaml",
+      "module": "to_array_eval.lina",
+      "command": "eval",
+      "tags": [
+        "strings"
+      ],
+      "covers": [
+        "strings"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/to_boolean_eval.case.yaml",
+      "module": "to_boolean_eval.lina",
+      "command": "eval",
+      "tags": [
+        "coercions"
+      ],
+      "covers": [
+        "coercions"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/type_selector_unknown_field_eval.case.yaml",
+      "module": "type_selector_unknown_field_eval.lina",
+      "command": "eval",
+      "tags": [
+        "contract"
+      ],
+      "covers": [
+        "contracts"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/type_unknown_qualified_eval.case.yaml",
+      "module": "type_unknown_qualified_eval.lina",
+      "command": "eval",
+      "tags": [
+        "contract"
+      ],
+      "covers": [
+        "contracts"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/unzip_eval.case.yaml",
+      "module": "unzip_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/xml_attribute_selectors_eval.case.yaml",
+      "module": "xml_attribute_selectors_eval.lina",
+      "command": "eval",
+      "tags": [
+        "selectors",
+        "xml"
+      ],
+      "covers": [
+        "formats",
+        "selectors",
+        "xml"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/xml_contract_eval.case.yaml",
+      "module": "xml_contract_eval.lina",
+      "command": "eval",
+      "tags": [
+        "contract",
+        "xml"
+      ],
+      "covers": [
+        "contracts",
+        "formats",
+        "xml"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/xml_default_namespace_selectors_eval.case.yaml",
+      "module": "xml_default_namespace_selectors_eval.lina",
+      "command": "eval",
+      "tags": [
+        "selectors",
+        "xml"
+      ],
+      "covers": [
+        "formats",
+        "selectors",
+        "xml"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/xml_entries_of_eval.case.yaml",
+      "module": "xml_entries_of_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects",
+        "xml"
+      ],
+      "covers": [
+        "formats",
+        "objects",
+        "xml"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/xml_invalid_element_name_eval.case.yaml",
+      "module": "xml_invalid_element_name_eval.lina",
+      "command": "eval",
+      "tags": [
+        "output"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/xml_key_attributes_eval.case.yaml",
+      "module": "xml_key_attributes_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects",
+        "xml"
+      ],
+      "covers": [
+        "objects",
+        "xml"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/xml_namespace_keys_eval.case.yaml",
+      "module": "xml_namespace_keys_eval.lina",
+      "command": "eval",
+      "tags": [
+        "objects",
+        "xml"
+      ],
+      "covers": [
+        "objects",
+        "xml"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/xml_namespace_selectors_eval.case.yaml",
+      "module": "xml_namespace_selectors_eval.lina",
+      "command": "eval",
+      "tags": [
+        "selectors",
+        "xml"
+      ],
+      "covers": [
+        "formats",
+        "selectors",
+        "xml"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/yaml_core_scalars_eval.case.yaml",
+      "module": "yaml_core_scalars_eval.lina",
+      "command": "eval",
+      "tags": [
+        "formats"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/yaml_merge_keys_eval.case.yaml",
+      "module": "yaml_merge_keys_eval.lina",
+      "command": "eval",
+      "tags": [
+        "formats"
+      ],
+      "covers": [
+        "formats"
+      ]
+    },
+    {
+      "case": "tests/conformance/cli/zip_flatten_eval.case.yaml",
+      "module": "zip_flatten_eval.lina",
+      "command": "eval",
+      "tags": [
+        "collections"
+      ],
+      "covers": [
+        "collections"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "customer-name": "Ada",
+  "orders": [
+    { "id": 1, "line-id": "L1", "nested": { "code": "A", "error-code": "E1" } },
+    { "id": 2, "line-id": "L2", "nested": { "code": "B", "error-code": "E2" } }
+  ],
+  "meta": { "code": "ROOT", "error-code": "TOP" }
+}

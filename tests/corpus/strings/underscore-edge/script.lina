@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  digits: Strings.underscore("level3Manager"),
+  digitsFirst: Strings.underscore("3rdPartyVendor"),
+  accent: Strings.underscore("ÉcoleNormale"),
+  mixed: Strings.underscore("Team-Lead name"),
+  upperOnly: Strings.underscore("SALARY")
+}

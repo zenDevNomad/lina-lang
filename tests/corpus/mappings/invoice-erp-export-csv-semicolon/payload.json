@@ -1,0 +1,13 @@
+{
+  "invoices": [
+    {"id": "90012345", "date": "2026-10-02", "customerRef": "SAP:0000400123", "currency": "EUR",
+     "items": [
+       {"material": "PUMP-HYD-220", "qty": 2, "price": 1180},
+       {"material": "SEAL-KIT-220", "qty": 5, "price": 23.4, "taxKey": "A0"}
+     ]},
+    {"id": "90012346", "date": "2026-10-03", "customerRef": "SAP:0000400777", "currency": "EUR",
+     "items": [
+       {"material": "VALVE-BALL-DN50", "qty": 12, "price": 64.75}
+     ]}
+  ]
+}

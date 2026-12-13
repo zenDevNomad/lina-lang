@@ -1,0 +1,30 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+var minutesBetween = (a: String, b: String): Number -> (b as DateTime - a as DateTime) as Number { unit: "minutes" }
+var legsOf = (booking) -> booking.journeys
+  flatMap ((j) -> j.legs
+    map ((leg) -> { journey: j.direction, (leg) }))
+  orderBy $.departure as DateTime
+---
+payload.bookings
+  flatMap ((b) -> do {
+    var legs = legsOf(b)
+    ---
+    legs
+      map ((seg, i) -> {
+        pnr: b.pnr,
+        traveller: upper(b.passenger.lastName ++ "/" ++ b.passenger.firstName),
+        segment: i + 1,
+        journey: seg.journey,
+        flight: seg.carrier ++ Strings.leftPad(seg.flightNo, 4, "0"),
+        route: seg.from ++ "-" ++ seg.to,
+        departure: seg.departure,
+        blockMinutes: minutesBetween(seg.departure, seg.arrival),
+        connectionMinutes: if (i + 1 < sizeOf(legs) && legs[(i + 1)].journey == seg.journey)
+          minutesBetween(seg.arrival, legs[(i + 1)].departure)
+        else
+          null,
+        finalLeg: i == sizeOf(legs) - 1
+      })
+  })

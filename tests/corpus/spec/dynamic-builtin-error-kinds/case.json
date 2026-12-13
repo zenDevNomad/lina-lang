@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.catching",
+  "claim": "An error raised inside a builtin has the same shape, with the builtin's own kind: `sqrt(-4)` is `ArithmeticFailed` (\"cannot take the square root of the negative number -4\"), `fromRadixNumber(\"zz\", 2)` and `toUri(\"a b\")` are `InvalidArgument`"
+}

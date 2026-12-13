@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+{
+  byNumber: Values.update([10, 20, 30], 1) with ((it, index) -> 99),
+  outOfRange: Values.update([10, 20, 30], 7) with ((it, index) -> 99)
+}

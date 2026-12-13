@@ -1,0 +1,5 @@
+%lina 0.1
+output application/x-ndjson
+type Code = String
+---
+payload map ((item) -> { code: item.id as Code, name: item.name })

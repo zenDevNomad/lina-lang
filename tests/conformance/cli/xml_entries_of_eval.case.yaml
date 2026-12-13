@@ -1,0 +1,13 @@
+command: eval
+module: xml_entries_of_eval.lina
+payload:
+  file: xml_entries_of_eval.payload.xml
+expect:
+  json: xml_entries_of_eval.expected.json
+tags:
+- objects
+- xml
+covers:
+- formats
+- objects
+- xml

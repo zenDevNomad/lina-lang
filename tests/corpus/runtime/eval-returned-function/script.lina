@@ -1,0 +1,5 @@
+import lina::Runtime
+var f = Runtime.eval("main.lina", { "main.lina": "type S = String\nvar prefix = payload\n---\n(x: S) -> prefix ++ x" }, {}, { payload: "sku:" }).result.value
+---
+["123", "456"]
+  map f

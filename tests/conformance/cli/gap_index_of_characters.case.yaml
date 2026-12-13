@@ -1,0 +1,8 @@
+command: eval
+module: gap_index_of_characters.lina
+expect:
+  json: gap_index_of_characters.expected.json
+tags:
+- strings
+covers:
+- strings

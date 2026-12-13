@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "Every other writer (XML, YAML, CSV, `application/lina`, …) builds its whole output as one string before it is written, so the string size limit bounds that output too",
+  "flags": [
+    "--max-string-size=100"
+  ]
+}

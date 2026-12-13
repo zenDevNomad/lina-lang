@@ -1,0 +1,18 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+do {
+  var json = {
+    type: "application",
+    subtype: "json",
+    parameters: {}
+  }
+  var jsonUtf8 = {
+    type: "application",
+    subtype: "json",
+    parameters: { charset: "UTF-8" }
+  }
+  ---
+  { plainHandlesParam: Mime.isHandledBy(json, jsonUtf8), paramHandlesPlain: Mime.isHandledBy(jsonUtf8, json) }
+}

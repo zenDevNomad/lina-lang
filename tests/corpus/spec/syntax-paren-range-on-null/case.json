@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "but `(x.missing)[0 to 1]` applies the range to `null` and fails."
+}

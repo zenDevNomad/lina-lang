@@ -1,0 +1,9 @@
+%lina 0.1
+output application/xml
+---
+{
+  products: {
+    (payload
+      map ((r) -> { product @(sku: r.sku): { name: r.name, price: r.price } }))
+  }
+}

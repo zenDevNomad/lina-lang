@@ -1,0 +1,6 @@
+{
+  "overrides": {
+    "04012345000024": {"brand": "Feldkorn", "title": "Oat flakes, wholegrain"},
+    "04099999000011": {"brand": "ignored"}
+  }
+}

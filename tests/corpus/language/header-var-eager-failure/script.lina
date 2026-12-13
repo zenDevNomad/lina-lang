@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { fail } from "lina::Runtime"
+var unused = fail("header variables are evaluated")
+---
+"ok"

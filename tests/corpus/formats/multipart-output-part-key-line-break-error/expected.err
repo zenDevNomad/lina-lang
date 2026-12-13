@@ -1,0 +1,2 @@
+LR007
+the value of the header `Content-Disposition` has a line break, which would end the header: `form-data; name=\"a\r\nX-Injected: 1\"`

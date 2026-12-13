@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[{ c: 1, c: 2 }, { c: 3 }].*c

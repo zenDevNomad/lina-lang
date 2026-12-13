@@ -1,0 +1,93 @@
+{
+  "format": "application/x-www-form-urlencoded",
+  "cases": [
+    {
+      "id": "default-flat",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded\n---\n{\n  a: \"1 2\",\n  b: \"x&y=z\",\n  c: null,\n  d: \"ü\"\n}\n",
+      "out": "a=1+2&b=x%26y%3Dz&c&d=%C3%BC"
+    },
+    {
+      "id": "default-repeated",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded\n---\n{ k: \"a\", k: \"b\" }\n",
+      "out": "k=a&k=b"
+    },
+    {
+      "id": "encoding-utf-8-flat",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded encoding=\"UTF-8\"\n---\n{\n  a: \"1 2\",\n  b: \"x&y=z\",\n  c: null,\n  d: \"ü\"\n}\n",
+      "out": "a=1+2&b=x%26y%3Dz&c&d=%C3%BC"
+    },
+    {
+      "id": "encoding-utf-8-repeated",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded encoding=\"UTF-8\"\n---\n{ k: \"a\", k: \"b\" }\n",
+      "out": "k=a&k=b"
+    },
+    {
+      "id": "encoding-utf-16-flat",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded encoding=\"UTF-16\"\n---\n{\n  a: \"1 2\",\n  b: \"x&y=z\",\n  c: null,\n  d: \"ü\"\n}\n",
+      "out": "a=1+2&b=x%00%26y%00%3Dz&c&d=%00%FC"
+    },
+    {
+      "id": "encoding-utf-16-repeated",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded encoding=\"UTF-16\"\n---\n{ k: \"a\", k: \"b\" }\n",
+      "out": "k=a&k=b"
+    },
+    {
+      "id": "encoding-iso-8859-1-flat",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded encoding=\"ISO-8859-1\"\n---\n{\n  a: \"1 2\",\n  b: \"x&y=z\",\n  c: null,\n  d: \"ü\"\n}\n",
+      "out": "a=1+2&b=x%26y%3Dz&c&d=%FC"
+    },
+    {
+      "id": "encoding-iso-8859-1-repeated",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded encoding=\"ISO-8859-1\"\n---\n{ k: \"a\", k: \"b\" }\n",
+      "out": "k=a&k=b"
+    },
+    {
+      "id": "encoding-bogus-flat",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded encoding=\"bogus\"\n---\n{\n  a: \"1 2\",\n  b: \"x&y=z\",\n  c: null,\n  d: \"ü\"\n}\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "encoding-bogus-repeated",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded encoding=\"bogus\"\n---\n{ k: \"a\", k: \"b\" }\n",
+      "err": {
+        "code": "LR007",
+        "message": "unknown character encoding `bogus`"
+      }
+    },
+    {
+      "id": "deferred-true-flat",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded deferred=true\n---\n{\n  a: \"1 2\",\n  b: \"x&y=z\",\n  c: null,\n  d: \"ü\"\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for URL-encoded form data; known properties are `encoding`"
+      }
+    },
+    {
+      "id": "deferred-true-repeated",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded deferred=true\n---\n{ k: \"a\", k: \"b\" }\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for URL-encoded form data; known properties are `encoding`"
+      }
+    },
+    {
+      "id": "deferred-false-flat",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded deferred=false\n---\n{\n  a: \"1 2\",\n  b: \"x&y=z\",\n  c: null,\n  d: \"ü\"\n}\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for URL-encoded form data; known properties are `encoding`"
+      }
+    },
+    {
+      "id": "deferred-false-repeated",
+      "script": "%lina 0.1\noutput application/x-www-form-urlencoded deferred=false\n---\n{ k: \"a\", k: \"b\" }\n",
+      "err": {
+        "code": "LC002",
+        "message": "unknown writer property `deferred` for URL-encoded form data; known properties are `encoding`"
+      }
+    }
+  ]
+}

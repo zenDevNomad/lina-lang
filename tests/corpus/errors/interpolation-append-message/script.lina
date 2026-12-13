@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+var any = (v: Any) -> v
+var e = (f) -> Runtime.try(f).error
+---
+[
+  e(() -> "$(any([])) ").message,
+  e(() -> " $(any([]))").message,
+  e(() -> "a$(any({}))b").message,
+  e(() -> "a$(any(1))$(any({}))").message,
+  e(() -> "$(any(|P1D|))x"),
+  e(() -> "$(any([])) ").location,
+  e(() -> "$(any([]))").location
+]

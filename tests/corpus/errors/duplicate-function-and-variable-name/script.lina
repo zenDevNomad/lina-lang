@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var fee = 1
+var fee = (x) -> x * 0.1
+---
+fee(10)

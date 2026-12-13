@@ -1,0 +1,10 @@
+{
+  "form": "city=Z%00%FCrich&mark=%FE%FF",
+  "back": {
+    "city": "Zürich",
+    "mark": "\ufeff"
+  },
+  "latin1": {
+    "city": "Zürich"
+  }
+}

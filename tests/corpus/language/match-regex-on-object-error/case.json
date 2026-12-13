@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "match",
+    "regex",
+    "checker",
+    "error"
+  ],
+  "notes": "A regex case matches only text, so an object falls through to the next case."
+}

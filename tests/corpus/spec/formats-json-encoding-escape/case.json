@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.writer",
+  "claim": "except characters the output `encoding` cannot represent, which are written as `\\uXXXX` escapes of their UTF-16 units (`{a: \"é€\"}` in ISO-8859-1 is `{\"a\": \"é\\u20ac\"}`)."
+}

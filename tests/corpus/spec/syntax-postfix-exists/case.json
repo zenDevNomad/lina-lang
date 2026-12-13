@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "`x.name?` is `true` when the object has a field `name`, even with the value `null`; `xs[i]?` is `true` when the item is there and not `null`."
+}

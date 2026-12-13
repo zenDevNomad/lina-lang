@@ -1,0 +1,4 @@
+input payload text/plain encoding="UTF-8"
+output application/json
+---
+payload

@@ -1,0 +1,9 @@
+{
+  s: String,
+  n: Number,
+  d: Number,
+  b: Boolean,
+  nul: Null,
+  arr: Array,
+  obj: Object
+}

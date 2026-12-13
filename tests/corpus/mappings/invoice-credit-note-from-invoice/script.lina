@@ -1,0 +1,24 @@
+%lina 0.1
+output application/json
+var original = payload.invoice
+var returned = payload.returnedLines
+var creditLines = original.lines
+  filter ((l) -> returned contains l.lineId)
+---
+{
+  documentType: "CREDIT_NOTE",
+  number: "CN-" ++ (original.number splitBy "-")[(-1)],
+  references: { invoiceNumber: original.number, invoiceDate: original.date },
+  issueDate: (original.date as Date + |P14D|) as String { format: "yyyy-MM-dd" },
+  customer: original.customer update {
+    it at .vatId -> upper(it ?? ""),
+    addr at .address -> addr - "phone"
+  },
+  lines: creditLines
+    map ((l) -> l update {
+      q at .quantity -> -q,
+      it at .amount -> -it
+    }),
+  total: -sum(creditLines.amount),
+  (reason: payload.reason) if payload.reason != null
+}

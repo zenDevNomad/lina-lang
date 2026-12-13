@@ -1,0 +1,10 @@
+command: eval
+module: to_array_eval.lina
+payload:
+  file: to_array_eval.payload.json
+expect:
+  json: to_array_eval.expected.json
+tags:
+- strings
+covers:
+- strings

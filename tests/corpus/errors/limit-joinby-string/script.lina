@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import * from lina::core::Strings
+var s = repeat("ab", 400)
+---
+sizeOf([
+  s,
+  s,
+  s,
+  s
+] joinBy ",")

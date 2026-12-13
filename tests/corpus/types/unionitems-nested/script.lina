@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+do { type Id = String | Number type A = (String | Number) | Boolean type B = Id | Boolean --- {flat: Types.unionItems(A) map Types.nameOf($), alias: Types.unionItems(B) map Types.nameOf($)} }

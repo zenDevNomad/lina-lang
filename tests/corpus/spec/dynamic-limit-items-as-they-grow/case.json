@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "A builtin whose result size is not known in advance checks the size limits as the result grows, not once it is complete: `sizeOf((1 to 1e12) filter ($ > 0))` with `--max-items 1000` fails at the 1,001st item.",
+  "flags": [
+    "--max-items=1000"
+  ]
+}

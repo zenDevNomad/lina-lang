@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "pluralize",
+    "edge"
+  ],
+  "notes": "the result keeps the word's case: INVOICE becomes INVOICES and CHILD becomes CHILDREN"
+}

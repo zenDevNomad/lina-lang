@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+import Strings from "lina::core::Strings"
+import Numbers from "lina::core::Numbers"
+var m = (f) -> Runtime.try(f).error.message
+---
+[
+  m(() -> Strings.lines([payload])),
+  m(() -> 1 -- payload),
+  m(() -> Numbers.fromHex({ id: payload }))
+]

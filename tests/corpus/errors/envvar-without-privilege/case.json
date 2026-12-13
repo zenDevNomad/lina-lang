@@ -1,0 +1,1 @@
+{"tags": ["error", "privileges", "envVar"], "notes": "lina run grants Environment only with --privileges Environment; `default` does not replace a missing privilege."}

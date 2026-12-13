@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.writer",
+  "claim": "Only control characters (but tab and line feed), DEL, U+0080 to U+009F, U+2028, U+2029, U+FEFF, U+FFFE and U+FFFF, and characters the output `encoding` cannot represent, are escaped, as `\\xXX`, `\\uXXXX` or `\\UXXXXXXXX` in a double-quoted string."
+}

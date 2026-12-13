@@ -1,0 +1,9 @@
+var id = <T>(x: T): T -> x
+var a = 1
+var T = 2
+---
+[
+  id("x"),
+  (<T>(x: T): T -> x)(3),
+  a < T
+]

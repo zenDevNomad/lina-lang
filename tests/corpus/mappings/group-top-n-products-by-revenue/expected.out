@@ -1,0 +1,42 @@
+{
+  "store": "Marktplatz Kassel",
+  "productsSold": 5,
+  "top": [
+    {
+      "rank": 1,
+      "productCode": "GRD-C2",
+      "name": "Burr grinder C2",
+      "unitsSold": 2,
+      "revenue": 278,
+      "revenueFormatted": "278.00",
+      "share": "34.8%"
+    },
+    {
+      "rank": 2,
+      "productCode": "ESP-500",
+      "name": "Espresso blend 500g",
+      "unitsSold": 20,
+      "revenue": 238,
+      "revenueFormatted": "238.00",
+      "share": "29.8%"
+    },
+    {
+      "rank": 3,
+      "productCode": "FLT-100",
+      "name": "Paper filters x100",
+      "unitsSold": 40,
+      "revenue": 140,
+      "revenueFormatted": "140.00",
+      "share": "17.5%"
+    }
+  ],
+  "rest": {
+    "products": 2,
+    "revenue": "144.00",
+    "names": [
+      "Ceramic cup",
+      "Pour-over dripper"
+    ]
+  },
+  "bestSellerByUnits": "FLT-100"
+}

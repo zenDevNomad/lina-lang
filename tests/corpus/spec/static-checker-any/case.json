@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.principles",
+  "claim": "Whatever it cannot follow is `Any`, which fits everywhere: the checker MUST NOT reject a script because it does not understand it."
+}

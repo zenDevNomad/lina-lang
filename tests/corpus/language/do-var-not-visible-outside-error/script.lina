@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  a: do {
+    var hidden = 1
+    ---
+    hidden
+  },
+  b: hidden
+}

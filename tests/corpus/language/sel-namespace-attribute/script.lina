@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+ns xsi http://www.w3.org/2001/XMLSchema-instance
+---
+{
+  qualified: payload.claim.@xsi#nil,
+  quotedKeyword: payload.claim.@xsi#type,
+  plain: payload.claim.@type,
+  all: payload.claim.@
+}

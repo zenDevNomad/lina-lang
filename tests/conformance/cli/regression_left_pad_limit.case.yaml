@@ -1,0 +1,9 @@
+command: eval
+module: regression_left_pad_limit.lina
+expect:
+  error_contains: "a string would exceed the limit of 268435456 bytes"
+tags:
+- regression
+- strings
+covers:
+- strings

@@ -1,0 +1,28 @@
+{
+  "Stock": [
+    {
+      "sku": "A-1",
+      "qty": 3,
+      "C": null,
+      "D": "note"
+    },
+    {
+      "sku": "B-2",
+      "qty": null,
+      "C": null,
+      "D": null
+    },
+    {
+      "sku": null,
+      "qty": null,
+      "C": null,
+      "D": null
+    },
+    {
+      "sku": null,
+      "qty": 7,
+      "C": null,
+      "D": null
+    }
+  ]
+}

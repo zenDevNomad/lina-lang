@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+ns h http://example.com/h
+// An object as an XML reader gives it: namespaced keys and attributes.
+var doc = {
+  root @(id: "r"): {
+    h#item @(id: "1"): { name: "a", name: "b" },
+    item @(id: "2"): { sub: { name: "c" } }
+  }
+}
+var built = {
+  root @((payload.attrs), (draft: true) if payload.draft): {
+    (payload.key) @(n: 1): "v"
+  }
+}
+---
+{
+  namespace: doc.root.h#item.#,
+  allNames: doc..*name,
+  itemIds: doc.root.*item.*@id,
+  everyId: doc..@id,
+  quoted: payload."a#b" ++ payload."@c",
+  rootAttributes: built.root.@,
+  entryAttributes: built.root.entry.@
+}

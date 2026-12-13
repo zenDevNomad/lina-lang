@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "output",
+    "header",
+    "error"
+  ],
+  "notes": "header format errors are compile errors, so lina check reports them."
+}

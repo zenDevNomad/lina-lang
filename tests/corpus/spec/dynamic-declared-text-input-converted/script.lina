@@ -1,0 +1,7 @@
+input payload: Array<{
+  n: Number,
+  b: Boolean,
+  d: Date
+}> format application/csv
+---
+[payload[0], typeOf(vars[0].n)]

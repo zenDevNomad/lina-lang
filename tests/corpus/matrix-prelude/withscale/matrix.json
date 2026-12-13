@@ -1,0 +1,614 @@
+{
+  "module": "lina::Prelude",
+  "function": "withScale",
+  "cases": [
+    {
+      "id": "typical",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, \"halfUp\")\n",
+      "out": "2.35"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(null, 2, \"halfUp\")\n",
+      "out": "null"
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(\"A1\", 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take String `\"A1\"`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(\"\", 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take String `\"\"`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(42, 2, \"halfUp\")\n",
+      "out": "42"
+    },
+    {
+      "id": "a0-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.5, 2, \"halfUp\")\n",
+      "out": "2.5"
+    },
+    {
+      "id": "a0-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(-3, 2, \"halfUp\")\n",
+      "out": "-3"
+    },
+    {
+      "id": "a0-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(true, 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take Boolean `true`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale([], 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take Array `[]`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale([\"A1\", \"B2\", \"A1\"], 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take Array `[\"A1\", \"B2\", \"A1\"]`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale({}, 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take Object `{}`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale({sku: \"A1\", qty: 2}, 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take Object `{sku: \"A1\", qty: 2}`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(|2024-02-29|, 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take Date `|2024-02-29|`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(|2024-03-15T09:30:00+01:00|, 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take DateTime `|2024-03-15T09:30:00+01:00|`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(|2024-03-15T23:59:30|, 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take LocalDateTime `|2024-03-15T23:59:30|`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(|09:30:00|, 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take LocalTime `|09:30:00|`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a0-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale((x) -> x, 2, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` cannot take Function `(x:Any) -> …`, Number `2` and String `\"halfUp\"`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, null, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got null"
+      }
+    },
+    {
+      "id": "a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, \"A1\", \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"A1\"`"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, \"\", \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got String `\"\"`"
+      }
+    },
+    {
+      "id": "a1-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 42, \"halfUp\")\n",
+      "out": "2.345"
+    },
+    {
+      "id": "a1-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2.5, \"halfUp\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` scale must be a whole number from 0 to 1000, got 2.5"
+      }
+    },
+    {
+      "id": "a1-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, -3, \"halfUp\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` scale must be a whole number from 0 to 1000, got -3"
+      }
+    },
+    {
+      "id": "a1-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, true, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, [], \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[]`"
+      }
+    },
+    {
+      "id": "a1-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, [\"A1\", \"B2\", \"A1\"], \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, {}, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, {sku: \"A1\", qty: 2}, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, |2024-02-29|, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, |2024-03-15T09:30:00+01:00|, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got DateTime `|2024-03-15T09:30:00+01:00|`"
+      }
+    },
+    {
+      "id": "a1-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, |2024-03-15T23:59:30|, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got LocalDateTime `|2024-03-15T23:59:30|`"
+      }
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, |09:30:00|, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a1-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, (x) -> x, \"halfUp\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected Number, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a2-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got null"
+      }
+    },
+    {
+      "id": "a2-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, \"A1\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` rounding mode `A1` is not one of up, down, ceiling, floor, halfUp, halfDown or halfEven"
+      }
+    },
+    {
+      "id": "a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, \"\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`withScale` rounding mode `` is not one of up, down, ceiling, floor, halfUp, halfDown or halfEven"
+      }
+    },
+    {
+      "id": "a2-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, 42)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `42`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `42`"
+      }
+    },
+    {
+      "id": "a2-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, 2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `2.5`"
+      }
+    },
+    {
+      "id": "a2-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `-3`"
+      }
+    },
+    {
+      "id": "a2-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Boolean `true`"
+      }
+    },
+    {
+      "id": "a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[]`"
+      }
+    },
+    {
+      "id": "a2-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, [\"A1\", \"B2\", \"A1\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{}`"
+      }
+    },
+    {
+      "id": "a2-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, {sku: \"A1\", qty: 2})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a2-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, |2024-03-15T09:30:00+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got DateTime `|2024-03-15T09:30:00+01:00|`"
+      }
+    },
+    {
+      "id": "a2-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, |2024-03-15T23:59:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got LocalDateTime `|2024-03-15T23:59:30|`"
+      }
+    },
+    {
+      "id": "a2-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, |09:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a2-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\nwithScale(2.345, 2, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(x:Any) -> …`"
+      }
+    }
+  ]
+}

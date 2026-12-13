@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "toDegrees"
+  ],
+  "notes": "Math.PI has 20 fractional digits, so its conversion is just under 180; every digit printed is right."
+}

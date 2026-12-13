@@ -1,0 +1,17 @@
+{
+  "items": [
+    "String",
+    "Number",
+    "Null"
+  ],
+  "names": [
+    "String",
+    "Number",
+    "Null"
+  ],
+  "checks": [
+    false,
+    false,
+    true
+  ]
+}

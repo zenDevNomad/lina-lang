@@ -1,0 +1,23 @@
+{
+  "error": {
+    "code": "UPSTREAM_UNAVAILABLE",
+    "message": "Account service temporarily unavailable",
+    "status": 502,
+    "retryable": true,
+    "correlationId": "c0a8012e-7f31-4e7b-9a52-3e0d1b2c4f10",
+    "details": [
+      {
+        "field": null,
+        "reason": "connection pool exhausted"
+      },
+      {
+        "field": "accountId",
+        "reason": "lookup timed out after 3000ms"
+      }
+    ],
+    "upstream": {
+      "system": "core-banking",
+      "originalStatus": 503
+    }
+  }
+}

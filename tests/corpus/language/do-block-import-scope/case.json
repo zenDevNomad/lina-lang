@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "do",
+    "import",
+    "error"
+  ],
+  "notes": "Names a do block imports are not visible outside it."
+}

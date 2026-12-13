@@ -1,0 +1,29 @@
+%lina 0.1
+output application/json
+var toEur = (amount: Number, ccy: String) -> if (ccy == "EUR")
+  amount
+else
+  amount / rates.rates[(ccy)] as Number
+var money = (n: Number) -> n as String { format: "#,##0.00", roundMode: "HALF_UP" }
+var converted = payload.transactions
+  map ((t) -> do {
+    var eur = toEur(t.amount, t.currency)
+    ---
+    {
+      id: t.id,
+      original: t.amount as String ++ " " ++ t.currency,
+      rate: if (t.currency == "EUR")
+        1
+      else
+        rates.rates[(t.currency)],
+      eur: round(eur * 100) / 100,
+      display: money(eur) ++ " EUR"
+    }
+  })
+---
+{
+  rateDate: rates.date,
+  base: rates.base,
+  lines: converted,
+  totalEur: money(converted reduce ((c, acc = 0) -> acc + c.eur))
+}

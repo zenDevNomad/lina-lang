@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`do` starts a block only where an operand starts and `{` follows; elsewhere it is an ordinary name."
+}

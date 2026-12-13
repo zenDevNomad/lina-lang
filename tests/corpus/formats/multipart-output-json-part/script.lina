@@ -1,0 +1,4 @@
+%lina 0.1
+output multipart/mixed boundary="b1"
+---
+{ parts: { order: { headers: { "Content-Type": "application/json" }, content: payload } } }

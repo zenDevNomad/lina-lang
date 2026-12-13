@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+type Priority = "low" | "normal" | "urgent"
+import Types from "lina::core::Types"
+---
+Types.unionItems(Priority)
+  map Types.literalValueOf($)

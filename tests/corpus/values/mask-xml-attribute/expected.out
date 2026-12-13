@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<accounts>
+  <account id="1" pin="0000"/>
+  <account id="2" pin="0000">
+    <sub pin="0000"/>
+  </account>
+</accounts>

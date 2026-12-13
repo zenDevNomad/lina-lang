@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  plain: Coercions.toDate("2024-03-05"),
+  leap: Coercions.toDate("2024-02-29"),
+  nullFormat: Coercions.toDate("2024-12-31", null, null)
+}

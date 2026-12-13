@@ -1,0 +1,11 @@
+command: eval
+module: take_drop_while.lina
+payload:
+  file: take_drop_while.payload.json
+expect:
+  json: take_drop_while.expected.json
+tags:
+- predicates
+- transforms
+covers:
+- transforms

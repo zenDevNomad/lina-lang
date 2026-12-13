@@ -1,0 +1,17 @@
+{
+  "date": "2024-01-16",
+  "types": [
+    "Date",
+    "LocalDateTime",
+    "DateTime",
+    "LocalTime",
+    "Time",
+    "TimeZone",
+    "Period"
+  ],
+  "shifted": "2024-01-15T12:00:00+02:00",
+  "later": "12:00:00",
+  "compare": true,
+  "either": true,
+  "formatted": "15.01.2024"
+}

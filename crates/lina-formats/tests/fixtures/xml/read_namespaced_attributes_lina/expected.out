@@ -1,0 +1,8 @@
+do {
+  ns p urn:p
+  ns xml http://www.w3.org/XML/1998/namespace
+  ---
+  {
+    a @(p#x: "1", y: "2", xml#lang: "en"): null
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

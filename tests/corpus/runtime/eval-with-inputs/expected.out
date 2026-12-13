@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "result": {
+    "value": {
+      "station": "WX-9",
+      "factor": 1.5
+    },
+    "logs": []
+  }
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Binaries from "lina::core::Binaries"
+---
+{ bytes: Binaries.fromHex("00ff10"), empty: Binaries.fromHex("") }

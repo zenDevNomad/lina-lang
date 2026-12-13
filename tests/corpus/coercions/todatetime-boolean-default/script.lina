@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { toDateTime } from "lina::util::Coercions"
+---
+toDateTime(true) ?? "no date"

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.reader",
+  "claim": "Mapping keys are the scalar's text (`1: x` has key `\"1\"`) … duplicate keys are an error (\"duplicate key `a`\")."
+}

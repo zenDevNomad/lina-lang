@@ -1,0 +1,7 @@
+{
+  "int": 42,
+  "decimal": 12.5,
+  "negative": -0.75,
+  "sci": 6.02E+23,
+  "plus": 3
+}

@@ -1,0 +1,14 @@
+input payload: {
+  spaced: String,
+  camel: String,
+  kebab: String,
+  empty: Null
+}
+---
+{
+  dashed: dasherize(payload.spaced),
+  dashedCamel: dasherize(payload.camel),
+  underscored: underscore(payload.kebab),
+  underscoredCamel: underscore(payload.camel),
+  nullDashed: dasherize(payload.empty)
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "binary",
+    "datetime"
+  ],
+  "notes": "A Binary is read as its first byte, an epoch number."
+}

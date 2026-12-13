@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.reader",
+  "claim": "Quoted and block scalars are strings; `'it''s'` reads as `it's`. The tags `!!str`, `!!int` and `!!float` … `!!bool`, `!!null`, `!!timestamp` (validated, kept as a string) and `!` are interpreted; every other tag is ignored."
+}

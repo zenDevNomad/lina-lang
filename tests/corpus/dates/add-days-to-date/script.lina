@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  plusOne: |2024-06-30| + |P1D|,
+  minusOne: |2024-03-01| - |P1D|,
+  plusMany: |2024-01-01| + |P366D|,
+  yearEnd: |2023-12-31| + |P1D|
+}

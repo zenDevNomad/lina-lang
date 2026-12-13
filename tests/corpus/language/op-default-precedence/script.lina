@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  a: payload.missing ?? 1 + 2,
+  b: (payload.missing ?? 1) + 2,
+  c: payload.n ?? 0 * 10,
+  d: payload.n * 2 ?? 0
+}

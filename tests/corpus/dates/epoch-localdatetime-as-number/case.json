@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "epoch",
+    "coercion",
+    "as-number",
+    "error"
+  ],
+  "notes": "Only DateTime converts to an epoch number."
+}

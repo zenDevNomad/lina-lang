@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  dupLeft: Objects.mergeWith({
+    tag: "a",
+    tag: "b",
+    id: 1
+  }, { tag: "z" }),
+  dupRight: Objects.mergeWith({ tag: "a", id: 1 }, { tag: "y", tag: "z" })
+}

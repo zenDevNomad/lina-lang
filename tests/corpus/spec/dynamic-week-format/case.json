@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "Weeks follow the `locale`: without a region, as by default, they start on Sunday and week 1 is the one holding 1 January, which is not ISO 8601 (`|2025-12-28| as String {format: \"YYYY-ww\"}` is `\"2026-01\"`); a region that uses ISO weeks gives them (`locale: \"de-DE\"` gives `\"2025-52\"`)."
+}

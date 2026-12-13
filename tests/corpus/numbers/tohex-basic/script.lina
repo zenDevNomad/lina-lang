@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  byte: Numbers.toHex(255),
+  small: Numbers.toHex(10),
+  rgb: Numbers.toHex(16753920),
+  zero: Numbers.toHex(0)
+}

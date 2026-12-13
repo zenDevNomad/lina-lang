@@ -1,0 +1,13 @@
+%lina 0.1
+output application/flatfile schemaPath="resources/account.cpy" recordTerminator="none" truncateDependingOn=true encoding="ISO-8859-1"
+---
+[
+  {
+    "ACCT-ID": 7,
+    NAME: "ZED",
+    BALANCE: -0.5,
+    FLAGS: 1,
+    DELTA: 9,
+    ITEMS: [{ CODE: "Q1" }]
+  }
+]

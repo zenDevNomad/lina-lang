@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  plusOne: |2024-02-29| + |P1Y|,
+  plusFour: |2024-02-29| + |P4Y|,
+  minusOne: |2024-02-29| - |P1Y|
+}

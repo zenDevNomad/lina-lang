@@ -1,0 +1,5 @@
+{
+  iso: |2024-01-01T10:15:00|,
+  custom: |2024-02-01T08:30:00| as LocalDateTime {format: "dd.MM.yyyy HH:mm"},
+  localized: |2024-02-01T08:30:00| as LocalDateTime {format: "d MMM yyyy HH:mm", locale: "fr"}
+}

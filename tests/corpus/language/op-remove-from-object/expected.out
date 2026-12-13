@@ -1,0 +1,13 @@
+{
+  "byKeyNames": {
+    "a": 1,
+    "c": 3
+  },
+  "byObject": {
+    "b": 2
+  },
+  "wrongValue": {
+    "a": 1,
+    "b": 2
+  }
+}

@@ -1,0 +1,9 @@
+legs:
+  - to: Hamburg
+    mode: rail
+  - to: Kiel
+    mode: bus
+  - to: Oslo
+    mode: ferry
+  - to: Bergen
+    mode: rail

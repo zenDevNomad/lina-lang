@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import * from lina::core::Dates
+---
+time({
+  hour: 9,
+  minutes: 30,
+  seconds: 0,
+  timeZone: "Europe/Berlin" as TimeZone
+})

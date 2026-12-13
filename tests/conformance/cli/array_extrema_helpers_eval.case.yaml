@@ -1,0 +1,10 @@
+command: eval
+module: array_extrema_helpers_eval.lina
+payload:
+  file: array_extrema_helpers_eval.payload.json
+expect:
+  json: array_extrema_helpers_eval.expected.json
+tags:
+- collections
+covers:
+- collections

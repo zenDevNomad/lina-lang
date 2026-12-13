@@ -1,0 +1,1 @@
+<!DOCTYPE a [<!ENTITY % p "<!ENTITY e 'from pe'>"> %p;]><a>&e;</a>

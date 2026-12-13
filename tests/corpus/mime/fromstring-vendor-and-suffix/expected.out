@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "result": {
+    "type": "application",
+    "subtype": "vnd.telco.invoice+xml",
+    "parameters": {
+      "version": "2"
+    }
+  }
+}

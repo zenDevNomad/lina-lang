@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "A Range passes for an Array whose items may be any Number, such as `Array` or `Array<Number>`"
+}

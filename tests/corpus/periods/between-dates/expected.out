@@ -1,0 +1,6 @@
+{
+  forward: |P3Y2M5D|,
+  backward: |P-3Y-2M-5D|,
+  same: |P0D|,
+  monthEnd: |P29D|
+}

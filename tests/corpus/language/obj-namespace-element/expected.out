@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ord:order xmlns:ord="http://shop.example.com/orders">
+  <ord:id>SO-55</ord:id>
+  <total>18.2</total>
+</ord:order>

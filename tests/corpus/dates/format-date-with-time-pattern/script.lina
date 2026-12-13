@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+|2024-09-05| as String { format: "yyyy-MM-dd HH:mm" }

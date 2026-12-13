@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  accented: Strings.capitalize("élan vital"),
+  sharpS: Strings.capitalize("ßtraße"),
+  cyrillic: Strings.capitalize("москва центр"),
+  emoji: Strings.capitalize("🙂 happy customer"),
+  mixedDigits: Strings.capitalize("room 42b east")
+}

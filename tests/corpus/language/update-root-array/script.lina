@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+[1, 2, 3] update {
+  x at [0] -> x - 100
+}

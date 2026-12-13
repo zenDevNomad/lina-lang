@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{
+  pi: Math.toDegrees(Math.PI),
+  halfPi: Math.toDegrees(Math.PI / 2),
+  one: Math.toDegrees(1),
+  zero: Math.toDegrees(0),
+  negative: Math.toDegrees(-Math.PI)
+}

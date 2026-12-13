@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  cap: Strings.capitalize(12345 as String),
+  camel: Strings.camelize(3.5 as String),
+  dash: Strings.dasherize(true as String)
+}

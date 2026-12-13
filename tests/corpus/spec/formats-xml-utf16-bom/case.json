@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "A UTF-8, UTF-16 or UTF-32 byte order mark decides the encoding and wins over the declaration"
+}

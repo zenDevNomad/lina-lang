@@ -1,0 +1,21 @@
+%lina 0.1
+ns hr urn:hr:people
+---
+{
+  f: {
+    kind: "Object",
+    namespace: {
+      uri: "urn:hr:people",
+      prefix: "hr"
+    } as Namespace,
+    selector: "employee"
+  },
+  a: {
+    kind: "Attribute",
+    namespace: {
+      uri: "urn:hr:people",
+      prefix: "hr"
+    } as Namespace,
+    selector: "grade"
+  }
+}

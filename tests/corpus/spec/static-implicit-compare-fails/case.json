@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.gating.coercion",
+  "claim": "`\"10\" > 9`"
+}

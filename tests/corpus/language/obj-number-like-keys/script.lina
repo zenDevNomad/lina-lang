@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  "1": "one",
+  "007": "agent",
+  "3.5": "half"
+}

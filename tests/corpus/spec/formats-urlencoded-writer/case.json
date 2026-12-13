@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.urlencoded.writer",
+  "claim": "In keys and values ASCII letters, digits and `.-*_` stay, a space becomes `+`, and every other character becomes `%XX` escapes (upper-case hex) of its bytes in `encoding`"
+}

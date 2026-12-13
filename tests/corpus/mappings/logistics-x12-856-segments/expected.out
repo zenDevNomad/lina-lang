@@ -1,0 +1,24 @@
+{
+  "transaction": "856",
+  "shipmentId": "ASN-778120",
+  "shipDate": "202610191400",
+  "carrier": "DSVA",
+  "items": [
+    {
+      "line": 1,
+      "buyerPart": "KX-7710",
+      "vendorPart": "V-5531",
+      "shipped": 24,
+      "uom": "EA"
+    },
+    {
+      "line": 2,
+      "buyerPart": "KX-7712",
+      "vendorPart": null,
+      "shipped": 6,
+      "uom": "CS"
+    }
+  ],
+  "totalUnits": 30,
+  "segmentCount": 9
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toNumberOrNull",
+    "null",
+    "overload"
+  ],
+  "notes": "a formatter reads only text that fits its pattern as a whole, so \"7,5\" fails the first formatter and the de one reads 7.5."
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  missing: Strings.wrapIfMissing("Oslo", "'"),
+  present: Strings.wrapIfMissing("'Oslo'", "'"),
+  onlyStart: Strings.wrapIfMissing("'Oslo", "'"),
+  onlyEnd: Strings.wrapIfMissing("Oslo'", "'"),
+  multi: Strings.wrapIfMissing("<<x", "<<")
+}

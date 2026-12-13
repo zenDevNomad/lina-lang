@@ -1,0 +1,5 @@
+%lina 0.1
+var base = { carrier: "PostNord", weight: 2.1 }
+var extra = { weight: 3.4, fragile: true }
+---
+{ (base), (extra) }

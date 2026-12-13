@@ -1,0 +1,9 @@
+command: eval
+module: regression_add_hours_range.lina
+expect:
+  error_contains: '`addHours` amount 9000000000000000 is out of range'
+tags:
+- regression
+- temporal
+covers:
+- temporal

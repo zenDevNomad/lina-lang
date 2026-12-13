@@ -1,0 +1,26 @@
+%lina 0.1
+output application/yaml
+var hours = (r) -> do {
+  var start = r.Start as LocalTime { format: "HH:mm" }
+  var end = r.End as LocalTime { format: "HH:mm" }
+  ---
+  (end.hour * 60 + end.minutes - (start.hour * 60 + start.minutes) - r.BreakMin as Number) / 60
+}
+---
+{
+  week: payload[(0)].Week,
+  consultants: payload
+    groupBy $.Consultant
+    mapObject ((rows, name) -> {
+      (name): {
+        projects: ((rows
+          distinctBy $.Project)).Project,
+        days: sizeOf(rows),
+        hours: sum(rows
+          map hours($)),
+        billable: sum(rows
+          filter $.Billable == "Y"
+          map hours($))
+      }
+    })
+}

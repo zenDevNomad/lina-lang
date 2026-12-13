@@ -1,0 +1,7 @@
+<order id="41" rush="true">
+  <placed>2024-05-01T10:30:00Z</placed>
+  <customer vip="false">Ada</customer>
+  <line sku="0012"><qty>2</qty><price>9.5</price></line>
+  <line sku="0013"><qty>1</qty><price>0.25</price></line>
+  <weight></weight>
+</order>

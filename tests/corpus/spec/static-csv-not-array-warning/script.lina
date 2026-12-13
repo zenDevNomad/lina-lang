@@ -1,0 +1,4 @@
+input payload: { a: String } format application/csv
+input other: Array<String> format application/xml
+---
+1

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{
+  half: Math.toRadians(180),
+  right: Math.toRadians(90),
+  negative: Math.toRadians(-90),
+  zero: Math.toRadians(0),
+  full: Math.toRadians(360)
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`a ~= b` is the similar-to comparison ([4.4.2](dynamic.md#dyn.equality.similar)), at the level of `==`."
+}

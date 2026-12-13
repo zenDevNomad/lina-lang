@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "With a quoted path a list of names needs braces (`import a, b from \"m\"` is an error that says so)."
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  negative: Strings.first("Rotterdam", -3),
+  empty: Strings.first("", 3),
+  nullInput: Strings.first(null, 3)
+}

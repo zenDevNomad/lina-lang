@@ -1,0 +1,10 @@
+{
+  "str": true,
+  "num": true,
+  "bool": true,
+  "nul": true,
+  "arr": true,
+  "obj": true,
+  "any": true,
+  "regex": true
+}

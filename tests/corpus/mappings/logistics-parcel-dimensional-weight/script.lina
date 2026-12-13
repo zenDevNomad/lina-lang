@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+var divisor = params.divisor as Number
+var volumetric = (p) -> p.lengthCm * p.widthCm * p.heightCm / divisor
+var chargeable = (p) -> ceil(max([p.weightKg, volumetric(p)]) * 2) / 2
+---
+{
+  shipment: payload.ref,
+  parcels: payload.parcels
+    map ((p) -> {
+      id: p.id,
+      actualKg: p.weightKg,
+      volumetricKg: round(volumetric(p) * 100) / 100,
+      chargeableKg: chargeable(p)
+    }),
+  totals: payload.parcels reduce ((p, acc = {
+    actual: 0,
+    chargeable: 0,
+    cbm: 0
+  }) -> {
+    actual: acc.actual + p.weightKg,
+    chargeable: acc.chargeable + chargeable(p),
+    cbm: acc.cbm + p.lengthCm * p.widthCm * p.heightCm / 1000000
+  })
+}

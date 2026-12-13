@@ -1,0 +1,6 @@
+{
+  string: "VIE",
+  number: 30,
+  decimal: 0.25,
+  boolean: false
+}

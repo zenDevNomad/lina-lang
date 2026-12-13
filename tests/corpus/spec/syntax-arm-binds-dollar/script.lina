@@ -1,0 +1,17 @@
+{
+  lit: match ("a") {
+    "a" -> $ ++ "!"
+  },
+  type: match (2) {
+    Number -> $ * 2
+  },
+  wild: match (true) {
+    _ -> $
+  },
+  re: match ("x1") {
+    matches /x(\d)/ -> $[1]
+  },
+  upd: { a: 1 } update {
+    .a -> $ + 1
+  }
+}

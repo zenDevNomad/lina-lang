@@ -1,0 +1,1 @@
+read("<!DOCTYPE r [<!ENTITY foo \"x\">]><r>&foo;</r>", "xml")

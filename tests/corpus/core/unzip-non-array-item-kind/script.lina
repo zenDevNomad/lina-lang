@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+Runtime.try(() -> unzip([["x", 1], "y"])).error.kind

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "xml",
+    "dtd"
+  ],
+  "notes": "With supportDtd=true, a DTD with every kind of declaration is read and its entity and attribute defaults applied."
+}

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  raw: min(payload.price),
+  numeric: min(payload.price
+    map $ as Number)
+}

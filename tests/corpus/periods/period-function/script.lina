@@ -1,0 +1,14 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  ymd: Periods.period({
+    years: 1,
+    months: 2,
+    days: 3
+  }),
+  monthsOnly: Periods.period({ months: 18 }),
+  daysOnly: Periods.period({ days: 40 }),
+  empty: Periods.period({})
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "first",
+    "unicode"
+  ],
+  "notes": "Counting is in characters, so taking 1 of an emoji text yields the emoji."
+}

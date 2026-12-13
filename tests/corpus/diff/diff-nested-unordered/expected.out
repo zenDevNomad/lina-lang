@@ -1,0 +1,25 @@
+{
+  "matches": false,
+  "diffs": [
+    {
+      "expected": "\"b\"",
+      "actual": "\"a\"",
+      "path": "(root).lines[1].sku"
+    },
+    {
+      "expected": "2",
+      "actual": "1",
+      "path": "(root).lines[1].qty"
+    },
+    {
+      "expected": "\"a\"",
+      "actual": "\"b\"",
+      "path": "(root).lines[0].sku"
+    },
+    {
+      "expected": "1",
+      "actual": "2",
+      "path": "(root).lines[0].qty"
+    }
+  ]
+}

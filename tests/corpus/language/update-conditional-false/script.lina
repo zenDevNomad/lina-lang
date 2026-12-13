@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{ status: "done" } update {
+  s at .status if s == "pending" -> "queued"
+}

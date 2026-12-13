@@ -1,0 +1,6 @@
+[
+  "hello"[9],
+  "hello"[-1],
+  "hello"[3 to 1],
+  "hello"[payload.missing]
+]

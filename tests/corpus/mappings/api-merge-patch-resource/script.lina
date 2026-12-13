@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+import { mergeWith } from "lina::core::Objects"
+var current = vars.current
+var patch = payload
+var merged = current mergeWith patch - "contact" ++ {
+  contact: current.contact ?? {} mergeWith patch.contact ?? {}
+}
+var dropNulls = (o) -> o
+  filterObject $ != null
+  mapObject ((v, k) -> {
+    (k): if (v is Object)
+      dropNulls(v)
+    else
+      v
+  })
+var changedKeys = keysOf(patch)
+  map $ as String
+---
+{
+  resource: dropNulls(merged) update {
+    .version -> current.version + 1,
+    .updatedBy -> "api-patch"
+  },
+  audit: {
+    changed: changedKeys,
+    removed: ((patch.contact ?? {}
+      filterObject $ == null)) pluck "contact." ++ $$ as String,
+    previousVersion: current.version
+  }
+}

@@ -1,0 +1,11 @@
+command: eval
+module: distinct_by.lina
+payload:
+  file: distinct_by.payload.json
+expect:
+  json: distinct_by.expected.json
+tags:
+- shaping
+- transforms
+covers:
+- transforms

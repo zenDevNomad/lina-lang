@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+payload.orders
+  map ((o) -> {
+    id: o.id,
+    year: (o.placed as Date).year,
+    month: (o.placed as Date).month,
+    q: (o.placed as Date).quarter
+  })

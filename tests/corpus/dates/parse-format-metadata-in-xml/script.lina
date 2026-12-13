@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml
+---
+{ row: { start: "2024-03-07 10:20" as LocalDateTime { format: "yyyy-MM-dd HH:mm" }, kind: typeOf("2024-03-07 10:20" as LocalDateTime { format: "yyyy-MM-dd HH:mm" }) } }

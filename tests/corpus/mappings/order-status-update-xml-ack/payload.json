@@ -1,0 +1,5 @@
+[
+  {"batch": 7781, "orderRef": "DLX-100", "oldStatus": "PACKED", "newStatus": "DISPATCHED", "changedAt": "2026-07-08T06:12:00+03:00", "extra": {"dock": "D4", "seal": null, "trailer": "TR-77"}},
+  {"batch": 7781, "orderRef": "DLX-101", "oldStatus": "PACKED", "newStatus": "PACKED", "changedAt": "2026-07-08T06:15:00+03:00"},
+  {"batch": 7781, "orderRef": "DLX-102", "oldStatus": "PICKING", "newStatus": "ON_HOLD", "changedAt": "2026-07-08T07:00:00+03:00", "reason": "Address check", "extra": {}}
+]

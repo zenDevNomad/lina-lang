@@ -1,0 +1,13 @@
+command: eval
+module: xml_default_namespace_selectors_eval.lina
+payload:
+  file: xml_default_namespace_selectors_eval.payload.xml
+expect:
+  json: xml_default_namespace_selectors_eval.expected.json
+tags:
+- selectors
+- xml
+covers:
+- formats
+- selectors
+- xml

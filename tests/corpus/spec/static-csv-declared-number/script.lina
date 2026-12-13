@@ -1,0 +1,4 @@
+input payload: Array<{ qty: Number }> format application/csv
+---
+payload
+  map $.qty * 2

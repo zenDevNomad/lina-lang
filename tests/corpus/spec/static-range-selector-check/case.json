@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.selectors",
+  "claim": "a range index (`x[0 to 1]`) on a type that is not an array, a string or a Binary: \"a range selector needs an Array, a String or a Binary, got `Number`\""
+}

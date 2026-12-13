@@ -1,0 +1,2549 @@
+{
+  "module": "lina::Core",
+  "function": "mapObject",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([], (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[]` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([null, 1, \"x\"], (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[null, 1, \"x\"]` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([[1], [2, 3]], (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[[1], [2, 3]]` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([3, 1, 2], (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[3, 1, 2]` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([{ a: 1 }, { a: 2, b: \"x\" }], (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([\"b\", \"a\", \"c\"], (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[\"b\", \"a\", \"c\"]` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"abc\" as Binary, (x, y, z) -> { k: x })\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `{K?: V}`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|2024-02-29|, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Date `|2024-02-29|` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|2024-02-29T10:20:30Z|, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take DateTime `|2024-02-29T10:20:30Z|` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|2024-03-10T02:30:00.5-05:00|, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(1.5, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `1.5` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|PT1H30M|, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Period `|PT1H30M|` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(false, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Boolean `false` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(upper, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Function `(text:String) -> …` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject((x) -> x, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Function `(x:Any) -> …` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject((x, y) -> x, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Function `(x:Any, y:Any) -> …` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(123456789012345678901234567890, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `123456789012345678901234567890` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(2, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `2` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"k\" as Key, (x, y, z) -> { k: x })\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `{K?: V}`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|2024-02-29T10:20:30|, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|10:20:30|, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take LocalTime `|10:20:30|` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(-3, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `-3` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(-2.5, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `-2.5` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(-0, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `0` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, (x, y, z) -> { k: x })\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({}, (x, y, z) -> { k: x })\n",
+      "out": "{}"
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: { b: [1, null] }, c: null }, (x, y, z) -> { k: x })\n",
+      "out": "{\n  k: {\n    b: [\n      1,\n      null\n    ]\n  },\n  k: null\n}"
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|P1Y2M3D|, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Period `|P1Y2M3D|` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(to(1, 3), (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Range `[1, 2, 3]` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(/a(b)?/, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Regex `/a(b)?/` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"abc\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"abc\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"a😀b\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"a😀b\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"é\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"é\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"2024-02-29\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"2024-02-29\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"-1.5\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"-1.5\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"123\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"123\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"İı\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"İı\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"Straße\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"Straße\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"  a b  \", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"  a b  \"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"hello World\", (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"hello World\"` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|10:20:30+01:00|, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Time `|10:20:30+01:00|` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|-05:00|, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take TimeZone `|-05:00|` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(0.000001, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `0.000001` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(true, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Boolean `true` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(0, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `0` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: V, key: K, index: Number) -> Object, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, upper)\n",
+      "err": {
+        "code": "LC017",
+        "message": "mapObject passes 1 | \"x\" to callback parameter 1, which expects String | Null"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `mapObject` must return `Object`, but returns `1 | \"x\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an Object from the function of `mapObject`, got Number `1`"
+      }
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the function passed to `mapObject` must return `Object`, but returns `1 | \"x\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected an Object from the function of `mapObject`, got Number `1`"
+      }
+    },
+    {
+      "id": "o0-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: V, key: K, index: Number) -> Object, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and null"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Number `0`"
+      }
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and null"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: 1, b: \"x\" }, (x, y, z) -> { k: x })\n",
+      "out": "{\n  k: 1,\n  k: \"x\"\n}"
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<Nothing>`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<Null | 1 | \"x\">`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<Array<1> | Array<2 | 3>>`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<3 | 1 | 2>`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Array<\"b\" | \"a\" | \"c\">`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `{K?: V}`, got `Binary`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Date`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `DateTime`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take DateTime `|2024-02-29T10:20:30Z|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `DateTime`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `1.5`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `1.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Period`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Period `|PT1H30M|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `false`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `(text: String | Null) -> String | Null`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject((x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`mapObject` cannot take `(x) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Function `(x:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject((x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`mapObject` cannot take `(x, y) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Function `(x:Any, y:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `123456789012345678901234567890`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `123456789012345678901234567890` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `2`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `{K?: V}`, got `Key`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `LocalDateTime`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `LocalTime`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(-3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `-3`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `-3` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(-2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `-2.5`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `-2.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(-0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `-0`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Period`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Period `|P1Y2M3D|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Range`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(/a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Regex`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"abc\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"a😀b\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"a😀b\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"a😀b\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"é\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"e\\u0301\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"é\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"2024-02-29\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"2024-02-29\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"2024-02-29\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"-1.5\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"-1.5\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"-1.5\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"123\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"123\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"123\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"İı\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"İı\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"İı\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"Straße\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"Straße\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"Straße\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"  a b  \", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"  a b  \"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"  a b  \"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(\"hello World\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `\"hello World\"`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take String `\"hello World\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Time`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(|-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `TimeZone`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `0.000001`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `0.000001` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `true`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `0`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, upper)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, (x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, (x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Number `2`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Key`"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Object `{}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Number `0`"
+      }
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\n---\nmapObject(null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nmapObject(ns0, (x, y, z) -> { k: x })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(x:Any, y:Any, z:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nmapObject({ a: 1, b: \"x\" }, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: V, key: K, index: Number) -> Object, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Object `{a: 1, b: \"x\"}` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nmapObject(ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `{K?: V}`, got `Namespace`; expected (value: V, key: K, index: Number) -> Object, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nns ns0 http://example.com/ns0\n---\nmapObject(null, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected (value: Nothing, key: Nothing, index: Nothing) -> Any, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`mapObject` cannot take null and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

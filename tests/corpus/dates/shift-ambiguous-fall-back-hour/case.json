@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "timezone",
+    "shift",
+    "dst",
+    "edge"
+  ],
+  "notes": "Two different instants map to the same Berlin wall-clock hour."
+}

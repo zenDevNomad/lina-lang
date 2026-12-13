@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "batch",
+    "csv",
+    "csv-reader-properties",
+    "csv-writer-properties",
+    "mapObject",
+    "update",
+    "upper",
+    "quoted-fields"
+  ],
+  "notes": "semicolon CSV in, comma CSV out with normalised headers and values."
+}

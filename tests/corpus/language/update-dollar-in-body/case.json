@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "update",
+    "dollar"
+  ],
+  "notes": "without an explicit binding, $ refers to the current value of the path."
+}

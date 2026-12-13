@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+{
+  joined: ["a", "b"] joinBy ",",
+  chained: "a-b-c" splitBy "-" joinBy "+",
+  starts: "abc" startsWith "a",
+  mapped: ["a", "B"] map upper,
+  reduced: [1, 2, 3] reduce ((item, acc) -> acc + item),
+  multiline: ["3", "1", "2"]
+    orderBy ((x) -> x)
+    joinBy "-"
+}

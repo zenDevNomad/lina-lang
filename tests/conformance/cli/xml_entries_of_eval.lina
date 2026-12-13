@@ -1,0 +1,3 @@
+input payload: Any format application/xml
+---
+entriesOf(payload)

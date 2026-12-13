@@ -1,0 +1,5 @@
+{
+  ascii: "dGlja2V0" as Binary {base: "64", encoding: "UTF-8"},
+  accented: "Y2Fmw6k=" as Binary {base: "64", encoding: "UTF-8"},
+  empty: "" as Binary {base: "64", encoding: "UTF-8"}
+}

@@ -1,0 +1,2 @@
+LP001
+a type continues on the next line only after a `|` or `&` at the end of a line, or inside brackets

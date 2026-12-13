@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var asText = (v: String | Number) -> v as String
+---
+[asText("a"), asText(4.5)]

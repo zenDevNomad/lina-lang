@@ -1,0 +1,10 @@
+{
+  "batchId": "B-20261019-07",
+  "events": [
+    {"type": "parcel.scanned", "source": "hub-linz", "time": "2026-10-19T06:12:00Z", "status": "OK"},
+    {"type": "parcel.scanned", "source": "hub-wels", "time": "2026-10-19T05:58:00Z", "status": "OK"},
+    {"type": "parcel.delivered", "source": "van-117", "time": "2026-10-19T10:41:00Z", "status": "OK"},
+    {"type": "parcel.scanned", "source": "hub-linz", "time": "2026-10-19T07:30:00Z", "status": "FAILED"},
+    {"type": "parcel.returned", "source": "van-117", "time": "2026-10-19T11:05:00Z", "status": "FAILED"}
+  ]
+}

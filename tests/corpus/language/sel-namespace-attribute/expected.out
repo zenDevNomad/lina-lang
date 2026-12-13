@@ -1,0 +1,9 @@
+{
+  "qualified": null,
+  "quotedKeyword": "DentalClaim",
+  "plain": "DentalClaim",
+  "all": {
+    "type": "DentalClaim",
+    "type": "local"
+  }
+}

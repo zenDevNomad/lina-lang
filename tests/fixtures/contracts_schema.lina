@@ -1,0 +1,11 @@
+%lina 0.1
+export schema CustomerXml = {
+  customer: {
+    "@id": Number,
+    name: String,
+    tag: Array<String>,
+    note: { "@lang": String, "#text": String }
+  }
+} format application/xml
+---
+null

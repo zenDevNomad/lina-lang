@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "divideBy",
+    "edge"
+  ],
+  "notes": "A chunk size larger than the object keeps every entry in one object."
+}

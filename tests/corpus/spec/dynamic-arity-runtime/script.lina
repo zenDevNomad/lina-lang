@@ -1,0 +1,5 @@
+var fs = {
+  f: (a) -> a
+}
+---
+fs[payload](1, 2)

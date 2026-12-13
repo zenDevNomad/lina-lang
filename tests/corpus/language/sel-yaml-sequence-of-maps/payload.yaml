@@ -1,0 +1,5 @@
+stations:
+  - name: Kings Cross
+    zone: 1
+  - name: Stratford
+    zone: 3

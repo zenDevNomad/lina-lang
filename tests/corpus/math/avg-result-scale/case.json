@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "avg",
+    "division",
+    "scale"
+  ],
+  "notes": "avg adds from 0 and divides by the count with /, so it takes the scale / gives."
+}

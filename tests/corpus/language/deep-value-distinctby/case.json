@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "distinctBy",
+    "depth",
+    "edge"
+  ],
+  "notes": "hashing walks values of any depth without recursion."
+}

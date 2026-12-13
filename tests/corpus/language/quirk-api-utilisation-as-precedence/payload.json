@@ -1,0 +1,6 @@
+{
+  "servers": [
+    {"host": "db-vie-01", "usedGb": 412, "totalGb": 1024},
+    {"host": "db-vie-02", "usedGb": 1, "totalGb": 3}
+  ]
+}

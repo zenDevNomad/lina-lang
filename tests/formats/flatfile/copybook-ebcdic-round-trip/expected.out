@@ -1,0 +1,24 @@
+{
+  "hex": "F0F0F0F7E9C5C44040400123456CFED4F0F4D2F3D8F140D9F240E2F340",
+  "back": [
+    {
+      "ACCT-ID": 7,
+      "NAME": "ZED",
+      "BALANCE": 1234.56,
+      "FLAGS": -300,
+      "DELTA": -42,
+      "N-ITEMS": 3,
+      "ITEMS": [
+        {
+          "CODE": "Q1"
+        },
+        {
+          "CODE": "R2"
+        },
+        {
+          "CODE": "S3"
+        }
+      ]
+    }
+  ]
+}

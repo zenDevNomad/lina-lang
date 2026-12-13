@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml indent=false
+---
+{ ack: { status: "OK", detail: { code: 200, retry: false } } }

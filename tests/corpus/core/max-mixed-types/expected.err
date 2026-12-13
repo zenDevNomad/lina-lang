@@ -1,0 +1,2 @@
+LR001
+cannot compare String `"10"` with Number `3`: they have different types

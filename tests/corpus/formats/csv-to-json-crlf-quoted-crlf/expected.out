@@ -1,0 +1,12 @@
+[
+  {
+    "code": "X1",
+    "text": "first\r\nsecond",
+    "size": 13
+  },
+  {
+    "code": "X2",
+    "text": "plain",
+    "size": 5
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "multipart",
+    "error"
+  ],
+  "notes": "A line break in a header value would end the header and start another, so it is an error."
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+var any = (v: Any) -> v
+---
+Strings.everyCharacter("ab", (c) -> any(c)) ?? 1

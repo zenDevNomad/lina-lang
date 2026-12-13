@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  yearMonth: |P1Y2M| as Number,
+  days: |P10D| as Number,
+  monthsUnit: |P1Y2M3D| as Number { unit: "months" }
+}

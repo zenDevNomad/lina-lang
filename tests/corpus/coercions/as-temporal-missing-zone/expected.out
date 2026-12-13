@@ -1,0 +1,6 @@
+{
+  fromString: |2024-03-10T10:00:00Z|,
+  fromLocal: |2024-03-10T10:00:00Z|,
+  timeFromString: |10:00:00Z|,
+  timeFromLocal: |10:00:00Z|
+}

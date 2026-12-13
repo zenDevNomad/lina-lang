@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+{ spaces: URL.encodeURI("https://shop.example.com/catalog/winter boots"), keepsReserved: URL.encodeURI("https://api.example.com/v1/orders?id=17&status=open#top") }

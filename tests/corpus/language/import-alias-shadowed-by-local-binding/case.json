@@ -1,0 +1,4 @@
+{
+  "tags": ["import", "alias", "scope"],
+  "notes": "A local binding shadows an import alias of its name, so order.total selects the field; outside it, the module member."
+}

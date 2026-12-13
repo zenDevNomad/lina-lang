@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  paris: |2024-02-10T09:15:00Z| >> "Europe/Paris",
+  saoPaulo: |2024-02-10T09:15:00Z| >> "America/Sao_Paulo",
+  offset: |2024-02-10T09:15:00Z| >> |+08:00|
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "fun",
+    "default"
+  ],
+  "notes": "when a leading parameter has a default, a call with fewer arguments fills the trailing parameters."
+}

@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  box: Strings.pluralize("box"),
+  bus: Strings.pluralize("bus"),
+  church: Strings.pluralize("church"),
+  brush: Strings.pluralize("brush"),
+  quiz: Strings.pluralize("quiz"),
+  address: Strings.pluralize("address"),
+  tax: Strings.pluralize("tax")
+}

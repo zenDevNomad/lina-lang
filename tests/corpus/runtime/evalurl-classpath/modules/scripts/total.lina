@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ orders: 3, total: 41.5 + 0.5 }

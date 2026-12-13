@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.asExpressionString([
+  {
+    kind: Tree.OBJECT_TYPE,
+    selector: "order",
+    namespace: "urn:retail:v2"
+  }
+])

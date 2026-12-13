@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  a: abs(-17 % 5),
+  b: (abs(-3) pow 3) % 10,
+  c: sqrt(3 pow 2 + 4 pow 2)
+}

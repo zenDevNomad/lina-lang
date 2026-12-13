@@ -1,0 +1,5 @@
+{
+  daysPlusHour: |PT25H|,
+  monthsPlusMonths: |P2M|,
+  hoursPlusHours: |PT1H30M|
+}

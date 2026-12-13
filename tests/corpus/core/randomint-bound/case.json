@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "randomInt", "error"
+  ],
+  "notes": "no integer lies from 0 below a bound under 1"
+}

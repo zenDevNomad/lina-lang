@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  prefix: "INV-2024-0042"[0 to 2],
+  year: "INV-2024-0042"[4 to 7],
+  suffix: "INV-2024-0042"[-4 to -1]
+}

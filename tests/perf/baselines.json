@@ -1,0 +1,18 @@
+{
+  "macos-aarch64": {
+    "customer_reduce_index_large": 41,
+    "customer_rollup_medium": 13,
+    "customer_stream_count_xlarge": 87,
+    "customer_stream_sum_large": 49,
+    "materialized_csv_read": 186,
+    "materialized_json_rollup_100mb": 1108,
+    "materialized_xml_read": 221,
+    "stream_csv_filter_100mb": 1877,
+    "stream_csv_read_100mb": 1391,
+    "stream_json_map_100mb": 1673,
+    "stream_json_path_avg_100mb": 980,
+    "stream_ndjson_to_xml_100mb": 1914,
+    "stream_xml_read_100mb": 1144,
+    "stream_xml_to_json_100mb": 1808
+  }
+}

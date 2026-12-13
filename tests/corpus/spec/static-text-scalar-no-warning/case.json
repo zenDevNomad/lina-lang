@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.declared",
+  "claim": "Text can be read as any scalar type, a literal type, or a union with one"
+}

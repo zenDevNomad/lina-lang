@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  balance: payload[(0)].balance,
+  typeOf: typeOf(payload[(0)].balance),
+  sum: payload[(0)].balance + 1
+}

@@ -1,0 +1,2 @@
+LC017 `upper` cannot take `100 | 20 | "x"`
+LC017 `*` cannot be applied to `100 | 20 | "x"` and `2`: it fails for `"x"` and `2`

@@ -1,0 +1,1 @@
+{"type": "record", "name": "T", "fields": [{"name": "at", "type": {"type": "int", "logicalType": "time-millis"}}]}

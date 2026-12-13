@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.lina.reader",
+  "claim": "Lina reads only the literal subset its writer produces … strings (an unknown escape such as `\\q` keeps its backslash; an unescaped `$` interpolation is an error) … Any other expression (`{a: 1 + 2}`) is an error."
+}

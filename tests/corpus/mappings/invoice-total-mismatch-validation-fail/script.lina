@@ -1,0 +1,23 @@
+%lina 0.1
+output application/json
+import { fail } from "lina::Runtime"
+var tolerance = 0.01
+var h = payload.header
+var lineSum = round(sum(payload.lines.amount) * 100) / 100
+var diff = abs(lineSum - h.total)
+var describe = (amount: Number) -> amount as String { format: "0.00" } ++ " " ++ h.currency
+var gstLines = payload.lines
+  map ((l) -> {
+    description: l.desc,
+    net: l.amount,
+    gst: round(l.amount * 10) / 100
+  })
+---
+if (diff > tolerance)
+  fail("Invoice " ++ h.number ++ ": header total " ++ describe(h.total) ++ " does not match line sum " ++ describe(lineSum))
+else
+  h ++ {
+    verified: true,
+    lines: gstLines,
+    gstTotal: sum(gstLines.gst)
+  }

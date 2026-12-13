@@ -1,0 +1,33 @@
+%lina 0.1
+output application/csv separator=";" quoteValues=true
+var vatRate = 0.21
+var channelCodes = {
+  web: "W01",
+  mobile: "M02",
+  store: "S03"
+}
+var money = (n: Number): String -> n as String { format: "#,##0.00" }
+var localDate = (ts: String): String -> (ts as DateTime >> "+01:00") as String { format: "dd/MM/yyyy" }
+---
+payload
+  flatMap ((ord) -> ord.lines
+    map ((ln, idx) -> do {
+      var net = ln.qty * ln.unitNet
+      ---
+      {
+        ORDER_NO: ord.orderNo,
+        ORDER_DATE: localDate(ord.created),
+        LINE: idx + 1,
+        SKU: ln.sku,
+        DESCRIPTION: ln.title,
+        QTY: ln.qty,
+        NET: money(net),
+        VAT: money(net * vatRate),
+        GROSS: money(net * (1 + vatRate)),
+        CHANNEL: channelCodes[(ord.channel)] ?? "X99",
+        LAST_LINE: if (idx == sizeOf(ord.lines) - 1)
+          "Y"
+        else
+          "N"
+      }
+    }))

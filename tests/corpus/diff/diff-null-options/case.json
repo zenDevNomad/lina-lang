@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "diff",
+    "null"
+  ],
+  "notes": "Null options stand for the default, which compares arrays in order."
+}

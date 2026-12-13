@@ -1,0 +1,4 @@
+%lina 0.1
+output text/plain
+---
+write({ invoice @(id: "INV-9", currency: "EUR"): { total: 99.5 } }, "application/xml")

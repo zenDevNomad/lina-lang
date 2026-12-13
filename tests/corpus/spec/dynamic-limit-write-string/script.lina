@@ -1,0 +1,2 @@
+sizeOf(write(1 to 100
+  map ((i) -> "item"), "application/json"))

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  seconds: Coercions.toNumber(|2024-01-01T00:00:00Z|),
+  millis: Coercions.toNumber(|2024-01-01T00:00:00Z|, "milliseconds"),
+  dropMillis: Coercions.toNumber(|2024-01-01T00:00:00.999Z|),
+  offsetMillis: Coercions.toNumber(|2024-01-01T00:00:00.999+01:00|, "milliseconds"),
+  beforeEpoch: Coercions.toNumber(|1969-12-31T23:59:59Z|)
+}

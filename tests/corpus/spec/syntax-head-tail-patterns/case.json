@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "`[head, ...tail]` matches a non-empty array and binds its first item and the array of the others; `{(key): value, ...rest}` matches a non-empty object and binds its first key, that key's value and an object of the other entries. … `_` in place of a name binds nothing."
+}

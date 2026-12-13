@@ -1,0 +1,6 @@
+{
+  "negative": "Q",
+  "empty": "##",
+  "nullInput": null,
+  "nullDefaultChar": null
+}

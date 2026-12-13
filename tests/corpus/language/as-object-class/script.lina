@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ shipment: "SH-1" } as Object { class: "com.logistics.Shipment" }

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selector",
+    "descendants"
+  ],
+  "notes": "`..` alone lists array items too; nothing below gives null, as every selection that finds nothing does."
+}

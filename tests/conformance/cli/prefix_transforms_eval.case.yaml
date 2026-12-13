@@ -1,0 +1,11 @@
+command: eval
+module: "../eval/prefix_transforms.lina"
+payload:
+  file: "../eval/prefix_transforms.payload.json"
+expect:
+  json: "../eval/prefix_transforms.expected.json"
+tags:
+- shaping
+- transforms
+covers:
+- transforms

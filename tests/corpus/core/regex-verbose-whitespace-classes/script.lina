@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  space: " " matches /(?x)\s/,
+  tab: "\t" matches /(?x)\s/,
+  notSpace: "x y" matches /(?x) x \S y /,
+  horizontal: " " matches /(?x)\h/,
+  posix: " " matches /(?x)\p{Space}/,
+  quoted: "a b" matches /(?x)\Qa b\E/
+}

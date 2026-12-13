@@ -1,0 +1,4 @@
+EmployeeId,FirstName,LastName,CostCenter,Gross,Tax,Social,Bonus
+E-1043,Priya,Ramaswamy,CC-210,5200.00,1040.50,598.00,
+E-1007,Tomasz,Wielgosz,CC-110,4100.00,738.00,471.50,250
+E-1021,Ingrid,Solberg,CC-210,6350.00,1460.25,730.25,

@@ -1,0 +1,2 @@
+LR007
+cannot read the input `payload` as XML: the prefix `x` cannot be bound to the namespace `http://www.w3.org/2000/xmlns/`, which is reserved for `xmlns` (line 1, column 1)

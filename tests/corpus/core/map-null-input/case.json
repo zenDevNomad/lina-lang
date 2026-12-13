@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "map",
+    "null"
+  ],
+  "notes": "map on null returns null instead of failing."
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  yes: "INV-2026-001" startsWith "INV",
+  no: "INV-2026-001" startsWith "inv",
+  empty: "abc" startsWith "",
+  whole: "abc" startsWith "abc",
+  longer: "ab" startsWith "abc"
+}

@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+do {
+  var b = "hey" as Binary
+  ---
+  {
+    types: [typeOf(b[(0)]), typeOf(b[0 to 1])],
+    first: Binaries.toHex(b[(0)]),
+    pair: Binaries.toHex(b[0 to 1]),
+    reversed: Binaries.toHex(b[2 to 0])
+  }
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{ items: [{ price: 1 }, { price: 2 }] } update {
+  p at .items.*price -> p * 2
+}

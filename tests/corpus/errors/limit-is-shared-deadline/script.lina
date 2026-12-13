@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type T = Array<T> | Number
+var a = 1 to 60 reduce ((i, acc = [1]) -> [acc, acc])
+---
+a is T

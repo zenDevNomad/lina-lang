@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "operators",
+    "array",
+    "object"
+  ],
+  "notes": "an array plus a value appends it as one item; minus removes every equal item."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.writer",
+  "claim": "An attribute `xmlns:p` (without namespace) is written as given and binds `p` for its element and the descendants."
+}

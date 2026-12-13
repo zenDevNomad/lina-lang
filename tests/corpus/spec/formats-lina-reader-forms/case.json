@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.lina.reader",
+  "claim": "an optional header (`%lina 0.1`, `ns` lines, `---`); objects (bare, quoted and `prefix#name` keys, attributes `@(…)`, repeated keys); arrays; … exact numbers; `true`, `false`, `null`; integer ranges `1 to 5`; regexes; type names; temporal literals between bars, including zone names such as `|Europe/Paris|`; `value as Type` with an optional schema object, which becomes the value's metadata; `value <~ {…}`; comments and parentheses."
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+sum(["1.5", "2", "3"])

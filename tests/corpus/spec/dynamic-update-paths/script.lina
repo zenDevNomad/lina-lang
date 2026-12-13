@@ -1,0 +1,29 @@
+var o = {
+  a: 1,
+  b: 2,
+  a: 3
+}
+---
+[
+  o update {
+    .a -> 0
+  },
+  o update {
+    .*a -> 0
+  },
+  o update {
+    [1] -> 0
+  },
+  o update {
+    ["b"] -> 9
+  },
+  o update {
+    [*] -> $ * 10
+  },
+  [5, 6, 7] update {
+    [? $$ > 0] -> 0
+  },
+  write({ x @(id: "1"): 1 } update {
+    .x.@id -> "2"
+  }, "application/lina", { indent: "" })
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toRadixNumber",
+    "error"
+  ],
+  "notes": "a radix outside 2..36 is an error, as for fromRadixNumber"
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  hours: |PT5H6M7S|.hours,
+  minutes: |PT5H6M7S|.minutes,
+  seconds: |PT5H6M7S|.seconds,
+  daysOfDuration: |P2DT3H|.days,
+  hoursOfDuration: |P2DT3H|.hours
+}

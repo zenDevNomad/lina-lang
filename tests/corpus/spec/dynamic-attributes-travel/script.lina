@@ -1,0 +1,8 @@
+var x = { a @(id: "7"): "v" }
+---
+[
+  { b: x.a }.b.@id,
+  write({
+    r: { b: x.a, c @((x.a.@)): x.a }
+  }, "application/xml", { indent: false, writeDeclaration: false })
+]

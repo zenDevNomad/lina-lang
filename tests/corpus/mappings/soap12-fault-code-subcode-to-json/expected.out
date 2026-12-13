@@ -1,0 +1,20 @@
+{
+  "fault": true,
+  "httpStatus": 503,
+  "retryAfterSeconds": 30,
+  "code": "Receiver",
+  "subcode": "Throttled",
+  "reasons": [
+    {
+      "lang": "en",
+      "text": "Too many requests, retry later"
+    },
+    {
+      "lang": "de",
+      "text": "Zu viele Anfragen, bitte später erneut versuchen"
+    }
+  ],
+  "englishReason": "Too many requests, retry later",
+  "node": null,
+  "retryable": true
+}

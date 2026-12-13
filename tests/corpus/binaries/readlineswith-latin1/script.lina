@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+Binaries.readLinesWith(Binaries.fromHex("4dfc6c6c65720a4bf6726e"), "ISO-8859-1")

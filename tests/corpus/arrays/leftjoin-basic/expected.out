@@ -1,0 +1,28 @@
+[
+  {
+    "l": {
+      "mrn": "100",
+      "insurer": "AOK"
+    },
+    "r": {
+      "code": "AOK",
+      "name": "AOK Bayern"
+    }
+  },
+  {
+    "l": {
+      "mrn": "101",
+      "insurer": "NONE"
+    }
+  },
+  {
+    "l": {
+      "mrn": "102",
+      "insurer": "TK"
+    },
+    "r": {
+      "code": "TK",
+      "name": "Techniker"
+    }
+  }
+]

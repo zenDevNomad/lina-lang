@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  after: "a1 b2 c3 b4" replace /(?<=b)\d/ with ((it, index) -> "X"),
+  notAfter: "foo.bar bar" replace /(?<!\.)bar/ with ((it, index) -> "BAR"),
+  bounded: "x1 xx2 xxx3 xxxx4" replace /(?<=\bx{1,3})\d/ with ((it, index) -> "#"),
+  lambda: "EUR10 USD20" replace /(?<=USD)\d+/ with ((m) -> ((m[(0)] as Number) * 2) as String)
+}

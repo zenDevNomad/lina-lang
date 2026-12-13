@@ -1,0 +1,11 @@
+%lina 0.1
+var n = 4
+---
+{
+  lit: -3,
+  ofVar: -n,
+  expr: -(n * 2),
+  double: - -n,
+  inSum: 10 + -n,
+  minusFirst: -(n + 1)
+}

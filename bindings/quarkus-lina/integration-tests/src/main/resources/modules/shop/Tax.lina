@@ -1,0 +1,2 @@
+%lina 0.1
+export var net = (gross) -> gross / 1.25

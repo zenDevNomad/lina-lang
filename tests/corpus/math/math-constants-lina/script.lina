@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Math from "lina::util::Math"
+---
+{
+  pi: Math.PI,
+  e: Math.E,
+  twoPi: 2 * Math.PI
+}

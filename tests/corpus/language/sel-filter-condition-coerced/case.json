@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selectors",
+    "filter",
+    "coercion",
+    "error"
+  ],
+  "notes": "The condition of a filter is coerced as `as Boolean`."
+}

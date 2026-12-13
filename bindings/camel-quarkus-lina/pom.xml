@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>de.ralsr.lina</groupId>
+  <artifactId>camel-quarkus-lina-parent</artifactId>
+  <version>0.1.0-rc1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>Camel Quarkus :: Lina :: Parent</name>
+  <description>Quarkus extension for the camel-lina component, in JVM and native mode</description>
+  <licenses>
+    <license>
+      <name>Apache-2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+    </license>
+  </licenses>
+  <!-- url, developers and scm are required by Maven Central; see docs/releasing.md. -->
+  <url>https://github.com/zenDevNomad/lina-lang</url>
+  <developers>
+    <developer>
+      <name>Lina contributors</name>
+      <url>https://github.com/zenDevNomad/lina-lang</url>
+    </developer>
+  </developers>
+  <scm>
+    <url>https://github.com/zenDevNomad/lina-lang</url>
+    <connection>scm:git:https://github.com/zenDevNomad/lina-lang.git</connection>
+  </scm>
+
+  <modules>
+    <module>runtime</module>
+    <module>deployment</module>
+    <module>integration-tests</module>
+  </modules>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>25</maven.compiler.release>
+    <quarkus.version>3.40.2</quarkus.version>
+    <camel-quarkus.version>3.40.1</camel-quarkus.version>
+    <lina.version>0.1.0-rc1-SNAPSHOT</lina.version>
+    <surefire.version>3.6.0</surefire.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.quarkus</groupId>
+        <artifactId>quarkus-bom</artifactId>
+        <version>${quarkus.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.camel.quarkus</groupId>
+        <artifactId>camel-quarkus-bom</artifactId>
+        <version>${camel-quarkus.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>de.ralsr.lina</groupId>
+        <artifactId>lina-java</artifactId>
+        <version>${lina.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>de.ralsr.lina</groupId>
+        <artifactId>camel-lina</artifactId>
+        <version>${lina.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>de.ralsr.lina</groupId>
+        <artifactId>quarkus-lina</artifactId>
+        <version>${lina.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>de.ralsr.lina</groupId>
+        <artifactId>quarkus-lina-deployment</artifactId>
+        <version>${lina.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>de.ralsr.lina</groupId>
+        <artifactId>camel-quarkus-lina</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>de.ralsr.lina</groupId>
+        <artifactId>camel-quarkus-lina-deployment</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.16.0</version>
+          <configuration>
+            <release>${maven.compiler.release}</release>
+            <parameters>true</parameters>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${surefire.version}</version>
+          <configuration>
+            <argLine>--enable-native-access=ALL-UNNAMED</argLine>
+            <systemPropertyVariables>
+              <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
+            </systemPropertyVariables>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-failsafe-plugin</artifactId>
+          <version>${surefire.version}</version>
+          <configuration>
+            <systemPropertyVariables>
+              <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
+            </systemPropertyVariables>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>io.quarkus</groupId>
+          <artifactId>quarkus-extension-maven-plugin</artifactId>
+          <version>${quarkus.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>io.quarkus</groupId>
+          <artifactId>quarkus-maven-plugin</artifactId>
+          <version>${quarkus.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

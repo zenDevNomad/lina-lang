@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var name = "Noor"
+var qty = 3
+---
+"Order for $name: $qty items"

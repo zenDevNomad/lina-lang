@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+Objects.divideBy({
+  tel: "1",
+  tel: "2",
+  tel: "3"
+}, 2)

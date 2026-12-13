@@ -1,0 +1,10 @@
+%lina 0.1
+output text/csv
+---
+payload
+  filter ((item) -> item.active)
+  map ((item) -> {
+    customerId: item.id,
+    displayName: upper(item.name),
+    region: item.region
+  })

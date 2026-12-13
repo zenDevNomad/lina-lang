@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Tree = Array<Tree> | Number
+---
+[[1, [2, [3]]] is Tree, [1, ["a"]] is Tree]

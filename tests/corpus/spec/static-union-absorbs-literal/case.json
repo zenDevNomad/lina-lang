@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.declared",
+  "claim": "A union absorbs literals of its member kinds: `Number | 2` is `Number`."
+}

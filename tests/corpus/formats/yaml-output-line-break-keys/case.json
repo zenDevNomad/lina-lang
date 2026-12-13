@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "yaml",
+    "writer",
+    "quote"
+  ],
+  "notes": "A key is never a block scalar, which YAML does not allow as a key: a key with a line break is double-quoted, while a value may still be a literal block."
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"2026-10-19" replace /(\d+)-(\d+)-(\d+)/ with ((it, index) -> "$(it)3.$(it)2.$(it)1")

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.update",
+  "claim": "`$` is the current value there, unless the case binds it: `v at .a`, or `(v, i) at [*]` with its position too. … `.a if $ > 5 -> 0` replaces only when the condition holds."
+}

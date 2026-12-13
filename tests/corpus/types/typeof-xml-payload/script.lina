@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{
+  root: typeOf(payload.shipment),
+  carrier: typeOf(payload.shipment.carrier),
+  weight: typeOf(payload.shipment.weight),
+  attr: typeOf(payload.shipment.@id),
+  missing: typeOf(payload.shipment.insurance)
+}

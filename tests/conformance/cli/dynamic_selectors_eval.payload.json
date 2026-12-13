@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "name": "Ada",
+      "note": {
+        "@lang": "en"
+      }
+    },
+    {
+      "name": "Grace",
+      "note": {
+        "@lang": "fr"
+      }
+    }
+  ]
+}

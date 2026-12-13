@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "update",
+    "null"
+  ],
+  "notes": "updating a path that does not exist leaves the value unchanged."
+}

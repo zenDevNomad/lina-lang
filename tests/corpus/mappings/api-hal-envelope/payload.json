@@ -1,0 +1,7 @@
+{
+  "district": "Lend",
+  "stations": [
+    {"id": "ST-14", "name": "Südtiroler Platz", "status": "OK", "slots": {"total": 20, "used": 13, "free": 7}},
+    {"id": "ST-15", "name": "Mariahilfer Platz", "status": "DEGRADED", "slots": {"total": 12, "used": 4, "free": 8}}
+  ]
+}

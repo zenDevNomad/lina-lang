@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{
+  thousand: Math.log10(1000),
+  one: Math.log10(1),
+  milli: Math.log10(0.001),
+  two: Math.log10(2),
+  big: Math.log10(10 pow 30)
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.words(""),
+  blank: Strings.words("   "),
+  padded: Strings.words("  lead and trail  "),
+  unicode: Strings.words("Grüße aus Köln"),
+  nbsp: Strings.words("a b")
+}

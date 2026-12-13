@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  spaces: Strings.leftPad("42", 6),
+  zeros: Strings.leftPad("42", 6, "0"),
+  exact: Strings.leftPad("123456", 6, "0"),
+  longer: Strings.leftPad("1234567", 6, "0"),
+  zero: Strings.leftPad("7", 0, "0")
+}

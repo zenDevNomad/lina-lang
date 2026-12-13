@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "string",
+    "interpolation"
+  ],
+  "notes": "$name without parentheses inside a string."
+}

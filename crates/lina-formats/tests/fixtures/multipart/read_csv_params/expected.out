@@ -1,0 +1,19 @@
+{
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        },
+        "Content-Type": "application/csv; separator=\";\"; header=false"
+      },
+      content: [
+        {
+          column_0: "a",
+          column_1: "b"
+        }
+      ] as Array {raw: "YTti" as Binary {base: "64"}, mediaType: "application/csv; separator=\";\"; header=false", mimeType: "application/csv"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

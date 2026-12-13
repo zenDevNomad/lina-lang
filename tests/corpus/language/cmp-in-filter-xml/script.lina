@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+payload.readings.*r
+  filter $ as Number >= 20
+  map $.@at

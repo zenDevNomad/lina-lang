@@ -1,0 +1,10 @@
+command: analyze
+module: deep_merge.lina
+expect:
+  ok: true
+tags:
+- shaping
+- stdlib
+covers:
+- analysis
+- transforms

@@ -1,0 +1,14 @@
+{
+  "notes": "type is a reserved word, so it must be quoted both as an output key and in the attribute selector @\"type\"; the empty Contacts element maps to null, not [].",
+  "tags": [
+    "customer",
+    "xml-input",
+    "reserved-word",
+    "attributes",
+    "multi-value-selector",
+    "namespaces",
+    "default",
+    "filter",
+    "as-boolean"
+  ]
+}

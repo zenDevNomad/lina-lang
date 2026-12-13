@@ -1,0 +1,10 @@
+{
+  "possessive": false,
+  "greedy": true,
+  "atomic": [
+    [
+      "aaab"
+    ]
+  ],
+  "atomicFails": false
+}

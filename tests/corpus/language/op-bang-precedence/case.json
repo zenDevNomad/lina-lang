@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "operator",
+    "logical",
+    "not",
+    "precedence",
+    "error"
+  ],
+  "notes": "The bang prefix binds tighter than equality, so it is applied to the string operand and fails."
+}

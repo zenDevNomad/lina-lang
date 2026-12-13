@@ -1,0 +1,10 @@
+{
+  "int": true,
+  "str": false,
+  "key": true,
+  "keyStr": false,
+  "regex": true,
+  "range": true,
+  "rangeArr": false,
+  "bin": true
+}

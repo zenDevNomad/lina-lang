@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "An array pattern matches arrays of exactly that length. An object pattern matches objects that have the listed fields; other fields are allowed."
+}

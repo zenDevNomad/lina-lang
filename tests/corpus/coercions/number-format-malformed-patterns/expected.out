@@ -1,0 +1,21 @@
+[
+  "cannot format Number `1` with the pattern `EEE, d MMM yyyy`: it is not a valid number pattern",
+  "cannot format Number `1` with the pattern `a,b`: it is not a valid number pattern",
+  "cannot format Number `1` with the pattern `#.#.#`: the number pattern has more than one `.`",
+  "cannot format Number `1` with the pattern `0,`: it is not a valid number pattern",
+  "cannot format Number `1` with the pattern `#,##0.0,0`: it is not a valid number pattern",
+  "x1",
+  "x1",
+  "1",
+  "1.0E0E",
+  "cannot format Number `1` with the pattern `0.0%%`: the number pattern has more than one `%` or `‰`",
+  "cannot format Number `1` with the pattern `0#`: it is not a valid number pattern",
+  "cannot format Number `1` with the pattern `#0.#0`: the number pattern has a `0` after a `#` in the fraction",
+  "cannot format Number `1` with the pattern `.,`: it is not a valid number pattern",
+  "EEE1",
+  "cannot format Number `1` with the pattern `, d`: it is not a valid number pattern",
+  "cannot format Number `1` with the pattern `;#`: the number pattern has a `;` before any digit",
+  "E1",
+  "cannot format Number `1` with the pattern `0E`: the number pattern has an exponent `E` without digits before and after it",
+  "cannot format Number `1` with the pattern `'x`: it is not a valid number pattern"
+]

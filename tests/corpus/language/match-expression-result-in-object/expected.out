@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "label": "active"
+  },
+  {
+    "id": 2,
+    "label": "suspended"
+  },
+  {
+    "id": 3,
+    "label": "closed"
+  }
+]

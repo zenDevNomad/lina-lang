@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+type Stop = {
+  tr#stop @(code: String, platform?: Number): String
+}
+import Types from "lina::core::Types"
+ns tr http://transit.example/v2
+---
+Types.objectFields(Stop)

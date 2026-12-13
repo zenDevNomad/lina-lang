@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.writer",
+  "claim": "Objects write `\"key\": value`, keys being the local name (namespaces and attributes are dropped unless `writeAttributes=true`). Duplicate keys are written repeatedly."
+}

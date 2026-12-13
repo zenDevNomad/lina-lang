@@ -1,0 +1,7 @@
+{
+  "lt": true,
+  "gt": false,
+  "eq": true,
+  "ge": true,
+  "ne": true
+}

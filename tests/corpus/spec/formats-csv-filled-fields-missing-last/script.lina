@@ -1,0 +1,6 @@
+import Strings from "lina::core::Strings"
+// 1,200,000 rows without their last field: more empty fields than
+// 1,000,000, but fewer than 4 per byte.
+var rows = read("a,b,c\n" ++ Strings.repeat("1,2\n", 1200000), "csv")
+---
+{ rows: sizeOf(rows), last: rows[-1] }

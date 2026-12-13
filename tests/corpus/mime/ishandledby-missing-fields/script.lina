@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { isHandledBy } from "lina::module::Mime"
+---
+[isHandledBy(payload.none, payload.none), isHandledBy(payload.wild, payload.text), isHandledBy(payload.none, payload.text)]

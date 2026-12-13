@@ -1,0 +1,15 @@
+{
+  "tags": [
+    "order",
+    "match",
+    "params",
+    "conditional-field",
+    "default",
+    "upper",
+    "replace",
+    "regex"
+  ],
+  "params": {
+    "channel": "amazon"
+  }
+}

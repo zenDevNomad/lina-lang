@@ -1,0 +1,3 @@
+var total = (xs: Array<Number>) -> sum(xs)
+---
+[1 to 3 is Array, total(1 to 3)]

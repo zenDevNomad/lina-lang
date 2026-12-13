@@ -1,0 +1,2 @@
+%lina 0.1
+export var fee = (x) -> x * 3

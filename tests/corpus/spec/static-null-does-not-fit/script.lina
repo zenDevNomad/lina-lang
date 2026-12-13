@@ -1,0 +1,3 @@
+var f = (n: Number) -> n
+---
+f(max([1, 2]))

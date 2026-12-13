@@ -1,0 +1,56 @@
+{
+  "commands": [
+    {
+      "action": "CREATE",
+      "record": {
+        "id": 2,
+        "sku": "PLT-A5",
+        "qty": 50
+      },
+      "sequence": 1760860801000,
+      "sku": "PLT-A5"
+    },
+    {
+      "action": "UPDATE",
+      "record": {
+        "id": 1,
+        "sku": "PLT-A4",
+        "qty": 7
+      },
+      "sequence": 1760860812300,
+      "sku": "PLT-A4"
+    },
+    {
+      "action": "UPDATE",
+      "record": {
+        "id": 2,
+        "sku": "PLT-A5",
+        "qty": 45
+      },
+      "sequence": 1760860820000,
+      "sku": "PLT-A5"
+    },
+    {
+      "action": "DELETE",
+      "record": {
+        "id": 3
+      },
+      "sequence": 1760860830999,
+      "sku": "PLT-B1"
+    }
+  ],
+  "ignored": [
+    1760860840000
+  ],
+  "countsByAction": {
+    "CREATE": 1,
+    "UPDATE": 2,
+    "DELETE": 1,
+    "IGNORE": 1
+  },
+  "stockDeltaBySku": {
+    "PLT-A5": 45,
+    "PLT-A4": -3,
+    "PLT-B1": 0
+  }
+}

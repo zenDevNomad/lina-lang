@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+Runtime.eval("main.lina", { "main.lina": "%lina 0.1\n---\n{ station: payload.id, factor: factor }" }, { payload: { value: "{\"id\": \"WX-9\"}" as Binary, mimeType: "application/json" } }, { factor: 1.5 })

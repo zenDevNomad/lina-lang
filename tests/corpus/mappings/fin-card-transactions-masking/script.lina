@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+import { leftPad, rightPad } from "lina::core::Strings"
+var mask = (pan: String) -> do {
+  var digits = pan replace /\D/ with ((it, index) -> "")
+  ---
+  leftPad(digits[-4 to -1], sizeOf(digits), "*")
+}
+var scheme = (pan: String) -> match (pan replace /\D/ with ((it, index) -> "")) {
+  p if p startsWith "4" -> "VISA",
+  p if p matches /5[1-5].*/ -> "MASTERCARD",
+  _ -> "OTHER"
+}
+var masked = payload
+  map ((tx) -> tx
+    mapObject ((v, k) -> {
+      (k): match (k as String) {
+        "pan" -> mask(v),
+        "cvv" -> "***",
+        "amountMinor" -> v / 100,
+        "merchant" -> rightPad(upper(v), 20, "."),
+        _ -> v
+      }
+    }))
+---
+masked
+  map ((tx, i) -> tx ++ {
+    scheme: scheme(payload[(i)].pan),
+    sensitiveKeysMasked: payload[(i)] pluck $$ as String
+      filter (["pan", "cvv"] contains $)
+  })

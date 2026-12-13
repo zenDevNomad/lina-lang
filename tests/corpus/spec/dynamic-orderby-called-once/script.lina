@@ -1,0 +1,4 @@
+import fail from lina::Runtime
+---
+[1]
+  orderBy ((x) -> fail("called"))

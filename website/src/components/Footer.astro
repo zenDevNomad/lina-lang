@@ -1,0 +1,44 @@
+---
+import Brand from "./Brand.astro";
+import { withBase } from "../site.mjs";
+const groups = [
+  ["Learn", ["Tutorial","/tutorial/"], ["Documentation","/docs/"], ["Cookbook","/cookbook/"]],
+  ["Build", ["Playground","/playground/"], ["Download the CLI","/download/"], ["Embed Lina","/embedding/"]],
+  ["Look up", ["Function reference","/reference/"], ["Data formats","/formats/"], ["Language specification","/reference/spec/"]],
+] as const;
+---
+<footer>
+  <div class="read-width">
+    <div class="top">
+      <div><Brand/><p>A typed language for<br/>transforming data.</p></div>
+      {groups.map(([label, ...links]) => (
+        <div>
+          <strong>{label}</strong>
+          {links.map(([text, path]) => <a href={withBase(path)}>{text}</a>)}
+        </div>
+      ))}
+    </div>
+    <div class="fine">
+      <span>© Lina contributors</span>
+      <a href={withBase("/reference/changelog/")}>Changelog</a>
+      <a href={withBase("/licenses/")}>Licenses</a>
+      <a href="https://github.com/zenDevNomad/lina-lang">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { background:var(--soft); border-top: 1px solid var(--line); font-size:.9375rem; }
+  .top { align-items:start; display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap:40px; padding-block: 56px; }
+  .top div { display:grid; gap:10px; }
+  .top p { color:var(--dim); }
+  strong { color:var(--ink); margin-bottom:6px; }
+  a { text-decoration: none; color: var(--body); }
+  a:hover { color:var(--link); text-decoration:underline; }
+  .fine { padding:24px 0; border-top:1px solid var(--line); display:flex; gap:20px; color:var(--dim); font-size:.85rem; }
+  .fine span { margin-right:auto; }
+  @media(max-width: 46rem) {
+    .top { grid-template-columns: 1fr 1fr; gap:32px 12px; padding-block:40px; font-size:.875rem; }
+    .fine { gap:16px; flex-wrap:wrap; }
+  }
+</style>

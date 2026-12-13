@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "A guard or an update case's condition ends at its `->`, so `n if ok -> …` does not read `ok -> …` as a lambda."
+}

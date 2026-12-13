@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "ordinalize",
+    "coercion"
+  ],
+  "notes": "probes whether a numeric String is accepted by ordinalize"
+}

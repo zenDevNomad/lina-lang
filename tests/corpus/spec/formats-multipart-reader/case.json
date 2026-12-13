@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.multipart.reader",
+  "claim": "A part is named by the `name` parameter of its Content-Disposition header (header names match in any case), or `part<index>`. … A header named exactly `Content-Disposition` becomes an object of its non-empty parameters followed by `subtype` (`form-data`)."
+}

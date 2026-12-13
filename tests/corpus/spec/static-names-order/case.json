@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.names",
+  "claim": "An unqualified name in an expression resolves to the first of: 1. a local binding … 2. a top-level `var` of the module … 3. an imported name; 4. a function of `lina::Core`, then the Lina prelude; 5. a type name … or a declared namespace prefix; 6. an input, in the main script only."
+}

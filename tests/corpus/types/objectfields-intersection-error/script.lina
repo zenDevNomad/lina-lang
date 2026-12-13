@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Record = { id: String } & { createdBy: String }
+import Types from "lina::core::Types"
+---
+Types.objectFields(Record)

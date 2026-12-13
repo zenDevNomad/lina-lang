@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+type Address = { street: String, city: String }
+---
+[{ street: "Main 1", city: "Graz" }, { city: "Linz" }, "x"]
+  map (match ($) {
+    Address -> "address",
+    Object -> "object",
+    _ -> "other"
+  })

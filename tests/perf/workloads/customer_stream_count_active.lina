@@ -1,0 +1,4 @@
+---
+sizeOf(
+  payload filter ((item) -> item.active && contains(item.tags, "vip"))
+)

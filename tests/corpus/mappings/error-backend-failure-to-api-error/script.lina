@@ -1,0 +1,26 @@
+%lina 0.1
+output application/json
+var status = payload.httpStatus as Number
+var codeFor = (s: Number) -> match (s) {
+  400 -> "BAD_REQUEST",
+  404 -> "NOT_FOUND",
+  409 -> "CONFLICT",
+  x if x >= 500 && x < 600 -> "UPSTREAM_UNAVAILABLE",
+  _ -> "UNEXPECTED_ERROR"
+}
+---
+{
+  error: {
+    code: codeFor(status),
+    message: payload.body.fault.faultstring ?? "No message from backend",
+    status: if (status >= 500)
+      502
+    else
+      status,
+    retryable: status >= 500 || status == 429,
+    correlationId: payload.headers."x-correlation-id",
+    details: payload.body.fault.detail.errors ?? []
+      map ((e) -> { field: e.path ?? null, reason: e.reason }),
+    upstream: { system: "core-banking", originalStatus: status }
+  }
+}

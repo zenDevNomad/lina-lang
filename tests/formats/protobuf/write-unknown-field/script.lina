@@ -1,0 +1,4 @@
+%lina 0.1
+output application/protobuf descriptorUrl="resources/shop.desc" messageType="shop.Order"
+---
+{ id: 1, colour: "red" }

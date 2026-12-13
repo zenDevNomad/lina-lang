@@ -1,0 +1,662 @@
+{
+  "operator": "- not",
+  "cases": [
+    {
+      "id": "minus-static-null",
+      "script": "%lina 0.1\noutput application/lina\n---\n-null\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take null"
+      }
+    },
+    {
+      "id": "not-static-null",
+      "script": "%lina 0.1\noutput application/lina\n---\n!null\n",
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take null"
+      }
+    },
+    {
+      "id": "minus-runtime-null",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(null)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take null"
+      }
+    },
+    {
+      "id": "minus-static-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n-\"abc\"\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`-` cannot be applied to `\"abc\"`: it takes a Number or a Period"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take String `\"abc\"`"
+      }
+    },
+    {
+      "id": "not-static-str",
+      "script": "%lina 0.1\noutput application/lina\n---\n!\"abc\"\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take String `\"abc\"`"
+      }
+    },
+    {
+      "id": "minus-runtime-str",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(\"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take String `\"abc\"`"
+      }
+    },
+    {
+      "id": "minus-static-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n-\"123\"\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`-` cannot be applied to `\"123\"`: it takes a Number or a Period"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take String `\"123\"`"
+      }
+    },
+    {
+      "id": "not-static-str-digits",
+      "script": "%lina 0.1\noutput application/lina\n---\n!\"123\"\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take String `\"123\"`"
+      }
+    },
+    {
+      "id": "minus-runtime-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(\"123\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take String `\"123\"`"
+      }
+    },
+    {
+      "id": "minus-static-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n-2\n",
+      "out": "-2"
+    },
+    {
+      "id": "not-static-int",
+      "script": "%lina 0.1\noutput application/lina\n---\n!2\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Number `2`"
+      }
+    },
+    {
+      "id": "minus-runtime-int",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(2)\n",
+      "out": "-2"
+    },
+    {
+      "id": "minus-static-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n-1.5\n",
+      "out": "-1.5"
+    },
+    {
+      "id": "not-static-decimal",
+      "script": "%lina 0.1\noutput application/lina\n---\n!1.5\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Number `1.5`"
+      }
+    },
+    {
+      "id": "minus-runtime-decimal",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(1.5)\n",
+      "out": "-1.5"
+    },
+    {
+      "id": "minus-static-true",
+      "script": "%lina 0.1\noutput application/lina\n---\n-true\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`-` cannot be applied to `true`: it takes a Number or a Period"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "not-static-true",
+      "script": "%lina 0.1\noutput application/lina\n---\n!true\n",
+      "out": "false"
+    },
+    {
+      "id": "minus-runtime-true",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(true)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "minus-static-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n-[]\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "not-static-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n![]\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "minus-runtime-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any([])\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "minus-static-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\n-[3, 1, 2]\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "not-static-arr-num",
+      "script": "%lina 0.1\noutput application/lina\n---\n![3, 1, 2]\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "minus-runtime-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any([3, 1, 2])\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "minus-static-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n-{}\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "not-static-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\n!{}\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "minus-runtime-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any({})\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "minus-static-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n-{ a: 1, b: \"x\" }\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "not-static-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\n!{ a: 1, b: \"x\" }\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "minus-runtime-obj",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any({ a: 1, b: \"x\" })\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "minus-static-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n-|2024-02-29|\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "not-static-date",
+      "script": "%lina 0.1\noutput application/lina\n---\n!|2024-02-29|\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "minus-runtime-date",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(|2024-02-29|)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "minus-static-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n-|2024-02-29T10:20:30Z|\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "not-static-datetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n!|2024-02-29T10:20:30Z|\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "minus-runtime-datetime",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(|2024-02-29T10:20:30Z|)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "minus-static-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n-|2024-02-29T10:20:30|\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "not-static-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\n---\n!|2024-02-29T10:20:30|\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "minus-runtime-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(|2024-02-29T10:20:30|)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "minus-static-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n-|10:20:30+01:00|\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "not-static-time",
+      "script": "%lina 0.1\noutput application/lina\n---\n!|10:20:30+01:00|\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "minus-runtime-time",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(|10:20:30+01:00|)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "minus-static-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n-|10:20:30|\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "not-static-localtime",
+      "script": "%lina 0.1\noutput application/lina\n---\n!|10:20:30|\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "minus-runtime-localtime",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(|10:20:30|)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "minus-static-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n-|-05:00|\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "not-static-timezone",
+      "script": "%lina 0.1\noutput application/lina\n---\n!|-05:00|\n",
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "minus-runtime-timezone",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(|-05:00|)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "minus-static-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n-|P1D|\n",
+      "out": "|P-1D|"
+    },
+    {
+      "id": "not-static-period",
+      "script": "%lina 0.1\noutput application/lina\n---\n!|P1D|\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Period `|P1D|`"
+      }
+    },
+    {
+      "id": "minus-runtime-period",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(|P1D|)\n",
+      "out": "|P-1D|"
+    },
+    {
+      "id": "minus-static-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n-|PT1H|\n",
+      "out": "|PT-1H|"
+    },
+    {
+      "id": "not-static-duration",
+      "script": "%lina 0.1\noutput application/lina\n---\n!|PT1H|\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the operand of `!` must be a Boolean, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Period `|PT1H|`"
+      }
+    },
+    {
+      "id": "minus-runtime-duration",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(|PT1H|)\n",
+      "out": "|PT-1H|"
+    },
+    {
+      "id": "minus-static-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n-\"abc\" as Binary\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Binary `\"YWJj\" as Binary {base: \"64\"}`"
+      }
+    },
+    {
+      "id": "not-static-binary",
+      "script": "%lina 0.1\noutput application/lina\n---\n!\"abc\" as Binary\n",
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Binary `\"YWJj\" as Binary {base: \"64\"}`"
+      }
+    },
+    {
+      "id": "minus-runtime-binary",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(\"abc\" as Binary)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Binary `\"YWJj\" as Binary {base: \"64\"}`"
+      }
+    },
+    {
+      "id": "minus-static-range",
+      "script": "%lina 0.1\noutput application/lina\n---\n-to(1, 3)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "not-static-range",
+      "script": "%lina 0.1\noutput application/lina\n---\n!to(1, 3)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "minus-runtime-range",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(to(1, 3))\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "minus-static-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n-/a(b)?/\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "not-static-regex",
+      "script": "%lina 0.1\noutput application/lina\n---\n!/a(b)?/\n",
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "minus-runtime-regex",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(/a(b)?/)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "minus-static-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n-((x) -> x)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "not-static-fn1",
+      "script": "%lina 0.1\noutput application/lina\n---\n!((x) -> x)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "minus-runtime-fn1",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any((x) -> x)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "minus-static-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n-\"k\" as Key\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Key `\"k\"`"
+      }
+    },
+    {
+      "id": "not-static-key",
+      "script": "%lina 0.1\noutput application/lina\n---\n!\"k\" as Key\n",
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Key `\"k\"`"
+      }
+    },
+    {
+      "id": "minus-runtime-key",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(\"k\" as Key)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Key `\"k\"`"
+      }
+    },
+    {
+      "id": "minus-static-type",
+      "script": "%lina 0.1\noutput application/lina\n---\n-String\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Type `\"String\"`"
+      }
+    },
+    {
+      "id": "not-static-type",
+      "script": "%lina 0.1\noutput application/lina\n---\n!String\n",
+      "err": {
+        "code": "LR001",
+        "message": "`not` cannot take Type `\"String\"`"
+      }
+    },
+    {
+      "id": "minus-runtime-type",
+      "script": "%lina 0.1\noutput application/lina\nvar any = (v: Any) -> v\n---\n-any(String)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-` cannot take Type `\"String\"`"
+      }
+    }
+  ]
+}

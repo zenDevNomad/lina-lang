@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+payload.invoices
+  map ((inv) -> {
+    number: inv.number,
+    issued: inv.issued as Date,
+    due: inv.issued as Date + |P30D|,
+    reminder: inv.issued as Date + |P1M| - |P1D|
+  })

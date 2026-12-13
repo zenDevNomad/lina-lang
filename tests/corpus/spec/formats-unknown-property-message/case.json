@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "An unknown name MUST be an error: ``unknown writer property `bogus` for JSON; known properties are `writeAttributes`, `indent`, …`` listing the codec's properties in order."
+}

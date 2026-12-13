@@ -1,0 +1,12 @@
+import { camelize } from "./modules/util.lina"
+var upper = (s) -> "var"
+var payload = "var payload"
+---
+[
+  ((upper) -> upper)("local"),
+  upper("a"),
+  camelize("a_b"),
+  lower("A"),
+  String,
+  payload
+]

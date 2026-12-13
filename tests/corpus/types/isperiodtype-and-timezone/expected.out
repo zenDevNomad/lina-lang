@@ -1,0 +1,7 @@
+{
+  "period": true,
+  "duration": true,
+  "zone": true,
+  "zoneId": true,
+  "periodNotZone": false
+}

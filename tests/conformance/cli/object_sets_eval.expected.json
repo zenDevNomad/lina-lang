@@ -1,0 +1,61 @@
+{
+  "keys": [
+    "region",
+    "tier"
+  ],
+  "keysOfAlias": [
+    "region",
+    "tier"
+  ],
+  "names": [
+    "region",
+    "tier"
+  ],
+  "namesOfAlias": [
+    "region",
+    "tier"
+  ],
+  "values": [
+    "eu",
+    "gold"
+  ],
+  "valuesOfAlias": [
+    "eu",
+    "gold"
+  ],
+  "entries": [
+    {
+      "key": "region",
+      "value": "eu",
+      "attributes": {
+        
+      }
+    },
+    {
+      "key": "tier",
+      "value": "gold",
+      "attributes": {
+        
+      }
+    }
+  ],
+  "entriesOfAlias": [
+    {
+      "key": "region",
+      "value": "eu",
+      "attributes": {
+        
+      }
+    },
+    {
+      "key": "tier",
+      "value": "gold",
+      "attributes": {
+        
+      }
+    }
+  ],
+  "nullNames": null,
+  "nullValues": null,
+  "nullEntries": null
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import { capitalize, substringBefore, leftPad, wrapWith } from "lina::core::Strings"
+---
+payload.employees.*employee
+  map ((e) -> {
+    name: capitalize(e.name),
+    dept: substringBefore(e.@dept as String, "/"),
+    badge: leftPad(e.badge, 6, "0"),
+    label: wrapWith(e.title, "\"")
+  })

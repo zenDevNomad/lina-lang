@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Probe = DateTime
+import Types from "lina::core::Types"
+---
+Types.isPeriodType(Probe)

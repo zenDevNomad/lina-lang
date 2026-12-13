@@ -1,0 +1,11 @@
+{
+  "items": [
+    {"sku": "LMP-OPAL-01", "title": "Opaline table lamp with brass base", "price": 129, "salePrice": 99.9, "stock": 7,
+     "ean": "3760123450017", "published": true, "categories": ["Lighting", "Table lamps"]},
+    {"sku": "LMP-RATT-02", "title": "Rattan pendant", "price": 74.5, "salePrice": null, "stock": 0, "backorder": true,
+     "published": true, "categories": ["Lighting", "Pendants"]},
+    {"sku": "LMP-PROTO-9", "title": "Prototype", "price": 1, "published": false, "categories": []},
+    {"sku": "MIR-SUN-80", "title": "Sunburst mirror 80cm", "price": 210, "stock": 2, "brand": "Atelier Soleil",
+     "published": true, "categories": ["Decor", "Mirrors"]}
+  ]
+}

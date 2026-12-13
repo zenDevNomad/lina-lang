@@ -1,0 +1,10 @@
+{
+  "invoice": {
+    "number": "INV-2207",
+    "customer": {
+      "name": "Halvorsen AS",
+      "country": "NO"
+    },
+    "total": "1450.00"
+  }
+}

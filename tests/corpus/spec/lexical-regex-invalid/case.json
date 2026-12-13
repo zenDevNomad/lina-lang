@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.regex",
+  "claim": "A pattern that neither engine accepts MUST be reported as `LC006`."
+}

@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+import { try } from "lina::Runtime"
+var any = (v: Any) -> v
+var t = (f) -> try(f) then ((if ($.success)
+  $.result
+else
+  "error"))
+---
+{
+  textAsNumber: t(() -> any("a") as Number ?? 3),
+  orNumber: t(() -> any(false) || any(1) ?? 10),
+  division: t(() -> 1 / any(0) ?? 2),
+  upperObject: t(() -> upper(any({})) ?? 5)
+}

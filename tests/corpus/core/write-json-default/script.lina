@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+write({ id: 5, tags: ["a", "b"] }, "application/json")

@@ -1,0 +1,11 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <t:QuoteResponse xmlns:t="http://ws.tarifa-energia.example/quote">
+      <t:QuoteId>Q-ES-2026-77120</t:QuoteId>
+      <t:Monthly>64.90</t:Monthly>
+      <t:Tariff name="punta">0.2213</t:Tariff>
+      <t:Tariff name="llano">0.1478</t:Tariff>
+      <t:Tariff name="valle">0.0951</t:Tariff>
+    </t:QuoteResponse>
+  </s:Body>
+</s:Envelope>

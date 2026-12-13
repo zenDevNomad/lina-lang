@@ -1,0 +1,11 @@
+input payload: {
+  label: String,
+  none: Null
+}
+---
+{
+  starts: startsWith(payload.label, "vip"),
+  ends: endsWith(payload.label, "customer"),
+  nullStarts: startsWith(payload.none, "vip"),
+  nullEnds: endsWith(payload.none, "customer")
+}

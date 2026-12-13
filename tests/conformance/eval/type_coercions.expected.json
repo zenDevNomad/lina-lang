@@ -1,0 +1,41 @@
+{
+  "address": {
+    "city": "Graz",
+    "extra": true
+  },
+  "repeated": {
+    "a": 1,
+    "a": 2
+  },
+  "tagged": {
+    "id": 1,
+    "tag": "x"
+  },
+  "items": [
+    1,
+    2
+  ],
+  "union": {
+    "a": 1
+  },
+  "day": "24.12.2024",
+  "dayMeta": {
+    "format": "dd.MM.yyyy"
+  },
+  "euroText": "3.14159",
+  "euroMeta": {
+    "format": "#.00"
+  },
+  "typeValues": [
+    true,
+    "Number",
+    true,
+    "Nums"
+  ],
+  "identity": "same",
+  "tests": [
+    false,
+    true,
+    false
+  ]
+}

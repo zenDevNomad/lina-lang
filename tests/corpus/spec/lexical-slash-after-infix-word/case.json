@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.regex",
+  "claim": "After a run of words, such as `a contains b / 2` or `text replace /a/`, the words alternate between operands and functions called infix, counted from the token before the run: a `/` after a function's name starts a regex, one after an operand divides."
+}

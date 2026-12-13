@@ -1,0 +1,2 @@
+LR001
+only Objects can be spread into an object, got Array `[{x: 1}]`

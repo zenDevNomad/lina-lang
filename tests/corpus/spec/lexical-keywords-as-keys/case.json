@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.keywords",
+  "claim": "Any keyword MAY be used as an object key, a selector name, an object type field, an object pattern field or an update path segment: `{ if: 1, map: 2 }`, `payload.type` and `x with { type: 1 }` are valid."
+}

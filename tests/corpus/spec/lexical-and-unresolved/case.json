@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.keywords",
+  "claim": "A parse error next to one of the first seven used as a keyword, and an unresolved reference to one, comes with help that names the Lina spelling, such as `a && b` for `a and b`.",
+  "notes": "`and` after an operand is an infix call of a function named `and`, which is not defined; the help line, which names `a && b`, is not part of the recorded result."
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "pow",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "10 pow 100000 has 100,001 digits."
+}

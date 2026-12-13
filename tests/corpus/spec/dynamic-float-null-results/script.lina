@@ -1,0 +1,8 @@
+import * from lina::util::Math
+---
+[
+  log10(0),
+  logn(-1),
+  asin(2),
+  acos(-2)
+]

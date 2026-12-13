@@ -1,0 +1,10 @@
+%lina 0.1
+var region = "north"
+var n = 3
+---
+{
+  "$(region)_sales": 120,
+  "q$n": "Q3",
+  "total-$((n * 2))": true,
+  "$region": region
+}

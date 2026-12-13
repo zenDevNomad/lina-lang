@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+{
+  umlaut: URL.encodeURI("https://example.de/städte/köln"),
+  emoji: URL.encodeURI("/tags/☀"),
+  cjk: URL.encodeURI("/路线")
+}

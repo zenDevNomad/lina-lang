@@ -1,0 +1,8 @@
+{
+  "dashes": "customer-account-number",
+  "spaces": "billing street name",
+  "dots": "invoice.total.amount",
+  "mixed": "flightNumber-code",
+  "upperSnake": "tOTALDUEAMOUNT",
+  "digits": "line2Address"
+}

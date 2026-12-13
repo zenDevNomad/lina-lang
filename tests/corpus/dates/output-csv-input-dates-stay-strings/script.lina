@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+payload
+  map {
+    raw: $.posted,
+    kind: typeOf($.posted),
+    date: $.posted as Date
+  }

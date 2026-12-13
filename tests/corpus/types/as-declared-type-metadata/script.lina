@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+type Euro = Number { format: "#.00", currency: "EUR" }
+---
+{ coerced: 3 as Euro, asText: (3 as Euro) as String }

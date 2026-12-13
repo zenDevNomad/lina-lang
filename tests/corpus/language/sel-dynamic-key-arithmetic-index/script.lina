@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  plain: [1, 2, 3][(1 + 1)],
+  paren: [1, 2, 3][(1 + 1)],
+  neg: [1, 2, 3][(0 - 1)]
+}

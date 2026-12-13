@@ -1,0 +1,12 @@
+input payload: {
+  items: Array<{ id: Number, region: String }>,
+  meta: { a: String, c: String, d: String },
+  empty: Null
+}
+---
+{
+  arrayDistinct: distinctBy(payload.items, (item) -> item.region),
+  objectDistinct: distinctBy(payload.meta, (value) -> upper(value)),
+  nullDistinct: distinctBy(payload.empty, (value) -> value),
+  transformObjectDistinct: payload.meta distinctBy ((value, key) -> if (key == "a") "dup" else upper(value))
+}

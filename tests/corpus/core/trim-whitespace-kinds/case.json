@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "trim",
+    "edge"
+  ],
+  "notes": "the non-breaking space is not removed by trim."
+}

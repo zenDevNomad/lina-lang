@@ -1,0 +1,8 @@
+{
+  "isValid": true,
+  "raw": "/inventory/items?page=2",
+  "path": "/inventory/items",
+  "query": "page=2",
+  "isAbsolute": false,
+  "isOpaque": false
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "formats",
+    "xml",
+    "writer",
+    "indent"
+  ],
+  "notes": "A newline follows the XML declaration also with indent=false."
+}

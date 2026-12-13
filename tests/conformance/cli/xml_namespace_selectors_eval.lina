@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+input payload: Any format application/xml
+ns h http://example.com/html
+ns f http://example.com/furniture
+---
+{
+  namespaceAttrs: payload.root.@,
+  htmlId: payload.root.h#table.@h#id,
+  htmlByLocal: payload.root.table,
+  pairsByLocal: payload.root.&table,
+  tablesByLocal: payload.root.*table,
+  furnitureText: payload.root.f#table,
+  htmlAttrs: payload.root.h#table.@,
+  htmlTable: payload.root.h#table,
+  furnitureTables: payload..f#table
+}

@@ -1,0 +1,15 @@
+%lina 0.1
+output application/lina
+import Multipart from "lina::module::Multipart"
+---
+do {
+  var b = Multipart.generateBoundary()
+  var b12 = Multipart.generateBoundary(12)
+  ---
+  {
+    defaultLength: sizeOf(b),
+    customLength: sizeOf(b12),
+    alphabetOk: b matches /[A-Za-z0-9_-]+/,
+    differ: Multipart.generateBoundary(30) != Multipart.generateBoundary(30)
+  }
+}

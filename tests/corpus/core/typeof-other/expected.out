@@ -1,0 +1,7 @@
+{
+  fn: "Function",
+  regex: Regex,
+  range: Range,
+  key: Key,
+  bin: Binary
+}

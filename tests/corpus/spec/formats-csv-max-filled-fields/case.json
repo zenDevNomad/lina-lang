@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.reader",
+  "claim": "`maxFilledFields=n` sets the limit to n instead (\"short records are filled with more than 2 empty fields, the limit set by `maxFilledFields`; set it higher, or to -1 for no limit\")"
+}

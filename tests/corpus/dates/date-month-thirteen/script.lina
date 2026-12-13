@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+Dates.date({
+  year: 2023,
+  month: 13,
+  day: 1
+})

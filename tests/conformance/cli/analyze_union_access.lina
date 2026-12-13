@@ -1,0 +1,4 @@
+import pets from "./pet_types.lina"
+input payload: pets.Pet
+---
+payload.code

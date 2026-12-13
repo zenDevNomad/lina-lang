@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload
+  map ($.ref match /([A-Z]{3})-(\d{4})/)[1 to -1]

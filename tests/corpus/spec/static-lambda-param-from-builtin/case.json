@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.inference",
+  "claim": "Lambda parameters passed to builtins get the types the builtin's signature gives them after binding the other arguments (`xs map (x) -> ...` gives `x` the item type of `xs`)."
+}

@@ -1,0 +1,10 @@
+{
+  a @(x: "1", y: 2, "z w": null): 1,
+  b: 2,
+  c @(n: [
+    1,
+    2
+  ], o: {
+    k: 1
+  }): {}
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

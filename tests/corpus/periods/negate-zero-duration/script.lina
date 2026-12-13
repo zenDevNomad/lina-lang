@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  zero: -|PT0S|,
+  same: -|PT0S| == |PT0S|,
+  notDays: -|PT0S| == |P0D|,
+  cancelled: -(|PT2H| - |PT120M|),
+  days: -|P0D|
+}

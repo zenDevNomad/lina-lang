@@ -1,0 +1,221 @@
+{
+  "module": "lina::Prelude",
+  "function": "offsetSeconds",
+  "cases": [
+    {
+      "id": "typical",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(|2024-03-15T09:30:00+01:00|)\n",
+      "out": "3600"
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take null"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(\"A1\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `\"A1\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take String `\"A1\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(\"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take String `\"\"`"
+      }
+    },
+    {
+      "id": "a0-num",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(42)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `42`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Number `42`"
+      }
+    },
+    {
+      "id": "a0-num-frac",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Number `2.5`"
+      }
+    },
+    {
+      "id": "a0-num-neg",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(-3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Number `-3`"
+      }
+    },
+    {
+      "id": "a0-bool",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "a0-arr",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds([\"A1\", \"B2\", \"A1\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `Array<\"A1\" | \"B2\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Array `[\"A1\", \"B2\", \"A1\"]`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds({sku: \"A1\", qty: 2})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `{|sku: \"A1\", qty: 2|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Object `{sku: \"A1\", qty: 2}`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-ldt",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(|2024-03-15T23:59:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take LocalDateTime `|2024-03-15T23:59:30|`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds(|09:30:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take LocalTime `|09:30:00|`"
+      }
+    },
+    {
+      "id": "a0-fn",
+      "script": "%lina 0.1\noutput application/lina\n---\noffsetSeconds((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `DateTime | Time`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`offsetSeconds` cannot take Function `(x:Any) -> …`"
+      }
+    }
+  ]
+}

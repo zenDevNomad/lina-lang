@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.forms",
+  "claim": "When two imports bring the same name, the first one wins (`import * from lina::core::Dates` before `import * from lina::util::Timer` makes `time` the Dates function); an import in a `do` block wins over the imports outside it."
+}

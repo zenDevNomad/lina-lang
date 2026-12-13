@@ -1,0 +1,1 @@
+(1234.5 as String { format: "#,##0.0", locale: "en" }).^

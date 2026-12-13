@@ -1,0 +1,8 @@
+%lina 0.1
+output application/flatfile schemaPath="resources/batch.ffd"
+---
+{
+  HDR: { batch: 8, source: "WEB" },
+  lines: [{ ITM: { sku: "A1", qty: 1 }, NTE: [{ text: "gift" }, { text: "wrap" }] }, { ITM: { sku: "B2", qty: -3 } }],
+  TRL: { count: 2 }
+}

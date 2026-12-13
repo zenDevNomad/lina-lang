@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "write",
+    "range"
+  ],
+  "notes": "the JSON writer of `write` takes a range's numbers one at a time, so the string size limit stops it",
+  "flags": [
+    "--max-string-size=1K"
+  ]
+}

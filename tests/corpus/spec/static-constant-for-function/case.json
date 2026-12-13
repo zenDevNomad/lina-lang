@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "A constant where a transform operator expects a function is a compile error before the check (`[1, 2] map 5`, `LC024`); a name of an unknown type passed where a function is expected is accepted, and fails when it runs if it holds no function."
+}

@@ -1,0 +1,18 @@
+{
+  "text": "var netWeight = (gross, tare) -> gross - tare",
+  "loc": {
+    "start": {
+      "index": 86,
+      "line": 4,
+      "column": 17
+    },
+    "end": {
+      "index": 115,
+      "line": 4,
+      "column": 46
+    },
+    "locationString": "\n4| var netWeight = (gross, tare) -> gross - tare\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "text": "var netWeight = (gross, tare) -> gross - tare",
+    "sourceIdentifier": "script"
+  }
+}

@@ -1,0 +1,6 @@
+[
+  {"AmazonOrderId": "302-4471929-1182233", "FulfillmentChannel": "AFN", "IsGift": "true",
+   "BuyerInfo": {"BuyerEmail": "q8x1k2@marketplace.example"}, "OrderTotal": {"Amount": "57.80", "CurrencyCode": "EUR"}},
+  {"AmazonOrderId": "302-9910034-5521870", "FulfillmentChannel": "MFN", "IsGift": "false",
+   "BuyerInfo": {"BuyerEmail": "zz71op@marketplace.example"}, "OrderTotal": {"Amount": "12.00", "CurrencyCode": "EUR"}}
+]

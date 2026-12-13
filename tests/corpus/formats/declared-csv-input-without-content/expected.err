@@ -1,0 +1,2 @@
+LI007
+the input `payload` is declared as CSV (`application/csv`), but the run does not give it

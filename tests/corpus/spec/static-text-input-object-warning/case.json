@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.declared",
+  "claim": "a Java properties or URL-encoded input whose fields are declared as objects, and a plain-text input declared as an object or array warn too."
+}

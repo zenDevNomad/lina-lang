@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.identifiers",
+  "claim": "Identifiers are case-sensitive. … An identifier MAY start with `_`."
+}

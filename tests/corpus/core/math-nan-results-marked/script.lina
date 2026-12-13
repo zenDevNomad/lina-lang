@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+import Math from "lina::util::Math"
+---
+[
+  Math.log10(0),
+  Math.asin(2),
+  Math.logn(0),
+  Math.acos(2),
+  Math.log10(-1)
+]

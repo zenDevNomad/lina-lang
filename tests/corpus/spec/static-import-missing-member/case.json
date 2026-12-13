@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.forms",
+  "claim": "`import a, b as c from M` | the listed names; `as` renames one. A name the module does not define is an error (`LC014`)"
+}

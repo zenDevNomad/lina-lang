@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+payload.flights.*flight
+  groupBy $.@status
+  mapObject ((v, k) -> { (k): v.@no })

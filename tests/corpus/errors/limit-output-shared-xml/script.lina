@@ -1,0 +1,6 @@
+%lina 0.1
+output application/xml
+---
+{
+  root: 1 to 50 reduce ((i, acc = { s: "ab" }) -> { a: acc, b: acc })
+}

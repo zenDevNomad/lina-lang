@@ -1,0 +1,20 @@
+%lina 0.1
+output application/json
+import { pluralize, singularize } from "lina::core::Strings"
+var nouns = [
+  "patient",
+  "nurse",
+  "pharmacy",
+  "diagnosis",
+  "vaccine",
+  "thermometer",
+  "child",
+  "staff"
+]
+---
+nouns
+  map {
+    singular: $,
+    plural: pluralize($),
+    back: singularize(pluralize($))
+  }

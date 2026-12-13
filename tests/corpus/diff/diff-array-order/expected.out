@@ -1,0 +1,32 @@
+{
+  "ordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "\"MAD\"",
+        "actual": "\"LIS\"",
+        "path": "(root)[1]"
+      },
+      {
+        "expected": "\"LIS\"",
+        "actual": "\"MAD\"",
+        "path": "(root)[0]"
+      }
+    ]
+  },
+  "unordered": {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "\"MAD\"",
+        "actual": "\"LIS\"",
+        "path": "(root)[1]"
+      },
+      {
+        "expected": "\"LIS\"",
+        "actual": "\"MAD\"",
+        "path": "(root)[0]"
+      }
+    ]
+  }
+}

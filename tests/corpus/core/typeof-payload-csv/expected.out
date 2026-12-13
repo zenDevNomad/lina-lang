@@ -1,0 +1,5 @@
+{
+  rows: Array,
+  row: Object,
+  cell: String
+}

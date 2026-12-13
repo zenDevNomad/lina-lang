@@ -1,0 +1,17 @@
+%lina 0.1
+output application/yaml writeDeclaration=false
+---
+{
+  country: "NO",
+  enabled: "on",
+  short: "y",
+  version: "1_0",
+  time: "12:30",
+  bits: "0b101",
+  op: "=",
+  day: "2024-01-01",
+  at: |12:30:00|,
+  date: |2024-01-01|,
+  addr: "10.0.0.1:8080",
+  yes: "plain"
+}

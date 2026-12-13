@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var order: { lines: Array<{ qty: Number }> } = { lines: [{ qty: 2 }, { qty: "three" }] }
+---
+order

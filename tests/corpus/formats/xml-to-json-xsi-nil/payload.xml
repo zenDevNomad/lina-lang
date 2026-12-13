@@ -1,0 +1,5 @@
+<person xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <firstName>Ana</firstName>
+  <middleName xsi:nil="true"/>
+  <lastName>Souza</lastName>
+</person>

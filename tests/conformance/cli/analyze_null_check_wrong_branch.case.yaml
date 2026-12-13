@@ -1,0 +1,9 @@
+command: analyze
+module: analyze_null_check_wrong_branch.lina
+expect:
+  error_contains: '`+` cannot be applied to `Null` and `1`'
+tags:
+- analysis
+- narrowing
+covers:
+- analysis

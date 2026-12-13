@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+var any = (v: Any) -> v
+---
+[
+  any(1)[0 to 0],
+  any(123)[1 to 5],
+  any(123)[0 to 1],
+  any(9007199254740993)[2 to 5]
+]

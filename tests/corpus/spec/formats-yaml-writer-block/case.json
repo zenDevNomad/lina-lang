@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.writer",
+  "claim": "literal block scalars (`|-`, or `|` when the string ends with a line break) when they contain line breaks and nothing that needs escaping"
+}

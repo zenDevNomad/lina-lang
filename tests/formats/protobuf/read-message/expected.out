@@ -1,0 +1,46 @@
+{
+  "id": 9007199254740993,
+  "customer": "Ann",
+  "status": "PAID",
+  "lines": [
+    {
+      "sku": "A-1",
+      "quantity": 3,
+      "price": 2.5
+    },
+    {
+      "sku": "B-2",
+      "quantity": -1,
+      "price": 0.1
+    }
+  ],
+  "codes": [
+    1,
+    -2,
+    300
+  ],
+  "counts": {
+    "x": 1,
+    "y": -5
+  },
+  "placed": "2024-03-05T10:00:00.5Z",
+  "wait": "PT1M30S",
+  "extra": {
+    "b": [
+      true,
+      null,
+      "s"
+    ],
+    "a": 1,
+    "c": {
+      "d": "e"
+    }
+  },
+  "note": "hello",
+  "priority": 0,
+  "card": "visa",
+  "delta": -3,
+  "crc": 4000000000,
+  "big": 18446744073709551615,
+  "rush": true
+}

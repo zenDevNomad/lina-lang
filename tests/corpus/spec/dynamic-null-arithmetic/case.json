@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.fail",
+  "claim": "arithmetic and concatenation: `null + 1`, `null ++ \"a\"` (`LR001`)"
+}

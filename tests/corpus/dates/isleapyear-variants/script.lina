@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  y2024: isLeapYear(|2024-05-01|),
+  y2023: isLeapYear(|2023-05-01|),
+  y1900: isLeapYear(|1900-01-01|),
+  y2000: isLeapYear(|2000-12-31|),
+  dt: isLeapYear(|2028-03-01T00:00:00Z|),
+  ldt: isLeapYear(|2100-03-01T00:00:00|)
+}

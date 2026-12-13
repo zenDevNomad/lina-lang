@@ -1,0 +1,14 @@
+input payload: { items: Array<{ id: Number }>, label: String, none: Null }
+---
+{
+  firstItem: payload.items[0],
+  lastItem: payload.items[-1],
+  firstText: first(payload.label, 3),
+  zeroFirstText: first(payload.label, 0),
+  nullFirstText: first(payload.none, 2),
+  lastText: last(payload.label, 3),
+  zeroLastText: last(payload.label, -1),
+  nullLastText: last(payload.none, 2),
+  emptyFirst: [][0],
+  emptyLast: [][-1]
+}

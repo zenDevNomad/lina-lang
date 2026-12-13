@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "nodeExists",
+    "edge"
+  ],
+  "notes": "The criteria is called for container nodes too, not only leaves."
+}

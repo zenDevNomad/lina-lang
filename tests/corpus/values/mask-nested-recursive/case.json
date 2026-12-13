@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "mask",
+    "edge"
+  ],
+  "notes": "mask replaces matching fields at every depth, including inside arrays."
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output application/csv
+import { rightPad, withMaxSize } from "lina::core::Strings"
+---
+payload
+  map { code: rightPad($.code, 5, "_"), summary: withMaxSize($.summary, 12) }

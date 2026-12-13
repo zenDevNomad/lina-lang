@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+{
+  yes: if (true)
+    "on"
+  else
+    "off",
+  no: if (1 > 2)
+    "bigger"
+  else
+    "smaller"
+}

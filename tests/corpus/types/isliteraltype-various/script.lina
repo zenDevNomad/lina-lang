@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+type Hub = "VIE"
+type MaxKg = 30
+type On = true
+type Hubs = "VIE" | "LIS"
+import Types from "lina::core::Types"
+---
+{
+  string: Types.isLiteralType(Hub),
+  number: Types.isLiteralType(MaxKg),
+  boolean: Types.isLiteralType(On),
+  union: Types.isLiteralType(Hubs),
+  unionItems: Types.unionItems(Hubs)
+    map Types.isLiteralType($),
+  builtin: Types.isLiteralType(String)
+}

@@ -1,0 +1,4 @@
+var hidden = 2
+export var shown = hidden + 1
+export var show = (x: Number) -> x + hidden
+var show = (x: String) -> x ++ "!"

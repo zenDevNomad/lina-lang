@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.similar",
+  "claim": "Key order and repeated keys count as they do for `==`: `{a: 1, b: 2} ~= {b: \"2\", a: \"1\"}` and `{a: 1, a: 2} ~= {a: \"1\"}` are `false`."
+}

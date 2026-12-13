@@ -1,0 +1,4 @@
+{"flights": [
+  {"code": "LH400", "departUtc": "2024-07-05T11:50:00Z", "arriveUtc": "2024-07-05T20:35:00Z", "originZone": "Europe/Berlin", "destZone": "America/New_York"},
+  {"code": "NH204", "departUtc": "2024-12-20T13:30:00Z", "arriveUtc": "2024-12-21T01:10:00Z", "originZone": "Europe/Berlin", "destZone": "Asia/Tokyo"}
+]}

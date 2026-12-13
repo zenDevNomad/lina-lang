@@ -1,0 +1,7 @@
+%lina 0.1
+output application/lina
+---
+{
+  offsetString: |2024-06-01T08:00:00Z| >> "+03:00",
+  negativeString: |2024-06-01T08:00:00Z| >> "-11:00"
+}

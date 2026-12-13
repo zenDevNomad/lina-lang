@@ -1,0 +1,10 @@
+%lina 0.1
+output application/csv
+---
+payload
+  map {
+    order: $.id,
+    customer: $.customer.name,
+    city: $.customer.address.city,
+    items: $.items joinBy "|"
+  }

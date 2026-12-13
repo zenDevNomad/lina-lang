@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "inputs",
+    "lazy",
+    "metadata",
+    "json"
+  ],
+  "notes": "On an input that cannot be parsed, .^ lists raw, encoding and mediaType; JSON writes the raw Binary as Base64."
+}

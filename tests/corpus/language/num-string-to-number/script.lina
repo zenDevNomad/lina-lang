@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  a: "1.0" as Number,
+  b: "1e3" as Number,
+  c: "-0.50" as Number,
+  d: "+7" as Number
+}

@@ -1,0 +1,41 @@
+%lina 0.1
+output application/json
+input payload application/csv separator=";"
+import Strings from "lina::core::Strings"
+var toAmount = (raw: String): Number -> (raw replace "." with ((it, index) -> "") replace "," with ((it, index) -> ".")) as Number
+var isoDate = (raw: String): String -> (raw as Date { format: "dd.MM.yyyy" }) as String { format: "yyyy-MM-dd" }
+var rows = payload
+  filter ((r) -> !isBlank(r.Buchungstag))
+var amounts = rows
+  map toAmount($.Betrag)
+var dates = rows
+  map $.Buchungstag as Date { format: "dd.MM.yyyy" }
+---
+{
+  account: rows[(0)].IBAN,
+  currency: rows[(0)].Waehrung,
+  period: { from: min(dates) as String { format: "yyyy-MM-dd" }, to: max(dates) as String { format: "yyyy-MM-dd" } },
+  transactions: rows
+    map ((r, idx) -> {
+      seq: idx + 1,
+      bookingDate: isoDate(r.Buchungstag),
+      counterparty: trim(r.Auftraggeber),
+      reference: if (isBlank(r.Verwendungszweck))
+        null
+      else
+        trim(r.Verwendungszweck),
+      amount: toAmount(r.Betrag),
+      direction: if (toAmount(r.Betrag) >= 0)
+        "CREDIT"
+      else
+        "DEBIT"
+    }),
+  totals: {
+    count: sizeOf(rows),
+    credits: sum(amounts
+      filter $ > 0),
+    debits: sum(amounts
+      filter $ < 0),
+    net: sum(amounts)
+  }
+}

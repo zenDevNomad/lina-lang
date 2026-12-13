@@ -1,0 +1,22 @@
+{
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        }
+      },
+      content: "b25l" as Binary {base: "64", raw: "b25l" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    b: {
+      headers: {
+        "Content-Disposition": {
+          name: "b",
+          subtype: "form-data"
+        }
+      },
+      content: "dHdv" as Binary {base: "64", raw: "dHdv" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

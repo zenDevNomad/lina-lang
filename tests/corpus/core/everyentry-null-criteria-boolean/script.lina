@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { everyEntry } from "lina::core::Objects"
+---
+everyEntry(null, (value, key) -> true)

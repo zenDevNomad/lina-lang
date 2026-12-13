@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.names",
+  "claim": "A top-level `var` declared twice is `LC001`, and so is a `do`-block `var` declared twice, unless every declaration is a lambda without a declared type"
+}

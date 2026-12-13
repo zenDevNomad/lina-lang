@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "check",
+    "lambda",
+    "map",
+    "arity",
+    "error"
+  ],
+  "notes": "A lambda passed to a function is checked, even when it never runs."
+}

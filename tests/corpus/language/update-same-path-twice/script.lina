@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{ a: 1 } update {
+  x at .a -> x + 1,
+  y at .a -> y * 10
+}

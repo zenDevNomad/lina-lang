@@ -1,0 +1,33 @@
+%lina 0.1
+output application/json
+var monthOf = (d: String): String -> (d as Date) as String { format: "yyyy-MM" }
+var summarise = (rows: Array) -> {
+  orders: sizeOf(rows),
+  revenue: sum(rows.amount),
+  avgOrder: avg(rows.amount),
+  units: sum(rows.units)
+}
+var regions = ((payload
+  groupBy $.region)) pluck ((rows, region) -> {
+  region: region as String,
+  months: ((rows
+    groupBy monthOf($.soldOn))) pluck ((mRows, month) -> { month: month as String, (summarise(mRows)) })
+    orderBy $.month,
+  total: sum(rows.amount)
+})
+  orderBy -$.total
+---
+{
+  generatedFor: payload
+    map monthOf($.soldOn)
+    distinctBy $
+    orderBy $,
+  regions: regions,
+  bestMonth: do {
+    var byMonth = ((payload
+      groupBy monthOf($.soldOn))) pluck ((rows, m) -> { month: m as String, revenue: sum(rows.amount) })
+    ---
+    (byMonth maxBy $.revenue).month
+  },
+  overall: summarise(payload)
+}

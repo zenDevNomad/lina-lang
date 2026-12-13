@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.whitespace",
+  "claim": "A byte order mark (U+FEFF) at the very start of a file is ignored; anywhere else it is an error."
+}

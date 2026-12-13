@@ -1,0 +1,660 @@
+{
+  "module": "lina::Runtime",
+  "function": "try",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Array `[]`"
+      }
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try([null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try([[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try([3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try([{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try([\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected () -> T, got `Binary`"
+      }
+    },
+    {
+      "id": "a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(|2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(|2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Number `1.5`"
+      }
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(|PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Boolean `false`"
+      }
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(upper)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`try` cannot take Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`try` cannot take `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`try` cannot take Function `(x, y) -> …`"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Number `2`"
+      }
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected () -> T, got `Key`"
+      }
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(|2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(|10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(-3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Number `-3`"
+      }
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(-2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(-0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Number `0`"
+      }
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got null"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try({ a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Object `{}`"
+      }
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try({ a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(|P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(/a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"é\"`"
+      }
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"123\"`"
+      }
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"İı\"`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"\"`"
+      }
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(\"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(|10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(|-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Boolean `true`"
+      }
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try(0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Number `0`"
+      }
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\n---\nRuntime.try((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`try` cannot take `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`try` cannot take Function `(x) -> …`"
+      }
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Runtime from \"lina::Runtime\"\nns ns0 http://example.com/ns0\n---\nRuntime.try(ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected () -> T, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected a function `() -> T`, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

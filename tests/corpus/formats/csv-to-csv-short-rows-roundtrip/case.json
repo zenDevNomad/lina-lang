@@ -1,0 +1,4 @@
+{
+  "tags": ["csv", "edge"],
+  "notes": "a short row reads with the missing columns as empty fields, so the file writes back with every column."
+}

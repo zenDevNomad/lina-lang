@@ -1,0 +1,5 @@
+{
+  iso: |2024-05-01T07:45:00+02:00|,
+  custom: |2024-05-01T07:45:00+02:00| as DateTime {format: "dd.MM.yyyy HH:mm Z"},
+  bad: null
+}

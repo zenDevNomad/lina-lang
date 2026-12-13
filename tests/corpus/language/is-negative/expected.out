@@ -1,0 +1,8 @@
+{
+  "strNum": false,
+  "numStr": false,
+  "nullObj": false,
+  "arrObj": false,
+  "objArr": false,
+  "nullStr": false
+}

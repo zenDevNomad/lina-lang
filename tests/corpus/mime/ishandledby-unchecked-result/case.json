@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "isHandledBy",
+    "error"
+  ],
+  "notes": "The result field is typed MimeType | Null, so passing it unchecked fails the static call check."
+}

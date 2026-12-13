@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+---
+[
+  logInfo("step", 1),
+  logDebug("step", 2),
+  logWarn("step", { a: 3 }),
+  logError("step", [4]),
+  logInfo(5),
+  logWith("Info", "step", 6),
+  logWith("Debug", "step", 7)
+]

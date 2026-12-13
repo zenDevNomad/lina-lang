@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "import",
+    "error"
+  ],
+  "notes": "after aliasing, the original name is not in scope."
+}

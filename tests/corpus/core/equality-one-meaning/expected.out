@@ -1,0 +1,31 @@
+{
+  "attributes": [
+    false,
+    false,
+    -1,
+    2,
+    2
+  ],
+  "removed": 2,
+  "ranges": [
+    false,
+    false,
+    2,
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "keys": [
+    true,
+    1,
+    1
+  ],
+  "regexes": [
+    false,
+    false,
+    true
+  ],
+  "instants": 1
+}

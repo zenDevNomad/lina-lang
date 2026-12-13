@@ -1,0 +1,4 @@
+{
+  "tags": ["period", "literal", "edge"],
+  "notes": "With years or months present, days stay calendar days next to a time part; without them they count as 24 hours."
+}

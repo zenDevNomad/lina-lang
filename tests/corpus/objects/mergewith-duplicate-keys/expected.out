@@ -1,0 +1,11 @@
+{
+  "dupLeft": {
+    "id": 1,
+    "tag": "z"
+  },
+  "dupRight": {
+    "id": 1,
+    "tag": "y",
+    "tag": "z"
+  }
+}

@@ -1,0 +1,8 @@
+command: eval
+module: string_escapes_eval.lina
+expect:
+  json: string_escapes_eval.expected.json
+tags:
+- strings
+covers:
+- strings

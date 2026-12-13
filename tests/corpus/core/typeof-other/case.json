@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "typeOf"
+  ],
+  "notes": "A function type has no literal form in application/lina, so it is shown by name with `as String`; the other types are written by name."
+}

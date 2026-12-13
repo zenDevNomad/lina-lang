@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "as",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "text of more than 100,000 digits is an overflow, refused before it is parsed."
+}

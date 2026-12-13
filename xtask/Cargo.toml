@@ -1,0 +1,42 @@
+[package]
+name = "xtask"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+base64.workspace = true
+# The formats the CLI has, for the corpus run in process (`xtask concurrency`).
+lina = { package = "ralsr-lina", path = "../crates/lina", features = ["xlsx", "avro", "protobuf"] }
+# The C ABI, for the leak soak (`xtask soak`).
+lina-capi = { path = "../crates/lina-capi" }
+lina-diagnostics = { path = "../crates/lina-diagnostics" }
+lina-formatter = { path = "../crates/lina-formatter" }
+lina-lexer = { path = "../crates/lina-lexer" }
+lina-lower = { path = "../crates/lina-lower" }
+lina-lsp = { path = "../crates/lina-lsp" }
+lina-parser = { path = "../crates/lina-parser" }
+lina-runtime = { path = "../crates/lina-runtime" }
+lina-syntax = { path = "../crates/lina-syntax" }
+roxmltree.workspace = true
+semver = "1"
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+similar = "3"
+tempfile.workspace = true
+toml = { version = "1", default-features = false, features = ["std", "parse", "serde"] }
+zip.workspace = true
+# The editor grammar, for `xtask grammar-parity`.
+tree-sitter = "0.26.7"
+tree-sitter-lina = { path = "../tree-sitter-lina" }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[[bin]]
+name = "xtask"
+path = "src/main.rs"

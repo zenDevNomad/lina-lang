@@ -1,0 +1,1 @@
+LC017 expected `String`, got `(text: String | Null) -> String | Null`

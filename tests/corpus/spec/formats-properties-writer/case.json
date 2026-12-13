@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.properties.writer",
+  "claim": "The output is one `key=value` line per key, in the object's order, the last value winning for repeated keys, each ended by `\\n`, and nothing else … `=`, `:`, `#`, `!`, `\\`, tab, line breaks, form feed and space in keys, and a leading space in values, are escaped with a backslash"
+}

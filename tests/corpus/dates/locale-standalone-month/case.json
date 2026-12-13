@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "format",
+    "locale",
+    "edge"
+  ],
+  "notes": "LLLL is the stand-alone month form, which differs from MMMM in some languages."
+}

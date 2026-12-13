@@ -1,0 +1,4 @@
+{"name": "plant", "cost": 100, "children": [
+  {"name": "line-a", "cost": 40, "children": [{"name": "robot", "cost": 15}]},
+  {"name": "line-b", "cost": 25, "children": []}
+]}

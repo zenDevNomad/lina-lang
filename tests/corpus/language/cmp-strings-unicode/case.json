@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "compare",
+    "string",
+    "unicode"
+  ],
+  "notes": "Strings are ordered by code unit, not by locale collation."
+}

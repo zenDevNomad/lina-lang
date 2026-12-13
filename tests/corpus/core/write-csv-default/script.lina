@@ -1,0 +1,4 @@
+%lina 0.1
+output text/plain
+---
+write([{ sku: "A1", qty: 3 }, { sku: "B2", qty: 5 }], "application/csv")

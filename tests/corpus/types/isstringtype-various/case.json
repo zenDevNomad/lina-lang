@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "isStringType",
+    "literal"
+  ],
+  "notes": "a union of string literals is not itself a String type."
+}

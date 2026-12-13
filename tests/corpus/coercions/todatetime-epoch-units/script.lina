@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  millis: Coercions.toDateTime(1700000000123, "milliseconds"),
+  seconds: Coercions.toDateTime(1700000000, "seconds"),
+  zeroMillis: Coercions.toDateTime(0, "milliseconds")
+}

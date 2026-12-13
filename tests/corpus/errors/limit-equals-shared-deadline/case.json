@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "equality",
+    "timeout"
+  ],
+  "notes": "comparing two values whose parts are shared checks the deadline as it walks them",
+  "flags": [
+    "--timeout=20ms"
+  ]
+}

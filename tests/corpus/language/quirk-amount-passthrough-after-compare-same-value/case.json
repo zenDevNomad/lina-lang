@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "finance",
+    "number",
+    "json",
+    "passthrough",
+    "comparison",
+    "edge"
+  ],
+  "notes": "payload is referenced several times so x keeps its text 75.00, while y and z are written normalised because the same selections were compared or used in arithmetic"
+}

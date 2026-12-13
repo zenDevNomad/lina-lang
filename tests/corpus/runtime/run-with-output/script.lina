@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+Runtime.run("main.lina", { "main.lina": "%lina 0.1\noutput application/csv\n---\npayload map { code: \$.c, n: \$.n * 2 }" }, { payload: { value: "[{\"c\": \"ZRH\", \"n\": 3}, {\"c\": \"GVA\", \"n\": 4}]" as Binary, mimeType: "application/json" } })

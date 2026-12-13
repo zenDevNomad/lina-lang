@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+payload.flightCodes
+  map ((c) -> Coercions.toArray(c)
+    filter ($ matches /\d/))

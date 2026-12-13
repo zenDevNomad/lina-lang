@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  lt: 1 < 2,
+  gte: 2.5 >= 2.5,
+  negs: -1 > -2,
+  close: 10 <= 9.99,
+  intDec: 3 > 2.999999,
+  eq: 4 <= 4.0
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+payload
+  filter $.active
+  map {
+    id: $.id,
+    region: upper($.region),
+    index: $$,
+    score: $.meta.score
+  }

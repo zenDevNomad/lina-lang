@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  noInit: [42] reduce $ + $$,
+  withInit: [42] reduce ((x, a = 1) -> a + x)
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+do {
+  var fee = (amount) -> amount * 0.03
+  var base = 400
+  ---
+  { base: base, fee: fee(base) }
+}

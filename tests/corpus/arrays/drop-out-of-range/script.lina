@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{ beyond: Arrays.drop([1, 2, 3], 10), negative: Arrays.drop([1, 2, 3], -1) }

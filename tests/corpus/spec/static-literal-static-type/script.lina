@@ -1,0 +1,4 @@
+var s = "a"
+var t: "b" = s
+---
+t

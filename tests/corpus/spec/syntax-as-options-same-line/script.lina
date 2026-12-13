@@ -1,0 +1,4 @@
+var x = 1234.5 as String { format: "#,##0.00" }
+var y = 5 as String
+---
+{ x: x, y: y }

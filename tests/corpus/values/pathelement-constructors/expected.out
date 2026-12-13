@@ -1,0 +1,27 @@
+{
+  "f": {
+    "kind": "Object",
+    "namespace": null,
+    "selector": "sku"
+  },
+  "i": {
+    "kind": "Array",
+    "namespace": null,
+    "selector": 2
+  },
+  "a": {
+    "kind": "Attribute",
+    "namespace": null,
+    "selector": "currency"
+  },
+  "fNull": {
+    "kind": "Object",
+    "namespace": null,
+    "selector": "sku"
+  },
+  "aNull": {
+    "kind": "Attribute",
+    "namespace": null,
+    "selector": "currency"
+  }
+}

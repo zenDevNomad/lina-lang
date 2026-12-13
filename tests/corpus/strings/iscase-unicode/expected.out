@@ -1,0 +1,8 @@
+{
+  "lowerAccent": true,
+  "upperAccent": true,
+  "sharpS": true,
+  "greekUpper": true,
+  "cjkLower": false,
+  "cjkUpper": false
+}

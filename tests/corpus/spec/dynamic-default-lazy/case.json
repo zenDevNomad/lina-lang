@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "**`default`** (and `??`) evaluates its right operand only when the left one is `null` or fails in a way `default` catches"
+}

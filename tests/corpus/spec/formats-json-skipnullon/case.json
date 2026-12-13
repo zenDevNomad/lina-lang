@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.properties",
+  "claim": "`skipNullOn` | String | none | `\"arrays\"` drops null array items, `\"objects\"` drops entries with a null value, `\"everywhere\"` both."
+}

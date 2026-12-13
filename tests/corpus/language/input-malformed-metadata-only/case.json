@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "inputs",
+    "lazy",
+    "metadata",
+    "json",
+    "csv"
+  ],
+  "notes": "raw, encoding and mediaType need no parsing; JSON writes the raw Binary as Base64."
+}

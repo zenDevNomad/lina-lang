@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  id: 1,
+  status: "open",
+  total: 10
+} update {
+  .status -> "closed"
+}

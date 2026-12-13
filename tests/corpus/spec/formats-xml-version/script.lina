@@ -1,0 +1,6 @@
+import try from lina::Runtime
+---
+[
+  read("<?xml version=\"1.1\"?><a>1</a>", "xml"),
+  try(() -> read("<?xml version=\"2.0\"?><a/>", "xml")).success
+]

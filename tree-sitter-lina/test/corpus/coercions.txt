@@ -1,0 +1,237 @@
+================================================================================
+as coercions with named types
+================================================================================
+
+type Code = String
+---
+{ code: ("1" as Number) default 0, id: item.id as Code, t: x as util.Code }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_expression
+        (primitive_type))))
+  (object
+    (object_field
+      (identifier)
+      (binary_expression
+        (parenthesized_expression
+          (as_expression
+            (string)
+            (type_expression
+              (primitive_type))))
+        (number)))
+    (object_field
+      (identifier)
+      (as_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (type_expression
+          (identifier))))
+    (object_field
+      (identifier)
+      (as_expression
+        (identifier)
+        (type_expression
+          (qualified_name
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+input with a local schema name
+================================================================================
+
+schema Names from "./names.schema.json" format application/json
+input payload schema Names
+---
+payload
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (schema_declaration
+      (identifier)
+      (string)
+      (format_spec)))
+  (header_item
+    (input_declaration
+      (identifier)
+      (identifier)))
+  (identifier))
+
+================================================================================
+the full type grammar
+================================================================================
+
+type Box<T, N <: Number> = { value: T }
+type Pair = { a: Number } & { b: String } | Null
+type Strict = {| a: Number |}
+type Fields = { _: Number, a*: String, h#b?: Number, c @(id: String): String, (String): Boolean }
+type Fn = (Number, label?: String) -> Boolean
+type Small = -1 | "x"
+type Euro = Number { format: "#.00" }
+type Inner = Box<String>.value
+var id = <T>(x: T): T -> x
+---
+[1 is Array, 2 as Number { format: "0" }]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_parameters
+        (type_parameter
+          (identifier))
+        (type_parameter
+          (identifier)
+          (type_expression
+            (primitive_type))))
+      (type_expression
+        (object_type
+          (object_type_field
+            (identifier)
+            (type_expression
+              (identifier)))))))
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_expression
+        (union_type
+          (type_expression
+            (intersection_type
+              (type_expression
+                (object_type
+                  (object_type_field
+                    (identifier)
+                    (type_expression
+                      (primitive_type)))))
+              (type_expression
+                (object_type
+                  (object_type_field
+                    (identifier)
+                    (type_expression
+                      (primitive_type)))))))
+          (type_expression
+            (primitive_type))))))
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_expression
+        (object_type
+          (object_type_field
+            (identifier)
+            (type_expression
+              (primitive_type)))))))
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_expression
+        (object_type
+          (object_type_field
+            (identifier)
+            (type_expression
+              (primitive_type)))
+          (object_type_field
+            (identifier)
+            (type_expression
+              (primitive_type)))
+          (object_type_field
+            (namespaced_key
+              (identifier)
+              (identifier))
+            (type_expression
+              (primitive_type)))
+          (object_type_field
+            (identifier)
+            (object_type_field
+              (identifier)
+              (type_expression
+                (primitive_type)))
+            (type_expression
+              (primitive_type)))
+          (object_type_field
+            (type_expression
+              (primitive_type))
+            (type_expression
+              (primitive_type)))))))
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_expression
+        (function_type
+          (function_type_parameter
+            (type_expression
+              (primitive_type)))
+          (function_type_parameter
+            (identifier)
+            (type_expression
+              (primitive_type)))
+          (type_expression
+            (primitive_type))))))
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_expression
+        (union_type
+          (type_expression
+            (literal_type
+              (number)))
+          (type_expression
+            (literal_type
+              (string)))))))
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_expression
+        (type_metadata
+          (type_expression
+            (primitive_type))
+          (object
+            (object_field
+              (identifier)
+              (string)))))))
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_expression
+        (type_selector
+          (type_expression
+            (generic_type
+              (identifier)
+              (type_expression
+                (primitive_type))))
+          (identifier)))))
+  (header_item
+    (variable_declaration
+      (identifier)
+      (lambda_expression
+        (type_parameters
+          (type_parameter
+            (identifier)))
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier)))
+        (type_expression
+          (identifier))
+        (identifier))))
+  (array
+    (is_expression
+      (number)
+      (type_expression
+        (primitive_type)))
+    (as_expression
+      (number)
+      (type_expression
+        (primitive_type))
+      (object
+        (object_field
+          (identifier)
+          (string))))))

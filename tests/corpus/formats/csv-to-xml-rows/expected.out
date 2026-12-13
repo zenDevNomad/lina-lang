@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<products>
+  <product sku="K-01">
+    <name>Kettle</name>
+    <price>39.99</price>
+  </product>
+  <product sku="T-07">
+    <name>Toaster</name>
+    <price>24.50</price>
+  </product>
+</products>

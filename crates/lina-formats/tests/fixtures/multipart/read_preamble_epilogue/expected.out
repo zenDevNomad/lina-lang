@@ -1,0 +1,21 @@
+{
+  preamble: "pre1\n  pre2\n",
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        },
+        "X-Custom": "v"
+      },
+      content: "aGVsbG8=" as Binary {base: "64", raw: "aGVsbG8=" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    part1: {
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      content: "no name" as String {raw: "bm8gbmFtZQ==" as Binary {base: "64"}, mediaType: "text/plain", mimeType: "text/plain"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

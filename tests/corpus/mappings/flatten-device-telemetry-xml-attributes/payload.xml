@@ -1,0 +1,9 @@
+<telemetry gateway="gw-ostend-03">
+  <device id="TH-1102" site="cold-store-A">
+    <sample ts="2026-10-18T06:00:00Z" tempC="-18.4" humidity="61"/>
+    <sample ts="2026-10-18T06:15:00Z" tempC="-17.6" humidity="62"/>
+  </device>
+  <device id="TH-1107" site="loading-bay">
+    <sample ts="2026-10-18T06:00:00Z" tempC="4.9" humidity="78" doorOpen="1"/>
+  </device>
+</telemetry>

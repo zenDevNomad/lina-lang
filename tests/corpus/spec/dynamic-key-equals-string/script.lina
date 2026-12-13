@@ -1,0 +1,12 @@
+ns s urn:s
+var k = keysOf({ s#a: 1 })[0]
+---
+[
+  k == "a",
+  keysOf({ s#a: 1 }) contains "a",
+  indexOf(keysOf({ x: 1, s#a: 1 }), "a"),
+  k as String,
+  k ~= "a",
+  "$(k)!",
+  typeOf(k)
+]

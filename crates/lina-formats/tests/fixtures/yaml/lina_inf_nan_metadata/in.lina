@@ -1,0 +1,1 @@
+{a: null as Null {inf: "positive"}, b: null as Null {inf: "negative"}, c: null as Null {NaN: true}, d: [null as Null {inf: "x"}]}

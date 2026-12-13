@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<p:a xmlns:p="urn:p">
+  <b xmlns="urn:d"/>
+  <p:c q="1"/>
+  <d>
+    <e/>
+  </d>
+</p:a>

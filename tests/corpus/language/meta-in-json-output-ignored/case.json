@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "metadata"
+  ],
+  "notes": "metadata does not appear in JSON output."
+}

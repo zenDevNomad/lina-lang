@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{
+  zero: Math.tan(0),
+  quarterPi: Math.tan(Math.PI / 4),
+  halfPi: Math.tan(Math.PI / 2),
+  negative: Math.tan(-0.5)
+}

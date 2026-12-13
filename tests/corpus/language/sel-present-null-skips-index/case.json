@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selectors",
+    "null",
+    "dynamic",
+    "range"
+  ],
+  "notes": "A selector on a selection that found a present null is null without evaluating its index, as on a selection that found nothing."
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{ emoji: Strings.charCodeAt("a😀b", 1), after: Strings.charCodeAt("a😀b", 2) }

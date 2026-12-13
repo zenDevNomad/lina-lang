@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  sentence: Strings.capitalize("standard parcel delivery"),
+  snake: Strings.capitalize("express_overnight_shipping"),
+  camel: Strings.capitalize("returnToSender"),
+  dashed: Strings.capitalize("cold-chain-storage"),
+  upper: Strings.capitalize("FRAGILE ITEMS"),
+  single: Strings.capitalize("x")
+}

@@ -1,0 +1,42 @@
+[package]
+name = "ralsr-lina"
+description = "Lina: run Lina transformation scripts"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+# The package is `ralsr-lina` because `lina` is taken on crates.io; the
+# library keeps the name `lina`.
+[lib]
+name = "lina"
+
+[dependencies]
+lina-formats = { path = "../lina-formats" }
+lina-lower = { path = "../lina-lower" }
+lina-runtime = { path = "../lina-runtime" }
+lina-schema = { path = "../lina-schema" }
+lina-tree = { path = "../lina-tree" }
+lina-value = { path = "../lina-value" }
+
+# Every file a script reaches is opened inside its directory with
+# `cap-std`, which resolves symbolic links without leaving it (see
+# `src/sandbox.rs`). WebAssembly builds have no file system.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+cap-std.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[dev-dependencies]
+jiff.workspace = true
+
+[features]
+default = []
+# Excel workbooks (`application/xlsx`).
+xlsx = ["lina-formats/xlsx"]
+# Avro object container files (`application/avro`).
+avro = ["lina-formats/avro"]
+# Protobuf messages (`application/protobuf`).
+protobuf = ["lina-formats/protobuf"]

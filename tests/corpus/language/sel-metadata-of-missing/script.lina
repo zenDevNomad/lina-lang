@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  missing: { a: 1 }.x.^,
+  empty: [].*id.^,
+  nullValue: null.^,
+  present: { a: 1 as Number { k: 2 } }.a.^
+}

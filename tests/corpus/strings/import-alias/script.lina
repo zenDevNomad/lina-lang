@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { capitalize as cap, repeat as rep } from "lina::core::Strings"
+---
+{ title: cap("first class lounge"), rule: rep("=", 8) }

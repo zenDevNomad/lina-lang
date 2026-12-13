@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "multipart",
+    "error"
+  ],
+  "notes": "A part is decoded strictly in its charset: a byte US-ASCII lacks is an error, not U+FFFD."
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  num: "n=$(1.50)",
+  bool: "b=$(true)",
+  date: "d=$(|2024-01-31|)",
+  expr: "sum=$((2 + 3))"
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+{
+  root: Runtime.locationString(payload),
+  field: Runtime.locationString(payload.ward),
+  loc: Runtime.location(payload.ward).locationString
+}

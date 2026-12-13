@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.remove("", "x"),
+  nullInput: Strings.remove(null, "x"),
+  emoji: Strings.remove("🚗🚕🚗", "🚗"),
+  dotLiteral: Strings.remove("1.250.000", ".")
+}

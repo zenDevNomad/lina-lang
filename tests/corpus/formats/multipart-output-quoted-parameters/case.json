@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "multipart"
+  ],
+  "notes": "Parameter values are quoted strings with a backslash before \" and \\."
+}

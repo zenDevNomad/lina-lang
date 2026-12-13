@@ -1,0 +1,11 @@
+command: analyze
+module: reverse_builtin.lina
+expect:
+  ok: true
+tags:
+- collections
+- strings
+covers:
+- analysis
+- collections
+- strings

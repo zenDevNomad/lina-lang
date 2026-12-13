@@ -1,0 +1,42 @@
+[
+  {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "\"1\"",
+        "actual": "1",
+        "path": "(root)"
+      }
+    ]
+  },
+  {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "a value of type Array",
+        "actual": "a value of type Null",
+        "path": "(root).a"
+      }
+    ]
+  },
+  {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "a value of type Object",
+        "actual": "a value of type Array",
+        "path": "(root)"
+      }
+    ]
+  },
+  {
+    "matches": false,
+    "diffs": [
+      {
+        "expected": "|2024-01-02|",
+        "actual": "|2024-01-01|",
+        "path": "(root)"
+      }
+    ]
+  }
+]

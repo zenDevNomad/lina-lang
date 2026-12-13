@@ -1,0 +1,5 @@
+input payload: { a: { b: String } } format text/x-java-properties
+input form: { a: { b: String } } format application/x-www-form-urlencoded
+input text: Array<String> format text/plain
+---
+1

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selector",
+    "range"
+  ],
+  "notes": "A Number or a Boolean is not text and cannot be sliced."
+}

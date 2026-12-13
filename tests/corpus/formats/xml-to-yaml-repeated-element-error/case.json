@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "yaml",
+    "error"
+  ],
+  "notes": "Repeated elements are repeated keys, which a YAML mapping cannot hold; writing them twice gave YAML that the reader refuses."
+}

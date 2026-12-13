@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.division",
+  "claim": "Division by zero (`1 / 0`, `0.0 / 0.0`) fails with `LR003`, kind `DivisionByZero`. It never produces infinity or NaN."
+}

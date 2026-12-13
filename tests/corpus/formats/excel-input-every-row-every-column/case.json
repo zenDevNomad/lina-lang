@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "excel"
+  ],
+  "notes": "Every row has an entry for every column of the table, up to the last column with a value; a column right of the header is named by its letter."
+}

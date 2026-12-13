@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.files.*file
+  map {
+    name: $,
+    pdf: $ endsWith ".pdf",
+    draft: $ startsWith "DRAFT"
+  }

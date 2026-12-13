@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var countLines = (lines: Array) -> sizeOf(lines)
+---
+countLines({ line: 1 })

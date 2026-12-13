@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "selectors",
+    "descendants",
+    "null",
+    "parentheses",
+    "error"
+  ],
+  "notes": "The descendants selector on a parenthesized null selection fails."
+}

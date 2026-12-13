@@ -1,0 +1,19 @@
+{
+  success: true,
+  result: [
+    |2024-01-01|,
+    true,
+    [
+      1
+    ],
+    {
+      a: "x"
+    },
+    "x",
+    1,
+    |2024-01-01| as Date {format: "yyyy-MM-dd"},
+    1 as Number {format: "#"},
+    "1" as String {format: "#"},
+    "YQ==" as Binary {base: "64"}
+  ]
+}

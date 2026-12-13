@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  utc: Coercions.toDateTime("2024-03-05T10:00:00Z"),
+  offset: Coercions.toDateTime("2024-03-05T10:00:00+05:30"),
+  millis: Coercions.toDateTime("2024-03-05T10:00:00.250-03:00"),
+  nullFormat: Coercions.toDateTime("2024-03-05T10:00:00Z", null)
+}

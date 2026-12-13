@@ -1,0 +1,7 @@
+{
+  "binary": true,
+  "key": true,
+  "regex": true,
+  "uri": true,
+  "stringIsNotUri": false
+}

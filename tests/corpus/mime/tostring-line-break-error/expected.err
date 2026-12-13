@@ -1,0 +1,2 @@
+LR001
+the subtype `csv\r\nX-Injected: yes` of a MIME type is not a token: it holds a space, a control character, a separator such as `/` or `;`, or a character outside ASCII

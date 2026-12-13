@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "--",
+    "objects",
+    "error"
+  ],
+  "notes": "Removing from an object takes names only; a Number among them fails rather than being ignored."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.catching",
+  "claim": "`fail`, or the fatal kinds. `??` behaves like `default`."
+}

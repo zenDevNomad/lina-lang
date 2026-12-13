@@ -1,0 +1,32 @@
+{
+  "table": "crm.contacts",
+  "primaryKey": 5521,
+  "operation": "u",
+  "changedColumns": [
+    "last_name",
+    "tier",
+    "phone"
+  ],
+  "changes": [
+    {
+      "column": "last_name",
+      "old": "Kofler",
+      "new": "Kofler-Lind"
+    },
+    {
+      "column": "tier",
+      "old": "silver",
+      "new": "gold"
+    },
+    {
+      "column": "phone",
+      "old": null,
+      "new": "+43 664 1234567"
+    }
+  ],
+  "unchanged": [
+    "id",
+    "first_name",
+    "email"
+  ]
+}

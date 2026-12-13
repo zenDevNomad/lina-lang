@@ -1,0 +1,12 @@
+command: eval
+module: streaming_json_array_eval.lina
+payload:
+  file: "../../fixtures/streaming_customers.json"
+expect:
+  text: streaming_json_array_eval.expected.ndjson
+tags:
+- formats
+- streaming
+covers:
+- formats
+- streaming

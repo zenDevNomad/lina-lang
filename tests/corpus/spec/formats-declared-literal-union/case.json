@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "A **literal type** is met by text that reads as the literal (`\"2\"` for `1 | 2`, which gives the Number `2`). A **union** first looks for a member the value already belongs to, as `as` does, so a union with `String` keeps the text; otherwise the first member the text reads as wins."
+}

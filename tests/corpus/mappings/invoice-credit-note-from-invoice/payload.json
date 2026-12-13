@@ -1,0 +1,18 @@
+{
+  "reason": "Goods damaged in transit",
+  "returnedLines": ["L2", "L3"],
+  "invoice": {
+    "number": "INV-2026-00941",
+    "date": "2026-08-03",
+    "customer": {
+      "name": "Papeterie Duval SARL",
+      "vatId": "fr40123456789",
+      "address": {"street": "12 rue des Lilas", "city": "Nantes", "phone": "+33 2 40 11 22 33"}
+    },
+    "lines": [
+      {"lineId": "L1", "sku": "PAPER-A4-80G", "quantity": 20, "amount": 79.8},
+      {"lineId": "L2", "sku": "INK-CART-BK", "quantity": 4, "amount": 111.6},
+      {"lineId": "L3", "sku": "STAPLER-HD", "quantity": 1, "amount": 34.9}
+    ]
+  }
+}

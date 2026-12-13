@@ -1,0 +1,9 @@
+{
+  "integer": 10,
+  "binary": "1010",
+  "hexInteger": 255,
+  "hexText": "ff",
+  "radixInteger": 255,
+  "radixText": "ff",
+  "radixBase": 16
+}

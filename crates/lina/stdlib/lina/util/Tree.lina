@@ -1,0 +1,10 @@
+%lina 0.1
+export type PathElement = {
+  kind: "Object" | "Array" | "Attribute",
+  selector: String | Number,
+  namespace: Namespace | Null
+}
+export type Path = Array<PathElement>
+export var OBJECT_TYPE = "Object"
+export var ARRAY_TYPE = "Array"
+export var ATTRIBUTE_TYPE = "Attribute"

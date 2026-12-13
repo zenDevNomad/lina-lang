@@ -1,0 +1,16 @@
+{
+  "allTrue": {
+    "success": [
+      1,
+      2
+    ],
+    "failure": []
+  },
+  "allFalse": {
+    "success": [],
+    "failure": [
+      1,
+      2
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+---
+{
+  shipDate: typeOf(|2024-06-01|),
+  slot: typeOf(|14:30|),
+  slotZoned: typeOf(|14:30:00-05:00|),
+  pickup: typeOf(|2024-06-01T14:30|),
+  delivered: typeOf(|2024-06-01T14:30:00Z|),
+  transit: typeOf(|P2DT4H|),
+  zone: typeOf(|-03:00|)
+}

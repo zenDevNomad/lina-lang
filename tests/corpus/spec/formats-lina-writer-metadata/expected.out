@@ -1,0 +1,6 @@
+[
+  "1 as Number {k: \"v\"}",
+  "1",
+  "\"6869\" as Binary {base: \"16\"}",
+  "(1 to 3) as Range {k: 1}"
+]

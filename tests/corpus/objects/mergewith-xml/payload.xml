@@ -1,0 +1,4 @@
+<root>
+  <a><id type="int">1</id><name>Left</name></a>
+  <b><name lang="de">Rechts</name><extra>x</extra></b>
+</root>

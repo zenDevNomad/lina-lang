@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "checker",
+    "timer"
+  ],
+  "notes": "A branch that does not run is not evaluated; in untyped code the checker only warns about it."
+}

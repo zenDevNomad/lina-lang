@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.inputs",
+  "claim": "The `lina run` and `lina eval` commands derive it from the file extension using the \"Extensions\" column of [5.1.1](#formats.common.registry), ignoring case (`.yml` is YAML, `.lina` is Lina literals, `.jsonl` is NDJSON)."
+}

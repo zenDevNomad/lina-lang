@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "every ISO 8601 period and duration in designator form is accepted, such as `|P1W|` (7 days), `|P1MT2H|` and `|P1Y2M3DT4H5M6S|`."
+}

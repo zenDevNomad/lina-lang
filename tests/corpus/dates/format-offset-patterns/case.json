@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "format",
+    "as-string",
+    "offset"
+  ],
+  "notes": "A single X prints hours and minutes when the minutes are non-zero."
+}

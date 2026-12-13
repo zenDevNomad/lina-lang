@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  add: 0.1 + 0.2,
+  mul: 1.1 * 3,
+  div: 1 / 3,
+  intDiv: 10 / 4,
+  exact: 10 / 5,
+  big: 99999999999999999999 + 1
+}

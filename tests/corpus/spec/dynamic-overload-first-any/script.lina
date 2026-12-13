@@ -1,0 +1,4 @@
+var f = (x) -> "any"
+var f = (x: Number) -> "num"
+---
+f(1)

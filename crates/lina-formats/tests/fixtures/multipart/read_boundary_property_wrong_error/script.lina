@@ -1,0 +1,4 @@
+input payload multipart/form-data boundary="ZZ"
+output application/lina
+---
+payload

@@ -1,0 +1,8 @@
+%lina 0.1
+ns a urn:a
+ns b urn:b
+---
+{
+  a#x: 1,
+  b#y: 2
+}

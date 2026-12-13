@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toRadians",
+    "sin",
+    "cos"
+  ],
+  "notes": "mixing decimal radians with floating trig yields tiny residues rather than exact zeros."
+}

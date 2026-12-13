@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+{ md5: toHex(Crypto.hashWith("ledger" as Binary, "MD5")), md2: toHex(Crypto.hashWith("ledger" as Binary, "MD2")) }

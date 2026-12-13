@@ -1,0 +1,8 @@
+{
+  plain: 12,
+  de: 1234.5 as Number {format: "#,##0.0", locale: "de"},
+  fallback: 7.5 as Number {format: "#,#", locale: "de"},
+  bad: null,
+  empty: null,
+  noFormatters: null
+}

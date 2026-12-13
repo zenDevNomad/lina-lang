@@ -1,0 +1,12 @@
+output application/xml writeDeclaration=false
+---
+{
+  r: {
+    p: {
+      __text: "a ",
+      b: "x",
+      __text: " z"
+    },
+    q: { c: 1 }
+  }
+}

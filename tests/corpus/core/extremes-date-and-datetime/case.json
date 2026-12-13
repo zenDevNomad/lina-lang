@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "max",
+    "min",
+    "maxby",
+    "minby",
+    "dates",
+    "ordering"
+  ],
+  "notes": "max, min, maxBy and minBy order a Date with DateTimes as orderBy and < do."
+}

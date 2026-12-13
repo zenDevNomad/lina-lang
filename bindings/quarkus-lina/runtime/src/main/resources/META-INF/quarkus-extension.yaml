@@ -1,0 +1,12 @@
+---
+name: "Lina"
+description: "Run Lina scripts, compiled and checked at build time"
+metadata:
+  keywords:
+    - "lina"
+    - "transformation"
+    - "mapping"
+  categories:
+    - "data"
+  status: "experimental"
+  unlisted: false

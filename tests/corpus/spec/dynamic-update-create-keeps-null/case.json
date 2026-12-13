@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.update",
+  "claim": "`[n]!` past the end of an array appends. A `null` that is there is kept: `{a: null} update { .a.b! -> 1 }` is `{a: null}`."
+}

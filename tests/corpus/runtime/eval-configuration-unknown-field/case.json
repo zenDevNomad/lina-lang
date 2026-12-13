@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "eval",
+    "error"
+  ],
+  "notes": "A misspelt configuration field fails instead of leaving the script without a time limit."
+}

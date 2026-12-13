@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "coercion",
+    "call",
+    "dates",
+    "binary"
+  ],
+  "notes": "Arguments no overload takes as they are are coerced to the first overload they fit after coercion, but never to text."
+}

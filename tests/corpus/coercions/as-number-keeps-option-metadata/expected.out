@@ -1,0 +1,4 @@
+{
+  tagged: 42 as Number {origin: "erp"},
+  plain: 42
+}

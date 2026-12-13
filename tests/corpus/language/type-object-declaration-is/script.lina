@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+type Parcel = { id: String, weight: Number }
+---
+{
+  full: { id: "P1", weight: 2 } is Parcel,
+  extra: {
+    id: "P1",
+    weight: 2,
+    color: "red"
+  } is Parcel,
+  missing: { id: "P1" } is Parcel,
+  wrongType: { id: "P1", weight: "2" } is Parcel
+}

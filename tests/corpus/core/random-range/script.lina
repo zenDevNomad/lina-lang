@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  outOfRange: sizeOf(to(1, 50)
+    map ((it, index) -> random())
+    filter ((r) -> r < 0 || r >= 1)),
+  t: typeOf(random()) as String
+}

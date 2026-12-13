@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "logistics",
+    "reduce",
+    "rounding",
+    "ceil",
+    "max",
+    "params",
+    "chargeable-weight"
+  ],
+  "params": {
+    "divisor": "5000"
+  }
+}

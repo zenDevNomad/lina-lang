@@ -1,0 +1,1 @@
+error[LR007]: cannot write a LocalDateTime `2024-03-05T10:30:15.123456789` to Excel exactly: a cell holds times to the millisecond; round it in the script (at Sheet1[0].at)

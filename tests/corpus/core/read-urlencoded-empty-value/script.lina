@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("a=&b=2&c", "application/x-www-form-urlencoded")

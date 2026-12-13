@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "find",
+    "implicit-lambda",
+    "error"
+  ],
+  "notes": "find never makes an implicit lambda, so $ is undefined at compile time."
+}

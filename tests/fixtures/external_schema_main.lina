@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import contracts from "./external_schema_contracts.lina"
+input payload schema contracts.CustomerJson
+---
+{
+  id: payload.id,
+  alias: payload.alias default "guest",
+  name: payload.name,
+  tags: payload.tags
+}

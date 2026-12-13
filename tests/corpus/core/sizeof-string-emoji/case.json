@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "sizeOf",
+    "unicode"
+  ],
+  "notes": "sizeOf on strings counts characters, so a non-BMP emoji counts as one."
+}

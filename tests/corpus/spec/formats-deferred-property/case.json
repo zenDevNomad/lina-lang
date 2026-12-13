@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "`deferred` | Boolean | Writer property of JSON, NDJSON, CSV and XML, the writers that can write record by record. It never changes the bytes written … Other writers do not have it."
+}

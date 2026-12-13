@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  nums: [1, 2.5, -3] joinBy "/",
+  bools: [true, false] joinBy "&"
+}

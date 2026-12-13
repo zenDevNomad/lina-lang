@@ -1,0 +1,9 @@
+%lina 0.1
+output application/yaml
+---
+{
+  nothing: null,
+  emptyArr: [],
+  emptyObj: {},
+  zero: 0
+}

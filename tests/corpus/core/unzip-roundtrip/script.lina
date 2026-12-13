@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+unzip(["x", "y"] zip [10, 20])

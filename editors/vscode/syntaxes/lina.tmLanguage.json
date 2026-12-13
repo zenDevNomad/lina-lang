@@ -1,0 +1,315 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lina",
+  "scopeName": "source.lina",
+  "fileTypes": ["lina"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#header" },
+    { "include": "#separator" },
+    { "include": "#declarations" },
+    { "include": "#annotations" },
+    { "include": "#expression" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.lina",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": { "0": { "name": "punctuation.definition.comment.lina" } }
+        },
+        {
+          "name": "comment.line.double-slash.lina",
+          "begin": "//",
+          "end": "$",
+          "beginCaptures": { "0": { "name": "punctuation.definition.comment.lina" } }
+        }
+      ]
+    },
+    "header": {
+      "patterns": [
+        {
+          "match": "^\\s*(%lina)\\s+([0-9]+(?:\\.[0-9]+)*)",
+          "captures": {
+            "1": { "name": "keyword.other.directive.version.lina" },
+            "2": { "name": "constant.numeric.version.lina" }
+          }
+        },
+        {
+          "match": "\\b(output|format)\\s+([a-z]+/[A-Za-z0-9.+\\-*]+|[a-z]+(?=\\s|$))",
+          "captures": {
+            "1": { "name": "keyword.other.directive.lina" },
+            "2": { "name": "support.constant.media-type.lina" }
+          }
+        },
+        {
+          "match": "\\b(input)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+([a-z]+/[A-Za-z0-9.+\\-*]+)",
+          "captures": {
+            "1": { "name": "storage.type.input.lina" },
+            "2": { "name": "variable.other.input.lina" },
+            "3": { "name": "support.constant.media-type.lina" }
+          }
+        },
+        {
+          "match": "\\b(import)\\s+([A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)*)",
+          "captures": {
+            "1": { "name": "keyword.control.import.lina" },
+            "2": { "name": "entity.name.namespace.lina" }
+          }
+        },
+        {
+          "match": "\\bfrom\\b",
+          "name": "keyword.control.import.lina"
+        },
+        {
+          "match": "(?<=\\bfrom )[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)+",
+          "name": "entity.name.namespace.lina"
+        }
+      ]
+    },
+    "separator": {
+      "match": "^\\s*---\\s*$",
+      "name": "keyword.operator.separator.lina"
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(var)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.variable.lina" },
+            "2": { "name": "variable.other.declaration.lina" }
+          }
+        },
+        {
+          "match": "\\b(type|schema)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.type.lina" },
+            "2": { "name": "entity.name.type.lina" }
+          }
+        },
+        {
+          "match": "\\b(input)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.input.lina" },
+            "2": { "name": "variable.other.input.lina" }
+          }
+        },
+        {
+          "match": "\\bexport\\b",
+          "name": "storage.modifier.export.lina"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#temporal" },
+        { "include": "#regex" },
+        { "include": "#numbers" },
+        { "include": "#keywords" },
+        { "include": "#constants" },
+        { "include": "#types" },
+        { "include": "#qualified" },
+        { "include": "#implicit" },
+        { "include": "#selectors" },
+        { "include": "#keys" },
+        { "include": "#calls" },
+        { "include": "#operators" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.lina",
+          "begin": "\"",
+          "end": "\"|$",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.lina" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.lina" } },
+          "patterns": [{ "include": "#escapes" }, { "include": "#interpolation" }]
+        },
+        {
+          "name": "string.quoted.single.lina",
+          "begin": "'",
+          "end": "'|$",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.lina" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.lina" } },
+          "patterns": [{ "include": "#escapes" }, { "include": "#interpolation" }]
+        },
+        {
+          "name": "string.template.lina",
+          "begin": "`",
+          "end": "`",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.lina" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.lina" } },
+          "patterns": [{ "include": "#escapes" }, { "include": "#template" }, { "include": "#interpolation" }]
+        }
+      ]
+    },
+    "escapes": {
+      "match": "\\\\(?:u[0-9A-Fa-f]{4}|.)",
+      "name": "constant.character.escape.lina"
+    },
+    "interpolation": {
+      "patterns": [
+        {
+          "name": "meta.interpolation.lina",
+          "begin": "\\$\\(",
+          "end": "\\)",
+          "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.lina" } },
+          "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.lina" } },
+          "patterns": [{ "include": "#parenthesized" }, { "include": "#expression" }]
+        },
+        {
+          "match": "(\\$)([A-Za-z][A-Za-z0-9_]*)",
+          "name": "meta.interpolation.lina",
+          "captures": {
+            "1": { "name": "punctuation.section.interpolation.lina" },
+            "2": { "name": "variable.other.lina" }
+          }
+        },
+        {
+          "match": "\\$\\$\\$|\\$\\$|\\$(?![({])",
+          "name": "variable.language.implicit.lina"
+        }
+      ]
+    },
+    "temporal": {
+      "comment": "`|2024-01-15|`, `|10:30:00Z|`, `|P1D|`, `|+02:00|`, where an operand starts.",
+      "match": "\\|(?=[0-9PZ+\\-])[0-9A-Za-z:+\\-.]*\\|",
+      "name": "constant.other.date.lina"
+    },
+    "implicit": {
+      "match": "\\$\\$\\$|\\$\\$|\\$",
+      "name": "variable.language.implicit.lina"
+    },
+    "qualified": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(::)",
+      "captures": {
+        "1": { "name": "entity.name.namespace.lina" },
+        "2": { "name": "punctuation.separator.namespace.lina" }
+      }
+    },
+    "template": {
+      "name": "meta.template.expression.lina",
+      "begin": "\\$\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.lina" } },
+      "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.lina" } },
+      "patterns": [{ "include": "#braced" }, { "include": "#expression" }]
+    },
+    "parenthesized": {
+      "begin": "\\(",
+      "end": "\\)",
+      "patterns": [{ "include": "#parenthesized" }, { "include": "#expression" }]
+    },
+    "braced": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [{ "include": "#braced" }, { "include": "#expression" }]
+    },
+    "regex": {
+      "comment": "A regex literal where an operand starts: after an opening bracket, a separator, an operator or a function called infix.",
+      "match": "(?<=[(\\[{,:=]|[(\\[{,:=] |-> |\\belse |\\bmatches |\\breplace |\\bsplitBy |\\bscan |\\bmatch |\\bfind |\\bcontains |\\bstartsWith |\\bendsWith )/(?![/*])(?:\\\\/|[^/\\n])+/",
+      "name": "string.regexp.lina"
+    },
+    "annotations": {
+      "match": "(@)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*(?:\\(|$|@|var\\b|export\\b|annotation\\b))",
+      "captures": {
+        "1": { "name": "punctuation.definition.annotation.lina" },
+        "2": { "name": "storage.type.annotation.lina" }
+      }
+    },
+    "numbers": {
+      "match": "(?<![A-Za-z0-9_$])[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?![A-Za-z_])",
+      "name": "constant.numeric.lina"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "(?<!\\.)\\b(if|else|match|matches|update|with)\\b",
+          "name": "keyword.control.lina"
+        },
+        {
+          "comment": "`at` in an update case, before the path: `s at .status -> …`.",
+          "match": "(?<!\\.)\\bat\\b(?=\\s*[.\\[])",
+          "name": "keyword.control.lina"
+        },
+        {
+          "match": "\\bdo(?=\\s*\\{)",
+          "name": "keyword.control.lina"
+        },
+        {
+          "match": "\\b(default|as|to|is)\\b",
+          "name": "keyword.operator.word.lina"
+        },
+        {
+          "match": "\\b(map|flatMap|filter|some|every|find|takeWhile|dropWhile|distinctBy|mapObject|filterObject|groupBy|orderBy)\\b",
+          "name": "keyword.operator.transform.lina"
+        },
+        {
+          "match": "\\b(var|type|schema|ns|input|output|import|from|format|export)\\b",
+          "name": "storage.type.lina"
+        },
+        {
+          "match": "^\\s*annotation(?=\\s+[A-Za-z_])",
+          "name": "storage.type.lina"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        { "match": "\\b(true|false|null)\\b", "name": "constant.language.lina" },
+        { "match": "\\b_\\b", "name": "variable.language.wildcard.lina" }
+      ]
+    },
+    "types": {
+      "match": "\\b(Any|Nothing|Null|Boolean|Number|String|Key|Date|Time|DateTime|Array|Object|Type|Dictionary)\\b",
+      "name": "support.type.primitive.lina"
+    },
+    "selectors": {
+      "match": "(\\?\\.|\\.\\.?\\*?[@&]?)([A-Za-z_][A-Za-z0-9_]*(?:#[A-Za-z_][A-Za-z0-9_]*)?)",
+      "captures": {
+        "1": { "name": "punctuation.accessor.lina" },
+        "2": { "name": "variable.other.property.lina" }
+      }
+    },
+    "keys": {
+      "match": "([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\??:(?!:))",
+      "name": "support.type.property-name.lina"
+    },
+    "calls": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+      "name": "entity.name.function.call.lina"
+    },
+    "operators": {
+      "patterns": [
+        { "match": "->", "name": "keyword.operator.arrow.lina" },
+        { "match": "\\?\\?", "name": "keyword.operator.nullish.lina" },
+        { "match": "\\+\\+", "name": "keyword.operator.concatenation.lina" },
+        { "match": "--", "name": "keyword.operator.removal.lina" },
+        { "match": "<~", "name": "keyword.operator.metadata.lina" },
+        { "match": "&&|\\|\\||!(?!=)", "name": "keyword.operator.logical.lina" },
+        { "match": "==|!=|~=|<=|>=|<|>", "name": "keyword.operator.comparison.lina" },
+        { "match": "\\.\\.\\.", "name": "keyword.operator.rest.lina" },
+        { "match": "[+\\-*/%]", "name": "keyword.operator.arithmetic.lina" },
+        { "match": "\\|", "name": "keyword.operator.type.union.lina" },
+        { "match": "&", "name": "keyword.operator.type.intersection.lina" },
+        { "match": "=", "name": "keyword.operator.assignment.lina" },
+        { "match": "\\?", "name": "keyword.operator.lina" }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        { "match": ",", "name": "punctuation.separator.comma.lina" },
+        { "match": ":", "name": "punctuation.separator.key-value.lina" },
+        { "match": "[{}]", "name": "punctuation.section.braces.lina" },
+        { "match": "[\\[\\]]", "name": "punctuation.section.brackets.lina" },
+        { "match": "[()]", "name": "punctuation.section.parens.lina" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "int": 1234,
+  "decimal": 1234.5,
+  "negative": -0.5,
+  "plus": 5,
+  "leadingDot": 0.5,
+  "trailingDot": 5,
+  "zeros": 7
+}

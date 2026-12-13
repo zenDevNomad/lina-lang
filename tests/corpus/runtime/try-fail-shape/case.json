@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "try",
+    "fail"
+  ],
+  "notes": "The error object of a caught fail has kind UserException; location and stack are dropped here."
+}

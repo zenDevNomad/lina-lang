@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "format",
+    "edge"
+  ],
+  "notes": "a String value is not re-formatted; the format is only attached as metadata."
+}

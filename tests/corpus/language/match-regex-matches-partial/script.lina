@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+["ref 42 here", "42"]
+  map (match ($) {
+    m matches /\d+/ -> "full:" ++ m[(0)],
+    _ -> "partial-or-none"
+  })

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "array",
+    "spread",
+    "edge"
+  ],
+  "notes": "Parenthesized arrays inside an array literal are kept as nested values, not spread."
+}

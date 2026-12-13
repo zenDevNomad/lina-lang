@@ -1,0 +1,31 @@
+{
+  "middle": [
+    "BRE",
+    "HAN",
+    "KAS"
+  ],
+  "tail": [
+    "HAN",
+    "KAS",
+    "FFM",
+    "MAN"
+  ],
+  "last2": [
+    "FFM",
+    "MAN"
+  ],
+  "reversed": [
+    "KAS",
+    "HAN",
+    "BRE",
+    "HAM"
+  ],
+  "whole": [
+    "HAM",
+    "BRE",
+    "HAN",
+    "KAS",
+    "FFM",
+    "MAN"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "reduce"
+  ],
+  "notes": "without an initial value the first element seeds $$."
+}

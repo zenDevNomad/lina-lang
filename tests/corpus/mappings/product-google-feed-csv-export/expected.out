@@ -1,0 +1,4 @@
+id	title	link	image_link	price	sale_price	availability	brand	gtin	product_type
+LMP-OPAL-01	Opaline table lamp with brass 	https://shop.ombre-et-lumiere.example/p/lmp-opal-01	https://cdn.ombre-et-lumiere.example/img/lmp-opal-01.jpg	129.00 EUR	99.90 EUR	in_stock	Ombre et Lumière	3760123450017	Lighting > Table lamps
+LMP-RATT-02	Rattan pendant	https://shop.ombre-et-lumiere.example/p/lmp-ratt-02	https://cdn.ombre-et-lumiere.example/img/lmp-ratt-02.jpg	74.50 EUR		backorder	Ombre et Lumière		Lighting > Pendants
+MIR-SUN-80	Sunburst mirror 80cm	https://shop.ombre-et-lumiere.example/p/mir-sun-80	https://cdn.ombre-et-lumiere.example/img/mir-sun-80.jpg	210.00 EUR		in_stock	Atelier Soleil		Decor > Mirrors

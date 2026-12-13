@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.reader",
+  "claim": "Under `nullValueOn=\"blank\"`, a whitespace-only run between markup is kept only next to non-blank character data, so indentation between child elements is dropped; under `\"empty\"` it is kept as `__text` entries."
+}

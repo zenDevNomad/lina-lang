@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+payload update {
+  case price at .items[*].price -> price * 2
+}

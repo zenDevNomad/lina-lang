@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "json",
+    "streaming",
+    "contract",
+    "error"
+  ],
+  "flags": [
+    "--stream"
+  ],
+  "notes": "The optional field beside the records is checked, as in a run without --stream: the declared type keeps the run whole."
+}

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  key: [[{ a: 1 }, { a: 2 }], [{ a: 3 }]].a,
+  descendants: [[{ a: 1 }, { a: 2 }], [{ a: 3 }]]..a,
+  flattened: flatten([[{ a: 1 }, { a: 2 }], [{ a: 3 }]]).a
+}

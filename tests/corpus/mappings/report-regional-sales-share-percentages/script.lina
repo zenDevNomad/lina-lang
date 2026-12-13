@@ -1,0 +1,22 @@
+%lina 0.1
+output application/json
+var grand = sum(payload.sales.net)
+---
+{
+  title: "Net sales by region, " ++ payload.period,
+  grandTotal: grand as String { format: "#,##0.00" },
+  regions: ((payload.sales
+    groupBy $.region)) pluck ((rows, r) -> do {
+    var net = sum(rows.net)
+    ---
+    {
+      region: r as String,
+      net: net,
+      netFormatted: net as String { format: "#,##0.00" },
+      share: (net / grand) as String { format: "0.0%" },
+      sharePoints: round(net / grand * 1000) / 10,
+      deals: sizeOf(rows)
+    }
+  })
+    orderBy -$.net
+}

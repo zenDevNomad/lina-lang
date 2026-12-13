@@ -1,0 +1,27 @@
+{
+  "lf": [
+    "first",
+    "second",
+    "third"
+  ],
+  "crlf": [
+    "first",
+    "second"
+  ],
+  "cr": [
+    "first",
+    "second"
+  ],
+  "single": [
+    "only one"
+  ],
+  "trailing": [
+    "a",
+    "b"
+  ],
+  "blankLine": [
+    "a",
+    "",
+    "b"
+  ]
+}

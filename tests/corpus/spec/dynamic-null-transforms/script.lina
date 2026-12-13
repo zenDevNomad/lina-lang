@@ -1,0 +1,25 @@
+var n = payload.missing
+---
+[
+  n
+    map $,
+  n
+    filter ((x) -> true),
+  n
+    flatMap [$],
+  n
+    mapObject { a: $ },
+  n
+    filterObject ((v) -> true),
+  n pluck $,
+  n
+    groupBy $,
+  n
+    orderBy $,
+  n
+    distinctBy $,
+  n reduce $ + $$,
+  n splitBy ",",
+  n joinBy ",",
+  sizeOf(n)
+]

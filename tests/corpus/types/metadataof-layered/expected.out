@@ -1,0 +1,9 @@
+{
+  meta: {
+    precision: 12,
+    format: "#.00",
+    unit: "EUR"
+  },
+  base: Number,
+  baseName: "Number"
+}

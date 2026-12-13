@@ -1,0 +1,11 @@
+var xs: Array<Number> = 3 to 1
+---
+[
+  xs update {
+    [1] -> 8
+  },
+  match (3 to 3) {
+    [h, ...t] -> [h, t],
+    _ -> []
+  }
+]

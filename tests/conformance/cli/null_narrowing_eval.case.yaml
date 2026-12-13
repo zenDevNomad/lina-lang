@@ -1,0 +1,14 @@
+command: eval
+module: null_narrowing_eval.lina
+payload:
+  json:
+    a: 2
+    s: abc
+    nested:
+      b: 4
+expect:
+  json: null_narrowing_eval.expected.json
+tags:
+- narrowing
+covers:
+- analysis

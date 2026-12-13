@@ -1,0 +1,26 @@
+{
+  "regions": {
+    "eu": 2,
+    "us": 1
+  },
+  "activeCount": 2,
+  "nullCount": null,
+  "grouped": {
+    "success": [
+      {
+        "active": true,
+        "region": "eu"
+      },
+      {
+        "active": true,
+        "region": "eu"
+      }
+    ],
+    "failure": [
+      {
+        "active": false,
+        "region": "us"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "products": [
+    {"gtin": "04012345000017", "title": "Rapeseed oil 1l", "brand": "Feldkorn", "color": null, "packSize": "1 l"},
+    {"gtin": "04012345000024", "title": "Oat flakes", "brand": "", "packSize": "500 g"}
+  ]
+}

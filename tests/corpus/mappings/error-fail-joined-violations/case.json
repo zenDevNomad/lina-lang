@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "error",
+    "fail",
+    "validation",
+    "joinBy",
+    "filter"
+  ],
+  "notes": "all violations are collected first and then reported in a single fail message"
+}

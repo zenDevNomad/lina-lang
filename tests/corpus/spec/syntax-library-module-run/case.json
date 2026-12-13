@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "Declarations that the end of the file follows, without `---`, make a library module, which other scripts import; run as a script, it fails with `LR005`"
+}

@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "try",
+    "timeout"
+  ],
+  "notes": "`try` checks the deadline as it walks its result",
+  "flags": [
+    "--timeout=20ms"
+  ]
+}

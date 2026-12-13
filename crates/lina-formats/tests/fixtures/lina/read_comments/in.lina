@@ -1,0 +1,4 @@
+// leading comment
+/* block
+ comment */ {a: /* inside */ 1, // trailing
+ b: 2}

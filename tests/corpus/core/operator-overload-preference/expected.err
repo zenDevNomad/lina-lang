@@ -1,0 +1,2 @@
+LR001
+`-` cannot take LocalTime `|10:20:30|` and Time `|10:20:30+01:00|`

@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "avro"
+  ],
+  "notes": "An object container file with the deflate codec, written from the Avro specification; the reader ignores schemaUrl."
+}

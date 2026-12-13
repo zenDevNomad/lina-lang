@@ -1,0 +1,10 @@
+{
+  "matches": false,
+  "diffs": [
+    {
+      "expected": "\"Zurich\"",
+      "actual": "\"Zürich\"",
+      "path": "(root).city"
+    }
+  ]
+}

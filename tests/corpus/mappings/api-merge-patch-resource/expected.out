@@ -1,0 +1,25 @@
+{
+  "resource": {
+    "id": "venue-88",
+    "name": "Kulturhalle Nord",
+    "version": 7,
+    "updatedBy": "api-patch",
+    "capacity": 480,
+    "accessible": true,
+    "contact": {
+      "email": "office@kulturhalle-nord.example",
+      "phone": "+43 1 555 0190"
+    }
+  },
+  "audit": {
+    "changed": [
+      "capacity",
+      "accessible",
+      "contact"
+    ],
+    "removed": [
+      "contact.fax"
+    ],
+    "previousVersion": 6
+  }
+}

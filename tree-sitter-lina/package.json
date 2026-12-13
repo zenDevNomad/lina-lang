@@ -1,0 +1,59 @@
+{
+  "name": "tree-sitter-lina",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the Lina transformation language",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zenDevNomad/lina-lang.git",
+    "directory": "tree-sitter-lina"
+  },
+  "homepage": "https://github.com/zenDevNomad/lina-lang/tree/main/tree-sitter-lina#readme",
+  "bugs": {
+    "url": "https://github.com/zenDevNomad/lina-lang/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Lina Contributors",
+  "type": "module",
+  "main": "bindings/node",
+  "types": "bindings/node",
+  "keywords": [
+    "incremental",
+    "parsing",
+    "tree-sitter",
+    "lina"
+  ],
+  "files": [
+    "grammar.js",
+    "tree-sitter.json",
+    "binding.gyp",
+    "prebuilds/**",
+    "bindings/node/*",
+    "queries/*",
+    "src/**",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES",
+    "*.wasm"
+  ],
+  "dependencies": {
+    "node-addon-api": "^8.5.0",
+    "node-gyp-build": "^4.8.4"
+  },
+  "devDependencies": {
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.26.7"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.25.0"
+  },
+  "peerDependenciesMeta": {
+    "tree-sitter": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "install": "node-gyp-build",
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test",
+    "test:node": "node --test bindings/node/*_test.js"
+  }
+}

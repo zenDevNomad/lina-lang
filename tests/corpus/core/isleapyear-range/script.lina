@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+to(2020, 2030)
+  filter ((y) -> isLeapYear("$y-01-01" as Date))

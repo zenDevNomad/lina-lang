@@ -1,0 +1,20 @@
+%lina 0.1
+output application/flatfile schemaPath="resources/orders.ffd"
+---
+[
+  {
+    id: 1,
+    customer: "Zoe",
+    total: 3.5,
+    paid: true,
+    placed: |2024-01-31|
+  },
+  {
+    id: -12,
+    customer: "Al",
+    total: 0.02,
+    paid: false,
+    placed: |1999-12-31|
+  },
+  { id: 3 }
+]

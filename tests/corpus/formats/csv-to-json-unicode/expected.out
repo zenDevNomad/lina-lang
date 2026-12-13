@@ -1,0 +1,17 @@
+[
+  {
+    "city": "München",
+    "country": "Deutschland",
+    "greeting": "Grüß Gott"
+  },
+  {
+    "city": "Kraków",
+    "country": "Polska",
+    "greeting": "Dzień dobry"
+  },
+  {
+    "city": "東京",
+    "country": "日本",
+    "greeting": "こんにちは"
+  }
+]

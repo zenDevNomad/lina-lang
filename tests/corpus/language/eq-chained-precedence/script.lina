@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  a: 1 == 1 == true,
+  b: 1 != 2 == true,
+  c: 1 == 2 == false
+}

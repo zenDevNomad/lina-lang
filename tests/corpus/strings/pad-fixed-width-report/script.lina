@@ -1,0 +1,6 @@
+%lina 0.1
+output text/plain
+import { leftPad, rightPad } from "lina::core::Strings"
+---
+((payload
+  map ((r) -> rightPad(r.meter, 10, ".") ++ leftPad(r.kwh as String, 8)))) joinBy "\n"

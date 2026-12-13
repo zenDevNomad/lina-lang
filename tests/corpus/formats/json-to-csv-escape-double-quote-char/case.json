@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "json",
+    "csv",
+    "writer-properties",
+    "escape"
+  ],
+  "notes": "an escape equal to the quote character is RFC 4180 doubling: values with specials are quoted and quotes doubled."
+}

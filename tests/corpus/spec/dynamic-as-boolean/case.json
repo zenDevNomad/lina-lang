@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.table",
+  "claim": "String | Boolean | `\"true\"` or `\"false\"` in any letter case, not trimmed … Number | Boolean | always fails"
+}

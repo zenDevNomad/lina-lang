@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`[1, 2] map 0` fails, and `[1, 2] map (x) -> 0` is `[0, 0]`"
+}

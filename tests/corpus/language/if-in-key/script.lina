@@ -1,0 +1,7 @@
+%lina 0.1
+var express = payload.express
+---
+{ (if (express)
+  "expressFee"
+else
+  "standardFee"): 4.99 }

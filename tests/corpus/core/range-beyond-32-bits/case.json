@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "range",
+    "sizeOf",
+    "selector",
+    "edge"
+  ],
+  "notes": "A range holds more integers than a 32-bit index counts: every host counts and indexes it exactly."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.compound",
+  "claim": "A `Range` is not an `Array` for `is`, but a Range fits wherever the checker expects an `Array<Number>`."
+}

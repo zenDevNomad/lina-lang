@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "result": {
+    "value": {
+      "total": 42,
+      "unit": "EUR"
+    },
+    "logs": []
+  }
+}

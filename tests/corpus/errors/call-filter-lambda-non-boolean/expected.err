@@ -1,0 +1,2 @@
+LR001
+the criteria of `filter` must return a Boolean, got String `"A"`

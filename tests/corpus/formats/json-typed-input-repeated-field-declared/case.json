@@ -1,0 +1,4 @@
+{
+  "tags": ["json", "typed-input"],
+  "notes": "A field declared n*: T may repeat."
+}

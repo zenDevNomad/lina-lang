@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "pagination",
+    "link-header",
+    "text",
+    "joinBy",
+    "params"
+  ],
+  "params": {
+    "page": "2",
+    "perPage": "50",
+    "baseUrl": "https://api.example-telco.test/v1/subscribers"
+  }
+}

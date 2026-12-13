@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>de.ralsr.lina</groupId>
+    <artifactId>quarkus-lina-parent</artifactId>
+    <version>0.1.0-rc1-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>quarkus-lina</artifactId>
+  <name>Quarkus :: Lina :: Runtime</name>
+  <description>Run Lina scripts in Quarkus applications</description>
+  <licenses>
+    <license>
+      <name>Apache-2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+    </license>
+  </licenses>
+  <!-- url, developers and scm are required by Maven Central; see docs/releasing.md. -->
+  <url>https://github.com/zenDevNomad/lina-lang</url>
+  <developers>
+    <developer>
+      <name>Lina contributors</name>
+      <url>https://github.com/zenDevNomad/lina-lang</url>
+    </developer>
+  </developers>
+  <scm>
+    <url>https://github.com/zenDevNomad/lina-lang</url>
+    <connection>scm:git:https://github.com/zenDevNomad/lina-lang.git</connection>
+  </scm>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-arc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>de.ralsr.lina</groupId>
+      <artifactId>lina-java</artifactId>
+    </dependency>
+    <!-- Used only when the application has them: metrics with Micrometer, a readiness check with SmallRye Health. -->
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-micrometer</artifactId>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-smallrye-health</artifactId>
+      <optional>true</optional>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>io.quarkus</groupId>
+        <artifactId>quarkus-extension-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <phase>compile</phase>
+            <goals>
+              <goal>extension-descriptor</goal>
+            </goals>
+            <configuration>
+              <deployment>${project.groupId}:${project.artifactId}-deployment:${project.version}</deployment>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>io.quarkus</groupId>
+              <artifactId>quarkus-extension-processor</artifactId>
+              <version>${quarkus.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

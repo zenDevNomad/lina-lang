@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+var first = "2024-10-27T02:30:00+02:00[Europe/Berlin]" as DateTime
+var second = "2024-10-27T02:30:00+01:00[Europe/Berlin]" as DateTime
+var skipped = "2024-03-31T03:30:00+02:00[Europe/Berlin]" as DateTime
+---
+{
+  firstStart: atBeginningOfHour(first),
+  firstEnd: atEndOfHour(first),
+  secondStart: atBeginningOfHour(second),
+  secondEnd: atEndOfHour(second),
+  secondDayStart: atBeginningOfDay(second),
+  secondDayEnd: atEndOfDay(second),
+  afterGapStart: atBeginningOfHour(skipped),
+  gapDayStart: atBeginningOfDay(skipped),
+  gapDayEnd: atEndOfDay(skipped)
+}

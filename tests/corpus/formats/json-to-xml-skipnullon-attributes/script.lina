@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml skipNullOn="attributes"
+---
+{ customer @(tier: null, id: "C9"): { fax: null } }

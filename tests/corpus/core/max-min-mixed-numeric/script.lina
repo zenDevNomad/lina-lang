@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+---
+{
+  max: max([
+    3,
+    2.75,
+    -1000,
+    3.0
+  ]),
+  min: min([
+    0.5,
+    1,
+    -0.25,
+    2
+  ])
+}

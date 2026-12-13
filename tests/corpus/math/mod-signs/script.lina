@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  pos: 7 % 3,
+  negDividend: -7 % 3,
+  negDivisor: 7 % -3,
+  both: -7 % -3,
+  decimal: 7.5 % 2,
+  smaller: 2 % 5
+}

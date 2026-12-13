@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  short: Coercions.toLocalTime("10:15"),
+  seconds: Coercions.toLocalTime("23:59:59"),
+  nanos: Coercions.toLocalTime("06:00:00.123456789"),
+  custom: Coercions.toLocalTime("10.15", "HH.mm"),
+  ampm: Coercions.toLocalTime("3:05 PM", "h:mm a", "en")
+}

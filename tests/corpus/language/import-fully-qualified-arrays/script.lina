@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.countBy([
+  1,
+  2,
+  3,
+  4,
+  5
+], (n) -> n > 2)

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.roster.*employee
+  map {
+    empId: $.@id,
+    dept: $.@dept,
+    name: $.name
+  }

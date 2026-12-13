@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "yaml",
+    "error",
+    "scalars"
+  ],
+  "notes": "An infinity cannot be a Lina number, so it is an error rather than a silent null."
+}

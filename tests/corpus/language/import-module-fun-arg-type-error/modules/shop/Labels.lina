@@ -1,0 +1,3 @@
+%lina 0.1
+export var label = (code: String): String -> "item-" ++ code
+export var label = (code: String, n: Number): String -> "item-" ++ code ++ "-" ++ n

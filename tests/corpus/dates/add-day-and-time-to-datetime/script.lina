@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ p1dt2h: |2024-02-28T20:00:00Z| + |P1DT2H|, p1m: |2024-01-31T10:00:00+01:00| + |P1M| }

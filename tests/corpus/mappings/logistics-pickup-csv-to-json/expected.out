@@ -1,0 +1,44 @@
+{
+  "cancelled": [
+    "PO-61003"
+  ],
+  "windowsTooShort": [
+    "PO-61002"
+  ],
+  "byDepot": {
+    "GRZ": [
+      {
+        "order": "PO-61001",
+        "window": {
+          "from": "2026-10-21T08:00:00",
+          "to": "2026-10-21T10:00:00"
+        },
+        "pallets": 4,
+        "hazmat": false,
+        "contact": "+43 316 22110"
+      }
+    ],
+    "VIE": [
+      {
+        "order": "PO-61002",
+        "window": {
+          "from": "2026-10-21T13:30:00",
+          "to": "2026-10-21T15:00:00"
+        },
+        "pallets": 1,
+        "hazmat": true,
+        "contact": null
+      },
+      {
+        "order": "PO-61004",
+        "window": {
+          "from": "2026-10-22T10:00:00",
+          "to": "2026-10-22T12:00:00"
+        },
+        "pallets": 0,
+        "hazmat": false,
+        "contact": "+43 1 9087711"
+      }
+    ]
+  }
+}

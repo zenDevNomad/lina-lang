@@ -1,0 +1,10 @@
+type G = Number | String
+type F = (Number, b?: String) -> Boolean
+type Z = () -> Number
+---
+[
+  1 is G,
+  ((a) -> true) is F,
+  ((a, b) -> true) is F,
+  (() -> 1) is Z
+]

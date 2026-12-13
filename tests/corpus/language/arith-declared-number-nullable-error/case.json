@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "operators",
+    "types",
+    "null",
+    "error"
+  ],
+  "notes": "The nullable result of min over declared Numbers cannot be an operand of minus."
+}

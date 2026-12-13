@@ -1,0 +1,6 @@
+{
+  "fn": true,
+  "range": true,
+  "rangeArr": false,
+  "arrRange": false
+}

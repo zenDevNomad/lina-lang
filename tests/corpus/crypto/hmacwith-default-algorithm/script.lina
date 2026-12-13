@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+{ sig: Crypto.HMACWith("s3cr3t" as Binary, "amount=120.50&currency=EUR" as Binary), len: sizeOf(Crypto.HMACWith("k", "m")) }

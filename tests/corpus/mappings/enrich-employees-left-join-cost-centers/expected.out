@@ -1,0 +1,41 @@
+{
+  "roster": [
+    {
+      "employee": "Yusuf Demir",
+      "initials": "YD",
+      "costCenter": "4100",
+      "department": "Customer Service",
+      "manager": "Greta Wahl"
+    },
+    {
+      "employee": "Annika Holm",
+      "initials": "AH",
+      "costCenter": "4200",
+      "department": "Field Engineering",
+      "manager": "Paolo Ricci"
+    },
+    {
+      "employee": "Bruno Carvalho",
+      "initials": "BC",
+      "costCenter": "9999",
+      "department": "UNASSIGNED",
+      "manager": null,
+      "needsReview": true
+    },
+    {
+      "employee": "Elif Aksoy",
+      "initials": "EA",
+      "costCenter": "4100",
+      "department": "Customer Service",
+      "manager": "Greta Wahl"
+    }
+  ],
+  "matchedCount": 3,
+  "headcountByDepartment": {
+    "Customer Service": 2,
+    "Field Engineering": 1
+  },
+  "unusedCostCenters": [
+    "4300"
+  ]
+}

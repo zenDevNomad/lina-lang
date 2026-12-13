@@ -1,0 +1,25 @@
+%lina 0.1
+output application/json
+import { fail } from "lina::Runtime"
+var order = payload.order
+var lineTotal = (l) -> (l.qty ?? 0) * (l.unitPrice ?? 0)
+var mapped = {
+  id: order.orderId,
+  channel: upper(order.channel ?? "unknown"),
+  lines: order.lines
+    map ((l, i) -> {
+      position: i + 1,
+      sku: l.sku,
+      quantity: l.qty,
+      total: lineTotal(l)
+    }),
+  orderTotal: sum(order.lines
+    map lineTotal($))
+}
+---
+if (isEmpty(order.orderId))
+  fail("Validation failed: order.orderId is required (channel=" ++ (order.channel ?? "unknown") ++ ")")
+else if (isEmpty(order.lines))
+  fail("Validation failed: order " ++ order.orderId ++ " has no lines")
+else
+  mapped

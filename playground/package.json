@@ -1,0 +1,22 @@
+{
+  "name": "lina-playground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Lina playground: Monaco, bundled into vendor/ by `cargo run -p xtask -- playground`",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node build-editor.mjs",
+    "test": "node --test highlight.test.mjs"
+  },
+  "devDependencies": {
+    "dompurify": "3.5.1",
+    "esbuild": "0.28.2",
+    "monaco-editor": "0.58.0"
+  },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "$dompurify"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+command: analyze
+module: analyze_partition_count_by.lina
+expect:
+  ok: true
+tags:
+- shaping
+- transforms
+covers:
+- analysis
+- transforms

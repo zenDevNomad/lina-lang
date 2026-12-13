@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  digits: Strings.countCharactersBy("Room 101, Bed 4", (c) -> Strings.isNumeric(c)),
+  upper: Strings.countCharactersBy("ICU North Wing", (c) -> Strings.isUpperCase(c)),
+  none: Strings.countCharactersBy("abc", (c) -> c == "z"),
+  empty: Strings.countCharactersBy("", (c) -> true)
+}

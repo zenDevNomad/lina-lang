@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "distinctBy",
+    "range"
+  ],
+  "notes": "distinctBy checks the collection limit as its result grows",
+  "flags": [
+    "--max-items=1000"
+  ]
+}

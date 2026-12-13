@@ -1,0 +1,9 @@
+%lina 0.1
+output application/yaml
+---
+{
+  d: |2024-06-30|,
+  dt: |2024-06-30T08:00:00Z|,
+  dec: 10.50,
+  big: 1e3
+}

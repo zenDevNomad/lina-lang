@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+var label: String = if (true)
+  "gold"
+else
+  0
+var byTier = match (payload.tier) {
+  1 -> "one",
+  _ -> 99
+}
+---
+{ label: label, byTier: byTier }

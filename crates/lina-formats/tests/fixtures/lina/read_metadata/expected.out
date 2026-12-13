@@ -1,0 +1,12 @@
+{
+  a: "x" as String {m: 1},
+  b: [
+    1
+  ] as Array {c: "d"},
+  c: "y" as String {p: {
+    q: [
+      1,
+      {}
+    ]
+  }}
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

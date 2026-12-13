@@ -1,0 +1,8 @@
+command: eval
+module: lina_annotation_argument_name.lina
+expect:
+  error_contains: '`@Unit` has no argument `nme`'
+tags:
+- transforms
+covers:
+- transforms

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json indent=false
+---
+{
+  id: 1,
+  tags: ["a", "b"],
+  nested: { x: null, y: [] }
+}

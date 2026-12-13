@@ -1,0 +1,8 @@
+output application/xml indent=false, writeDeclaration=false
+var c = false
+var more = { lang: "en" }
+var name = "item"
+---
+{
+  root: { key @(id: 1, (draft: true) if c, (more)): "v", (name) @(id: 2): "w" }
+}

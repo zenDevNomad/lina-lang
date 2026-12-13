@@ -1,0 +1,11 @@
+output application/csv
+---
+[
+  {
+    n: null,
+    x: 1.50,
+    d: |2024-03-05| as Date { format: "dd.MM.yyyy" },
+    b: "hi" as Binary,
+    h: "hi" as Binary <~ { base: "16" }
+  }
+]

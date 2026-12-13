@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+ns h http://hr.example.com/v2
+---
+{ all: payload.h#people.*h#person, unqualified: payload.people.*person }

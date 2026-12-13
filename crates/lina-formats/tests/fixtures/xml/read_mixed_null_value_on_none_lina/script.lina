@@ -1,0 +1,4 @@
+input payload application/xml nullValueOn="none"
+output application/lina
+---
+payload

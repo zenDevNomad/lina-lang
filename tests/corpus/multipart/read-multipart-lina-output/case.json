@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "reader",
+    "multipart"
+  ],
+  "notes": "Parts without a Content-Type header are read as octet-stream binaries."
+}

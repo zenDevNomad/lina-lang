@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "abs",
+    "mod",
+    "pow",
+    "precedence"
+  ],
+  "notes": "infix pow binds looser than + and groups left, so 3 pow 2 + 4 pow 2 is (3 pow 6) pow 2."
+}

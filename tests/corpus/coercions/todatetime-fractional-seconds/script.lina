@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+Coercions.toDateTime(1700000000.75)

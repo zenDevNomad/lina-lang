@@ -1,0 +1,18 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join([
+  {
+    id: "S1",
+    name: "Sensor A",
+    unit: "C"
+  }
+], [
+  {
+    id: "S1",
+    name: "Site 4",
+    unit: "F"
+  }
+], (l) -> l.id, (r) -> r.id)
+  map $.l ++ $.r

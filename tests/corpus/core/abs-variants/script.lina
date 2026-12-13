@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  neg: abs(-12),
+  pos: abs(5),
+  zero: abs(0),
+  dec: abs(-3.75),
+  negZero: abs(-0.0)
+}

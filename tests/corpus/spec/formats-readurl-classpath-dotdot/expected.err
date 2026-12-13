@@ -1,0 +1,2 @@
+LR009
+reading `classpath://../secret.json` is not allowed: the path leaves the classpath

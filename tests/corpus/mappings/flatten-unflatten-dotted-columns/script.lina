@@ -1,0 +1,33 @@
+%lina 0.1
+output application/json
+import { mergeWith } from "lina::core::Objects"
+var nest = (parts: Array<String>, value) -> if (sizeOf(parts) == 1)
+  { (parts[(0)]): value }
+else
+  { (parts[(0)]): nest(parts[1 to -1], value) }
+var deepMerge = (a: Object, b: Object): Object -> ((a
+  mapObject ((v, k) -> if (b[(k)] is Object && v is Object)
+    { (k): deepMerge(v, b[(k)]) }
+  else
+    { (k): v }))) mergeWith ((b
+  filterObject ((v, k) -> !(a[(k)] is Object && v is Object))))
+var cell = (value: String) -> if (value == "")
+  null
+else
+  value
+var unflatten = (row: Object) -> row pluck ((value, key) -> nest(key as String splitBy ".", cell(value))) reduce ((piece, acc = {}) -> deepMerge(acc, piece))
+---
+{
+  resourceType: "AdmissionBatch",
+  entries: payload
+    map ((row) -> unflatten(row) update {
+      b at .visit.bed -> if (b == null)
+        null
+      else
+        b as Number,
+      it at .visit.admitted -> it as LocalDateTime
+    }),
+  columnGroups: keysOf(payload[(0)])
+    map ($ as String splitBy ".")[(0)]
+    distinctBy $
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "parse",
+    "format",
+    "json"
+  ],
+  "notes": "JSON output renders a parsed Date with the format it was parsed with."
+}

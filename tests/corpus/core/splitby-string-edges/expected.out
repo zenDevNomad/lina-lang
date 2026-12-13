@@ -1,0 +1,17 @@
+{
+  "leading": [
+    "",
+    "x",
+    "y"
+  ],
+  "trailing": [
+    "x",
+    "y"
+  ],
+  "doubled": [
+    "x",
+    "",
+    "y"
+  ],
+  "onlySep": []
+}

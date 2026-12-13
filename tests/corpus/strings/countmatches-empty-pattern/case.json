@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "countMatches",
+    "edge"
+  ],
+  "notes": "an empty String pattern counts 3 on a 3-char text whereas the empty-matching regex /x*/ counts 4"
+}

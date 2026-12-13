@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.levels",
+  "claim": "A module without `%lina` MUST be compiled at the current level."
+}

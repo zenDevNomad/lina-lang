@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.yaml.reader",
+  "claim": "`[-+]?(.inf\\|.Inf\\|.INF)`, `.nan`, `.NaN`, `.NAN` | an `LR007` error: Lina numbers have no infinity or NaN, and the value is never replaced by null"
+}

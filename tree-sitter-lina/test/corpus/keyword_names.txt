@@ -1,0 +1,307 @@
+================================================================================
+keywords as selector names
+================================================================================
+
+{
+  a: payload.type,
+  b: payload.as,
+  c: payload?.default,
+  d: payload..from,
+  e: payload.*input,
+  f: payload.&output,
+  g: payload.@type,
+  h: payload.h#map,
+  i: payload..&import,
+  j: payload.#export
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (member_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (member_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (member_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (descendant_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (immediate_key_value_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (attribute_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (member_expression
+        (identifier)
+        (namespace_selector_name
+          (identifier)
+          (identifier))))
+    (object_field
+      (identifier)
+      (descendant_key_value_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (member_expression
+        (identifier)
+        (namespace_selector_name
+          (identifier))))))
+
+================================================================================
+operator words after optional selector names
+================================================================================
+
+{
+  a: payload.*map,
+  b: payload.*with,
+  c: payload.@default,
+  d: payload?.@filter,
+  e: payload.*orderBy
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (attribute_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (attribute_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (identifier)
+        (identifier)))))
+
+================================================================================
+words after optional selector names, by spacing
+================================================================================
+
+{
+  a: x.@as dept String,
+  b: x.*filter,
+  c: x.*
+    filter $ > 1,
+  d: x.* filter $ > 1
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (infix_call_expression
+        (attribute_selector_expression
+          (identifier)
+          (identifier))
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (immediate_selector_expression
+        (identifier)
+        (identifier)))
+    (object_field
+      (identifier)
+      (transform_expression
+        (immediate_selector_expression
+          (identifier))
+        (binary_expression
+          (implicit_parameter)
+          (number))))
+    (object_field
+      (identifier)
+      (transform_expression
+        (immediate_selector_expression
+          (identifier))
+        (binary_expression
+          (implicit_parameter)
+          (number))))))
+
+================================================================================
+matches as a binding name
+================================================================================
+
+match (7) { 1 -> "one", matches if matches > 3 -> matches, matches -> $ + 1 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (match_expression
+    (number)
+    (match_arm
+      (pattern
+        (number))
+      (string))
+    (match_arm
+      (pattern
+        (identifier))
+      (binary_expression
+        (identifier)
+        (number))
+      (identifier))
+    (match_arm
+      (pattern
+        (identifier))
+      (binary_expression
+        (implicit_parameter)
+        (number)))))
+
+================================================================================
+keywords as object keys
+================================================================================
+
+{ if: 1, else: 2, null: 3, var: 4, true: 5, match: 6, with: 7, default: 8 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (number))
+    (object_field
+      (identifier)
+      (number))
+    (object_field
+      (identifier)
+      (number))
+    (object_field
+      (identifier)
+      (number))
+    (object_field
+      (identifier)
+      (number))
+    (object_field
+      (identifier)
+      (number))
+    (object_field
+      (identifier)
+      (number))
+    (object_field
+      (identifier)
+      (number))))
+
+================================================================================
+keywords in update paths
+================================================================================
+
+payload with { type: 1, map.filter: 2, if.else: 3 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (update_expression
+    (identifier)
+    (update_field
+      (path
+        (identifier))
+      (number))
+    (update_field
+      (path
+        (identifier)
+        (identifier))
+      (number))
+    (update_field
+      (path
+        (identifier)
+        (identifier))
+      (number))))
+
+================================================================================
+keywords as object pattern fields
+================================================================================
+
+match (payload) { { type: t, input } -> t, _ -> null }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (match_expression
+    (identifier)
+    (match_arm
+      (pattern
+        (object_pattern
+          (object_pattern_field
+            (identifier)
+            (pattern
+              (identifier)))
+          (object_pattern_field
+            (identifier))))
+      (identifier))
+    (match_arm
+      (pattern)
+      (null))))
+
+================================================================================
+keywords as object type fields
+================================================================================
+
+type Event = { input: String, output?: String, type: Number }
+---
+null
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (type_declaration
+      (identifier)
+      (type_expression
+        (object_type
+          (object_type_field
+            (identifier)
+            (type_expression
+              (primitive_type)))
+          (object_type_field
+            (identifier)
+            (type_expression
+              (primitive_type)))
+          (object_type_field
+            (identifier)
+            (type_expression
+              (primitive_type)))))))
+  (null))

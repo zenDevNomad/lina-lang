@@ -1,0 +1,22 @@
+%lina 0.1
+output application/json
+import { fromBase64 } from "lina::core::Binaries"
+var hdrs = payload.headers reduce ((h, acc = {}) -> acc ++ { (h.key): fromBase64(h.value) as String })
+var body = read(payload.value, "application/json")
+---
+{
+  topic: payload.topic,
+  partition: payload.partition,
+  offset: payload.offset,
+  key: payload.key,
+  eventType: hdrs.ce_type,
+  schemaVersion: hdrs."schema-version" as Number,
+  tenant: hdrs.tenant ?? "default",
+  payload: {
+    meterId: body.meter,
+    readings: body.values
+      map ((v) -> { at: v.ts, kwh: v.kwh as Number }),
+    sumKwh: sum(body.values.kwh
+      map $ as Number)
+  }
+}

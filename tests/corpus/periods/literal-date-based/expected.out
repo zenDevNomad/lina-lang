@@ -1,0 +1,7 @@
+{
+  years: |P2Y|,
+  months: |P18M|,
+  days: |P45D|,
+  all: |P1Y2M3D|,
+  zero: |P0D|
+}

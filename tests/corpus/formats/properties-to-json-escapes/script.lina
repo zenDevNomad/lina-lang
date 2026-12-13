@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  path: payload.path,
+  greet: payload.greet,
+  multi: payload.multi
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.fail",
+  "claim": "ordering comparisons: `null < 1` (\"cannot compare null with Number `1`\"), `null < null` (`LR001`); `==` and `!=` never fail"
+}

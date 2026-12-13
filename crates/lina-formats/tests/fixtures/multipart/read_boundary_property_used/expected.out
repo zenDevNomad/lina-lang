@@ -1,0 +1,14 @@
+{
+  preamble: "--AA\nnot a part\n",
+  parts: {
+    a: {
+      headers: {
+        "Content-Disposition": {
+          name: "a",
+          subtype: "form-data"
+        }
+      },
+      content: "dmE=" as Binary {base: "64", raw: "dmE=" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

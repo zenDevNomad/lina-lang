@@ -1,0 +1,1 @@
+{"$defs": {"Sku": {"$ref": "#/$defs/Article"}, "Article": {"$ref": "#/$defs/Sku"}}, "$ref": "#/$defs/Sku"}

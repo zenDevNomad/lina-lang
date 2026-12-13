@@ -1,0 +1,1 @@
+[keysOf({ "12": 1 })[0] as Number, keysOf({ TRUE: 1 })[0] as Boolean]

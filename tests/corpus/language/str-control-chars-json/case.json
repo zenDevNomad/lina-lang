@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "string",
+    "escape"
+  ],
+  "notes": "how the JSON writer escapes control characters."
+}

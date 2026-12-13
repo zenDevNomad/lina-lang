@@ -1,0 +1,17 @@
+{
+  "defaults": {
+    "retries": 3,
+    "timeout": 30
+  },
+  "base": 5,
+  "a": 5,
+  "c": 5,
+  "svc1": {
+    "retries": 3,
+    "timeout": 30
+  },
+  "svc2": {
+    "retries": 3,
+    "timeout": 30
+  }
+}

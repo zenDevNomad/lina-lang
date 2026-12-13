@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "an argument of another type fails with `LR001` (\"the argument `a` of `f` must be Number, got String `\"3\"`\" for `f(payload)` with `var f = (a: Number) -> a` and the payload `\"3\"`, with the help ``a String is not a Number: write `\"3\" as Number` ``)"
+}

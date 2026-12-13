@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "Exceeding a size, depth or step limit ends the run with `LR010` … Neither can be caught by `try`, `orElse` or `default`",
+  "flags": [
+    "--max-depth=50"
+  ]
+}

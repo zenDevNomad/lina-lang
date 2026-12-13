@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "This holds for builtins, for functions declared with `var f = (…) -> …` … for local functions, for imported ones, and for a parameter or variable of a declared function type."
+}

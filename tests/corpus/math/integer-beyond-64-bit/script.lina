@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  longMaxPlusOne: 9223372036854775807 + 1,
+  longMinMinusOne: -9223372036854775808 - 1,
+  squared: 9223372036854775807 * 9223372036854775807,
+  intMaxPlusOne: 2147483647 + 1
+}

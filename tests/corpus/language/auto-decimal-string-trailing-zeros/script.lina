@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  plus: "1.50" as Number + 0,
+  times: "2.000" as Number * 1,
+  keep: "1.50" as Number
+}

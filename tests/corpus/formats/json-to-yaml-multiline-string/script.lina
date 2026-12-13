@@ -1,0 +1,4 @@
+%lina 0.1
+output application/yaml
+---
+{ address: "Harbour Rd 1\nPier 7\nDublin" }

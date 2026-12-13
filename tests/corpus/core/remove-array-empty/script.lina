@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ fromEmpty: [] -- [1], removeNone: [1, 2] -- [] }

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  big: Arrays.divideBy([1, 2], 10),
+  one: Arrays.divideBy([1, 2, 3], 1),
+  same: Arrays.divideBy([1, 2, 3], 3)
+}

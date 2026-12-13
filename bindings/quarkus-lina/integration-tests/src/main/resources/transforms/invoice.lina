@@ -1,0 +1,12 @@
+%lina 0.1
+import prop from lina::Runtime
+import net from shop::Tax
+input payload application/json
+output application/json
+---
+{
+  invoice: payload.id,
+  lines: payload.lines map { sku: $.sku, net: net($.price * $.quantity) },
+  total: net(sum(payload.lines map ($.price * $.quantity))),
+  currency: prop("shop.currency")
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  cpu: 92,
+  mem: 40,
+  disk: 77
+}
+  filterObject $ > 50

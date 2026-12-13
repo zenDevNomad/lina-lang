@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "batch",
+    "csv",
+    "energy",
+    "groupBy",
+    "orderBy",
+    "pluck",
+    "maxBy",
+    "do-block",
+    "local-date-time"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "namespaceAttrs": null,
+  "htmlId": "1",
+  "htmlByLocal": "A",
+  "pairsByLocal": {
+    "table": "A",
+    "table": "B"
+  },
+  "tablesByLocal": [
+    "A",
+    "B"
+  ],
+  "furnitureText": "B",
+  "htmlAttrs": {
+    "id": "1"
+  },
+  "htmlTable": "A",
+  "furnitureTables": [
+    "B"
+  ]
+}

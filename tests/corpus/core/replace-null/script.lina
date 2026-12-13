@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  s: null replace "a" with ((it, index) -> "b"),
+  r: null replace /a/ with ((it, index) -> "b")
+}

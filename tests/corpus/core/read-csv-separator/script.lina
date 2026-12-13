@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("id;city;zone\n7;Turku;FI-19\n8;Oulu;FI-14", "application/csv", { separator: ";" })

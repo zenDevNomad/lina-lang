@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "customer",
+    "error",
+    "coercion",
+    "as-number",
+    "validation"
+  ],
+  "notes": "a credit limit that arrives as free text cannot be coerced to Number and aborts the sync."
+}

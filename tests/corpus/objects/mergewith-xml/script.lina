@@ -1,0 +1,7 @@
+%lina 0.1
+output application/xml
+import { mergeWith } from "lina::core::Objects"
+---
+{
+  merged: payload.root.a mergeWith payload.root.b
+}

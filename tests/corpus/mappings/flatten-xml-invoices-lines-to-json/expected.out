@@ -1,0 +1,44 @@
+[
+  {
+    "invoiceNo": "RE-2026-00871",
+    "issueDate": "2026-10-02",
+    "supplier": "Druckhaus Seeberg GmbH",
+    "supplierVat": "DE298114506",
+    "position": 1,
+    "article": "Flyer A5, 4/4",
+    "quantity": 5000,
+    "net": 212,
+    "unitNet": 0.0424,
+    "vatRate": 19,
+    "gross": 252.28,
+    "reducedRate": false
+  },
+  {
+    "invoiceNo": "RE-2026-00871",
+    "issueDate": "2026-10-02",
+    "supplier": "Druckhaus Seeberg GmbH",
+    "supplierVat": "DE298114506",
+    "position": 2,
+    "article": "Rush fee",
+    "quantity": 1,
+    "net": 40,
+    "unitNet": 40,
+    "vatRate": 7,
+    "gross": 42.8,
+    "reducedRate": true
+  },
+  {
+    "invoiceNo": "RE-2026-00872",
+    "issueDate": "2026-10-04",
+    "supplier": "Druckhaus Seeberg GmbH",
+    "supplierVat": "DE298114506",
+    "position": 1,
+    "article": "Roll-up banner",
+    "quantity": 2,
+    "net": 178.5,
+    "unitNet": 89.25,
+    "vatRate": 19,
+    "gross": 212.42,
+    "reducedRate": false
+  }
+]

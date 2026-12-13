@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+write({
+  "with space": "a b",
+  "colon:key": "x=y",
+  unicode: "Grüße",
+  path: "C:\\tmp"
+}, "text/x-java-properties") splitBy "\n"

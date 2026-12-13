@@ -1,0 +1,812 @@
+[
+  {
+    "name": "json",
+    "mimeType": "application/json",
+    "acceptedMimeTypes": [
+      "*/json",
+      "*/*+json"
+    ],
+    "extensions": [
+      ".json"
+    ],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "streaming",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "writeAttributes",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "indent",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "encoding",
+        "possibleValues": []
+      },
+      {
+        "name": "skipNullOn",
+        "possibleValues": [
+          "arrays",
+          "objects",
+          "everywhere"
+        ]
+      },
+      {
+        "name": "deferred",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "duplicateKeyAsArray",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "name": "xml",
+    "mimeType": "application/xml",
+    "acceptedMimeTypes": [
+      "*/xml",
+      "*/*+xml"
+    ],
+    "extensions": [
+      ".xml"
+    ],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "supportDtd",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "streaming",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "maxEntityCount",
+        "possibleValues": []
+      },
+      {
+        "name": "maxEntitySize",
+        "possibleValues": []
+      },
+      {
+        "name": "maxAttributeSize",
+        "possibleValues": []
+      },
+      {
+        "name": "nullValueOn",
+        "possibleValues": [
+          "blank",
+          "empty",
+          "none"
+        ]
+      },
+      {
+        "name": "encoding",
+        "possibleValues": []
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "writeDeclaration",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "indent",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "doubleQuoteInDeclaration",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "encoding",
+        "possibleValues": []
+      },
+      {
+        "name": "escapeGT",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "defaultNamespace",
+        "possibleValues": []
+      },
+      {
+        "name": "inlineCloseOn",
+        "possibleValues": [
+          "empty",
+          "none"
+        ]
+      },
+      {
+        "name": "onInvalidChar",
+        "possibleValues": [
+          "error",
+          "ignore",
+          "base64"
+        ]
+      },
+      {
+        "name": "writeNilOnNull",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "escapeCR",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "skipNullOn",
+        "possibleValues": [
+          "elements",
+          "attributes",
+          "everywhere"
+        ]
+      },
+      {
+        "name": "deferred",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "name": "csv",
+    "mimeType": "application/csv",
+    "acceptedMimeTypes": [
+      "*/csv"
+    ],
+    "extensions": [
+      ".csv"
+    ],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "streaming",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "separator",
+        "possibleValues": []
+      },
+      {
+        "name": "quote",
+        "possibleValues": []
+      },
+      {
+        "name": "escape",
+        "possibleValues": []
+      },
+      {
+        "name": "encoding",
+        "possibleValues": []
+      },
+      {
+        "name": "bodyStartLineNumber",
+        "possibleValues": []
+      },
+      {
+        "name": "ignoreEmptyLine",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "header",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "headerLineNumber",
+        "possibleValues": []
+      },
+      {
+        "name": "rejectDuplicateHeaders",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "maxFilledFields",
+        "possibleValues": []
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "separator",
+        "possibleValues": []
+      },
+      {
+        "name": "encoding",
+        "possibleValues": []
+      },
+      {
+        "name": "quote",
+        "possibleValues": []
+      },
+      {
+        "name": "escape",
+        "possibleValues": []
+      },
+      {
+        "name": "lineSeparator",
+        "possibleValues": []
+      },
+      {
+        "name": "header",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "quoteHeader",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "quoteValues",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "neutralizeFormulas",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "deferred",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "name": "yaml",
+    "mimeType": "application/yaml",
+    "acceptedMimeTypes": [
+      "application/yaml",
+      "text/yaml",
+      "application/x-yaml",
+      "text/x-yaml"
+    ],
+    "extensions": [
+      ".yaml",
+      ".yml"
+    ],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "maxEntityCount",
+        "possibleValues": []
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "writeDeclaration",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "encoding",
+        "possibleValues": []
+      },
+      {
+        "name": "skipNullOn",
+        "possibleValues": [
+          "arrays",
+          "objects",
+          "everywhere"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "text",
+    "mimeType": "text/plain",
+    "acceptedMimeTypes": [
+      "text/plain"
+    ],
+    "extensions": [
+      ".txt"
+    ],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "encoding",
+        "possibleValues": []
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "encoding",
+        "possibleValues": []
+      }
+    ]
+  },
+  {
+    "name": "binary",
+    "mimeType": "application/octet-stream",
+    "acceptedMimeTypes": [
+      "application/octet-stream",
+      "application/x-binary"
+    ],
+    "extensions": [
+      ".bin"
+    ],
+    "binary": true,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [],
+    "writerProperties": []
+  },
+  {
+    "name": "urlencoded",
+    "mimeType": "application/x-www-form-urlencoded",
+    "acceptedMimeTypes": [
+      "application/x-www-form-urlencoded"
+    ],
+    "extensions": [
+      ".urlencoded"
+    ],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "encoding",
+        "possibleValues": []
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "encoding",
+        "possibleValues": []
+      }
+    ]
+  },
+  {
+    "name": "multipart",
+    "mimeType": "multipart/form-data",
+    "acceptedMimeTypes": [
+      "multipart/form-data",
+      "multipart/mixed",
+      "multipart/related",
+      "multipart/alternative"
+    ],
+    "extensions": [
+      ".multipart"
+    ],
+    "binary": true,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "boundary",
+        "possibleValues": []
+      },
+      {
+        "name": "defaultContentType",
+        "possibleValues": []
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "boundary",
+        "possibleValues": []
+      }
+    ]
+  },
+  {
+    "name": "properties",
+    "mimeType": "text/x-java-properties",
+    "acceptedMimeTypes": [
+      "*/x-java-properties",
+      "text/properties"
+    ],
+    "extensions": [
+      ".properties"
+    ],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [],
+    "writerProperties": [
+      {
+        "name": "encoding",
+        "possibleValues": []
+      }
+    ]
+  },
+  {
+    "name": "ndjson",
+    "mimeType": "application/x-ndjson",
+    "acceptedMimeTypes": [
+      "application/x-ndjson",
+      "application/ndjson",
+      "application/jsonl",
+      "application/x-jsonlines"
+    ],
+    "extensions": [
+      ".ndjson",
+      ".jsonl"
+    ],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "streaming",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "encoding",
+        "possibleValues": []
+      },
+      {
+        "name": "skipNullOn",
+        "possibleValues": [
+          "arrays",
+          "objects",
+          "everywhere"
+        ]
+      },
+      {
+        "name": "deferred",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "name": "lina",
+    "mimeType": "application/lina",
+    "acceptedMimeTypes": [
+      "*/lina"
+    ],
+    "extensions": [
+      ".lina"
+    ],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [],
+    "writerProperties": [
+      {
+        "name": "indent",
+        "possibleValues": []
+      },
+      {
+        "name": "ignoreSchema",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "maxCollectionSize",
+        "possibleValues": []
+      }
+    ]
+  },
+  {
+    "name": "excel",
+    "mimeType": "application/xlsx",
+    "acceptedMimeTypes": [
+      "application/xlsx",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "extensions": [
+      ".xlsx"
+    ],
+    "binary": true,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "header",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "ignoreEmptyLine",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "tableOffset",
+        "possibleValues": []
+      },
+      {
+        "name": "zipBombCheck",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "header",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "tableOffset",
+        "possibleValues": []
+      }
+    ]
+  },
+  {
+    "name": "flatfile",
+    "mimeType": "application/flatfile",
+    "acceptedMimeTypes": [
+      "application/flatfile"
+    ],
+    "extensions": [],
+    "binary": false,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "schemaPath",
+        "possibleValues": []
+      },
+      {
+        "name": "structureIdent",
+        "possibleValues": []
+      },
+      {
+        "name": "segmentIdent",
+        "possibleValues": []
+      },
+      {
+        "name": "encoding",
+        "possibleValues": []
+      },
+      {
+        "name": "missingValues",
+        "possibleValues": [
+          "none",
+          "spaces",
+          "zeroes",
+          "nulls"
+        ]
+      },
+      {
+        "name": "recordParsing",
+        "possibleValues": [
+          "strict",
+          "lenient",
+          "noTerminator",
+          "singleRecord"
+        ]
+      },
+      {
+        "name": "truncateDependingOn",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "checkRequired",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "keepEmptyStrings",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "streaming",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "schemaPath",
+        "possibleValues": []
+      },
+      {
+        "name": "structureIdent",
+        "possibleValues": []
+      },
+      {
+        "name": "segmentIdent",
+        "possibleValues": []
+      },
+      {
+        "name": "encoding",
+        "possibleValues": []
+      },
+      {
+        "name": "missingValues",
+        "possibleValues": [
+          "none",
+          "spaces",
+          "zeroes",
+          "nulls"
+        ]
+      },
+      {
+        "name": "recordTerminator",
+        "possibleValues": [
+          "lf",
+          "cr",
+          "crlf",
+          "none"
+        ]
+      },
+      {
+        "name": "trimValues",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "truncateDependingOn",
+        "possibleValues": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "checkRequired",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "name": "avro",
+    "mimeType": "application/avro",
+    "acceptedMimeTypes": [
+      "application/avro",
+      "avro/binary",
+      "application/x-avro-binary"
+    ],
+    "extensions": [
+      ".avro"
+    ],
+    "binary": true,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "schemaUrl",
+        "possibleValues": []
+      },
+      {
+        "name": "streaming",
+        "possibleValues": [
+          true,
+          false
+        ]
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "schemaUrl",
+        "possibleValues": []
+      }
+    ]
+  },
+  {
+    "name": "protobuf",
+    "mimeType": "application/protobuf",
+    "acceptedMimeTypes": [
+      "application/protobuf",
+      "application/x-protobuf",
+      "application/vnd.google.protobuf"
+    ],
+    "extensions": [
+      ".protobuf"
+    ],
+    "binary": true,
+    "defaultEncoding": "UTF-8",
+    "readerProperties": [
+      {
+        "name": "descriptorUrl",
+        "possibleValues": []
+      },
+      {
+        "name": "messageType",
+        "possibleValues": []
+      }
+    ],
+    "writerProperties": [
+      {
+        "name": "descriptorUrl",
+        "possibleValues": []
+      },
+      {
+        "name": "messageType",
+        "possibleValues": []
+      }
+    ]
+  }
+]

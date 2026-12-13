@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.metadata",
+  "claim": "Inputs carry `raw` (the input bytes as Binary), `encoding` and `mediaType`, in that order: `payload.^mediaType` is `\"application/json\"`. Fields inside an input carry no `raw`."
+}

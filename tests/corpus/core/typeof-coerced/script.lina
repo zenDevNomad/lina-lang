@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+---
+{
+  n: typeOf("12" as Number),
+  s: typeOf(12 as String),
+  d: typeOf("2026-01-02" as Date),
+  b: typeOf("true" as Boolean)
+}

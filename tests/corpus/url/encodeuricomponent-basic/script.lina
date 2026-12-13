@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import URL from "lina::core::URL"
+---
+{
+  query: URL.encodeURIComponent("from=MAD&to=LIS"),
+  path: URL.encodeURIComponent("2024/Q3 report.pdf"),
+  plus: URL.encodeURIComponent("1+1=2")
+}

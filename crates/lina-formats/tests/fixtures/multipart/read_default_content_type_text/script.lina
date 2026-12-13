@@ -1,0 +1,4 @@
+input payload multipart/form-data defaultContentType="text/plain"
+output application/lina
+---
+payload

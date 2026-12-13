@@ -1,0 +1,10 @@
+{
+  "parsed": 12.34,
+  "absolute": 4.25,
+  "rounded": 3.46,
+  "floored": 3,
+  "ceiled": 4,
+  "minimum": 9.95,
+  "maximum": 10.1,
+  "scale": 4
+}

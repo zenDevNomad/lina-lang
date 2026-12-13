@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.keys",
+  "claim": "An unqualified key has the empty namespace; equality treats no namespace and the empty namespace alike."
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "csv",
+    "encoding"
+  ],
+  "notes": "The CSV reader's encoding property decodes a Latin-1 file."
+}

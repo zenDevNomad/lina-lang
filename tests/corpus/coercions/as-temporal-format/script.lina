@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  parsed: "10/03/2024" as Date { format: "dd/MM/yyyy" },
+  weekday: |2024-03-10| as String { format: "EEEE d MMMM", locale: "es" },
+  compact: |2024-03-10T08:05:09Z| as String { format: "yyyyMMddHHmmss" },
+  roundTrip: ("10/03/2024" as Date { format: "dd/MM/yyyy" }) as String { format: "yyyy-MM-dd" }
+}

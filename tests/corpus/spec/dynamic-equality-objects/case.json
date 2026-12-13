@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.rules",
+  "claim": "Key order matters (`{a: 1, b: 2} == {b: 2, a: 1}` is `false`), duplicates count (`{a: 1, a: 2} == {a: 1}` is `false`), and so do attributes (`{a @(x: 1): 1} == {a: 1}` is `false`) and namespaces."
+}

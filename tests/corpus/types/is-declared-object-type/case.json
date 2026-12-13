@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "is",
+    "object"
+  ],
+  "notes": "object types are open, so extra fields still match; required field types are checked."
+}

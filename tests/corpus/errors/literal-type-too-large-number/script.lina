@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Limit = 1e999999999
+---
+5 is Limit

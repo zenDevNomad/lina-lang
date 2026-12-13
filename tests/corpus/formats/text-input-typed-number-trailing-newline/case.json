@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "text",
+    "typed",
+    "input"
+  ],
+  "notes": "A typed plain text input drops one trailing line break when it does not read as its type with it."
+}

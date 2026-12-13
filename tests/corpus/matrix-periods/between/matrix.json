@@ -1,0 +1,1317 @@
+{
+  "module": "lina::core::Periods",
+  "function": "between",
+  "cases": [
+    {
+      "id": "a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between([], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Array `[]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between([null, 1, \"x\"], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Array `[null, 1, \"x\"]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between([[1], [2, 3]], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Array `[[1], [2, 3]]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between([3, 1, 2], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Array `[3, 1, 2]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between([{ a: 1 }, { a: 2, b: \"x\" }], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between([\"b\", \"a\", \"c\"], |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Array `[\"b\", \"a\", \"c\"]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"abc\" as Binary, |2024-02-29|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Date`, got `Binary`"
+      }
+    },
+    {
+      "id": "a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29T10:20:30Z|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take DateTime `|2024-02-29T10:20:30Z|` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-03-10T02:30:00.5-05:00|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(1.5, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Number `1.5` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|PT1H30M|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Period `|PT1H30M|` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(false, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Boolean `false` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(upper, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Function `(text:String) -> …` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between((x) -> x, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Function `(x:Any) -> …` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between((x, y) -> x, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Function `(x:Any, y:Any) -> …` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(123456789012345678901234567890, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Number `123456789012345678901234567890` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(2, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Number `2` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"k\" as Key, |2024-02-29|)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Date`, got `Key`"
+      }
+    },
+    {
+      "id": "a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29T10:20:30|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|10:20:30|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take LocalTime `|10:20:30|` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(-3, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Number `-3` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(-2.5, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Number `-2.5` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(-0, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Number `0` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(null, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take null and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between({ a: 1, b: \"x\" }, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Object `{a: 1, b: \"x\"}` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between({}, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Object `{}` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between({ a: { b: [1, null] }, c: null }, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Object `{a: {b: [1, null]}, c: null}` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|P1Y2M3D|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Period `|P1Y2M3D|` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(to(1, 3), |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Range `[1, 2, 3]` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(/a(b)?/, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Regex `/a(b)?/` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"abc\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"a😀b\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"a😀b\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"é\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"é\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"2024-02-29\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"2024-02-29\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"-1.5\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"-1.5\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"123\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"123\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"İı\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"İı\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"Straße\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"Straße\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"  a b  \", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"  a b  \"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(\"hello World\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take String `\"hello World\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|10:20:30+01:00|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Time `|10:20:30+01:00|` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|-05:00|, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take TimeZone `|-05:00|` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(0.000001, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Number `0.000001` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(true, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Boolean `true` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(0, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Number `0` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Array `[]`"
+      }
+    },
+    {
+      "id": "a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Date`, got `Binary`"
+      }
+    },
+    {
+      "id": "a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Number `1.5`"
+      }
+    },
+    {
+      "id": "a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Boolean `false`"
+      }
+    },
+    {
+      "id": "a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Number `2`"
+      }
+    },
+    {
+      "id": "a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Date`, got `Key`"
+      }
+    },
+    {
+      "id": "a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Number `-3`"
+      }
+    },
+    {
+      "id": "a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Number `0`"
+      }
+    },
+    {
+      "id": "a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and null"
+      }
+    },
+    {
+      "id": "a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Object `{}`"
+      }
+    },
+    {
+      "id": "a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"\"`"
+      }
+    },
+    {
+      "id": "a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Boolean `true`"
+      }
+    },
+    {
+      "id": "a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Number `0`"
+      }
+    },
+    {
+      "id": "all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "the 1st and 2nd arguments: expected `Date`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take null and null"
+      }
+    },
+    {
+      "id": "valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\n---\nPeriods.between(|2024-02-29|, |2024-02-29|)\n",
+      "out": "|P0D|"
+    },
+    {
+      "id": "a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\nns ns0 http://example.com/ns0\n---\nPeriods.between(ns0, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Periods from \"lina::core::Periods\"\nns ns0 http://example.com/ns0\n---\nPeriods.between(|2024-02-29|, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Date`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`between` cannot take Date `|2024-02-29|` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

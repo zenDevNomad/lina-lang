@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Client</faultcode>
+      <faultstring>
+        Policy request failed validation
+      </faultstring>
+      <faultactor>https://ws.polaris-insure.example/PolicyService</faultactor>
+      <detail>
+        <err:ValidationErrors xmlns:err="urn:polaris-insure:errors:1">
+          <err:Error field="insured.birthDate" rule="AGE_MIN_18">Insured person must be at least 18</err:Error>
+          <err:Error field="vehicle.vin" rule="FORMAT">VIN must have 17 characters</err:Error>
+        </err:ValidationErrors>
+      </detail>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>

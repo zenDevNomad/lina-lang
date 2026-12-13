@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "update",
+    "xml",
+    "edge"
+  ],
+  "notes": "A plain string path segment also matches namespaced element names."
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+{
+  number: Runtime.failIf(5, (n) -> n > 10),
+  text: Runtime.failIf("ward-3", (s) -> isEmpty(s), "missing ward"),
+  arr: Runtime.failIf([1, 2], (a) -> sizeOf(a) == 0)
+}

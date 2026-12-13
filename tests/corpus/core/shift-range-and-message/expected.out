@@ -1,0 +1,9 @@
+[
+  [
+    [],
+    1,
+    2,
+    3
+  ],
+  "`>>` cannot take Array `[]` and Number `1`"
+]

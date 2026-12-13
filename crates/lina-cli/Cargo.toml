@@ -1,0 +1,46 @@
+[package]
+name = "lina-cli"
+build = "../version.rs"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+jiff.workspace = true
+lina = { package = "ralsr-lina", path = "../lina" }
+lina-value = { path = "../lina-value" }
+anyhow.workspace = true
+base64.workspace = true
+clap.workspace = true
+lina-formats = { path = "../lina-formats" }
+lina-formatter = { path = "../lina-formatter" }
+lina-lower = { path = "../lina-lower" }
+lina-packages = { path = "../lina-packages" }
+lina-parser = { path = "../lina-parser" }
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+rustyline = { version = "19.0.0", default-features = false, features = ["with-file-history"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["fs", "process"] }
+
+[dev-dependencies]
+# Builds the dependency jars of tests/packages.rs.
+zip.workspace = true
+
+[features]
+# The heavier formats are on for the command line; turn them off with
+# `--no-default-features` for a smaller binary.
+default = ["xlsx", "avro", "protobuf"]
+xlsx = ["lina/xlsx"]
+avro = ["lina/avro"]
+protobuf = ["lina/protobuf"]
+
+[[bin]]
+name = "lina"
+path = "src/main.rs"
+# Keep doc/lina/ for the public library of the same name.
+doc = false

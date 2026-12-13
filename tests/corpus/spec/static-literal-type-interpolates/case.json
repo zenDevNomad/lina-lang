@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.unions",
+  "claim": "A literal type that is not a constant, such as a string that interpolates (`type Code = \"$(prefix)-1\"`), is `LC009`"
+}

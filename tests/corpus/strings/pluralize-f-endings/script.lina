@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  shelf: Strings.pluralize("shelf"),
+  knife: Strings.pluralize("knife"),
+  wife: Strings.pluralize("wife"),
+  leaf: Strings.pluralize("leaf"),
+  roof: Strings.pluralize("roof"),
+  chief: Strings.pluralize("chief"),
+  half: Strings.pluralize("half"),
+  life: Strings.pluralize("life")
+}

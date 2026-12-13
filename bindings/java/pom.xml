@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>de.ralsr.lina</groupId>
+  <artifactId>lina-java</artifactId>
+  <version>0.1.0-rc1-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>Lina for Java</name>
+  <description>Run Lina scripts from Java through the Foreign Function and Memory API</description>
+  <licenses>
+    <license>
+      <name>Apache-2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+    </license>
+  </licenses>
+  <!-- url, developers and scm are required by Maven Central; see docs/releasing.md. -->
+  <url>https://github.com/zenDevNomad/lina-lang</url>
+  <developers>
+    <developer>
+      <name>Lina contributors</name>
+      <url>https://github.com/zenDevNomad/lina-lang</url>
+    </developer>
+  </developers>
+  <scm>
+    <url>https://github.com/zenDevNomad/lina-lang</url>
+    <connection>scm:git:https://github.com/zenDevNomad/lina-lang.git</connection>
+  </scm>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>25</maven.compiler.release>
+
+    <junit.version>6.1.3</junit.version>
+    <graalvm.sdk.version>25.0.4.1</graalvm.sdk.version>
+
+    <!-- The Rust workspace that holds crates/lina-capi. -->
+    <lina.workspace>${project.basedir}/../..</lina.workspace>
+    <lina.cargo>cargo</lina.cargo>
+    <lina.cargo.profile>release</lina.cargo.profile>
+    <lina.cargo.target-dir>${lina.workspace}/target</lina.cargo.target-dir>
+    <!-- -Dlina.cargo.skip skips the cargo build, for example when CI provides all natives. -->
+    <lina.cargo.skip>false</lina.cargo.skip>
+    <!--
+      Natives built elsewhere (one directory per platform, laid out as
+      de/ralsr/lina/native/<os>-<arch>/<library>). CI collects the libraries of
+      every platform here before packaging; see docs/hosts.md.
+    -->
+    <lina.native.prebuilt>${project.basedir}/native</lina.native.prebuilt>
+    <lina.native.generated>${project.build.directory}/native-resources</lina.native.generated>
+
+    <!-- Set by the platform profiles below. -->
+    <lina.native.platform>unknown</lina.native.platform>
+    <lina.native.library>liblina_capi.so</lina.native.library>
+    <!--
+      The `lina` executable the de.ralsr.lina.serve tests start. The build runs
+      `cargo build -p lina-cli` before the tests; -Dlina.serve.build.skip
+      skips that, and -Dlina.serve.binary=/path tests another executable.
+    -->
+    <lina.cli.executable>lina</lina.cli.executable>
+    <lina.serve.build.skip>${lina.cargo.skip}</lina.serve.build.skip>
+    <lina.serve.binary>${lina.cargo.target-dir}/${lina.cargo.profile}/${lina.cli.executable}</lina.serve.binary>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.graalvm.sdk</groupId>
+      <artifactId>nativeimage</artifactId>
+      <version>${graalvm.sdk.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>${lina.native.generated}</directory>
+      </resource>
+      <resource>
+        <directory>${lina.native.prebuilt}</directory>
+      </resource>
+    </resources>
+
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.6.4</version>
+        <executions>
+          <execution>
+            <id>cargo-build-lina-capi</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <skip>${lina.cargo.skip}</skip>
+              <executable>${lina.cargo}</executable>
+              <workingDirectory>${lina.workspace}</workingDirectory>
+              <arguments>
+                <argument>build</argument>
+                <argument>--package</argument>
+                <argument>lina-capi</argument>
+                <argument>--profile</argument>
+                <argument>${lina.cargo.profile}</argument>
+                <argument>--target-dir</argument>
+                <argument>${lina.cargo.target-dir}</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>cargo-build-lina-cli</id>
+            <phase>generate-test-resources</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <skip>${lina.serve.build.skip}</skip>
+              <executable>${lina.cargo}</executable>
+              <workingDirectory>${lina.workspace}</workingDirectory>
+              <arguments>
+                <argument>build</argument>
+                <argument>--package</argument>
+                <argument>lina-cli</argument>
+                <argument>--profile</argument>
+                <argument>${lina.cargo.profile}</argument>
+                <argument>--target-dir</argument>
+                <argument>${lina.cargo.target-dir}</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>copy-native-library</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <skip>${lina.cargo.skip}</skip>
+              <outputDirectory>${lina.native.generated}/de/ralsr/lina/native/${lina.native.platform}</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${lina.cargo.target-dir}/${lina.cargo.profile}</directory>
+                  <includes>
+                    <include>${lina.native.library}</include>
+                  </includes>
+                  <filtering>false</filtering>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.16.0</version>
+        <configuration>
+          <release>${maven.compiler.release}</release>
+          <compilerArgs>
+            <arg>-Xlint:all</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.6.0</version>
+        <configuration>
+          <argLine>--enable-native-access=ALL-UNNAMED</argLine>
+          <systemPropertyVariables>
+            <lina.serve.binary>${lina.serve.binary}</lina.serve.binary>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.2</version>
+        <executions>
+          <!-- lina-java-wasm runs these tests again on the WebAssembly backend. -->
+          <execution>
+            <id>test-jar</id>
+            <goals>
+              <goal>test-jar</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Automatic-Module-Name>de.ralsr.lina</Automatic-Module-Name>
+              <Enable-Native-Access>ALL-UNNAMED</Enable-Native-Access>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>platform-darwin-aarch64</id>
+      <activation>
+        <os><family>mac</family><arch>aarch64</arch></os>
+      </activation>
+      <properties>
+        <lina.native.platform>darwin-aarch64</lina.native.platform>
+        <lina.native.library>liblina_capi.dylib</lina.native.library>
+      </properties>
+    </profile>
+    <profile>
+      <id>platform-darwin-x86_64</id>
+      <activation>
+        <os><family>mac</family><arch>x86_64</arch></os>
+      </activation>
+      <properties>
+        <lina.native.platform>darwin-x86_64</lina.native.platform>
+        <lina.native.library>liblina_capi.dylib</lina.native.library>
+      </properties>
+    </profile>
+    <profile>
+      <id>platform-linux-x86_64</id>
+      <activation>
+        <os><name>linux</name><arch>amd64</arch></os>
+      </activation>
+      <properties>
+        <lina.native.platform>linux-x86_64</lina.native.platform>
+        <lina.native.library>liblina_capi.so</lina.native.library>
+      </properties>
+    </profile>
+    <profile>
+      <id>platform-linux-aarch64</id>
+      <activation>
+        <os><name>linux</name><arch>aarch64</arch></os>
+      </activation>
+      <properties>
+        <lina.native.platform>linux-aarch64</lina.native.platform>
+        <lina.native.library>liblina_capi.so</lina.native.library>
+      </properties>
+    </profile>
+    <profile>
+      <id>platform-windows-x86_64</id>
+      <activation>
+        <os><family>windows</family><arch>amd64</arch></os>
+      </activation>
+      <properties>
+        <lina.native.platform>windows-x86_64</lina.native.platform>
+        <lina.native.library>lina_capi.dll</lina.native.library>
+        <lina.cli.executable>lina.exe</lina.cli.executable>
+      </properties>
+    </profile>
+  </profiles>
+</project>

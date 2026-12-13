@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+payload.colors
+  map {
+    name: $.name,
+    value: Numbers.fromHex($.hex),
+    back: Numbers.toHex(Numbers.fromHex($.hex))
+  }

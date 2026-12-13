@@ -1,0 +1,12 @@
+{
+  "orderNumber": "BO-559102",
+  "revision": 3,
+  "state": "CONFIRMED",
+  "createdAt": "2026-10-19T23:40:05.120+02:00",
+  "trace": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "customer": {"ref": "CU-77810"},
+  "lines": [
+    {"sku": "TENT-2P", "qty": 1, "unitPrice": 249.0},
+    {"sku": "PEG-AL", "qty": 4, "unitPrice": 2.95}
+  ]
+}

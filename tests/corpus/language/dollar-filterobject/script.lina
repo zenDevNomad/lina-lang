@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  a: 1,
+  b: null,
+  c: 3
+}
+  filterObject $ != null && $$ != "c"

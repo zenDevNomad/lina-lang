@@ -1,0 +1,2 @@
+LC002
+unknown writer property `bufferSize` for JSON; known properties are `writeAttributes`, `indent`, `encoding`, `skipNullOn`, `deferred`, `duplicateKeyAsArray`

@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+type Named = { name: String }
+type Aged = { age: Number }
+type Person = Named & Aged
+---
+[{ name: "Bo", age: 30 } is Person, { name: "Bo" } is Person]

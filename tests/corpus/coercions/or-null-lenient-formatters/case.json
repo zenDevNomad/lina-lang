@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "coercions",
+    "orNull"
+  ],
+  "notes": "An item that is not a formatter object is rejected, not read as a formatter without a format."
+}

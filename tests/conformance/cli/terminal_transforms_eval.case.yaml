@@ -1,0 +1,11 @@
+command: eval
+module: "../eval/terminal_transforms.lina"
+payload:
+  file: "../eval/terminal_transforms.payload.json"
+expect:
+  json: "../eval/terminal_transforms.expected.json"
+tags:
+- predicates
+- transforms
+covers:
+- transforms

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+var scale = (amount: Number, factor = 1) -> amount * factor
+---
+{
+  lambda: (x) -> x,
+  typed: (x: Number, label: String) -> x,
+  named: scale
+}

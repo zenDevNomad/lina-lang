@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "yaml",
+    "json",
+    "coercion"
+  ],
+  "notes": "an unquoted YAML date stays a String."
+}

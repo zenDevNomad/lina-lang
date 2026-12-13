@@ -1,0 +1,2 @@
+LR001
+`map` cannot take Array `[]` and Function `(item, index, extra) -> …`

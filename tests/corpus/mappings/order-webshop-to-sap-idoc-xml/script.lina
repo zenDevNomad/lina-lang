@@ -1,0 +1,45 @@
+%lina 0.1
+output application/xml
+var hdr = payload.order
+var idocDate = (d) -> (d as DateTime >> "+01:00") as String { format: "yyyyMMdd" }
+var idocTime = (d) -> (d as DateTime >> "+01:00") as String { format: "HHmmss" }
+---
+{
+  ORDERS05: {
+    IDOC @(BEGIN: "1"): {
+      EDI_DC40 @(SEGMENT: "1"): {
+        TABNAM: "EDI_DC40",
+        DIRECT: "2",
+        IDOCTYP: "ORDERS05",
+        MESTYP: "ORDERS",
+        SNDPRN: params.senderPartner ?? "UNKNOWN",
+        RCVPRN: "S4HCLNT100"
+      },
+      E1EDK01 @(SEGMENT: "1"): { CURCY: hdr.currency, BELNR: hdr.number },
+      E1EDK03 @(SEGMENT: "1"): {
+        IDDAT: "012",
+        DATUM: idocDate(hdr.placedAt),
+        UZEIT: idocTime(hdr.placedAt)
+      },
+      E1EDKA1 @(SEGMENT: "1"): {
+        PARVW: "AG",
+        PARTN: hdr.customer.erpId ?? "ONETIME",
+        NAME1: hdr.customer.name,
+        STRAS: hdr.shipping.street,
+        ORT01: hdr.shipping.city,
+        PSTLZ: hdr.shipping.zip,
+        LAND1: upper(hdr.shipping.country)
+      },
+      (hdr.lines
+        map ((l, i) -> {
+          E1EDP01 @(SEGMENT: "1"): {
+            POSEX: ((i + 1) * 10) as String { format: "000000" },
+            MENGE: l.qty as String { format: "0.000" },
+            MENEE: l.uom ?? "PCE",
+            VPREI: l.unitPrice as String { format: "0.00" },
+            E1EDP19 @(SEGMENT: "1"): { QUALF: "002", IDTNR: l.sku }
+          }
+        }))
+    }
+  }
+}

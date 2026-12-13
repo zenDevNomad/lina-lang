@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.selectors",
+  "claim": "`..@id`, `..^k`, `..&k` and `..#` apply the selector after `..` to all descendants; `..name` takes the first field with the name of each object, `..*name` all of them."
+}

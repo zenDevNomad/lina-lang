@@ -1,0 +1,2 @@
+import * from acme::Cyc2
+export var a = 1

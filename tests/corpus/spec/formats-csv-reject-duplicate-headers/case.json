@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.properties",
+  "claim": "A header that names a column twice is an `LR007` error (\"the header `id` appears in both column 1 and column 3, and `rejectDuplicateHeaders` is true\", data path `payload[0].id`) instead of objects with the key twice."
+}

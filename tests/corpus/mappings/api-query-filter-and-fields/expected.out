@@ -1,0 +1,32 @@
+{
+  "count": 3,
+  "appliedFilters": {
+    "status": "ACTIVE",
+    "country": "at"
+  },
+  "sort": {
+    "field": "createdAt",
+    "direction": "desc"
+  },
+  "warnings": [
+    "unknown field: rating"
+  ],
+  "results": [
+    {
+      "id": "cus_03",
+      "name": "Hofer Mühle",
+      "createdAt": "2026-01-05"
+    },
+    {
+      "id": "cus_05",
+      "name": "Strauss Café",
+      "createdAt": "2025-09-02"
+    },
+    {
+      "id": "cus_01",
+      "name": "Lindner Bau",
+      "createdAt": "2025-02-11"
+    }
+  ],
+  "self": "/api/customers?status=ACTIVE&country=at&fields=id, name,createdAt,rating&sort=-createdAt"
+}

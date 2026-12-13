@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+var attrName = "currency"
+---
+{ price @((attrName): "EUR", (upper("vat")): 19): 99.95 }

@@ -1,0 +1,30 @@
+%lina 0.1
+output application/csv separator=","
+var shipmentsFor = (order, lineNo) -> order.shipments ?? []
+  filter ((s) -> s.lines ?? [] contains lineNo)
+---
+payload
+  flatMap ((order) -> order.lines
+    map ((line) -> do {
+      var ships = shipmentsFor(order, line.lineNo)
+      ---
+      {
+        order_id: order.orderId,
+        order_date: order.date,
+        customer_id: order.customer.id,
+        customer_country: order.customer.address.country ?? "",
+        line_no: line.lineNo,
+        sku: line.sku,
+        qty: line.quantity,
+        unit_price: line.unitPrice,
+        carriers: ((ships
+          map $.carrier
+          distinctBy $)) joinBy "/",
+        tracking: ((ships
+          map $.tracking)) joinBy " ",
+        shipped: if (isEmpty(ships))
+          "N"
+        else
+          "Y"
+      }
+    }))

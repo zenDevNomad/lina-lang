@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.string",
+  "claim": "An unescaped `$` that is not part of `$(…)`, `${…}` or `$name` is the implicit parameter; outside an implicit lambda it is a compile error (`LC003`, whose help names `\\$`)."
+}

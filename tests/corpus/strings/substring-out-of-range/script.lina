@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  untilBeyond: Strings.substring("gate", 1, 99),
+  fromBeyond: Strings.substring("gate", 10, 20),
+  reversed: Strings.substring("gate", 3, 1),
+  negativeFrom: Strings.substring("gate", -2, 2),
+  negativeUntil: Strings.substring("gate", 0, -1)
+}

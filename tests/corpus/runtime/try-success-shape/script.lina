@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+{
+  number: Runtime.try(() -> 40 + 2),
+  obj: Runtime.try(() -> { tariff: "T2" }),
+  nullResult: Runtime.try(() -> null)
+}

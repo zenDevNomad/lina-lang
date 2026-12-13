@@ -1,0 +1,14 @@
+%lina 0.1
+output application/lina
+import Numbers from "lina::core::Numbers"
+---
+{
+  h: Numbers.toHex(4096),
+  hType: typeOf(Numbers.toHex(4096)),
+  n: Numbers.fromHex("1000"),
+  nType: typeOf(Numbers.fromHex("1000")),
+  b: Numbers.toBinary(6),
+  nb: Numbers.fromBinary("110"),
+  radix: Numbers.toRadixNumber(100, 20),
+  back: Numbers.fromRadixNumber("50", 20)
+}

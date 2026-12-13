@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.equality.similar",
+  "claim": "A key with another namespace or other attributes differs too: `{a @(x: 1): 1} ~= {a: \"1\"}` and `{a @(x: 1): 1} ~= {a @(x: \"1\"): 1}` are `false`."
+}

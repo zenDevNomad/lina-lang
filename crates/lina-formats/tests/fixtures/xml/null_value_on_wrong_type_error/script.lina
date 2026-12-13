@@ -1,0 +1,4 @@
+input payload application/xml nullValueOn=true
+output application/json indent=false
+---
+payload

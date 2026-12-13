@@ -1,0 +1,10 @@
+%lina 0.1
+output application/xml
+---
+{
+  greeting: {
+    de: "Grüße",
+    ja: "こんにちは",
+    emoji: "🚚"
+  }
+}

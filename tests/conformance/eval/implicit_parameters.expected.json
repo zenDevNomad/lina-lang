@@ -1,0 +1,76 @@
+{
+  "names": [
+    "pen",
+    "cup",
+    "ink"
+  ],
+  "indexed": [
+    "0: pen",
+    "1: cup",
+    "2: ink"
+  ],
+  "rows": [
+    {
+      "n": "PEN",
+      "i": 0
+    },
+    {
+      "n": "CUP",
+      "i": 1
+    },
+    {
+      "n": "INK",
+      "i": 2
+    }
+  ],
+  "cheap": [
+    {
+      "name": "pen",
+      "price": 2,
+      "type": "office"
+    },
+    {
+      "name": "ink",
+      "price": 1,
+      "type": "office"
+    }
+  ],
+  "sorted": [
+    "ink",
+    "pen",
+    "cup"
+  ],
+  "byType": {
+    "office": 2,
+    "kitchen": 1
+  },
+  "total": 8,
+  "inStock": {
+    "pen": 3,
+    "ink": 7
+  },
+  "keys": [
+    "pen",
+    "cup",
+    "ink"
+  ],
+  "first": [
+    "cup"
+  ],
+  "matched": "42",
+  "rest": 8,
+  "doubled": [
+    4,
+    10,
+    2
+  ],
+  "constant": [
+    0,
+    0
+  ],
+  "named": [
+    "pen0",
+    "cup1",
+    "ink2"
+  ]
+}

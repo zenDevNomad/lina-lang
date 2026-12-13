@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "lines", "collapse", "unwrap", "edge"
+  ],
+  "notes": "empty text has no lines and no runs"
+}

@@ -1,0 +1,10 @@
+command: eval
+module: gap_csv_column_order.lina
+payload:
+  file: gap_csv_column_order.payload.csv
+expect:
+  text: gap_csv_column_order.expected.txt
+tags:
+- csv
+covers:
+- formats

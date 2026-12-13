@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  multiAttr: payload.meter.*@reading,
+  viaMultiElement: payload.*meter.@reading,
+  all: payload.meter.@
+}

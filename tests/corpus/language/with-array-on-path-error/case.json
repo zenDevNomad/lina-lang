@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "with",
+    "array",
+    "error"
+  ],
+  "notes": "An Array on the path fails too, also an empty one, which used to be left unchanged."
+}

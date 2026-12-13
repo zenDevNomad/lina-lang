@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.text.writer",
+  "claim": "Scalars are written as their `as String` text (temporal values in their `format` metadata; a zone with offset zero as `Z`), regexes as their source, null as nothing (zero bytes). A binary is written as its bytes, which MUST be valid UTF-8 text ([5.1.6](#formats.common.encodings)), or as base64 or upper-case hex when its metadata has `base: \"64\"` or `base: \"16\"`."
+}

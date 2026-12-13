@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.operators",
+  "claim": "operand types that never compare are `LC017` (\"`>` cannot compare `String` with `9`: they have different types\", for `s > 9` with `s: String`: the literal keeps its literal type)"
+}

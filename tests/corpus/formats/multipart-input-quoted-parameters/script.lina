@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+input payload multipart/form-data
+---
+payload.parts
+  mapObject ((part, name) -> { (name): part.headers."Content-Disposition" })

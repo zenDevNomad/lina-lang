@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.catching",
+  "claim": "An ordering comparison with a null operand is not replaced by `default`: `(payload.missing < 1) default \"x\"` fails"
+}

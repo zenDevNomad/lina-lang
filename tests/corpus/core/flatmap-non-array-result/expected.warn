@@ -1,0 +1,1 @@
+LC017 the function passed to `flatMap` must return `Array`, but returns `1 | 2`

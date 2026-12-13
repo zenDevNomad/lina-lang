@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+var action = (e) -> match (e.op) {
+  "c" -> { action: "CREATE", record: e.after },
+  "u" -> { action: "UPDATE", record: e.after },
+  "d" -> { action: "DELETE", record: { id: e.before.id } },
+  "r" -> { action: "SNAPSHOT", record: e.after },
+  _ -> { action: "IGNORE", record: null }
+}
+var ordered = payload
+  orderBy $.ts_ms
+var commands = ordered
+  map ((e) -> action(e) ++ { sequence: e.ts_ms, sku: (e.after ?? e.before).sku })
+var qtyDelta = (e) -> (e.after.qty ?? 0) - (e.before.qty ?? 0)
+---
+{
+  commands: commands
+    filter $.action != "IGNORE",
+  ignored: ((commands
+    filter $.action == "IGNORE")).sequence,
+  countsByAction: commands
+    groupBy $.action
+    mapObject ((v, k) -> { (k): sizeOf(v) }),
+  stockDeltaBySku: ordered
+    filter $.op != "t"
+    groupBy ($.after ?? $.before).sku
+    mapObject ((evts, sku) -> {
+      (sku): sum(evts
+        map qtyDelta($))
+    })
+}

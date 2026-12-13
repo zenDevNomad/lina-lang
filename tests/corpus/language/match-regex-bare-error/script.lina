@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+"INV-1" match {
+  case /INV-\d/ -> "hit"
+  else -> "miss"
+}

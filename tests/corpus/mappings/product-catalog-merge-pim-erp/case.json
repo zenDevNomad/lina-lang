@@ -1,0 +1,14 @@
+{
+  "notes": "orphansInErp is null rather than [] because a field selector applied to an empty array yields null.",
+  "tags": [
+    "product",
+    "merge",
+    "empty-array-selector",
+    "mergeWith",
+    "Objects",
+    "groupBy",
+    "default",
+    "distinctBy",
+    "++"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "maxBy",
+    "error",
+    "function"
+  ],
+  "notes": "A criteria that needs a third argument fails, also for an empty array whose criteria is never called."
+}

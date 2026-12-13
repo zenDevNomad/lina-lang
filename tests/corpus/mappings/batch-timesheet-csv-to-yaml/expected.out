@@ -1,0 +1,18 @@
+%YAML 1.2
+---
+week: 2026-W41
+consultants:
+  Amara Okafor:
+    projects:
+      - PRJ-ATLAS
+      - INTERNAL
+    days: 3
+    hours: 20
+    billable: 16.5
+  Lukas Brenner:
+    projects:
+      - PRJ-HELIX
+      - PRJ-ATLAS
+    days: 2
+    hours: 16
+    billable: 16

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ack:StatusAcknowledgement xmlns:ack="http://logistics.example.org/schemas/order-ack/2" batchId="B-7781" count="2">
+  <ack:Order ref="DLX-100" changed="2026-07-08T03:12:00Z" severity="INFO">
+    <ack:From>PACKED</ack:From>
+    <ack:To>DISPATCHED</ack:To>
+    <ack:Extra>
+      <DOCK>D4</DOCK>
+      <TRAILER>TR-77</TRAILER>
+    </ack:Extra>
+  </ack:Order>
+  <ack:Order ref="DLX-102" changed="2026-07-08T04:00:00Z" severity="WARN">
+    <ack:From>PICKING</ack:From>
+    <ack:To>ON_HOLD</ack:To>
+    <ack:Reason>Address check</ack:Reason>
+    <ack:Extra/>
+  </ack:Order>
+  <ack:Skipped>
+    <ack:Ref>DLX-101</ack:Ref>
+  </ack:Skipped>
+</ack:StatusAcknowledgement>

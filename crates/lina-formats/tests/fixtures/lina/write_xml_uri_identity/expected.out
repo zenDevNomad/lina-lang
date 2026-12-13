@@ -1,0 +1,12 @@
+{
+  r: {
+    x: do {
+      ns p urn:4
+      ---
+      {
+        p#b: null,
+        p#c: null
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  arrays: [1, 2] ++ [3],
+  withEmpty: [] ++ [1],
+  nested: [[1]] ++ [[2]],
+  mixed: ["a"] ++ [1, true]
+}

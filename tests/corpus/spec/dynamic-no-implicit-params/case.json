@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "declared parameter types, builtin parameters | … | `abs(\"-3\")`, `sqrt(\"16\")`, `(x: Number) -> x` called with `\"21\"`, `isLeapYear(1)`, `toBase64(2)`, `daysBetween(\"2024-01-01\", \"2024-02-01\")`, `dateTime({…, timeZone: \"Europe/Berlin\"})`, `onNull(null, 0)`"
+}

@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import * from "./lib/rates.lina"
+// Both modules define `label`: the first import wins.
+import * from "./lib/labels.lina"
+import * from "./lib/other_labels.lina"
+import R from "./lib/rates.lina"
+---
+payload map (item) -> {
+  scaled: scale(item.amount),
+  rate: R.rate,
+  label: label(item.name)
+}

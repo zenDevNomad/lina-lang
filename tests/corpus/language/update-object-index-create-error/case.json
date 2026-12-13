@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "update",
+    "object",
+    "index",
+    "error"
+  ],
+  "notes": "A new member needs a key, so `[n]!` out of an Object's range fails rather than invent one."
+}

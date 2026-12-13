@@ -1,0 +1,4 @@
+var a = upper(1)
+var b = lower(2)
+---
+$ + 1

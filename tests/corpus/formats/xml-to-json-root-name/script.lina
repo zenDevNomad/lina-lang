@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ rootKeys: keysOf(payload), childKeys: keysOf(payload.feed) }

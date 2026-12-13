@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+var t = |06:05:04.003|
+---
+{
+  hour: t.hour,
+  minutes: t.minutes,
+  seconds: t.seconds,
+  nanoseconds: t.nanoseconds,
+  milliseconds: t.milliseconds
+}

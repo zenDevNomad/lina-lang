@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  spaces: Strings.rightPad("ID", 6),
+  dots: Strings.rightPad("ID", 6, "."),
+  exact: Strings.rightPad("ABCDEF", 6, "."),
+  longer: Strings.rightPad("ABCDEFG", 6, "."),
+  zero: Strings.rightPad("Q", 0, ".")
+}

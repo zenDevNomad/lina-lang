@@ -1,0 +1,4 @@
+%lina 0.1
+output multipart/form-data boundary="fe-boundary-42"
+---
+{ parts: { note: { headers: { "Content-Type": "text/plain" }, content: "pick up at dock 4" } } }

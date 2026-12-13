@@ -1,0 +1,3 @@
+# Known differences of lina-java on its WebAssembly backend (bindings/java-wasm) from the CLI's
+# corpus results. One `<case id> <reason>` per line; `cargo run -p xtask -- hosts --host java-wasm`.
+spec/static-host-outputs-left lina-java returns `application/java` output as a native value, where `lina run` fails with LR007 (docs/hosts.md, Native values)

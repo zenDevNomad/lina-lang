@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "unionItems",
+    "union"
+  ],
+  "notes": "a union containing another union alias keeps the alias as one item instead of flattening it."
+}

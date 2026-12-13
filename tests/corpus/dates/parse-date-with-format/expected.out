@@ -1,0 +1,7 @@
+{
+  eu: |2024-03-07| as Date {format: "dd.MM.yyyy"},
+  us: |2024-03-07| as Date {format: "MM/dd/yyyy"},
+  compact: |2024-03-07| as Date {format: "yyyyMMdd"},
+  named: |2024-03-07| as Date {format: "d MMMM yyyy"},
+  short: |2024-03-07| as Date {format: "dd-MMM-yy"}
+}

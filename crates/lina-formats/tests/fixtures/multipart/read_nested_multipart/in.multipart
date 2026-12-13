@@ -1,0 +1,10 @@
+--XB
+Content-Disposition: form-data; name="a"
+Content-Type: multipart/mixed; boundary=IN
+
+--IN
+Content-Type: text/plain
+
+inner
+--IN--
+--XB--

@@ -1,0 +1,7 @@
+{
+  "root": "Object",
+  "carrier": "String",
+  "weight": "String",
+  "attr": "String",
+  "missing": "Null"
+}

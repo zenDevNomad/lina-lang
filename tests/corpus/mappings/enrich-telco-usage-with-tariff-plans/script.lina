@@ -1,0 +1,23 @@
+%lina 0.1
+output application/csv separator=";"
+var plans = tariffs.plans
+var overageCost = (usedMb: Number, plan) -> max([0, usedMb - (plan.includedMb ?? 0)]) / 1024 * (plan.pricePerGb ?? tariffs.fallbackPricePerGb)
+---
+payload
+  map ((u) -> do {
+    var plan = plans[(u.planCode)]
+    var used = u.dataMb as Number
+    ---
+    {
+      msisdn: u.msisdn,
+      plan: plan.name ?? "UNKNOWN(" ++ u.planCode ++ ")",
+      usedGb: (used / 1024) as String { format: "0.00" },
+      fee: (plan.monthlyFee ?? 0) as String { format: "0.00" },
+      overage: overageCost(used, plan) as String { format: "0.00" },
+      band: match (used) {
+        x if x < 1024 -> "LIGHT",
+        x if x < 10240 -> "REGULAR",
+        _ -> "HEAVY"
+      }
+    }
+  })

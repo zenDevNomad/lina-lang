@@ -1,0 +1,2 @@
+LR007
+the value of the header `X-Note` has a line break, which would end the header: `one\r\nX-Injected: two`

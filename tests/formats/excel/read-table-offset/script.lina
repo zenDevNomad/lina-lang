@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+input payload application/xlsx tableOffset="C3" ignoreEmptyLine=false
+---
+payload.Offset

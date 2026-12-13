@@ -1,0 +1,15 @@
+{
+  "plain": {
+    "a": {
+      "b": null,
+      "c": null,
+      "d": null
+    }
+  },
+  "nullOnEmpty": {
+    "a": {
+      "b": null,
+      "c": null
+    }
+  }
+}

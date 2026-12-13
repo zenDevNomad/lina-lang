@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+type Stops = Array<String>
+import Types from "lina::core::Types"
+---
+{
+  value: Types.isArrayType(typeOf([1])),
+  empty: Types.isArrayType(typeOf([])),
+  alias: Types.isArrayType(Stops),
+  builtin: Types.isArrayType(Array),
+  range: Types.isArrayType(typeOf(to(1, 2))),
+  object: Types.isArrayType(Object)
+}

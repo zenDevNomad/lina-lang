@@ -1,0 +1,21 @@
+[
+  {
+    "externalId": "302-4471929-1182233",
+    "buyerEmail": "q8x1k2@marketplace.example",
+    "total": 57.8,
+    "currency": "EUR",
+    "fulfilledBy": "MARKETPLACE",
+    "channel": "AMAZON",
+    "internalRef": "AM-30244719291182233",
+    "giftWrap": true
+  },
+  {
+    "externalId": "302-9910034-5521870",
+    "buyerEmail": "zz71op@marketplace.example",
+    "total": 12,
+    "currency": "EUR",
+    "fulfilledBy": "MERCHANT",
+    "channel": "AMAZON",
+    "internalRef": "AM-30299100345521870"
+  }
+]

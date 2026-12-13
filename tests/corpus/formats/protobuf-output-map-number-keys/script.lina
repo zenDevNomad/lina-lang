@@ -1,0 +1,4 @@
+%lina 0.1
+output application/protobuf descriptorUrl="lab.desc", messageType="lab.Reading"
+---
+{ tags: { "7": "seven", "-3": "minus three" }, flags: { true: 1, false: 2 } }

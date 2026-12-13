@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "mapobject",
+    "null",
+    "error"
+  ],
+  "notes": "The function of mapObject must give an object; null fails rather than being skipped, as flatMap fails on a result that is not an array."
+}

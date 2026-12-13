@@ -1,0 +1,4 @@
+var first = <T>(xs: Array<T>): T -> xs[0]
+var n: String = first([1, 2])
+---
+n

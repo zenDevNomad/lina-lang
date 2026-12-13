@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import { dataFormatsDescriptor } from "lina::Runtime"
+---
+((dataFormatsDescriptor()
+  map $.name)) contains "json"

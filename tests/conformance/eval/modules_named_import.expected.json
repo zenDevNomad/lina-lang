@@ -1,0 +1,14 @@
+[
+  {
+    "key": "unitPrice",
+    "title": "Unit Price",
+    "scaled": 6,
+    "factor": 2
+  },
+  {
+    "key": "taxRate",
+    "title": "Tax Rate",
+    "scaled": 10,
+    "factor": 2
+  }
+]

@@ -1,0 +1,33 @@
+%lina 0.1
+output application/json
+var orderKey = (r) -> r.CompanyCode ++ "|" ++ r.OrderNo
+var toLine = (r) -> {
+  line: r.LineNo as Number,
+  material: r.Material,
+  qty: r.Qty as Number,
+  plant: r.Plant
+}
+---
+{
+  sourceRows: sizeOf(payload),
+  orders: ((payload
+    groupBy orderKey($))) pluck ((rows, key) -> do {
+    var head = rows[(0)]
+    var lines = rows
+      map toLine($)
+      orderBy $.line
+    ---
+    {
+      key: key as String,
+      companyCode: head.CompanyCode,
+      orderNo: head.OrderNo,
+      customer: { id: head.CustomerId, name: head.CustomerName },
+      lines: lines,
+      totalQty: sum(lines.qty),
+      plants: ((rows
+        distinctBy $.Plant)).Plant,
+      splitDelivery: sizeOf(rows
+        distinctBy $.Plant) > 1
+    }
+  })
+}

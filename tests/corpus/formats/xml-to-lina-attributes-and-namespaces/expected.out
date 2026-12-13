@@ -1,0 +1,9 @@
+do {
+  ns m urn:energy
+  ---
+  {
+    m#meter @(id: "MT-7"): {
+      m#kwh @(unit: "kWh"): "118.4"
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "application/xml"}

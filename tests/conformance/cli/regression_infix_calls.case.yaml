@@ -1,0 +1,9 @@
+command: eval
+module: regression_infix_calls.lina
+expect:
+  json: regression_infix_calls.expected.json
+tags:
+- regression
+- stdlib
+covers:
+- transforms

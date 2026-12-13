@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "write",
+    "json"
+  ],
+  "notes": "with indent false the writer still puts a space after each colon but none after commas."
+}

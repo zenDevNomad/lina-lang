@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{ joined: Binaries.concatWith("BAY-" as Binary, "0193" as Binary) as String, hex: Binaries.toHex(Binaries.concatWith(Binaries.fromHex("0102"), Binaries.fromHex("ff"))) }

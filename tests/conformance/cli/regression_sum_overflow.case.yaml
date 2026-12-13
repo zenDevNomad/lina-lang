@@ -1,0 +1,10 @@
+command: eval
+module: regression_sum_overflow.lina
+expect:
+  json: regression_sum_overflow.expected.json
+tags:
+- numeric
+- regression
+- stdlib
+covers:
+- numeric

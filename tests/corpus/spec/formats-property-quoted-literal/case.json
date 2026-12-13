@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "A quoted value is literal text: `$` does not interpolate there, so `defaultNamespace=\"$(x)\"` is the text `$(x)`"
+}

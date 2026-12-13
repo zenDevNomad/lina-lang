@@ -1,0 +1,27 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join([
+  {
+    country: "DE",
+    zip: "10115",
+    cust: "K1"
+  },
+  {
+    country: "AT",
+    zip: "1010",
+    cust: "K2"
+  }
+], [
+  {
+    country: "DE",
+    zip: "10115",
+    depot: "Berlin-Mitte"
+  },
+  {
+    country: "DE",
+    zip: "1010",
+    depot: "nowhere"
+  }
+], (l) -> l.country ++ "|" ++ l.zip, (r) -> r.country ++ "|" ++ r.zip)

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "replace",
+    "regex"
+  ],
+  "notes": "escaped dollar references in the replacement string are emitted literally, there is no group substitution."
+}

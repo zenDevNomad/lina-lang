@@ -1,0 +1,4 @@
+%lina 0.1
+output multipart/mixed boundary="B"
+---
+{parts: {t: {headers: {"Content-Type": "text/plain"}, content: "line1\n--B\nnot a boundary"}}}

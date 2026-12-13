@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ code: "A1" <~ { origin: "legacy" }, qty: 4 <~ { unit: "pcs" } }

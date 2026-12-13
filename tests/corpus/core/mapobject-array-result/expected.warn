@@ -1,0 +1,1 @@
+LC017 the function passed to `mapObject` must return `Object`, but returns `Array<Object>`

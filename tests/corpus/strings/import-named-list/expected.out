@@ -1,0 +1,14 @@
+[
+  {
+    "api": "tariffZone",
+    "url": "tariff-zone"
+  },
+  {
+    "api": "simSwapRequest",
+    "url": "sim-swap-request"
+  },
+  {
+    "api": "portInDate",
+    "url": "port-in-date"
+  }
+]

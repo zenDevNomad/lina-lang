@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  people: Strings.singularize("people"),
+  men: Strings.singularize("men"),
+  women: Strings.singularize("women"),
+  children: Strings.singularize("children"),
+  teeth: Strings.singularize("teeth"),
+  feet: Strings.singularize("feet"),
+  mice: Strings.singularize("mice"),
+  geese: Strings.singularize("geese"),
+  oxen: Strings.singularize("oxen")
+}

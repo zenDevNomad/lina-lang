@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.mime",
+  "claim": "`foo/yaml`, `foo/plain` and `foo/octet-stream` do not."
+}

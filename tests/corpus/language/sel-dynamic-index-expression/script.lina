@@ -1,0 +1,9 @@
+%lina 0.1
+var arr = [
+  "q1",
+  "q2",
+  "q3",
+  "q4"
+]
+---
+{ computed: arr[(sizeOf(arr) - 1)], fromPayload: arr[(payload.idx)] }

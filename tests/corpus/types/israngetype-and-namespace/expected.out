@@ -1,0 +1,7 @@
+{
+  "range": true,
+  "builtinRange": true,
+  "array": false,
+  "nsValue": true,
+  "builtinNs": true
+}

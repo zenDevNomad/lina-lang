@@ -1,0 +1,8 @@
+{
+  "camel": "employee_start_date",
+  "pascal": "payroll_cycle",
+  "dashed": "cost_center_code",
+  "spaces": "annual_leave_balance",
+  "already": "tax_id",
+  "acronym": "hr_system_id"
+}

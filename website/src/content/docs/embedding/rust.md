@@ -1,0 +1,127 @@
+---
+title: Rust
+description: Compile and run Lina scripts from Rust with the lina crate.
+sidebar:
+  order: 1
+---
+
+The `lina` crate is the engine. Its package name is `ralsr-lina` and its library name is `lina`. With a source checkout next to your project, point Cargo at the local crate.
+
+```toml title="Cargo.toml"
+[dependencies]
+lina = { package = "ralsr-lina", path = "../lina/crates/lina" }
+```
+
+## Compile once, run many times
+
+```rust title="src/main.rs"
+use lina::{Engine, Inputs, Limits, RunOptions};
+use std::time::Duration;
+
+fn main() -> Result<(), lina::Error> {
+    let engine = Engine::new();
+    let script = engine.compile(
+        "%lina 0.1\noutput application/json indent=false\n---\n{ name: upper(payload.name) }",
+    )?;
+
+    let options = RunOptions {
+        limits: Limits {
+            timeout: Some(Duration::from_secs(5)),
+            ..Limits::default()
+        },
+        ..RunOptions::default()
+    };
+    let output = script.run(
+        Inputs::new().payload_bytes(br#"{"name": "Ada"}"#, "application/json"),
+        &options,
+    )?;
+    assert_eq!(output.bytes, br#"{"name":"ADA"}"#);
+    assert_eq!(output.mime, "application/json");
+    Ok(())
+}
+```
+
+- **`Engine`** decides which modules scripts may import. `Engine::new()` allows only the standard library; `Engine::with_module_roots(vec![dir])` also allows modules under the given directories, and `engine.compile_file(path)` reads a `.lina` file and adds its directory.
+- **`Script`**, the compiled script, is immutable, `Send` and `Sync`. Share it between threads and run it concurrently; each run gets its own options.
+- **`Inputs`** binds inputs by name: as bytes with a media type (`bytes`, `payload_bytes`), as an open file (`file`), as a stream (`reader`), or as ready-made values (`value`).
+- **`Output`** holds the output `bytes` and their media type, `mime`.
+
+The `%lina 0.1` header line is optional. `compile_named(source, "orders.lina")` gives the script a name for error messages.
+
+## Run options
+
+`RunOptions` is a plain struct; start from `RunOptions::default()` and set what you need:
+
+| Field | Meaning |
+| --- | --- |
+| `limits` | A `Limits`: `max_call_depth`, `max_steps`, `max_string_bytes`, `max_collection_len`, `max_output_bytes`, `max_json_depth`, `max_memory_bytes` and `timeout`. |
+| `cancel` | An `Arc<AtomicBool>`. Set it from any thread to stop the run with `LR011`. |
+| `now`, `time_zone` | The clock and zone that `now()` uses. Fix them to make runs reproducible. |
+| `random_seed` | A seed for `random` and `uuid`. |
+| `host` | What the script may reach, as a `Host`. |
+
+`RunOptions::default()` has the host `NoHost`, which gives the script nothing: `read`, `write` and `readUrl` fail, `log` output is dropped and `p()` finds no property. Most applications want `StandardHost` instead:
+
+```rust
+use std::sync::Arc;
+use lina::{RunOptions, StandardHost};
+
+let options = RunOptions {
+    host: Arc::new(StandardHost::default()),
+    ..RunOptions::default()
+};
+```
+
+`StandardHost` reads and writes every format, logs to standard error, answers property lookups from its `properties` map, reads no files unless you set `file_root` (for `file:` URLs) or `classpath`, and grants environment access only when `privileges` include it. Implement the `Host` trait to route logging, properties and URL reads into your application.
+
+## Memory limit
+
+`max_memory_bytes` bounds the heap memory a run holds: what its thread allocates while it runs and has not freed, its parsed inputs included. Lina counts allocations through the global allocator, so install its counting allocator in your binary:
+
+```rust
+#[global_allocator]
+static ALLOCATOR: lina::CountingAllocator = lina::CountingAllocator;
+```
+
+It forwards every call to the system allocator and adds to a thread-local counter. With another allocator, report its per-thread counts with `lina::set_allocation_counter`. Without either, a run with a memory limit fails with `LI091`. A run past the limit ends with `LR010`.
+
+## Errors
+
+Compiling and running return `lina::Error`, which has a stable `code` (see [Error codes](/lina/reference/error-codes/)), a `kind`, a `message`, the `module`, an optional `location` (line and column), `help`, and a `data_path` that says where in the data a reader, writer or input check failed, such as `payload.items[2].price`. `lina::render(&error, Some(source))` formats it as the command line does, with the source line underneath.
+
+## Streaming
+
+For large payloads, give the payload as a stream and let the script write into a sink (inside a function that returns `Result<(), Box<dyn std::error::Error>>`):
+
+```rust
+use std::fs::File;
+use std::io::BufWriter;
+
+let input = File::open("orders.json")?;
+let out = BufWriter::new(File::create("totals.json")?);
+let info = script.run_to(
+    Inputs::new().reader("payload", input, Some("application/json")),
+    out,
+    &RunOptions::default(),
+)?;
+```
+
+When the script's body is a pipeline over `payload` (see [Streaming large inputs](/lina/guide/streaming/)), `run_to` reads the payload record by record and writes the output as it goes, in constant memory; otherwise it reads the whole payload first. `script.stream_plan()` tells which applies.
+
+## Compiled scripts
+
+A compiled script can be stored and loaded later without parsing or compiling it again, for example to compile at build time:
+
+```rust
+let bytes = Engine::new().compile_file(path)?.to_bytes()?;
+// later, perhaps in another process:
+let script = Engine::new().load(&bytes)?;
+```
+
+The bytes hold the whole program, imported modules included, so the loaded script needs no module files. They load only into the same Lina version; anything else fails with `LI093`, and you compile from source again.
+
+## Next steps
+
+- [Embedding overview](/lina/embedding/): the guarantees every host shares.
+- [C](/lina/embedding/c/): the same engine through a C ABI.
+- [Types and schemas](/lina/guide/types-and-schemas/): declared input types are checked on every host.

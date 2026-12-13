@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "selector",
+    "attributes"
+  ],
+  "notes": "`.@` of an array is []; a multi-valued selection leaves out elements without attributes."
+}

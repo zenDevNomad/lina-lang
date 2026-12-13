@@ -1,0 +1,25 @@
+{
+  "status": "OK",
+  "quoteId": "Q-ES-2026-77120",
+  "monthly": 64.9,
+  "yearly": 778.8,
+  "tariffs": [
+    {
+      "name": "punta",
+      "kwhPrice": 0.2213,
+      "hoursPerDay": 8
+    },
+    {
+      "name": "llano",
+      "kwhPrice": 0.1478,
+      "hoursPerDay": 8
+    },
+    {
+      "name": "valle",
+      "kwhPrice": 0.0951,
+      "hoursPerDay": 8
+    }
+  ],
+  "cheapest": "valle",
+  "weightedAvgKwh": 0.1547
+}

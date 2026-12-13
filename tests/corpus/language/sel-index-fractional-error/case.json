@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "index",
+    "error"
+  ],
+  "notes": "An index is a whole number; a fractional one is rejected rather than rounded."
+}

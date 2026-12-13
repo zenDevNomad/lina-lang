@@ -1,0 +1,26 @@
+ns s urn:s
+---
+[
+  null,
+  true,
+  1,
+  "a",
+  [],
+  {},
+  1 to 2,
+  |2024-01-01|,
+  |10:00:00Z|,
+  |10:00:00|,
+  |2024-01-01T10:00:00Z|,
+  |2024-01-01T10:00:00|,
+  |Z|,
+  |P1D|,
+  "a" as Binary,
+  /a/,
+  keysOf({ a: 1 })[0],
+  s,
+  "urn:x" as Uri,
+  String,
+  (x) -> x
+]
+  map typeOf($) as String

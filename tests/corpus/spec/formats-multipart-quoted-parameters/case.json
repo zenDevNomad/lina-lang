@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.multipart.reader",
+  "claim": "a `;` inside quotes is part of the value"
+}

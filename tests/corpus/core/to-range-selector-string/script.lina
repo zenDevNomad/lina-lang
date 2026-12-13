@@ -1,0 +1,10 @@
+%lina 0.1
+var code = "DE89370400440532013000"
+---
+{
+  country: code[0 to 1],
+  check: code[2 to 3],
+  rest: code[4 to -1],
+  last4: code[-4 to -1],
+  backwards: code[3 to 0]
+}

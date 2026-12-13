@@ -1,0 +1,17 @@
+output application/yaml writeDeclaration=false
+---
+[
+  "",
+  "~",
+  "1e3",
+  ".nan",
+  "<<",
+  "#a",
+  "&a",
+  " a",
+  "a ",
+  "a\tb",
+  "plain text",
+  "a:b",
+  "-x"
+]

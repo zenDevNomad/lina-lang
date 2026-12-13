@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "operators",
+    "array"
+  ],
+  "notes": "<< appends one item, left to right."
+}

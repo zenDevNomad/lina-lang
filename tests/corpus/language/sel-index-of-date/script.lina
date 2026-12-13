@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ char: |2000-03-01|[(5)] }

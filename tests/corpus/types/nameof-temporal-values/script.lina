@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+[
+  |2024-01-01|,
+  |09:00|,
+  |09:00Z|,
+  |2024-01-01T09:00|,
+  |2024-01-01T09:00Z|,
+  |P1D|
+]
+  map Types.nameOf(typeOf($))

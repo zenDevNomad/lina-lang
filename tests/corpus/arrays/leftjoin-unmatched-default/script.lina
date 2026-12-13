@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.leftJoin([{ sku: "A" }, { sku: "B" }], [{ sku: "A", price: 3 }], (l) -> l.sku, (r) -> r.sku)
+  map {
+    sku: $.l.sku,
+    price: $.r.price ?? 0,
+    hasR: $.r?
+  }

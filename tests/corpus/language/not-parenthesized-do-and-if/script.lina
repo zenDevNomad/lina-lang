@@ -1,0 +1,19 @@
+%lina 0.1
+output application/json
+---
+{
+  block: !do {
+    var ready = true
+    ---
+    ready
+  },
+  branch: !((if (1 > 2)
+    true
+  else
+    false)),
+  word: !do {
+    var x = false
+    ---
+    x
+  }
+}

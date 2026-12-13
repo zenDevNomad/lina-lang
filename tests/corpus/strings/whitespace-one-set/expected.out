@@ -1,0 +1,15 @@
+{
+  "trimSpaces": "Lagerhalle Nord",
+  "trimSeparators": "Kiste",
+  "trimKeepsControls": "\u0001\u0007Kiste 4\u001b",
+  "trimKeepsNoBreak": " Kiste\u0085",
+  "blankIdeographic": true,
+  "blankNextLine": false,
+  "blankControl": false,
+  "whitespaceNextLine": false,
+  "words": [
+    "Regal",
+    "3",
+    "Fach 7\u0001B"
+  ]
+}

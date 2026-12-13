@@ -1,0 +1,10 @@
+command: analyze
+module: analyze_selector_input.lina
+expect:
+  error_contains: 'the selector `.*id` needs an Object or an Array, got `String`'
+tags:
+- analysis
+- selectors
+covers:
+- analysis
+- selectors

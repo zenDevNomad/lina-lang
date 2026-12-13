@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  dayPastMonthEnd: "31.02.2024" as Date { format: "dd.MM.yyyy" } default "no date",
+  hour24: "24:00" as LocalTime { format: "HH:mm" } default "no time",
+  partialNumber: "1.5.5" as Number { format: "#.#" } default "no number",
+  wholeNumber: "1.5" as Number { format: "#.#" },
+  unencodable: "5 €" as Binary { encoding: "ISO-8859-1" } default "not encodable"
+}

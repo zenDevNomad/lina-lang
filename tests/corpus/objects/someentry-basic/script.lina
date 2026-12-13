@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Objects from "lina::core::Objects"
+---
+{
+  anyNegative: Objects.someEntry({
+    jan: 120,
+    feb: -15,
+    mar: 30
+  }, (v, k) -> v < 0),
+  anyHuge: Objects.someEntry({ jan: 120, feb: -15 }, (v, k) -> v > 1000),
+  byKey: Objects.someEntry({ jan: 1, feb: 2 }, (v, k) -> k as String == "feb")
+}

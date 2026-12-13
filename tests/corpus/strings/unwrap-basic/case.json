@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "unwrap"
+  ],
+  "notes": "a multi-character wrapper is dropped whole from each end"
+}

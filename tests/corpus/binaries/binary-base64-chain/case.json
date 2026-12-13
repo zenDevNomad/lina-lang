@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toBase64",
+    "fromBase64",
+    "toHex",
+    "fromHex"
+  ]
+}

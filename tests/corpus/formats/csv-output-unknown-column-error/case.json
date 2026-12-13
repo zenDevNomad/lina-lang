@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "formats",
+    "csv",
+    "errors"
+  ],
+  "notes": "A record key that is not one of the first record's columns is an error instead of shifting values."
+}

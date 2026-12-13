@@ -1,0 +1,6 @@
+{
+  ymd: |P1Y2M3D|,
+  monthsOnly: |P18M|,
+  daysOnly: |P40D|,
+  empty: |P0D|
+}

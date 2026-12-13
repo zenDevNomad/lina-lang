@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "metadataOf",
+    "coercion",
+    "metadata"
+  ],
+  "notes": "coercing to an alias carrying metadata attaches that metadata to the value."
+}

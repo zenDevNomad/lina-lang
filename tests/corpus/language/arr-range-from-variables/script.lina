@@ -1,0 +1,6 @@
+%lina 0.1
+var start = payload.from
+var stop = payload.to
+---
+to(start, stop)
+  map "seat-$"

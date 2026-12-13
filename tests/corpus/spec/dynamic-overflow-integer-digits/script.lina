@@ -1,0 +1,4 @@
+[
+  1E+99999 * 9,
+  sizeOf((2 pow 300000) as String)
+]

@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "mapping",
+    "batch",
+    "csv",
+    "csv-writer-properties",
+    "separator",
+    "quoteValues",
+    "flatMap",
+    "joinBy",
+    "leftPad"
+  ],
+  "notes": "with quoteValues=true every value is quoted and an embedded double quote is doubled."
+}

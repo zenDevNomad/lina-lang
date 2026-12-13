@@ -1,0 +1,29 @@
+%lina 0.1
+output application/xml
+var tickets = payload.tickets
+var resolved = tickets
+  filter $.resolvedHours != null
+var slaMet = resolved
+  filter $.resolvedHours <= payload.slaHours
+var topCats = ((((tickets
+  groupBy $.category)) pluck ((ts, c) -> { c: c as String, n: sizeOf(ts) })
+  orderBy -$.n))[0 to 1]
+---
+{
+  ServiceDeskSummary @(month: payload.month, team: payload.team): {
+    Volume: {
+      Opened: sizeOf(tickets),
+      Resolved: sizeOf(resolved),
+      Backlog: sizeOf(tickets) - sizeOf(resolved)
+    },
+    SLA @(targetHours: payload.slaHours): {
+      MetPct: (sizeOf(slaMet) / sizeOf(resolved)) as String { format: "0.0%" },
+      AvgResolutionHours: avg(resolved.resolvedHours) as String { format: "0.00" },
+      (Alert: "SLA attainment below 80%") if sizeOf(slaMet) / sizeOf(resolved) < 0.8
+    },
+    TopCategories: {
+      (topCats
+        map ((e) -> { Category @(name: e.c, share: (e.n / sizeOf(tickets)) as String { format: "0%" }): e.n }))
+    }
+  }
+}

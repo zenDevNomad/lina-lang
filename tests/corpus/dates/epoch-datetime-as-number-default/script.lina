@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  utc: |2024-01-01T00:00:00Z| as Number,
+  offset: |2024-01-01T01:00:00+01:00| as Number,
+  epoch: |1970-01-01T00:00:00Z| as Number,
+  before: |1969-12-31T23:59:59Z| as Number
+}

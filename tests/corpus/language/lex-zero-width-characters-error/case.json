@@ -1,0 +1,4 @@
+{
+  "tags": ["lexical", "whitespace", "error"],
+  "notes": "Only space and tab are whitespace: a zero-width space or word joiner outside a string is an unexpected character, also for the tree-sitter grammar."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.comments",
+  "claim": "Block comments do not nest: in `/* a /* b */ c */` the comment ends after `b`, and `c */` is source text."
+}

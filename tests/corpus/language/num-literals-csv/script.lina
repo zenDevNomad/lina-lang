@@ -1,0 +1,12 @@
+%lina 0.1
+output application/csv
+---
+[
+  {
+    a: 1.0,
+    b: 1.50,
+    c: 1e3,
+    d: 1E-5,
+    e: 100
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.selectors",
+  "claim": "a field that a declared object type does not declare: \"the field `name` is not declared on `{ id: Number }`\" … Because declared object types are open, this one is always a warning."
+}

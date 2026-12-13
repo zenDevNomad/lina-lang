@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "as",
+    "error",
+    "message"
+  ],
+  "notes": "A String that is not parsed as a scalar is shown quoted."
+}

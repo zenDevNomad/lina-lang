@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Diff from "lina::util::Diff"
+---
+{ intVsDecimal: Diff.diff(1, 1.0), trailingZero: Diff.diff(2.50, 2.5) }

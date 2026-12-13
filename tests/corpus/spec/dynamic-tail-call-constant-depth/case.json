@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.recursion",
+  "claim": "A lambda bound to a `var` is such a function: `var sum = (n, acc) -> if (n <= 0) acc else sum(n - 1, acc + n)` calls itself in tail position and runs `sum(100000, 0)` at constant depth."
+}

@@ -1,0 +1,84 @@
+{
+  "sourceRows": 5,
+  "orders": [
+    {
+      "key": "1000|4500018812",
+      "companyCode": "1000",
+      "orderNo": "4500018812",
+      "customer": {
+        "id": "C-7781",
+        "name": "Vandermeer Agro BV"
+      },
+      "lines": [
+        {
+          "line": 10,
+          "material": "SEED-WHEAT-T1",
+          "qty": 120,
+          "plant": "P100"
+        },
+        {
+          "line": 20,
+          "material": "FERT-NPK-25",
+          "qty": 40,
+          "plant": "P100"
+        },
+        {
+          "line": 30,
+          "material": "BAG-BIG-1T",
+          "qty": 2,
+          "plant": "P120"
+        }
+      ],
+      "totalQty": 162,
+      "plants": [
+        "P100",
+        "P120"
+      ],
+      "splitDelivery": true
+    },
+    {
+      "key": "2000|4500018812",
+      "companyCode": "2000",
+      "orderNo": "4500018812",
+      "customer": {
+        "id": "C-0043",
+        "name": "Kowalczyk Farms"
+      },
+      "lines": [
+        {
+          "line": 10,
+          "material": "FERT-UREA",
+          "qty": 15,
+          "plant": "P210"
+        }
+      ],
+      "totalQty": 15,
+      "plants": [
+        "P210"
+      ],
+      "splitDelivery": false
+    },
+    {
+      "key": "1000|4500018813",
+      "companyCode": "1000",
+      "orderNo": "4500018813",
+      "customer": {
+        "id": "C-7781",
+        "name": "Vandermeer Agro BV"
+      },
+      "lines": [
+        {
+          "line": 10,
+          "material": "PEST-BIO-5L",
+          "qty": 8,
+          "plant": "P120"
+        }
+      ],
+      "totalQty": 8,
+      "plants": [
+        "P120"
+      ],
+      "splitDelivery": false
+    }
+  ]
+}

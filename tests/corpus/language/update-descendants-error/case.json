@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "update",
+    "error"
+  ],
+  "notes": "the .. selector is not accepted in update paths."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "map",
+    "error"
+  ],
+  "notes": "ns is a reserved word and cannot be used as an unquoted field name."
+}

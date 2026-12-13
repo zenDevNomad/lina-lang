@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "`%lina`, `ns` with its URI, `output` with its format and properties, and `format` with its properties in `input` and `schema` (on the line where the type ends) never continue on the next line."
+}

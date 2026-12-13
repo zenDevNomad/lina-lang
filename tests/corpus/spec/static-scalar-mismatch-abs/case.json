@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.assignability",
+  "claim": "`upper(3)`, `abs(\"3\")` and `isLeapYear(1)` are reported as `LC017`"
+}

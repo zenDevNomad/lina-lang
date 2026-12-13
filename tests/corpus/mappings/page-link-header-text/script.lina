@@ -1,0 +1,24 @@
+%lina 0.1
+output text/plain
+var page = params.page as Number
+var perPage = params.perPage as Number
+var lastPage = ceil(payload.count / perPage)
+var url = (p) -> "$(params.baseUrl)?page=$(p)&per_page=$(perPage)"
+var rels = [
+  { rel: "first", page: 1 },
+  { rel: "prev", page: page - 1 },
+  { rel: "next", page: page + 1 },
+  { rel: "last", page: lastPage }
+]
+  filter $.page >= 1 && $.page <= lastPage
+var linkHeader = ((rels
+  map "<" ++ url($.page) ++ ">; rel=\"" ++ $.rel ++ "\"")) joinBy ", "
+var headers = {
+  Link: linkHeader,
+  "X-Total-Count": payload.count,
+  "X-Page": page,
+  "X-Page-Count": lastPage,
+  "X-Per-Page": perPage
+}
+---
+headers pluck ((value, name) -> name as String ++ ": " ++ value as String) joinBy "\n"

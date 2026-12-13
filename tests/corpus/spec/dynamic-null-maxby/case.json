@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.fail",
+  "claim": "`maxBy`, `minBy` on null (`LR001`)."
+}

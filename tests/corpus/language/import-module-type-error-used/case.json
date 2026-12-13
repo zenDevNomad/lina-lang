@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "import",
+    "types",
+    "module",
+    "error"
+  ],
+  "notes": "Using any member of the module, even one without the error, reports the type error of the module."
+}

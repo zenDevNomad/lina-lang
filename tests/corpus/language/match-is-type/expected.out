@@ -1,0 +1,9 @@
+[
+  "number",
+  "string",
+  "boolean",
+  "null",
+  "array",
+  "object",
+  "other"
+]

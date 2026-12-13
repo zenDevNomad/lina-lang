@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "deepMerge",
+    "memory"
+  ],
+  "notes": "the result of `deepMerge` on objects whose parts are shared is exponentially larger than they are; the memory limit stops it",
+  "flags": [
+    "--max-memory=16M"
+  ]
+}

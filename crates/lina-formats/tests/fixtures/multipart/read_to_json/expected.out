@@ -1,0 +1,23 @@
+{
+  "parts": {
+    "a": {
+      "headers": {
+        "Content-Disposition": {
+          "name": "a",
+          "subtype": "form-data"
+        },
+        "Content-Type": "text/plain"
+      },
+      "content": "hello"
+    },
+    "b": {
+      "headers": {
+        "Content-Disposition": {
+          "name": "b",
+          "subtype": "form-data"
+        }
+      },
+      "content": "cmF3"
+    }
+  }
+}

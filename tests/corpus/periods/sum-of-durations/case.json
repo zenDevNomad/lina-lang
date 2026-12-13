@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "period",
+    "arithmetic",
+    "reduce"
+  ],
+  "notes": "Summing durations from a payload through seconds, then building a duration back."
+}

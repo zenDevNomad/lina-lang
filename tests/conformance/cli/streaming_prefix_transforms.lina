@@ -1,0 +1,7 @@
+%lina 0.1
+output application/x-ndjson
+input payload: Array<{ id: Number, skip: Boolean, active: Boolean }>
+---
+payload
+  dropWhile ((item) -> item.skip)
+  takeWhile ((item) -> item.active)

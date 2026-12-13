@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "invoice",
+    "error",
+    "match",
+    "regex",
+    "types",
+    "function-param-type"
+  ],
+  "notes": "with the parameter declared String, the binding of `case t matches` keeps the String type, so indexing the match groups t[1] fails at runtime; the untyped variant is invoice-due-date-from-payment-terms."
+}

@@ -1,0 +1,7 @@
+[
+  "a" is Key,
+  keysOf({ a: 1 })[0] is Key,
+  keysOf({ a: 1 })[0] is String,
+  1 is Key,
+  upper(keysOf({ a: 1 })[0])
+]

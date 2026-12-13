@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "charCodeAt",
+    "unicode"
+  ],
+  "notes": "Positions count characters, and an emoji gives its whole code point."
+}

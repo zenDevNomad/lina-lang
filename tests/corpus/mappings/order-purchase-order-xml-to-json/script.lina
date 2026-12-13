@@ -1,0 +1,27 @@
+%lina 0.1
+output application/json
+ns po urn:fabrikam:procurement:po:v3
+ns adr urn:fabrikam:common:address:v1
+var root = payload.po#PurchaseOrder
+---
+{
+  poNumber: root.@id,
+  issued: (root.po#IssueDate as Date) as String { format: "dd.MM.yyyy" },
+  buyer: root.po#Buyer.@code,
+  deliverTo: {
+    name: root.adr#Address.adr#Name,
+    street: root.adr#Address.adr#Street,
+    city: root.adr#Address.adr#City,
+    country: root.adr#Address.@country
+  },
+  lines: root.po#Lines.*po#Line
+    map ((ln) -> {
+      lineNo: ln.@no as Number,
+      article: ln.po#Article,
+      quantity: ln.po#Qty as Number,
+      unit: ln.po#Qty.@unit ?? "EA",
+      netPrice: ln.po#Price as Number,
+      lineTotal: ln.po#Qty as Number * ln.po#Price as Number
+    }),
+  urgent: (root.@priority ?? "normal") == "high"
+}

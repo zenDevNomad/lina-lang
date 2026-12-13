@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "functions",
+    "checker",
+    "selectors",
+    "error"
+  ],
+  "notes": "Once the function is called, its body is checked."
+}

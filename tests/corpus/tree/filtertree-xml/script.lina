@@ -1,0 +1,5 @@
+%lina 0.1
+output application/xml
+import Tree from "lina::util::Tree"
+---
+Tree.filterTree(payload, (v, p) -> !Tree.isAttributeType(p) || p[(-1)].selector != "internal")

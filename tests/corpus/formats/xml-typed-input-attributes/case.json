@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "input",
+    "contract"
+  ],
+  "notes": "a declared input type reads XML attributes and element text as its types."
+}

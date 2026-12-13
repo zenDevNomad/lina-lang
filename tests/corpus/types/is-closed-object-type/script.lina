@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Exact = {| ref: String |}
+---
+{ exact: { ref: "x" } is Exact, extra: { ref: "x", more: 1 } is Exact }

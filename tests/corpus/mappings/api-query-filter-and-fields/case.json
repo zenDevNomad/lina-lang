@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "rest-facade",
+    "query-params",
+    "filter",
+    "filterObject",
+    "orderBy",
+    "field-selection",
+    "attributes"
+  ],
+  "notes": "the attributes input stands in for the HTTP listener attributes with query parameters"
+}

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  orders: Strings.pluralize("orders"),
+  people: Strings.pluralize("people"),
+  children: Strings.pluralize("children"),
+  boxes: Strings.pluralize("boxes"),
+  men: Strings.pluralize("men")
+}

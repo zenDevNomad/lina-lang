@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  dot: Strings.replaceAll("1.250.000", ".", ","),
+  dollar: Strings.replaceAll("price: X", "X", "\$5"),
+  star: Strings.replaceAll("a*b*c", "*", "+"),
+  backslash: Strings.replaceAll("C:\\temp\\in", "\\", "/"),
+  brackets: Strings.replaceAll("[x][y]", "[", "(")
+}

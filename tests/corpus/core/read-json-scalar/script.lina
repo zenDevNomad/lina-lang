@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  num: read("42", "application/json"),
+  str: read("\"ok\"", "application/json"),
+  nul: read("null", "application/json")
+}

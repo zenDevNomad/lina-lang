@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+var any = (v: Any) -> v
+---
+[
+  [1]
+    flatMap ((it, index) -> any(2)),
+  [1, 2]
+    flatMap ((x) -> any(x)),
+  [1]
+    flatMap ((x) -> any({ a: 1 })),
+  [1]
+    flatMap ((x) -> any(null))
+]

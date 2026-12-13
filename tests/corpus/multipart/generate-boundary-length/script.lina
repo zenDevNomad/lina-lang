@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { generateBoundary } from "lina::module::Multipart"
+---
+sizeOf(generateBoundary(24))

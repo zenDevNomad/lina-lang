@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "lambda",
+    "higher-order"
+  ],
+  "notes": "confirms the implicit-lambda wrapping: mapping to a function name yields one function value per element."
+}

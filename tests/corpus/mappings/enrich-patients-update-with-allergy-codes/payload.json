@@ -1,0 +1,8 @@
+{
+  "source": "HIS-EXPORT",
+  "patients": [
+    {"mrn": 48812, "name": "Ruth Abebe", "allergies": "PEN, LAT", "ward": "B3"},
+    {"mrn": 1207, "name": "Kenji Watanabe", "allergies": "", "ward": null},
+    {"mrn": 990014, "name": "Clara Moos", "allergies": "NUT,XYZ"}
+  ]
+}

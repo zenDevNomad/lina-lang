@@ -1,0 +1,10 @@
+command: analyze
+module: from_entries_index_by.lina
+expect:
+  ok: true
+tags:
+- shaping
+- transforms
+covers:
+- analysis
+- transforms

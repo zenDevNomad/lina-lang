@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "formats",
+    "lina-format",
+    "writer",
+    "types",
+    "error"
+  ],
+  "notes": "A declared type has no literal form the reader knows, so writing it is an error rather than a String."
+}

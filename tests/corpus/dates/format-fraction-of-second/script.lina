@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+var t = |2024-09-05T07:04:09.123456789Z|
+---
+{
+  sss: t as String { format: "HH:mm:ss.SSS" },
+  s: t as String { format: "ss.S" },
+  nine: t as String { format: "ss.SSSSSSSSS" },
+  n: t as String { format: "n" }
+}

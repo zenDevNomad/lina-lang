@@ -1,0 +1,4 @@
+var xs: Array<Number> = [1, 2]
+---
+xs
+  map ((x) -> upper(x))

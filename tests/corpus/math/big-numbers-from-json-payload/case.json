@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "precision",
+    "json",
+    "edge"
+  ],
+  "notes": "JSON numbers keep their full precision through arithmetic."
+}

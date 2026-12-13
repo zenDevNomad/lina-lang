@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "operator",
+    "plus",
+    "minus",
+    "coercion"
+  ],
+  "notes": "Text is read as the other operand's type, a time as another kind of time, and a period is multiplied by a whole number; a number is never read as a date-time or a period as a number."
+}

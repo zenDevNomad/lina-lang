@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var double = (n: Number) -> n * 2
+---
+double("21")

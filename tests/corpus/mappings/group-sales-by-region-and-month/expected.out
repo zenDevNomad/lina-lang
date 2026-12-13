@@ -1,0 +1,68 @@
+{
+  "generatedFor": [
+    "2026-07",
+    "2026-08"
+  ],
+  "regions": [
+    {
+      "region": "IBERIA",
+      "months": [
+        {
+          "month": "2026-08",
+          "orders": 1,
+          "revenue": 2210,
+          "avgOrder": 2210,
+          "units": 30
+        }
+      ],
+      "total": 2210
+    },
+    {
+      "region": "NORDICS",
+      "months": [
+        {
+          "month": "2026-07",
+          "orders": 2,
+          "revenue": 1299.9,
+          "avgOrder": 649.95,
+          "units": 13
+        },
+        {
+          "month": "2026-08",
+          "orders": 1,
+          "revenue": 640,
+          "avgOrder": 640,
+          "units": 5
+        }
+      ],
+      "total": 1939.9
+    },
+    {
+      "region": "BENELUX",
+      "months": [
+        {
+          "month": "2026-07",
+          "orders": 1,
+          "revenue": 380.5,
+          "avgOrder": 380.5,
+          "units": 4
+        },
+        {
+          "month": "2026-08",
+          "orders": 1,
+          "revenue": 712.25,
+          "avgOrder": 712.25,
+          "units": 9
+        }
+      ],
+      "total": 1092.75
+    }
+  ],
+  "bestMonth": "2026-08",
+  "overall": {
+    "orders": 6,
+    "revenue": 5242.65,
+    "avgOrder": 873.775,
+    "units": 61
+  }
+}

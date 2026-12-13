@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+var kpis = payload.kpis
+var score = (actual: Number, target: Number, higherIsBetter: Boolean) -> if (higherIsBetter)
+  actual / target
+else
+  target / actual
+var rag = (s: Number) -> match (s) {
+  x if x >= 1 -> "GREEN",
+  x if x >= 0.9 -> "AMBER",
+  _ -> "RED"
+}
+var scored = kpis pluck ((k, name) -> {
+  kpi: name as String,
+  actual: k.actual,
+  target: k.target,
+  attainment: score(k.actual, k.target, k.higherIsBetter ?? true)
+})
+---
+{
+  unit: payload.unit,
+  scorecard: scored
+    map ((s) -> s - "attainment" ++ { attainment: s.attainment as String { format: "0.0%" }, rag: rag(s.attainment) }),
+  overall: do {
+    var meanScore = (scored reduce ((s, acc = 0) -> acc + s.attainment)) / sizeOf(scored)
+    ---
+    { index: round(meanScore * 100), rag: rag(meanScore) }
+  },
+  redCount: sizeOf(scored
+    filter rag($.attainment) == "RED")
+}

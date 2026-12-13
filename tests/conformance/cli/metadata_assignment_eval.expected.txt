@@ -1,0 +1,15 @@
+{
+  code: "A1" as String {origin: "legacy"},
+  replaced: {
+    b: 3
+  },
+  kept: "B7",
+  dropped: {},
+  concatenated: {},
+  equal: true,
+  precedence: 2,
+  chained: [
+    3
+  ] as Array {b: 2},
+  onNull: "absent"
+}

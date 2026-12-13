@@ -1,0 +1,6 @@
+[
+  {"store": "S-014", "city": "Graz", "revenue": 84210.4, "cost": 61890.0},
+  {"store": "S-022", "city": "Linz", "revenue": 120004.0, "cost": 97450.25},
+  {"store": "S-031", "city": "Wels", "revenue": 0, "cost": 1200},
+  {"store": "S-009", "city": "Salzburg", "revenue": 230115.75, "cost": 168002.5}
+]

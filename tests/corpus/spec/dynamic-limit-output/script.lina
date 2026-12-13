@@ -1,0 +1,8 @@
+output application/xml
+---
+{
+  r: {
+    a: 1 to 500
+      map ((i) -> "item")
+  }
+}

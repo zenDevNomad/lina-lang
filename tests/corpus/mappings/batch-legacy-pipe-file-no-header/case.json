@@ -1,0 +1,15 @@
+{
+  "tags": [
+    "mapping",
+    "batch",
+    "csv",
+    "csv-reader-properties",
+    "header-false",
+    "separator",
+    "trim",
+    "as-date",
+    "groupBy",
+    "mapObject"
+  ],
+  "notes": "header=false names the columns column_0, column_1, ...; a Date parsed with a format keeps that format when written to JSON (20261101)."
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+do {
+  var first = "Ada"
+  var last = "Lovelace"
+  var full = first ++ " " ++ last
+  ---
+  full
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "groupBy",
+    "coercion"
+  ],
+  "notes": "A group key must be text: numeric criteria fail."
+}

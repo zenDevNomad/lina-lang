@@ -1,0 +1,20 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  onePointFive: Arrays.divideBy([
+    1,
+    2,
+    3,
+    4,
+    5
+  ], 1.5),
+  twoPointNine: Arrays.divideBy([
+    1,
+    2,
+    3,
+    4,
+    5
+  ], 2.9)
+}

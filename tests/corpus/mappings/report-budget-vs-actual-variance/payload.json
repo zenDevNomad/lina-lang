@@ -1,0 +1,9 @@
+{
+  "signOffThreshold": 25000,
+  "costCenters": {
+    "CC-310 Marketing": {"owner": "Jana Petrović", "budget": 240000, "actual": 281450.8},
+    "CC-410 IT Ops": {"owner": "Ahmed Rahimi", "budget": 512000, "actual": 498700},
+    "CC-520 Facilities": {"owner": "Lotte de Graaf", "budget": 130000, "actual": 101200.55},
+    "CC-999 Suspense": {"owner": "Finance", "budget": 0, "actual": 1250}
+  }
+}

@@ -1,0 +1,5 @@
+a: .inf
+b: -.inf
+c: .NaN
+d: null
+e: ~

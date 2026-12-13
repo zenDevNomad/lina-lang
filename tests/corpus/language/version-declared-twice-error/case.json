@@ -1,0 +1,4 @@
+{
+  "tags": ["version", "header", "error"],
+  "notes": "A module has one language level: a second %lina is an error, as a second output is."
+}

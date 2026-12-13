@@ -1,0 +1,14 @@
+[
+  {
+    "part": "bolt",
+    "pos": 0
+  },
+  {
+    "part": "nut",
+    "pos": 1
+  },
+  {
+    "part": "washer",
+    "pos": 2
+  }
+]

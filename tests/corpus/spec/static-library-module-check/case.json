@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.forms",
+  "claim": "Running such a file as a script fails with `LR005` (\"the script has no body: write `---` and the expression it evaluates to\"); checking it succeeds."
+}

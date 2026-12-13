@@ -1,0 +1,5 @@
+{
+  halfHour: |PT30M|,
+  fracSeconds: |PT1.25S|,
+  halfDay: |PT36H|
+}

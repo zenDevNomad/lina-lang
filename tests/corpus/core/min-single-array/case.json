@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "min",
+    "arrays",
+    "error"
+  ],
+  "notes": "min of a single array fails, as arrays have no order."
+}

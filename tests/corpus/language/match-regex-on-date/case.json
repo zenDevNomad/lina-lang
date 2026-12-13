@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "regex",
+    "dates"
+  ],
+  "notes": "A regex case matches only text, so a date falls through to the next case."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.bang",
+  "claim": "`0`, `false` and `\"\"` are values and pass."
+}

@@ -1,0 +1,5 @@
+input payload: {
+  order @(id: Number): { qty: Number }
+} format application/xml
+---
+[payload.order.@id + 1, payload.order.qty * 2]

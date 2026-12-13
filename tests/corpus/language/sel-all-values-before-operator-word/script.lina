@@ -1,0 +1,8 @@
+var p = { codes: { a: 1, b: 2 }, names: { a: "x", b: "y" } }
+---
+{
+  fallback: p.codes.* ?? [0],
+  mapped: p.codes.*
+    map $ + 1,
+  joined: (p.names.*) joinBy ","
+}

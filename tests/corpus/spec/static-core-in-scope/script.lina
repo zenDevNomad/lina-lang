@@ -1,0 +1,3 @@
+import util from "./modules/util.lina"
+---
+util.size([1, 2])

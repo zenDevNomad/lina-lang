@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+{
+  zero: Math.atan(0),
+  one: Math.atan(1),
+  large: Math.atan(1000000),
+  negative: Math.atan(-1)
+}

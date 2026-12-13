@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{ text: Binaries.writeLinesWith(["route A", "route B", "route C"], "UTF-8") as String, hex: Binaries.toHex(Binaries.writeLinesWith(["x", "y"], "UTF-8")) }

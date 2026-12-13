@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.modules.stdlib",
+  "claim": "The functions of `lina::Core` are in scope in every module without an import."
+}

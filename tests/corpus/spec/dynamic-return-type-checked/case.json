@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "It is also checked when the function returns: `var f = (x): Number -> x --- f(\"a\")` fails with `LR001`."
+}

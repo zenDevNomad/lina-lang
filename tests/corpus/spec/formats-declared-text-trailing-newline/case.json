@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.declared",
+  "claim": "so a file holding `42` and a newline meets `Number`. A `String` keeps the line break, and a second line break is not dropped."
+}

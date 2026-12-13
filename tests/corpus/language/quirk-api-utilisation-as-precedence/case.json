@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "rest-facade",
+    "as",
+    "precedence",
+    "format-number",
+    "coercion"
+  ],
+  "notes": "without parentheses `as` binds tighter than `*`, so only the literal 100 is formatted and the string is coerced back to a number for the multiplication"
+}

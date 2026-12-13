@@ -1,0 +1,9 @@
+input payload: {
+  meta: { alpha: String, beta: String, omega: String },
+  none: Null
+}
+---
+{
+  leading: takeWhile(payload.meta, (value, key) -> (key as String) != "omega"),
+  earlyStop: takeWhile(payload.meta, (value, key) -> (key as String) != "beta")
+}

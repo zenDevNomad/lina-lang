@@ -1,0 +1,2 @@
+LR007
+unknown writer property `deferred` for YAML; known properties are `writeDeclaration`, `encoding`, `skipNullOn`

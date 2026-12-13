@@ -1,0 +1,9 @@
+%YAML 1.2
+---
+colon: "key: value"
+numeric: "0042"
+boolish: "true"
+empty: ""
+hash: "#tag"
+dash: "- item"
+space: " lead"

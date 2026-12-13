@@ -1,0 +1,43 @@
+{
+  "pagesRead": [
+    {
+      "page": 1,
+      "rows": 2
+    },
+    {
+      "page": 2,
+      "rows": 1
+    }
+  ],
+  "totalInvoices": 3,
+  "lastPage": true,
+  "invoices": [
+    {
+      "number": "INV-2026-0101",
+      "customer": "Harbor Lights Ltd",
+      "amount": 1250,
+      "currency": "GBP",
+      "status": "PAID",
+      "paid": true
+    },
+    {
+      "number": "INV-2026-0102",
+      "customer": "Kestrel Optics",
+      "amount": 480.75,
+      "currency": "EUR",
+      "status": "OPEN",
+      "paid": false
+    },
+    {
+      "number": "INV-2026-0103",
+      "customer": "Moorland Farms",
+      "amount": 99.9,
+      "currency": "EUR",
+      "status": "OVERDUE",
+      "paid": false
+    }
+  ],
+  "openAmountByCurrency": {
+    "EUR": 580.65
+  }
+}

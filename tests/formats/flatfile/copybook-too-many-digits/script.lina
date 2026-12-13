@@ -1,0 +1,4 @@
+%lina 0.1
+output application/flatfile schemaPath="resources/wide.cpy"
+---
+[{ AMOUNT: 1 }]

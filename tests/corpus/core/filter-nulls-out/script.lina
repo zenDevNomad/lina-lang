@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+[
+  1,
+  null,
+  2,
+  null,
+  3
+]
+  filter $ != null

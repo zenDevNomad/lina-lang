@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var shave = (amount) -> 5 -- 2
+---
+[1, 2]

@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+do {
+  var v = "PX-12" <~ { source: "erp", version: 3 }
+  ---
+  {
+    value: v,
+    meta: v.^,
+    src: v.^source,
+    ver: v.^version
+  }
+}

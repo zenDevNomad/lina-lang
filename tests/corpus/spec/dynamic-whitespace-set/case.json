@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "Other control characters (U+0001, U+001B) and zero-width characters (U+200B, U+FEFF) are not whitespace, so `trim(\"\\u0001a \")` is `\"\\u0001a\"`"
+}

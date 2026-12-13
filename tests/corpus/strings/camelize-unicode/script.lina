@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  accents: Strings.camelize("préféré_numéro"),
+  german: Strings.camelize("straße_ölpreis"),
+  emoji: Strings.camelize("rocket_🚀_launch"),
+  greek: Strings.camelize("άλφα_βήτα")
+}

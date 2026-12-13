@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+Tree.filterTree([1, 2], (v, p) -> p)

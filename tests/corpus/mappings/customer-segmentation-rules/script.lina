@@ -1,0 +1,30 @@
+%lina 0.1
+output application/json
+var segment = (c) -> do {
+  var revenue = sum(c.orders
+    map $.total)
+  ---
+  match ({ revenue: revenue, count: sizeOf(c.orders) }) {
+    s if s.revenue >= 50000 -> "KEY_ACCOUNT",
+    s if s.revenue >= 10000 && s.count >= 5 -> "GROWTH",
+    s if s.count == 0 -> "PROSPECT",
+    _ -> "STANDARD"
+  }
+}
+---
+payload
+  map ((c) -> {
+    id: c.id,
+    name: c.name,
+    segment: segment(c),
+    revenue: sum(c.orders
+      map $.total) ?? 0,
+    lastOrder: ((c.orders
+      orderBy $.date))[(-1)].date ?? null,
+    priceList: match (segment(c)) {
+      "KEY_ACCOUNT" -> "PL-NET-15",
+      "GROWTH" -> "PL-NET-07",
+      _ -> "PL-LIST"
+    }
+  })
+  orderBy -$.revenue

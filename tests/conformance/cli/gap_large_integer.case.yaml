@@ -1,0 +1,10 @@
+command: eval
+module: gap_large_integer.lina
+payload:
+  file: gap_large_integer.payload.json
+expect:
+  json: gap_large_integer.expected.json
+tags:
+- numeric
+covers:
+- numeric

@@ -1,0 +1,12 @@
+command: eval
+module: index_lookup_eval.lina
+payload:
+  file: index_lookup_eval.payload.json
+expect:
+  json: index_lookup_eval.expected.json
+tags:
+- collections
+- strings
+covers:
+- collections
+- strings

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read(write([{ a: "x" }, { n: 1 }], "application/avro", { schemaUrl: "u.avsc" }), "application/avro")

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.errors.catching",
+  "claim": "`try(f) orElse () -> v` gives the result or `v` (a successful `null` is kept); `orElseTry` chains another `try`. `try` catches every catchable kind."
+}

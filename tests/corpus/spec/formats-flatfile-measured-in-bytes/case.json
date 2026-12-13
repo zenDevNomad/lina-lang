@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.flatfile.reader",
+  "claim": "Records are measured in bytes when the encoding is a single-byte charset"
+}

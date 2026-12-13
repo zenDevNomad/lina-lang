@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "fromString",
+    "edge"
+  ],
+  "notes": "Type, subtype and parameter names are lower-cased, and spaces around a parameter value are trimmed."
+}

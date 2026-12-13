@@ -1,0 +1,11 @@
+import try, fail from lina::Runtime
+---
+[
+  try(() -> "a" + payload.n),
+  try(() -> "a" as Number),
+  try(() -> 1 / 0),
+  try(() -> nope),
+  try(() -> payload.missing!),
+  try(() -> fail("x"))
+]
+  map $.error.kind

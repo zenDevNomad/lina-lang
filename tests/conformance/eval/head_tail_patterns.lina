@@ -1,0 +1,19 @@
+%lina 0.1
+output application/json
+var total = (xs) -> match (xs) {
+  [] -> 0,
+  [head, ...tail] -> head + total(tail)
+}
+var keys = (o) -> match (o) {
+  {(k): v, ...rest} -> [k] ++ keys(rest),
+  _ -> []
+}
+---
+{
+  total: total(payload.numbers),
+  keys: keys(payload.object),
+  kind: payload.numbers map (n) -> match (n) {
+    f: (Number) -> Number -> "function",
+    _ -> "number"
+  }
+}

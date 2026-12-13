@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+payload.Orders.*Order
+  filter $.@channel == "B2B"
+  map ((o) -> {
+    id: o.@id,
+    lines: o.*Line
+      map { sku: $.@sku, qty: $ as Number }
+  })

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "mergeWith",
+    "edge"
+  ],
+  "notes": "mergeWith is shallow, a nested object on the right replaces the left one entirely"
+}

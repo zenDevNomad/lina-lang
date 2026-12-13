@@ -1,0 +1,10 @@
+command: eval
+module: casing_eval.lina
+payload:
+  file: casing_eval.payload.json
+expect:
+  json: casing_eval.expected.json
+tags:
+- strings
+covers:
+- strings

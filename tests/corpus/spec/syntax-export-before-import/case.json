@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "`export` marks a `var`, `type` or `schema` as visible to importing modules; it MUST NOT precede other declarations."
+}

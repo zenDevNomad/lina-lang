@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.encodings",
+  "claim": "JSON, NDJSON, properties and URL-encoded forms skip one leading UTF-8 BOM"
+}

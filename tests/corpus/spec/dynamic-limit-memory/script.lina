@@ -1,0 +1,4 @@
+output application/json
+---
+sizeOf(1 to 1000000
+  map ((i) -> { id: i, name: "item $(i)" }))

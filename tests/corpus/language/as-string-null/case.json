@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "as",
+    "coercion",
+    "null",
+    "error"
+  ],
+  "notes": "Coercing a null literal to String fails instead of passing null through."
+}

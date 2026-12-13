@@ -1,0 +1,7 @@
+{
+  "payments": [
+    {"ref": "SEPA-01", "amount": 1450.00, "booked": 1450.0, "fee": 0.50},
+    {"ref": "SEPA-02", "amount": 312.40, "booked": 321.40, "fee": 1.5e0},
+    {"ref": "SEPA-03", "amount": 75.00, "booked": 75, "fee": 0.00}
+  ]
+}

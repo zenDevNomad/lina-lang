@@ -1,0 +1,18 @@
+{
+  "tags": [
+    "order",
+    "xml",
+    "idoc",
+    "precedence",
+    "namespaces",
+    "attributes",
+    "date-format",
+    "number-format",
+    "map",
+    "default"
+  ],
+  "params": {
+    "senderPartner": "WEBSHOP01"
+  },
+  "notes": "POSEX puts parentheses around the product before `as String`, because `as` binds tighter than `*`: without them `10 as String` would be multiplied, which fails."
+}

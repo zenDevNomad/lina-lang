@@ -1,0 +1,1 @@
+[keysOf(payload.^), payload.^mediaType, payload.a.^raw]

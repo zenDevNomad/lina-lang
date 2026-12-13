@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+---
+{
+  eu: "07.03.2024" as Date { format: "dd.MM.yyyy" },
+  us: "03/07/2024" as Date { format: "MM/dd/yyyy" },
+  compact: "20240307" as Date { format: "yyyyMMdd" },
+  named: "7 March 2024" as Date { format: "d MMMM yyyy" },
+  short: "07-Mar-24" as Date { format: "dd-MMM-yy" }
+}

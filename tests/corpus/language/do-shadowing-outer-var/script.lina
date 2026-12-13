@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+var region = "EMEA"
+---
+{
+  inner: do {
+    var region = "APAC"
+    ---
+    region
+  },
+  outer: region
+}

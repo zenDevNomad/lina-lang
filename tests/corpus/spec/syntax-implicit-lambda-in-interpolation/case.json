@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "The operand becomes the lambda's body when it uses `$`, `$$` or `$$$` anywhere (inside an object, a call or an interpolation such as `\"$($.name)!\"` too)."
+}

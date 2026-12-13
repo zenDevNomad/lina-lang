@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "operators",
+    "checker",
+    "error"
+  ],
+  "notes": "the checker names the prefix ! operator."
+}

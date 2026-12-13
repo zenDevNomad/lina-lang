@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "functionParamTypes",
+    "functionReturnType",
+    "function",
+    "null"
+  ],
+  "notes": "a lambda without a declared return type yields null from functionReturnType."
+}

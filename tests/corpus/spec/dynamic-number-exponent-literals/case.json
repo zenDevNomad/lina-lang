@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.numbers.printing",
+  "claim": "Literals that are already in exponent form keep their digits: `1.0E+20` prints `1.0E+20` and `1.20E+5` prints `1.20E+5`. `+`, `-` and `*` on two integral values that fit in 64 bits compute with integers, so `1e2 * 1` is `100`, while `1e2 * 1.5` is `1.5E+2`."
+}

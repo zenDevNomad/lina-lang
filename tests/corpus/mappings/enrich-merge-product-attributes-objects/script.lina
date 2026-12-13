@@ -1,0 +1,32 @@
+%lina 0.1
+output application/json
+import { mergeWith, keySet, everyEntry } from "lina::core::Objects"
+var required = [
+  "gtin",
+  "title",
+  "brand",
+  "packSize"
+]
+var missingFields = (o: Object): Array<String> -> required
+  filter ((f) -> isEmpty(o[(f)]))
+var usedOverrideKeys = payload.products.gtin
+  filter ((g) -> vars.overrides[(g)] != null)
+---
+{
+  products: payload.products
+    map ((p) -> do {
+      var overrides = vars.overrides[(p.gtin)] ?? {}
+      var merged = p mergeWith overrides
+        filterObject ((v) -> v != null)
+      ---
+      merged ++ {
+        overriddenFields: keySet(overrides)
+          map $ as String,
+        complete: merged everyEntry ((v, k) -> !isEmpty(v)),
+        missing: missingFields(merged)
+      }
+    }),
+  orphanOverrides: keysOf(vars.overrides)
+    map $ as String
+    filter ((k) -> !(usedOverrideKeys contains k))
+}

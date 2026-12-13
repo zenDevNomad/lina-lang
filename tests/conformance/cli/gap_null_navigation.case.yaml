@@ -1,0 +1,10 @@
+command: eval
+module: gap_null_navigation.lina
+payload:
+  file: gap_null_navigation.payload.json
+expect:
+  json: gap_null_navigation.expected.json
+tags:
+- selectors
+covers:
+- selectors

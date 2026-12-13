@@ -1,0 +1,15 @@
+%lina 0.1
+output application/lina
+var tagged = [1, 2] <~ { batch: "B7" }
+---
+{
+  code: "A1" <~ { origin: "legacy" },
+  replaced: (("v" <~ { a: 1, b: 2 }) <~ { b: 3 }).^,
+  kept: tagged.^batch,
+  dropped: (tagged map (x) -> x * 2).^,
+  concatenated: (tagged ++ [3]).^,
+  equal: tagged == [1, 2],
+  precedence: ([1] ++ [2] <~ { n: 2 }).^n,
+  chained: [3] <~ { a: 1 } <~ { b: 2 },
+  onNull: (null <~ { why: "absent" }).^why
+}

@@ -1,0 +1,15 @@
+%lina 0.1
+output application/csv
+---
+[
+  {
+    plan: "basic",
+    term: |P12M|,
+    grace: |PT72H|
+  },
+  {
+    plan: "pro",
+    term: |P2Y|,
+    grace: |P5D|
+  }
+]

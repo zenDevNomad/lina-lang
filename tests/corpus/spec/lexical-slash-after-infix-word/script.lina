@@ -1,0 +1,8 @@
+var a = [1, 2]
+var b = 4
+var text = "aXa"
+---
+[
+  a contains b / 2,
+  text replace /a/ with "b"
+]

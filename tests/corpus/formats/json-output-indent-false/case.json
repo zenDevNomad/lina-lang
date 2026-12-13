@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "json",
+    "writer-properties"
+  ],
+  "notes": "compact output still puts a space after each colon but none after commas."
+}

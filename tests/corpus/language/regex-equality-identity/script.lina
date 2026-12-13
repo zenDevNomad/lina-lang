@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+do {
+  var r = /a+/
+  ---
+  {
+    same: r == r,
+    literals: /a+/ == /a+/,
+    different: /a+/ != /a+/,
+    inArrays: [/a/] == [/a/]
+  }
+}

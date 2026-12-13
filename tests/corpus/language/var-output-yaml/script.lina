@@ -1,0 +1,4 @@
+%lina 0.1
+output application/yaml
+---
+{ fleet: [{ id: "TR-1", km: 1200.5 }], active: true }

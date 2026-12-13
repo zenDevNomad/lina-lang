@@ -1,0 +1,5 @@
+%lina 0.1
+output application/lina
+import Dates from "lina::core::Dates"
+---
+{ start: Dates.atBeginningOfMonth("2024-03-07" as Date), leap: isLeapYear("2024-03-07" as Date) }

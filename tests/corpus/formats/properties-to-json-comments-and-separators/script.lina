@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  host: payload."smtp.host",
+  port: payload."smtp.port",
+  from: payload."smtp.from",
+  count: sizeOf(payload)
+}

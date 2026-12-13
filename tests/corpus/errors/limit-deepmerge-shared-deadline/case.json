@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "deepMerge",
+    "timeout"
+  ],
+  "notes": "`deepMerge` checks the deadline as it merges objects whose parts are shared",
+  "flags": [
+    "--timeout=20ms"
+  ]
+}

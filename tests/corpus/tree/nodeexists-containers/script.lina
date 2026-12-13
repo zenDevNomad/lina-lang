@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+---
+{
+  objNode: Tree.nodeExists({ a: { b: 1 } }, (v, p) -> v is Object && v.b == 1),
+  arrNode: Tree.nodeExists({ a: [1, 2] }, (v, p) -> v is Array)
+}

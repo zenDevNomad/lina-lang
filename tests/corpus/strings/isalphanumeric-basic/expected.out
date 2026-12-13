@@ -1,0 +1,9 @@
+{
+  "mixed": true,
+  "letters": true,
+  "digits": true,
+  "dash": false,
+  "space": false,
+  "empty": false,
+  "nullInput": false
+}

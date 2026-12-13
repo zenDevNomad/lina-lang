@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "do",
+    "import"
+  ],
+  "notes": "An import inside a do block applies to that block."
+}

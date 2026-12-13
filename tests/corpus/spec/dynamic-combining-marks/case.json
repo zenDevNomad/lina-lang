@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "so the decomposed `\"cafe\\u0301Bar\"` splits like `\"caféBar\"`: `underscore` gives `\"cafe\\u0301_bar\"`"
+}

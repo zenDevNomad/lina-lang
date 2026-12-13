@@ -1,0 +1,10 @@
+{
+  "host": "pg.internal",
+  "ports": [
+    5432,
+    5433
+  ],
+  "second": 5433,
+  "typePort": "Number",
+  "flag": true
+}

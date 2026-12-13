@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Labels from "shop::Labels"
+import { label } from "shop::Labels"
+---
+[label("7"), Labels.label("b", 2), label("$(max([7, 3]) ?? 0)")]

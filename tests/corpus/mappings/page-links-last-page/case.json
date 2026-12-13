@@ -1,0 +1,14 @@
+{
+  "tags": [
+    "pagination",
+    "links",
+    "params",
+    "conditional-fields",
+    "edge"
+  ],
+  "notes": "on the last partial page the next link is omitted and prev points one page back",
+  "params": {
+    "offset": "80",
+    "limit": "20"
+  }
+}

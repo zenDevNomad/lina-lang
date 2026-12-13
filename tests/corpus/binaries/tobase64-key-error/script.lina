@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { toBase64 } from "lina::core::Binaries"
+---
+toBase64("k" as Key)

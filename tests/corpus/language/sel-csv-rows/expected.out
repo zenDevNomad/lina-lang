@@ -1,0 +1,18 @@
+{
+  "names": [
+    "Ada",
+    "Bo",
+    "Cy"
+  ],
+  "firstRow": {
+    "name": "Ada",
+    "city": "Leeds",
+    "balance": "100.5"
+  },
+  "lastCity": "Bath",
+  "cities": [
+    "Leeds",
+    "York",
+    "Bath"
+  ]
+}

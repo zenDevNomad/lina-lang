@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+---
+{
+  tokyo: |2024-03-10T00:00:00Z| >> "Asia/Tokyo",
+  kolkata: |2024-03-10T00:00:00Z| >> "Asia/Kolkata",
+  kathmandu: |2024-03-10T00:00:00Z| >> "Asia/Kathmandu",
+  sydney: |2024-03-10T00:00:00Z| >> "Australia/Sydney",
+  utc: |2024-03-10T00:00:00+04:00| >> "UTC"
+}

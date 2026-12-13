@@ -1,0 +1,10 @@
+type DeDate = Date { format: "dd.MM.yyyy" }
+type Amount = Number { format: "#,##0.00" }
+input payload: Array<{ day: DeDate, amount: Amount }> format application/csv separator=";"
+---
+payload
+  map {
+    day: $.day as String,
+    amount: $.amount + 0,
+    meta: $.day.^
+  }

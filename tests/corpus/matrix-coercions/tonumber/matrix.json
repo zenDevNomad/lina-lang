@@ -1,0 +1,3469 @@
+{
+  "module": "lina::util::Coercions",
+  "function": "toNumber",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String | Key | DateTime | Period`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-02-29T10:20:30Z|)\n",
+      "out": "1709202030"
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-03-10T02:30:00.5-05:00|)\n",
+      "out": "1710055800"
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|PT1H30M|)\n",
+      "out": "5400"
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Function `(x) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Function `(x, y) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"k\" as Key)\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"k\"` to Number"
+      }
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(-3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(-2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(-0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `0`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take null"
+      }
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber({ a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber({ a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|P1Y2M3D|)\n",
+      "err": {
+        "code": "LR002",
+        "message": "the period `P1Y2M3D` has both months and days, so it has no single number"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(/a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"a😀b\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"a😀b\"` to Number"
+      }
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"é\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"é\"` to Number"
+      }
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"2024-02-29\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"2024-02-29\"` to Number"
+      }
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"-1.5\")\n",
+      "out": "-1.5"
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"123\")\n",
+      "out": "123"
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"İı\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"İı\"` to Number"
+      }
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"\"` to Number"
+      }
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"Straße\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"Straße\"` to Number"
+      }
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"  a b  \")\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"  a b  \"` to Number"
+      }
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"hello World\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"hello World\"` to Number"
+      }
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `0`"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"abc\"` to Number"
+      }
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String | Key | DateTime | Period`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` is not a valid unit here"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` is not a valid unit here"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `1.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|PT1H30M|, \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` is not a valid unit here"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber((x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Function `(x) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber((x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Function `(x, y) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `123456789012345678901234567890` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`k` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(-3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `-3` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(-2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `-2.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(-0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber({}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|P1Y2M3D|, \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` is not a valid unit here"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(/a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"a😀b\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`a😀b` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"é\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`é` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"2024-02-29\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`2024-02-29` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"-1.5\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`-1.5` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"123\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`123` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"İı\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`İı` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"Straße\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`Straße` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"  a b  \", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`  a b  ` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"hello World\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`hello World` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `0.000001` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Null`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Null`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `2`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"k\" as Key)\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `k`"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `0`"
+      }
+    },
+    {
+      "id": "o1-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", null)\n",
+      "err": {
+        "code": "LR002",
+        "message": "cannot convert String `\"abc\"` to Number"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"a😀b\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `a😀b`"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"é\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `é`"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"2024-02-29\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `2024-02-29`"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"-1.5\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `-1.5`"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"123\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `123`"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"İı\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `İı`"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format ``"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"Straße\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `Straße`"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"  a b  \")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `  a b  `"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"hello World\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `hello World`"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `0`"
+      }
+    },
+    {
+      "id": "o1-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take null and null"
+      }
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([null, 1, \"x\"], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[null, 1, \"x\"]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([[1], [2, 3]], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[[1], [2, 3]]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([3, 1, 2], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[3, 1, 2]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber([\"b\", \"a\", \"c\"], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Array `[\"b\", \"a\", \"c\"]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\" as Binary, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String | Key | DateTime | Period`, got `Binary`"
+      }
+    },
+    {
+      "id": "o2-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-02-29|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Date `|2024-02-29|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-02-29T10:20:30Z|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` is not a valid unit here"
+      }
+    },
+    {
+      "id": "o2-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-03-10T02:30:00.5-05:00|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` is not a valid unit here"
+      }
+    },
+    {
+      "id": "o2-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(1.5, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `1.5`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|PT1H30M|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` is not a valid unit here"
+      }
+    },
+    {
+      "id": "o2-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(false, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Boolean `false`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(upper, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Function `(text:String) -> …`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber((x) -> x, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Function `(x) -> …`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber((x, y) -> x, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Function `(x, y) -> …`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(123456789012345678901234567890, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `123456789012345678901234567890`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(2, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `2`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"k\" as Key, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|2024-02-29T10:20:30|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take LocalDateTime `|2024-02-29T10:20:30|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|10:20:30|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take LocalTime `|10:20:30|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(-3, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `-3`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(-2.5, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `-2.5`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(-0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `0`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(null, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take null, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber({ a: 1, b: \"x\" }, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Object `{a: 1, b: \"x\"}`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber({}, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Object `{}`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber({ a: { b: [1, null] }, c: null }, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Object `{a: {b: [1, null]}, c: null}`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|P1Y2M3D|, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` is not a valid unit here"
+      }
+    },
+    {
+      "id": "o2-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(to(1, 3), \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Range `[1, 2, 3]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(/a(b)?/, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Regex `/a(b)?/`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"a😀b\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"é\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"2024-02-29\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"-1.5\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"123\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"İı\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"Straße\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"  a b  \", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"hello World\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|10:20:30+01:00|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Time `|10:20:30+01:00|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(|-05:00|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take TimeZone `|-05:00|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(0.000001, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `0.000001`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(true, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Boolean `true`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Number `0`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", [\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o2-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o2-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o2-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o2-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `1.5`"
+      }
+    },
+    {
+      "id": "o2-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o2-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Boolean `false`"
+      }
+    },
+    {
+      "id": "o2-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o2-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", (x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Null`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o2-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", (x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Null`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o2-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o2-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `2`"
+      }
+    },
+    {
+      "id": "o2-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", -3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `-3`"
+      }
+    },
+    {
+      "id": "o2-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", -2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "o2-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", -0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `0`"
+      }
+    },
+    {
+      "id": "o2-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", null, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", {}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{}`"
+      }
+    },
+    {
+      "id": "o2-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", { a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o2-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o2-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o2-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", /a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o2-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"a😀b\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"é\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"2024-02-29\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"-1.5\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"123\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"İı\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"Straße\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"  a b  \", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"hello World\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o2-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o2-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", |-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "o2-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Boolean `true`"
+      }
+    },
+    {
+      "id": "o2-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", 0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `0`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o2-a2-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o2-a2-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o2-a2-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o2-a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o2-a2-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a2-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `1.5`"
+      }
+    },
+    {
+      "id": "o2-a2-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o2-a2-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Boolean `false`"
+      }
+    },
+    {
+      "id": "o2-a2-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o2-a2-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Null`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o2-a2-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Null`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o2-a2-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o2-a2-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `2`"
+      }
+    },
+    {
+      "id": "o2-a2-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"k\" as Key)\n",
+      "err": {
+        "code": "LR001",
+        "message": "`k` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a2-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o2-a2-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `-3`"
+      }
+    },
+    {
+      "id": "o2-a2-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `-2.5`"
+      }
+    },
+    {
+      "id": "o2-a2-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `0`"
+      }
+    },
+    {
+      "id": "o2-a2-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", null)\n",
+      "err": {
+        "code": "LR002",
+        "message": "`abc` does not match the number format `abc`"
+      }
+    },
+    {
+      "id": "o2-a2-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o2-a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{}`"
+      }
+    },
+    {
+      "id": "o2-a2-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o2-a2-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o2-a2-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o2-a2-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o2-a2-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"a😀b\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`a😀b` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"é\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`é` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"2024-02-29\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`2024-02-29` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"-1.5\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`-1.5` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"123\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`123` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"İı\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`İı` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"Straße\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`Straße` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"  a b  \")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`  a b  ` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"hello World\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`hello World` is not a language tag such as `de` or `de-CH`"
+      }
+    },
+    {
+      "id": "o2-a2-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o2-a2-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o2-a2-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `0.000001`"
+      }
+    },
+    {
+      "id": "o2-a2-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Boolean `true`"
+      }
+    },
+    {
+      "id": "o2-a2-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Number `0`"
+      }
+    },
+    {
+      "id": "o2-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(null, null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take null, null and null"
+      }
+    },
+    {
+      "id": "o2-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\n---\nCoercions.toNumber(\"abc\", \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "Lina has no locale data for `abc`: the languages are `en`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `ja` and `ru`, with an optional region (`de-CH`)"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\nns ns0 http://example.com/ns0\n---\nCoercions.toNumber(ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\nns ns0 http://example.com/ns0\n---\nCoercions.toNumber(ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\nns ns0 http://example.com/ns0\n---\nCoercions.toNumber(\"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\nns ns0 http://example.com/ns0\n---\nCoercions.toNumber(ns0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String | Key | DateTime | Period`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`toNumber` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\nns ns0 http://example.com/ns0\n---\nCoercions.toNumber(\"abc\", ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a2-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Coercions from \"lina::util::Coercions\"\nns ns0 http://example.com/ns0\n---\nCoercions.toNumber(\"abc\", \"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "expected String, got Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    }
+  ]
+}

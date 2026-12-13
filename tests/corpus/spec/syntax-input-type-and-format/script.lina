@@ -1,0 +1,4 @@
+input payload: Array<{ a: Number }> format application/csv
+---
+payload
+  map $.a + 1

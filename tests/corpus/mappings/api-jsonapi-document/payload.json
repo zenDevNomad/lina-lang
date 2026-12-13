@@ -1,0 +1,7 @@
+{
+  "articles": [
+    {"id": 301, "title": "Night trains are back", "publishedAt": "2026-09-30", "body": "Sleeper services return to the Alps this winter", "tags": ["rail", "travel"], "author": {"id": 7, "name": "Ida Moser", "handle": "@idamoser"}},
+    {"id": 302, "title": "Heat pumps in old buildings", "publishedAt": "2026-10-02", "body": "Retrofits work better than expected", "tags": ["energy"], "author": {"id": 9, "name": "Tomas Varga"}},
+    {"id": 303, "title": "Regional ticket prices", "publishedAt": "2026-10-11", "body": "Fares rise by four percent", "tags": [], "author": {"id": 7, "name": "Ida Moser", "handle": "@idamoser"}}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.types",
+  "claim": "Other names take the arguments of their declaration (`type Box<T> = …`, `Box<Number>`), and `Type<T>` and `Dictionary<T>` take one."
+}

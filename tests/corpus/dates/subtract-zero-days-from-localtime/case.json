@@ -1,0 +1,4 @@
+{
+  "tags": ["arithmetic", "localtime", "period", "edge", "error"],
+  "notes": "A LocalTime takes no date period, even a zero one."
+}

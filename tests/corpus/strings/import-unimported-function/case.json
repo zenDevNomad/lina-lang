@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "import",
+    "error"
+  ],
+  "notes": "only the listed names are in scope after a named import"
+}

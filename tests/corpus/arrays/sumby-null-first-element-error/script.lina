@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.sumBy([{}, { v: 1 }], (x) -> x.v)

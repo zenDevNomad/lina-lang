@@ -1,0 +1,9 @@
+var customerKey = "customer-name"
+var regionKey = "region"
+---
+{
+  customerName: payload[customerKey],
+  region: payload.meta[regionKey],
+  lastLetter: payload.word[-1],
+  missing: payload.meta["missing"]
+}

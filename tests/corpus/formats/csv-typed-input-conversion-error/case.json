@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "csv",
+    "input",
+    "contract",
+    "error"
+  ],
+  "notes": "text that does not read as the declared type fails before the run, naming row and column."
+}

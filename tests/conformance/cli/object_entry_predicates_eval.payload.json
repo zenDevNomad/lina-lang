@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "region": "eu",
+    "tier": "gold",
+    "secret": "s3"
+  },
+  "empty": {},
+  "none": null
+}

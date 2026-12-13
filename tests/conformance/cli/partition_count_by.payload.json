@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "active": true, "region": "eu" },
+    { "active": false, "region": "us" },
+    { "active": true, "region": "eu" }
+  ]
+}

@@ -1,0 +1,1 @@
+[read("<r>\n  <a>1</a>\n</r>", "xml"), read("<r>\n  <a>1</a>\n</r>", "xml", { nullValueOn: "empty" })]

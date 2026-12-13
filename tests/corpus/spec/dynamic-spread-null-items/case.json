@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.objects",
+  "claim": "A null spreads nothing, and so does a null item of an Array, as a null is no value to select from ([4.3](#dyn.null)): `{(xs)}` with `xs` = `[{a: 1}, null, {b: 2}]` is `{a: 1, b: 2}`."
+}

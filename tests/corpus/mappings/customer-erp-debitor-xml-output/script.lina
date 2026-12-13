@@ -1,0 +1,27 @@
+%lina 0.1
+output application/xml
+ns d http://schemas.alder-erp.example/debitor/v2
+ns xsi http://www.w3.org/2001/XMLSchema-instance
+---
+{
+  d#Debitors @(source: "CRM", count: sizeOf(payload)): {
+    (payload
+      map ((c) -> {
+        d#Debitor @(id: c.crmId, (vip: "true") if c.vip ?? false): {
+          d#Name: c.company,
+          d#VatNumber @((xsi#nil: true) if c.vat == null): if (c.vat == null)
+            null
+          else
+            upper(c.vat),
+          d#Address: {
+            d#Line1: c.address.line1,
+            (d#Line2: c.address.line2) if !isEmpty(c.address.line2),
+            d#Postcode: c.address.postcode,
+            d#Town: c.address.town,
+            d#Country: upper(c.address.country ?? "ie")
+          },
+          d#CreditLimit @(currency: c.currency ?? "EUR"): c.creditLimit ?? 0
+        }
+      }))
+  }
+}

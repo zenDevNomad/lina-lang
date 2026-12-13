@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "A name MAY be declared several times when every declaration is a lambda without a declared type: the declarations form one overloaded function, which dispatches on the number and types of the arguments ([4](dynamic.md#dyn)); this holds in the header and in a `do` block."
+}

@@ -1,0 +1,6 @@
+import try, failIf from lina::Runtime
+---
+[
+  1 failIf ((v) -> v > 1),
+  try(() -> failIf(5, (v) -> v > 1, "too big")).error.message
+]

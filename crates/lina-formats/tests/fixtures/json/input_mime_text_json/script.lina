@@ -1,0 +1,4 @@
+input payload text/json
+output application/json
+---
+payload

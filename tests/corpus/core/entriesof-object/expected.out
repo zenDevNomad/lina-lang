@@ -1,0 +1,12 @@
+[
+  {
+    "key": "voltage",
+    "value": 230,
+    "attributes": {}
+  },
+  {
+    "key": "phase",
+    "value": "L1",
+    "attributes": {}
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.inputs",
+  "claim": "The media type of the script's `input` directive for that name (`input payload application/json`). It wins over everything the host says."
+}

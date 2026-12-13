@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("base: &b {a: 1, b: 2}\nx:\n  <<: *b\n  b: 9\n", "application/yaml").x

@@ -1,0 +1,10 @@
+{
+  "items": [
+    "Id",
+    "Null"
+  ],
+  "inner": [
+    "String",
+    "Number"
+  ]
+}

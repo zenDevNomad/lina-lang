@@ -1,0 +1,10 @@
+[
+  {
+    "id": "S1",
+    "name": "Sensor A",
+    "unit": "C",
+    "id": "S1",
+    "name": "Site 4",
+    "unit": "F"
+  }
+]

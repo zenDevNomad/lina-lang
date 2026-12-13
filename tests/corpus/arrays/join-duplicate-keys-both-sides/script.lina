@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join([{ acct: "A", tx: 1 }, { acct: "A", tx: 2 }, { acct: "B", tx: 3 }], [{ acct: "A", branch: "north" }, { acct: "A", branch: "south" }], (l) -> l.acct, (r) -> r.acct)

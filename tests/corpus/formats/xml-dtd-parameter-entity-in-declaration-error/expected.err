@@ -1,0 +1,2 @@
+LR007
+cannot read the input `payload` as XML: a parameter entity reference cannot appear inside a declaration in the internal DTD subset (line 1, column 59)

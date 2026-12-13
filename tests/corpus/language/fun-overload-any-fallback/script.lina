@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+var kind = (v: Null) -> "nothing"
+var kind = (v: Object) -> "record"
+var kind = (v: Any) -> "value"
+---
+[
+  kind(null),
+  kind({}),
+  kind(3),
+  kind("x")
+]

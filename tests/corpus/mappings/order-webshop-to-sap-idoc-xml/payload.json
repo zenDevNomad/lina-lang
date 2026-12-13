@@ -1,0 +1,14 @@
+{
+  "order": {
+    "number": "WS-2026-004417",
+    "currency": "EUR",
+    "placedAt": "2026-03-14T22:41:09Z",
+    "customer": {"name": "Brigitte Vandersloot", "erpId": null},
+    "shipping": {"street": "Kanaalweg 18", "city": "Utrecht", "zip": "3526 KL", "country": "nl"},
+    "lines": [
+      {"sku": "TEA-ASSAM-250", "qty": 3, "unitPrice": 7.5},
+      {"sku": "MUG-STONE-BLUE", "qty": 2, "unitPrice": 12.95, "uom": "EA"},
+      {"sku": "KETTLE-GOOSE-1L", "qty": 1, "unitPrice": 49}
+    ]
+  }
+}

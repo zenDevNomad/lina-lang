@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "fromHex",
+    "coercion"
+  ],
+  "notes": "A Number is not text: fromHex takes a String."
+}

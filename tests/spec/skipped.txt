@@ -1,0 +1,183 @@
+# Claims of the specification that are not executed, with the reason: a key
+# line, then an indented `claim:` (quoted from the section, parts separated by
+# ` … `) and `skip:` line. `cargo run -p xtask -- spec-claims` checks the quotes.
+
+lex
+  claim: Lina source (`.lina`, `%lina 0.1`) is tokenized by `crates/lina-lexer/src/lib.rs`, which produces the whole token stream up front, including whitespace, newline and comment tokens, so that the concrete syntax tree is lossless.
+  skip: describes the implementation
+
+lex.comments
+  claim: Comments are kept as trivia tokens, and `lina fmt` preserves them.
+  skip: about the formatter, which lina-formatter's tests check
+
+lex.literals.regex
+  claim: On an `output` or `input` line, in the format text of `schema … format`, and in an `ns` line, `/` is plain text.
+  skip: every case with an `output` directive or an `ns` line relies on it
+
+lex.literals.regex
+  claim: Regex literals are compiled before the script runs. A pattern runs on the `regex` crate, whose matching time is linear in the input, whenever that crate accepts it.
+  skip: describes the implementation; the patterns that need backtracking are checked by their cases
+
+syntax
+  claim: Only the first syntax error is reported.
+  skip: a corpus case records one error; lina-parser's tests check the recovery
+
+syntax.lina.limits
+  claim: An implementation MUST NOT exhaust its stack on any script
+  skip: the fuzz targets check it; the limits themselves have cases
+
+static
+  claim: Language levels live in `crates/lina-runtime/src/levels.rs`; module loading in `crates/lina/src/loader.rs` and `crates/lina-runtime/src/compile.rs`
+  skip: describes the implementation
+
+static.modules.paths
+  claim: The directories in the `LINA_PATH` environment variable, in the same form, follow those given with `--path`.
+  skip: the corpus passes no environment variables; crates/lina-cli/tests/cli.rs checks it
+
+static.modules.paths
+  claim: a symbolic link is followed only when its target is relative and stays inside the directory it is in.
+  skip: the corpus holds no symbolic links; the loader's tests check them
+
+static.modules.paths
+  claim: A file that exists but cannot be read is also `LC011`
+  skip: the corpus cannot hold an unreadable file
+
+static.modules.errors
+  claim: Analysis (`lina analyze`, the language server) reports an error of an imported module at the analyzed script's import that leads to it, as `LC012`, with the module's error as the help.
+  skip: about `lina analyze` and the language server, which `xtask lsp-parity` and lina-lsp's tests check
+
+static.check.principles
+  claim: Builtin signatures come from the registry's signature texts (`upper(text: String): String`, one overload per line); a type name in a signature that the parser does not know becomes `Any`.
+  skip: describes the implementation
+
+static.gating
+  claim: or a warning, which a host can read (`Program::warnings`) while the script runs.
+  skip: a host API, which the lina crate's tests check
+
+static.gating.strict
+  claim: Strict mode turns every checker warning except `LC023` into an error. It is set with `lina analyze <file> --strict` or by a host (`Engine::with_strict_types`).
+  skip: crates/lina-cli/tests/cli.rs checks `--strict` and crates/lina/tests/exhaustiveness.rs checks `LC023` in strict mode
+
+static.gating.strict
+  claim: `lina check` compiles without running, prints errors and warnings, and exits with 4 when there is an error, 0 otherwise.
+  skip: exit codes, which crates/lina-cli/tests/cli.rs checks; the corpus runs `lina check` on every case for its warnings
+
+dyn
+  claim: The value model is implemented in `crates/lina-value`
+  skip: describes the implementation
+
+dyn.eval.order
+  claim: Side effects of `log` happen in that order: `[log("a", 1), log("b", 2)]` logs `a - 1` before `b - 2`.
+  skip: the log goes to standard error, which the corpus does not compare
+
+dyn.eval.laziness
+  claim: on the command line this is still exit code 3.
+  skip: exit codes, which crates/lina-cli/tests/cli.rs checks
+
+dyn.eval.laziness
+  claim: An input given as a stream is read to its end before the script runs and then parsed in the same way; a `payload` that is streamed record by record is read as the script runs.
+  skip: how a host reads streams; the streaming cases of the corpus run with `--stream`
+
+dyn.values
+  claim: Values are immutable. Strings, arrays, objects and binaries are reference counted, so passing them around never copies data.
+  skip: describes the implementation
+
+dyn.values.other
+  claim: A search checks the deadline and cancellation (`LR011`) before it starts. The limit covers all candidate starting positions together, even with a deadline. Native builds with unwinding enabled also check for cancellation as the backtracking engine reads the input.
+  skip: the runtime's deadline and cancellation tests check this
+
+dyn.numbers.overflow
+  claim: Every one of them gives the same bits on every host, target and operating system
+  skip: one run sees one platform; CI runs the corpus on each of them
+
+dyn.ordering
+  claim: **Canonical order for hosts.** Apart from the comparison above, which scripts use, an implementation MUST give hosts a total order over all values that agrees with its equality and with hashing
+  skip: scripts cannot reach this order; lina-value's tests check it
+
+dyn.limits
+  claim: A host MAY change them; the CLI flags of `lina run` map onto them (`crates/lina-cli/src/cli.rs`), and `lina serve` accepts the same limits per run request.
+  skip: host options; crates/lina-cli/tests/serve.rs checks `lina serve`
+
+dyn.limits
+  claim: | String size | 256 MiB |
+  skip: a case would need a 256 MiB string; the limit itself has cases with `--max-string-size`
+
+dyn.limits
+  claim: `log` and the `log*` functions write the logged value in the `application/lina` format, as a string, when the host shows it (`lina run` does)
+  skip: the log goes to standard error, which the corpus does not compare
+
+dyn.limits
+  claim: An error message shows a value by a preview of at most 60 characters ([4.11.1](#dyn.errors.model)), and writes no more of the value than the preview needs
+  skip: a cost, which the perf gate checks
+
+dyn.limits
+  claim: `lina::Runtime::wait` sleeps at most the remaining timeout.
+  skip: a timing, which the runtime's tests check
+
+dyn.limits
+  claim: A run stops promptly at its deadline and on cancellation: in a release build, with inputs of up to 64 MiB and arrays of up to 2 million items, it ends with `LR011` within 50 ms of its deadline or of the cancellation, besides one copy of the longest string the run makes, and a debug build within 250 ms.
+  skip: a timing, which crates/lina/tests/concurrency.rs checks for every path the section lists
+
+dyn.limits
+  claim: `lina repl`'s `:type` describes the first 100 levels and shows deeper parts as `Any`, and values printed for diagnostics show `…` past a fixed depth.
+  skip: about `lina repl`, which the corpus does not run
+
+dyn.limits
+  claim: An implementation walks values with an explicit stack, or grows its stack, rather than recursing on the host's stack once per level.
+  skip: describes the implementation; the deep-value cases check the result
+
+dyn.errors.model
+  claim: Kinds and codes are stable; messages MAY change between releases
+  skip: a promise about releases
+
+dyn.errors.cli
+  claim: An uncaught error ends the run. `lina run` prints it on standard error as `error[CODE]: message` with a source excerpt, or as one JSON object per line with `--diagnostics json`, and exits with the codes below.
+  skip: command-line output and exit codes, which crates/lina-cli/tests/cli.rs checks
+
+errors
+  claim: Codes are defined in `crates/lina-runtime/src/error.rs` (runtime kinds)
+  skip: describes the implementation
+
+errors.families
+  claim: A code MUST keep its meaning across releases ([stability](../stability.md)). Message texts MAY change in any release; hosts and tests SHOULD match on codes, not on messages.
+  skip: a promise about releases
+
+errors.diagnostics
+  claim: A diagnostic carries the code, the severity, a message, and, when known, the source file, line and column (1-based, in characters), an optional help text and a data path.
+  skip: command-line output, which crates/lina-cli/tests/cli.rs checks; the corpus records the code and the first line of the message
+
+errors.diagnostics
+  claim: A host that catches a panic reports `LI099` and MUST stay usable.
+  skip: a host's behaviour, which the hosts' tests check
+
+errors.exit
+  claim: `lina run`, `lina eval` and `lina check` map the most severe diagnostic to an exit code
+  skip: exit codes, which crates/lina-cli/tests/cli.rs checks
+
+errors.catalogue
+  claim: The catalogue of all codes is [docs/error-codes.md](../error-codes.md). It is normative and part of this specification.
+  skip: `xtask error-codes` checks the catalogue against the sources and the corpus
+
+formats
+  claim: The codecs live in the `lina-formats` crate
+  skip: describes the implementation
+
+formats.common.registry
+  claim: Excel, Avro and Protobuf are cargo features of `lina-formats` and of the `lina` crate (`xlsx`, `avro`, `protobuf`), off by default in those crates. The command line and the browser playground enable all three.
+  skip: build configuration
+
+formats.common.resources
+  claim: The codec does not open files itself; the host supplies a resource loader (`lina_formats::ResourceLoader`), and without one the property is an `LR007` error ("the host gives no access to resources").
+  skip: the command line always has a loader; lina-formats' tests check the error
+
+formats.common.resources
+  claim: The file is opened inside its directory one component at a time.
+  skip: the corpus holds no symbolic links or special files; the host's tests check them
+
+formats.multipart.properties
+  claim: Without it one is generated that occurs in no part.
+  skip: a generated boundary is random
+
+formats.flatfile.streaming
+  claim: Without a structure, [`read_records`](#formats.common.streaming) yields the records one at a time
+  skip: a host API; the flat file codec is checked by tests/formats

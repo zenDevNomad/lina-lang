@@ -1,0 +1,88 @@
+{
+  "tree": [
+    {
+      "code": "OU-100",
+      "name": "Management Board",
+      "head": "E-0001",
+      "headcount": 3,
+      "totalHeadcount": 75,
+      "units": [
+        {
+          "code": "OU-210",
+          "name": "Finance",
+          "head": "E-0040",
+          "headcount": 6,
+          "totalHeadcount": 13,
+          "units": [
+            {
+              "code": "OU-211",
+              "name": "Accounts Payable",
+              "head": null,
+              "headcount": 4,
+              "totalHeadcount": 4
+            },
+            {
+              "code": "OU-212",
+              "name": "Controlling",
+              "head": "E-0077",
+              "headcount": 3,
+              "totalHeadcount": 3
+            }
+          ]
+        },
+        {
+          "code": "OU-300",
+          "name": "Operations",
+          "head": "E-0012",
+          "headcount": 18,
+          "totalHeadcount": 59,
+          "units": [
+            {
+              "code": "OU-310",
+              "name": "Warehouse Enns",
+              "head": null,
+              "headcount": 41,
+              "totalHeadcount": 41
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flat": [
+    {
+      "code": "OU-100",
+      "level": 0,
+      "path": "/OU-100"
+    },
+    {
+      "code": "OU-210",
+      "level": 1,
+      "path": "/OU-100/OU-210"
+    },
+    {
+      "code": "OU-211",
+      "level": 2,
+      "path": "/OU-100/OU-210/OU-211"
+    },
+    {
+      "code": "OU-212",
+      "level": 2,
+      "path": "/OU-100/OU-210/OU-212"
+    },
+    {
+      "code": "OU-300",
+      "level": 1,
+      "path": "/OU-100/OU-300"
+    },
+    {
+      "code": "OU-310",
+      "level": 2,
+      "path": "/OU-100/OU-300/OU-310"
+    }
+  ],
+  "vacantHeads": [
+    "OU-211",
+    "OU-310"
+  ]
+}

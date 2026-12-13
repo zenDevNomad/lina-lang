@@ -1,0 +1,5 @@
+{
+  "nul": "fallback",
+  "notNull": "value",
+  "emptyStr": ""
+}

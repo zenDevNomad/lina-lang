@@ -1,0 +1,5 @@
+{
+  ok: |07:45:00-03:00|,
+  custom: |10:00:00Z| as Time {format: "HH:mmXXX"},
+  bad: null
+}

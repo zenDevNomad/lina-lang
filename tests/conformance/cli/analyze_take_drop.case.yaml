@@ -1,0 +1,11 @@
+command: analyze
+module: take_drop.lina
+expect:
+  ok: true
+tags:
+- collections
+- strings
+covers:
+- analysis
+- collections
+- strings

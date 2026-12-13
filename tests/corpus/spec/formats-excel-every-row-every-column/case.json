@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.excel.reader",
+  "claim": "Every row has an entry for every column of the table, so all rows have the same keys"
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "`var f = (x: Object) -> …` rejects `f(\"a\")`"
+}

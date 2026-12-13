@@ -1,0 +1,11 @@
+{
+  "tags": [
+    "rest-facade",
+    "json-api",
+    "relationships",
+    "included",
+    "groupBy",
+    "distinctBy",
+    "flatMap"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "binary",
+    "index",
+    "range"
+  ],
+  "notes": "Indexing a Binary gives a one-byte Binary; a range gives a Binary."
+}

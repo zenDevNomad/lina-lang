@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  strict: "1" == 1,
+  similar: "1" ~= 1,
+  similarDec: "1.0" ~= 1,
+  reverse: 1 ~= "1",
+  notNum: "one" ~= 1
+}

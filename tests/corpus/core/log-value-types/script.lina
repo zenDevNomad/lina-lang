@@ -1,0 +1,9 @@
+var result: Number = log(7)
+---
+[
+  result,
+  logDebug(1),
+  logInfo(2),
+  logWarn(3),
+  logError(4)
+]

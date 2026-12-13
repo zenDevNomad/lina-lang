@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "invoice",
+    "error",
+    "validation",
+    "fail",
+    "Runtime",
+    "sum",
+    "round"
+  ],
+  "notes": "the mapping deliberately aborts when header total and line sum disagree."
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "paramType": "String",
+    "name": "origin",
+    "optional": false
+  },
+  {
+    "paramType": "String",
+    "name": "dest",
+    "optional": false
+  },
+  {
+    "paramType": "Number",
+    "name": "kg",
+    "optional": true
+  }
+]

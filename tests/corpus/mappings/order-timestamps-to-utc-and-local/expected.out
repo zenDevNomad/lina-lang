@@ -1,0 +1,35 @@
+[
+  {
+    "id": "IN-2201",
+    "placedUtc": "2026-01-31T07:45:00Z",
+    "placedWarehouseLocal": "2026-01-31 13:15",
+    "sapDate": "20260131",
+    "promisedBy": "2026-02-02",
+    "leadDays": 4,
+    "late": true,
+    "sameDayDispatch": true,
+    "placedWeekday": "Fri"
+  },
+  {
+    "id": "IN-2202",
+    "placedUtc": "2026-02-26T23:10:00Z",
+    "placedWarehouseLocal": "2026-02-27 04:40",
+    "sapDate": "20260226",
+    "promisedBy": "2026-03-02",
+    "leadDays": 2,
+    "late": false,
+    "sameDayDispatch": false,
+    "placedWeekday": "Fri"
+  },
+  {
+    "id": "IN-2203",
+    "placedUtc": "2026-12-31T19:00:00Z",
+    "placedWarehouseLocal": "2027-01-01 00:30",
+    "sapDate": "20261231",
+    "promisedBy": "2027-01-03",
+    "leadDays": 5,
+    "late": true,
+    "sameDayDispatch": false,
+    "placedWeekday": "Thu"
+  }
+]

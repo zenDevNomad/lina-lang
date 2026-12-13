@@ -1,0 +1,7 @@
+[
+  {"op": "u", "ts_ms": 1760860812300, "before": {"id": 1, "sku": "PLT-A4", "qty": 10}, "after": {"id": 1, "sku": "PLT-A4", "qty": 7}},
+  {"op": "c", "ts_ms": 1760860801000, "before": null, "after": {"id": 2, "sku": "PLT-A5", "qty": 50}},
+  {"op": "d", "ts_ms": 1760860830999, "before": {"id": 3, "sku": "PLT-B1", "qty": 0}, "after": null},
+  {"op": "t", "ts_ms": 1760860840000, "before": null, "after": null},
+  {"op": "u", "ts_ms": 1760860820000, "before": {"id": 2, "sku": "PLT-A5", "qty": 50}, "after": {"id": 2, "sku": "PLT-A5", "qty": 45}}
+]

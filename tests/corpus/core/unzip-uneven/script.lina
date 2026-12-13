@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+unzip([[1, "a", true], [2, "b"], [3, "c", false]])

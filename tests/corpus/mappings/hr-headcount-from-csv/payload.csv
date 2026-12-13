@@ -1,0 +1,7 @@
+id,name,dept,status,salary,fte,hired
+1001,Aigner Martin,Logistics,A,41200,1.0,2015-03-01
+1002,Berger Sophie,Finance,A,58900,0.8,2019-07-15
+1003,Czerny Lukas,Logistics,L,39800,1.0,2021-01-04
+1004,Doppler Eva,Finance,A,63100,1.0,2012-09-01
+1005,Ertl Simon,Logistics,A,44750,0.5,2010-05-17
+1006,Fuchs Hannah,IT,A,71000,1.0,2023-02-01

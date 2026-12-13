@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+find("k1=v1;k2=v2", /(\w)(\d)=/)

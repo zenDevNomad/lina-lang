@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "urlencoded",
+    "input",
+    "contract"
+  ],
+  "notes": "a declared input type reads form values as its types, literal types included."
+}

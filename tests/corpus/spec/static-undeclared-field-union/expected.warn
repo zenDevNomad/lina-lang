@@ -1,0 +1,1 @@
+LC019 the field `name` is not declared on every member of `{id: Number} | {name: String}`

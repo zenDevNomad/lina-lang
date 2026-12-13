@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  http: Coercions.toUri("https://x.example/a?b=1#c"),
+  urn: Coercions.toUri("urn:isbn:9780000000000"),
+  relative: Coercions.toUri("../docs/a.pdf"),
+  empty: Coercions.toUri("")
+}

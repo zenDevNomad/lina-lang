@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.functions",
+  "claim": "A function value cannot be written by an output format: writing `{f: (x) -> x}` as JSON fails with `LR007` (\"cannot write a Function as JSON\")."
+}

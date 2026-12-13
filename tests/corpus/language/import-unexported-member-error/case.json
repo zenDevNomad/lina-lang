@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "import",
+    "export",
+    "error"
+  ],
+  "notes": "only exported declarations are visible to importers."
+}

@@ -1,0 +1,343 @@
+================================================================================
+library module with annotations and overloads
+================================================================================
+
+import * from "acme::Utils"
+@TailRec
+var sum = (n, acc = 0) -> if (n == 0) acc else sum(n - 1, acc + n)
+@Since(version = "1.0")
+var f = (a: String) -> a
+var f = (a: Number) -> a
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (import_declaration
+      (string)))
+  (header_item
+    (variable_declaration
+      (annotation
+        (identifier))
+      (identifier)
+      (lambda_expression
+        (parameter
+          (identifier))
+        (parameter
+          (identifier)
+          (number))
+        (if_expression
+          (binary_expression
+            (identifier)
+            (number))
+          (identifier)
+          (call_expression
+            (identifier)
+            (binary_expression
+              (identifier)
+              (number))
+            (binary_expression
+              (identifier)
+              (identifier)))))))
+  (header_item
+    (variable_declaration
+      (annotation
+        (identifier)
+        (annotation_argument
+          (identifier)
+          (string)))
+      (identifier)
+      (lambda_expression
+        (parameter
+          (identifier)
+          (type_expression
+            (primitive_type)))
+        (identifier))))
+  (header_item
+    (variable_declaration
+      (identifier)
+      (lambda_expression
+        (parameter
+          (identifier)
+          (type_expression
+            (primitive_type)))
+        (identifier)))))
+
+================================================================================
+regex literals, exponents and infix functions
+================================================================================
+
+[text replace /a\/b/ with "c", x / 2, 1.5e-3, "abc" match /b/, "banana" find "an"]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (array
+    (infix_call_expression
+      (infix_call_expression
+        (identifier)
+        (identifier)
+        (regex))
+      (identifier)
+      (string))
+    (binary_expression
+      (identifier)
+      (number))
+    (number)
+    (infix_call_expression
+      (string)
+      (identifier)
+      (regex))
+    (infix_call_expression
+      (string)
+      (identifier)
+      (string))))
+
+================================================================================
+namespace, multi-value and descendant selectors
+================================================================================
+
+[x.#, x..*name, x.*@id, x..@id, x..#, (x.a)[0]]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (array
+    (namespace_selector_expression
+      (identifier))
+    (descendant_multi_selector_expression
+      (identifier)
+      (identifier))
+    (immediate_selector_expression
+      (identifier)
+      (identifier))
+    (descendant_attribute_selector_expression
+      (identifier)
+      (identifier))
+    (descendant_attribute_selector_expression
+      (identifier))
+    (subscript_expression
+      (parenthesized_expression
+        (member_expression
+          (identifier)
+          (identifier)))
+      (number))))
+
+================================================================================
+XML attribute spreads and attributes of dynamic keys
+================================================================================
+
+{ k @((attrs), (b: 2) if c): 1, (key) @(n: 1): 2 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (object
+    (object_field
+      (identifier)
+      (key_attributes
+        (object_field
+          (identifier))
+        (object_field
+          (identifier)
+          (number)
+          (identifier)))
+      (number))
+    (object_field
+      (identifier)
+      (key_attributes
+        (object_field
+          (identifier)
+          (number)))
+      (number))))
+
+================================================================================
+named imports and annotation declarations
+================================================================================
+
+import { camelize, capitalize as cap } from "lina::core::Strings"
+@AnnotationTarget(targets = ["Parameter"])
+annotation Unit(name: String, scale: Number = 1)
+var f = (@Unit(name = "cm") length) -> length
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (import_declaration
+      (import_names
+        (import_name
+          (identifier))
+        (import_name
+          (identifier)
+          (identifier)))
+      (string)))
+  (header_item
+    (annotation_declaration
+      (annotation
+        (identifier)
+        (annotation_argument
+          (identifier)
+          (array
+            (string))))
+      (identifier)
+      (parameter
+        (identifier)
+        (type_expression
+          (primitive_type)))
+      (parameter
+        (identifier)
+        (type_expression
+          (primitive_type))
+        (number))))
+  (header_item
+    (variable_declaration
+      (identifier)
+      (lambda_expression
+        (parameter
+          (annotation
+            (identifier)
+            (annotation_argument
+              (identifier)
+              (string)))
+          (identifier))
+        (identifier)))))
+
+================================================================================
+implicit parameters, temporal literals and qualified names
+================================================================================
+
+import camelize, capitalize as cap from lina::core::Strings
+import lina::core::Arrays as A
+import S from "lina::core::Strings"
+input payload application/csv separator=";"
+---
+{
+  a: payload.items map $.name,
+  b: [1, 2] reduce ($$ + $),
+  c: payload.o mapObject ($$): $ + 1,
+  d: payload.items[?($.price > 1)],
+  e: |2024-01-15| + |P1D|,
+  f: lina::core::Strings::camelize("a b"),
+  g: true || false
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (import_declaration
+      (import_name
+        (identifier))
+      (import_name
+        (identifier)
+        (identifier))
+      (module_path
+        (identifier)
+        (identifier)
+        (identifier))))
+  (header_item
+    (import_declaration
+      (module_path
+        (identifier)
+        (identifier)
+        (identifier))
+      (identifier)))
+  (header_item
+    (import_declaration
+      (identifier)
+      (string)))
+  (header_item
+    (input_declaration
+      (identifier)
+      (format_spec)))
+  (object
+    (object_field
+      (identifier)
+      (transform_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (member_expression
+          (implicit_parameter)
+          (identifier))))
+    (object_field
+      (identifier)
+      (infix_call_expression
+        (array
+          (number)
+          (number))
+        (identifier)
+        (parenthesized_expression
+          (binary_expression
+            (implicit_parameter)
+            (implicit_parameter)))))
+    (object_field
+      (identifier)
+      (transform_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (bare_field
+          (implicit_parameter)
+          (binary_expression
+            (implicit_parameter)
+            (number)))))
+    (object_field
+      (identifier)
+      (filter_selector_expression
+        (member_expression
+          (identifier)
+          (identifier))
+        (parenthesized_expression
+          (binary_expression
+            (member_expression
+              (implicit_parameter)
+              (identifier))
+            (number)))))
+    (object_field
+      (identifier)
+      (binary_expression
+        (temporal)
+        (temporal)))
+    (object_field
+      (identifier)
+      (call_expression
+        (qualified_identifier
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier))
+        (string)))
+    (object_field
+      (identifier)
+      (binary_expression
+        (boolean)
+        (boolean)))))
+
+================================================================================
+module paths of one segment
+================================================================================
+
+import * from Util
+import same, other as o from Local
+---
+same(1)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (header_item
+    (import_declaration
+      (module_path)))
+  (header_item
+    (import_declaration
+      (import_name
+        (identifier))
+      (import_name
+        (identifier)
+        (identifier))
+      (module_path)))
+  (call_expression
+    (identifier)
+    (number)))

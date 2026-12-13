@@ -1,0 +1,3 @@
+ns h http://example.com/html // the HTML namespace
+---
+{ h#p: 1 } pluck $$.#

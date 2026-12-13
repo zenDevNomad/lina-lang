@@ -1,0 +1,4 @@
+%lina 0.1
+output application/x-ndjson
+---
+payload map ((item) -> { id: item.id, region: item.region })

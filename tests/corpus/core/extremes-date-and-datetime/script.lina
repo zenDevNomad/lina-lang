@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+var stamps = [|2025-06-12|, |2025-06-11T21:15:00Z|, |2025-06-12T09:00:00+05:00|]
+---
+{
+  max: max(stamps),
+  min: min(stamps),
+  maxBy: stamps maxBy $,
+  minBy: stamps minBy $
+}

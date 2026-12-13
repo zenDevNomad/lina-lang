@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.explicit",
+  "claim": "a decimal pattern for Number to and from String (`#` an optional digit, `0` a required one, `,` the grouping separator, `.` the decimal separator, `%` per cent, `E` an exponent, `;` before a pattern for negative numbers, `'…'` literal text), or a date and time pattern for temporal types (`yyyy` year, `MM` month, `dd` day, `HH` hour, `mm` minutes, `ss` seconds, `SSS` fraction, `XXX` offset (`Z` for a zero offset, else `+02:00`), `VV` zone, `ww` week of the year, `YYYY` its week-based year, `'…'` literal text)"
+}

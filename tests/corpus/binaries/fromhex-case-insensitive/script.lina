@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Binaries from "lina::core::Binaries"
+---
+{
+  lower: Binaries.fromHex("4c6f6164") as String,
+  upper: Binaries.fromHex("4C6F6164") as String,
+  mixed: Binaries.fromHex("4c6F6164") as String
+}

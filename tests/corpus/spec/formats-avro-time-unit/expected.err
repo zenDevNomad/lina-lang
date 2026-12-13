@@ -1,0 +1,2 @@
+LR007
+`10:00:00.0001` is more precise than the Avro `time-millis`, which holds whole milliseconds

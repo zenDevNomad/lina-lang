@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.arrays",
+  "claim": "A selection that finds nothing gives `null`, never an empty Array: `[1, 2].k`, `{a: 1}.*b`, `{}.*`, `[]..k`, `{}..*` and `[1][?($ > 5)]` are `null`."
+}

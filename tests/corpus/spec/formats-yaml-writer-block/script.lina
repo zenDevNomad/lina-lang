@@ -1,0 +1,3 @@
+output application/yaml writeDeclaration=false
+---
+{ a: "x\ny\n", b: " x\ny" }

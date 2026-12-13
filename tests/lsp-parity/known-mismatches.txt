@@ -1,0 +1,4 @@
+# The corpus cases on which the language server's diagnostics and the CLI's
+# compile errors disagree today, for `cargo run -p xtask -- lsp-parity`: one
+# `<case id> <reason>` or `kind:<kind> <reason>` per line. The run fails on
+# any other mismatch, and on an entry that matches none.

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.scoping",
+  "claim": "An inner declaration shadows an outer one with the same name. `var x = 1 --- do { var x = 2 --- x }` is `2`, and `x` outside the block is still `1`."
+}

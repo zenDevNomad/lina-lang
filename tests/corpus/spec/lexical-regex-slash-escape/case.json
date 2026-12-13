@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.regex",
+  "claim": "`\\/` stands for `/` and is the only escape the lexer interprets."
+}

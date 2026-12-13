@@ -1,0 +1,5 @@
+var is = (a, b) -> a + b
+var a = 1
+var b = 2
+---
+a is b

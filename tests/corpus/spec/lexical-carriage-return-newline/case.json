@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.whitespace",
+  "claim": "A line feed, a carriage return, or a carriage return followed by a line feed is one newline token."
+}

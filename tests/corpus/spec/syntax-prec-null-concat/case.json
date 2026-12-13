@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.prec",
+  "claim": "`null ?? 1 ++ [2]` | `null ?? (1 ++ [2])` | error"
+}

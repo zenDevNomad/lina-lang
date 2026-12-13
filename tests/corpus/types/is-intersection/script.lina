@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Person = { name: String } & { age: Number }
+---
+{ both: { name: "Ines", age: 41 } is Person, partial: { name: "Ines" } is Person }

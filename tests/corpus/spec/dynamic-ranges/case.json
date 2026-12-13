@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.range",
+  "claim": "`a to b` is a Range: the integers from `a` to `b` inclusive, counting down when `b < a` (`4 to 1` is `[4, 3, 2, 1]`). A non-integral start keeps its fraction (`1.5 to 3` is `[1.5, 2.5]`). … `(1 to 3) is Array` is `false` and `(1 to 3) == [1, 2, 3]` is `false`."
+}

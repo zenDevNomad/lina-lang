@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "arithmetic",
+    "localtime",
+    "edge"
+  ],
+  "notes": "Adding past midnight wraps around without a date."
+}

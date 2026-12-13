@@ -1,0 +1,4 @@
+import order from "./modules/Order.lina"
+var order = { total: 8 }
+---
+order.total

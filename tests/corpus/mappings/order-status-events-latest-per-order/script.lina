@@ -1,0 +1,27 @@
+%lina 0.1
+output application/json
+var erpStatus = (s) -> match (s) {
+  "created" -> "OPEN",
+  "paid" -> "RELEASED",
+  "picked" -> "IN_PROCESS",
+  s if s startsWith "shipped" -> "SHIPPED",
+  "cancelled" -> "CANCELLED",
+  _ -> "UNKNOWN"
+}
+var byOrder = payload.events
+  groupBy $.orderId
+---
+byOrder pluck ((events, orderId) -> do {
+  var sorted = events
+    orderBy $.at as DateTime
+  var last = sorted[(-1)]
+  ---
+  {
+    orderId: orderId as String,
+    status: erpStatus(last.status),
+    statusChangedUtc: (last.at as DateTime >> "UTC") as String { format: "yyyy-MM-dd'T'HH:mm:ss'Z'" },
+    history: sorted
+      map ((e) -> e.status ++ "@" ++ (e.at as DateTime >> "UTC") as String { format: "HH:mm" }),
+    eventCount: sizeOf(events)
+  }
+})

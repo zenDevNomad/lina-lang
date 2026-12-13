@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "regex",
+    "equality"
+  ],
+  "notes": "Two regex values are equal only when they are the same value."
+}

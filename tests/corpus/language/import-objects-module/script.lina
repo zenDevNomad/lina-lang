@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { mergeWith } from "lina::core::Objects"
+---
+{ a: 1, b: 2 } mergeWith { b: 3, c: 4 }

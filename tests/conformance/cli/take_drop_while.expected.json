@@ -1,0 +1,18 @@
+{
+  "leading": [
+    {
+      "name": "Ada",
+      "score": 8
+    },
+    {
+      "name": "Linus",
+      "score": 9
+    }
+  ],
+  "trailing": [
+    {
+      "name": "Grace",
+      "score": 12
+    }
+  ]
+}

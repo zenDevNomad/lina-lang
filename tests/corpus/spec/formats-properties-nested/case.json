@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.properties.writer",
+  "claim": "The value MUST be an object of scalars (nested objects are errors)."
+}

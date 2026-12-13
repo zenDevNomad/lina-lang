@@ -1,0 +1,6 @@
+%YAML 1.2
+---
+fleet:
+  - id: TR-1
+    km: 1200.5
+active: true

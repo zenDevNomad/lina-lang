@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  de: Coercions.toDate("5. März 2024", "d. MMMM yyyy", "de"),
+  es: Coercions.toDate("5 de marzo de 2024", "d 'de' MMMM 'de' yyyy", "es"),
+  en: Coercions.toDate("Mar 5, 2024", "MMM d, yyyy", "en")
+}

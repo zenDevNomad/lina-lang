@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.static",
+  "claim": "An array literal is `Array<U>` where `U` is the union of its items' types: `[1, 2]` is `Array<1 | 2>`."
+}

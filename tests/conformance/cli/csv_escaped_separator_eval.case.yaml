@@ -1,0 +1,10 @@
+command: eval
+module: csv_escaped_separator_eval.lina
+expect:
+  text: csv_escaped_separator_eval.expected.csv
+tags:
+- csv
+- output
+covers:
+- formats
+- output

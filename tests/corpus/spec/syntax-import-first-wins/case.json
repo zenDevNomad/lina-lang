@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "When two imports bring the same name, the first one wins; the module's own declarations win over every import."
+}

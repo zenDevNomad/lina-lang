@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.arith",
+  "claim": "`d1 - d2` of two Dates is a period of days (`|2024-01-10| - |2024-01-01|` is `P9D`, `tomorrow() - today()` is `P1D`). Two DateTimes, two LocalDateTimes, two Times or two LocalTimes give a duration (`PT26H`)."
+}

@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+[
+  "p",
+  "q",
+  "r",
+  "s"
+]
+  groupBy ((v, i) -> if (i < 2)
+    "head"
+  else
+    "tail")

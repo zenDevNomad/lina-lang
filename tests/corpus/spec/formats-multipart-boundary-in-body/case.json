@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.multipart.writer",
+  "claim": "when a part's headers or content hold a line that starts with `--` and the `boundary` property, writing fails (\"the boundary `B` occurs in the part `t`, so the body would not read back; …\")"
+}

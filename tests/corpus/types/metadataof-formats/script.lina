@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+type Euro = Number { format: "#,##0.00", currency: "EUR" }
+type Day = Date { format: "dd.MM.yyyy" }
+type Plain = String
+import Types from "lina::core::Types"
+---
+{
+  euro: Types.metadataOf(Euro),
+  day: Types.metadataOf(Day),
+  plain: Types.metadataOf(Plain),
+  builtin: Types.metadataOf(Number)
+}

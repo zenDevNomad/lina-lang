@@ -1,0 +1,77 @@
+{
+  "people": [
+    {
+      "id": "P-001",
+      "name": "Helena Marquardt",
+      "title": "Managing Director",
+      "level": 0,
+      "managerId": null,
+      "path": "P-001",
+      "directReports": 2,
+      "totalReports": 5,
+      "isManager": true
+    },
+    {
+      "id": "P-014",
+      "name": "Rafael Quintero",
+      "title": "Head of Operations",
+      "level": 1,
+      "managerId": "P-001",
+      "path": "P-001 > P-014",
+      "directReports": 2,
+      "totalReports": 3,
+      "isManager": true
+    },
+    {
+      "id": "P-020",
+      "name": "Folake Adeyemi",
+      "title": "Head of Finance",
+      "level": 1,
+      "managerId": "P-001",
+      "path": "P-001 > P-020",
+      "directReports": 0,
+      "totalReports": 0,
+      "isManager": false
+    },
+    {
+      "id": "P-102",
+      "name": "Siobhan Keane",
+      "title": "Fleet Planner",
+      "level": 2,
+      "managerId": "P-014",
+      "path": "P-001 > P-014 > P-102",
+      "directReports": 0,
+      "totalReports": 0,
+      "isManager": false
+    },
+    {
+      "id": "P-117",
+      "name": "Dariusz Nowak",
+      "title": "Depot Lead",
+      "level": 2,
+      "managerId": "P-014",
+      "path": "P-001 > P-014 > P-117",
+      "directReports": 1,
+      "totalReports": 1,
+      "isManager": true
+    },
+    {
+      "id": "P-230",
+      "name": "Mei Lin Tan",
+      "title": "Dispatcher",
+      "level": 3,
+      "managerId": "P-117",
+      "path": "P-001 > P-014 > P-117 > P-230",
+      "directReports": 0,
+      "totalReports": 0,
+      "isManager": false
+    }
+  ],
+  "levels": {
+    "L0": 1,
+    "L1": 2,
+    "L2": 2,
+    "L3": 1
+  },
+  "spanOfControl": 1.666666666666666666666666666666667
+}

@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+keysOf({
+  x: 1,
+  x: 2,
+  y: 3
+})

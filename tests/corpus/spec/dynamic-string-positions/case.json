@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "All positions and lengths that scripts observe are counted in characters: `sizeOf`, indexing, range selectors, `substring`, `first`, `last`, `reverse`, `indexOf`, `lastIndexOf`, `find`, `charCodeAt`, `toArray` and character callbacks."
+}

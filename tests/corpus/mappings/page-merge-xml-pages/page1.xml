@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<InvoiceList page="1" lastPage="false">
+  <Invoice no="INV-2026-0101">
+    <Customer>Harbor Lights Ltd</Customer>
+    <Amount currency="GBP">1250.00</Amount>
+    <Status>PAID</Status>
+  </Invoice>
+  <Invoice no="INV-2026-0102">
+    <Customer>Kestrel Optics</Customer>
+    <Amount>480.75</Amount>
+    <Status>OPEN</Status>
+  </Invoice>
+</InvoiceList>

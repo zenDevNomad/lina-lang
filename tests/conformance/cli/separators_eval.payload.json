@@ -1,0 +1,6 @@
+{
+  "spaced": "invoice TOTAL",
+  "camel": "invoiceTotal",
+  "kebab": "shipping-postal-code",
+  "empty": null
+}

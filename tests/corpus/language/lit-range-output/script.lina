@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  up: to(1, 4),
+  down: to(3, 1),
+  single: to(5, 5)
+}

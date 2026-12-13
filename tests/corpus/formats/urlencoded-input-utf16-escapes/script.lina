@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+var form = write({ city: "Zürich", mark: "﻿" }, "application/x-www-form-urlencoded", { encoding: "UTF-16" })
+---
+{
+  form: form,
+  back: read(form, "application/x-www-form-urlencoded", { encoding: "UTF-16" }),
+  latin1: read("city=Z%FCrich", "application/x-www-form-urlencoded", { encoding: "ISO-8859-1" })
+}

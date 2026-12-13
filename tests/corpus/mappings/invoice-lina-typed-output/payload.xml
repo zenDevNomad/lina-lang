@@ -1,0 +1,12 @@
+<Invoice>
+  <Number>TX-90001</Number>
+  <Issued>2026-03-31</Issued>
+  <Due>2026-04-30</Due>
+  <CreatedAt>2026-03-31T17:05:12</CreatedAt>
+  <Amount>1999.90</Amount>
+  <Paid>false</Paid>
+  <Lines>
+    <Line amount="1500.00">License renewal</Line>
+    <Line amount="499.90">Support bundle</Line>
+  </Lines>
+</Invoice>

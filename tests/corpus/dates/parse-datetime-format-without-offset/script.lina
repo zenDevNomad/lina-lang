@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+"2024-03-07 10:20" as DateTime { format: "yyyy-MM-dd HH:mm" }

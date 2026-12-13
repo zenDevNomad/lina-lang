@@ -1,0 +1,33 @@
+{
+  "asOf": "2026-10-01",
+  "activeEmployees": 5,
+  "onLeave": [
+    "Czerny Lukas"
+  ],
+  "salaryBands": {
+    "B1": 2,
+    "B2": 2,
+    "B3": 1
+  },
+  "averageTenure": 10.2,
+  "byDepartment": {
+    "Logistics": {
+      "count": 2,
+      "avgSalary": 42975,
+      "fte": 1.5,
+      "longestServing": "Ertl Simon"
+    },
+    "Finance": {
+      "count": 2,
+      "avgSalary": 61000,
+      "fte": 1.8,
+      "longestServing": "Doppler Eva"
+    },
+    "IT": {
+      "count": 1,
+      "avgSalary": 71000,
+      "fte": 1,
+      "longestServing": "Fuchs Hannah"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+LC017 `countBy` cannot take `Array<1 | 2>` and `(item, idx) -> …`

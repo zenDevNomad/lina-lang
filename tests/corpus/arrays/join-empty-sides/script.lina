@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  emptyLeft: Arrays.join([], [{ id: "1" }], (l) -> l.id, (r) -> r.id),
+  emptyRight: Arrays.join([{ id: "1" }], [], (l) -> l.id, (r) -> r.id),
+  bothEmpty: Arrays.join([], [], (l) -> l.id, (r) -> r.id)
+}

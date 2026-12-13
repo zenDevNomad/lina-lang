@@ -1,0 +1,9 @@
+{
+  "boxes": "box",
+  "buses": "bus",
+  "churches": "church",
+  "addresses": "address",
+  "quizzes": "quiz",
+  "taxes": "tax",
+  "statuses": "status"
+}

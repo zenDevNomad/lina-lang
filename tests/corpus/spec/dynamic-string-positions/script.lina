@@ -1,0 +1,14 @@
+import * from lina::core::Strings
+---
+[
+  sizeOf("😀ab"),
+  "😀ab"[1],
+  substring("😀ab", 1, 2),
+  first("😀ab", 1),
+  last("😀ab", 1),
+  indexOf("😀ab", "b"),
+  lastIndexOf("😀ab😀", "😀"),
+  "😀ab" find "b",
+  charCodeAt("😀ab", 1),
+  toArray("😀a")
+]

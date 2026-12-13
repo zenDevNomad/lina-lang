@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "ordinalize",
+    "edge"
+  ],
+  "notes": "Negative numbers take the suffix of their digits."
+}

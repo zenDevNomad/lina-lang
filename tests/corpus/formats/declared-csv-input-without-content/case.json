@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "input",
+    "csv",
+    "error",
+    "cli"
+  ],
+  "notes": "A declared input the run does not give is an error that names the input and its format, never empty content."
+}

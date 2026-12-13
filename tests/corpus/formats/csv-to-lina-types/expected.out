@@ -1,0 +1,6 @@
+[
+  {
+    id: "1",
+    price: "9.99"
+  }
+] as Array {encoding: "UTF-8", mediaType: "application/csv"}

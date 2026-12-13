@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "var"
+  ],
+  "notes": "a header var that references a var declared after it."
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  halfUp: 2.5 as String { format: "0", roundMode: "HALF_UP" },
+  down: 2.9 as String { format: "0", roundMode: "DOWN" },
+  halfEven: 2.5 as String { format: "0", roundMode: "HALF_EVEN" },
+  ceiling: (-2.1) as String { format: "0", roundMode: "CEILING" }
+}

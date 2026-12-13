@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "var",
+    "error"
+  ],
+  "notes": "A failing header variable is reported before an error in the body."
+}

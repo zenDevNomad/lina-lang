@@ -1,0 +1,21 @@
+{
+  "success": [
+    {
+      "id": 1,
+      "active": true,
+      "name": "Ada"
+    },
+    {
+      "id": 3,
+      "active": true,
+      "name": "Grace"
+    }
+  ],
+  "failure": [
+    {
+      "id": 2,
+      "active": false,
+      "name": "Linus"
+    }
+  ]
+}

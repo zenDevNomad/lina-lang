@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ items: payload.cart.*item, single: payload.cart.item }

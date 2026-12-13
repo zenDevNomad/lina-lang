@@ -1,0 +1,10 @@
+%YAML 1.2
+---
+a: |
+  keep
+  lines
+
+b: |
+  folded text
+
+c: strip

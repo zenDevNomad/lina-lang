@@ -1,0 +1,2 @@
+LR002
+cannot convert String `"x"` to Period: it is not an ISO 8601 duration

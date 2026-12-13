@@ -1,0 +1,7 @@
+{
+  "empty": "",
+  "justWrapper": "",
+  "singleChar": "'",
+  "nested": "'x'",
+  "nullInput": null
+}

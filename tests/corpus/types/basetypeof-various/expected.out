@@ -1,0 +1,6 @@
+{
+  "weight": "Number",
+  "ref": "String",
+  "lane": "String | String",
+  "builtin": "Boolean"
+}

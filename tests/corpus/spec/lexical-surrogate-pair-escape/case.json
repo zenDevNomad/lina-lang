@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.string",
+  "claim": "A `\\uXXXX` high surrogate followed by a `\\uXXXX` low surrogate is joined into one character."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.header",
+  "claim": "Only exported declarations are visible … naming a declaration the module does not export is `LC014` (\"module `util` does not export `hidden`\")."
+}

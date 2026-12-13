@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "toNumber",
+    "error",
+    "edge"
+  ],
+  "notes": "text without a digit is not a number, as with as Number."
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { leftPad, rightPad } from "lina::core::Strings"
+---
+[leftPad("7", 3, "0"), rightPad("ab", 4, ".")]

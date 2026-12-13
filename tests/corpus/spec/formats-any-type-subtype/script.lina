@@ -1,0 +1,6 @@
+[
+  read("a\n1", "foo/csv"),
+  read("[1]", "applicaton/json"),
+  read("<a/>", "foo/xml"),
+  read("a=1", "foo/x-java-properties")
+]

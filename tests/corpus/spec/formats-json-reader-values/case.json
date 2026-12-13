@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.reader",
+  "claim": "Objects become objects (entry order and duplicate keys kept), arrays become arrays, strings strings, `true`/`false` booleans, `null` null, and numbers exact decimal numbers with their scale (`1e30` is `1E+30`, `12345678901234567890123` stays exact)."
+}

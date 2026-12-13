@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.null.arrays",
+  "claim": "`.k`, `.*k`, `.&k`, `.*` and a dynamic name (`[(\"k\")]`) select from the Object items of an Array and skip its other items, in the order of the items: `[{k: 1}, 5, {k: 2}].k` is `[1, 2]`, and `.*k` flattens the matches of every item into one Array."
+}

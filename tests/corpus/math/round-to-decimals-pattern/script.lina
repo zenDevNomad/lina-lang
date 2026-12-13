@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+payload
+  map ((p) -> round(p * 100) / 100)

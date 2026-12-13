@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+var id = (x) -> x
+---
+{
+  named: typeOf(id),
+  lambda: typeOf((a) -> a)
+}

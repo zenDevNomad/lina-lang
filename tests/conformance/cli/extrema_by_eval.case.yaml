@@ -1,0 +1,10 @@
+command: eval
+module: extrema_by_eval.lina
+payload:
+  file: extrema_by_eval.payload.json
+expect:
+  json: extrema_by_eval.expected.json
+tags:
+- collections
+covers:
+- collections

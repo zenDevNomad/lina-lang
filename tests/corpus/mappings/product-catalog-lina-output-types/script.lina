@@ -1,0 +1,31 @@
+%lina 0.1
+output application/lina
+var fmt = "d/M/yyyy"
+var parseDate = (s) -> if (isEmpty(s))
+  null
+else
+  s as Date { format: fmt }
+var reportDate = |2026-10-01|
+---
+payload
+  map ((r) -> do {
+    var launch = parseDate(r.launch)
+    var end = parseDate(r.discontinued)
+    ---
+    {
+      sku: r.sku,
+      price: r.price as Number,
+      priceText: r.price,
+      launch: launch,
+      discontinued: end,
+      lifetime: if (end == null || launch == null)
+        null
+      else
+        end - launch,
+      active: end == null || end > reportDate,
+      launchYear: launch.year,
+      tags: r.tags splitBy "|",
+      stock: r.stock as Number ?? 0,
+      stockType: typeOf(r.stock)
+    }
+  })

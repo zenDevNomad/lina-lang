@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  it: |2024-05-20| as String { format: "EEEE d MMMM", locale: "it" },
+  pt: |2024-05-20| as String { format: "EEEE, d 'de' MMMM", locale: "pt-BR" },
+  nl: |2024-05-20| as String { format: "EEEE d MMMM", locale: "nl" }
+}

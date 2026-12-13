@@ -1,0 +1,10 @@
+command: eval
+module: array_split_eval.lina
+payload:
+  file: array_split_eval.payload.json
+expect:
+  json: array_split_eval.expected.json
+tags:
+- collections
+covers:
+- collections

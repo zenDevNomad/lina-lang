@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "yaml",
+    "null",
+    "edge"
+  ],
+  "notes": "A stream holding only a comment and a ... document end marker has no document and reads as null."
+}

@@ -1,0 +1,8 @@
+var f = (s) -> s ++ "!"
+---
+[
+  "abc" as Number ?? 0,
+  "a$(payload.missing)b" ?? "x",
+  payload.missing + 1 ?? "c",
+  f(payload.missing) ?? "c"
+]

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Coercions from "lina::util::Coercions"
+---
+{ chars: Coercions.toArray("ñ€😀z"), size: sizeOf(Coercions.toArray("ñ€😀z")) }

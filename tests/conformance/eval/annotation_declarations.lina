@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+// The script declares its own annotations and annotates parameters.
+@AnnotationTarget(targets = ["Parameter", "Function"])
+annotation Unit(name: String, scale: Number = 1)
+annotation Audited()
+@Unit(name = "cm")
+var toMetres = (@Unit(name = "cm", scale = 100) length: Number) -> length / 100
+@Audited
+var total = 0
+---
+{
+  metres: payload.lengths map (@Unit(name = "cm") length) -> toMetres(length),
+  total: total
+}

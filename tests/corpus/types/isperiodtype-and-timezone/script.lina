@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{
+  period: Types.isPeriodType(typeOf(|P1M|)),
+  duration: Types.isPeriodType(typeOf(|PT5M|)),
+  zone: Types.isTimeZoneType(typeOf(|Z|)),
+  zoneId: Types.isTimeZoneType(typeOf("Europe/Lisbon" as TimeZone)),
+  periodNotZone: Types.isTimeZoneType(Period)
+}

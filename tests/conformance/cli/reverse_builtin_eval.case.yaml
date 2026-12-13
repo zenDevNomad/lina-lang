@@ -1,0 +1,12 @@
+command: eval
+module: reverse_builtin.lina
+payload:
+  file: reverse_builtin.payload.json
+expect:
+  json: reverse_builtin.expected.json
+tags:
+- collections
+- strings
+covers:
+- collections
+- strings

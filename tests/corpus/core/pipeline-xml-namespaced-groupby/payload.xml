@@ -1,0 +1,1 @@
+<b:statement xmlns:b="http://bank.example/ns"><b:tx kind="debit">12.00</b:tx><b:tx kind="credit">300.50</b:tx><b:tx kind="debit">7.25</b:tx></b:statement>

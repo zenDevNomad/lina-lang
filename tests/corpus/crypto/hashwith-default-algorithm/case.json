@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "hashWith",
+    "overload"
+  ],
+  "notes": "hashWith returns a Binary; with one argument it uses SHA-1."
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.other",
+  "claim": "A search that needs more fails with `LR012` (\"the regular expression /…/ needs more than 1000000 backtracking steps on this input\"), which `try` and `orElse` catch and `default` does not."
+}

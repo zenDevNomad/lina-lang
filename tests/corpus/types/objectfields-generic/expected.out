@@ -1,0 +1,13 @@
+{
+  "name": "TextEnvelope",
+  "fields": [
+    {
+      "k": "body",
+      "v": "String"
+    },
+    {
+      "k": "sentAt",
+      "v": "DateTime"
+    }
+  ]
+}

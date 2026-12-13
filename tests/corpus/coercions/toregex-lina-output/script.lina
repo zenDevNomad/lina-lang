@@ -1,0 +1,9 @@
+%lina 0.1
+output application/lina
+import Coercions from "lina::util::Coercions"
+---
+{
+  simple: Coercions.toRegex("a+b"),
+  slashes: Coercions.toRegex("a/b"),
+  empty: Coercions.toRegex("")
+}

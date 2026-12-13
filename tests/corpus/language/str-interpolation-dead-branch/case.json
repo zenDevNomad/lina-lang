@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "interpolation",
+    "if"
+  ],
+  "notes": "A branch that does not run is not evaluated, so its interpolation of an array does not fail."
+}

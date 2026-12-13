@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.avro.writer",
+  "claim": "a time or timestamp finer than its type's unit (`10:00:00.0001` for a `time-millis`)"
+}

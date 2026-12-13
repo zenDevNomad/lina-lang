@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StockTransfers>
+  <Transfer id="ST-40017">
+    <From>DC-LEIPZIG</From>
+    <To>STORE-0412</To>
+    <Lines>
+      <Line no="1"><Material>COFFEE-BEANS-1KG</Material><Qty uom="BAG">24</Qty><Batch>B26-0911</Batch></Line>
+      <Line no="2"><Material>FILTER-PAPER-100</Material><Qty>60</Qty></Line>
+    </Lines>
+  </Transfer>
+  <Transfer id="ST-40018">
+    <From>DC-LEIPZIG</From>
+    <To>STORE-0388</To>
+    <Lines>
+      <Line no="1"><Material>OAT-MILK-1L</Material><Qty uom="CS">12</Qty><Batch>B26-1002</Batch></Line>
+    </Lines>
+  </Transfer>
+</StockTransfers>

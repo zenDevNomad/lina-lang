@@ -1,0 +1,4 @@
+ORDER_NO;ORDER_DATE;LINE;SKU;DESCRIPTION;QTY;NET;VAT;GROSS;CHANNEL;LAST_LINE
+"M-7701";"11/06/2026";"1";"SOFA-3S-GRY";"Sofa ""Nordby"" 3-seater";"1";"1,249.50";"262.40";"1,511.90";"M02";"N"
+"M-7701";"11/06/2026";"2";"CUSH-45-OCH";"Cushion; ochre";"4";"79.96";"16.79";"96.75";"M02";"Y"
+"M-7702";"12/06/2026";"1";"LAMP-ARC-BRS";"Arc floor lamp";"2";"378.00";"79.38";"457.38";"W01";"Y"

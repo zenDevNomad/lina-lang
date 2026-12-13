@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+logWith("NOPE", "x", 1)

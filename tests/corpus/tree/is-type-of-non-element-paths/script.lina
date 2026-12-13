@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Tree from "lina::util::Tree"
+var any = (v: Any) -> v
+---
+[
+  Tree.isAttributeType(any([[]])),
+  Tree.isArrayType(any(["10:20:30"])),
+  Tree.isObjectType(any([1, { kind: "Object", selector: "a" }])),
+  Tree.isObjectType(any([]))
+]

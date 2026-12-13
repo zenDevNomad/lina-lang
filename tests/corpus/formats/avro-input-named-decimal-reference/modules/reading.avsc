@@ -1,0 +1,47 @@
+{
+  "type": "record",
+  "name": "Reading",
+  "namespace": "lab",
+  "fields": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "price",
+      "type": {
+        "type": "fixed",
+        "name": "Money",
+        "size": 4,
+        "logicalType": "decimal",
+        "precision": 8,
+        "scale": 2
+      }
+    },
+    {
+      "name": "list",
+      "type": "Money"
+    },
+    {
+      "name": "at",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-micros"
+      }
+    },
+    {
+      "name": "day",
+      "type": {
+        "type": "int",
+        "logicalType": "date"
+      }
+    },
+    {
+      "name": "note",
+      "type": [
+        "null",
+        "string"
+      ]
+    }
+  ]
+}

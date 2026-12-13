@@ -1,0 +1,11 @@
+%lina 0.1
+output application/lina
+---
+{
+  intSum: 2 + 3,
+  decSum: 2.0 + 3,
+  decTimes: 1.5 * 2,
+  divInt: 6 / 3,
+  divDec: 7 / 2,
+  decZero: 2.50 + 0
+}

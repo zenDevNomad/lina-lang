@@ -1,0 +1,16 @@
+{
+  "double": "Hi Ada, 2 tags",
+  "single": "n=2, next 3",
+  "name": "22",
+  "nested": "list: a, b",
+  "escaped": "cost $5, $(not code)",
+  "template": "Ada and 5",
+  "lambda": [
+    "0=a",
+    "1=b"
+  ],
+  "keys": {
+    "k2": 1,
+    "plain$": 2
+  }
+}

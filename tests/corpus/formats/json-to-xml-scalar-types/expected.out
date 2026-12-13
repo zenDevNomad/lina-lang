@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<vals>
+  <int>42</int>
+  <dec>3.14</dec>
+  <neg>-0.5</neg>
+  <yes>true</yes>
+  <no>false</no>
+  <big>12345678901234567890</big>
+</vals>

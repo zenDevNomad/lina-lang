@@ -1,0 +1,9 @@
+command: eval
+module: repeated_dst_hour_eval.lina
+expect:
+  json: repeated_dst_hour_eval.expected.json
+tags:
+- stdlib
+- temporal
+covers:
+- temporal

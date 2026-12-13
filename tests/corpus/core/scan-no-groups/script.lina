@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"7 apples, 12 pears, 0 plums" scan /\d+/

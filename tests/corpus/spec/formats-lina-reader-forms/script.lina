@@ -1,0 +1,12 @@
+var v = read("%lina 0.1\nns p urn:p\n---\n// c\n{ p#x @(id: 1): [\"x\\q\", 1.50, true, null, (1 to 3), /a/, Number, |Europe/Paris|, 1 as Number {k: 1}, 2 <~ {m: 2}], a: 1, a: 2 }", "lina")
+---
+[
+  v.*a,
+  v.#x.@id,
+  v.#x[0],
+  v.#x[4],
+  typeOf(v.#x[6]) as String,
+  v.#x[7],
+  v.#x[8].^,
+  v.#x[9].^
+]

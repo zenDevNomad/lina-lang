@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  tenThousands: sizeOf((10 pow 50001) as String),
+  twoPower: sizeOf((2 pow 300000) as String),
+  bigBase: (1E+40000 pow 2) > 0
+}

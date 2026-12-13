@@ -1,0 +1,18 @@
+--b-77
+Content-Type: text/plain
+Content-Disposition: form-data; name="route"
+
+FRA-JFK
+--b-77
+Content-Disposition: form-data; name="passengers"
+Content-Type: application/json
+
+[
+  {
+    "name": "Ito"
+  },
+  {
+    "name": "Reyes"
+  }
+]
+--b-77--

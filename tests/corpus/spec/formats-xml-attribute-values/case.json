@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.mapping",
+  "claim": "An attribute value that is a Binary is written as Base64 text, like element content. A null attribute value is written as `\"null\"` unless `skipNullOn` is `\"attributes\"` or `\"everywhere\"`."
+}

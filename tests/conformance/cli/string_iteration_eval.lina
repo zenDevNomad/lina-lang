@@ -1,0 +1,26 @@
+input payload: {
+  segmented: String,
+  math: String,
+  multiline: String,
+  empty: Null
+}
+---
+{
+  chunks: substringEvery(payload.segmented, 5),
+  digitCount: countCharactersBy(payload.math, (char) -> contains("0123456789", char)),
+  hasDigit: someCharacter(payload.math, (char) -> contains("0123456789", char)),
+  allLetters: everyCharacter("LinaCore", (char) -> isAlpha(char)),
+  matchCount: countMatches(payload.segmented, "e"),
+  linesValue: lines(payload.multiline),
+  collapsed: collapse("  hello   world \n here\tdata-flows  "),
+  shortTitle: withMaxSize(payload.segmented, 5),
+  zeroShortTitle: withMaxSize(payload.segmented, 0),
+  nullChunks: substringEvery(payload.empty, 2),
+  nullDigitCount: countCharactersBy(payload.empty, (char) -> true),
+  nullHasDigit: someCharacter(payload.empty, (char) -> true),
+  nullAllLetters: everyCharacter(payload.empty, (char) -> false),
+  nullMatchCount: countMatches(payload.empty, "e"),
+  nullLines: lines(payload.empty),
+  nullCollapsed: collapse(payload.empty),
+  nullShortTitle: withMaxSize(payload.empty, 5)
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "spec.scope",
+  "claim": "A Lina module is a `.lina` file with an optional header (`%lina <level>`, inputs, outputs, types, imports and declarations) and a body expression after `---`."
+}

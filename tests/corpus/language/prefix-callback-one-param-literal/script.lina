@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+distinctBy([1, 2, 2], (item) -> item)

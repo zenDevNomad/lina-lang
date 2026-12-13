@@ -1,0 +1,5 @@
+{
+  "anyExpired": true,
+  "noneNegative": false,
+  "infix": true
+}

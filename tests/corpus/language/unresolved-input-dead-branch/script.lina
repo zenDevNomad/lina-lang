@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+if (false)
+  missingName
+else
+  1

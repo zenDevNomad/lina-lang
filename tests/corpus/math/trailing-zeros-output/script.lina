@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  oneDotZero: 1.0,
+  onePointFifty: 1.50,
+  twelveTen: 12.10,
+  quotient: 100.0 / 10,
+  product: 1.25 * 4
+}

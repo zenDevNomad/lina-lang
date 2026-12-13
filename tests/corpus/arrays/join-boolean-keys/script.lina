@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join([{ vip: true, n: "a" }, { vip: false, n: "b" }], [{ flag: "true", tier: "gold" }], (l) -> l.vip, (r) -> r.flag)

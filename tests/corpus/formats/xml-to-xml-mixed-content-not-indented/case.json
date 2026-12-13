@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "indent",
+    "mixed"
+  ],
+  "notes": "Indentation never adds text inside mixed content: an element with text next to child elements is written as it was read."
+}

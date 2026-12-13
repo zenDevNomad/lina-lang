@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "coercions",
+    "binary",
+    "error"
+  ],
+  "notes": "A charset name with a space is illegal, not just unknown."
+}

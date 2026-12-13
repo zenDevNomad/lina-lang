@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "period",
+    "comparison",
+    "error"
+  ],
+  "notes": "Periods support equality but not ordering comparisons."
+}

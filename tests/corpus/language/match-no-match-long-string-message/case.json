@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "match",
+    "error",
+    "message"
+  ],
+  "notes": "A long value is cut in the message."
+}

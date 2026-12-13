@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  grouped: 1234567.891 as String { format: "#,##0.00" },
+  padded: 7 as String { format: "000" },
+  percent: 0.256 as String { format: "0.0%" },
+  noDec: 2.5 as String { format: "0" },
+  noDecOdd: 3.5 as String { format: "0" }
+}

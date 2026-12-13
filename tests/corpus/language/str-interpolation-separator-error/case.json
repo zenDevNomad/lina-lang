@@ -1,0 +1,4 @@
+{
+  "tags": ["string", "interpolation", "error"],
+  "notes": "A --- inside an interpolation is a syntax error, not an empty header."
+}

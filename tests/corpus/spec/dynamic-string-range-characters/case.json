@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "Range selectors count characters too: `\"😀abc\"[0 to 1]` is `\"😀a\"`, and `\"a😀b\"[1 to 2]` is `\"😀b\"`"
+}

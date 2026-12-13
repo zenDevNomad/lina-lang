@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+payload splitBy "\n"
+  filter $ != ""
+  map ((line) -> do {
+    var f = line splitBy "|"
+    ---
+    { code: f[(0)], amount: f[(1)] as Number }
+  })

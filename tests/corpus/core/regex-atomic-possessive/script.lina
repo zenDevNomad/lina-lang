@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  possessive: "aaa" matches /a++a/,
+  greedy: "aaa" matches /a+a/,
+  atomic: "aaab" scan /(?>a+)b/,
+  atomicFails: "aaa" matches /(?>a+)a/
+}

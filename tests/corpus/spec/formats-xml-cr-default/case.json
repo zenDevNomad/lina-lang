@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.writer",
+  "claim": "Text escapes `\\r` too, since a reader turns a raw `\\r` (or `\\r\\n`) in text into a line feed"
+}

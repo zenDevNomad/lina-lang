@@ -1,0 +1,32 @@
+%lina 0.1
+output application/hal+json
+var base = "https://api.citybikes-graz.example"
+var stationLinks = (s) -> {
+  self: { href: base ++ "/stations/" ++ s.id },
+  bikes: { href: base ++ "/stations/" ++ s.id ++ "/bikes" },
+  (maintenance: { href: base ++ "/tickets?station=" ++ s.id }) if s.status == "DEGRADED"
+}
+---
+{
+  _links: {
+    self: { href: base ++ "/stations?district=" ++ payload.district },
+    curies: [
+      {
+        name: "cb",
+        href: base ++ "/docs/rels/{rel}",
+        templated: true
+      }
+    ]
+  },
+  _embedded: {
+    stations: payload.stations
+      map ((s) -> {
+        _links: stationLinks(s),
+        id: s.id,
+        name: s.name,
+        freeBikes: s.slots.free,
+        occupancy: (s.slots.used / s.slots.total * 100) as String { format: "0.0" } ++ "%"
+      })
+  },
+  total: sizeOf(payload.stations)
+}

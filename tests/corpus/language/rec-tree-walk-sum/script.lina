@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var totalCost = (node) -> node.cost + sum(node.children ?? []
+  map totalCost($))
+---
+totalCost(payload)

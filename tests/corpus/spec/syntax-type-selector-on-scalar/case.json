@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.types",
+  "claim": "A selector that names no field of the type, or a selector on a type that is not an object type, is `LC003`; so is an unknown first name."
+}

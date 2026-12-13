@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "numbers",
+    "map"
+  ],
+  "notes": "A streamed input keeps number text: values passed through unchanged print as written (1.50)."
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "pid",
+    "namespace": "urn:hc",
+    "attrs": {
+      "type": "mrn"
+    }
+  },
+  {
+    "name": "name",
+    "namespace": "",
+    "attrs": {
+      "lang": "de"
+    }
+  }
+]

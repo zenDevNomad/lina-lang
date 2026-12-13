@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+ns tlm http://telemetry.example/1
+---
+{
+  range: Types.isRangeType(typeOf(to(0, 9))),
+  builtinRange: Types.isRangeType(Range),
+  array: Types.isRangeType(Array),
+  nsValue: Types.isNamespaceType(typeOf(tlm)),
+  builtinNs: Types.isNamespaceType(Namespace)
+}

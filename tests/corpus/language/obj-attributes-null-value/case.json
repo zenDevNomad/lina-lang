@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "object",
+    "attribute",
+    "null",
+    "xml"
+  ],
+  "notes": "A null attribute value is written as the text null by the XML writer."
+}

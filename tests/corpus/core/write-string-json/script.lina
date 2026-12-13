@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ str: write("quote \" inside", "application/json"), num: write(1.0, "application/json") }

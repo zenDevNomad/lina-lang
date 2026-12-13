@@ -1,0 +1,15 @@
+[
+  {
+    "key": "reading",
+    "value": "120",
+    "attributes": {
+      "unit": "kWh",
+      "ts": "t1"
+    }
+  },
+  {
+    "key": "serial",
+    "value": "Z-77",
+    "attributes": {}
+  }
+]

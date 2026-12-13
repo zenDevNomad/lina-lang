@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`(key: value) if condition` keeps the field only when the condition is true; it can hold any key form but not another conditional field. `(other)` alone splices in the entries of an object or of an array of objects"
+}

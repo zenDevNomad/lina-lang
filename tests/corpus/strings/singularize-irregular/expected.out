@@ -1,0 +1,11 @@
+{
+  "people": "person",
+  "men": "man",
+  "women": "woman",
+  "children": "child",
+  "teeth": "tooth",
+  "feet": "foot",
+  "mice": "mouse",
+  "geese": "goose",
+  "oxen": "ox"
+}

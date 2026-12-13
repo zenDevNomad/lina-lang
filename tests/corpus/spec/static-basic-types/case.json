@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.builtin",
+  "claim": "`Any` | every value … `Null` | `null` … `Binary` | byte sequences … `Regex` | regular expressions … `Range` | ranges such as `1 to 3` … `Uri` | URIs … `Object` | every object … `Function` | every function, whatever its parameters"
+}

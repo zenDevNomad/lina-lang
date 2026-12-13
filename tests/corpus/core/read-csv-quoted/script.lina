@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("name,note\n\"Doe, Jane\",\"said \"\"hi\"\"\"\nRoe,plain", "application/csv")

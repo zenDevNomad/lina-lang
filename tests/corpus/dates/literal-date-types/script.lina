@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ value: |2024-02-29|, kind: typeOf(|2024-02-29|) }

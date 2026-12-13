@@ -1,0 +1,8 @@
+%lina 0.1
+output application/xml
+import Tree from "lina::util::Tree"
+---
+Tree.mapLeafValues(payload, (v, p) -> if (Tree.isAttributeType(p))
+  lower(v)
+else
+  upper(v))

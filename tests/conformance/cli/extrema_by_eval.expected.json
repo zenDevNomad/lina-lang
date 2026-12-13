@@ -1,0 +1,14 @@
+{
+  "lowest": {
+    "id": 2,
+    "name": "Lin",
+    "score": 3
+  },
+  "highest": {
+    "id": 3,
+    "name": "Max",
+    "score": 11
+  },
+  "emptyLowest": null,
+  "emptyHighest": null
+}

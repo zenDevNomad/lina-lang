@@ -1,0 +1,10 @@
+{
+  "matches": false,
+  "diffs": [
+    {
+      "expected": "an entry of type String",
+      "actual": "no such entry, but the entry `color` in its place",
+      "path": "(root).size"
+    }
+  ]
+}

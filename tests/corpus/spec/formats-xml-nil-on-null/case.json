@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.xml.mapping",
+  "claim": "with `writeNilOnNull=true` null gets `xsi:nil=\"true\"` and the `xsi` namespace declaration"
+}

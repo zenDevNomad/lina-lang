@@ -1,0 +1,4 @@
+input payload application/xml indexedReader=false, optimizeFor="memory", externalEntities=false
+output application/json indent=false
+---
+payload

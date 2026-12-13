@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<inv:Invoice xmlns:inv="urn:acme:invoice:1">
+  <inv:Number>2024-118</inv:Number>
+  <inv:Amount>980.5</inv:Amount>
+</inv:Invoice>

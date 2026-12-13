@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "json",
+    "csv",
+    "quote",
+    "escape"
+  ],
+  "notes": "a value with quotes is quoted and its quotes are doubled."
+}

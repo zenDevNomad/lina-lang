@@ -1,0 +1,1 @@
+LC017 the function passed to `someEntry` must return `Boolean`, but returns `"yes"`

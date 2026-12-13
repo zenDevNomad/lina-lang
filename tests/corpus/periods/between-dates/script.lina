@@ -1,0 +1,10 @@
+%lina 0.1
+output application/lina
+import Periods from "lina::core::Periods"
+---
+{
+  forward: Periods.between(|2024-03-15|, |2021-01-10|),
+  backward: Periods.between(|2021-01-10|, |2024-03-15|),
+  same: Periods.between(|2024-03-15|, |2024-03-15|),
+  monthEnd: Periods.between(|2024-02-29|, |2024-01-31|)
+}

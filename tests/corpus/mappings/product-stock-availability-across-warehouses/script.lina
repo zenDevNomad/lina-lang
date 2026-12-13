@@ -1,0 +1,30 @@
+%lina 0.1
+output application/json
+import { countBy } from "lina::core::Arrays"
+var bySku = payload.stock
+  groupBy $.sku
+var safety = payload.safetyStock
+---
+{
+  snapshot: payload.takenAt,
+  lowStockCount: ((keysOf(bySku)
+    map $ as String)) countBy ((sku) -> sum(bySku[(sku)].qty) < (safety[(sku)] ?? 0)),
+  products: bySku pluck ((rows, sku) -> do {
+    var total = rows reduce ((r, acc = 0) -> acc + r.qty)
+    var minLevel = safety[(sku as String)] ?? 0
+    ---
+    {
+      sku: sku as String,
+      total: total,
+      perWarehouse: {
+        (rows
+          map { ($.wh): $.qty })
+      },
+      bestSource: ((rows
+        orderBy -$.qty))[(0)].wh,
+      belowSafety: total < minLevel,
+      shortfall: max([minLevel - total, 0])
+    }
+  })
+    orderBy $.sku
+}

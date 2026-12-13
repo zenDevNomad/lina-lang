@@ -1,0 +1,17 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+payload
+  map ((leg) -> do {
+    var lat1 = Math.toRadians(leg.from.lat)
+    var lat2 = Math.toRadians(leg.to.lat)
+    var dLon = Math.toRadians(leg.to.lon - leg.from.lon)
+    var x = dLon * Math.cos((lat1 + lat2) / 2)
+    var y = lat2 - lat1
+    ---
+    {
+      leg: leg.id,
+      km: round(6371 * (x * x + y * y pow 0.5))
+    }
+  })

@@ -1,0 +1,8 @@
+{
+  intSum: 5,
+  decSum: 5,
+  decTimes: 3,
+  divInt: 2,
+  divDec: 3.5,
+  decZero: 2.5
+}

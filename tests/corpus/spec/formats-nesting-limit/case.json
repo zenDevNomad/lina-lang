@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.limits",
+  "claim": "Nesting of arrays, objects or elements deeper than 1000 levels is an `LR007` error (\"the data is nested more than 1000 levels deep\"), at every depth past the limit"
+}

@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PayrollRun date="2026-09-25" company="Harbourline Logistics Ltd">
+  <Employees>
+    <Employee id="E-1007" costCenter="CC-110">
+      <Name>Wielgosz, Tomasz</Name>
+      <Gross>4100</Gross>
+      <Deductions>
+        <Tax>738</Tax>
+        <Social>471.5</Social>
+      </Deductions>
+      <Net>2890.50</Net>
+      <Bonus>250</Bonus>
+    </Employee>
+    <Employee id="E-1021" costCenter="CC-210">
+      <Name>Solberg, Ingrid</Name>
+      <Gross>6350</Gross>
+      <Deductions>
+        <Tax>1460.25</Tax>
+        <Social>730.25</Social>
+      </Deductions>
+      <Net>4159.50</Net>
+    </Employee>
+    <Employee id="E-1043" costCenter="CC-210">
+      <Name>Ramaswamy, Priya</Name>
+      <Gross>5200</Gross>
+      <Deductions>
+        <Tax>1040.5</Tax>
+        <Social>598</Social>
+      </Deductions>
+      <Net>3561.50</Net>
+    </Employee>
+  </Employees>
+  <Summary headcount="3">
+    <TotalGross>15650</TotalGross>
+    <TotalNet>10611.50</TotalNet>
+  </Summary>
+</PayrollRun>

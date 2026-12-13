@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  empty: Strings.camelize(""),
+  nullInput: Strings.camelize(null),
+  underscoresOnly: Strings.camelize("___"),
+  spaceOnly: Strings.camelize(" ")
+}

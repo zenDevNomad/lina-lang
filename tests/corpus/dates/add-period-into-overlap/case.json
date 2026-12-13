@@ -1,0 +1,4 @@
+{
+  "tags": ["arithmetic", "datetime", "dst", "overlap", "edge"],
+  "notes": "A date period landing in a repeated hour takes the earlier offset, as ++ does; adding nothing keeps the value."
+}

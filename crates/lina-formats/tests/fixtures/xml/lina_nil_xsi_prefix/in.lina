@@ -1,0 +1,4 @@
+%lina 0.1
+ns p http://www.w3.org/2001/XMLSchema-instance
+---
+{p#a: {b: null}}

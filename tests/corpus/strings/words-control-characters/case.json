@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "words",
+    "whitespace"
+  ],
+  "notes": "Control characters such as U+0001 are not whitespace, so words keeps them inside words and a text of one control character is one word."
+}

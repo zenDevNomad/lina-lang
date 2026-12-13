@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`find` is the transform operator (the first item a function accepts) when its right operand is a function; with a literal that is no function … it calls the standard library's `find`, which gives the indexes of the matches: `\"banana\" find \"an\"` is `[1, 3]`."
+}

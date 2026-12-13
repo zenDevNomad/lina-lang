@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+---
+{ upperFn: typeOf(upper), sizeFn: typeOf(sizeOf) }

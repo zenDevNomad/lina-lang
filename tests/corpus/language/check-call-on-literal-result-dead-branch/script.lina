@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Timer from "lina::util::Timer"
+---
+if (false)
+  Timer.duration(sum([3, 4]))
+else
+  "short"

@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  literal: -0.0,
+  intLiteral: -0,
+  product: 0 * -1,
+  decimalProduct: 0.0 * -1.0,
+  equal: -0.0 == 0,
+  ceilNegHalf: ceil(-0.5)
+}

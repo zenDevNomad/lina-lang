@@ -1,0 +1,36 @@
+%lina 0.1
+output application/json
+import { firstWith } from "lina::core::Arrays"
+var segments = payload splitBy /\r\n?|\n/
+  filter !isEmpty($)
+  map ($ splitBy "|")
+var seg = (name: String) -> segments firstWith ((it, index) -> it[(0)] == name)
+var comp = (field, i: Number) -> (field ?? "" splitBy "^")[(i)] ?? null
+var msh = seg("MSH")
+var pid = seg("PID")
+var pv1 = seg("PV1")
+---
+{
+  messageType: msh[(8)] replace "^" with ((it, index) -> "_"),
+  controlId: msh[(9)],
+  sentAt: (msh[(6)] as LocalDateTime { format: "yyyyMMddHHmmss" }) as String { format: "yyyy-MM-dd'T'HH:mm:ss" },
+  patient: {
+    mrn: comp(pid[(3)], 0),
+    assigningAuthority: comp(pid[(3)], 3),
+    familyName: comp(pid[(5)], 0),
+    givenName: comp(pid[(5)], 1),
+    birthDate: pid[(7)] as Date { format: "yyyyMMdd" },
+    sex: match (pid[(8)]) {
+      "F" -> "female",
+      "M" -> "male",
+      _ -> "unknown"
+    }
+  },
+  visit: {
+    patientClass: pv1[(2)],
+    ward: comp(pv1[(3)], 0),
+    room: comp(pv1[(3)], 1),
+    bed: comp(pv1[(3)], 2),
+    attending: comp(pv1[(7)], 2) ++ " " ++ comp(pv1[(7)], 1)
+  }
+}

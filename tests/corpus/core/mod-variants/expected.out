@@ -1,0 +1,8 @@
+{
+  "basic": 1,
+  "exact": 0,
+  "negLeft": -1,
+  "negRight": 1,
+  "dec": 1.5,
+  "smaller": 2
+}

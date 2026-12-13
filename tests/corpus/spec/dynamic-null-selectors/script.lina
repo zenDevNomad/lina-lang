@@ -1,0 +1,12 @@
+[
+  payload.a.x,
+  payload.a.x.y,
+  payload.a[0],
+  payload.a.*x,
+  payload.a..x,
+  payload.a[? $ > 1],
+  payload.a[0 to 1],
+  payload.a.@x,
+  payload.missing.^x,
+  payload.missing.x
+]

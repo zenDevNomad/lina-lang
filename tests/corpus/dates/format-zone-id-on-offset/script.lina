@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ vv: |2024-01-05T07:04:09-03:00| as String { format: "VV" }, zzz: |2024-01-05T07:04:09-03:00| as String { format: "zzz" } }

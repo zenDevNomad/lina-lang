@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "field",
+    "multipart",
+    "error"
+  ],
+  "notes": "A misspelt option fails instead of leaving out its header."
+}

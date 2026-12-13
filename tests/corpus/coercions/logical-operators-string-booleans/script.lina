@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+[
+  !"false",
+  !"true",
+  "TRUE" && true,
+  "False" || false
+]

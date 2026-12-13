@@ -1,0 +1,34 @@
+[
+  {
+    "iban": "AT611904300234573201",
+    "display": "AT61 1904 3002 3457 3201",
+    "country": "AT",
+    "checkDigits": 61,
+    "checksum": 1,
+    "valid": true
+  },
+  {
+    "iban": "DE89370400440532013000",
+    "display": "DE89 3704 0044 0532 0130 00",
+    "country": "DE",
+    "checkDigits": 89,
+    "checksum": 1,
+    "valid": true
+  },
+  {
+    "iban": "GB82WEST12345698765432",
+    "display": "GB82 WEST 1234 5698 7654 32",
+    "country": "GB",
+    "checkDigits": 82,
+    "checksum": 1,
+    "valid": true
+  },
+  {
+    "iban": "AT611904300234573202",
+    "display": "AT61 1904 3002 3457 3202",
+    "country": "AT",
+    "checkDigits": 61,
+    "checksum": 28,
+    "valid": false
+  }
+]

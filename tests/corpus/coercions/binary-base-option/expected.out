@@ -1,0 +1,7 @@
+{
+  "fromBase64": "aGk=",
+  "fromHex": "6869",
+  "toBase64": "aGk=",
+  "toHex": "6869",
+  "roundTrip": "aGk="
+}

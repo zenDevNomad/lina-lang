@@ -1,0 +1,4749 @@
+{
+  "module": "lina::core::Strings",
+  "function": "leftPad",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[]` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([null, 1, \"x\"], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[null, 1, \"x\"]` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([[1], [2, 3]], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[[1], [2, 3]]` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([3, 1, 2], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[3, 1, 2]` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([{ a: 1 }, { a: 2, b: \"x\" }], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([\"b\", \"a\", \"c\"], 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[\"b\", \"a\", \"c\"]` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\" as Binary, 2)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Date `|2024-02-29|` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29T10:20:30Z|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take DateTime `|2024-02-29T10:20:30Z|` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-03-10T02:30:00.5-05:00|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(1.5, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `1.5` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|PT1H30M|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Period `|PT1H30M|` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(false, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Boolean `false` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(upper, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(text:String) -> …` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad((x) -> x, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(x:Any) -> …` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad((x, y) -> x, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(x:Any, y:Any) -> …` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(123456789012345678901234567890, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `123456789012345678901234567890` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(2, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `2` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"k\" as Key, 2)\n",
+      "out": "\" k\""
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29T10:20:30|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take LocalDateTime `|2024-02-29T10:20:30|` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|10:20:30|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take LocalTime `|10:20:30|` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-3, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `-3` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-2.5, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `-2.5` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-0, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 2)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({ a: 1, b: \"x\" }, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{a: 1, b: \"x\"}` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({}, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{}` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({ a: { b: [1, null] }, c: null }, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{a: {b: [1, null]}, c: null}` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|P1Y2M3D|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Period `|P1Y2M3D|` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(to(1, 3), 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Range `[1, 2, 3]` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(/a(b)?/, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Regex `/a(b)?/` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"a😀b\", 2)\n",
+      "out": "\"a😀b\""
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"é\", 2)\n",
+      "out": "\"é\""
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"2024-02-29\", 2)\n",
+      "out": "\"2024-02-29\""
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"-1.5\", 2)\n",
+      "out": "\"-1.5\""
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"123\", 2)\n",
+      "out": "\"123\""
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"İı\", 2)\n",
+      "out": "\"İı\""
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"\", 2)\n",
+      "out": "\"  \""
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"Straße\", 2)\n",
+      "out": "\"Straße\""
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"  a b  \", 2)\n",
+      "out": "\"  a b  \""
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"hello World\", 2)\n",
+      "out": "\"hello World\""
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|10:20:30+01:00|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Time `|10:20:30+01:00|` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|-05:00|, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take TimeZone `|-05:00|` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(0.000001, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0.000001` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(true, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Boolean `true` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(0, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 1.5)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be a whole number, got 1.5"
+      }
+    },
+    {
+      "id": "o0-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o0-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"k\" as Key)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `Key`"
+      }
+    },
+    {
+      "id": "o0-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", -3)\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", -2.5)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be a whole number, got -2.5"
+      }
+    },
+    {
+      "id": "o0-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", -0)\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and null"
+      }
+    },
+    {
+      "id": "o0-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"a😀b\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"a😀b\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"é\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"é\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"2024-02-29\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"2024-02-29\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"-1.5\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"-1.5\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"123\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"123\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"İı\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"İı\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"Straße\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"Straße\"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"  a b  \")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"  a b  \"`"
+      }
+    },
+    {
+      "id": "o0-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"hello World\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and String `\"hello World\"`"
+      }
+    },
+    {
+      "id": "o0-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 0.000001)\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be a whole number, got 0.000001"
+      }
+    },
+    {
+      "id": "o0-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 0)\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o0-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, null)\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2)\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([], 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[]`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([null, 1, \"x\"], 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[null, 1, \"x\"]`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([[1], [2, 3]], 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[[1], [2, 3]]`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([3, 1, 2], 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[3, 1, 2]`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([{ a: 1 }, { a: 2, b: \"x\" }], 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([\"b\", \"a\", \"c\"], 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[\"b\", \"a\", \"c\"]`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\" as Binary, 2, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29|, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Date `|2024-02-29|`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29T10:20:30Z|, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take DateTime `|2024-02-29T10:20:30Z|`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-03-10T02:30:00.5-05:00|, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(1.5, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `1.5`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|PT1H30M|, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Period `|PT1H30M|`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(false, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Boolean `false`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(upper, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(text:String) -> …`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad((x) -> x, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(x:Any) -> …`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad((x, y) -> x, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(x:Any, y:Any) -> …`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(123456789012345678901234567890, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `123456789012345678901234567890`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(2, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `2`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"k\" as Key, 2, \"abc\")\n",
+      "out": "\"abck\""
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29T10:20:30|, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take LocalDateTime `|2024-02-29T10:20:30|`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|10:20:30|, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take LocalTime `|10:20:30|`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-3, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `-3`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-2.5, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `-2.5`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-0, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 2, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({ a: 1, b: \"x\" }, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{a: 1, b: \"x\"}`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({}, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{}`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({ a: { b: [1, null] }, c: null }, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{a: {b: [1, null]}, c: null}`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|P1Y2M3D|, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Period `|P1Y2M3D|`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(to(1, 3), 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Range `[1, 2, 3]`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(/a(b)?/, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Regex `/a(b)?/`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"a😀b\", 2, \"abc\")\n",
+      "out": "\"a😀b\""
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"é\", 2, \"abc\")\n",
+      "out": "\"é\""
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"2024-02-29\", 2, \"abc\")\n",
+      "out": "\"2024-02-29\""
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"-1.5\", 2, \"abc\")\n",
+      "out": "\"-1.5\""
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"123\", 2, \"abc\")\n",
+      "out": "\"123\""
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"İı\", 2, \"abc\")\n",
+      "out": "\"İı\""
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"\", 2, \"abc\")\n",
+      "out": "\"abcabc\""
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"Straße\", 2, \"abc\")\n",
+      "out": "\"Straße\""
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"  a b  \", 2, \"abc\")\n",
+      "out": "\"  a b  \""
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"hello World\", 2, \"abc\")\n",
+      "out": "\"hello World\""
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|10:20:30+01:00|, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Time `|10:20:30+01:00|`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|-05:00|, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take TimeZone `|-05:00|`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(0.000001, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0.000001`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(true, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Boolean `true`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(0, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", [\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 1.5, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be a whole number, got 1.5"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Period `|PT1H30M|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", (x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Function `(x:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", (x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Function `(x:Any, y:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `Key`"
+      }
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", -3, \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", -2.5, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be a whole number, got -2.5"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", -0, \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", null, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, null and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", { a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", {}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", { a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Period `|P1Y2M3D|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", /a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"a😀b\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"a😀b\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"a😀b\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"é\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"e\\u0301\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"é\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"2024-02-29\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"2024-02-29\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"2024-02-29\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"-1.5\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"-1.5\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"-1.5\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"123\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"123\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"123\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"İı\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"İı\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"İı\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"Straße\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"Straße\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"Straße\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"  a b  \", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"  a b  \"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"  a b  \"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", \"hello World\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"hello World\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, String `\"hello World\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", |-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 0.000001, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "the size must be a whole number, got 0.000001"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 0, \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a2-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a2-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a2-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a2-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a2-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a2-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a2-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a2-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o1-a2-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Function `(x:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a2-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Function `(x:Any, y:Any) -> …`"
+      }
+    },
+    {
+      "id": "o1-a2-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a2-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Number `2`"
+      }
+    },
+    {
+      "id": "o1-a2-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"k\" as Key)\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a2-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a2-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a2-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a2-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Number `0`"
+      }
+    },
+    {
+      "id": "o1-a2-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and null"
+      }
+    },
+    {
+      "id": "o1-a2-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o1-a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Object `{}`"
+      }
+    },
+    {
+      "id": "o1-a2-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o1-a2-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a2-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a2-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a2-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"a😀b\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"é\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"2024-02-29\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"-1.5\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"123\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"İı\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"Straße\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"  a b  \")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"hello World\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o1-a2-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a2-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a2-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a2-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a2-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Number `0`"
+      }
+    },
+    {
+      "id": "o1-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, null, null)\n",
+      "out": "null"
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\", 2, \"abc\")\n",
+      "out": "\"abc\""
+    },
+    {
+      "id": "o2-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`; expected `Number`, got `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take DateTime `|2024-02-29T10:20:30Z|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(1.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `1.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|PT1H30M|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Period `|PT1H30M|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(false, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad((x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`leftPad` cannot take `(x) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(x:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad((x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`leftPad` cannot take `(x, y) -> …` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(x:Any, y:Any) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(123456789012345678901234567890, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `123456789012345678901234567890` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29T10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|10:20:30|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-3, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `-3` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-2.5, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `-2.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|P1Y2M3D|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Period `|P1Y2M3D|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(/a(b)?/, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"a😀b\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"a😀b\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"é\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"é\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"2024-02-29\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"2024-02-29\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"-1.5\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"-1.5\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"123\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"123\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"İı\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"İı\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"Straße\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"Straße\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"  a b  \", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"  a b  \"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"hello World\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"hello World\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|10:20:30+01:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|-05:00|, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(0.000001, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0.000001` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(true, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [null, 1, \"x\"])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [[1], [2, 3]])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [3, 1, 2])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [\"b\", \"a\", \"c\"])\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\" as Binary)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |2024-02-29|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |2024-02-29T10:20:30Z|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |2024-03-10T02:30:00.5-05:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 1.5)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |PT1H30M|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, false)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, upper)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, (x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, (x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 123456789012345678901234567890)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"k\" as Key)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |2024-02-29T10:20:30|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |10:20:30|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, -3)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, -2.5)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, -0)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, { a: 1, b: \"x\" })\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, {})\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, { a: { b: [1, null] }, c: null })\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |P1Y2M3D|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, to(1, 3))\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, /a(b)?/)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"a😀b\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"é\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"2024-02-29\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"-1.5\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"123\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"İı\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"Straße\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"  a b  \")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"hello World\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |10:20:30+01:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |-05:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 0.000001)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, true)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 0)\n",
+      "out": "null"
+    },
+    {
+      "id": "o2-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([null, 1, \"x\"], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[null, 1, \"x\"]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([[1], [2, 3]], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[[1], [2, 3]]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([3, 1, 2], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[3, 1, 2]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad([\"b\", \"a\", \"c\"], \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Array `[\"b\", \"a\", \"c\"]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"abc\" as Binary, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`; expected `Number`, got `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Date `|2024-02-29|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29T10:20:30Z|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take DateTime `|2024-02-29T10:20:30Z|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-03-10T02:30:00.5-05:00|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(1.5, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `1.5`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|PT1H30M|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Period `|PT1H30M|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(false, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Boolean `false`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(upper, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(text:String) -> …`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad((x) -> x, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`leftPad` cannot take `(x) -> …`, `\"abc\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(x:Any) -> …`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad((x, y) -> x, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "`leftPad` cannot take `(x, y) -> …`, `\"abc\"` and `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Function `(x:Any, y:Any) -> …`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(123456789012345678901234567890, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `123456789012345678901234567890`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(2, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `2`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"k\" as Key, \"abc\", \"abc\")\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `Number`, got `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|2024-02-29T10:20:30|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take LocalDateTime `|2024-02-29T10:20:30|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|10:20:30|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take LocalTime `|10:20:30|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-3, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `-3`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-2.5, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `-2.5`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(-0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({ a: 1, b: \"x\" }, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{a: 1, b: \"x\"}`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({}, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{}`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad({ a: { b: [1, null] }, c: null }, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Object `{a: {b: [1, null]}, c: null}`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|P1Y2M3D|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Period `|P1Y2M3D|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(to(1, 3), \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Range `[1, 2, 3]`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(/a(b)?/, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Regex `/a(b)?/`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"a😀b\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"a😀b\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"é\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"é\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"2024-02-29\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"2024-02-29\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"-1.5\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"-1.5\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"123\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"123\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"İı\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"İı\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"Straße\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"Straße\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"  a b  \", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"  a b  \"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(\"hello World\", \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"hello World\"`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|10:20:30+01:00|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Time `|10:20:30+01:00|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(|-05:00|, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take TimeZone `|-05:00|`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(0.000001, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0.000001`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(true, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Boolean `true`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Number `0`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [], \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [null, 1, \"x\"], \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [[1], [2, 3]], \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [3, 1, 2], \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, [\"b\", \"a\", \"c\"], \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\" as Binary, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |2024-02-29|, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |2024-02-29T10:20:30Z|, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 1.5, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |PT1H30M|, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, false, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, upper, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, (x) -> x, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, (x, y) -> x, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 123456789012345678901234567890, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"k\" as Key, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |2024-02-29T10:20:30|, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |10:20:30|, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, -3, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, -2.5, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, -0, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, null, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, { a: 1, b: \"x\" }, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, {}, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, { a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |P1Y2M3D|, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, to(1, 3), \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, /a(b)?/, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"a😀b\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"é\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"2024-02-29\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"-1.5\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"123\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"İı\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"Straße\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"  a b  \", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"hello World\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |10:20:30+01:00|, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, |-05:00|, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 0.000001, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, true, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, 0, \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", [])\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", [null, 1, \"x\"])\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", [[1], [2, 3]])\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", [3, 1, 2])\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", [\"b\", \"a\", \"c\"])\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"abc\" as Binary)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", |2024-02-29|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", |2024-02-29T10:20:30Z|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", |2024-03-10T02:30:00.5-05:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", 1.5)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", |PT1H30M|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", false)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", upper)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", (x) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", (x, y) -> x)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", 123456789012345678901234567890)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", 2)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"k\" as Key)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", |2024-02-29T10:20:30|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", |10:20:30|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", -3)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", -2.5)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", -0)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", null)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", { a: 1, b: \"x\" })\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", {})\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", { a: { b: [1, null] }, c: null })\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", |P1Y2M3D|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", to(1, 3))\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", /a(b)?/)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"a😀b\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"é\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"2024-02-29\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"-1.5\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"123\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"İı\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"Straße\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"  a b  \")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"hello World\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", |10:20:30+01:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", |-05:00|)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", 0.000001)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", true)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-a2-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", 0)\n",
+      "out": "null"
+    },
+    {
+      "id": "o3-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\n---\nStrings.leftPad(null, \"abc\", \"abc\")\n",
+      "out": "null"
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(ns0, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Number `2`"
+      }
+    },
+    {
+      "id": "o0-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(\"abc\", ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(ns0, 2, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`, Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(\"abc\", ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Number`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a2-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(\"abc\", 2, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take String `\"abc\"`, Number `2` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o2-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(ns0, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o2-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(null, ns0)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\nnull"
+    },
+    {
+      "id": "o3-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(ns0, \"abc\", \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`; expected `Number`, got `\"abc\"`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`leftPad` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`, String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o3-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(null, ns0, \"abc\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\nnull"
+    },
+    {
+      "id": "o3-a2-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Strings from \"lina::core::Strings\"\nns ns0 http://example.com/ns0\n---\nStrings.leftPad(null, \"abc\", ns0)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\nnull"
+    }
+  ]
+}

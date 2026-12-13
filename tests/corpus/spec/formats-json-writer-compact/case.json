@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.writer",
+  "claim": "Compact output (`indent=false`) has no spaces between tokens: `{\"a\":1,\"b\":[1,2]}`."
+}

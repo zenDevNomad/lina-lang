@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "max",
+    "null",
+    "error"
+  ],
+  "notes": "max needs items with an order, also when there is one: a single null fails as two do."
+}

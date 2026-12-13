@@ -1,0 +1,1587 @@
+{
+  "module": "lina::util::Values",
+  "function": "attr",
+  "cases": [
+    {
+      "id": "o0-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o0-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o0-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o0-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o0-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `1.5`"
+      }
+    },
+    {
+      "id": "o0-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o0-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Boolean `false`"
+      }
+    },
+    {
+      "id": "o0-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr((x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Function `(x) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr((x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Function `(x, y) -> …`"
+      }
+    },
+    {
+      "id": "o0-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o0-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `2`"
+      }
+    },
+    {
+      "id": "o0-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"k\" as Key)\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"k\"\n}"
+    },
+    {
+      "id": "o0-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o0-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(-3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `-3`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(-2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `-2.5`"
+      }
+    },
+    {
+      "id": "o0-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(-0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `0`"
+      }
+    },
+    {
+      "id": "o0-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take null"
+      }
+    },
+    {
+      "id": "o0-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr({ a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr({})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Object `{}`"
+      }
+    },
+    {
+      "id": "o0-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr({ a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o0-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o0-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o0-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(/a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o0-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"a😀b\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"a😀b\"\n}"
+    },
+    {
+      "id": "o0-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"é\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"é\"\n}"
+    },
+    {
+      "id": "o0-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"2024-02-29\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"2024-02-29\"\n}"
+    },
+    {
+      "id": "o0-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"-1.5\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"-1.5\"\n}"
+    },
+    {
+      "id": "o0-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"123\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"123\"\n}"
+    },
+    {
+      "id": "o0-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"İı\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"İı\"\n}"
+    },
+    {
+      "id": "o0-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"\"\n}"
+    },
+    {
+      "id": "o0-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"Straße\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"Straße\"\n}"
+    },
+    {
+      "id": "o0-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"  a b  \")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"  a b  \"\n}"
+    },
+    {
+      "id": "o0-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"hello World\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"hello World\"\n}"
+    },
+    {
+      "id": "o0-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o0-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `0.000001`"
+      }
+    },
+    {
+      "id": "o0-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Boolean `true`"
+      }
+    },
+    {
+      "id": "o0-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `0`"
+      }
+    },
+    {
+      "id": "o0-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"abc\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"abc\"\n}"
+    },
+    {
+      "id": "o1-a0-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([null, 1, \"x\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[null, 1, \"x\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([[1], [2, 3]], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[[1], [2, 3]]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([3, 1, 2], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[3, 1, 2]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([{ a: 1 }, { a: 2, b: \"x\" }], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[{a: 1}, {a: 2, b: \"x\"}]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr([\"b\", \"a\", \"c\"], \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Array `[\"b\", \"a\", \"c\"]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"abc\" as Binary, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Binary `\"YWJj\" as Binary {base: \"64\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|2024-02-29|, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Date `|2024-02-29|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|2024-02-29T10:20:30Z|, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take DateTime `|2024-02-29T10:20:30Z|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|2024-03-10T02:30:00.5-05:00|, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take DateTime `|2024-03-10T02:30:00.5-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(1.5, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `1.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|PT1H30M|, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Period `|PT1H30M|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(false, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Boolean `false` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(upper, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Function `(text:String) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr((x) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace | Null`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Function `(x) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr((x, y) -> x, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace | Null`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Function `(x, y) -> …` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(123456789012345678901234567890, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `123456789012345678901234567890` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(2, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `2` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"k\" as Key, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Key `\"k\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|2024-02-29T10:20:30|, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take LocalDateTime `|2024-02-29T10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|10:20:30|, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take LocalTime `|10:20:30|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(-3, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `-3` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(-2.5, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `-2.5` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(-0, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(null, \"abc\")\n",
+      "out": "{\n  kind: \"Attribute\",\n  namespace: null,\n  selector: \"abc\"\n}"
+    },
+    {
+      "id": "o1-a0-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr({ a: 1, b: \"x\" }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Object `{a: 1, b: \"x\"}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr({}, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Object `{}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr({ a: { b: [1, null] }, c: null }, \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Object `{a: {b: [1, null]}, c: null}` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|P1Y2M3D|, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Period `|P1Y2M3D|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(to(1, 3), \"abc\")\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `Namespace`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Range `[1, 2, 3]` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(/a(b)?/, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Regex `/a(b)?/` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"abc\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"abc\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"a😀b\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"a😀b\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"é\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"é\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"2024-02-29\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"2024-02-29\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"-1.5\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"-1.5\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"123\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"123\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"İı\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"İı\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"Straße\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"Straße\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"  a b  \", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"  a b  \"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(\"hello World\", \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take String `\"hello World\"` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|10:20:30+01:00|, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Time `|10:20:30+01:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(|-05:00|, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take TimeZone `|-05:00|` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(0.000001, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `0.000001` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(true, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Boolean `true` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-a0-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(0, \"abc\")\n",
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Number `0` and String `\"abc\"`"
+      }
+    },
+    {
+      "id": "o1-all-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\n---\nValues.attr(null, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take null and null"
+      }
+    },
+    {
+      "id": "o0-a0-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, [])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Nothing>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Array `[]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-mixed",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, [null, 1, \"x\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Null | 1 | \"x\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Array `[null, 1, \"x\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, [[1], [2, 3]])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<Array<1> | Array<2 | 3>>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Array `[[1], [2, 3]]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-num",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, [3, 1, 2])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<3 | 1 | 2>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Array `[3, 1, 2]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, [{ a: 1 }, { a: 2, b: \"x\" }])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<{|a: 1|} | {|a: 2, b: \"x\"|}>`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Array `[{a: 1}, {a: 2, b: \"x\"}]`"
+      }
+    },
+    {
+      "id": "o1-a1-arr-str",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, [\"b\", \"a\", \"c\"])\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Array<\"b\" | \"a\" | \"c\">`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Array `[\"b\", \"a\", \"c\"]`"
+      }
+    },
+    {
+      "id": "o1-a1-binary",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"abc\" as Binary)\n",
+      "err": {
+        "code": "LC017",
+        "message": "expected `String`, got `Binary`"
+      }
+    },
+    {
+      "id": "o1-a1-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, |2024-02-29|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Date`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Date `|2024-02-29|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, |2024-02-29T10:20:30Z|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and DateTime `|2024-02-29T10:20:30Z|`"
+      }
+    },
+    {
+      "id": "o1-a1-datetime-zone",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, |2024-03-10T02:30:00.5-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `DateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and DateTime `|2024-03-10T02:30:00.5-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, 1.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `1.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Number `1.5`"
+      }
+    },
+    {
+      "id": "o1-a1-duration",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, |PT1H30M|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Period `|PT1H30M|`"
+      }
+    },
+    {
+      "id": "o1-a1-false",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, false)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `false`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Boolean `false`"
+      }
+    },
+    {
+      "id": "o1-a1-fn-ref",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, upper)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(text: String | Null) -> String | Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(text:String) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-fn1",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, (x) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(x) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-fn2",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, (x, y) -> x)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `(x, y) -> …`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Function `(x, y) -> …`"
+      }
+    },
+    {
+      "id": "o1-a1-huge",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, 123456789012345678901234567890)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `123456789012345678901234567890`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Number `123456789012345678901234567890`"
+      }
+    },
+    {
+      "id": "o1-a1-int",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, 2)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `2`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Number `2`"
+      }
+    },
+    {
+      "id": "o1-a1-key",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"k\" as Key)\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"k\"\n}"
+    },
+    {
+      "id": "o1-a1-localdatetime",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, |2024-02-29T10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalDateTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and LocalDateTime `|2024-02-29T10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-localtime",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, |10:20:30|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `LocalTime`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and LocalTime `|10:20:30|`"
+      }
+    },
+    {
+      "id": "o1-a1-namespace",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, ns0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Namespace`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace`"
+      }
+    },
+    {
+      "id": "o1-a1-neg",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, -3)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-3`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Number `-3`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, -2.5)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-2.5`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Number `-2.5`"
+      }
+    },
+    {
+      "id": "o1-a1-neg-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, -0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `-0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Number `0`"
+      }
+    },
+    {
+      "id": "o1-a1-null",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, null)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Null`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and null"
+      }
+    },
+    {
+      "id": "o1-a1-obj",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, { a: 1, b: \"x\" })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: 1, b: \"x\"|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Object `{a: 1, b: \"x\"}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, {})\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Object`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Object `{}`"
+      }
+    },
+    {
+      "id": "o1-a1-obj-nested",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, { a: { b: [1, null] }, c: null })\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `{|a: {|b: Array<1 | Null>|}, c: Null|}`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Object `{a: {b: [1, null]}, c: null}`"
+      }
+    },
+    {
+      "id": "o1-a1-period",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, |P1Y2M3D|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Period`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Period `|P1Y2M3D|`"
+      }
+    },
+    {
+      "id": "o1-a1-range",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, to(1, 3))\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Range`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Range `[1, 2, 3]`"
+      }
+    },
+    {
+      "id": "o1-a1-regex",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, /a(b)?/)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Regex`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Regex `/a(b)?/`"
+      }
+    },
+    {
+      "id": "o1-a1-str-astral",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"a😀b\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"a😀b\"\n}"
+    },
+    {
+      "id": "o1-a1-str-combining",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"é\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"é\"\n}"
+    },
+    {
+      "id": "o1-a1-str-date",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"2024-02-29\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"2024-02-29\"\n}"
+    },
+    {
+      "id": "o1-a1-str-decimal",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"-1.5\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"-1.5\"\n}"
+    },
+    {
+      "id": "o1-a1-str-digits",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"123\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"123\"\n}"
+    },
+    {
+      "id": "o1-a1-str-dotted-i",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"İı\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"İı\"\n}"
+    },
+    {
+      "id": "o1-a1-str-empty",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"\"\n}"
+    },
+    {
+      "id": "o1-a1-str-latin",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"Straße\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"Straße\"\n}"
+    },
+    {
+      "id": "o1-a1-str-space",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"  a b  \")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"  a b  \"\n}"
+    },
+    {
+      "id": "o1-a1-str-words",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"hello World\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"hello World\"\n}"
+    },
+    {
+      "id": "o1-a1-time",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, |10:20:30+01:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `Time`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Time `|10:20:30+01:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-timezone",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, |-05:00|)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `TimeZone`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and TimeZone `|-05:00|`"
+      }
+    },
+    {
+      "id": "o1-a1-tiny",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, 0.000001)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0.000001`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Number `0.000001`"
+      }
+    },
+    {
+      "id": "o1-a1-true",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, true)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `true`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Boolean `true`"
+      }
+    },
+    {
+      "id": "o1-a1-zero",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, 0)\n",
+      "warn": [
+        {
+          "code": "LC017",
+          "message": "expected `String`, got `0`"
+        }
+      ],
+      "err": {
+        "code": "LR001",
+        "message": "`attr` cannot take Namespace `{uri: \"http://example.com/ns0\", prefix: \"ns0\"} as Namespace` and Number `0`"
+      }
+    },
+    {
+      "id": "o1-valid",
+      "script": "%lina 0.1\noutput application/lina\nimport Values from \"lina::util::Values\"\nns ns0 http://example.com/ns0\n---\nValues.attr(ns0, \"abc\")\n",
+      "out": "%lina 0.1\nns ns0 http://example.com/ns0\n---\n{\n  kind: \"Attribute\",\n  namespace: {\n    uri: \"http://example.com/ns0\",\n    prefix: \"ns0\"\n  } as Namespace,\n  selector: \"abc\"\n}"
+    }
+  ]
+}

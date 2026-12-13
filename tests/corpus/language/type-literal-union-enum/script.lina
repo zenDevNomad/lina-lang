@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Priority = "low" | "normal" | "urgent"
+---
+["urgent", "medium", 3]
+  map $ is Priority

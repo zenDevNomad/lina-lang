@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.ordering",
+  "claim": "`|01:00:00+02:00|` is 23:00 UTC, so it equals `|23:00:00Z|` and `|01:00:00+02:00| < |22:00:00Z|` is `false`. A LocalTime counts as UTC. TimeZones by offset. A Key compares as its local name, also with a String."
+}

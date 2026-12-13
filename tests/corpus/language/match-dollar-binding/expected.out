@@ -1,0 +1,10 @@
+{
+  "otherwise": "got b",
+  "typed": 4,
+  "regex": "42",
+  "named": [
+    {
+      "x": 2
+    }
+  ]
+}

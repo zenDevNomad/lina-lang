@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "text",
+    "json",
+    "input"
+  ],
+  "notes": "an explicit input directive makes a .txt input be parsed as JSON."
+}

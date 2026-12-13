@@ -1,0 +1,19 @@
+var and = 1
+var or = 2
+var not = 3
+var case = 4
+var fun = 5
+var unless = 6
+var using = 7
+var update = 8
+---
+[
+  and,
+  or,
+  not,
+  case,
+  fun,
+  unless,
+  using,
+  update
+]

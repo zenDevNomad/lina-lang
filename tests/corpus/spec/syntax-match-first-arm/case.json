@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.patterns",
+  "claim": "Arms are tried in order, and the first that applies gives the result, also when a later one is more specific."
+}

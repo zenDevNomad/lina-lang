@@ -1,0 +1,2 @@
+LC025 the input `payload` can never have its declared type: CSV is read as an array of rows, but the declared type is Object
+LC025 the input `other` can never have its declared type: XML is read as an object of elements, but the declared type is Array

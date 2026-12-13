@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "map",
+    "upper",
+    "null"
+  ],
+  "notes": "The callback can dispatch to either overload of upper."
+}

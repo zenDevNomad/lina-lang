@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+import Crypto from "lina::Crypto"
+import { toHex, toBase64, fromHex } from "lina::core::Binaries"
+---
+toBase64(Crypto.hashWith("tariff-2025" as Binary, "SHA-256"))

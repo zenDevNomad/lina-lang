@@ -1,0 +1,9 @@
+%lina 0.1
+output application/csv
+---
+payload
+  map {
+    id: $.id,
+    name: $.name,
+    dept: $.dept ?? ""
+  }

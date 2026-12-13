@@ -1,0 +1,5 @@
+%lina 0.1
+output application/csv
+---
+payload
+  map { item: $.item, price: $.price as String { format: "0.00" } }

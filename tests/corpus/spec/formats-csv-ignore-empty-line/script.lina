@@ -1,0 +1,1 @@
+[read("a\n1\n \n2", "csv"), read("a\n1\n\n2", "csv", { ignoreEmptyLine: false })]

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "then",
+    "null"
+  ],
+  "notes": "then skips the callback when the left side is null."
+}

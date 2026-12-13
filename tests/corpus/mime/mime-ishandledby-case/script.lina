@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Mime from "lina::module::Mime"
+---
+{kind: Mime.isHandledBy({"type": "TEXT", subtype: "csv", parameters: {}}, {"type": "text", subtype: "CSV", parameters: {}}), suffix: Mime.isHandledBy({"type": "application", subtype: "*+JSON", parameters: {}}, {"type": "application", subtype: "vnd.api+json", parameters: {}}), names: Mime.fromString("Text/CSV; Charset=UTF-8").result}

@@ -1,0 +1,1 @@
+[read("<r><b/><w> </w></r>", "xml", { nullValueOn: "empty" }), read("<r><b/><w> </w></r>", "xml", { nullValueOn: "none" })]

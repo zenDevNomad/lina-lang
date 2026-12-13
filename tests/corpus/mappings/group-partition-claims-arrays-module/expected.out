@@ -1,0 +1,45 @@
+{
+  "autoApproved": [
+    "CLM-55801",
+    "CLM-55805"
+  ],
+  "manualReview": [
+    {
+      "id": "CLM-55802",
+      "amount": 1620.0,
+      "provider": "Klinikum Weserbergland",
+      "reason": "ABOVE_LIMIT"
+    },
+    {
+      "id": "CLM-55803",
+      "amount": 23.95,
+      "provider": "Apotheke am Markt",
+      "reason": "MISSING_DIAGNOSIS"
+    },
+    {
+      "id": "CLM-55804",
+      "amount": 410.0,
+      "provider": "Hospital da Luz",
+      "reason": "ABOVE_LIMIT"
+    }
+  ],
+  "batches": [
+    [
+      "CLM-55801",
+      "CLM-55802"
+    ],
+    [
+      "CLM-55803",
+      "CLM-55804"
+    ],
+    [
+      "CLM-55805"
+    ]
+  ],
+  "totals": {
+    "auto": 334.29,
+    "manual": 2053.95
+  },
+  "allHaveDiagnosis": false,
+  "anyFromAbroad": true
+}

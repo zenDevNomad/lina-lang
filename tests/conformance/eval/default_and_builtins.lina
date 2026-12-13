@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  customer: upper(trim(payload.name default "guest")),
+  regionCount: sizeOf(keysOf(payload.regions)),
+  hasGold: contains(payload.tags, "gold")
+}

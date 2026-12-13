@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "The JSON writer passes the output on as it writes it, so only the output size limit bounds the output.",
+  "flags": [
+    "--max-string-size=100"
+  ]
+}

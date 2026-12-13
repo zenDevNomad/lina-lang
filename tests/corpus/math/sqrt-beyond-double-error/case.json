@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "sqrt",
+    "overflow",
+    "error",
+    "edge"
+  ],
+  "notes": "sqrt computes in floating point, and 1E+400 is outside the range of a double."
+}

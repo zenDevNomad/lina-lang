@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+---
+to(0, 6)
+  map (|2024-06-03| + "P$($)D" as Period).dayOfWeek

@@ -1,0 +1,7 @@
+%lina 0.1
+export type Customer = { name: String, tags: Array<String> }
+export var prefix: String = "VIP"
+export var label: (Customer) -> String = (customer: Customer): String -> `${prefix}:${upper(customer.name)}`
+var hidden: String = "secret"
+---
+{ prefix: prefix, hiddenInfo: hidden }

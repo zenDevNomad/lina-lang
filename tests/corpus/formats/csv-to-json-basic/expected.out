@@ -1,0 +1,12 @@
+[
+  {
+    "sku": "A-100",
+    "name": "Desk lamp",
+    "qty": "4"
+  },
+  {
+    "sku": "B-220",
+    "name": "Office chair",
+    "qty": "1"
+  }
+]

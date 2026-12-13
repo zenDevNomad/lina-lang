@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.levels",
+  "claim": "whether it is newer than the current level (`%lina 0.2`, `%lina 1.0`)"
+}

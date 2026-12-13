@@ -1,0 +1,12 @@
+[
+  {
+    "name": "DRAFT-q3.pdf",
+    "pdf": true,
+    "draft": true
+  },
+  {
+    "name": "final.docx",
+    "pdf": false,
+    "draft": false
+  }
+]

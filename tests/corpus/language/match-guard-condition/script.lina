@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+[5, 50, 500]
+  map (match ($) {
+    qty if qty < 10 -> "small",
+    qty if qty < 100 -> "medium",
+    _ -> "bulk"
+  })

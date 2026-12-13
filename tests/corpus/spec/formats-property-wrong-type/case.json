@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.properties",
+  "claim": "A value of the wrong type MUST be an error: ``` `1` is not a valid value for the writer property `indent`: expected a Boolean```."
+}

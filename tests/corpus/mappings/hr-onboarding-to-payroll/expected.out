@@ -1,0 +1,23 @@
+{
+  "personnelNumber": "P004217",
+  "name": {
+    "family": "STEINBERGER",
+    "given": "Katharina",
+    "title": "Mag."
+  },
+  "entryDate": "02.11.2026",
+  "probationEnd": "2026-12-02",
+  "taxClass": "II",
+  "payroll": {
+    "country": "AT",
+    "periodsPerYear": 14,
+    "grossPerPeriod": 3900,
+    "weeklyHours": 30,
+    "partTime": true
+  },
+  "bank": {
+    "iban": "AT483200000012345864",
+    "holder": "Katharina Steinberger"
+  },
+  "costCenter": "CC-7740"
+}

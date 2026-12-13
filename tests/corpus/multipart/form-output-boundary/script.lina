@@ -1,0 +1,5 @@
+%lina 0.1
+output multipart/form-data boundary="lina-test-boundary"
+import Multipart from "lina::module::Multipart"
+---
+Multipart.form([Multipart.field("policy", "HC-2291"), Multipart.field("claim", { amount: 310.4, codes: ["A10", "B22"] }, "application/json"), Multipart.field("letter", "Dear team,\nsee attached.", "text/plain", "letter.txt")])

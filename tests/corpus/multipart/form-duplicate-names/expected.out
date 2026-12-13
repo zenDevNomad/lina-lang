@@ -1,0 +1,20 @@
+{
+  parts: {
+    tag: {
+      headers: {
+        "Content-Disposition": {
+          name: "tag"
+        }
+      },
+      content: "urgent"
+    },
+    tag: {
+      headers: {
+        "Content-Disposition": {
+          name: "tag"
+        }
+      },
+      content: "cold-chain"
+    }
+  }
+}

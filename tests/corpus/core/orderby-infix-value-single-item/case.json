@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "orderby",
+    "infix",
+    "callbacks"
+  ],
+  "notes": "The wrapped criteria of a single item is never evaluated."
+}

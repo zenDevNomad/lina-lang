@@ -1,0 +1,9 @@
+{
+  "batchId": "MR-2026-10-0042",
+  "results": [
+    {"field": "meterId", "valid": true, "value": "AT0010000000000000001000004711"},
+    {"field": "readingKwh", "valid": false, "message": "must be a positive number", "value": -12.5},
+    {"field": "readAt", "valid": false, "message": "must not lie in the future", "value": "2031-01-01T00:00:00Z"},
+    {"field": "tariff", "valid": false, "message": "is required", "value": null}
+  ]
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+input payload application/avro schemaUrl="resources/counts.avsc"
+output application/json
+---
+payload

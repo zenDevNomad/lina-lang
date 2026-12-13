@@ -1,0 +1,22 @@
+{
+  "arrayDistinct": [
+    {
+      "id": 1,
+      "region": "eu"
+    },
+    {
+      "id": 3,
+      "region": "us"
+    }
+  ],
+  "objectDistinct": {
+    "a": "b",
+    "d": "d"
+  },
+  "nullDistinct": null,
+  "transformObjectDistinct": {
+    "a": "b",
+    "c": "b",
+    "d": "d"
+  }
+}

@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import { evalUrl } from "lina::Runtime"
+---
+evalUrl("classpath://scripts/total.lina")

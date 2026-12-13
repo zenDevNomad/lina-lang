@@ -1,0 +1,4 @@
+type Id = Number
+  | String
+---
+1

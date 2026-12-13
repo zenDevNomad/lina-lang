@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Math from "lina::util::Math"
+---
+[
+  Math.log10(1) as Number,
+  Math.log10(0) ?? 3,
+  upper(Math.log10(1) as String),
+  Math.log10(1) > 0,
+  Math.log10(1) == 0,
+  typeOf(Math.acos(2)),
+  Math.log10(0) is Null,
+  Math.atan(1) + 1
+]

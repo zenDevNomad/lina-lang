@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "seconds",
+    "error"
+  ],
+  "notes": "A period keeps whole nanoseconds; a finer part fails instead of being cut off."
+}

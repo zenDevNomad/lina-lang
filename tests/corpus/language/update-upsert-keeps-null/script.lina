@@ -1,0 +1,20 @@
+%lina 0.1
+output application/json
+---
+{
+  top: null update {
+    .id! -> 1
+  },
+  nested: { a: null } update {
+    .a.b! -> 1
+  },
+  item: [null] update {
+    [0].x! -> 1
+  },
+  index: null update {
+    [0]! -> 1
+  },
+  missing: {} update {
+    .a.b! -> 1
+  }
+}

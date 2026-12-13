@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "match",
+    "regex"
+  ],
+  "notes": "checks whether a regex case must match the whole string or just a part."
+}

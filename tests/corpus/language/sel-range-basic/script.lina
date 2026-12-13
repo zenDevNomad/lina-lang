@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  mid: payload[1 to 3],
+  all: payload[0 to -1],
+  tail: payload[2 to -1],
+  single: payload[4 to 4]
+}

@@ -1,0 +1,11 @@
+var x = {
+  a: { k @(id: "1"): 1, k: 2 },
+  b: { k @(id: "2"): 3 }
+}
+---
+{
+  first: x..k,
+  all: x..*k,
+  ids: x..@id,
+  pairs: x..&k
+}

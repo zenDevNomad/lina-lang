@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  strNum: "a" ++ 1 as String,
+  numNum: 1 ++ 2,
+  numStr: 3 as String ++ "b",
+  dec: "v" ++ 1.50 as String
+}

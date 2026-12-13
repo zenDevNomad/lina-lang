@@ -1,0 +1,22 @@
+{
+  number: "TX-90001",
+  "type": "TAX_INVOICE",
+  issued: |2026-03-31|,
+  dueIn: |P30D|,
+  createdAt: |2026-03-31T17:05:12Z|,
+  createdLocal: |2026-03-31T17:05:12| as LocalDateTime {format: "yyyy-MM-dd'T'HH:mm:ss"},
+  amount: 1999.9,
+  amountText: "1999.90",
+  paid: false,
+  lineCount: 2,
+  lineAmounts: [
+    1500,
+    499.9
+  ],
+  lineTotal: 1999.9,
+  balanced: true,
+  descriptions: [
+    "License renewal",
+    "Support bundle"
+  ]
+}

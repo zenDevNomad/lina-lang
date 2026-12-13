@@ -1,0 +1,13 @@
+{
+  "number": "LOS-90233",
+  "origin": "Jönköping",
+  "currency": "SEK",
+  "eta": "2026-09-24",
+  "customer": {"firstName": "Henrik"},
+  "carrier": {"name": "NordFrakt", "tracking": "NF4471203398SE"},
+  "items": [
+    {"name": "Trail tent 2P", "qty": 1, "price": 2499},
+    {"name": "Sleeping mat XL", "qty": 2, "price": 649.5},
+    {"name": "Titanium spork", "qty": 4, "price": 89.9}
+  ]
+}

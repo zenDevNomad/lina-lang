@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+var parts = [
+  { dock: 3 },
+  null,
+  { bay: "W" },
+  null
+]
+---
+{ (parts), kind: "slot" }

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "everyCharacter",
+    "someCharacter",
+    "unicode"
+  ],
+  "notes": "The callback receives whole characters, so an emoji is one character."
+}

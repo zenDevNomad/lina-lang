@@ -1,0 +1,13 @@
+{
+  "named": [
+    "invoiceDueDate",
+    "box"
+  ],
+  "aliased": "addresses",
+  "module": 3,
+  "moduleAlias": [
+    "a"
+  ],
+  "full": "Ada",
+  "quoted": "BobCy"
+}

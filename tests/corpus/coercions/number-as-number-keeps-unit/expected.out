@@ -1,0 +1,5 @@
+[
+  1 as Number {unit: "seconds"},
+  1 as Number {unit: "milliseconds"},
+  1 as Number {unit: "x"}
+]

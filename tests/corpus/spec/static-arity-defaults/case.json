@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.calls",
+  "claim": "(parameters with defaults may be left out: \"`g` takes 1 to 2 arguments, but was called with 0\")"
+}

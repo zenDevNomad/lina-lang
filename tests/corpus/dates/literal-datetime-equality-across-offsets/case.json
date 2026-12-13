@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "literal",
+    "comparison",
+    "offset"
+  ],
+  "notes": "Two instants written with different offsets."
+}

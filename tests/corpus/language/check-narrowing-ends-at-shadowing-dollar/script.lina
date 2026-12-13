@@ -1,0 +1,8 @@
+var f = (xs: Array<String | Null>, ys: Array<Number>) -> xs
+  map (if ($ != null)
+    ys
+      map $ + 1
+  else
+    [])
+---
+f(["a", null], [1])

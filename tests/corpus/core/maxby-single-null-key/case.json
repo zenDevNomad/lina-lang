@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "maxby",
+    "null",
+    "error"
+  ],
+  "notes": "maxBy measures a single item and fails on a key without an order, as it does for two."
+}

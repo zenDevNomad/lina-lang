@@ -1,0 +1,33 @@
+%lina 0.1
+output application/xml
+ns ack http://logistics.example.org/schemas/order-ack/2
+var changes = payload
+  filter $.newStatus != $.oldStatus
+var skipped = payload
+  filter $.newStatus == $.oldStatus
+var utcStamp = (s: String): String -> (s as DateTime >> "UTC") as String { format: "yyyy-MM-dd'T'HH:mm:ss'Z'" }
+var severity = (status: String): String -> match (status) {
+  "ON_HOLD" -> "WARN",
+  "CANCELLED" -> "ALERT",
+  _ -> "INFO"
+}
+---
+{
+  ack#StatusAcknowledgement @(batchId: "B-" ++ payload[(0)].batch as String, count: sizeOf(changes)): {
+    (changes
+      map ((c) -> {
+        ack#Order @(ref: c.orderRef, changed: utcStamp(c.changedAt), severity: severity(c.newStatus)): {
+          ack#From: c.oldStatus,
+          ack#To: c.newStatus,
+          (ack#Reason: c.reason) if c.reason?,
+          ack#Extra: c.extra ?? {}
+            filterObject ((v) -> v != null)
+            mapObject ((v, k) -> { (upper(k as String)): v })
+        }
+      })),
+    ack#Skipped: {
+      (skipped
+        map ((s) -> { ack#Ref: s.orderRef }))
+    }
+  }
+}

@@ -1,0 +1,32 @@
+%lina 0.1
+output application/vnd.api+json
+var authors = payload.articles.author
+  distinctBy $.id
+---
+{
+  data: payload.articles
+    map ((a) -> {
+      type: "articles",
+      id: a.id as String,
+      attributes: {
+        title: a.title,
+        "published-at": a.publishedAt,
+        "word-count": sizeOf(a.body splitBy " ")
+      },
+      relationships: {
+        author: { data: { type: "people", id: a.author.id as String } },
+        tags: {
+          data: a.tags
+            map { type: "tags", id: $ }
+        }
+      },
+      links: { self: "/articles/$(a.id)" }
+    }),
+  included: authors
+    map ((p) -> {
+      type: "people",
+      id: p.id as String,
+      attributes: { name: p.name, twitter: p.handle ?? null }
+    }),
+  meta: { "article-count": sizeOf(payload.articles), "author-count": sizeOf(authors) }
+}

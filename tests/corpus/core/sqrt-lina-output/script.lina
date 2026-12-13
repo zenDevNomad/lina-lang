@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ perfect: sqrt(16), irrational: sqrt(3) }

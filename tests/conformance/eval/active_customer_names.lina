@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+payload
+  filter ((item) -> item.active)
+  map ((item) -> item.name)

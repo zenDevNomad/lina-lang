@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.common.inputs",
+  "claim": "To read a declared input as empty, give it empty content (on the command line an empty file, such as `-i payload=/dev/null`)."
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[] reduce ((item, acc = 7) -> acc + item)

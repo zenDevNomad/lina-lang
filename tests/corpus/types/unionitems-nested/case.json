@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "unionItems", "edge"
+  ],
+  "notes": "parentheses only group, while an alias stays one member"
+}

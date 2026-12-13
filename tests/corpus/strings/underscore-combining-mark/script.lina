@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import underscore, dasherize, capitalize, camelize from lina::core::Strings
+---
+{
+  underscore: underscore("rúckBlick"),
+  dasherize: dasherize("piñaColada"),
+  capitalize: capitalize("crèmeBrulée"),
+  acronym: underscore("ÖBBVerbund"),
+  camelize: camelize("rúck_blick")
+}

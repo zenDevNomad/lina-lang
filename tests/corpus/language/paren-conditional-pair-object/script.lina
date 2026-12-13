@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+---
+{
+  nullKeys: {
+    a: 1,
+    b: null,
+    c: null
+  }
+    mapObject { (key: $$) if $ == null },
+  kept: { a: 1 }
+    mapObject { (k: $) if true }
+}

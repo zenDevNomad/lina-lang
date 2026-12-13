@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<doc:Document xmlns:doc="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">
+  <doc:CstmrCdtTrfInitn>
+    <doc:GrpHdr>
+      <doc:MsgId>PAY-20261019-003</doc:MsgId>
+      <doc:CreDtTm>2026-10-19T08:45:12+01:00</doc:CreDtTm>
+      <doc:NbOfTxs>2</doc:NbOfTxs>
+      <doc:CtrlSum>2079.50</doc:CtrlSum>
+      <doc:InitgPty>
+        <doc:Nm>Saalach Energie GmbH</doc:Nm>
+      </doc:InitgPty>
+    </doc:GrpHdr>
+    <doc:PmtInf>
+      <doc:PmtInfId>PAY-20261019-003-01</doc:PmtInfId>
+      <doc:PmtMtd>TRF</doc:PmtMtd>
+      <doc:ReqdExctnDt>
+        <doc:Dt>2026-10-21</doc:Dt>
+      </doc:ReqdExctnDt>
+      <doc:Dbtr>
+        <doc:Nm>Saalach Energie GmbH</doc:Nm>
+      </doc:Dbtr>
+      <doc:DbtrAcct>
+        <doc:Id>
+          <doc:IBAN>AT611904300234573201</doc:IBAN>
+        </doc:Id>
+      </doc:DbtrAcct>
+      <doc:CdtTrfTxInf>
+        <doc:PmtId>
+          <doc:EndToEndId>INV-77120</doc:EndToEndId>
+        </doc:PmtId>
+        <doc:Amt>
+          <doc:InstdAmt Ccy="EUR">1830.50</doc:InstdAmt>
+        </doc:Amt>
+        <doc:Cdtr>
+          <doc:Nm>Alpenblick Druck KG</doc:Nm>
+        </doc:Cdtr>
+        <doc:CdtrAcct>
+          <doc:Id>
+            <doc:IBAN>AT022011100000001234</doc:IBAN>
+          </doc:Id>
+        </doc:CdtrAcct>
+        <doc:RmtInf>
+          <doc:Ustrd>Invoice 77120</doc:Ustrd>
+        </doc:RmtInf>
+      </doc:CdtTrfTxInf>
+      <doc:CdtTrfTxInf>
+        <doc:PmtId>
+          <doc:EndToEndId>NOTPROVIDED-2</doc:EndToEndId>
+        </doc:PmtId>
+        <doc:Amt>
+          <doc:InstdAmt Ccy="EUR">249.00</doc:InstdAmt>
+        </doc:Amt>
+        <doc:Cdtr>
+          <doc:Nm>Bergmann Elektrotechnik</doc:Nm>
+        </doc:Cdtr>
+        <doc:CdtrAcct>
+          <doc:Id>
+            <doc:IBAN>DE89370400440532013000</doc:IBAN>
+          </doc:Id>
+        </doc:CdtrAcct>
+      </doc:CdtTrfTxInf>
+    </doc:PmtInf>
+  </doc:CstmrCdtTrfInitn>
+</doc:Document>

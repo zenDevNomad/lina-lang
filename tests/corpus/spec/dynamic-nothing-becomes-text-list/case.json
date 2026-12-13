@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.coercion.implicit",
+  "claim": "`\"a\" ++ 1`, `sizeOf(123)`, `42[0]`, `[1, 2] joinBy \"-\"`, `{(1): \"a\"}`, `[1, 2] groupBy ($ mod 2)` and a Namespace used as its URI fail the same way."
+}

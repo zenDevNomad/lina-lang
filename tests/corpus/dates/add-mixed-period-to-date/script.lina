@@ -1,0 +1,8 @@
+%lina 0.1
+output application/lina
+---
+{
+  ymd: |2023-11-30| + |P1Y2M3D|,
+  yearMonth: |2024-12-25| + |P2Y11M|,
+  zeros: |2024-12-25| + |P0Y0M0D|
+}

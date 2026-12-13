@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" splitBy /(x+)(x+x+)+\1y/

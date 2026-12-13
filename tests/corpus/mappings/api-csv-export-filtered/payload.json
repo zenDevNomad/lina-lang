@@ -1,0 +1,8 @@
+{
+  "accounts": [
+    {"number": "0040-118822", "holder": {"firstName": "Lena", "lastName": "Bauer"}, "balance": 1520.4, "openedOn": "2019-04-02", "flags": ["salary", "overdraft"]},
+    {"number": "0040-118823", "holder": {"firstName": "Jonas", "lastName": "Eder"}, "balance": 99.99, "openedOn": "2021-12-15"},
+    {"number": "0040-118824", "holder": {"firstName": "Mira", "lastName": "Novak"}, "balance": 12750, "openedOn": "2016-08-30", "flags": ["premium"]},
+    {"number": "0040-118825", "holder": {"firstName": "Paul", "lastName": "Gruber"}, "balance": 100, "openedOn": "2024-01-09", "flags": []}
+  ]
+}

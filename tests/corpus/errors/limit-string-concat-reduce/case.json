@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "++",
+    "reduce",
+    "string"
+  ],
+  "notes": "++ on strings is checked against the string limit as the accumulator grows",
+  "flags": [
+    "--max-string-size=1K"
+  ]
+}

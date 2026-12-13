@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  str: "" ?? "x",
+  arr: [] ?? [1],
+  obj: {} ?? { a: 1 },
+  zero: 0 ?? 1,
+  falseVal: false ?? true
+}

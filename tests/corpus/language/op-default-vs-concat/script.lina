@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ a: "x" ++ payload.missing ?? "fallback", b: "x" ++ (payload.missing ?? "fallback") }

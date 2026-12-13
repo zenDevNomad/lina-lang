@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+{
+  digits: "Order 123 of 456" replace /\d+/ with ((it, index) -> "#"),
+  spaces: "too   many    spaces" replace /\s+/ with ((it, index) -> " ")
+}

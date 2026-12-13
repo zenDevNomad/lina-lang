@@ -1,0 +1,31 @@
+%lina 0.1
+output application/csv separator=";" quoteValues=true
+var rows = payload
+  map ((s) -> {
+    store: s.store,
+    city: s.city,
+    revenue: s.revenue,
+    cost: s.cost,
+    margin: s.revenue - s.cost
+  })
+var line = (r) -> {
+  Store: r.store,
+  City: r.city,
+  Revenue: r.revenue as String { format: "#,##0.00" },
+  Cost: r.cost as String { format: "#,##0.00" },
+  Margin: r.margin as String { format: "#,##0.00" },
+  MarginPct: ((if (r.revenue == 0)
+    0
+  else
+    r.margin / r.revenue)) as String { format: "0.0%" }
+}
+---
+((rows
+  orderBy -$.margin
+  map line($))) + line({
+  store: "TOTAL",
+  city: "",
+  revenue: sum(rows.revenue),
+  cost: sum(rows.cost),
+  margin: sum(rows.margin)
+})

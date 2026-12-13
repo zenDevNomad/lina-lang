@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "isNumberType"
+  ],
+  "notes": "a numeric literal type is a literal type, not a Number type."
+}

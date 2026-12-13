@@ -1,0 +1,1 @@
+{x: do { ns p urn:1 --- {p#a: 1, y: do { ns p urn:2 --- {p#b: 2}}}}} as Object {encoding: "UTF-8", mediaType: "application/lina"}

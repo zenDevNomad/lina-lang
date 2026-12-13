@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+{
+  str: Arrays.some(["a"], (x) -> "true"),
+  strFalse: Arrays.some(["a"], (x) -> "false")
+}

@@ -1,0 +1,7 @@
+%lina 0.1
+output application/xml
+---
+{
+  meters: payload
+    mapObject ((v, k) -> { (k): v * 2 })
+}

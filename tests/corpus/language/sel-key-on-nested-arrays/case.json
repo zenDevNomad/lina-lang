@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "selector",
+    "key",
+    "array",
+    "edge"
+  ],
+  "notes": "payload.orders.lines is an array of arrays, so the following .sku yields null."
+}

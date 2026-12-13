@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "healthcare",
+    "hl7",
+    "text",
+    "joinBy",
+    "escaping",
+    "replace",
+    "date-format"
+  ],
+  "notes": "field separators inside values are escaped the HL7 way before the segment is joined"
+}

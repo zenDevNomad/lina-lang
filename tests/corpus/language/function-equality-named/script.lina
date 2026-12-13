@@ -1,0 +1,15 @@
+var top = (x) -> x
+---
+do {
+  var local = (x) -> x + 1
+  var other = (x) -> x + 1
+  ---
+  [
+    local == local,
+    top == top,
+    upper == upper,
+    upper == lower,
+    local == other,
+    ((x) -> x) == ((x) -> x)
+  ]
+}

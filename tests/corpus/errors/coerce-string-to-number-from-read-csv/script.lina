@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("id\nx", "application/csv")[(0)].id as Number

@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  reduced: [1, 2] reduce ((item: String, acc: String = "") -> acc ++ typeOf(item)),
+  mapped: { a: 1 }
+    mapObject ((v: String, k) -> { (k): typeOf(v) }),
+  direct: ((n: String) -> typeOf(n))(3)
+}

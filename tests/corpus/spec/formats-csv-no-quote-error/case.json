@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.csv.writer",
+  "claim": "Without a quote and an escape character, a value holding the separator or a line break is an error."
+}

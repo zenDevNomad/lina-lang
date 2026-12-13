@@ -1,0 +1,3 @@
+var apply = (f: (Number) -> Number) -> f(1, 2)
+---
+apply((n) -> n)

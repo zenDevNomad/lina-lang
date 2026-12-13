@@ -1,0 +1,10 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.limits",
+  "claim": "Evaluation steps | unlimited | `--max-steps N` | one step per function call and per item a builtin processes",
+  "flags": [
+    "--max-steps=100"
+  ]
+}

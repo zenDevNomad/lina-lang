@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "object",
+    "conditional",
+    "mapObject"
+  ],
+  "notes": "A parenthesized conditional pair, ((k: v) if c), is a one-member object."
+}

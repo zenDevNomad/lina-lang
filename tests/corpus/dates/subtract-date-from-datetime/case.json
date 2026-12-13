@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "arithmetic",
+    "edge"
+  ],
+  "notes": "Mixing DateTime and Date in a subtraction compares their dates, a period of days."
+}

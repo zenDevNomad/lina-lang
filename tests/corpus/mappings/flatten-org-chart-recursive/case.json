@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "mapping",
+    "flatten",
+    "recursion",
+    "flatMap",
+    "joinBy",
+    "default",
+    "hierarchy",
+    "avg"
+  ],
+  "notes": "avg of [2, 2, 1] prints with 34 significant digits (decimal division)."
+}

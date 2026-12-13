@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var prefix = "SKU"
+type Code = "$(prefix)-1"
+---
+"SKU-1" is Code

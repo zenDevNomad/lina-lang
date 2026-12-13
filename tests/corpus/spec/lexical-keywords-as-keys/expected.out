@@ -1,0 +1,16 @@
+{
+  "sel": 0,
+  "with": {
+    "type": 1,
+    "if": 1,
+    "map": 2
+  },
+  "typed": true,
+  "pattern": 2,
+  "upd": {
+    "type": 0,
+    "if": 1,
+    "map": 2,
+    "match": 3
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "rootKeys": [
+    "feed"
+  ],
+  "childKeys": [
+    "entry",
+    "entry",
+    "updated"
+  ]
+}

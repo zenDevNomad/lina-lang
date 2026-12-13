@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{
+  int: "42" as Number,
+  dec: "3.14" as Number,
+  neg: "-7" as Number,
+  exp: "1e2" as Number,
+  plus: "+5" as Number,
+  lead: "007" as Number
+}

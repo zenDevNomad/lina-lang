@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  empty: payload.r.empty,
+  selfClosing: payload.r.closed,
+  typeEmpty: typeOf(payload.r.empty),
+  isNull: payload.r.closed == null
+}

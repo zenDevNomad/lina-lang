@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "namespaces",
+    "error"
+  ],
+  "notes": "A processing instruction target cannot contain a colon (Namespaces in XML 1.0 \u00a77)."
+}

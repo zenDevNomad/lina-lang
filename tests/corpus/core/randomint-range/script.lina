@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  bad: sizeOf(to(1, 100)
+    map ((it, index) -> randomInt(10))
+    filter ((r) -> r < 0 || r >= 10)),
+  isInt: isInteger(randomInt(1000)),
+  one: randomInt(1)
+}

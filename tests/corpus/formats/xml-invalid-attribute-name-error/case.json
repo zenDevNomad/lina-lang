@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "xml",
+    "error",
+    "names"
+  ],
+  "notes": "An attribute name that is not an XML name is an error."
+}

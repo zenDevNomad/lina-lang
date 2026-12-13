@@ -1,0 +1,4 @@
+{
+  code: "A1" as String {origin: "legacy"},
+  qty: 4 as Number {unit: "pcs"}
+}

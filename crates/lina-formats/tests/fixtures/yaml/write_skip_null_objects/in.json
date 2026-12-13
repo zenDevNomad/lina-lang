@@ -1,0 +1,20 @@
+{
+  "a": null,
+  "b": [
+    null,
+    1,
+    null
+  ],
+  "c": {
+    "d": null
+  },
+  "e": [
+    null
+  ],
+  "f": {
+    "g": null,
+    "h": [
+      null
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.prec",
+  "claim": "one level: `\"x\" ++ 1 - 1` is `(\"x\" ++ 1) - 1`, an error"
+}

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<booking ref="BK-77" status="confirmed">
+  <guest vip="true">Mara Lind</guest>
+  <nights>3</nights>
+</booking>

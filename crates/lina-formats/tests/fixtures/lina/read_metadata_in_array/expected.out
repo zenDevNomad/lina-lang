@@ -1,0 +1,8 @@
+[
+  1 as Number {a: 1},
+  "x" as String {b: [
+    1,
+    2
+  ]},
+  {} as Object {c: {}}
+] as Array {encoding: "UTF-8", mediaType: "application/lina"}

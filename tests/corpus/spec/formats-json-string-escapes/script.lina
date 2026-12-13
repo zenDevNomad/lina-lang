@@ -1,0 +1,3 @@
+output application/json indent=false
+---
+["\"\\\b\t\n\f\r\u0001\u007f\u00ad\u0600\u200c\u2060\ufeff\ufff0/é😀"]

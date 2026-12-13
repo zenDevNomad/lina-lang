@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml encoding="ISO-8859-1"
+---
+{ city: payload.city }

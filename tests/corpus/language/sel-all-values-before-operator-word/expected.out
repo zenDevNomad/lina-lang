@@ -1,0 +1,11 @@
+{
+  "fallback": [
+    1,
+    2
+  ],
+  "mapped": [
+    2,
+    3
+  ],
+  "joined": "x,y"
+}

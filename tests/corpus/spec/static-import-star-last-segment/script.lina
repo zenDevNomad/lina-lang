@@ -1,0 +1,3 @@
+import * from lina::core::Strings
+---
+[camelize("a_b"), Strings::capitalize("x")]

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "lambda",
+    "higher-order",
+    "error"
+  ],
+  "notes": "even a one-parameter lambda literal is rejected by prefix map(...), while the infix form accepts it."
+}

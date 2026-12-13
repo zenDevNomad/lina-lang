@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.writer",
+  "claim": "Strings escape `\"`, `\\`, the short escapes `\\b \\t \\n \\f \\r`, and as `\\uXXXX` (lower-case hex) the other C0 controls, U+007F to U+009F, U+00AD, U+0600 to U+0604, U+070F, U+17B4, U+17B5, U+200C to U+200F, U+2060 to U+206F, U+FEFF and U+FFF0 to U+FFFF. `/` and all other characters are written as they are"
+}

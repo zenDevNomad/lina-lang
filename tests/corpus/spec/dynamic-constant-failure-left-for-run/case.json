@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.order",
+  "claim": "An operator on constants that would fail is left for the run, so `if (true) 1 else \"x\" * 2` gives `1`; the checker reports the doubtful operation"
+}

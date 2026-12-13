@@ -1,0 +1,11 @@
+{
+  "customer": {
+    "name": "Ada",
+    "tags": ["vip", "vip", "eu"]
+  },
+  "meta": {
+    "region": "eu",
+    "tier": "gold",
+    "secret": "drop"
+  }
+}

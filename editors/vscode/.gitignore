@@ -1,0 +1,3 @@
+# Filled by `npm run package -- --server <path>`.
+/server/
+*.vsix

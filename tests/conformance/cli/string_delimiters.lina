@@ -1,0 +1,15 @@
+---
+{
+  parts: splitBy(payload.path, "/"),
+  beforeSlash: substringBefore(payload.path, "/"),
+  afterSlash: substringAfter(payload.path, "/"),
+  beforeLastDot: substringBeforeLast(payload.archive, "."),
+  afterLastDot: substringAfterLast(payload.archive, "."),
+  missingBefore: substringBefore(payload.label, "#"),
+  missingAfter: substringAfter(payload.label, "#"),
+  nullParts: splitBy(payload.none, "/"),
+  nullBefore: substringBefore(payload.none, "/"),
+  nullAfter: substringAfter(payload.none, "/"),
+  nullBeforeLast: substringBeforeLast(payload.none, "."),
+  nullAfterLast: substringAfterLast(payload.none, ".")
+}

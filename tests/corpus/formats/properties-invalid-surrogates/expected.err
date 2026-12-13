@@ -1,0 +1,2 @@
+LR007
+cannot read `face=\uD83D` as properties: the escape `\uD83D` is half of a surrogate pair, without its other half

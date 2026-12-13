@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.flatfile.writer",
+  "claim": "The writer takes the shapes the reader produces"
+}

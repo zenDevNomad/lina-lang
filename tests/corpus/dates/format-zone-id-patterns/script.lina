@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+var t = |2024-07-05T07:04:09Z| >> "Europe/Berlin"
+---
+{
+  vv: t as String { format: "VV" },
+  zzz: t as String { format: "zzz" },
+  zzzz: t as String { format: "zzzz" },
+  full: t as String { format: "yyyy-MM-dd'T'HH:mm:ssXXX'['VV']'" }
+}

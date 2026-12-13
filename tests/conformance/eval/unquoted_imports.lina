@@ -1,0 +1,13 @@
+import camelize, pluralize as plural from lina::core::Strings
+import lina::core::Arrays
+import lina::core::Objects as O
+import S from "lina::core::Strings"
+---
+{
+  named: payload.words map camelize($),
+  aliased: plural("address"),
+  module: Arrays::sumBy([{ n: 1 }, { n: 2 }], (x) -> x.n),
+  moduleAlias: O::keySet({ a: 1 }),
+  full: lina::core::Strings::capitalize("ada"),
+  quoted: S.capitalize("bob") ++ S::capitalize("cy")
+}

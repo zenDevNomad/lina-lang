@@ -1,0 +1,7 @@
+%lina 0.1
+output application/xml
+ns acme http://example.com/acme
+---
+{
+  order @((xsiType("purchase", acme))): { line @(no: 1, (xsiType("item", acme))): "Widget" }
+}

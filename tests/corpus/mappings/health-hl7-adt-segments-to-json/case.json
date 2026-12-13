@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "healthcare",
+    "hl7",
+    "splitBy",
+    "text-input",
+    "date-parse",
+    "firstWith",
+    "core-arrays"
+  ],
+  "notes": "segments end in CR LF here and are split with a regex that accepts CR, CRLF or LF; fields split on | and components on ^; birthDate is written back as 19780523 because the Date keeps the format it was parsed with"
+}

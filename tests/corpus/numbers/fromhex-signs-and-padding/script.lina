@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Numbers from "lina::core::Numbers"
+---
+{
+  negative: Numbers.fromHex("-1a"),
+  plus: Numbers.fromHex("+1a"),
+  leadingZeros: Numbers.fromHex("000a")
+}

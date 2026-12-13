@@ -1,0 +1,28 @@
+%lina 0.1
+output application/json
+ns m urn:northwind-erp:masterdata:customer:1.4
+var addressesOf = (c, role: String) -> c.*m#Address
+  filter $.@role == role
+var flatAddress = (a) -> a
+  mapObject ((v, k) -> { (lower(k as String)): v })
+var sameAddress = (a, b) -> flatAddress(a) == flatAddress(b)
+---
+payload.m#Customers.*m#Customer
+  map ((c) -> do {
+    var bill = addressesOf(c, "bill")[(0)]
+    var ships = addressesOf(c, "ship")
+    ---
+    {
+      externalId: c.@number,
+      name: c.m#Name,
+      type: c.@type ?? "B2B",
+      blocked: (c.@blocked ?? "false") as Boolean,
+      billing: flatAddress(bill),
+      shipping: ships
+        map $.m#City ++ ", " ++ $.m#Country,
+      shipToEqualsBillTo: sizeOf(ships) == 1 && sameAddress(bill, ships[(0)]),
+      contacts: c.m#Contacts.*m#Contact
+        map { name: $, email: $.@email },
+      primaryEmail: c.m#Contacts.*m#Contact[(0)].@email ?? null
+    }
+  })

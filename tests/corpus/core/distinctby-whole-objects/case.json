@@ -1,0 +1,6 @@
+{
+  "tags": [
+    "distinctBy"
+  ],
+  "notes": "objects with the same entries in a different key order count as distinct."
+}

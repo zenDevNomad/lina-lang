@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var plusTax = (net, rate) -> net + net * rate
+---
+200 plusTax 0.1

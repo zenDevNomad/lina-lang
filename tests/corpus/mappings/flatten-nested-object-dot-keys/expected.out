@@ -1,0 +1,23 @@
+{
+  "entries": 10,
+  "settings": {
+    "tenant": "kestrel-health",
+    "billing.plan": "clinic-pro",
+    "billing.seats": 25,
+    "billing.trial": false,
+    "integrations.hl7.enabled": true,
+    "integrations.hl7.endpoint": "mllp://10.20.4.17:2575",
+    "integrations.fhir.enabled": false,
+    "integrations.fhir.endpoint": null,
+    "wards[0]": "cardiology",
+    "wards[1]": "oncology"
+  },
+  "nullKeys": [
+    "integrations.fhir.endpoint"
+  ],
+  "booleanKeys": [
+    "billing.trial",
+    "integrations.hl7.enabled",
+    "integrations.fhir.enabled"
+  ]
+}

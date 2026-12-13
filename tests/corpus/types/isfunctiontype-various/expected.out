@@ -1,0 +1,7 @@
+{
+  "alias": true,
+  "lambda": true,
+  "named": true,
+  "builtin": true,
+  "notFn": false
+}

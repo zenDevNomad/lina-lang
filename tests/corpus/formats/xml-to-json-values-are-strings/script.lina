@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+{
+  qty: payload.line.qty,
+  qtyType: typeOf(payload.line.qty),
+  qtyNum: payload.line.qty as Number,
+  flag: payload.line.taxable as Boolean,
+  shipDate: payload.line.shipDate as Date
+}

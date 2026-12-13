@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.strings",
+  "claim": "a fractional index is an error (`\"abc\"[1.5]` fails with `LR001` \"the index must be a whole number, got 1.5\")"
+}

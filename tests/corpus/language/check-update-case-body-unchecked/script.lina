@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+{ a: 1 } update {
+  x at .b -> avg()
+}

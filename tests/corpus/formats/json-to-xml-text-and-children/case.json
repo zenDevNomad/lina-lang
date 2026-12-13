@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "json",
+    "xml",
+    "mixed"
+  ],
+  "notes": "__text keys become text nodes; the writer still indents the child element, so the text keeps a newline and spaces."
+}

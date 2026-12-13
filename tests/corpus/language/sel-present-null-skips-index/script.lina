@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+{
+  index: payload.order.lines[(1 / 0)],
+  range: payload.order.lines[0 to 2],
+  descendants: payload.order.lines..sku,
+  field: payload.order.lines.sku
+}

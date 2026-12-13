@@ -1,0 +1,6 @@
+{
+  "stringVsNumber": 1,
+  "numberVsString": 1,
+  "decimalVsInt": 0,
+  "boolVsString": 1
+}

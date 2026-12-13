@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "note": null,
+    "status": "PAID",
+    "amount": 12.34,
+    "placed": "2024-03-05",
+    "tags": [
+      "a"
+    ]
+  },
+  {
+    "id": 2,
+    "note": "rush",
+    "status": "NEW",
+    "amount": -0.5,
+    "placed": "1970-01-01",
+    "tags": []
+  }
+]

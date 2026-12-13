@@ -1,0 +1,4 @@
+{
+  bin: "QmVybGlu" as Binary {base: "64"},
+  empty: "" as Binary {base: "64"}
+}

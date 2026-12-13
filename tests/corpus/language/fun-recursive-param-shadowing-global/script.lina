@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var rate = 0.5
+var apply = (amount, rate) -> amount * rate
+---
+{ param: apply(10, 2), global: rate }

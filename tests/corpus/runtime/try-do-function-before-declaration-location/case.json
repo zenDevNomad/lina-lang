@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "try",
+    "do",
+    "error",
+    "location"
+  ],
+  "notes": "the error of a do-block function called before its declaration points at the call, as every runtime error has the location of the failing expression."
+}

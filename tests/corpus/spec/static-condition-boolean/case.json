@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.operators",
+  "claim": "An `if` condition, an operand of `!`, `&&` or `||` whose type is known and has no Boolean member is `LC017` (\"the condition must be a Boolean, got `\"true\"`\")."
+}

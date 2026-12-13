@@ -1,0 +1,19 @@
+--XB
+Content-Type: application/csv; separator=";"; header=false
+Content-Disposition: form-data; name="n"
+
+1;2
+
+--XB
+Content-Type: application/json; charset=ISO-8859-1
+Content-Disposition: form-data; name="j"
+
+{
+  "a": "é"
+}
+--XB
+Content-Type: application/json; indent=false; foo=bar
+Content-Disposition: form-data; name="k"
+
+{"a":[1,2]}
+--XB--

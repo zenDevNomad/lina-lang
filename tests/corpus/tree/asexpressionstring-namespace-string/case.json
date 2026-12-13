@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "asExpressionString",
+    "error"
+  ],
+  "notes": "The namespace field must be a Namespace value or null, a plain string is rejected."
+}

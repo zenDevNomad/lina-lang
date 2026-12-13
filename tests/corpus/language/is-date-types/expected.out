@@ -1,0 +1,10 @@
+{
+  "date": true,
+  "dt": true,
+  "ldt": true,
+  "time": true,
+  "lt": true,
+  "tz": true,
+  "per": true,
+  "dtIsDate": false
+}

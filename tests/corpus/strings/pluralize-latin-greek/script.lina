@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  datum: Strings.pluralize("datum"),
+  medium: Strings.pluralize("medium"),
+  analysis: Strings.pluralize("analysis"),
+  crisis: Strings.pluralize("crisis"),
+  cactus: Strings.pluralize("cactus"),
+  matrix: Strings.pluralize("matrix"),
+  index: Strings.pluralize("index"),
+  vertex: Strings.pluralize("vertex"),
+  criterion: Strings.pluralize("criterion"),
+  phenomenon: Strings.pluralize("phenomenon")
+}

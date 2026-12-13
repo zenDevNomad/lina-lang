@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "`Strings::camelize(…)` names a member of an imported module, and `lina::core::Strings::camelize(…)` one of any module, without an import; `M.name` works for an import alias as before."
+}

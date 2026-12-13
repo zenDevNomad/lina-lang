@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+---
+payload
+  distinctBy ((item) -> item.k)
+  map ((item) -> item.i)

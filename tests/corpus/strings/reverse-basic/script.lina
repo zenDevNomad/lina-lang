@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  word: Strings.reverse("Stockholm"),
+  palindrome: Strings.reverse("level"),
+  digits: Strings.reverse("12345"),
+  spaces: Strings.reverse(" a b "),
+  single: Strings.reverse("x")
+}

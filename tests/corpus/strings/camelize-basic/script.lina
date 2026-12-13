@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  snake: Strings.camelize("shipment_tracking_id"),
+  single: Strings.camelize("warehouse"),
+  alreadyCamel: Strings.camelize("orderLineItem"),
+  leadingUnderscore: Strings.camelize("_internal_ref"),
+  trailingUnderscore: Strings.camelize("cargo_weight_"),
+  doubleUnderscore: Strings.camelize("port__of__call")
+}

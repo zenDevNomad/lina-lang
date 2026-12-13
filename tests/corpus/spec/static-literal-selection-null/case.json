@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.check.compile",
+  "claim": "Selections that cannot apply to a literal: `null..x`, `1..x`, `null[?(...)]`, and an index that is literally `null`, `xs[null]` (`LC015`)."
+}

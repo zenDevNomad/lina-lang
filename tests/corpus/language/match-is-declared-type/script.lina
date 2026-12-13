@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+type Sku = String
+---
+["X1", 5]
+  map (match ($) {
+    s: Sku -> "sku " ++ s,
+    _ -> "not a sku"
+  })

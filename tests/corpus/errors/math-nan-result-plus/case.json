@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "math",
+    "nan",
+    "check",
+    "error"
+  ],
+  "notes": "log10, logn, asin and acos return Number | NaN, which + does not take."
+}

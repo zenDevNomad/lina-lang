@@ -1,0 +1,21 @@
+%lina 0.1
+output application/json
+import Types from "lina::core::Types"
+var samples = {
+  date: |2024-06-01|,
+  localTime: |08:15|,
+  time: |08:15:00+02:00|,
+  localDateTime: |2024-06-01T08:15|,
+  dateTime: |2024-06-01T08:15:00Z|
+}
+---
+samples
+  mapObject ((v, k) -> {
+    (k): {
+      date: Types.isDateType(typeOf(v)),
+      dateTime: Types.isDateTimeType(typeOf(v)),
+      localDateTime: Types.isLocalDateTimeType(typeOf(v)),
+      localTime: Types.isLocalTimeType(typeOf(v)),
+      time: Types.isTimeType(typeOf(v))
+    }
+  })

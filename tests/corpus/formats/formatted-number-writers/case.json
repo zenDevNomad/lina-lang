@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "write",
+    "csv",
+    "xml",
+    "text",
+    "number",
+    "format",
+    "metadata"
+  ],
+  "notes": "CSV, XML and plain text write a number with format metadata in that format; JSON and YAML do not."
+}

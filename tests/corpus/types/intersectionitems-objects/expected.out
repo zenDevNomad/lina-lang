@@ -1,0 +1,18 @@
+{
+  "items": [
+    "Base",
+    "Audit"
+  ],
+  "names": [
+    "Base",
+    "Audit"
+  ],
+  "fields": [
+    [
+      "id"
+    ],
+    [
+      "createdBy"
+    ]
+  ]
+}

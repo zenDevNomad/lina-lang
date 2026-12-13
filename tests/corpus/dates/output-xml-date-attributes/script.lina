@@ -1,0 +1,9 @@
+%lina 0.1
+output application/xml
+---
+{
+  slots: {
+    (payload
+      map ((s) -> { slot @(start: s.start as LocalTime, day: s.day as Date): s.room }))
+  }
+}

@@ -1,0 +1,6 @@
+--XB
+Content-Disposition: form-data; name="a"
+Content-Type: application/csv; separator=";"; header=false
+
+a;b
+--XB--

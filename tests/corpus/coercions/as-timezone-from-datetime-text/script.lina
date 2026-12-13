@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+["2024-02-29T10:20:30Z" as TimeZone, "2024-02-29T10:20:30+05:00" as TimeZone, "10:20:30-03:00" as TimeZone]

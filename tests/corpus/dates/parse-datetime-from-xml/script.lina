@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+payload.events.*event
+  map ((e) -> {
+    id: e.@id,
+    utc: e.at as DateTime >> |Z|
+  })

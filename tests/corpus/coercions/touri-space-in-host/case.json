@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "toUri",
+    "error"
+  ],
+  "notes": "A bad host is reported as an authority error, at the first character a registry name cannot hold."
+}

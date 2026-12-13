@@ -1,0 +1,11 @@
+input payload: {
+  left: { name: String, age: Number },
+  right: { name: String, city: String },
+  none: Null
+}
+---
+{
+  merged: mergeWith(payload.left, payload.right),
+  leftNull: mergeWith(payload.none, payload.right),
+  rightNull: mergeWith(payload.left, payload.none)
+}

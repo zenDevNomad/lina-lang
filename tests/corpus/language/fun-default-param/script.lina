@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+var price = (net, rate = 0.2) -> net * (1 + rate)
+---
+{ withDefault: price(100), explicit: price(100, 0.07) }

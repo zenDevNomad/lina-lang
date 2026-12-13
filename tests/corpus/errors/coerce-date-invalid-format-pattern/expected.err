@@ -1,0 +1,2 @@
+LR002
+cannot convert String `"2024-03-15"` to Date with the format `yyyy-MM-dd'`: the date pattern `yyyy-MM-dd'` has an unclosed quote

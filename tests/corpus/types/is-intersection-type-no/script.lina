@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+type Probe = { a: Number } | { b: String }
+import Types from "lina::core::Types"
+---
+Types.isIntersectionType(Probe)

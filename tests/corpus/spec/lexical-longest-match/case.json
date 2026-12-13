@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.operators",
+  "claim": "The lexer takes the longest match: `---` is always the separator (never `--` followed by `-`), `==` is never two `=`, and `->` is never `-` followed by `>`."
+}

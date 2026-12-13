@@ -1,0 +1,12 @@
+%lina 0.1
+output application/json
+type Exact = {| sku: String |}
+type Empty = {}
+import Types from "lina::core::Types"
+---
+{
+  exact: Types.objectFields(Exact)
+    map $.key.name.localName,
+  empty: Types.objectFields(Empty),
+  fromValue: Types.objectFields(typeOf({ live: 1 }))
+}

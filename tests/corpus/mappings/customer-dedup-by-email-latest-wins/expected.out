@@ -1,0 +1,41 @@
+{
+  "inputCount": 5,
+  "uniqueCount": 3,
+  "customers": [
+    {
+      "email": "anouk@lindenhof.example",
+      "name": "Anouk de Wit",
+      "source": "hubspot",
+      "mergedFrom": [
+        "H-021"
+      ],
+      "phones": [
+        "+31 20 555 0123"
+      ]
+    },
+    {
+      "email": "j.ferreira@portoazul.example",
+      "name": "João Ferreira",
+      "source": "crm",
+      "mergedFrom": [
+        "S-311"
+      ],
+      "phones": [
+        "+351 22 555 0100"
+      ]
+    },
+    {
+      "email": "mira.okafor@kestrel-labs.example",
+      "name": "Dr. Mira Okafor",
+      "source": "hubspot",
+      "mergedFrom": [
+        "E-901",
+        "H-020",
+        "S-310"
+      ],
+      "phones": [
+        "+44 20 7946 0011"
+      ]
+    }
+  ]
+}

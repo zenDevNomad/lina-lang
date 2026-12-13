@@ -1,0 +1,6 @@
+var f = (s: String) -> match (s) {
+  x if x == "a" -> 1,
+  matches /b/ -> 2
+}
+---
+f("a")

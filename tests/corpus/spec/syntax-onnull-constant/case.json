@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "syntax.lina.grammar",
+  "claim": "so does the fallback of `onNull`, `orElse` and `orElseTry`, a function without parameters (`x onNull \"n/a\"` fails, `x onNull () -> \"n/a\"` does not)"
+}

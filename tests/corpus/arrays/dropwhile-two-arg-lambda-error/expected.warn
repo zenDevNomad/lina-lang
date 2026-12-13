@@ -1,0 +1,1 @@
+LC017 `dropWhile` cannot take `Array<1 | 2>` and `(item, idx) -> …`

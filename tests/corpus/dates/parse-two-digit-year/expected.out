@@ -1,0 +1,4 @@
+{
+  early: |2030-02-01| as Date {format: "dd-MM-yy"},
+  late: |2099-02-01| as Date {format: "dd-MM-yy"}
+}

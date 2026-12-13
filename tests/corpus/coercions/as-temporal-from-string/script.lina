@@ -1,0 +1,12 @@
+%lina 0.1
+output application/lina
+---
+{
+  date: "2024-02-29" as Date,
+  localTime: "10:00" as LocalTime,
+  time: "10:00:00-04:00" as Time,
+  period: "P3D" as Period,
+  dateTime: "2024-01-01T00:00:00+01:00" as DateTime,
+  localDateTime: "2024-01-01T08:00" as LocalDateTime,
+  zone: "Europe/Oslo" as TimeZone
+}

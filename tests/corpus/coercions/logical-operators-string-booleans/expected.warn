@@ -1,0 +1,4 @@
+LC017 the operand of `!` must be a Boolean, got `"false"`
+LC017 the operand of `!` must be a Boolean, got `"true"`
+LC017 an operand of `&&` or `||` must be a Boolean, got `"TRUE"`
+LC017 an operand of `&&` or `||` must be a Boolean, got `"False"`

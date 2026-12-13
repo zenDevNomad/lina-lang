@@ -1,0 +1,8 @@
+{
+  a: "1",
+  b: 2,
+  c: "true",
+  d: |2020-01-01|,
+  e: |PT1H|,
+  f: "k"
+} as Object {encoding: "UTF-8", mediaType: "application/lina"}

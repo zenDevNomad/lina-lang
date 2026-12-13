@@ -1,0 +1,4 @@
+%lina 0.1
+output application/xml
+---
+{ "rate-card": { "v1.2": "active", unit_price: 9 } }

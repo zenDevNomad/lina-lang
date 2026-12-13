@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var fmt = (x) -> "one:" ++ x
+var fmt = (x, y) -> "two:" ++ x ++ "/" ++ y
+---
+{ a: fmt("p"), b: fmt("p", "q") }

@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.eval.laziness",
+  "claim": "An input is also read when a `var` or an argument merely holds it without using it (`var x = vars` in a `do` block, `f(vars)` for an `f` that ignores its argument)."
+}

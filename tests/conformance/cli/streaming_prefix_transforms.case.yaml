@@ -1,0 +1,12 @@
+command: eval
+module: streaming_prefix_transforms.lina
+payload:
+  file: "../../fixtures/streaming_prefix_transforms.ndjson"
+expect:
+  text: streaming_prefix_transforms.expected.ndjson
+tags:
+- streaming
+- transforms
+covers:
+- streaming
+- transforms

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+"2020-13-45" as Date

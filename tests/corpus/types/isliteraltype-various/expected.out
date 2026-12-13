@@ -1,0 +1,11 @@
+{
+  "string": true,
+  "number": true,
+  "boolean": true,
+  "union": false,
+  "unionItems": [
+    true,
+    true
+  ],
+  "builtin": false
+}

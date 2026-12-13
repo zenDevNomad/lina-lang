@@ -1,0 +1,11 @@
+1: one
+true: t
+null: n
+1.5: f
+~: x
+'': e
+? 
+: q
+!!int 7: tagged
+0o17: octal
+.Inf: inf

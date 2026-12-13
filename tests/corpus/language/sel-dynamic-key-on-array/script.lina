@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+[{ tier: "gold" }, { tier: "silver" }, { other: 1 }][("tier")]

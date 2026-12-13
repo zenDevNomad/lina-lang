@@ -1,0 +1,8 @@
+input payload: { label: String, items: Array<String> }
+---
+{
+  middle: substring(payload.label, 4, 8),
+  tail: payload.label[4 to -1],
+  section: payload.label[4 to 11],
+  items: slice(payload.items, 1, 3)
+}

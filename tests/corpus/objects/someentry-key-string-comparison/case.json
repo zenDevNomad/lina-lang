@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "someEntry",
+    "coercion"
+  ],
+  "notes": "A Key equals a String of its name with ==, as with ~= and an explicit cast."
+}

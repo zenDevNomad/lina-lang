@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ laterWallEarlierInstant: |2024-06-01T10:00:00+05:00| < |2024-06-01T07:00:00Z|, sameInstant: |2024-06-01T10:00:00+05:00| == |2024-06-01T05:00:00Z| }

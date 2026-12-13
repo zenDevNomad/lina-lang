@@ -1,0 +1,4 @@
+sku,location,onHand,reserved,available,minLevel,reorder,reorderQty,zone
+ANCHOR-DAN-8,Bay 1,12,0,12,10,N,0,Bay
+BUOY-ORG-30,Yard,9,1,8,5,N,0,Yard
+ROPE-NYL-12,Bay 4,35,18,17,20,Y,23,Bay

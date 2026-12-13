@@ -1,0 +1,8 @@
+{
+  "lt": true,
+  "gte": true,
+  "negs": true,
+  "close": false,
+  "intDec": true,
+  "eq": true
+}

@@ -1,0 +1,7 @@
+--q9
+Content-Disposition: form-data; name="attachment"; filename="readings.txt"
+Content-Type: text/plain
+
+m1=4.2
+m2=4.4
+--q9--

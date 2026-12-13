@@ -1,0 +1,15 @@
+%lina 0.1
+output application/json
+type Sku = String
+type Lane = "north" | "south"
+type Label = "fragile"
+import Types from "lina::core::Types"
+---
+{
+  fromValue: Types.isStringType(typeOf("x")),
+  builtin: Types.isStringType(String),
+  alias: Types.isStringType(Sku),
+  union: Types.isStringType(Lane),
+  literal: Types.isStringType(Label),
+  number: Types.isStringType(Number)
+}

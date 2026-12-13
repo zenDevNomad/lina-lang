@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.temporal.types",
+  "claim": "the region for a region zone (`(|2024-06-01T08:00:00Z| >> \"Europe/Berlin\").timezone` is `|Europe/Berlin|`), else the offset (`|2024-06-01T08:00:00+05:30|.timezone` is `|+05:30|`). A Time's `.timezone` is its offset; `.offsetSeconds` is always the offset in seconds."
+}

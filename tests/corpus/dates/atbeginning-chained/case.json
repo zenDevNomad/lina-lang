@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "atBeginningOfMonth",
+    "atBeginningOfWeek"
+  ],
+  "notes": "Combining two helpers: first Sunday on or before the 1st of the month."
+}

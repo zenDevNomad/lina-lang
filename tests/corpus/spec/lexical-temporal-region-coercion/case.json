@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "lex.literals.temporal",
+  "claim": "Region-based zones are not literal forms … use a string with a coercion instead."
+}

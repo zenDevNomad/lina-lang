@@ -1,0 +1,31 @@
+%lina 0.1
+output application/json
+ns c urn:iso:std:iso:20022:tech:xsd:camt.053.001.08
+var stmt = payload.c#Document.c#BkToCstmrStmt.c#Stmt
+var signed = (e) -> e.c#Amt as Number * ((if (e.c#CdtDbtInd == "DBIT")
+  -1
+else
+  1))
+---
+{
+  account: stmt.c#Acct.c#Id.c#IBAN,
+  statementId: stmt.c#Id,
+  openingBalance: ((stmt.*c#Bal
+    filter $.c#Tp.c#CdOrPrtry.c#Cd == "OPBD"))[(0)].c#Amt as Number,
+  entries: stmt.*c#Ntry
+    map ((e) -> {
+      bookingDate: e.c#BookgDt.c#Dt as Date,
+      amount: signed(e),
+      currency: e.c#Amt.@Ccy,
+      kind: match (e.c#BkTxCd.c#Domn.c#Fmly.c#Cd) {
+        "ICDT" -> "incoming-transfer",
+        "RCDT" -> "received-transfer",
+        "CCRD" -> "card",
+        _ -> "other"
+      },
+      counterparty: e..c#RltdPties.c#Dbtr.c#Nm[(0)] ?? e..c#RltdPties.c#Cdtr.c#Nm[(0)],
+      reference: e..c#RmtInf.c#Ustrd[(0)] ?? null
+    }),
+  netMovement: sum(stmt.*c#Ntry
+    map signed($))
+}

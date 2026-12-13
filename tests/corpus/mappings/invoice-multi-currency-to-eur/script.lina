@@ -1,0 +1,29 @@
+%lina 0.1
+output application/json
+import { sumBy } from "lina::core::Arrays"
+var fx = rates.toEUR
+var toEur = (amount, ccy) -> round(amount * (fx[(ccy)] ?? 1) * 100) / 100
+var converted = payload
+  map ((inv) -> inv ++ { amountEur: toEur(inv.amount, inv.currency), rateUsed: fx[(inv.currency)] ?? 1 })
+var missingRates = ((payload
+  filter ((inv) -> inv.currency != "EUR" && fx[(inv.currency)] == null))).id
+---
+{
+  rateDate: rates.date ?? rates.asOf,
+  baseCurrency: "EUR",
+  invoices: converted,
+  totalEur: converted sumBy ((it) -> it.amountEur),
+  bySupplier: converted
+    groupBy $.supplier
+    mapObject ((v, k) -> {
+      (k): {
+        count: sizeOf(v),
+        totalEur: v sumBy ((it) -> it.amountEur),
+        currencies: ((v
+          distinctBy $.currency)).currency
+      }
+    }),
+  largest: (converted maxBy $.amountEur).id,
+  (warnings: missingRates
+    map "no rate for invoice " ++ $) if !isEmpty(missingRates)
+}

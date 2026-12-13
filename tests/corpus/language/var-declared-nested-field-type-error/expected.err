@@ -1,0 +1,2 @@
+LC017
+expected `Number` at `lines.[*].qty` of the variable, got `"three"`

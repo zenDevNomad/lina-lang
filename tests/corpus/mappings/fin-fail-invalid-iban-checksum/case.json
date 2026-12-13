@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "finance",
+    "error",
+    "fail",
+    "iban",
+    "mod97",
+    "reduce",
+    "validation"
+  ],
+  "notes": "the mod-97 check is computed digit by digit with reduce so no big integer is needed; the IBAN in the input has a wrong check digit"
+}

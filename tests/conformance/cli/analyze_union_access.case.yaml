@@ -1,0 +1,9 @@
+command: analyze
+module: analyze_union_access.lina
+expect:
+  error_contains: the field `code` is not declared on every member of `Pet`
+tags:
+- analysis
+- narrowing
+covers:
+- analysis

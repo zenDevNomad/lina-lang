@@ -1,0 +1,13 @@
+{
+  "tags": [
+    "error",
+    "limit",
+    "operators",
+    "as",
+    "timeout"
+  ],
+  "notes": "operators and conversions count the size of their operands as work, so a script of them on long numbers checks its deadline",
+  "flags": [
+    "--timeout=100ms"
+  ]
+}

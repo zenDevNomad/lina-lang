@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "lina-format",
+    "function",
+    "writer",
+    "error"
+  ],
+  "notes": "A function has no literal form: writing one as application/lina is an error, so every output reads back."
+}

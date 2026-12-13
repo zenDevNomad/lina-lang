@@ -1,0 +1,5 @@
+{
+  regex: /a.c/,
+  used: true,
+  back: "x\\d"
+}

@@ -1,0 +1,4 @@
+%lina 0.1
+output application/lina
+---
+{ obj: ({ k: 1 } <~ { kind: "rec" }).^kind, nul: (null <~ { why: "absent" }).^why }

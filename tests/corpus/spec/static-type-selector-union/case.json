@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "static.types.objects",
+  "claim": "On a union it is the union of the members' field types, on an intersection the field type of the first member that has the field."
+}

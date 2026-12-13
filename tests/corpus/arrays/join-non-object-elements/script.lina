@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+import Arrays from "lina::core::Arrays"
+---
+Arrays.join([1, 2], [2, 3], (l) -> l as String, (r) -> r as String)

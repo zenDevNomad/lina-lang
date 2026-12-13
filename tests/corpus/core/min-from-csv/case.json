@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "min",
+    "csv",
+    "coercion"
+  ],
+  "notes": "CSV values are strings, so min compares them lexically unless converted."
+}

@@ -1,0 +1,9 @@
+{
+  "tags": [
+    "xml",
+    "writer",
+    "skipNullOn",
+    "attributes"
+  ],
+  "notes": "A null element with attributes left to write stays."
+}

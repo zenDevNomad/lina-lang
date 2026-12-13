@@ -1,0 +1,1 @@
+LC017 the function passed to `filterTree` must return `Boolean`, but returns `Path`

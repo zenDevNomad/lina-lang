@@ -1,0 +1,11 @@
+%lina 0.1
+output application/json
+---
+{ temp: 21, hum: 55 }
+  mapObject ((v, k) -> {
+    (k): v,
+    "$(k)Unit": if (k ~= "temp")
+      "C"
+    else
+      "%"
+  })

@@ -1,0 +1,13 @@
+%lina 0.1
+output application/lina
+import * from lina::core::Dates
+---
+dateTime({
+  year: 2024,
+  month: 3,
+  day: 31,
+  hour: 2,
+  minutes: 30,
+  seconds: 0,
+  timeZone: "Europe/Vienna" as TimeZone
+})

@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "yaml",
+    "json",
+    "quote"
+  ],
+  "notes": "the doubled single quote in a single-quoted YAML scalar is kept as two quotes."
+}

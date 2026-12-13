@@ -1,0 +1,12 @@
+%YAML 1.2
+---
+hospital:
+  name: St. Clara
+  wards:
+    - code: A1
+      beds: 24
+    - code: B2
+      beds: 18
+  tags:
+    - teaching
+    - urban

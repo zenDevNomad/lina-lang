@@ -1,0 +1,10 @@
+%lina 0.1
+output application/xml
+---
+{
+  sla: {
+    response: |PT4H|,
+    resolution: |P3D|,
+    review: |P1Y|
+  }
+}

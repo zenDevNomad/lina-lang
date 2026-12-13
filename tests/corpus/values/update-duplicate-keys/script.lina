@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+import Values from "lina::util::Values"
+---
+Values.update({
+  tag: "a",
+  tag: "b",
+  other: 1
+}, "tag") with ((it, index) -> upper(it))

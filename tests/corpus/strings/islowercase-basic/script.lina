@@ -1,0 +1,13 @@
+%lina 0.1
+output application/json
+import Strings from "lina::core::Strings"
+---
+{
+  lower: Strings.isLowerCase("invoice"),
+  mixed: Strings.isLowerCase("Invoice"),
+  withDigits: Strings.isLowerCase("inv2024"),
+  withSpace: Strings.isLowerCase("due date"),
+  digitsOnly: Strings.isLowerCase("2024"),
+  empty: Strings.isLowerCase(""),
+  nullInput: Strings.isLowerCase(null)
+}

@@ -1,0 +1,42 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "ref001"
+      },
+      "FirstName": "Hiroshi",
+      "LastName": "Nakamura",
+      "Email": "h.nakamura@sakura-trading.example",
+      "Account": {
+        "ExternalId__c": "0000310001"
+      },
+      "MailingCity": "Osaka",
+      "Languages__c": "Japanese;English",
+      "DoNotCall": true,
+      "Domain__c": "sakura-trading.example"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "ref003"
+      },
+      "FirstName": "Elsa",
+      "LastName": "Björklund",
+      "Email": "elsa.bjorklund@norrsken.example",
+      "Account": {
+        "ExternalId__c": "0000310003"
+      },
+      "MailingCity": "Umeå",
+      "Languages__c": "Swedish;English;German",
+      "DoNotCall": false,
+      "Domain__c": "norrsken.example"
+    }
+  ],
+  "skipped": [
+    {
+      "kunnr": "0000310002",
+      "reason": "no e-mail address"
+    }
+  ]
+}

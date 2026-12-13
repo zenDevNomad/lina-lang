@@ -1,0 +1,10 @@
+var f = (s: "open" | "closed") -> match (s) {
+  "open" -> 1,
+  "closed" -> 2
+}
+var g = (b: Boolean) -> match (b) {
+  true -> 1,
+  false -> 0
+}
+---
+[f("open"), g(false)]

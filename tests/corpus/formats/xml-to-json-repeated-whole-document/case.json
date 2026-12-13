@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "xml",
+    "json"
+  ],
+  "notes": "repeated elements stay as duplicate keys in the JSON output, not an array."
+}

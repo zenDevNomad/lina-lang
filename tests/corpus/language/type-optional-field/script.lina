@@ -1,0 +1,5 @@
+%lina 0.1
+output application/json
+type Contact = { name: String, phone?: String }
+---
+[{ name: "Ali" } is Contact, { name: "Ali", phone: "123" } is Contact, { name: "Ali", phone: 5 } is Contact]

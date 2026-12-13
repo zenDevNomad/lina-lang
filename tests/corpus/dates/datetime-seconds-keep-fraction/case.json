@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "dateTime",
+    "edge"
+  ],
+  "notes": "Fractional seconds are kept to the nanosecond, so 59.5 is in range."
+}

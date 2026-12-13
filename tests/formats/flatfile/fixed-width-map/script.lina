@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+input payload application/flatfile schemaPath="classpath://resources/orders.ffd"
+---
+payload
+  map { id: $.id, doubled: $.total * 2 }

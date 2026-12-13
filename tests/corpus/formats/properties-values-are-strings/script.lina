@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  port: payload.port,
+  kind: typeOf(payload.port),
+  asNum: payload.port as Number
+}

@@ -1,0 +1,14 @@
+%lina 0.1
+var express = true
+---
+{
+  parcel: "PX-3",
+  (if (express)
+    { surcharge: 9.5, priority: "high" }
+  else
+    {}),
+  (if (!express)
+    { slow: true }
+  else
+    {})
+}

@@ -1,0 +1,6 @@
+%lina 0.1
+output text/plain
+import { rightPad, leftPad } from "lina::core::Strings"
+---
+((payload
+  map ((r) -> rightPad(r.sku, 8, " ") ++ leftPad(r.qty as String, 5, "0")))) joinBy "\n"

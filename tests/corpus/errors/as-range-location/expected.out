@@ -1,0 +1,1 @@
+"\n5| Runtime.try(() -> to(1, 5) as String { format: \"000\" }).error.location\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"

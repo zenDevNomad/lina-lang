@@ -1,0 +1,10 @@
+{
+  "patient": {
+    "id": ".patient.id",
+    "allergies": [
+      ".patient.allergies[0]",
+      ".patient.allergies[1]"
+    ]
+  },
+  "ward": ".ward"
+}

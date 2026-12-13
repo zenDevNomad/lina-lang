@@ -1,0 +1,4 @@
+output application/json
+output application/xml
+---
+1

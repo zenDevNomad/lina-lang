@@ -1,0 +1,39 @@
+{
+  parts: {
+    n: {
+      headers: {
+        "Content-Disposition": {
+          filename: "f.txt",
+          name: "n",
+          subtype: "form-data"
+        },
+        "content-type": "text/plain",
+        "X-Multi": "a",
+        "X-Multi": "b",
+        "X-Fold": "first\r\n  second",
+        "X-Empty": ""
+      },
+      content: "c" as String {raw: "Yw==" as Binary {base: "64"}, mediaType: "text/plain", mimeType: "text/plain"}
+    },
+    unquoted: {
+      headers: {
+        "content-disposition": "attachment; name=unquoted",
+        "X-Spaces": "padded   "
+      },
+      content: "ZA==" as Binary {base: "64", raw: "ZA==" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    n: {
+      headers: {
+        "Content-Disposition": {
+          name: "n",
+          subtype: "form-data"
+        }
+      },
+      content: "ZHVwIG5hbWU=" as Binary {base: "64", raw: "ZHVwIG5hbWU=" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    },
+    part3: {
+      headers: {},
+      content: "bm8gaGVhZGVycw==" as Binary {base: "64", raw: "bm8gaGVhZGVycw==" as Binary {base: "64"}, mediaType: "application/octet-stream", mimeType: "application/octet-stream"}
+    }
+  }
+} as Object {encoding: "UTF-8", mediaType: "multipart/form-data"}

@@ -1,0 +1,4 @@
+input payload application/csv header=false
+output application/csv header=false
+---
+payload

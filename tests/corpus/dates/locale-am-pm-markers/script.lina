@@ -1,0 +1,8 @@
+%lina 0.1
+output application/json
+---
+{
+  de: |2024-11-23T15:00:00Z| as String { format: "h:mm a", locale: "de" },
+  ja: |2024-11-23T15:00:00Z| as String { format: "a h:mm", locale: "ja" },
+  es: |2024-11-23T09:00:00Z| as String { format: "h:mm a", locale: "es" }
+}

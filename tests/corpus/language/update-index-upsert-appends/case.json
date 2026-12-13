@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "update",
+    "array"
+  ],
+  "notes": "upserting a missing index appends the element at the end rather than padding to the index."
+}

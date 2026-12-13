@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+read("<pkg id='P9'><dest>Cork</dest><weight unit='kg'>4.2</weight></pkg>", "application/xml")

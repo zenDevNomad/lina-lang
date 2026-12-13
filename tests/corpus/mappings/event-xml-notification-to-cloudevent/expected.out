@@ -1,0 +1,17 @@
+{
+  "specversion": "1.0",
+  "id": "NTF-449120",
+  "severity": "minor",
+  "source": "urn:alpine-rail:dispo-west",
+  "type": "rail.train.delay.announced",
+  "time": "2026-01-15T06:52:10Z",
+  "data": {
+    "train": "RJ 643",
+    "station": "Salzburg Hbf",
+    "delayMinutes": 12,
+    "platforms": [
+      4,
+      5
+    ]
+  }
+}

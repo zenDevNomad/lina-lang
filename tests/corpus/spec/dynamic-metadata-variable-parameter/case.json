@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "dyn.values.metadata",
+  "claim": "with `var m = [1] <~ {x: 1}` and `var f = (v) -> v.^x`, `m.^x` and `f(m)` are both `1`."
+}

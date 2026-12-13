@@ -1,0 +1,8 @@
+command: eval
+module: gap_max_of_array.lina
+expect:
+  json: gap_max_of_array.expected.json
+tags:
+- collections
+covers:
+- collections

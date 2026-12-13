@@ -1,0 +1,12 @@
+{
+  "tags": [
+    "events",
+    "kafka",
+    "headers",
+    "base64",
+    "core-binaries",
+    "reduce",
+    "read"
+  ],
+  "notes": "header values arrive base64 encoded as on the wire and are decoded into a plain object"
+}

@@ -1,0 +1,9 @@
+%lina 0.1
+output text/plain
+---
+write({
+  order: {
+    (payload.lines
+      map { line @(no: $$ + 1): $.sku })
+  }
+}, "application/xml", { writeDeclaration: false })

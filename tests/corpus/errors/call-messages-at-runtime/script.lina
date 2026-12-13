@@ -1,0 +1,16 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+import Dates from "lina::core::Dates"
+import Numbers from "lina::core::Numbers"
+import Objects from "lina::core::Objects"
+var any = (v: Any) -> v
+var m = (f) -> Runtime.try(f).error.message
+---
+[
+  m(() -> Dates.dateTime(any({}))),
+  m(() -> Numbers.toHex(any("a"))),
+  m(() -> namesOf(any([]))),
+  m(() -> keysOf(any(1))),
+  m(() -> Objects.mergeWith(any(1), {}))
+]

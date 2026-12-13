@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.json.writer",
+  "claim": "Pretty output indents by two spaces per level. There is never a trailing newline."
+}

@@ -1,0 +1,10 @@
+%lina 0.1
+output application/json
+---
+do {
+  var factor = 1.1
+  var scale = (x) -> x * factor
+  ---
+  [100, 200]
+    map scale($)
+}

@@ -1,0 +1,28 @@
+{
+  "shipment": "SHP-AIR-55120",
+  "parcels": [
+    {
+      "id": "P1",
+      "actualKg": 8.2,
+      "volumetricKg": 19.2,
+      "chargeableKg": 19.5
+    },
+    {
+      "id": "P2",
+      "actualKg": 4.75,
+      "volumetricKg": 1.8,
+      "chargeableKg": 5
+    },
+    {
+      "id": "P3",
+      "actualKg": 61,
+      "volumetricKg": 96,
+      "chargeableKg": 96
+    }
+  ],
+  "totals": {
+    "actual": 73.95,
+    "chargeable": 120.5,
+    "cbm": 0.585
+  }
+}

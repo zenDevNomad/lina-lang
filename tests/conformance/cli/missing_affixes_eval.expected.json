@@ -1,0 +1,9 @@
+{
+  "appended": "bat!",
+  "appendedExisting": "bat!",
+  "prepended": "#bat",
+  "prependedExisting": "#bat",
+  "wrapped": "'bat'",
+  "wrappedExisting": "'bat'",
+  "nullWrapped": null
+}

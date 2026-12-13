@@ -1,0 +1,14 @@
+%lina 0.1
+output application/json
+import Runtime from "lina::Runtime"
+---
+do {
+  var r = Runtime.eval("main.lina", { "main.lina": "%lina 0.1\noutput application/json\n---\nlog('picked', 5) + log(3)" })
+  ---
+  {
+    value: r.result.value,
+    logs: r.result.logs
+      map $ - "timestamp",
+    hasTimestamp: r.result.logs[(0)].timestamp is String
+  }
+}

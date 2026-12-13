@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "spec"
+  ],
+  "spec": "formats.urlencoded.properties",
+  "claim": "`encoding` never changes the form text, which is ASCII on output: the escapes of `é` are `%C3%A9` in UTF-8, `%E9` in ISO-8859-1 and `%00%E9` in UTF-16."
+}

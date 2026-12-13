@@ -1,0 +1,8 @@
+{
+  "customer": {
+    "name": "Ada",
+    "tier": "gold",
+    "region": "us"
+  },
+  "active": true
+}

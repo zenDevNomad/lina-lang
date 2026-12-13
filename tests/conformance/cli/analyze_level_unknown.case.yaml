@@ -1,0 +1,8 @@
+command: analyze
+module: analyze_level_unknown.lina
+expect:
+  error_contains: 'unknown language level `0.0`'
+tags:
+- analysis
+covers:
+- analysis

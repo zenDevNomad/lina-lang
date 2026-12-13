@@ -1,0 +1,6 @@
+%lina 0.1
+output application/json
+var both = <T>(a: T, b: T): Array<T> -> [a, b]
+var onlyNum = (x: Number) -> x
+---
+onlyNum(both(1, 2)[(0)] ++ "x")

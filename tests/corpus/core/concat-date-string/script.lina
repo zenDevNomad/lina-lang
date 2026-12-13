@@ -1,0 +1,4 @@
+%lina 0.1
+output application/json
+---
+{ ds: |2026-07-01| ++ " shipped", ts: "at " ++ |2026-07-01T10:00:00Z| }
