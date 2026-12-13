@@ -39,8 +39,8 @@ scoop install zendevnomad/lina
 With flakes enabled, run the CLI once or install both tools in your profile.
 
 ```sh
-nix run github:zenDevNomad/lina-lang -- --version
-nix profile install github:zenDevNomad/lina-lang
+nix run git+https://github.com/zenDevNomad/lina-lang.git -- --version
+nix profile add git+https://github.com/zenDevNomad/lina-lang.git
 ```
 
 ### Linux packages and Chocolatey
@@ -70,6 +70,12 @@ The Linux image includes the CLI for AMD64 and ARM64. This command runs a calcul
 docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0-rc1 run '6 * 7'
 ```
 
+You can check the image signature with the GitHub CLI before running it.
+
+```sh
+gh attestation verify oci://ghcr.io/zendevnomad/lina-lang:0.1.0-rc1 --repo zenDevNomad/lina-lang --cert-identity https://github.com/zenDevNomad/lina-lang/.github/workflows/preview-image.yml@refs/heads/main
+```
+
 ## Verify a download
 
 On the [download page](/lina/download/), choose your platform and open **Verify signature**. Run the command in the download folder before extracting the archive. It requires the [GitHub CLI](https://cli.github.com/) with `gh auth login`.
@@ -78,7 +84,7 @@ The command checks a signed statement from [Lina’s signing workflow](https://g
 
 To check the Rust source archive, either extracted executable or the [browser engine](https://lina-lang.up.railway.app/playground/lina.wasm), replace the archive filename in the command with the path to that file. Stop if verification fails.
 
-On macOS, the install command also checks the Apple Developer ID on both programs. Windows may show an unknown publisher warning because the executables have no Authenticode signature.
+On macOS, the install command also checks the Apple Developer ID on both programs. Gatekeeper may block a browser download because the Mac binaries are not notarized. Windows may show an unknown publisher warning because the executables have no Authenticode signature.
 
 ## From source with Cargo
 
