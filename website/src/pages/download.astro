@@ -8,6 +8,15 @@ import { version, downloads, revision, source } from "../generated/downloads.jso
 import "../styles/download.css";
 
 const options=downloads.map(item=>({...item,...installer(item)}));
+const guide="/getting-started/installation/";
+const release=`https://github.com/zenDevNomad/lina-lang/releases/tag/cli-${version}`;
+const methods=[
+  ["Homebrew", "macOS and Linux", "brew install zendevnomad/tap/lina", "homebrew-on-macos-and-linux"],
+  ["Scoop", "Windows x64 · PowerShell", "scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket\nscoop install zendevnomad/lina", "scoop-on-windows-x64"],
+  ["Docker", "Run the CLI in a Linux container", `docker run --rm ghcr.io/zendevnomad/lina-lang:${version} run '6 * 7'`, "run-the-cli-with-docker"],
+  ["Nix", "macOS and Linux · flakes enabled", "nix profile add git+https://github.com/zenDevNomad/lina-lang.git", "nix-on-linux-and-macos"],
+  ["Cargo", "Build both tools from source", `cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-${version} lina-cli lina-lsp`, "from-source-with-cargo"],
+];
 ---
 <Site title="Download the CLI" current="Download" description="Install the Lina command-line tool and language server for macOS, Linux and Windows. Get checksums and try your first transformation.">
   <div class="read-width downloads">
@@ -16,10 +25,50 @@ const options=downloads.map(item=>({...item,...installer(item)}));
         <span class="eyebrow"><Icon name="package" weight="duotone" size={20}/> Developer preview</span>
         <h1>Download Lina</h1>
         <p>Run a transformation from your terminal. Each archive includes the <code>lina</code> command, the <code>lina-lsp</code> language server, two examples and license notices.</p>
-        <p><a href={withBase("/getting-started/installation/#package-managers")}>Install with a package manager</a> or <a href={withBase("/getting-started/installation/#run-the-cli-with-docker")}>run with Docker</a>.</p>
         <p class="note">For third-party scripts, use <code>--untrusted</code> and <a href={withBase("/tools/cli/#limits-and-time")}>set resource limits</a>.</p>
       </div>
       <img src={withBase("/parcel.webp")} width="900" height="714" alt="A ribboned parcel with a stamped letter."/>
+    </div>
+
+    <div class="channels">
+      <section aria-labelledby="terminal">
+        <h2 id="terminal">Install from your terminal</h2>
+        <div class="methods" role="group" aria-label="Installation method">
+          {methods.map(([name],i)=>
+            <button type="button" aria-pressed={i===0?"true":"false"} aria-controls={`method-${name}`} data-method={name}>{name}</button>
+          )}
+        </div>
+        {methods.map(([name,platform,command,anchor],i)=>
+          <div id={`method-${name}`} data-instructions={name} hidden={i>0}>
+            <div class="command line">
+              <code>{command}</code><Tool id={`copy-${name}`} class="copy-code" icon="copy" label={`Copy ${name} command`}/>
+            </div>
+            <p class="note">{platform} · <a href={withBase(guide+"#"+anchor)}>{name} guide</a></p>
+          </div>
+        )}
+        <noscript><a href={withBase(guide)}>All installation commands</a></noscript>
+      </section>
+      <section aria-labelledby="more">
+        <h2 id="more">Packages and integrations</h2>
+        <dl>
+          <div><dt>Packages</dt><dd>
+            <a href={withBase(guide+"#linux-packages-and-chocolatey")}>Debian, Fedora and Arch</a>
+            <a href={withBase(guide+"#linux-packages-and-chocolatey")}>Chocolatey</a>
+          </dd></div>
+          <div><dt>Editors</dt><dd>
+            <a href={withBase("/tools/editors/#vs-code")}>VS Code</a>
+            <a href={withBase("/tools/editors/#tree-sitter-editors")}>Neovim, Helix and Zed</a>
+          </dd></div>
+          <div><dt>Libraries</dt><dd>
+            <a href={withBase("/embedding/python/")}>Python</a>
+            <a href={withBase("/embedding/nodejs/")}>Node.js</a>
+            <a href={withBase("/embedding/rust/")}>Rust</a>
+            <a href={withBase("/embedding/java/")}>Java</a>
+            <a href={withBase("/embedding/")}>All hosts</a>
+          </dd></div>
+        </dl>
+        <a class="inline-link" href={release}>All v{version} files on GitHub <Icon name="arrow-right" size={16}/></a>
+      </section>
     </div>
 
     <div class="installer">
@@ -59,7 +108,7 @@ const options=downloads.map(item=>({...item,...installer(item)}));
         <p class="build-version">v{version} · <code>{revision.slice(0,12)}</code></p>
         <p class="note" id="signature-v1">Lina signs the archives and executables through <a href={withBase("/getting-started/installation/#verify-a-download")}>GitHub artifact attestations</a>.</p>
         <p class="note" data-system-note="mac">Both tools carry Maximilian Ralser’s Apple Developer ID signature. Apple has not notarized these previews.</p>
-        <p class="note" data-system-note="windows">The executables have no Windows Authenticode signature. Windows may show an unknown publisher warning.</p>
+        <p class="note" data-system-note="windows" hidden>The executables have no Windows Authenticode signature. Windows may show an unknown publisher warning.</p>
         <p><a class="inline-link" href={withBase("/reference/changelog/")}>What changed <Icon name="arrow-right" size={16}/></a></p>
         <p><a class="inline-link" href={`${production}/cli/${source.file}`}>Rust source for this build <Icon name="download-simple" size={16}/></a></p>
         <details>
@@ -145,6 +194,13 @@ const options=downloads.map(item=>({...item,...installer(item)}));
     copy(source.textContent!, "Copied");
   });
   const os=/Win/.test(navigator.platform)?"windows":/Linux/.test(navigator.platform)?"linux":"mac";
+  const methods=document.querySelectorAll<HTMLButtonElement>("[data-method]");
+  function showMethod(name:string) {
+    methods.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.method===name)));
+    document.querySelectorAll<HTMLElement>("[data-instructions]").forEach(panel=>panel.hidden=panel.dataset.instructions!==name);
+  }
+  methods.forEach(button=>button.onclick=()=>showMethod(button.dataset.method!));
+  if (os==="windows") showMethod("Scoop");
   const selected=options.find(item=>item.dataset.choice===location.hash.slice(1)) ?? options.find(item=>item.dataset.system===os);
   if (selected) choose(selected);
 </script>

@@ -5,13 +5,21 @@ sidebar:
   order: 6
 ---
 
-`@ralsr/lina` is a native Node-API addon on top of the engine, with every data format of the command line. It needs Node.js 18 or newer.
+The Node.js binding requires Node.js 18 or newer, Git and Rust. Build the native addon from the public Git tag. The resulting npm package works on the platform where you built it.
 
 ```sh
-npm install @ralsr/lina
+git clone --branch cli-0.1.0-rc1 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+cd lina-lang/bindings/node
+npm run build
+npm test
+npm pack
 ```
 
-The package is not on npm yet. Until it is, build it from a checkout: `npm run build` in `bindings/node` (this needs Rust), then depend on that directory.
+In your application directory, install the local file. Replace the path with the location of the archive you just built. The package is not published on npm.
+
+```sh
+npm install /path/to/ralsr-lina-0.1.0-rc1.tgz
+```
 
 ## A first run
 

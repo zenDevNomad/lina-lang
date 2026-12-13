@@ -34,6 +34,8 @@ scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket
 scoop install zendevnomad/lina
 ```
 
+You can follow the [WinGet submission](https://github.com/microsoft/winget-pkgs/pull/505573) on GitHub.
+
 ### Nix on Linux and macOS
 
 With flakes enabled, run the CLI once or install both tools in your profile.
@@ -45,7 +47,14 @@ nix profile add git+https://github.com/zenDevNomad/lina-lang.git
 
 ### Linux packages and Chocolatey
 
-Download the file for your system from the [GitHub release](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc1). On Linux, select `amd64` for x86-64 or `arm64` for AArch64. These are individual packages. To update, download and install a newer version.
+Choose the package for your processor. These are individual downloads from the [GitHub release](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc1). To update, download and install a newer version.
+
+| System | x86-64 | ARM64 |
+| --- | --- | --- |
+| Debian or Ubuntu | [Download DEB](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.deb) | [Download DEB](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.deb) |
+| Fedora | [Download RPM](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.rpm) | [Download RPM](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.rpm) |
+| Arch Linux | [Download PKG](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.pkg.tar.zst) | [Download PKG](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.pkg.tar.zst) |
+| Windows with Chocolatey | [Download NUPKG](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang.0.1.0-rc1.nupkg) | — |
 
 Before installing, verify the package in the download directory with the [GitHub CLI](https://cli.github.com/). Replace the example filename with your download. The same check works for a VS Code extension or Chocolatey package.
 

@@ -88,6 +88,32 @@ test("the phone reference opens, preserves a filter and identifies CLI examples"
   await expect(page.locator("#function-query")).toHaveValue("currentMilliseconds");
 });
 
+test("download methods expose the right commands, copy actions and guides",async({page})=>{
+  await page.goto(url("download/"));
+  await page.setViewportSize({width:320,height:680});
+  const commands = {
+    Homebrew: "brew install zendevnomad/tap/lina",
+    Scoop: "scoop install zendevnomad/lina",
+    Nix: "nix profile add git+https://github.com/zenDevNomad/lina-lang.git",
+    Docker: `docker run --rm ghcr.io/zendevnomad/lina-lang:${builds.version}`,
+    Cargo: `--tag cli-${builds.version} lina-cli lina-lsp`,
+  };
+  await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{
+    writeText: async(value:string)=>{ document.body.dataset.copied=value; },
+  }}));
+  for (const [name,command] of Object.entries(commands)) {
+    await page.getByRole("button",{name,exact:true}).click();
+    const panel=page.locator("[data-instructions]:visible");
+    await expect(panel.locator("code")).toContainText(command);
+    await panel.getByRole("button",{name:`Copy ${name} command`}).click();
+    await expect(page.locator("body")).toHaveAttribute("data-copied",await panel.locator("code").innerText());
+    await expect(panel.getByRole("link")).toHaveAttribute("href",/installation\/#.+/);
+    await noOverflow(page);
+  }
+  await page.getByRole("link",{name:"Python",exact:true}).click();
+  await expect(page.locator("main")).toContainText("#subdirectory=bindings/python");
+});
+
 test("download selectors always agree with the digest, archive and commands",async({page})=>{
   await page.goto(url("download/"));
   await expect(page.locator(".build-version code")).toHaveText(builds.revision.slice(0,12));

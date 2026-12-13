@@ -5,13 +5,14 @@ sidebar:
   order: 7
 ---
 
-The `ralsr-lina` package is a native extension built on the engine. It installs the module `lina`, and one wheel serves CPython 3.9 and newer.
+Use CPython 3.9 or newer with Git and Rust installed. In a virtual environment, build the native extension from the public Git tag. The package is not published on PyPI.
 
 ```sh
-pip install ralsr-lina
+python -m pip install 'git+https://github.com/zenDevNomad/lina-lang.git@cli-0.1.0-rc1#subdirectory=bindings/python'
+python -c "import lina; print(lina.compile('6 * 7').run({}).text)"
 ```
 
-The package is not on PyPI yet. Until it is, build it from a checkout with [maturin](https://www.maturin.rs): `maturin develop --release -m bindings/python/Cargo.toml` in a virtual environment.
+The second command prints `42`.
 
 ## A first run
 

@@ -9,7 +9,14 @@ The [VS Code extension](#vs-code) lets you run and debug Lina scripts. In other 
 
 ## VS Code
 
-Download the `.vsix` for your platform from the [GitHub release](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc1) and [verify its signature](/lina/getting-started/installation/#linux-packages-and-chocolatey). Choose `darwin` for macOS, `win32` for Windows, `alpine` for Alpine Linux or `linux` for other Linux distributions. Match `x64` or `arm64` to your VS Code installation.
+Choose the VSIX that matches your VS Code installation and [verify its signature](/lina/getting-started/installation/#linux-packages-and-chocolatey). The preview is available directly from GitHub.
+
+| System | x64 | ARM64 |
+| --- | --- | --- |
+| macOS | [VSIX for x64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-darwin-x64.vsix) | [VSIX for Apple silicon](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-darwin-arm64.vsix) |
+| Windows | [VSIX for x64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-win32-x64.vsix) | — |
+| Linux | [VSIX for x64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-linux-x64.vsix) | [VSIX for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-linux-arm64.vsix) |
+| Alpine Linux | [VSIX for x64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-alpine-x64.vsix) | [VSIX for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-alpine-arm64.vsix) |
 
 In the Command Palette, run **Extensions: Install from VSIX…** and select the file. The extension includes the CLI and language server. Open a `.lina` file to activate it.
 

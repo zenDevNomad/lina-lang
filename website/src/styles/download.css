@@ -7,6 +7,25 @@
 .download-hero h1 { font-size:clamp(3rem,5.5vw,5rem); margin-block:12px 20px; letter-spacing:-.05em; }
 .download-hero p { font-size:1.16rem; max-width:52ch; line-height:1.64; text-wrap:pretty; }
 .download-hero .note { margin-top:1em; font-size:.96rem; }
+.channels {
+  display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(28px,5vw,76px);
+  border-block:1px solid var(--line); padding-block:32px; margin-bottom:44px;
+}
+.channels h2 { font-size:1.55rem; margin-bottom:18px; }
+.methods,.channels dd { display:flex; flex-wrap:wrap; gap:4px 16px; }
+.methods button { font-size:.94rem; font-weight:650; padding-block:5px; border-bottom:2px solid transparent; }
+.methods button[aria-pressed=true],.methods button:hover { color:var(--link); border-color:currentColor; }
+.channels .command { margin-block:12px; }
+.channels code { white-space:pre-wrap; overflow-wrap:anywhere; min-width:0; }
+.channels dl { display:grid; gap:10px; margin-bottom:16px; }
+.channels dl>div { display:grid; grid-template-columns:5.7rem 1fr; }
+.channels dl,.channels .inline-link { font-size:.94rem; }
+.channels dt { font-weight:650; color:var(--ink); }
+@media(max-width:59rem) {
+  .channels { grid-template-columns:minmax(0,1fr); padding-block:24px; margin-bottom:32px; }
+  .channels .command.line { padding-inline:14px; }
+  .methods { gap:4px 13px; }
+}
 .installer { display:grid; grid-template-columns:minmax(336px,.9fr) minmax(0,1.52fr); gap:clamp(40px,6.1vw,104px); align-items:start; }
 .installer h2 { font-size:1.68rem; letter-spacing:-.036em; }
 .select-build { padding:clamp(24px,2.2vw,36px); border-radius:24px; background:var(--soft); border:1px solid var(--line); }
