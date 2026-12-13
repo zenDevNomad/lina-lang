@@ -140,8 +140,8 @@ Run `node website/scripts/check-download.mjs target/downloads` on a matching
 host to test the install commands in a temporary home. After deployment,
 run [Check published CLI previews](../.github/workflows/previews.yml) on
 `main` in GitHub Actions. It verifies all five downloads on their respective
-operating systems and CPUs. Each job checks the checksum, runs the same
-commands as the download page, verifies both versions and the notices,
+operating systems and CPUs. Each job checks the archive signature and checksum, runs the same
+commands as the download page, verifies both installed signatures, versions and notices,
 starts the language server and runs a bundled example. The installed CLI
 then runs the conformance suite in `tests/conformance/cli`.
 

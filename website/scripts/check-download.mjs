@@ -7,8 +7,19 @@ import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import manifest from "../src/generated/downloads.json" with { type: "json" };
-import { installer } from "../src/lib/install.mjs";
+import { installer, verifyArgs } from "../src/lib/install.mjs";
 import { production } from "../src/site.mjs";
+
+// Only gh needs the workflow token. Keep it out of the installation and test processes.
+const ghEnv = { ...process.env };
+delete process.env.GH_TOKEN;
+
+function verifyPublished(path) {
+  // Local packages are tested before signing. Check every public download.
+  if (process.argv[2]) return;
+  execFileSync("gh", verifyArgs(path), { env: ghEnv, stdio: "inherit", timeout: 60000 });
+  console.log("Signature verified:", path);
+}
 
 const arch = { arm64: "aarch64", x64: "x86_64" }[process.arch];
 const system = { darwin: "apple-darwin", linux: "unknown-linux-musl", win32: "pc-windows-gnu" }[process.platform];
@@ -47,6 +58,7 @@ try {
     env: { ...process.env, HOME: home, LOCALAPPDATA: home, NO_COLOR: "1" },
   };
   writeFileSync(join(home, item.file), bytes);
+  verifyPublished(join(home, item.file));
   const { commands } = installer(item);
   if (windows) {
     execFileSync("pwsh", ["-NoProfile", "-NonInteractive", "-Command",
@@ -80,6 +92,7 @@ try {
   for (const tool of ["lina", "lina-lsp"]) {
     const digest = createHash("sha256").update(readFileSync(executable(tool))).digest("hex");
     assert.equal(digest, item.binaries[tool + (windows ? ".exe" : "")], tool);
+    verifyPublished(executable(tool));
     const version = execFileSync(executable(tool), ["--version"], options).trim();
     assert.equal(version, `${tool} ${manifest.version} (commit ${revision})`);
     console.log(version);

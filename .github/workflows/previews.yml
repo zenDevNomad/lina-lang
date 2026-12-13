@@ -4,6 +4,7 @@ on: workflow_dispatch
 
 permissions:
   contents: read
+  attestations: read
 
 jobs:
   install:
@@ -37,4 +38,5 @@ jobs:
           package-manager-cache: false
       - run: node website/scripts/check-download.mjs
         env:
+          GH_TOKEN: ${{ github.token }}
           PREVIEW_TARGET: ${{ matrix.target }}
