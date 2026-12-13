@@ -1,0 +1,43 @@
+name: Test preview package managers
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  homebrew:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Install and test the public tap
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+          brew install zendevnomad/tap/lina
+          brew test zendevnomad/tap/lina
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        manager: [winget, scoop, chocolatey]
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: python packaging/preview/windows.py
+      - run: ./packaging/preview/test-windows.ps1 ${{ matrix.manager }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: matrix.manager != 'scoop'
+        with:
+          name: ${{ matrix.manager }}
+          path: ${{ matrix.manager == 'winget' && 'target/windows/winget' || 'packages/*.nupkg' }}
+          if-no-files-found: error
