@@ -42,5 +42,5 @@ printf '%s  %s\\n' "$sha" "$archive" | ${checksum} -c - &&
 export function verifyArgs(file) {
   return ["attestation", "verify", file, "--repo", "zenDevNomad/lina-lang",
     "--cert-identity", "https://github.com/zenDevNomad/lina-lang/.github/workflows/sign-downloads.yml@refs/heads/main",
-    "--predicate-type", "https://lina-lang.up.railway.app/download/#signature-v1"];
+    "--predicate-type", "https://lina-lang.up.railway.app/download/signature/v1"];
 }

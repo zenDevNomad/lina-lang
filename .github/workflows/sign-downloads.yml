@@ -26,5 +26,5 @@ jobs:
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-checksums: SHA256SUMS
-          predicate-type: https://lina-lang.up.railway.app/download/#signature-v1
+          predicate-type: https://lina-lang.up.railway.app/download/signature/v1
           predicate-path: website/src/generated/downloads.json
