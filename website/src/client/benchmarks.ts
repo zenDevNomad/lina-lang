@@ -452,34 +452,20 @@ if (payloadEl?.textContent) {
   renderScaling();
   renderMatrix();
 
-  // Horizontal scroll indicators & prev/next buttons for wide tables
+  // Edge fade shadows for horizontally scrollable tables
   const shells = [...document.querySelectorAll<HTMLElement>("[data-scroll-shell]")];
   const syncShell = (shell: HTMLElement) => {
     const wrap = shell.querySelector<HTMLElement>(".table-wrap");
-    const bar = shell.querySelector<HTMLElement>("[data-scroll-bar]");
-    const prev = shell.querySelector<HTMLButtonElement>('[data-scroll-dir="-1"]');
-    const next = shell.querySelector<HTMLButtonElement>('[data-scroll-dir="1"]');
-    if (!wrap || !bar) return;
+    if (!wrap) return;
     const maxScroll = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
     const overflows = maxScroll > 4;
-    bar.hidden = !overflows;
-    const canLeft = overflows && wrap.scrollLeft > 4;
-    const canRight = overflows && wrap.scrollLeft < maxScroll - 4;
-    shell.dataset.canLeft = String(canLeft);
-    shell.dataset.canRight = String(canRight);
-    if (prev) prev.disabled = !canLeft;
-    if (next) next.disabled = !canRight;
+    shell.dataset.canLeft = String(overflows && wrap.scrollLeft > 4);
+    shell.dataset.canRight = String(overflows && wrap.scrollLeft < maxScroll - 4);
   };
   for (const shell of shells) {
     const wrap = shell.querySelector<HTMLElement>(".table-wrap");
     if (!wrap) continue;
     wrap.addEventListener("scroll", () => syncShell(shell), { passive: true });
-    shell.querySelectorAll<HTMLButtonElement>("[data-scroll-dir]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const dir = Number(btn.dataset.scrollDir || 1);
-        wrap.scrollBy({ left: dir * Math.max(180, wrap.clientWidth * 0.6), behavior: "smooth" });
-      });
-    });
     syncShell(shell);
   }
   window.addEventListener("resize", () => shells.forEach(syncShell), { passive: true });

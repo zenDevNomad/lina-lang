@@ -554,35 +554,9 @@
   border-radius: 99px;
 }
 
-/* Matrix table with horizontal scroll affordance */
+/* Matrix table with sticky first column and edge fade shadows */
 .table-shell {
-  display: grid;
-  gap: 10px;
   min-width: 0;
-}
-.table-scroll-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font: 600 .8rem/1.3 var(--mono);
-  color: var(--link);
-}
-.scroll-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.scroll-btns {
-  display: inline-flex;
-  gap: 4px;
-}
-.scroll-btns .icon-button {
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
 }
 .table-frame {
   position: relative;
