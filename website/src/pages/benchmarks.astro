@@ -265,16 +265,27 @@ const scalingEngines = bench.engines.filter(e => e.id !== "xsltproc");
         </div>
       </div>
 
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Complete benchmark results matrix">
-        <table class="bench-table">
-          <thead>
-            <tr>
-              <th scope="col">Workload</th>
-              {bench.engines.map(eng => <th scope="col">{eng.name}</th>)}
-            </tr>
-          </thead>
-          <tbody id="matrix-body"></tbody>
-        </table>
+      <div class="table-shell" data-scroll-shell>
+        <div class="table-scroll-bar" data-scroll-bar hidden>
+          <span class="scroll-hint"><Icon name="arrows-left-right" size={15}/> <span data-scroll-label>Swipe or scroll right to compare all {bench.engines.length} engines</span></span>
+          <div class="scroll-btns">
+            <button type="button" class="icon-button" data-scroll-dir="-1" aria-label="Scroll table left" title="Scroll left"><Icon name="caret-left" size={16} weight="bold"/></button>
+            <button type="button" class="icon-button" data-scroll-dir="1" aria-label="Scroll table right" title="Scroll right"><Icon name="caret-right" size={16} weight="bold"/></button>
+          </div>
+        </div>
+        <div class="table-frame">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Complete benchmark results matrix">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">Workload</th>
+                  {bench.engines.map(eng => <th scope="col">{eng.name}</th>)}
+                </tr>
+              </thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -289,27 +300,38 @@ const scalingEngines = bench.engines.filter(e => e.id !== "xsltproc");
       <div class="method-grid">
         <div class="method-card">
           <h3>Tested engines</h3>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Tested transformation engines">
-            <table class="bench-table">
-              <thead>
-                <tr>
-                  <th scope="col">Engine</th>
-                  <th scope="col">Version</th>
-                  <th scope="col">Runtime</th>
-                  <th scope="col">Formats</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bench.engines.map(eng => (
-                  <tr>
-                    <td><strong>{eng.name}</strong></td>
-                    <td class="num">{eng.version}</td>
-                    <td>{eng.runtime}</td>
-                    <td>{eng.formats.join(", ")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div class="table-shell" data-scroll-shell>
+            <div class="table-scroll-bar" data-scroll-bar hidden>
+              <span class="scroll-hint"><Icon name="arrows-left-right" size={15}/> <span data-scroll-label>Scroll horizontally for versions &amp; formats</span></span>
+              <div class="scroll-btns">
+                <button type="button" class="icon-button" data-scroll-dir="-1" aria-label="Scroll engines table left" title="Scroll left"><Icon name="caret-left" size={16} weight="bold"/></button>
+                <button type="button" class="icon-button" data-scroll-dir="1" aria-label="Scroll engines table right" title="Scroll right"><Icon name="caret-right" size={16} weight="bold"/></button>
+              </div>
+            </div>
+            <div class="table-frame">
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Tested transformation engines">
+                <table class="bench-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Engine</th>
+                      <th scope="col">Version</th>
+                      <th scope="col">Runtime</th>
+                      <th scope="col">Formats</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {bench.engines.map(eng => (
+                      <tr>
+                        <td><strong>{eng.name}</strong></td>
+                        <td class="num">{eng.version}</td>
+                        <td>{eng.runtime}</td>
+                        <td>{eng.formats.join(", ")}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
 
