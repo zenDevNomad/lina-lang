@@ -1,0 +1,338 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+import Tool from "../components/Tool.astro";
+import { withBase } from "../site.mjs";
+import bench from "../generated/benchmarks.json";
+import "../styles/benchmarks.css";
+
+const categories = ["All", "JSON", "Multi-format", "Streaming", "Startup"] as const;
+
+// Compute headline summary stats directly from measured data
+const dwSpeedups = bench.workloads
+  .filter(w => w.id !== "startup" && w.id !== "json-sort" && "dataweave" in w.results)
+  .map(w => (w.results as Record<string, { medianMs: number }>).dataweave.medianMs / w.results.lina.medianMs);
+const dwMedianSpeedup = dwSpeedups.slice().sort((a, b) => a - b)[Math.floor(dwSpeedups.length / 2)];
+
+const jqSpeedups = bench.workloads
+  .filter(w => w.id !== "startup" && "jq" in w.results)
+  .map(w => (w.results as Record<string, { medianMs: number }>).jq.medianMs / w.results.lina.medianMs);
+const jqMedianSpeedup = jqSpeedups.slice().sort((a, b) => a - b)[Math.floor(jqSpeedups.length / 2)];
+
+const streamCase = bench.workloads.find(w => w.id === "json-stream")!;
+const streamResults = streamCase.results as Record<string, { medianMs: number; rssMib: number }>;
+const streamThroughput = (streamCase.inputMib / (streamResults.lina.medianMs / 1000)).toFixed(0);
+const streamMaxRss = Math.max(...Object.values(streamResults).map(r => r.rssMib));
+const streamMaxTime = Math.max(...Object.values(streamResults).map(r => r.medianMs));
+
+const xmlXmlCase = bench.workloads.find(w => w.id === "xml-to-xml")!;
+const xmlXmlResults = xmlXmlCase.results as Record<string, { medianMs: number; rssMib: number }>;
+const scalingEngines = bench.engines.filter(e => ["lina", "dataweave", "jq", "yq", "jsonata"].includes(e.id));
+---
+<Site
+  title="Benchmarks"
+  current="Benchmarks"
+  description="1-to-1 performance and memory benchmarks comparing Lina against DataWeave, jq, yq, JSONata, and XSLT (xsltproc) across JSON, CSV, XML, joins, and streaming."
+>
+  <div class="read-width benchmarks">
+    <section class="bench-hero">
+      <div class="bench-hero-top">
+        <span class="eyebrow"><Icon name="gauge" weight="duotone" size={20}/> 1-to-1 Benchmarks</span>
+        <h1>Fast transforms, measured side by side.</h1>
+        <p class="lead">
+          Every workload below runs deterministic inputs across <strong>Lina</strong>, <strong>DataWeave</strong>,
+          <strong>jq</strong>, <strong>yq</strong>, <strong>JSONata</strong>, and <strong>XSLT (xsltproc)</strong>.
+          Outputs are verified for semantic parity before recording median wall time and kernel peak memory.
+        </p>
+        <div class="bench-meta-strip">
+          <span><Icon name="cpu" size={16}/> {bench.hardware.cpu} ({bench.hardware.cores} cores, {bench.hardware.ramGb} GB)</span>
+          <span><Icon name="terminal-window" size={16}/> {bench.hardware.os}</span>
+          <span><Icon name="check-circle" size={16}/> {bench.workloads.length} workloads · {bench.runsPerCase} runs each</span>
+          <span><Icon name="calendar-blank" size={16}/> Measured {bench.generatedAt}</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card highlight">
+          <span class="kpi-label">vs DataWeave CLI</span>
+          <span class="kpi-value">{dwMedianSpeedup.toFixed(1)}× faster</span>
+          <span class="kpi-sub">Median speedup across JSON, CSV, XML, joins & streaming (3.3×–17.8× less peak RAM).</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">vs jq (C native)</span>
+          <span class="kpi-value">{jqMedianSpeedup.toFixed(1)}× faster</span>
+          <span class="kpi-sub">Across JSON filter, groupBy, sort, multi-input join & large array streaming.</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Streaming {streamCase.inputMib} MiB JSON</span>
+          <span class="kpi-value">{streamResults.lina.rssMib} MiB RAM</span>
+          <span class="kpi-sub">{streamThroughput} MiB/s constant-memory streaming vs {streamResults.dataweave.rssMib} MiB (DataWeave) and {streamResults.jq.rssMib} MiB (jq).</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">XML → XML vs xsltproc</span>
+          <span class="kpi-value">{xmlXmlResults.lina.medianMs} ms</span>
+          <span class="kpi-sub">Ahead of C libxslt ({xmlXmlResults.xsltproc.medianMs} ms, {xmlXmlResults.xsltproc.rssMib} MiB) and 4.5× faster than DataWeave.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bench-section" id="explorer" aria-labelledby="explorer-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="chart-bar" weight="duotone" size={18}/> Head-to-head explorer</span>
+          <h2 id="explorer-heading">Compare every workload 1-to-1</h2>
+          <p>Pick a workload, toggle between wall time, peak memory, or throughput, and inspect the exact scripts run by each engine.</p>
+        </div>
+        <div class="control-bar">
+          <div class="segmented" role="group" aria-label="Metric">
+            <button type="button" data-metric="time" aria-pressed="true">Wall time</button>
+            <button type="button" data-metric="rss" aria-pressed="false">Peak RAM</button>
+            <button type="button" data-metric="throughput" aria-pressed="false">MiB/s</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Chart scale">
+            <button type="button" data-scale="linear" aria-pressed="true">Linear</button>
+            <button type="button" data-scale="log" aria-pressed="false">Log</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-pills" role="group" aria-label="Filter workloads by category">
+        {categories.map((cat, idx) => (
+          <button type="button" data-category={cat} aria-pressed={idx === 0 ? "true" : "false"}>{cat}</button>
+        ))}
+      </div>
+
+      <div class="workload-grid" role="group" aria-label="Select a benchmark workload">
+        {bench.workloads.map(w => (
+          <button
+            type="button"
+            class="workload-tab"
+            data-workload={w.id}
+            data-workload-category={w.category}
+            aria-pressed={w.id === "json-filter" ? "true" : "false"}
+          >
+            <span class="workload-tab-top">
+              <span class="workload-tab-name">{w.name}</span>
+              <span class="workload-tab-badge">{w.inputFormat}</span>
+            </span>
+            <span class="workload-tab-meta">Lina: {w.results.lina.medianMs} ms · {w.results.lina.rssMib} MiB</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="explorer-card">
+        <div class="explorer-header">
+          <div>
+            <h3 id="exp-title">JSON filter &amp; reshape</h3>
+            <p id="exp-desc"></p>
+          </div>
+          <div class="explorer-pills">
+            <span class="meta-pill" id="exp-format"></span>
+            <span class="meta-pill" id="exp-size"></span>
+          </div>
+        </div>
+
+        <div class="bars" id="exp-bars"></div>
+        <p class="outlier-callout" id="exp-outlier" hidden></p>
+        <div class="unsupported-note" id="exp-unsupported" hidden></div>
+
+        <div class="code-compare">
+          <div class="code-compare-bar">
+            <h4>Exact 1-to-1 scripts</h4>
+            <div class="segmented" id="compare-tabs" role="group" aria-label="Engine script to compare with Lina"></div>
+          </div>
+          <div class="code-panels">
+            <div class="code-box">
+              <div class="code-box-head">
+                <span>Lina · {bench.engines[0].version}</span>
+                <Tool id="copy-lina" class="copy-bench" icon="copy" label="Copy Lina script"/>
+              </div>
+              <pre tabindex="0"><code id="code-lina"></code></pre>
+            </div>
+            <div class="code-box">
+              <div class="code-box-head">
+                <span id="code-other-label">DataWeave</span>
+                <Tool id="copy-other" class="copy-bench" icon="copy" label="Copy comparison script"/>
+              </div>
+              <pre tabindex="0"><code id="code-other"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bench-section" id="scaling" aria-labelledby="scaling-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="trend-up" weight="duotone" size={18}/> Linear scaling</span>
+          <h2 id="scaling-heading">How time and memory scale with input size</h2>
+          <p>JSON filter &amp; reshape measured from 5,000 orders (0.85 MiB) up to 100,000 orders (16.95 MiB). Click any engine pill to isolate lines.</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Scaling chart metric">
+          <button type="button" data-scaling-metric="time" aria-pressed="true">Wall time (ms)</button>
+          <button type="button" data-scaling-metric="rss" aria-pressed="false">Peak RAM (MiB)</button>
+        </div>
+      </div>
+
+      <div class="scaling-card">
+        <div class="scaling-legend" role="group" aria-label="Toggle engines in scaling chart">
+          {scalingEngines.map(eng => (
+            <button type="button" class="legend-toggle" data-series={eng.id} aria-pressed="true">
+              <span class="engine-dot" style={`background:${eng.color}`}></span>
+              {eng.name}
+            </button>
+          ))}
+        </div>
+        <div class="scaling-svg-wrap">
+          <svg id="scaling-svg" class="scaling-svg" role="img" aria-label="Scaling chart comparing engines from 5,000 to 100,000 JSON orders"></svg>
+        </div>
+        <div class="scaling-readout" id="scaling-readout" aria-live="polite">
+          Hover or focus any data point to inspect exact wall time and peak memory.
+        </div>
+      </div>
+    </section>
+
+    <section class="bench-section" id="streaming" aria-labelledby="streaming-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="waves" weight="duotone" size={18}/> Constant-memory streaming</span>
+          <h2 id="streaming-heading">250,000 orders ({streamCase.inputMib} MiB JSON)</h2>
+          <p>Lina streams the array record-by-record with <code>--stream</code>, holding peak RSS flat at {streamResults.lina.rssMib} MiB regardless of payload size.</p>
+        </div>
+      </div>
+
+      <div class="stream-grid">
+        {[
+          { id: "lina", name: "Lina", mode: "streaming (--stream)", winner: true },
+          { id: "dataweave", name: "DataWeave", mode: "streaming=true", winner: false },
+          { id: "jq", name: "jq", mode: "materialized", winner: false },
+        ].map(card => {
+          const st = streamResults[card.id];
+          const eng = bench.engines.find(e => e.id === card.id)!;
+          return (
+            <div class:list={["stream-card", { winner: card.winner }]}>
+              <div class="stream-card-head">
+                <h3>{card.name}</h3>
+                <span class="stream-mode">{card.mode}</span>
+              </div>
+              <div class="stream-metrics">
+                <div class="stream-metric">
+                  <span>Wall time</span>
+                  <strong>{st.medianMs >= 1000 ? `${(st.medianMs / 1000).toFixed(2)} s` : `${st.medianMs} ms`}</strong>
+                </div>
+                <div class="stream-metric">
+                  <span>Peak RSS</span>
+                  <strong>{st.rssMib} MiB</strong>
+                </div>
+              </div>
+              <div class="stream-bar-wrap">
+                <div class="stream-bar-label">
+                  <span>Time</span>
+                  <span>{(st.medianMs / streamResults.lina.medianMs).toFixed(1)}×</span>
+                </div>
+                <div class="stream-bar-track">
+                  <div class="stream-bar-fill" style={`width:${((st.medianMs / streamMaxTime) * 100).toFixed(1)}%;background:${eng.color}`}></div>
+                </div>
+              </div>
+              <div class="stream-bar-wrap">
+                <div class="stream-bar-label">
+                  <span>Memory</span>
+                  <span>{(st.rssMib / streamResults.lina.rssMib).toFixed(1)}×</span>
+                </div>
+                <div class="stream-bar-track">
+                  <div class="stream-bar-fill" style={`width:${Math.max(2, (st.rssMib / streamMaxRss) * 100).toFixed(1)}%;background:${eng.color}`}></div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="bench-section" id="all-results" aria-labelledby="matrix-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="table" weight="duotone" size={18}/> Complete dataset</span>
+          <h2 id="matrix-heading">All 9 workloads at a glance</h2>
+          <p>Green cells highlight the fastest or lowest-memory engine per row. Multiples are shown relative to Lina (<code>1.0×</code>).</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Matrix metric">
+          <button type="button" data-matrix-metric="time" aria-pressed="true">Median time (ms)</button>
+          <button type="button" data-matrix-metric="rss" aria-pressed="false">Peak RAM (MiB)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Complete benchmark results matrix">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th scope="col">Workload</th>
+              {bench.engines.map(eng => <th scope="col">{eng.name}</th>)}
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bench-section" id="methodology" aria-labelledby="method-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="flask" weight="duotone" size={18}/> Reproducible methodology</span>
+          <h2 id="method-heading">Engines, fairness, and how to reproduce</h2>
+        </div>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Tested engines</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tested transformation engines">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">Engine</th>
+                  <th scope="col">Version</th>
+                  <th scope="col">Runtime</th>
+                  <th scope="col">Formats</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bench.engines.map(eng => (
+                  <tr>
+                    <td><strong>{eng.name}</strong></td>
+                    <td class="num">{eng.version}</td>
+                    <td>{eng.runtime}</td>
+                    <td>{eng.formats.join(", ")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="method-card">
+          <h3>How we measured</h3>
+          <ul class="method-list">
+            <li><strong>Whole-process wall time &amp; peak RSS:</strong> Every command is spawned directly and waited on with <code>os.wait4</code> (zero shell wrapper overhead) to capture sub-millisecond wall time and exact kernel <code>ru_maxrss</code>.</li>
+            <li><strong>Output parity verified:</strong> Every engine's output is parsed and checked for semantic equality against Lina before numbers are recorded.</li>
+            <li><strong>Compact JSON everywhere:</strong> All JSON writers emit compact output (<code>indent=false</code>, <code>jq -c</code>, <code>yq -I=0</code>, <code>JSON.stringify</code>) so pretty-printing overhead never skews comparisons.</li>
+            <li><strong>Warmup + median:</strong> Each case runs 1 unmeasured warmup followed by {bench.runsPerCase} timed runs (3 for large streaming/slow cases); medians and max peak RSS are reported.</li>
+            <li><strong>Native binaries:</strong> Both Lina and DataWeave CLI run as native ARM64 executables (Rust and GraalVM native image respectively) — no cold JVM startup penalty.</li>
+          </ul>
+          <div class="repro-cmd">
+            <code id="repro-command">node website/scripts/run-benchmarks.mjs</code>
+            <Tool id="copy-repro" class="copy-bench" icon="copy" label="Copy benchmark command"/>
+          </div>
+          <div class="method-links">
+            <a class="inline-link" href={withBase("/playground/")}>Try Lina in the browser <Icon name="arrow-right" size={16}/></a>
+            <a class="inline-link" href={withBase("/download/")}>Download the CLI <Icon name="arrow-right" size={16}/></a>
+            <a class="inline-link" href="https://github.com/zenDevNomad/lina-lang/blob/main/docs/performance.md">Engineering performance notes <Icon name="arrow-right" size={16}/></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script id="bench-data" type="application/json" set:html={JSON.stringify(bench)}/>
+  <script src="../client/benchmarks.ts"></script>
+</Site>

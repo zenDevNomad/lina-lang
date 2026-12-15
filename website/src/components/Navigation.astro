@@ -8,7 +8,7 @@ interface Props { current: string; docs?: boolean; }
 const { current, docs = false } = Astro.props;
 const links = [
   ["Playground", "/playground/"], ["Tutorial", "/tutorial/"],
-  ["Reference", "/reference/"], ["Docs", "/docs/"],
+  ["Reference", "/reference/"], ["Benchmarks", "/benchmarks/"], ["Docs", "/docs/"],
 ];
 ---
 <div class:list={["lina-nav", { "nav-docs": docs }]}>

@@ -1,5 +1,6 @@
 import { test, expect, url, noOverflow, done } from "./site";
 import builds from "../src/generated/downloads.json" with { type:"json" };
+import bench from "../src/generated/benchmarks.json" with { type:"json" };
 import { installer, verifyArgs } from "../src/lib/install.mjs";
 import { production } from "../src/site.mjs";
 
@@ -153,6 +154,33 @@ test("search the documentation for the playground guide",async({page})=>{
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("textbox").fill("Using the playground");
   await expect(dialog.getByRole("link",{name:"Using the playground",exact:true}).first()).toHaveAttribute("href",/\/tools\/playground\//);
+});
+
+test("benchmarks page compares workloads 1-to-1, switches metrics and renders scaling charts",async({page})=>{
+  await page.goto(url("benchmarks/"));
+  await expect(page.getByRole("heading",{level:1})).toContainText("Fast transforms");
+  await expect(page.locator("#exp-bars .bar-row")).toHaveCount(5);
+  await expect(page.locator("#code-lina")).toContainText("%lina 0.1");
+  await expect(page.locator("#code-other")).not.toBeEmpty();
+  // Switch metric and scale
+  await page.getByRole("button",{name:"Peak RAM",exact:true}).click();
+  await expect(page.locator("#exp-bars")).toContainText("MiB");
+  await page.getByRole("button",{name:"Log",exact:true}).click();
+  // Switch to XML -> XML workload and verify 4 engines including xsltproc
+  await page.getByRole("button",{name:"Multi-format",exact:true}).click();
+  await page.locator('[data-workload="xml-to-xml"]').click();
+  await expect(page.locator("#exp-bars .bar-row")).toHaveCount(4);
+  await expect(page.locator("#exp-bars")).toContainText("XSLT");
+  // Toggle scaling chart series and metric
+  await page.locator('[data-series="yq"]').click();
+  await expect(page.locator('[data-series="yq"]')).toHaveAttribute("aria-pressed","false");
+  await page.locator('[data-scaling-metric="rss"]').click();
+  await expect(page.locator("#scaling-svg path.series-line")).toHaveCount(4);
+  // Matrix shows all workloads
+  await expect(page.locator("#matrix-body tr")).toHaveCount(bench.workloads.length);
+  await page.locator('[data-matrix-metric="rss"]').click();
+  await expect(page.locator("#matrix-body")).toContainText("MiB");
+  await noOverflow(page);
 });
 
 test("documentation examples carry the named inputs into the playground",async({page})=>{

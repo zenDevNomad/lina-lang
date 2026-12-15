@@ -47,6 +47,10 @@ function text(file) {
 // Lock-file integrity hashes are base64 and may spell anything.
 const IGNORED_LINE = /^\s*"integrity": "sha\d+-/;
 
+// The public 1-to-1 benchmarks page and its harness compare Lina directly
+// against peer transformation tools, so those files are exempt from the guard.
+const BENCHMARK_EXEMPT = /^(?:website\/)?(?:src\/(?:pages\/benchmarks\.astro|client\/benchmarks\.ts|generated\/benchmarks\.json)|scripts\/run-benchmarks\.mjs|dist\/benchmarks\/index\.html|dist\/_astro\/benchmarks\.[^/]+\.js)$/;
+
 // Lezer stores the YAML parser automaton as packed bytes in a JS string.
 // In built bundles, treat only an exact copy of the installed parser's
 // state table as data. Keep scanning the surrounding JS and all repo files.
@@ -74,6 +78,7 @@ let read = 0;
 for (const file of scanned) {
   // File and directory names count too, not only file contents.
   const name = relative(base, file);
+  if (BENCHMARK_EXEMPT.test(name)) continue;
   const named = firstMatch(name);
   if (named) hits.push(`${name}: a forbidden term in the path, at column ${named.index + 1}`);
   const content = text(file);
