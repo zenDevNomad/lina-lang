@@ -5,34 +5,25 @@ export const platforms = [
   ["windows","Windows","windows-logo"],
 ];
 
-export function installer({ file, sha256, target, bytes }) {
+export function installer({ file, target, bytes }) {
   const os = target.includes("apple") ? "mac" : target.includes("windows") ? "windows" : "linux";
   const arm = target.startsWith("aarch64");
   const arch = os === "mac" ? arm ? "Apple silicon" : "Intel" : arm ? "ARM64" : "x64";
   const name = file.replace(/\.(zip|tar\.gz)$/, "");
-  const checksum = os === "mac" ? "shasum -a 256" : "sha256sum";
-  const verifyApple = os === "mac" ? `
-  codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.OU] = "H5URHZH4HJ" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists' ${name}/lina ${name}/lina-lsp &&` : "";
   const commands = os === "windows"
     ? `& {
-  $archive = ".\\${file}"
-  $expected = "${sha256}"
-  if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $expected) {
-    throw "Checksum mismatch"
-  }
-  Expand-Archive -Path $archive -DestinationPath .
+  $dir = '${name}'
+  Expand-Archive -Path ".\\$dir.zip" -DestinationPath .
   $bin = Join-Path $env:LOCALAPPDATA 'Programs\\Lina'
   New-Item -ItemType Directory -Force -Path $bin | Out-Null
-  Copy-Item ".\\${name}\\*.exe" $bin
+  Copy-Item ".\\$dir\\*.exe" $bin
   $env:Path = "$bin;$env:Path"
   lina --version
 }`
-    : `archive='${file}'
-sha='${sha256}'
-printf '%s  %s\\n' "$sha" "$archive" | ${checksum} -c - &&
-  tar -xzf "$archive" &&${verifyApple}
+    : `dir='${name}'
+tar -xzf "$dir.tar.gz" &&
   mkdir -p "$HOME/.local/bin" &&
-  install -m 755 ${name}/lina ${name}/lina-lsp "$HOME/.local/bin/" &&
+  install -m 755 "$dir/lina" "$dir/lina-lsp" "$HOME/.local/bin/" &&
   export PATH="$HOME/.local/bin:$PATH" &&
   lina --version`;
   return { os, arch, commands, size: (bytes/1048576).toFixed(1)+" MiB", kind: os==="windows" ? "ZIP" : "TAR.GZ" };

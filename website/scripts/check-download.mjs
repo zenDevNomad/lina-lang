@@ -89,6 +89,11 @@ try {
   console.log(notices.length, "notice files checked");
   const bin = windows ? join(home, "Programs", "Lina") : join(home, ".local", "bin");
   const executable = tool => join(bin, tool + (windows ? ".exe" : ""));
+  if (process.platform === "darwin") {
+    const requirement = 'anchor apple generic and certificate leaf[subject.OU] = "H5URHZH4HJ" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists';
+    execFileSync("codesign", ["--verify", "--strict", `-R=${requirement}`, executable("lina"), executable("lina-lsp")], { stdio: "inherit", timeout: 60000 });
+    console.log("Apple Developer ID signature verified");
+  }
   for (const tool of ["lina", "lina-lsp"]) {
     const digest = createHash("sha256").update(readFileSync(executable(tool))).digest("hex");
     assert.equal(digest, item.binaries[tool + (windows ? ".exe" : "")], tool);

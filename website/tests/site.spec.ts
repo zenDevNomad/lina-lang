@@ -125,13 +125,17 @@ test("download selectors always agree with the digest, archive and commands",asy
     if (await chip.isVisible()) await chip.click();
     const archive=page.locator("a[download]:visible");
     const signature = page.locator(".build-card:visible details").first();
+    const checksum = page.locator(".build-card:visible details").nth(1);
     await signature.locator("summary").click();
     await expect(signature.locator("code")).toHaveText(["gh", ...verifyArgs(item.file)].join(" "));
+    await checksum.locator("summary").click();
+    await expect(checksum.locator("code")).toHaveText(item.sha256);
     await expect(page.locator('[data-system-note="mac"]')).toBeVisible({visible:os==="mac"});
     await expect(page.locator('[data-system-note="windows"]')).toBeVisible({visible:os==="windows"});
     await expect(archive).toHaveAttribute("href",production+"/cli/"+item.file);
-    await expect(page.locator("pre:visible")).toContainText(item.sha256);
-    await expect(page.locator("pre:visible")).toContainText(item.file);
+    const stem = item.file.replace(/\.(zip|tar\.gz)$/, "");
+    await expect(page.locator("pre:visible")).toContainText(stem);
+    await expect(page.locator("pre:visible")).not.toContainText("codesign");
     await noOverflow(page);
   }
   await page.getByText("Source archive SHA-256").click();

@@ -93,7 +93,7 @@ The command checks a signed statement from [Lina’s signing workflow](https://g
 
 To check the Rust source archive, either extracted executable or the [browser engine](https://lina-lang.up.railway.app/playground/lina.wasm), replace the archive filename in the command with the path to that file. Stop if verification fails.
 
-On macOS, the install command also checks the Apple Developer ID on both programs. Gatekeeper may block a browser download because the Mac binaries are not notarized. Windows may show an unknown publisher warning because the executables have no Authenticode signature.
+On macOS, you can check the Apple Developer ID signature on the extracted binaries with `codesign --verify --strict lina lina-lsp` (or `codesign -dv lina` to inspect the certificate). Gatekeeper may block a browser download because the Mac binaries are not notarized. Windows may show an unknown publisher warning because the executables have no Authenticode signature.
 
 ## From source with Cargo
 

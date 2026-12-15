@@ -123,10 +123,10 @@ const methods=[
 
       <div class="steps">
         <section>
-          <h2><span>1</span> Verify and install</h2>
+          <h2><span>1</span> Extract and install</h2>
           {options.map((entry,i)=>
             <div data-build={entry.target} hidden={i>0}>
-              <p>Open {entry.os==="windows"?"PowerShell":"a terminal"} in the folder containing the downloaded archive. These commands check the file, install both tools and print the version.</p>
+              <p>Open {entry.os==="windows"?"PowerShell":"a terminal"} in the folder containing the downloaded archive. These commands extract the archive, install both tools and print the version.</p>
               <div class="command">
                 <div><span>{entry.os==="windows"?"PowerShell":"Shell"} · {entry.arch}</span><Tool id={`commands-${i}`} icon="copy" label="Copy installation commands" class="copy-code"/></div>
                 <pre tabindex="0"><code>{entry.commands}</code></pre>
