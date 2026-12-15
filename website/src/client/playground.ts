@@ -130,6 +130,7 @@ click("hide-guide",()=>{explain=false;showExplanation();});
 click("reset-sample",()=>use(draft.sample!));
 click("next-sample",()=>use(examples[(examples.indexOf(draft.sample!)+1)%examples.length]));
 click("keys",()=>dialog("shortcuts").showModal());
+click("offline-info",()=>dialog("offline-dialog").showModal());
 for (const modal of document.querySelectorAll<HTMLDialogElement>(".lab-dialog")) {
   modal.querySelector<HTMLButtonElement>(".close")!.onclick=()=>modal.close();
   modal.addEventListener("click", event => {

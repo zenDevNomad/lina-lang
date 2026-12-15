@@ -138,8 +138,14 @@ const shortcuts = [
       <Tool id="hide-guide" label="Hide explanation" icon="x"/>
     </aside>
     <div class="lab-bottom">
-      <span class="local"><Icon name="cpu" size={16}/> Runs in your browser</span>
-      <a href={withBase("/playground/THIRD-PARTY-LICENSES.html")} target="_blank" rel="noopener">Engine licenses</a>
+      <button id="offline-info" class="local-pill" type="button" aria-haspopup="dialog">
+        <Icon name="cpu" size={16}/> Runs 100% locally in WebAssembly
+      </button>
+      <a class="offline-link" href={withBase("/playground/lina-playground.html")} download="lina-playground.html">
+        <Icon name="download-simple" size={15}/> Offline copy
+      </a>
+      <a href={withBase("/benchmarks/")}><Icon name="chart-bar" size={15}/> Benchmarks</a>
+      <a class="licenses-link" href={withBase("/playground/THIRD-PARTY-LICENSES.html")} target="_blank" rel="noopener">Engine licenses</a>
       <span class="spacer"></span>
       <button id="keys" type="button"><Icon name="keyboard" size={18}/>Shortcuts</button>
       <a href={withBase("/tools/playground/")} target="_blank" rel="noopener">Playground guide <Icon name="arrow-up-right" size={14}/></a>
@@ -209,6 +215,20 @@ const shortcuts = [
     <div class="project-actions">
       <button class="action" id="share-export" type="button">Export project</button>
       <button class="action primary" id="copy-link" type="button"><Icon name="link" size={17}/>Copy link</button>
+    </div>
+  </dialog>
+  <dialog id="offline-dialog" class="lab-dialog" aria-labelledby="offline-heading">
+    <div class="dialog-top"><h2 id="offline-heading">Local WebAssembly engine</h2><Tool id="close-offline" icon="x" label="Close offline info" class="close"/></div>
+    <p>Every transformation here runs directly on your machine inside your browser via Lina’s Rust WebAssembly engine. <strong>Zero data leaves your device</strong> and nothing runs on a remote server.</p>
+    <p>Want an air-gapped copy? Download <code>lina-playground.html</code> — one single self-contained HTML file with all 38 examples, CodeMirror, and the WebAssembly engine embedded. Just double-click it; no ZIP, no server, and no internet needed.</p>
+    <div class="project-actions">
+      <a class="action primary" href={withBase("/playground/lina-playground.html")} download="lina-playground.html">
+        <Icon name="download-simple" size={17}/> Download lina-playground.html
+      </a>
+    </div>
+    <div class="offline-more">
+      <a class="inline-link" href={withBase("/benchmarks/")}>See 1-to-1 benchmarks <Icon name="arrow-right" size={15}/></a>
+      <a class="inline-link" href={withBase("/download/")}>Get the native CLI <Icon name="arrow-right" size={15}/></a>
     </div>
   </dialog>
   <dialog id="shortcuts" class="lab-dialog" aria-labelledby="shortcut-heading">

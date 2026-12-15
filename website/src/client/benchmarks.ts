@@ -56,7 +56,7 @@ if (payloadEl?.textContent) {
   let compareEngineId = "dataweave";
   let scalingMetric: "time" | "rss" = "time";
   let matrixMetric: "time" | "rss" = "time";
-  const hiddenSeries = new Set<string>();
+  const hiddenSeries = new Set<string>(["yq"]);
 
   const isDark = () => document.documentElement.dataset.theme === "dark";
   const engineColor = (engine: Engine) => (isDark() ? engine.darkColor : engine.color);
@@ -269,7 +269,8 @@ if (payloadEl?.textContent) {
       b.setAttribute("aria-pressed", String(!hiddenSeries.has(b.dataset.series!)))
     );
 
-    const seriesIds = ["lina", "dataweave", "jq", "yq", "jsonata"].filter(id => !hiddenSeries.has(id));
+    const allScalingIds = data.engines.map(e => e.id).filter(id => id !== "xsltproc");
+    const seriesIds = allScalingIds.filter(id => !hiddenSeries.has(id));
     const W = 760;
     const H = 310;
     const pad = { top: 20, right: 28, bottom: 44, left: 68 };
@@ -420,7 +421,7 @@ if (payloadEl?.textContent) {
       const id = btn.dataset.series!;
       if (hiddenSeries.has(id)) {
         hiddenSeries.delete(id);
-      } else if (hiddenSeries.size < 4) {
+      } else if (hiddenSeries.size < data.engines.length - 2) {
         hiddenSeries.add(id);
       }
       renderScaling();

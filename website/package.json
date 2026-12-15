@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "node scripts/copy-playground.mjs && astro dev",
     "start": "npm run dev",
-    "build": "node scripts/copy-playground.mjs && astro build",
+    "build": "node scripts/copy-playground.mjs && astro build && node scripts/pack-offline-playground.mjs",
     "preview": "astro preview",
     "generate": "node scripts/gen-reference.mjs && node scripts/gen-spec.mjs",
     "gen:spec": "node scripts/gen-spec.mjs",

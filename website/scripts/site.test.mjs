@@ -30,7 +30,7 @@ function inspect(node, page) {
 }
 
 for (const path of files) {
-  if (!path.endsWith(".html") || path.startsWith("playground/THIRD-")) continue;
+  if (!path.endsWith(".html") || path.startsWith("playground/THIRD-") || path === "playground/lina-playground.html") continue;
   anchors.set(path,new Set());
   inspect(parse(read(path)),path);
 }
@@ -73,6 +73,7 @@ test("marketing, reference and editor entry points have separate assets",()=>{
   assert.doesNotMatch(editor,/special-delivery\.mp4|\/film\//);
   assert.doesNotMatch(read("reference/index.html"),/lina\.wasm|lab-ui\./);
   assert.ok(files.has("playground/lina.wasm"));
+  assert.ok(files.has("playground/lina-playground.html"));
   assert.match(manifest.revision,/^[0-9a-f]{40}$/);
   const download = read("download/index.html");
   assert.equal(manifest.source.file,`lina-${manifest.version}-${manifest.revision.slice(0,12)}-source.tar.gz`);

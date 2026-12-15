@@ -14,10 +14,10 @@ const dwSpeedups = bench.workloads
   .map(w => (w.results as Record<string, { medianMs: number }>).dataweave.medianMs / w.results.lina.medianMs);
 const dwMedianSpeedup = dwSpeedups.slice().sort((a, b) => a - b)[Math.floor(dwSpeedups.length / 2)];
 
-const jqSpeedups = bench.workloads
-  .filter(w => w.id !== "startup" && "jq" in w.results)
-  .map(w => (w.results as Record<string, { medianMs: number }>).jq.medianMs / w.results.lina.medianMs);
-const jqMedianSpeedup = jqSpeedups.slice().sort((a, b) => a - b)[Math.floor(jqSpeedups.length / 2)];
+const jaqSpeedups = bench.workloads
+  .filter(w => w.id !== "startup" && "jaq" in w.results)
+  .map(w => (w.results as Record<string, { medianMs: number }>).jaq.medianMs / w.results.lina.medianMs);
+const jaqMedianSpeedup = jaqSpeedups.slice().sort((a, b) => a - b)[Math.floor(jaqSpeedups.length / 2)];
 
 const streamCase = bench.workloads.find(w => w.id === "json-stream")!;
 const streamResults = streamCase.results as Record<string, { medianMs: number; rssMib: number }>;
@@ -27,27 +27,28 @@ const streamMaxTime = Math.max(...Object.values(streamResults).map(r => r.median
 
 const xmlXmlCase = bench.workloads.find(w => w.id === "xml-to-xml")!;
 const xmlXmlResults = xmlXmlCase.results as Record<string, { medianMs: number; rssMib: number }>;
-const scalingEngines = bench.engines.filter(e => ["lina", "dataweave", "jq", "yq", "jsonata"].includes(e.id));
+const scalingEngines = bench.engines.filter(e => e.id !== "xsltproc");
 ---
 <Site
   title="Benchmarks"
   current="Benchmarks"
-  description="1-to-1 performance and memory benchmarks comparing Lina against DataWeave, jq, yq, JSONata, and XSLT (xsltproc) across JSON, CSV, XML, joins, and streaming."
+  description="1-to-1 performance and memory benchmarks comparing Lina against DataWeave, jaq, VRL, Bloblang, Miller, jq, yq, JSONata, and XSLT (xsltproc)."
 >
   <div class="read-width benchmarks">
     <section class="bench-hero">
       <div class="bench-hero-top">
-        <span class="eyebrow"><Icon name="gauge" weight="duotone" size={20}/> 1-to-1 Benchmarks</span>
+        <span class="eyebrow"><Icon name="gauge" weight="duotone" size={20}/> 10-Engine 1-to-1 Benchmarks</span>
         <h1>Fast transforms, measured side by side.</h1>
         <p class="lead">
           Every workload below runs deterministic inputs across <strong>Lina</strong>, <strong>DataWeave</strong>,
+          <strong>jaq</strong>, <strong>VRL</strong>, <strong>Bloblang</strong>, <strong>Miller</strong>,
           <strong>jq</strong>, <strong>yq</strong>, <strong>JSONata</strong>, and <strong>XSLT (xsltproc)</strong>.
           Outputs are verified for semantic parity before recording median wall time and kernel peak memory.
         </p>
         <div class="bench-meta-strip">
           <span><Icon name="cpu" size={16}/> {bench.hardware.cpu} ({bench.hardware.cores} cores, {bench.hardware.ramGb} GB)</span>
           <span><Icon name="terminal-window" size={16}/> {bench.hardware.os}</span>
-          <span><Icon name="check-circle" size={16}/> {bench.workloads.length} workloads · {bench.runsPerCase} runs each</span>
+          <span><Icon name="check-circle" size={16}/> {bench.engines.length} engines · {bench.workloads.length} workloads</span>
           <span><Icon name="calendar-blank" size={16}/> Measured {bench.generatedAt}</span>
         </div>
       </div>
@@ -56,22 +57,22 @@ const scalingEngines = bench.engines.filter(e => ["lina", "dataweave", "jq", "yq
         <div class="kpi-card highlight">
           <span class="kpi-label">vs DataWeave CLI</span>
           <span class="kpi-value">{dwMedianSpeedup.toFixed(1)}× faster</span>
-          <span class="kpi-sub">Median speedup across JSON, CSV, XML, joins & streaming (3.3×–17.8× less peak RAM).</span>
+          <span class="kpi-sub">Median speedup across JSON, CSV, XML, joins &amp; streaming (3.3×–17.9× less peak RAM).</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">vs jq (C native)</span>
-          <span class="kpi-value">{jqMedianSpeedup.toFixed(1)}× faster</span>
-          <span class="kpi-sub">Across JSON filter, groupBy, sort, multi-input join & large array streaming.</span>
+          <span class="kpi-label">vs jaq &amp; VRL (Rust)</span>
+          <span class="kpi-value">{jaqMedianSpeedup.toFixed(1)}× faster</span>
+          <span class="kpi-sub">Median vs Rust <code>jaq</code> (and 3.4×–3.7× faster than Rust <code>VRL</code> with 8–10× less RAM).</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-label">Streaming {streamCase.inputMib} MiB JSON</span>
           <span class="kpi-value">{streamResults.lina.rssMib} MiB RAM</span>
-          <span class="kpi-sub">{streamThroughput} MiB/s constant-memory streaming vs {streamResults.dataweave.rssMib} MiB (DataWeave) and {streamResults.jq.rssMib} MiB (jq).</span>
+          <span class="kpi-sub">{streamThroughput} MiB/s constant memory vs {streamResults.dataweave.rssMib} MiB (DataWeave), {streamResults.jq.rssMib} MiB (jq), {streamResults.jaq.rssMib} MiB (jaq).</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-label">XML → XML vs xsltproc</span>
           <span class="kpi-value">{xmlXmlResults.lina.medianMs} ms</span>
-          <span class="kpi-sub">Ahead of C libxslt ({xmlXmlResults.xsltproc.medianMs} ms, {xmlXmlResults.xsltproc.rssMib} MiB) and 4.5× faster than DataWeave.</span>
+          <span class="kpi-sub">Ahead of C libxslt ({xmlXmlResults.xsltproc.medianMs} ms, {xmlXmlResults.xsltproc.rssMib} MiB) and 4.6× faster than DataWeave.</span>
         </div>
       </div>
     </section>
@@ -177,7 +178,7 @@ const scalingEngines = bench.engines.filter(e => ["lina", "dataweave", "jq", "yq
       <div class="scaling-card">
         <div class="scaling-legend" role="group" aria-label="Toggle engines in scaling chart">
           {scalingEngines.map(eng => (
-            <button type="button" class="legend-toggle" data-series={eng.id} aria-pressed="true">
+            <button type="button" class="legend-toggle" data-series={eng.id} aria-pressed={eng.id === "yq" ? "false" : "true"}>
               <span class="engine-dot" style={`background:${eng.color}`}></span>
               {eng.name}
             </button>
@@ -204,8 +205,10 @@ const scalingEngines = bench.engines.filter(e => ["lina", "dataweave", "jq", "yq
       <div class="stream-grid">
         {[
           { id: "lina", name: "Lina", mode: "streaming (--stream)", winner: true },
+          { id: "jaq", name: "jaq", mode: "materialized (Rust)", winner: false },
+          { id: "jq", name: "jq", mode: "materialized (C)", winner: false },
+          { id: "miller", name: "Miller (mlr)", mode: "record stream (Go)", winner: false },
           { id: "dataweave", name: "DataWeave", mode: "streaming=true", winner: false },
-          { id: "jq", name: "jq", mode: "materialized", winner: false },
         ].map(card => {
           const st = streamResults[card.id];
           const eng = bench.engines.find(e => e.id === card.id)!;

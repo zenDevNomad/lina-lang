@@ -104,11 +104,13 @@
 }
 .segmented {
   display: inline-flex;
+  flex-wrap: wrap;
   background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 11px;
   padding: 3px;
   gap: 2px;
+  max-width: 100%;
 }
 .segmented button {
   padding: 7px 13px;
@@ -430,7 +432,13 @@
   transition: opacity .15s, border-color .15s;
 }
 .legend-toggle[aria-pressed="false"] {
-  opacity: .42;
+  background: transparent;
+  border-style: dashed;
+  color: var(--dim);
+  text-decoration: line-through;
+}
+.legend-toggle[aria-pressed="false"] .engine-dot {
+  opacity: .35;
 }
 .scaling-svg-wrap {
   width: 100%;
@@ -472,7 +480,7 @@
 /* Streaming showdown */
 .stream-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
 }
 .stream-card {

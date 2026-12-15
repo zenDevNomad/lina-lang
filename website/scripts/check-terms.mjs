@@ -49,7 +49,7 @@ const IGNORED_LINE = /^\s*"integrity": "sha\d+-/;
 
 // The public 1-to-1 benchmarks page and its harness compare Lina directly
 // against peer transformation tools, so those files are exempt from the guard.
-const BENCHMARK_EXEMPT = /^(?:website\/)?(?:src\/(?:pages\/benchmarks\.astro|client\/benchmarks\.ts|generated\/benchmarks\.json)|scripts\/run-benchmarks\.mjs|dist\/benchmarks\/index\.html|dist\/_astro\/benchmarks\.[^/]+\.js)$/;
+const BENCHMARK_EXEMPT = /^(?:website\/)?(?:src\/(?:pages\/benchmarks\.astro|client\/benchmarks\.ts|generated\/benchmarks\.json)|scripts\/run-benchmarks\.mjs|dist\/benchmarks\/index\.html|dist\/_astro\/benchmarks\.[^/]+\.js|dist\/playground\/lina-playground\.html)$/;
 
 // Lezer stores the YAML parser automaton as packed bytes in a JS string.
 // In built bundles, treat only an exact copy of the installed parser's

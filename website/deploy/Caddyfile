@@ -28,6 +28,7 @@
 	header /cli/*.zip Content-Type application/zip
 	header /cli/*.tar.gz Content-Type application/gzip
 	header /playground/lina.wasm Content-Type application/wasm
+	header /playground/lina-playground.html Content-Disposition attachment
 
 	file_server {
 		precompressed br gzip

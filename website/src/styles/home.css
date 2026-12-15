@@ -75,6 +75,25 @@
 [data-theme=dark] .postcard pre span { color: var(--shiki-dark); }
 .reason { max-width:79ch; margin-top:24px; font-size:1.0625rem; }
 .reason strong { color: var(--ink); }
+.advantages { border-top:1px solid var(--line); background:var(--soft); padding-block:clamp(64px,7vw,112px); }
+.advantages-head { max-width:60ch; margin-bottom:clamp(28px,3.5vw,44px); }
+.advantages-head h2 { margin-top:12px; }
+.advantages-head em { font: italic 1.14em/.87 var(--script); letter-spacing: -.035em; }
+.advantages-head p { margin-top:14px; font-size:1.08rem; color:var(--body); line-height:1.6; }
+.advantage-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.advantage-card {
+  background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px 24px 22px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.advantage-icon {
+  display:inline-grid; place-items:center; width:44px; height:44px; border-radius:12px;
+  background:var(--tint); color:var(--accent); margin-bottom:4px;
+}
+.advantage-card h3 { font-size:1.25rem; letter-spacing:-.028em; }
+.advantage-card p { font-size:.94rem; line-height:1.58; color:var(--body); flex:1; }
+.advantage-card .inline-link { align-self:start; font-size:.9rem; margin-top:6px; }
+@media(max-width: 60rem) { .advantage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width: 40rem) { .advantage-grid { grid-template-columns:1fr; } }
 .explore { background:var(--paper); border-top:1px solid var(--line); }
 .explore .read-width {
   display:grid; grid-template-columns:.94fr 1.25fr; gap:8%; align-items:center; padding-block:clamp(64px,7vw,120px);

@@ -1,5 +1,9 @@
 import { version } from "../../.playground/version.json";
-import { validate } from "../lib/workspace.mjs";
+import { run, validate } from "../lib/workspace.mjs";
+
+type OfflineLoader = () => Promise<{ run: (script: string, inputs: unknown[], options: unknown) => unknown }>;
+const offlineLoader = (): OfflineLoader | undefined =>
+  (globalThis as unknown as { __linaOfflineLoad?: OfflineLoader }).__linaOfflineLoad;
 
 export interface Resource { name: string; text: string; mime?: string; binary?: boolean }
 export interface Project { name: string; script: string; inputs: Resource[]; files: Resource[] }
@@ -22,14 +26,38 @@ export class Engine {
   private busy = false;
   private timer?: number;
   private pending?: { project: Project; finish: (result?: Result) => void };
+  private offlineEngine?: Promise<Awaited<ReturnType<OfflineLoader>>>;
 
   evaluate(project: Project): Promise<Result | undefined> {
     this.cancel();
-    if (version === "missing") return Promise.resolve(failure("Run cargo run -p xtask -- playground, then rebuild the website to enable the editor."));
+    const loader = offlineLoader();
+    if (!loader && version === "missing") return Promise.resolve(failure("Run cargo run -p xtask -- playground, then rebuild the website to enable the editor."));
     try {
       project = validate(project);
     } catch (error) {
       return Promise.resolve(failure((error as Error).message));
+    }
+    if (loader) {
+      return new Promise((finish) => {
+        this.pending = { project, finish };
+        this.busy = true;
+        this.offlineEngine ??= loader();
+        this.offlineEngine.then(
+          (eng) => {
+            if (!this.pending || this.pending.project !== project) return;
+            const start = performance.now();
+            const res = run(eng, project) as Omit<Result, "elapsed">;
+            this.busy = false;
+            this.pending.finish({ ...res, elapsed: performance.now() - start } as Result);
+            this.pending = undefined;
+          },
+          (err) => {
+            this.busy = false;
+            this.pending?.finish(failure(err instanceof Error ? err.message : String(err)));
+            this.pending = undefined;
+          }
+        );
+      });
     }
     return new Promise((finish) => {
       this.pending = { project, finish };

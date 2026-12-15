@@ -17,7 +17,7 @@ export function contentSecurityPolicy(directory) {
     for (const child of node.childNodes ?? []) inspect(child);
   }
   for (const file of readdirSync(directory, { recursive: true })) {
-    if (file.endsWith(".html")) inspect(parse(readFileSync(join(directory, file), "utf8")));
+    if (file.endsWith(".html") && !file.endsWith("lina-playground.html")) inspect(parse(readFileSync(join(directory, file), "utf8")));
   }
   return [
     "default-src 'self'",

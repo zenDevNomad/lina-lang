@@ -27,9 +27,19 @@ const samples = featured.slice(1,4).map(({id, project, expected, why, title}) =>
 });
 highlighter.dispose();
 
+const advantages = [
+  ["gauge", "Native Rust speed", "Sub-10 ms CLI startup and 90+ MiB/s JSON/XML/CSV transforms—outperforming peer C, Go, JS, and native engines in 1-to-1 benchmarks.", "/benchmarks/", "See 10-engine benchmarks"],
+  ["cpu", "100% browser WebAssembly", "The full Rust engine runs locally inside a browser Web Worker with zero server calls. Download an offline copy of the playground to run air-gapped.", "/playground/", "Try or download offline"],
+  ["arrows-left-right", `${formats.length} native data formats`, "JSON, XML with attributes and namespaces, CSV, YAML, NDJSON, Excel, Avro, Protobuf, Multipart, and flat files—all under one unified syntax.", "/formats/", "Browse data formats"],
+  ["waves", "Constant-memory streaming", "Stream 40–100+ MiB files record-by-record in ~8.5 MiB peak RAM with linear scaling and no quadratic accumulation cliffs.", "/guide/streaming/", "How streaming works"],
+  ["shield-check", "Static types & clear errors", "Catch type mismatches, null traps, and broken field paths before runtime with caret-pointed diagnostics and actionable hints.", "/guide/types-and-schemas/", "Explore the type system"],
+  ["plugs-connected", "Embeddable everywhere", "One Rust core across CLI, WebAssembly, C ABI, Python, Node.js, Rust, Java, Quarkus, Spring Boot, and Apache Camel with identical results.", "/embedding/", "Embedding guides"],
+] as const;
+
 const cards = [
   ["compass", "Take the tutorial", "Edit a working script, try a change and check your answer as you go.", "/tutorial/"],
   ["function", "Find a function", `Browse all ${catalogue.filter(item => !item.constant).length} functions by name, module or signature. Each comes with an example.`, "/reference/"],
+  ["chart-bar", "Compare benchmarks", "Explore verified 1-to-1 wall time, peak memory, scaling curves and side-by-side scripts across 10 engines.", "/benchmarks/"],
   ["book-open-text", "Read the docs", `Explore the language, ${formats.length} data formats, and recipes for real transformations.`, "/docs/"],
   ["terminal-window", "Run it locally", "Install with Homebrew, Scoop, Nix or Cargo, run Docker or download an archive.", "/download/"],
 ];
@@ -112,6 +122,25 @@ const cards = [
         <p class="reason"><strong>{sample.title}.</strong> {sample.why}</p>
       </div>
     ))}
+  </section>
+  <section class="advantages" aria-labelledby="why-title">
+    <div class="read-width">
+      <div class="advantages-head">
+        <span class="eyebrow"><Icon name="sparkle" size={18} weight="bold"/> Why Lina</span>
+        <h2 id="why-title">Fast, typed, and runs <em>anywhere.</em></h2>
+        <p>Built in Rust from the ground up so one clean transformation language works identically in your terminal, your backend, and your browser.</p>
+      </div>
+      <div class="advantage-grid">
+        {advantages.map(([icon, title, body, href, cta]) => (
+          <article class="advantage-card">
+            <span class="advantage-icon"><Icon name={icon} size={26} weight="duotone"/></span>
+            <h3>{title}</h3>
+            <p>{body}</p>
+            <a class="inline-link" href={withBase(href)}>{cta} <Icon name="arrow-right" size={15}/></a>
+          </article>
+        ))}
+      </div>
+    </div>
   </section>
   <section class="explore" aria-labelledby="explore-title">
     <div class="read-width">

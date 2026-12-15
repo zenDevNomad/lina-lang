@@ -1,3 +1,5 @@
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
 import { test, expect, url, noOverflow, done } from "./site";
 import builds from "../src/generated/downloads.json" with { type:"json" };
 import bench from "../src/generated/benchmarks.json" with { type:"json" };
@@ -159,7 +161,7 @@ test("search the documentation for the playground guide",async({page})=>{
 test("benchmarks page compares workloads 1-to-1, switches metrics and renders scaling charts",async({page})=>{
   await page.goto(url("benchmarks/"));
   await expect(page.getByRole("heading",{level:1})).toContainText("Fast transforms");
-  await expect(page.locator("#exp-bars .bar-row")).toHaveCount(5);
+  await expect(page.locator("#exp-bars .bar-row")).toHaveCount(9);
   await expect(page.locator("#code-lina")).toContainText("%lina 0.1");
   await expect(page.locator("#code-other")).not.toBeEmpty();
   // Switch metric and scale
@@ -171,16 +173,43 @@ test("benchmarks page compares workloads 1-to-1, switches metrics and renders sc
   await page.locator('[data-workload="xml-to-xml"]').click();
   await expect(page.locator("#exp-bars .bar-row")).toHaveCount(4);
   await expect(page.locator("#exp-bars")).toContainText("XSLT");
-  // Toggle scaling chart series and metric
+  // Toggle scaling chart series (yq starts hidden, clicking shows all 9) and metric
+  await expect(page.locator("#scaling-svg path.series-line")).toHaveCount(8);
   await page.locator('[data-series="yq"]').click();
-  await expect(page.locator('[data-series="yq"]')).toHaveAttribute("aria-pressed","false");
+  await expect(page.locator('[data-series="yq"]')).toHaveAttribute("aria-pressed","true");
   await page.locator('[data-scaling-metric="rss"]').click();
-  await expect(page.locator("#scaling-svg path.series-line")).toHaveCount(4);
-  // Matrix shows all workloads
+  await expect(page.locator("#scaling-svg path.series-line")).toHaveCount(9);
+  // Matrix shows all workloads across all 10 engines
   await expect(page.locator("#matrix-body tr")).toHaveCount(bench.workloads.length);
   await page.locator('[data-matrix-metric="rss"]').click();
   await expect(page.locator("#matrix-body")).toContainText("MiB");
   await noOverflow(page);
+});
+
+test("playground exposes single-file offline HTML download and runs directly over file://",async({page,browser})=>{
+  await page.goto(url("playground/"));
+  await done(page);
+  await page.locator("#offline-info").click();
+  const modal = page.locator("#offline-dialog");
+  await expect(modal).toBeVisible();
+  await expect(modal.locator('a[download="lina-playground.html"]')).toHaveAttribute("href",/lina-playground\.html$/);
+  await page.locator("#close-offline").click();
+  await expect(modal).toBeHidden();
+
+  // Open the generated single-file HTML directly via file:// (zero server, zero network!)
+  if (!process.env.TEST_SITE) {
+    const offlineCtx = await browser.newContext({ offline: true });
+    const offlinePage = await offlineCtx.newPage();
+    const errors: string[] = [];
+    offlinePage.on("pageerror", e => errors.push(e.message));
+    const fileUrl = pathToFileURL(resolve("dist/playground/lina-playground.html")).href;
+    await offlinePage.goto(fileUrl);
+    await done(offlinePage);
+    await expect(offlinePage.locator("#result-editor")).toContainText("LN-204");
+    await expect(offlinePage.locator("#result-editor")).toContainText("38.5");
+    expect(errors).toEqual([]);
+    await offlineCtx.close();
+  }
 });
 
 test("documentation examples carry the named inputs into the playground",async({page})=>{
