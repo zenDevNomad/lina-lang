@@ -91,8 +91,8 @@ highlighter.dispose();
         zero native binaries) with an optional pooled <code>lina serve</code> native backend.
       </p>
       <div class="hero-pills">
-        <a class="pill primary" href="#quick-setup">Quick start &amp; XML <Icon name="arrow-down" size={16} weight="bold" /></a>
-        <a class="pill secondary" href="#operations">Operations <Icon name="code" size={16} weight="bold" /></a>
+        <a class="pill primary" href="#studio">Anypoint Studio <Icon name="arrow-down" size={16} weight="bold" /></a>
+        <a class="pill secondary" href="#quick-setup">Quick start &amp; XML <Icon name="code" size={16} weight="bold" /></a>
         <a class="pill secondary" href={withBase("/benchmarks/")}>Compare benchmarks <Icon name="chart-bar" size={16} weight="bold" /></a>
       </div>
     </header>
@@ -114,6 +114,58 @@ highlighter.dispose();
         <h3>Typed <code>LINA:*</code> error handling</h3>
         <p>Maps Lina caret diagnostics directly into Mule error types: <code>LINA:SYNTAX</code>, <code>LINA:COMPILATION</code>, <code>LINA:TYPE_ERROR</code>, <code>LINA:FORMAT_ERROR</code>, <code>LINA:TIMEOUT</code>, and <code>LINA:LIMIT_EXCEEDED</code>.</p>
       </div>
+    </section>
+
+    <section id="studio" class="gallery">
+      <div class="sec-head">
+        <span class="eyebrow">Anypoint Studio</span>
+        <h2>Native Mule Palette, Flow Canvas &amp; Configuration</h2>
+        <p>Captured directly from Anypoint Studio 7.24 running Mule Runtime 4.11. Built strictly with standard Mule Runtime Java SDK annotations (<code>@Text</code>, <code>@Path</code>, <code>@Placement</code>, and <code>icon/icon.svg</code>).</p>
+      </div>
+
+      <figure class="shot">
+        <img
+          class="shot-light"
+          src={withBase("/images/connector/studio-transform-light.png")}
+          width="2880"
+          height="1800"
+          alt="Anypoint Studio 7.24 (light theme) showing the Lina module in the Mule Palette with Check / Validate, Stream Transform, and Transform operations, a process-orders-flow canvas, and the Transform Order properties panel."
+        />
+        <img
+          class="shot-dark"
+          src={withBase("/images/connector/studio-transform-dark.png")}
+          width="2880"
+          height="1800"
+          alt="Anypoint Studio 7.24 (dark theme) showing the Lina module in the Mule Palette with Check / Validate, Stream Transform, and Transform operations, a process-orders-flow canvas, and the Transform Order properties panel."
+        />
+        <figcaption>
+          <strong>Mule Palette, Message Flow &amp; <code>&lt;lina:transform&gt;</code>.</strong>
+          The connector registers three operations under the Lina icon (<code>Check / Validate</code>, <code>Stream Transform</code>, and <code>Transform</code>). Write scripts inline in the multi-line <code>@Text</code> editor or reference an external <code>.lina</code> file in <code>src/main/resources</code>.
+        </figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img
+          class="shot-light"
+          src={withBase("/images/connector/studio-config-light.png")}
+          width="2880"
+          height="1800"
+          loading="lazy"
+          alt="Global Element Properties dialog for Lina Config in Anypoint Studio 7.24 (light theme) showing General, Language & Security, Limits, and Serve Backend tabs."
+        />
+        <img
+          class="shot-dark"
+          src={withBase("/images/connector/studio-config-dark.png")}
+          width="2880"
+          height="1800"
+          loading="lazy"
+          alt="Global Element Properties dialog for Lina Config in Anypoint Studio 7.24 (dark theme) showing General, Language & Security, Limits, and Serve Backend tabs."
+        />
+        <figcaption>
+          <strong>Global configuration — <code>&lt;lina:config&gt;</code>.</strong>
+          Works out of the box with defaults (<code>WASM</code> backend, Mule property resolution, and <code>src/main/resources</code> module lookup). Additional tabs expose language &amp; security options, safety limits, and optional native <code>lina serve</code> worker pools.
+        </figcaption>
+      </figure>
     </section>
 
     <section class="why-two">
@@ -335,6 +387,15 @@ highlighter.dispose();
     width: 100%;
     height: auto;
     border-bottom: 1px solid var(--line);
+  }
+  .shot img.shot-dark {
+    display: none;
+  }
+  :global(html[data-theme="dark"]) .shot img.shot-light {
+    display: none;
+  }
+  :global(html[data-theme="dark"]) .shot img.shot-dark {
+    display: block;
   }
   .shot figcaption {
     padding: 16px 20px;
