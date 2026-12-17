@@ -61,7 +61,7 @@ const exemptSlugPattern = exemptEmbeddingSlugs.length
   ? exemptEmbeddingSlugs.map((slug) => slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")
   : null;
 const BENCHMARK_EXEMPT = new RegExp(
-  `^(?:website/)?(?:src/(?:pages/benchmarks\\.astro|client/benchmarks\\.ts|generated/benchmarks\\.json|content/docs/embedding/(?:index\\.md${exemptSlugPattern ? `|(?:${exemptSlugPattern})\\.mdx` : ""}))|scripts/run-benchmarks\\.mjs|dist/(?:benchmarks|embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""})/index\\.html|dist/_astro/benchmarks\\.[^/]+\\.(?:js|css)|dist/playground/lina-playground\\.html|dist/llms(?:-full|-small)?\\.txt|dist/embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""}(?:\\.md|/index\\.md))$`,
+  `^(?:website/)?(?:src/(?:pages/(?:benchmarks|index)\\.astro|client/benchmarks\\.ts|generated/benchmarks\\.json|content/docs/embedding/(?:index\\.md${exemptSlugPattern ? `|(?:${exemptSlugPattern})\\.mdx` : ""}))|scripts/run-benchmarks\\.mjs|dist/(?:index\\.html|(?:benchmarks|embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""})/index\\.html)|dist/_astro/benchmarks\\.[^/]+\\.(?:js|css)|dist/playground/lina-playground\\.html|dist/llms(?:-full|-small)?\\.txt|dist/embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""}(?:\\.md|/index\\.md))$`,
 );
 const EXEMPT_NAV_LINK = exemptSlugPattern
   ? new RegExp(

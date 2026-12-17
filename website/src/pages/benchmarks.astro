@@ -328,7 +328,7 @@ const scalingEngines = bench.engines.filter(e => e.id !== "xsltproc");
             <li><strong>Output parity verified:</strong> Every engine's output is parsed and checked for semantic equality against Lina before numbers are recorded.</li>
             <li><strong>Compact JSON everywhere:</strong> All JSON writers emit compact output (<code>indent=false</code>, <code>jq -c</code>, <code>yq -I=0</code>, <code>JSON.stringify</code>) so pretty-printing overhead never skews comparisons.</li>
             <li><strong>Warmup + median:</strong> Each case runs 1 unmeasured warmup followed by {bench.runsPerCase} timed runs (3 for large streaming/slow cases); medians and max peak RSS are reported.</li>
-            <li><strong>Native binaries:</strong> Both Lina and DataWeave CLI run as native ARM64 executables (Rust and GraalVM native image respectively) — no cold JVM startup penalty.</li>
+            <li><strong>Native binaries:</strong> Both Lina and DataWeave CLI run as native ARM64 executables (Rust and GraalVM native image respectively), with no cold JVM startup penalty.</li>
           </ul>
           <div class="repro-cmd">
             <code id="repro-command">node website/scripts/run-benchmarks.mjs</code>

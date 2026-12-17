@@ -33,7 +33,7 @@ Build and install `mule-lina-connector` locally (`mvn clean install`), then add 
 
 ### Global configuration
 
-`<lina:config>` works with defaults — pure-Java WebAssembly (`backend="WASM"`), Mule property bridging, auto-header mode, and `src/main/resources` module resolution are all enabled automatically:
+`<lina:config>` works with defaults: pure-Java WebAssembly (`backend="WASM"`), Mule property bridging, auto-header mode, and `src/main/resources` module resolution are all enabled automatically:
 
 ```xml title="mule-config.xml"
 <configuration-properties file="app.properties"/>
@@ -91,7 +91,7 @@ import * from lina::util::Values
 
 ## Constant-memory streaming
 
-Streaming uses the same `<lina:transform>` operation — just like DataWeave, there is no separate streaming processor. Turn streaming on either in the script header or via the operation's **Advanced → Streaming** flag (WASM backend):
+Streaming uses the same `<lina:transform>` operation. Just like DataWeave, there is no separate streaming processor. Turn streaming on either in the script header or via the operation's **Advanced → Streaming** flag (WASM backend):
 
 - Set `streaming=true` on `input payload` (for example `input payload application/csv streaming=true`),
 - or set `deferred=true` on `output` (for example `output application/json deferred=true`),
@@ -116,7 +116,7 @@ When streaming is active, `<lina:transform>` reads the Mule `InputStream` / `Cur
 ## Setting flow variables (`target`)
 
 :::note[Mule Java SDK single-output constraint]
-MuleSoft's built-in `ee:transform` is an internal core processor that can overwrite `payload` and write multiple arbitrary `vars.*` slots in one step. Third-party Mule Java SDK extensions cannot mutate `vars` directly — every SDK operation returns a single typed `Result`, which Mule assigns to `payload` by default or stores into one variable when `target="..."` is set.
+MuleSoft's built-in `ee:transform` is an internal core processor that can overwrite `payload` and write multiple arbitrary `vars.*` slots in one step. Third-party Mule Java SDK extensions cannot mutate `vars` directly: every SDK operation returns a single typed `Result`, which Mule assigns to `payload` by default or stores into one variable when `target="..."` is set.
 :::
 
 Two clean patterns keep `payload` intact:

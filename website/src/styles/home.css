@@ -115,15 +115,6 @@
 .destinations a svg:last-child { margin-left:auto; transition:transform .18s; }
 .destinations a:hover strong { color:var(--link); }
 .destinations a:hover svg:last-child { transform:translateX(5px); }
-.colophon { border-top:1px solid var(--line); background:var(--surface); }
-.colophon-inner {
-  display:grid; grid-template-columns:auto 1fr; gap:clamp(20px,4vw,56px); align-items:baseline;
-  padding-block:clamp(36px,4.5vw,56px);
-}
-.colophon h2 { font-size:1.05rem; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; }
-.colophon p { max-width:68ch; font-size:.97rem; line-height:1.65; color:var(--body); }
-.colophon a { color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.22em; }
-.colophon a:hover { color:var(--link); text-decoration-color:currentColor; }
 @media(min-width: 110rem) {
   .hero-content { padding-bottom: 140px; }
   .flight { width:60%; right:-6%; }
@@ -152,7 +143,6 @@
   .postcard { grid-template-columns:1fr; }
   .post-code { border:0; border-top:1px solid var(--line); gap:22px; }
   .explore .read-width { grid-template-columns:1fr; gap:32px; }
-  .colophon-inner { grid-template-columns:1fr; gap:10px; }
   .learn-intro p { max-width:48ch; }
 }
 @media(max-width: 47.49rem) {

@@ -29,12 +29,12 @@ highlighter.dispose();
 
 const fnCount = catalogue.filter(item => !item.constant).length;
 const advantages = [
-  ["gauge", "Native Rust speed & streaming", "Sub-10 ms startup, 90+ MiB/s transforms, and constant-memory streaming over 40–100+ MiB files in ~8.5 MiB peak RAM—outperforming peer engines in 1-to-1 benchmarks.", "/benchmarks/", "See 10-engine benchmarks"],
+  ["gauge", "Native Rust speed & streaming", "Sub-10 ms startup, 90+ MiB/s transforms, and constant-memory streaming over 40–100+ MiB files in ~8.5 MiB peak RAM, outperforming peer engines in 1-to-1 benchmarks.", "/benchmarks/", "See 10-engine benchmarks"],
   ["cpu", "100% browser WebAssembly", "The full Rust engine runs locally inside a browser Web Worker with zero server calls. Download a single-file offline copy of the playground to run air-gapped.", "/playground/", "Try or download offline"],
-  ["sparkle", `${fnCount}+ built-in functions`, "Deep object & key reshaping, removeNulls/removeEmpty, ensureArray, set math, case conversions, slugify, business-day dates, PII masking, URL query strings, and Validate—zero utility packs needed.", "/reference/", "Browse all functions"],
-  ["arrows-left-right", `${formats.length} native data formats`, "JSON, XML with attributes and namespaces, CSV, YAML, NDJSON, Excel, Avro, Protobuf, Multipart, and flat files—all under one unified syntax.", "/formats/", "Browse data formats"],
+  ["sparkle", `${fnCount}+ built-in functions`, "Deep object & key reshaping, removeNulls/removeEmpty, ensureArray, set math, case conversions, slugify, business-day dates, PII masking, URL query strings, and Validate. No utility packs needed.", "/reference/", "Browse all functions"],
+  ["arrows-left-right", `${formats.length} native data formats`, "JSON, XML with attributes and namespaces, CSV, YAML, NDJSON, Excel, Avro, Protobuf, Multipart, and flat files, all under one unified syntax.", "/formats/", "Browse data formats"],
   ["shield-check", "Static types & clear errors", "Catch type mismatches, null traps, and broken field paths before runtime with caret-pointed diagnostics, typed inputs, and actionable hints.", "/guide/types-and-schemas/", "Explore the type system"],
-  ["plugs-connected", "Embeddable everywhere", "One Rust core across CLI, WebAssembly, C ABI, Python, Node.js, Rust, Java, Quarkus, Spring Boot, Apache Camel, and integration runtimes with identical results.", "/embedding/", "Embedding guides"],
+  ["plugs-connected", "Embeddable everywhere", "One Rust core across CLI, WebAssembly, C ABI, Python, Node.js, Rust, Java, Quarkus, Spring Boot, Apache Camel, and MuleSoft with identical results.", "/embedding/", "Embedding guides"],
 ] as const;
 
 const cards = [
@@ -45,7 +45,7 @@ const cards = [
   ["terminal-window", "Run it locally", "Install with Homebrew, Scoop, Nix or Cargo, run Docker or download an archive.", "/download/"],
 ];
 ---
-<Site home title="Lina — A language for transforming data"
+<Site home title="Lina: A language for transforming data"
       description="Turn JSON, CSV, XML and more into the data you need. Try Lina in your browser, take the interactive tutorial or download the CLI.">
   <section class="sky" aria-labelledby="headline">
     <div class="landscape" style={`--day:url(${withBase("/film/valley-day.webp")});--night:url(${withBase("/film/valley-night.webp")})`}></div>
@@ -165,17 +165,6 @@ const cards = [
           </a>
         )}
       </div>
-    </div>
-  </section>
-  <section class="colophon" aria-labelledby="colophon-title">
-    <div class="read-width colophon-inner">
-      <h2 id="colophon-title">Built independently</h2>
-      <p>
-        Lina is an independent open-source project designed and built by
-        <a href="https://ralser.me/en/#lina">Maximilian Ralser</a> — from the Rust compiler,
-        type checker, and language server to the WebAssembly playground, JVM/Python/Node bindings,
-        and integration connectors.
-      </p>
     </div>
   </section>
 </Site>
