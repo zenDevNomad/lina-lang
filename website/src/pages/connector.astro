@@ -91,7 +91,7 @@ highlighter.dispose();
         zero native binaries) with an optional pooled <code>lina serve</code> native backend.
       </p>
       <div class="hero-pills">
-        <a class="pill primary" href="#studio">Anypoint Studio <Icon name="arrow-down" size={16} weight="bold" /></a>
+        <a class="pill primary" href="#studio">Studio &amp; Code Builder <Icon name="arrow-down" size={16} weight="bold" /></a>
         <a class="pill secondary" href="#quick-setup">Quick start &amp; XML <Icon name="code" size={16} weight="bold" /></a>
         <a class="pill secondary" href={withBase("/benchmarks/")}>Compare benchmarks <Icon name="chart-bar" size={16} weight="bold" /></a>
       </div>
@@ -118,9 +118,9 @@ highlighter.dispose();
 
     <section id="studio" class="gallery">
       <div class="sec-head">
-        <span class="eyebrow">Anypoint Studio</span>
-        <h2>Native Mule Palette, Flow Canvas &amp; Configuration</h2>
-        <p>Captured directly from Anypoint Studio 7.24 running Mule Runtime 4.11. Built strictly with standard Mule Runtime Java SDK annotations (<code>@Text</code>, <code>@Path</code>, <code>@Placement</code>, and <code>icon/icon.svg</code>).</p>
+        <span class="eyebrow">IDE integration</span>
+        <h2>Anypoint Studio &amp; Anypoint Code Builder</h2>
+        <p>Captured directly from Anypoint Studio 7.24 and Anypoint Code Builder (VS Code) running Mule Runtime 4.11—in both light and dark themes. Built strictly with standard Mule Runtime Java SDK annotations (<code>@Text</code>, <code>@Path</code>, <code>@Placement</code>, and <code>icon/icon.svg</code>).</p>
       </div>
 
       <figure class="shot">
@@ -162,8 +162,31 @@ highlighter.dispose();
           alt="Global Element Properties dialog for Lina Config in Anypoint Studio 7.24 (dark theme) showing General, Language & Security, Limits, and Serve Backend tabs."
         />
         <figcaption>
-          <strong>Global configuration — <code>&lt;lina:config&gt;</code>.</strong>
+          <strong>Anypoint Studio — Global configuration (<code>&lt;lina:config&gt;</code>).</strong>
           Works out of the box with defaults (<code>WASM</code> backend, Mule property resolution, and <code>src/main/resources</code> module lookup). Additional tabs expose language &amp; security options, safety limits, and optional native <code>lina serve</code> worker pools.
+        </figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img
+          class="shot-light"
+          src={withBase("/images/connector/acb-vscode-light.png")}
+          width="2880"
+          height="1800"
+          loading="lazy"
+          alt="Anypoint Code Builder in VS Code (light theme) showing the Mule XML Canvas Viewer for orders-api.xml on the left and lina/orders.lina with Lina LSP syntax highlighting on the right."
+        />
+        <img
+          class="shot-dark"
+          src={withBase("/images/connector/acb-vscode-dark.png")}
+          width="2880"
+          height="1800"
+          loading="lazy"
+          alt="Anypoint Code Builder in VS Code (dark theme) showing the Mule XML Canvas Viewer for orders-api.xml on the left and lina/orders.lina with Lina LSP syntax highlighting on the right."
+        />
+        <figcaption>
+          <strong>Anypoint Code Builder (VS Code) — Flow Canvas alongside <code>.lina</code> with <code>lina-lsp</code>.</strong>
+          Externalizing scripts into <code>src/main/resources/lina/*.lina</code> pairs ACB’s Mule XML Canvas Viewer with Lina’s VS Code language server: live syntax highlighting, autocomplete across 250+ stdlib functions, type hover, and diagnostics.
         </figcaption>
       </figure>
     </section>
