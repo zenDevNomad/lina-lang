@@ -47,9 +47,10 @@ function text(file) {
 // Lock-file integrity hashes are base64 and may spell anything.
 const IGNORED_LINE = /^\s*"integrity": "sha\d+-/;
 
-// The public 1-to-1 benchmarks page and its harness compare Lina directly
-// against peer transformation tools, so those files are exempt from the guard.
-const BENCHMARK_EXEMPT = /^(?:website\/)?(?:src\/(?:pages\/benchmarks\.astro|client\/benchmarks\.ts|generated\/benchmarks\.json)|scripts\/run-benchmarks\.mjs|dist\/benchmarks\/index\.html|dist\/_astro\/benchmarks\.[^/]+\.js|dist\/playground\/lina-playground\.html)$/;
+// The public 1-to-1 benchmarks page, its harness, and the connector showcase
+// page reference peer tools/runtimes by name, so those specific files are
+// exempt from the repository-wide guard.
+const BENCHMARK_EXEMPT = /^(?:website\/)?(?:src\/(?:pages\/(?:benchmarks|connector)\.astro|client\/benchmarks\.ts|generated\/benchmarks\.json|content\/docs\/embedding\/index\.md)|scripts\/run-benchmarks\.mjs|dist\/(?:benchmarks|connector|embedding)\/index\.html|dist\/_astro\/(?:benchmarks|connector)\.[^/]+\.(?:js|css)|dist\/playground\/lina-playground\.html|dist\/llms(?:-full|-small)?\.txt|dist\/embedding(?:\.md|\/index\.md))$/;
 
 // Lezer stores the YAML parser automaton as packed bytes in a JS string.
 // In built bundles, treat only an exact copy of the installed parser's

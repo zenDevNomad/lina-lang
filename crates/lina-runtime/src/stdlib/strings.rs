@@ -283,6 +283,111 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
         wrap_with,
     )
     .example(r#"Strings::wrapWith("A1", "*")"#, r#""*A1*""#);
+    r.func(
+        MODULE,
+        "defaultIfBlank",
+        2,
+        2,
+        "defaultIfBlank(text: String | Null, fallback: String): String",
+        "Returns `fallback` when `text` is `null` or contains only whitespace, else returns `text` unchanged.",
+        default_if_blank,
+    )
+    .nulls(crate::registry::NullPolicy::Accepts)
+    .example(r#"defaultIfBlank("   ", "N/A")"#, r#""N/A""#);
+    r.func(
+        MODULE,
+        "normalizeWhitespace",
+        1,
+        1,
+        "normalizeWhitespace(text: String): String\nnormalizeWhitespace(text: Null): Null",
+        "Trims leading and trailing whitespace and collapses every internal run of whitespace into a single ASCII space.",
+        normalize_whitespace,
+    )
+    .example(
+        r#"normalizeWhitespace("  hello\t\n  world   ")"#,
+        r#""hello world""#,
+    );
+    r.func(
+        MODULE,
+        "slugify",
+        1,
+        1,
+        "slugify(text: String): String\nslugify(text: Null): Null",
+        "Turns `text` into a lowercase URL-safe slug: folds common Latin diacritics, replaces non-alphanumeric runs with `-`, and trims leading or trailing hyphens.",
+        slugify,
+    )
+    .example(r#"slugify("Über Order #42!")"#, r#""uber-order-42""#);
+    r.func(
+        MODULE,
+        "truncate",
+        2,
+        3,
+        "truncate(text: String, maxLength: Number, suffix: String = \"...\"): String\ntruncate(text: Null, maxLength: Number, suffix: String = \"...\"): Null",
+        "Shortens `text` to at most `maxLength` characters, ending with `suffix` (default `\"...\"`) when truncated.",
+        truncate,
+    )
+    .example(
+        r#"truncate("Hello, Lina runtime", 12)"#,
+        r#""Hello, Li...""#,
+    );
+    r.func(
+        MODULE,
+        "equalsIgnoreCase",
+        2,
+        2,
+        "equalsIgnoreCase(left: String | Null, right: String | Null): Boolean",
+        "True when both texts are equal ignoring Unicode case, or when both are `null`.",
+        equals_ignore_case,
+    )
+    .nulls(crate::registry::NullPolicy::Accepts)
+    .example(r#"equalsIgnoreCase("Order", "ORDER")"#, r#"true"#);
+    r.func(
+        MODULE,
+        "containsIgnoreCase",
+        2,
+        2,
+        "containsIgnoreCase(text: String | Null, needle: String): Boolean",
+        "True when `text` contains `needle` ignoring Unicode case; `false` when `text` is `null`.",
+        contains_ignore_case,
+    )
+    .nulls(crate::registry::NullPolicy::Accepts)
+    .example(
+        r#"containsIgnoreCase("Lina Engine", "engine")"#,
+        r#"true"#,
+    );
+    r.func(
+        MODULE,
+        "toPascalCase",
+        1,
+        1,
+        "toPascalCase(text: String): String\ntoPascalCase(text: Null): Null",
+        "Splits `text` into words and joins them in UpperCamelCase (`PascalCase`).",
+        to_pascal_case,
+    )
+    .example(r#"toPascalCase("order_line-id")"#, r#""OrderLineId""#);
+    r.func(
+        MODULE,
+        "toConstantCase",
+        1,
+        1,
+        "toConstantCase(text: String): String\ntoConstantCase(text: Null): Null",
+        "Splits `text` into words and joins them in `UPPER_SNAKE_CASE`.",
+        to_constant_case,
+    )
+    .example(r#"toConstantCase("orderLineId")"#, r#""ORDER_LINE_ID""#);
+    r.func(
+        MODULE,
+        "toTitleCase",
+        1,
+        1,
+        "toTitleCase(text: String): String\ntoTitleCase(text: Null): Null",
+        "Splits `text` into words, capitalizes the first letter of each word, and joins them with spaces.",
+        to_title_case,
+    )
+    .example(
+        r#"toTitleCase("order_line-summary")"#,
+        r#""Order Line Summary""#,
+    );
 }
 
 // ---- argument helpers ----
@@ -1320,6 +1425,198 @@ fn levenshtein_distance(interp: &mut Interp<'_>, args: &[Value], _: Span) -> Res
         std::mem::swap(&mut previous, &mut current);
     }
     Ok(index_value(previous[b.len()]))
+}
+
+fn default_if_blank(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let fallback = text_at(args, 1, "defaultIfBlank")?;
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::string(fallback));
+    }
+    let s = text_at(args, 0, "defaultIfBlank")?;
+    if s.chars().all(char::is_whitespace) {
+        Ok(Value::string(fallback))
+    } else {
+        Ok(Value::string(s))
+    }
+}
+
+fn normalize_whitespace(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).is_null() {
+        return Ok(Value::Null);
+    }
+    let s = text_at(args, 0, "normalizeWhitespace")?;
+    let collapsed: Vec<&str> = s.split_whitespace().collect();
+    Ok(Value::string(collapsed.join(" ")))
+}
+
+fn fold_latin_char(c: char) -> &'static str {
+    match c {
+        'à' | 'á' | 'â' | 'ã' | 'ä' | 'å' | 'ā' | 'ă' | 'ą' => "a",
+        'æ' => "ae",
+        'ç' | 'ć' | 'č' => "c",
+        'ď' | 'đ' => "d",
+        'è' | 'é' | 'ê' | 'ë' | 'ē' | 'ė' | 'ę' | 'ě' => "e",
+        'ğ' => "g",
+        'ì' | 'í' | 'î' | 'ï' | 'ī' | 'į' | 'ı' => "i",
+        'ł' => "l",
+        'ñ' | 'ń' | 'ň' => "n",
+        'ò' | 'ó' | 'ô' | 'õ' | 'ö' | 'ø' | 'ō' | 'ő' => "o",
+        'œ' => "oe",
+        'ŕ' | 'ř' => "r",
+        'ß' => "ss",
+        'ś' | 'š' | 'ş' => "s",
+        'ť' | 'ț' => "t",
+        'ù' | 'ú' | 'û' | 'ü' | 'ū' | 'ů' | 'ű' | 'ų' => "u",
+        'ý' | 'ÿ' => "y",
+        'ź' | 'ż' | 'ž' => "z",
+        _ => "",
+    }
+}
+
+fn slugify(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).is_null() {
+        return Ok(Value::Null);
+    }
+    let s = text_at(args, 0, "slugify")?;
+    let mut out = String::with_capacity(s.len());
+    let mut prev_dash = true;
+    for ch in s.to_lowercase().chars() {
+        if ch.is_ascii_alphanumeric() {
+            out.push(ch);
+            prev_dash = false;
+        } else {
+            let folded = fold_latin_char(ch);
+            if !folded.is_empty() {
+                out.push_str(folded);
+                prev_dash = false;
+            } else if ch.is_alphanumeric() {
+                out.push(ch);
+                prev_dash = false;
+            } else if !prev_dash {
+                out.push('-');
+                prev_dash = true;
+            }
+        }
+    }
+    while out.ends_with('-') {
+        out.pop();
+    }
+    let val = Value::string(out);
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn truncate(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).is_null() {
+        return Ok(Value::Null);
+    }
+    let s = text_at(args, 0, "truncate")?;
+    let max_len = whole(args, 1, "truncate", "maxLength")?;
+    let suffix = match args.get(2) {
+        Some(v) if !v.plain().is_null() => text_at(args, 2, "truncate")?,
+        _ => "...".to_owned(),
+    };
+    if max_len <= 0 {
+        return Ok(Value::string(""));
+    }
+    let limit = max_len as usize;
+    let units = chars(&s);
+    if units.len() <= limit {
+        return Ok(Value::string(s));
+    }
+    let suf_units = chars(&suffix);
+    if suf_units.len() >= limit {
+        let val = Value::string(from_chars(&suf_units[..limit]));
+        interp.check_size(&val)?;
+        return Ok(val);
+    }
+    let keep = limit - suf_units.len();
+    let mut out = from_chars(&units[..keep]);
+    out.push_str(&suffix);
+    let val = Value::string(out);
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn equals_ignore_case(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let a = arg_at(args, 0).plain();
+    let b = arg_at(args, 1).plain();
+    match (a.is_null(), b.is_null()) {
+        (true, true) => Ok(Value::Bool(true)),
+        (true, false) | (false, true) => Ok(Value::Bool(false)),
+        (false, false) => {
+            let sa = text_at(args, 0, "equalsIgnoreCase")?;
+            let sb = text_at(args, 1, "equalsIgnoreCase")?;
+            Ok(Value::Bool(sa.to_lowercase() == sb.to_lowercase()))
+        }
+    }
+}
+
+fn contains_ignore_case(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).is_null() {
+        return Ok(Value::Bool(false));
+    }
+    let s = text_at(args, 0, "containsIgnoreCase")?;
+    let needle = text_at(args, 1, "containsIgnoreCase")?;
+    Ok(Value::Bool(
+        s.to_lowercase().contains(&needle.to_lowercase()),
+    ))
+}
+
+fn split_identifier_words(s: &str) -> Vec<String> {
+    underscore_text(s)
+        .split('_')
+        .filter(|w| !w.is_empty())
+        .map(str::to_owned)
+        .collect()
+}
+
+fn capitalize_word(word: &str) -> String {
+    let mut chars = word.chars();
+    match chars.next() {
+        None => String::new(),
+        Some(first) => {
+            let mut out = String::new();
+            for up in first.to_uppercase() {
+                out.push(up);
+            }
+            out.push_str(&chars.as_str().to_lowercase());
+            out
+        }
+    }
+}
+
+fn to_pascal_case(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).is_null() {
+        return Ok(Value::Null);
+    }
+    let s = text_at(args, 0, "toPascalCase")?;
+    let out: String = split_identifier_words(&s)
+        .into_iter()
+        .map(|w| capitalize_word(&w))
+        .collect();
+    Ok(Value::string(out))
+}
+
+fn to_constant_case(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).is_null() {
+        return Ok(Value::Null);
+    }
+    let s = text_at(args, 0, "toConstantCase")?;
+    Ok(Value::string(underscore_text(&s).to_uppercase()))
+}
+
+fn to_title_case(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).is_null() {
+        return Ok(Value::Null);
+    }
+    let s = text_at(args, 0, "toTitleCase")?;
+    let words: Vec<String> = split_identifier_words(&s)
+        .into_iter()
+        .map(|w| capitalize_word(&w))
+        .collect();
+    Ok(Value::string(words.join(" ")))
 }
 
 #[cfg(test)]

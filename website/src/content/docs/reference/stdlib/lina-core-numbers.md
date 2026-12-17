@@ -1,6 +1,6 @@
 ---
 title: "lina::core::Numbers"
-description: "Reference of the 6 functions of the Lina standard library module lina::core::Numbers."
+description: "Reference of the 10 functions of the Lina standard library module lina::core::Numbers."
 sidebar:
   order: 10
 tableOfContents:
@@ -16,7 +16,28 @@ The module reads and writes integers in binary, hexadecimal and any other
 radix from 2 to 36. The integers can be of any size. The text forms have
 no prefix such as `0x` or `0b`. A leading `-` marks a negative number.
 
-6 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
+10 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
+
+## clamp
+
+```text
+clamp(value: Number, min: Number, max: Number): Number
+clamp(value: Null, min: Number, max: Number): Null
+```
+
+Constrains `value` to the inclusive range `[min, max]`. Fails if `min > max`.
+
+Example:
+
+```lina test="clamp"
+clamp(150, 0, 100)
+```
+
+```json test="clamp" title="Output" output
+100
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
 
 ## fromBinary
 
@@ -167,6 +188,69 @@ fromRadixNumber("755", 8)
 ```
 
 **Null first argument:** fails · **Effects:** none · **Streams:** no
+
+## median
+
+```text
+median(items: Array<Number>): Number | Null
+median(items: Null): Null
+```
+
+The median of a numeric array, or `null` when empty or `null`.
+
+Example:
+
+```lina test="median"
+median([10, 2, 8, 4])
+```
+
+```json test="median" title="Output" output
+6
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## roundTo
+
+```text
+roundTo(value: Number, decimals: Number): Number
+roundTo(value: Null, decimals: Number): Null
+```
+
+Rounds `value` half-up to `decimals` decimal places (non-negative whole number).
+
+Example:
+
+```lina test="roundTo"
+roundTo(3.14159, 2)
+```
+
+```json test="roundTo" title="Output" output
+3.14
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## safeDivide
+
+```text
+safeDivide(numerator: Number, denominator: Number, fallback: Number = 0): Number
+safeDivide(numerator: Null, denominator: Number, fallback: Number = 0): Null
+```
+
+Divides `numerator` by `denominator`, returning `fallback` (default `0`) instead of failing when `denominator` is zero.
+
+Example:
+
+```lina test="safeDivide"
+safeDivide(100, 0, -1)
+```
+
+```json test="safeDivide" title="Output" output
+-1
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
 
 ## toBinary
 

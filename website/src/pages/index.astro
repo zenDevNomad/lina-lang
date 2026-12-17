@@ -27,13 +27,14 @@ const samples = featured.slice(1,4).map(({id, project, expected, why, title}) =>
 });
 highlighter.dispose();
 
+const fnCount = catalogue.filter(item => !item.constant).length;
 const advantages = [
-  ["gauge", "Native Rust speed", "Sub-10 ms CLI startup and 90+ MiB/s JSON/XML/CSV transforms—outperforming peer C, Go, JS, and native engines in 1-to-1 benchmarks.", "/benchmarks/", "See 10-engine benchmarks"],
-  ["cpu", "100% browser WebAssembly", "The full Rust engine runs locally inside a browser Web Worker with zero server calls. Download an offline copy of the playground to run air-gapped.", "/playground/", "Try or download offline"],
+  ["gauge", "Native Rust speed & streaming", "Sub-10 ms startup, 90+ MiB/s transforms, and constant-memory streaming over 40–100+ MiB files in ~8.5 MiB peak RAM—outperforming peer engines in 1-to-1 benchmarks.", "/benchmarks/", "See 10-engine benchmarks"],
+  ["cpu", "100% browser WebAssembly", "The full Rust engine runs locally inside a browser Web Worker with zero server calls. Download a single-file offline copy of the playground to run air-gapped.", "/playground/", "Try or download offline"],
+  ["sparkle", `${fnCount}+ built-in functions`, "Deep object & key reshaping, removeNulls/removeEmpty, ensureArray, set math, case conversions, slugify, business-day dates, PII masking, URL query strings, and Validate—zero utility packs needed.", "/reference/", "Browse all functions"],
   ["arrows-left-right", `${formats.length} native data formats`, "JSON, XML with attributes and namespaces, CSV, YAML, NDJSON, Excel, Avro, Protobuf, Multipart, and flat files—all under one unified syntax.", "/formats/", "Browse data formats"],
-  ["waves", "Constant-memory streaming", "Stream 40–100+ MiB files record-by-record in ~8.5 MiB peak RAM with linear scaling and no quadratic accumulation cliffs.", "/guide/streaming/", "How streaming works"],
-  ["shield-check", "Static types & clear errors", "Catch type mismatches, null traps, and broken field paths before runtime with caret-pointed diagnostics and actionable hints.", "/guide/types-and-schemas/", "Explore the type system"],
-  ["plugs-connected", "Embeddable everywhere", "One Rust core across CLI, WebAssembly, C ABI, Python, Node.js, Rust, Java, Quarkus, Spring Boot, and Apache Camel with identical results.", "/embedding/", "Embedding guides"],
+  ["shield-check", "Static types & clear errors", "Catch type mismatches, null traps, and broken field paths before runtime with caret-pointed diagnostics, typed inputs, and actionable hints.", "/guide/types-and-schemas/", "Explore the type system"],
+  ["plugs-connected", "Embeddable everywhere", "One Rust core across CLI, WebAssembly, C ABI, Python, Node.js, Rust, Java, Quarkus, Spring Boot, Apache Camel, and integration runtimes with identical results.", "/embedding/", "Embedding guides"],
 ] as const;
 
 const cards = [

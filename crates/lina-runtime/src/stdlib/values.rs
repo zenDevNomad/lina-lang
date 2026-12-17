@@ -70,6 +70,55 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
         "A path element selecting an attribute.",
         attr,
     ).example(r#"Values::attr("currency")"#, r#"{kind: "Attribute", namespace: null, selector: "currency"}"#).nulls(NullPolicy::Fails);
+    r.func(
+        MODULE,
+        "maskFirst",
+        2,
+        3,
+        "maskFirst(text: String, keep: Number, maskChar: String = \"*\"): String\nmaskFirst(text: Null, keep: Number, maskChar: String = \"*\"): Null",
+        "Keeps the first `keep` characters of `text` and masks every remaining character with `maskChar`.",
+        mask_first,
+    )
+    .example(r#"Values::maskFirst("secret123", 2)"#, r#""se*******""#);
+    r.func(
+        MODULE,
+        "maskLast",
+        2,
+        3,
+        "maskLast(text: String, keep: Number, maskChar: String = \"*\"): String\nmaskLast(text: Null, keep: Number, maskChar: String = \"*\"): Null",
+        "Keeps the last `keep` characters of `text` and masks every preceding character with `maskChar`.",
+        mask_last,
+    )
+    .example(
+        r#"Values::maskLast("4111111111114242", 4)"#,
+        r#""************4242""#,
+    );
+    r.func(
+        MODULE,
+        "maskMiddle",
+        3,
+        4,
+        "maskMiddle(text: String, keepStart: Number, keepEnd: Number, maskChar: String = \"*\"): String\nmaskMiddle(text: Null, keepStart: Number, keepEnd: Number, maskChar: String = \"*\"): Null",
+        "Keeps `keepStart` leading and `keepEnd` trailing characters of `text` and masks everything between them with `maskChar`.",
+        mask_middle,
+    )
+    .example(
+        r#"Values::maskMiddle("ada@example.com", 2, 4)"#,
+        r#""ad*********.com""#,
+    );
+    r.func(
+        MODULE,
+        "maskFields",
+        2,
+        3,
+        "maskFields(value: Any, fields: Array<String>, replacement: Any = \"***\"): Any",
+        "Recursively masks every object entry at any depth whose key name is listed in `fields`. `replacement` may be a literal value (default `\"***\"`) or a function `(oldValue) -> newValue`.",
+        mask_fields,
+    )
+    .example(
+        r#"Values::maskFields({user: "Ada", auth: {password: "s3cr3t", token: "abc"}}, ["password", "token"])"#,
+        r#"{user: "Ada", auth: {password: "***", token: "***"}}"#,
+    );
 }
 
 // ---- path element constructors ----
@@ -529,6 +578,170 @@ fn mask_leaves(
             Ok(rebuild(value, Value::array(masked)))
         }
         _ if selects(step, path) => provide(interp, provider, value, path.value(), span),
+        _ => Ok(value.clone()),
+    }
+}
+
+fn strict_text(value: &Value) -> Result<&str> {
+    match value.plain() {
+        Value::String(s) => Ok(s),
+        Value::Key(k) => Ok(&k.name),
+        other => Err(crate::stdlib::util::expecting("String", other)),
+    }
+}
+
+fn mask_char_arg(args: &[Value], index: usize) -> Result<String> {
+    if let Some(v) = args.get(index) {
+        let plain = v.plain();
+        if !plain.is_null() {
+            return Ok(strict_text(plain)?.to_owned());
+        }
+    }
+    Ok("*".to_owned())
+}
+
+fn non_neg_count(value: &Value, name: &str) -> Result<usize> {
+    let Some(n) = value.plain().as_number() else {
+        return Err(crate::stdlib::util::expecting("Number", value.plain()));
+    };
+    let Some(i) = n.to_i64() else {
+        return Err(RuntimeError::arithmetic(format!(
+            "`{name}` expects a whole number, got {}",
+            n.to_canonical_string()
+        )));
+    };
+    Ok(if i <= 0 { 0 } else { i as usize })
+}
+
+fn mask_first(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let s = strict_text(first)?;
+    let keep = non_neg_count(arg_at(args, 1), "maskFirst")?;
+    let ch = mask_char_arg(args, 2)?;
+    let chars: Vec<char> = s.chars().collect();
+    let kept = keep.min(chars.len());
+    let masked_count = chars.len() - kept;
+    let mut out = String::new();
+    for c in &chars[..kept] {
+        out.push(*c);
+    }
+    for _ in 0..masked_count {
+        out.push_str(&ch);
+    }
+    let val = Value::string(out);
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn mask_last(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let s = strict_text(first)?;
+    let keep = non_neg_count(arg_at(args, 1), "maskLast")?;
+    let ch = mask_char_arg(args, 2)?;
+    let chars: Vec<char> = s.chars().collect();
+    let kept = keep.min(chars.len());
+    let masked_count = chars.len() - kept;
+    let mut out = String::new();
+    for _ in 0..masked_count {
+        out.push_str(&ch);
+    }
+    for c in &chars[masked_count..] {
+        out.push(*c);
+    }
+    let val = Value::string(out);
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn mask_middle(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let s = strict_text(first)?;
+    let keep_start = non_neg_count(arg_at(args, 1), "maskMiddle")?;
+    let keep_end = non_neg_count(arg_at(args, 2), "maskMiddle")?;
+    let ch = mask_char_arg(args, 3)?;
+    let chars: Vec<char> = s.chars().collect();
+    if keep_start.saturating_add(keep_end) >= chars.len() {
+        return Ok(Value::string(s.to_owned()));
+    }
+    let tail_start = chars.len() - keep_end;
+    let masked_count = tail_start - keep_start;
+    let mut out = String::new();
+    for c in &chars[..keep_start] {
+        out.push(*c);
+    }
+    for _ in 0..masked_count {
+        out.push_str(&ch);
+    }
+    for c in &chars[tail_start..] {
+        out.push(*c);
+    }
+    let val = Value::string(out);
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn mask_fields(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
+    let fields_val = arg_at(args, 1).plain();
+    let Some(field_arr) = fields_val.as_array() else {
+        return Err(crate::stdlib::util::expecting("Array", fields_val));
+    };
+    let mut targets = std::collections::HashSet::with_capacity(field_arr.len());
+    for item in field_arr {
+        targets.insert(strict_text(item)?.to_owned());
+    }
+    let replacement = args
+        .get(2)
+        .cloned()
+        .unwrap_or_else(|| Value::string("***"));
+    mask_fields_rec(interp, arg_at(args, 0), &targets, &replacement, span, 0)
+}
+
+fn mask_fields_rec(
+    interp: &mut Interp<'_>,
+    value: &Value,
+    targets: &std::collections::HashSet<String>,
+    replacement: &Value,
+    span: Span,
+    depth: usize,
+) -> Result<Value> {
+    enter(interp, depth)?;
+    match value.plain() {
+        Value::Object(obj) => {
+            let mut entries = Vec::with_capacity(obj.len());
+            for (k, v) in obj.entries() {
+                let next = if targets.contains(&*k.name) {
+                    if let Value::Function(func) = replacement.plain() {
+                        interp.call_function(func, std::slice::from_ref(v), true, span)?
+                    } else {
+                        replacement.clone()
+                    }
+                } else {
+                    with_stack(|| {
+                        mask_fields_rec(interp, v, targets, replacement, span, depth.saturating_add(1))
+                    })?
+                };
+                entries.push((k.clone(), next));
+            }
+            Ok(rebuild(value, Value::Object(Object::from_entries(entries))))
+        }
+        Value::Array(items) => {
+            let mut out = Vec::with_capacity(items.len());
+            for item in items.iter() {
+                out.push(with_stack(|| {
+                    mask_fields_rec(interp, item, targets, replacement, span, depth.saturating_add(1))
+                })?);
+            }
+            Ok(rebuild(value, Value::array(out)))
+        }
         _ => Ok(value.clone()),
     }
 }

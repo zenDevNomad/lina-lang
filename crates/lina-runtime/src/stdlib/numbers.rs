@@ -72,6 +72,46 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
         to_radix_number,
     )
     .example(r#"Numbers::toRadixNumber(255, 8)"#, r#""377""#);
+    r.func(
+        MODULE,
+        "clamp",
+        3,
+        3,
+        "clamp(value: Number, min: Number, max: Number): Number\nclamp(value: Null, min: Number, max: Number): Null",
+        "Constrains `value` to the inclusive range `[min, max]`. Fails if `min > max`.",
+        clamp,
+    )
+    .example(r#"clamp(150, 0, 100)"#, r#"100"#);
+    r.func(
+        MODULE,
+        "roundTo",
+        2,
+        2,
+        "roundTo(value: Number, decimals: Number): Number\nroundTo(value: Null, decimals: Number): Null",
+        "Rounds `value` half-up to `decimals` decimal places (non-negative whole number).",
+        round_to,
+    )
+    .example(r#"roundTo(3.14159, 2)"#, r#"3.14"#);
+    r.func(
+        MODULE,
+        "safeDivide",
+        2,
+        3,
+        "safeDivide(numerator: Number, denominator: Number, fallback: Number = 0): Number\nsafeDivide(numerator: Null, denominator: Number, fallback: Number = 0): Null",
+        "Divides `numerator` by `denominator`, returning `fallback` (default `0`) instead of failing when `denominator` is zero.",
+        safe_divide,
+    )
+    .example(r#"safeDivide(100, 0, -1)"#, r#"-1"#);
+    r.func(
+        MODULE,
+        "median",
+        1,
+        1,
+        "median(items: Array<Number>): Number | Null\nmedian(items: Null): Null",
+        "The median of a numeric array, or `null` when empty or `null`.",
+        median,
+    )
+    .example(r#"median([10, 2, 8, 4])"#, r#"6"#);
 }
 
 /// The message for a value that is not of the expected type.
@@ -208,6 +248,118 @@ fn to_radix_number(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Res
     // A radix out of range is an error, as for `fromRadixNumber`.
     let radix = radix_arg(arg_at(args, 1))?;
     to_radix(arg_at(args, 0), radix)
+}
+
+fn clamp(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(v) = first.as_number() else {
+        return Err(expecting("Number", first));
+    };
+    let Some(lo) = arg_at(args, 1).plain().as_number() else {
+        return Err(expecting("Number", arg_at(args, 1).plain()));
+    };
+    let Some(hi) = arg_at(args, 2).plain().as_number() else {
+        return Err(expecting("Number", arg_at(args, 2).plain()));
+    };
+    if lo > hi {
+        return Err(RuntimeError::arithmetic(format!(
+            "`clamp` minimum {} exceeds maximum {}",
+            lo.to_canonical_string(),
+            hi.to_canonical_string()
+        )));
+    }
+    if v < lo {
+        Ok(Value::Number(lo.clone()))
+    } else if v > hi {
+        Ok(Value::Number(hi.clone()))
+    } else {
+        Ok(Value::Number(v.clone()))
+    }
+}
+
+fn round_to(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(v) = first.as_number() else {
+        return Err(expecting("Number", first));
+    };
+    let Some(d) = arg_at(args, 1).plain().as_number() else {
+        return Err(expecting("Number", arg_at(args, 1).plain()));
+    };
+    let Some(scale) = d.to_i64().filter(|&n| (0..=100).contains(&n)) else {
+        return Err(RuntimeError::arithmetic(format!(
+            "`roundTo` decimals must be a whole number from 0 to 100, got {}",
+            d.to_canonical_string()
+        )));
+    };
+    Ok(Value::Number(
+        v.round_to_scale(scale, lina_value::RoundingMode::HalfUp),
+    ))
+}
+
+fn safe_divide(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(num) = first.as_number() else {
+        return Err(expecting("Number", first));
+    };
+    let Some(den) = arg_at(args, 1).plain().as_number() else {
+        return Err(expecting("Number", arg_at(args, 1).plain()));
+    };
+    let fallback = match args.get(2) {
+        Some(v) if !v.plain().is_null() => v
+            .plain()
+            .as_number()
+            .cloned()
+            .ok_or_else(|| expecting("Number", v.plain()))?,
+        _ => Number::from(0i64),
+    };
+    if den.is_zero() {
+        return Ok(Value::Number(fallback));
+    }
+    num.div(den)
+        .map(Value::Number)
+        .map_err(|_| RuntimeError::arithmetic("division overflow"))
+}
+
+fn median(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(items) = first.as_array() else {
+        return Err(expecting("Array", first));
+    };
+    if items.is_empty() {
+        return Ok(Value::Null);
+    }
+    let mut nums = Vec::with_capacity(items.len());
+    for item in items {
+        let Some(n) = item.plain().as_number() else {
+            return Err(expecting("Number", item.plain()));
+        };
+        nums.push(n.clone());
+    }
+    nums.sort();
+    let mid = nums.len() / 2;
+    if nums.len() % 2 == 1 {
+        Ok(Value::Number(nums[mid].clone()))
+    } else {
+        let sum = nums[mid - 1]
+            .add(&nums[mid])
+            .map_err(|_| RuntimeError::arithmetic("numeric overflow"))?;
+        let avg = sum
+            .div(&Number::from(2i64))
+            .map_err(|_| RuntimeError::arithmetic("numeric overflow"))?;
+        Ok(Value::Number(avg))
+    }
 }
 
 #[cfg(test)]

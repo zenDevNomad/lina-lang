@@ -1,0 +1,457 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+import { withBase } from "../site.mjs";
+import { createHighlighter, type LanguageRegistration } from "shiki";
+import grammar from "../../../editors/vscode/syntaxes/lina.tmLanguage.json";
+
+const highlighter = await createHighlighter({
+  themes: ["github-light", "github-dark-dimmed"],
+  langs: [{ ...grammar, name: "lina" } as LanguageRegistration, "xml"],
+});
+const code = (text: string, lang: string) =>
+  highlighter.codeToHtml(text.trim(), {
+    lang,
+    themes: { light: "github-light", dark: "github-dark-dimmed" },
+    defaultColor: false,
+  });
+
+const pomSnippet = code(
+  `<dependency>
+  <groupId>de.ralsr.lina</groupId>
+  <artifactId>mule-lina-connector</artifactId>
+  <version>0.1.0</version>
+  <classifier>mule-plugin</classifier>
+</dependency>`,
+  "xml",
+);
+
+const configSnippet = code(
+  `<configuration-properties file="app.properties"/>
+
+<lina:config name="Lina_Config"
+             backend="WASM"
+             resolveMuleProperties="true"
+             autoHeader="true"
+             defaultOutputMediaType="application/json"
+             timeoutMs="30000"
+             maxMemoryBytes="67108864"
+             scriptCacheSize="256">
+  <lina:module-paths>
+    <lina:module-path value="lina"/>
+  </lina:module-paths>
+</lina:config>`,
+  "xml",
+);
+
+const transformSnippet = code(
+  `<!-- 1. Primary transform: emits exact MIME type & stream (like ee:set-payload) -->
+<lina:transform config-ref="Lina_Config"
+                scriptResource="lina/orders.lina"
+                attributes="#[attributes]"
+                vars="#[vars]">
+  <lina:extra-inputs>
+    <lina:extra-input key="customers" value="#[vars.directory]"/>
+  </lina:extra-inputs>
+</lina:transform>
+
+<!-- 2. Multi-target variables: computes named Java values in one step -->
+<lina:transform-variables config-ref="Lina_Config" target="computed">
+  <lina:targets>
+    <lina:target key="greeting" value='"Hello, " ++ payload.name'/>
+    <lina:target key="total" value="sum(payload.items map $.price)"/>
+    <lina:target key="isVip" value="payload.tier == 'GOLD'"/>
+  </lina:targets>
+</lina:transform-variables>`,
+  "xml",
+);
+
+const linaScriptSnippet = code(
+  `%lina 0.1
+output application/json
+import applyTax from lib::pricing
+import prop from lina::Runtime
+import * from lina::util::Values
+---
+{
+  orderId: payload.orderId,
+  customer: mapKeysDeep(removeNulls(payload.customer, true), (k) -> camelize(k)),
+  card: maskLast(payload.cardNumber, 4),
+  shipBy: addBusinessDays(today(), 3),
+  totalWithTax: applyTax(payload.subtotal, (prop("app.taxRate") default "0.20") as Number)
+}`,
+  "lina",
+);
+
+highlighter.dispose();
+---
+
+<Site
+  title="Mule 4 Connector"
+  description="Run Lina transformations inside Mule 4, Anypoint Studio, and Anypoint Code Builder with pure-Java WebAssembly (zero native binaries) or a pooled lina serve backend."
+  current="Docs"
+>
+  <article class="mule-page read-width">
+    <header class="hero">
+      <span class="eyebrow"><Icon name="plugs-connected" size={18} weight="bold" /> Mule 4 Extension · Java 17+</span>
+      <h1>Lina Connector for <em>Mule 4.</em></h1>
+      <p class="lead">
+        Drop Lina straight into <strong>Anypoint Studio</strong>, <strong>Anypoint Code Builder (ACB)</strong>,
+        CloudHub 2.0, and Runtime Fabric. Ships as a single 3.9&nbsp;MB pure-Java WebAssembly plugin (Chicory AOT bytecode,
+        zero native binaries) with an optional pooled <code>lina serve</code> native backend.
+      </p>
+      <div class="hero-pills">
+        <a class="pill primary" href="#studio-views">See Studio &amp; ACB views <Icon name="arrow-down" size={16} weight="bold" /></a>
+        <a class="pill secondary" href="#quick-setup">XML setup &amp; Maven <Icon name="code" size={16} weight="bold" /></a>
+        <a class="pill secondary" href={withBase("/benchmarks/")}>Compare benchmarks <Icon name="chart-bar" size={16} weight="bold" /></a>
+      </div>
+    </header>
+
+    <section class="highlights" aria-label="Connector highlights">
+      <div class="hl-card">
+        <h3>Zero native binaries (WASM AOT)</h3>
+        <p><code>lina_capi.wasm</code> is ahead-of-time compiled to Java 17 JVM bytecode with Chicory. No <code>.so</code>/<code>.dylib</code> files, no <code>--enable-native-access</code>, works on CloudHub 2.0 out of the box.</p>
+      </div>
+      <div class="hl-card">
+        <h3>Optional <code>lina serve</code> pool</h3>
+        <p>Flip <code>backend="SERVE"</code> on <code>&lt;lina:config&gt;</code> in Docker, Kubernetes, or on-prem runtimes to dispatch to pooled native Rust worker processes with automatic crash recovery.</p>
+      </div>
+      <div class="hl-card">
+        <h3>Native Mule 4 integration</h3>
+        <p>Preserves Mule MIME types, unwraps <code>CursorStreamProvider</code> streams for chaining, bridges <code>&lt;configuration-properties&gt;</code> into <code>prop()</code>, and routes <code>log()</code> to SLF4J.</p>
+      </div>
+      <div class="hl-card">
+        <h3>Typed <code>LINA:*</code> error handling</h3>
+        <p>Maps Lina caret diagnostics directly into Mule error types: <code>LINA:SYNTAX</code>, <code>LINA:COMPILATION</code>, <code>LINA:TYPE_ERROR</code>, <code>LINA:FORMAT_ERROR</code>, <code>LINA:TIMEOUT</code>, and <code>LINA:LIMIT_EXCEEDED</code>.</p>
+      </div>
+    </section>
+
+    <section id="studio-views" class="gallery">
+      <div class="sec-head">
+        <span class="eyebrow">Visual walkthrough</span>
+        <h2>How it looks in Anypoint Studio &amp; Code Builder</h2>
+        <p>Built strictly with standard Mule 4 Java SDK annotations (<code>@Text</code>, <code>@Path</code>, <code>@Placement</code>, <code>@OutputResolver</code>, and <code>icon/icon.svg</code>) so every panel renders cleanly in both IDEs.</p>
+      </div>
+
+      <figure class="shot">
+        <img
+          src={withBase("/images/connector/studio-transform.png")}
+          width="2560"
+          height="1560"
+          alt="Anypoint Studio showing the Lina module in the Mule Palette with 4 operations, a flow canvas with Check and Transform nodes, and the Transform properties panel with an inline script editor and .lina file picker."
+        />
+        <figcaption>
+          <strong>Anypoint Studio — Mule Palette, Flow Canvas &amp; <code>&lt;lina:transform&gt;</code>.</strong>
+          The connector registers four palette operations under the Lina icon. Inline scripts render in a multi-line <code>@Text</code> box with optional auto-header prepending, or you can pick an external <code>.lina</code> file from <code>src/main/resources</code>.
+        </figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img
+          src={withBase("/images/connector/studio-config.png")}
+          width="2560"
+          height="1480"
+          alt="Global Element Properties dialog for lina:config showing four organized tabs: General, Language and Security, Limits, and Serve Backend."
+        />
+        <figcaption>
+          <strong>Global configuration — <code>&lt;lina:config&gt;</code> organized into four tabs.</strong>
+          Configure execution backend (<code>WASM</code> vs <code>SERVE</code>), language defaults (auto-header, time zone, fixed clock, deterministic random seed, sandbox mode), safety limits (timeout, 64&nbsp;MiB heap cap, call depth, LRU compile cache), and native worker pooling.
+        </figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img
+          src={withBase("/images/connector/acb-vscode.png")}
+          width="2560"
+          height="1520"
+          alt="Anypoint Code Builder in VS Code with orders-api.xml on the left and lina/orders.lina on the right showing lina-lsp syntax highlighting, autocomplete suggestions, and type hover documentation."
+        />
+        <figcaption>
+          <strong>Anypoint Code Builder (VS Code) — side-by-side XML + <code>.lina</code> with <code>lina-lsp</code>.</strong>
+          Externalizing scripts into <code>src/main/resources/lina/*.lina</code> unlocks Lina’s VS Code language server directly inside ACB: live autocomplete across all 250+ stdlib functions, type hover, diagnostics, and formatting.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="why-two">
+      <div class="sec-head">
+        <span class="eyebrow">Design note</span>
+        <h2>Why <code>Transform</code> and <code>Transform Multiple Targets</code> are separate</h2>
+      </div>
+      <div class="two-col">
+        <div class="explain-box">
+          <h3>Mule 4 SDK constraint</h3>
+          <p>
+            MuleSoft’s built-in <code>ee:transform</code> uses an internal core XML processor that mutates <code>payload</code> and multiple arbitrary <code>vars.*</code> slots at once. Third-party Mule 4 Java SDK extensions cannot mutate arbitrary <code>vars</code> from Java—every SDK operation returns exactly one typed <code>Result&lt;T, Attributes&gt;</code>, which Mule either assigns to <code>payload</code> or stores into one <code>target</code> variable.
+          </p>
+        </div>
+        <div class="explain-box">
+          <h3>Clean split, zero compromises</h3>
+          <ul>
+            <li><strong><code>&lt;lina:transform&gt;</code></strong> returns <code>Result&lt;InputStream, LinaMetadata&gt;</code> so Mule preserves exact MIME types (<code>application/json</code>, <code>application/xml</code>, <code>application/csv</code>) and repeatable streaming without JSON re-serialization overhead.</li>
+            <li><strong><code>&lt;lina:transform-variables&gt;</code></strong> evaluates multiple named scripts against the same parsed inputs in one step and returns a native <code>application/java</code> <code>Map&lt;String, Object&gt;</code>—store it in <code>target="computed"</code> and reference <code>#[vars.computed.total]</code> directly in downstream routers and connectors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ops-table">
+      <div class="sec-head">
+        <span class="eyebrow">Operations</span>
+        <h2>All four connector operations</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operation</th>
+              <th>XML Element</th>
+              <th>Output Type</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Transform</strong></td>
+              <td><code>&lt;lina:transform&gt;</code></td>
+              <td><code>InputStream</code> + MIME type + <code>LinaMetadata</code></td>
+              <td>Primary payload transforms (inline or <code>.lina</code> file) with per-call format overrides.</td>
+            </tr>
+            <tr>
+              <td><strong>Transform Multiple Targets</strong></td>
+              <td><code>&lt;lina:transform-variables&gt;</code></td>
+              <td><code>Map&lt;String, Object&gt;</code> (<code>application/java</code>)</td>
+              <td>Computing several derived variables (routing flags, totals, audit summaries) in one step.</td>
+            </tr>
+            <tr>
+              <td><strong>Stream Transform</strong></td>
+              <td><code>&lt;lina:stream-transform&gt;</code></td>
+              <td>Streaming <code>InputStream</code> + <code>streamed=true</code></td>
+              <td>Constant-memory pipelines over large JSON arrays, NDJSON, CSV, or XML payloads.</td>
+            </tr>
+            <tr>
+              <td><strong>Check / Validate</strong></td>
+              <td><code>&lt;lina:check&gt;</code></td>
+              <td><code>LinaValidationResult</code> or <code>LINA:TYPE_ERROR</code></td>
+              <td>Enforcing typed payload contracts (<code>input payload: Order</code>) or compile-only checks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quick-setup" class="setup">
+      <div class="sec-head">
+        <span class="eyebrow">Quick start</span>
+        <h2>Add to a Mule 4 project</h2>
+      </div>
+
+      <h3>1. Dependency in <code>pom.xml</code></h3>
+      <div class="code-card" set:html={pomSnippet} />
+
+      <h3>2. Global configuration (<code>&lt;lina:config&gt;</code>)</h3>
+      <div class="code-card" set:html={configSnippet} />
+
+      <h3>3. Flow usage</h3>
+      <div class="code-card" set:html={transformSnippet} />
+
+      <h3>4. External script (<code>src/main/resources/lina/orders.lina</code>)</h3>
+      <div class="code-card" set:html={linaScriptSnippet} />
+    </section>
+  </article>
+</Site>
+
+<style>
+  .mule-page {
+    padding-block: clamp(36px, 5vw, 68px) clamp(56px, 7vw, 96px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(44px, 6vw, 76px);
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 780px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 650 0.85rem/1.2 var(--sans);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--coral);
+  }
+  h1 {
+    font: 700 clamp(2.1rem, 4.4vw, 3.25rem)/1.08 var(--sans);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  h1 em {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--coral);
+  }
+  .lead {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: var(--body);
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 99px;
+    font: 600 0.94rem/1 var(--sans);
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .pill.primary {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .pill.secondary {
+    background: var(--soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .hl-card,
+  .explain-box {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hl-card h3,
+  .explain-box h3 {
+    font: 650 1.02rem/1.3 var(--sans);
+    color: var(--ink);
+  }
+  .hl-card p,
+  .explain-box p,
+  .explain-box li {
+    font-size: 0.93rem;
+    line-height: 1.58;
+    color: var(--body);
+  }
+  .explain-box ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .sec-head h2 {
+    font: 700 clamp(1.5rem, 2.8vw, 2.05rem)/1.18 var(--sans);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .sec-head p {
+    color: var(--dim);
+    max-width: 720px;
+    line-height: 1.6;
+  }
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .shot {
+    margin: 0;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .shot figcaption {
+    padding: 16px 20px;
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: var(--body);
+  }
+  .shot figcaption strong {
+    color: var(--ink);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    background: var(--soft);
+    color: var(--ink);
+    font-weight: 650;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  .setup h3 {
+    font: 650 1rem/1.3 var(--sans);
+    color: var(--ink);
+    margin: 22px 0 10px;
+  }
+  .code-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow-x: auto;
+    background: var(--soft);
+    padding: 16px 18px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .code-card :global(pre) {
+    margin: 0;
+    background: transparent !important;
+  }
+</style>

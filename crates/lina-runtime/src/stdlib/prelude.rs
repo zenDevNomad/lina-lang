@@ -468,6 +468,311 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
         let (signature, doc) = text.split_once("\n\n").unwrap_or((text, ""));
         r.func(MODULE, name, 1, 1, signature, doc, imp);
     }
+
+    // ---- object utilities ----
+    r.func(
+        MODULE,
+        "renameKeys",
+        2,
+        2,
+        "renameKeys(object: Object, mapping: Object): Object\nrenameKeys(object: Null, mapping: Object): Null",
+        "Renames entries of `object` whose key name appears in `mapping`, keeping entry order and untouched entries.",
+        rename_keys,
+    )
+    .example(
+        r#"renameKeys({first_name: "Ada", age: 36}, {first_name: "firstName"})"#,
+        r#"{firstName: "Ada", age: 36}"#,
+    );
+    r.func(
+        MODULE,
+        "mapKeysDeep",
+        2,
+        2,
+        "mapKeysDeep(value: Any, mapper: (key: Key) -> String | Key): Any",
+        "Recursively transforms every object key at any depth (entering objects and arrays) with `mapper(key)`.",
+        map_keys_deep,
+    )
+    .example(
+        r#"mapKeysDeep({user_id: 1, ship_to: {zip_code: "1010"}}, (k) -> camelize(k))"#,
+        r#"{userId: 1, shipTo: {zipCode: "1010"}}"#,
+    );
+    r.func(
+        MODULE,
+        "removeNulls",
+        1,
+        2,
+        "removeNulls(value: Any, deep: Boolean = false): Any",
+        "Removes `null` entries from an object and `null` items from an array. When `deep` is `true`, recurses into nested objects and arrays.",
+        remove_nulls,
+    )
+    .example(
+        r#"removeNulls({id: 1, note: null, meta: {tag: null, ok: true}}, true)"#,
+        r#"{id: 1, meta: {ok: true}}"#,
+    );
+    r.func(
+        MODULE,
+        "removeEmpty",
+        1,
+        2,
+        "removeEmpty(value: Any, deep: Boolean = false): Any",
+        "Removes entries or items that are `null`, blank strings, empty arrays, or empty objects. When `deep` is `true`, prunes recursively from the leaves up.",
+        remove_empty,
+    )
+    .example(
+        r#"removeEmpty({id: 1, name: "  ", tags: [], nested: {x: ""}}, true)"#,
+        r#"{id: 1}"#,
+    );
+    r.func(
+        MODULE,
+        "flattenObject",
+        1,
+        2,
+        "flattenObject(object: Object, separator: String = \".\"): Object\nflattenObject(object: Null, separator: String = \".\"): Null",
+        "Flattens nested objects into a single-level object whose keys are joined by `separator` (default `\".\"`).",
+        flatten_object,
+    )
+    .example(
+        r#"flattenObject({user: {name: "Ada", addr: {city: "Graz"}}, active: true})"#,
+        r#"{"user.name": "Ada", "user.addr.city": "Graz", active: true}"#,
+    );
+    r.func(
+        MODULE,
+        "getPath",
+        2,
+        2,
+        "getPath(value: Any, path: String | Array<String | Number>): Any",
+        "Reads a nested value along a dot-separated path string (e.g. `\"user.items.0.sku\"`) or an array of keys and indexes; returns `null` when any step is missing.",
+        get_path,
+    )
+    .nulls(crate::registry::NullPolicy::Propagates)
+    .example(
+        r#"getPath({user: {tags: ["vip", "eu"]}}, "user.tags.1")"#,
+        r#""eu""#,
+    );
+    r.func(
+        MODULE,
+        "hasPath",
+        2,
+        2,
+        "hasPath(value: Any, path: String | Array<String | Number>): Boolean",
+        "True when every step of `path` exists in `value`, even if the leaf value itself is `null`.",
+        has_path,
+    )
+    .nulls(crate::registry::NullPolicy::Accepts)
+    .example(
+        r#"hasPath({user: {note: null}}, "user.note")"#,
+        r#"true"#,
+    );
+    r.func(
+        MODULE,
+        "invert",
+        1,
+        1,
+        "invert(object: Object): Object\ninvert(object: Null): Null",
+        "Swaps each entry's key and scalar value (`{a: \"x\"}` becomes `{x: \"a\"}`).",
+        invert_object,
+    )
+    .example(
+        r#"invert({DE: "Germany", AT: "Austria"})"#,
+        r#"{Germany: "DE", Austria: "AT"}"#,
+    );
+
+    // ---- array and set utilities ----
+    r.func(
+        MODULE,
+        "ensureArray",
+        1,
+        1,
+        "ensureArray(value: Any): Array",
+        "Returns `[]` for `null`, `value` unchanged when it is already an `Array`, and `[value]` for any other value.",
+        ensure_array,
+    )
+    .nulls(crate::registry::NullPolicy::Accepts)
+    .example(r#"ensureArray({sku: "A1"})"#, r#"[{sku: "A1"}]"#);
+    r.func(
+        MODULE,
+        "compact",
+        1,
+        1,
+        "compact(items: Array<T>): Array<T>\ncompact(items: Null): Null",
+        "Removes `null` items from an array while keeping order.",
+        compact,
+    )
+    .example(r#"compact([1, null, 2, null, 3])"#, r#"[1, 2, 3]"#);
+    r.func(
+        MODULE,
+        "flattenDeep",
+        1,
+        1,
+        "flattenDeep(items: Array): Array\nflattenDeep(items: Null): Null",
+        "Recursively flattens nested arrays of any depth into one flat array.",
+        flatten_deep,
+    )
+    .example(r#"flattenDeep([1, [2, [3, [4]]], 5])"#, r#"[1, 2, 3, 4, 5]"#);
+    r.func(
+        MODULE,
+        "frequencies",
+        1,
+        1,
+        "frequencies(items: Array): Object\nfrequencies(items: Null): Null",
+        "Counts how many times each item occurs, returning an object keyed by item text in order of first appearance.",
+        frequencies,
+    )
+    .example(
+        r#"frequencies(["EUR", "USD", "EUR", "GBP", "EUR"])"#,
+        r#"{EUR: 3, USD: 1, GBP: 1}"#,
+    );
+    r.func(
+        MODULE,
+        "difference",
+        2,
+        2,
+        "difference(left: Array<T>, right: Array<T>): Array<T>\ndifference(left: Null, right: Any): Null",
+        "Distinct items in `left` that do not appear in `right` (by `==`), in `left`'s order.",
+        difference,
+    )
+    .example(r#"difference([1, 2, 3, 2], [2, 4])"#, r#"[1, 3]"#);
+    r.func(
+        MODULE,
+        "intersection",
+        2,
+        2,
+        "intersection(left: Array<T>, right: Array<T>): Array<T>\nintersection(left: Null, right: Any): Null",
+        "Distinct items present in both `left` and `right` (by `==`), in `left`'s order.",
+        intersection,
+    )
+    .example(r#"intersection([1, 2, 3, 2], [2, 3, 4])"#, r#"[2, 3]"#);
+    r.func(
+        MODULE,
+        "union",
+        2,
+        2,
+        "union(left: Array<T>, right: Array<T>): Array<T>",
+        "Distinct items from `left` followed by those from `right` (by `==`), in order of first appearance. A `null` side counts as empty.",
+        union,
+    )
+    .nulls(crate::registry::NullPolicy::Accepts)
+    .example(r#"union([1, 2], [2, 3, 4])"#, r#"[1, 2, 3, 4]"#);
+    r.func(
+        MODULE,
+        "zipToObject",
+        2,
+        2,
+        "zipToObject(keys: Array<String>, values: Array<T>): Object\nzipToObject(keys: Null, values: Any): Null",
+        "Builds an object by pairing each key in `keys` with the item at the same index in `values` (stopping at the shorter array).",
+        zip_to_object,
+    )
+    .example(
+        r#"zipToObject(["sku", "qty"], ["A1", 3])"#,
+        r#"{sku: "A1", qty: 3}"#,
+    );
+    r.func(
+        MODULE,
+        "avgBy",
+        2,
+        2,
+        "avgBy(items: Array<T>, selector: (item: T) -> Number): Number | Null\navgBy(items: Null, selector: Any): Null",
+        "The arithmetic mean of `selector(item)` over `items`, or `null` for an empty array or `null`.",
+        avg_by,
+    )
+    .example(
+        r#"avgBy([{price: 10}, {price: 20}, {price: 30}], (item) -> item.price)"#,
+        r#"20"#,
+    );
+
+    // ---- epoch, time zones, and business days ----
+    r.func(
+        MODULE,
+        "toEpochMillis",
+        1,
+        1,
+        "toEpochMillis(value: DateTime): Number\ntoEpochMillis(value: Null): Null",
+        "Milliseconds since the Unix epoch (`1970-01-01T00:00:00Z`).",
+        to_epoch_millis,
+    )
+    .example(
+        r#"toEpochMillis("2026-01-01T00:00:00Z" as DateTime)"#,
+        r#"1767225600000"#,
+    );
+    r.func(
+        MODULE,
+        "fromEpochMillis",
+        1,
+        1,
+        "fromEpochMillis(millis: Number): DateTime\nfromEpochMillis(millis: Null): Null",
+        "The UTC `DateTime` for a Unix timestamp in milliseconds.",
+        from_epoch_millis,
+    )
+    .example(
+        r#"fromEpochMillis(1767225600000)"#,
+        r#"|2026-01-01T00:00:00Z|"#,
+    );
+    r.func(
+        MODULE,
+        "toUtc",
+        1,
+        1,
+        "toUtc(value: DateTime): DateTime\ntoUtc(value: Null): Null",
+        "The same instant expressed in UTC (`Z`).",
+        to_utc,
+    )
+    .example(
+        r#"toUtc("2026-06-01T14:00:00+02:00" as DateTime)"#,
+        r#"|2026-06-01T12:00:00Z|"#,
+    );
+    r.func(
+        MODULE,
+        "inTimeZone",
+        2,
+        2,
+        "inTimeZone(value: DateTime, zone: String | TimeZone): DateTime\ninTimeZone(value: Null, zone: Any): Null",
+        "The same instant expressed in `zone` (an IANA zone such as `\"Europe/Vienna\"` or an offset such as `\"+02:00\"`).",
+        in_time_zone,
+    )
+    .example(
+        r#"inTimeZone("2026-06-01T12:00:00Z" as DateTime, "+02:00")"#,
+        r#"|2026-06-01T14:00:00+02:00|"#,
+    );
+    r.func(
+        MODULE,
+        "isWeekend",
+        1,
+        1,
+        "isWeekend(value: Date | DateTime | LocalDateTime): Boolean\nisWeekend(value: Null): Null",
+        "True when `value` falls on Saturday or Sunday.",
+        is_weekend,
+    )
+    .example(r#"isWeekend(|2026-06-06|)"#, r#"true"#);
+    r.func(
+        MODULE,
+        "isBusinessDay",
+        1,
+        1,
+        "isBusinessDay(value: Date | DateTime | LocalDateTime): Boolean\nisBusinessDay(value: Null): Null",
+        "True when `value` falls on Monday through Friday.",
+        is_business_day,
+    )
+    .example(r#"isBusinessDay(|2026-06-08|)"#, r#"true"#);
+    r.func(
+        MODULE,
+        "addBusinessDays",
+        2,
+        2,
+        "addBusinessDays(value: Date | DateTime | LocalDateTime, days: Number): Date | DateTime | LocalDateTime\naddBusinessDays(value: Null, days: Number): Null",
+        "Advances (or moves back when `days` is negative) by `days` Monday–Friday business days, skipping weekends.",
+        add_business_days,
+    )
+    .example(r#"addBusinessDays(|2026-06-05|, 1)"#, r#"|2026-06-08|"#);
+    r.func(
+        MODULE,
+        "businessDaysBetween",
+        2,
+        2,
+        "businessDaysBetween(start: Date | DateTime | LocalDateTime, end: Date | DateTime | LocalDateTime): Number\nbusinessDaysBetween(start: Null, end: Any): Null",
+        "The signed count of Monday–Friday business days between `start` (exclusive) and `end` (inclusive).",
+        business_days_between,
+    )
+    .example(r#"businessDaysBetween(|2026-06-05|, |2026-06-09|)"#, r#"2"#);
     // Examples of the builtins registered in the loops above.
     if let Some(builtin) = r.get_mut(r#"lina::Prelude"#, r#"addDays"#) {
         builtin.example(r#"addDays(("2024-03-15" as Date), 20)"#, r#"|2024-04-04|"#);
@@ -1097,4 +1402,740 @@ fn at_end_of_hour(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resu
         Value::DateTime(zoned) => zoned_at(zoned, zoned.date(), hour_end(zoned.time()))?,
         _ => return Err(no_overload("atEndOfHour", args)),
     })
+}
+
+// ---- new object, array, and date utilities ----
+
+fn strict_text_val(value: &Value) -> Result<&str> {
+    match value.plain() {
+        Value::String(s) => Ok(s),
+        Value::Key(k) => Ok(&k.name),
+        other => Err(expecting("String", other)),
+    }
+}
+
+fn rename_keys(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(obj) = first.as_object() else {
+        return Err(expecting("Object", first));
+    };
+    let Some(map_obj) = arg_at(args, 1).plain().as_object() else {
+        return Err(expecting("Object", arg_at(args, 1).plain()));
+    };
+    let mut renames = HashMap::with_capacity(map_obj.len());
+    for (k, v) in map_obj.entries() {
+        let target = strict_text_val(v)?;
+        renames.insert(k.name.to_string(), target.to_owned());
+    }
+    let entries: Vec<(Key, Value)> = obj
+        .entries()
+        .iter()
+        .map(|(k, v)| {
+            let next_key = match renames.get(&*k.name) {
+                Some(new_name) => Key::from(new_name.as_str()),
+                None => k.clone(),
+            };
+            (next_key, v.clone())
+        })
+        .collect();
+    Ok(Value::Object(Object::from_entries(entries)))
+}
+
+fn map_keys_deep(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
+    let mapper_val = function(args, 1, "mapKeysDeep")?;
+    let Value::Function(mapper) = mapper_val.plain() else {
+        return Err(expecting("Function", mapper_val.plain()));
+    };
+    map_keys_deep_rec(interp, arg_at(args, 0), mapper, span, 0)
+}
+
+fn map_keys_deep_rec(
+    interp: &mut Interp<'_>,
+    value: &Value,
+    mapper: &lina_value::Function,
+    span: Span,
+    depth: usize,
+) -> Result<Value> {
+    if depth > 512 {
+        return Err(RuntimeError::limit("maximum nesting depth exceeded"));
+    }
+    match value.plain() {
+        Value::Object(obj) => {
+            let mut entries = Vec::with_capacity(obj.len());
+            for (k, v) in obj.entries() {
+                let key_val = key_value(k);
+                let mapped_key_val = interp.call_function(mapper, &[key_val], true, span)?;
+                let mapped_name = strict_text_val(&mapped_key_val)?.to_owned();
+                let mapped_key = Key::from(mapped_name.as_str());
+                let mapped_val = map_keys_deep_rec(interp, v, mapper, span, depth + 1)?;
+                entries.push((mapped_key, mapped_val));
+            }
+            Ok(Value::Object(Object::from_entries(entries)))
+        }
+        Value::Array(items) => {
+            let mut out = Vec::with_capacity(items.len());
+            for item in items.iter() {
+                out.push(map_keys_deep_rec(interp, item, mapper, span, depth + 1)?);
+            }
+            Ok(Value::array(out))
+        }
+        _ => Ok(value.clone()),
+    }
+}
+
+fn bool_opt(args: &[Value], index: usize, _name: &str) -> Result<bool> {
+    match args.get(index).map(Value::plain) {
+        None | Some(Value::Null) => Ok(false),
+        Some(Value::Bool(b)) => Ok(*b),
+        Some(other) => Err(expecting("Boolean", other)),
+    }
+}
+
+fn remove_nulls(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let deep = bool_opt(args, 1, "removeNulls")?;
+    prune_value(interp, arg_at(args, 0), false, deep, 0)
+}
+
+fn remove_empty(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let deep = bool_opt(args, 1, "removeEmpty")?;
+    prune_value(interp, arg_at(args, 0), true, deep, 0)
+}
+
+fn is_empty_value(v: &Value) -> bool {
+    match v.plain() {
+        Value::Null => true,
+        Value::String(s) => s.chars().all(char::is_whitespace),
+        Value::Array(items) => items.is_empty(),
+        Value::Object(obj) => obj.is_empty(),
+        _ => false,
+    }
+}
+
+fn prune_value(
+    interp: &mut Interp<'_>,
+    value: &Value,
+    drop_empty: bool,
+    deep: bool,
+    depth: usize,
+) -> Result<Value> {
+    if depth > 512 {
+        return Err(RuntimeError::limit("maximum nesting depth exceeded"));
+    }
+    match value.plain() {
+        Value::Object(obj) => {
+            let mut entries = Vec::with_capacity(obj.len());
+            for (k, v) in obj.entries() {
+                let next = if deep {
+                    prune_value(interp, v, drop_empty, true, depth + 1)?
+                } else {
+                    v.clone()
+                };
+                let skip = if drop_empty {
+                    is_empty_value(&next)
+                } else {
+                    next.plain().is_null()
+                };
+                if !skip {
+                    entries.push((k.clone(), next));
+                }
+            }
+            Ok(Value::Object(Object::from_entries(entries)))
+        }
+        Value::Array(items) => {
+            let mut out = Vec::with_capacity(items.len());
+            for item in items.iter() {
+                let next = if deep {
+                    prune_value(interp, item, drop_empty, true, depth + 1)?
+                } else {
+                    item.clone()
+                };
+                let skip = if drop_empty {
+                    is_empty_value(&next)
+                } else {
+                    next.plain().is_null()
+                };
+                if !skip {
+                    out.push(next);
+                }
+            }
+            Ok(Value::array(out))
+        }
+        _ => Ok(value.clone()),
+    }
+}
+
+fn flatten_object(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(obj) = first.as_object() else {
+        return Err(expecting("Object", first));
+    };
+    let sep = match args.get(1).map(Value::plain) {
+        None | Some(Value::Null) => ".".to_owned(),
+        Some(other) => strict_text_val(other)?.to_owned(),
+    };
+    let mut entries = Vec::new();
+    flatten_object_rec(interp, obj, "", &sep, &mut entries, 0)?;
+    let out = Value::Object(Object::from_entries(entries));
+    interp.check_size(&out)?;
+    Ok(out)
+}
+
+fn flatten_object_rec(
+    interp: &mut Interp<'_>,
+    obj: &Object,
+    prefix: &str,
+    sep: &str,
+    out: &mut Vec<(Key, Value)>,
+    depth: usize,
+) -> Result<()> {
+    if depth > 512 {
+        return Err(RuntimeError::limit("maximum nesting depth exceeded"));
+    }
+    for (k, v) in obj.entries() {
+        let key = if prefix.is_empty() {
+            k.name.to_string()
+        } else {
+            format!("{prefix}{sep}{}", &*k.name)
+        };
+        match v.plain() {
+            Value::Object(nested) if !nested.is_empty() => {
+                flatten_object_rec(interp, nested, &key, sep, out, depth + 1)?;
+            }
+            _ => {
+                out.push((Key::from(key.as_str()), v.clone()));
+            }
+        }
+    }
+    Ok(())
+}
+
+enum PathStep {
+    Field(String),
+    Index(i64),
+}
+
+fn parse_path_steps(value: &Value, name: &str) -> Result<Vec<PathStep>> {
+    match value.plain() {
+        Value::String(s) => {
+            if s.is_empty() {
+                return Ok(Vec::new());
+            }
+            let mut steps = Vec::new();
+            for part in s.split('.') {
+                if let Ok(idx) = part.parse::<i64>() {
+                    steps.push(PathStep::Index(idx));
+                } else {
+                    steps.push(PathStep::Field(part.to_owned()));
+                }
+            }
+            Ok(steps)
+        }
+        Value::Array(items) => {
+            let mut steps = Vec::with_capacity(items.len());
+            for item in items.iter() {
+                match item.plain() {
+                    Value::String(s) => steps.push(PathStep::Field(s.to_string())),
+                    Value::Key(k) => steps.push(PathStep::Field(k.name.to_string())),
+                    Value::Number(n) => {
+                        let idx = n.to_i64().ok_or_else(|| {
+                            RuntimeError::arithmetic(format!(
+                                "`{name}` path index must be a whole number, got {}",
+                                n.to_canonical_string()
+                            ))
+                        })?;
+                        steps.push(PathStep::Index(idx));
+                    }
+                    other => return Err(expecting("String or Number", other)),
+                }
+            }
+            Ok(steps)
+        }
+        other => Err(expecting("String or Array", other)),
+    }
+}
+
+fn walk_path<'a>(root: &'a Value, steps: &[PathStep]) -> Option<&'a Value> {
+    let mut cur = root;
+    for step in steps {
+        match (cur.plain(), step) {
+            (Value::Object(obj), PathStep::Field(name)) => {
+                cur = obj.get(name.as_str())?;
+            }
+            (Value::Object(obj), PathStep::Index(idx)) => {
+                let key = idx.to_string();
+                cur = obj.get(key.as_str())?;
+            }
+            (Value::Array(items), PathStep::Index(idx)) => {
+                let pos = if *idx < 0 {
+                    items.len().checked_sub(idx.unsigned_abs() as usize)?
+                } else {
+                    usize::try_from(*idx).ok()?
+                };
+                cur = items.get(pos)?;
+            }
+            _ => return None,
+        }
+    }
+    Some(cur)
+}
+
+fn get_path(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let root = arg_at(args, 0);
+    if root.plain().is_null() {
+        return Ok(Value::Null);
+    }
+    let steps = parse_path_steps(arg_at(args, 1), "getPath")?;
+    Ok(walk_path(root, &steps).cloned().unwrap_or(Value::Null))
+}
+
+fn has_path(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let root = arg_at(args, 0);
+    let steps = parse_path_steps(arg_at(args, 1), "hasPath")?;
+    if root.plain().is_null() {
+        return Ok(Value::Bool(steps.is_empty()));
+    }
+    Ok(Value::Bool(walk_path(root, &steps).is_some()))
+}
+
+fn scalar_key_text(v: &Value) -> Option<String> {
+    match v.plain() {
+        Value::String(s) => Some(s.to_string()),
+        Value::Key(k) => Some(k.name.to_string()),
+        Value::Number(n) => Some(n.to_canonical_string()),
+        Value::Bool(b) => Some(if *b { "true" } else { "false" }.to_owned()),
+        other => coerce::to_string(other, None).ok(),
+    }
+}
+
+fn invert_object(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(obj) = first.as_object() else {
+        return Err(expecting("Object", first));
+    };
+    let mut entries = Vec::with_capacity(obj.len());
+    for (k, v) in obj.entries() {
+        let new_key = scalar_key_text(v).ok_or_else(|| expecting("String", v.plain()))?;
+        entries.push((Key::from(new_key.as_str()), Value::string(&*k.name)));
+    }
+    Ok(Value::Object(Object::from_entries(entries)))
+}
+
+fn ensure_array(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let v = arg_at(args, 0);
+    match v.plain() {
+        Value::Null => Ok(Value::array(Vec::new())),
+        Value::Array(_) => Ok(v.clone()),
+        _ => Ok(Value::array(vec![v.clone()])),
+    }
+}
+
+fn compact(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(items) = first.as_array() else {
+        return Err(expecting("Array", first));
+    };
+    Ok(Value::array(
+        items
+            .iter()
+            .filter(|item| !item.plain().is_null())
+            .cloned()
+            .collect(),
+    ))
+}
+
+fn flatten_deep(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(items) = first.as_array() else {
+        return Err(expecting("Array", first));
+    };
+    let mut out = Vec::new();
+    flatten_deep_rec(items, &mut out, 0)?;
+    let val = Value::array(out);
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn flatten_deep_rec(items: &[Value], out: &mut Vec<Value>, depth: usize) -> Result<()> {
+    if depth > 512 {
+        return Err(RuntimeError::limit("maximum nesting depth exceeded"));
+    }
+    for item in items {
+        if let Value::Array(nested) = item.plain() {
+            flatten_deep_rec(nested, out, depth + 1)?;
+        } else {
+            out.push(item.clone());
+        }
+    }
+    Ok(())
+}
+
+fn frequencies(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(items) = first.as_array() else {
+        return Err(expecting("Array", first));
+    };
+    let mut order: Vec<String> = Vec::new();
+    let mut counts: HashMap<String, i64> = HashMap::new();
+    for item in items {
+        let key = scalar_key_text(item).unwrap_or_else(|| "null".to_owned());
+        if let Some(c) = counts.get_mut(&key) {
+            *c += 1;
+        } else {
+            order.push(key.clone());
+            counts.insert(key, 1);
+        }
+    }
+    let entries: Vec<(Key, Value)> = order
+        .into_iter()
+        .map(|k| {
+            let count = counts[&k];
+            (Key::from(k.as_str()), Value::from(count))
+        })
+        .collect();
+    let val = Value::Object(Object::from_entries(entries));
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn value_contains(haystack: &[Value], needle: &Value) -> bool {
+    haystack.iter().any(|item| crate::ops::equals(item, needle))
+}
+
+fn difference(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(left) = first.as_array() else {
+        return Err(expecting("Array", first));
+    };
+    let right_val = arg_at(args, 1).plain();
+    let right: &[Value] = if right_val.is_null() {
+        &[]
+    } else if let Some(arr) = right_val.as_array() {
+        arr
+    } else {
+        return Err(expecting("Array", right_val));
+    };
+    let mut out = Vec::new();
+    for item in left {
+        if !value_contains(right, item) && !value_contains(&out, item) {
+            out.push(item.clone());
+        }
+    }
+    let val = Value::array(out);
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn intersection(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(left) = first.as_array() else {
+        return Err(expecting("Array", first));
+    };
+    let right_val = arg_at(args, 1).plain();
+    if right_val.is_null() {
+        return Ok(Value::array(Vec::new()));
+    }
+    let Some(right) = right_val.as_array() else {
+        return Err(expecting("Array", right_val));
+    };
+    let mut out = Vec::new();
+    for item in left {
+        if value_contains(right, item) && !value_contains(&out, item) {
+            out.push(item.clone());
+        }
+    }
+    let val = Value::array(out);
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn union(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let left_val = arg_at(args, 0).plain();
+    let right_val = arg_at(args, 1).plain();
+    let left: &[Value] = if left_val.is_null() {
+        &[]
+    } else if let Some(arr) = left_val.as_array() {
+        arr
+    } else {
+        return Err(expecting("Array", left_val));
+    };
+    let right: &[Value] = if right_val.is_null() {
+        &[]
+    } else if let Some(arr) = right_val.as_array() {
+        arr
+    } else {
+        return Err(expecting("Array", right_val));
+    };
+    let mut out = Vec::new();
+    for item in left.iter().chain(right.iter()) {
+        if !value_contains(&out, item) {
+            out.push(item.clone());
+        }
+    }
+    let val = Value::array(out);
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn zip_to_object(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let keys_val = arg_at(args, 0).plain();
+    if keys_val.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(keys) = keys_val.as_array() else {
+        return Err(expecting("Array", keys_val));
+    };
+    let vals_val = arg_at(args, 1).plain();
+    if vals_val.is_null() {
+        return Ok(Value::Object(Object::from_entries(Vec::new())));
+    }
+    let Some(vals) = vals_val.as_array() else {
+        return Err(expecting("Array", vals_val));
+    };
+    let len = keys.len().min(vals.len());
+    let mut entries = Vec::with_capacity(len);
+    for (k, v) in keys.iter().zip(vals.iter()) {
+        let key_name = strict_text_val(k)?;
+        entries.push((Key::from(key_name), v.clone()));
+    }
+    let val = Value::Object(Object::from_entries(entries));
+    interp.check_size(&val)?;
+    Ok(val)
+}
+
+fn avg_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(items) = first.as_array() else {
+        return Err(expecting("Array", first));
+    };
+    let selector_val = function(args, 1, "avgBy")?;
+    let Value::Function(selector) = selector_val.plain() else {
+        return Err(expecting("Function", selector_val.plain()));
+    };
+    if items.is_empty() {
+        return Ok(Value::Null);
+    }
+    let mut sum = Number::from(0i64);
+    for (i, item) in items.iter().enumerate() {
+        let val = interp.call_function(selector, &[item.clone(), index_value(i)], true, span)?;
+        let Some(n) = val.plain().as_number() else {
+            return Err(expecting("Number", val.plain()));
+        };
+        sum = sum
+            .add(n)
+            .map_err(|_| RuntimeError::arithmetic("numeric overflow"))?;
+    }
+    let count = Number::from(items.len() as i64);
+    let avg = sum
+        .div(&count)
+        .map_err(|_| RuntimeError::arithmetic("numeric overflow"))?;
+    Ok(Value::Number(avg))
+}
+
+fn to_epoch_millis(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    match first {
+        Value::DateTime(zoned) => Ok(Value::from(zoned.timestamp().as_millisecond())),
+        _ => Err(no_overload("toEpochMillis", args)),
+    }
+}
+
+fn from_epoch_millis(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(n) = first.as_number() else {
+        return Err(no_overload("fromEpochMillis", args));
+    };
+    let Some(ms) = n.to_i64() else {
+        return Err(out_of_range());
+    };
+    let ts = jiff::Timestamp::from_millisecond(ms).map_err(|_| out_of_range())?;
+    Ok(Value::datetime(ts.to_zoned(jiff::tz::TimeZone::UTC)))
+}
+
+fn to_utc(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    match first {
+        Value::DateTime(zoned) => Ok(Value::datetime(zoned.with_time_zone(jiff::tz::TimeZone::UTC))),
+        _ => Err(no_overload("toUtc", args)),
+    }
+}
+
+fn in_time_zone(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let zone = match arg_at(args, 1).plain() {
+        Value::TimeZone(z) => z.clone(),
+        Value::String(text) => crate::stdlib::util::zone_from_text(text)?,
+        _ => return Err(no_overload("inTimeZone", args)),
+    };
+    match first {
+        Value::DateTime(zoned) => Ok(Value::datetime(zoned.with_time_zone(zone))),
+        _ => Err(no_overload("inTimeZone", args)),
+    }
+}
+
+fn is_weekend_date(date: Date) -> bool {
+    matches!(date.weekday().to_monday_one_offset(), 6 | 7)
+}
+
+fn is_weekend(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).plain().is_null() {
+        return Ok(Value::Null);
+    }
+    let date = date_of(args, "isWeekend")?;
+    Ok(Value::Bool(is_weekend_date(date)))
+}
+
+fn is_business_day(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).plain().is_null() {
+        return Ok(Value::Null);
+    }
+    let date = date_of(args, "isBusinessDay")?;
+    Ok(Value::Bool(!is_weekend_date(date)))
+}
+
+fn step_business_days(mut date: Date, days: i64) -> Result<Date> {
+    if days == 0 {
+        return Ok(date);
+    }
+    let step = if days > 0 { 1i64 } else { -1i64 };
+    let mut remaining = days.unsigned_abs();
+    // Advance onto a weekday first if starting on a weekend.
+    while is_weekend_date(date) {
+        date = date
+            .checked_add(jiff::Span::new().days(step))
+            .map_err(|_| out_of_range())?;
+        if !is_weekend_date(date) {
+            remaining -= 1;
+            if remaining == 0 {
+                return Ok(date);
+            }
+        }
+    }
+    // Fast-forward full 5-business-day weeks (7 calendar days each).
+    let full_weeks = remaining / 5;
+    if full_weeks > 0 {
+        let skip = i64::try_from(full_weeks)
+            .ok()
+            .and_then(|w| w.checked_mul(7))
+            .and_then(|d| d.checked_mul(step))
+            .ok_or_else(out_of_range)?;
+        date = date
+            .checked_add(jiff::Span::new().days(skip))
+            .map_err(|_| out_of_range())?;
+        remaining %= 5;
+    }
+    while remaining > 0 {
+        date = date
+            .checked_add(jiff::Span::new().days(step))
+            .map_err(|_| out_of_range())?;
+        if !is_weekend_date(date) {
+            remaining -= 1;
+        }
+    }
+    Ok(date)
+}
+
+fn add_business_days(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(n) = arg_at(args, 1).plain().as_number() else {
+        return Err(no_overload("addBusinessDays", args));
+    };
+    let days = crate::stdlib::util::whole_number(n, "days")?;
+    match first {
+        Value::Date(date) => Ok(Value::Date(step_business_days(*date, days)?)),
+        Value::LocalDateTime(local) => {
+            let next = step_business_days(local.date(), days)?;
+            Ok(Value::LocalDateTime(next.to_datetime(local.time())))
+        }
+        Value::DateTime(zoned) => {
+            let next = step_business_days(zoned.date(), days)?;
+            zoned_at(zoned, next, zoned.time())
+        }
+        _ => Err(no_overload("addBusinessDays", args)),
+    }
+}
+
+fn business_days_between(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).plain().is_null() || arg_at(args, 1).plain().is_null() {
+        return Ok(Value::Null);
+    }
+    let extract = |v: &Value| -> Result<Date> {
+        match v.plain() {
+            Value::Date(d) => Ok(*d),
+            Value::DateTime(z) => Ok(z.date()),
+            Value::LocalDateTime(l) => Ok(l.date()),
+            _ => Err(no_overload("businessDaysBetween", args)),
+        }
+    };
+    let start = extract(arg_at(args, 0))?;
+    let end = extract(arg_at(args, 1))?;
+    if start == end {
+        return Ok(Value::from(0i64));
+    }
+    let (lo, hi, sign) = if start < end {
+        (start, end, 1i64)
+    } else {
+        (end, start, -1i64)
+    };
+    let total_days = lo
+        .until(hi)
+        .map_err(|_| out_of_range())?
+        .get_days();
+    let total = i64::from(total_days);
+    let full_weeks = total / 7;
+    let rem = total % 7;
+    let mut count = full_weeks * 5;
+    let mut cur = lo
+        .checked_add(jiff::Span::new().days(full_weeks * 7))
+        .map_err(|_| out_of_range())?;
+    for _ in 0..rem {
+        cur = cur
+            .checked_add(jiff::Span::new().days(1))
+            .map_err(|_| out_of_range())?;
+        if !is_weekend_date(cur) {
+            count += 1;
+        }
+    }
+    Ok(Value::from(count * sign))
 }

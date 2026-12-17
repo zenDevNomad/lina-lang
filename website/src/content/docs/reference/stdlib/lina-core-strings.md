@@ -1,6 +1,6 @@
 ---
 title: "lina::core::Strings"
-description: "Reference of the 47 functions of the Lina standard library module lina::core::Strings."
+description: "Reference of the 56 functions of the Lina standard library module lina::core::Strings."
 sidebar:
   order: 13
 tableOfContents:
@@ -29,7 +29,7 @@ Numbers, booleans and dates given where text is expected are written as
 text first, so `reverse(123)` gives `"321"`. Most functions return `null`
 for a `null` text.
 
-47 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
+56 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
 
 ## appendIfMissing
 
@@ -378,6 +378,26 @@ collapse("")
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
 
+## containsIgnoreCase
+
+```text
+containsIgnoreCase(text: String | Null, needle: String): Boolean
+```
+
+True when `text` contains `needle` ignoring Unicode case; `false` when `text` is `null`.
+
+Example:
+
+```lina test="containsIgnoreCase"
+containsIgnoreCase("Lina Engine", "engine")
+```
+
+```json test="containsIgnoreCase" title="Output" output
+true
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
+
 ## countCharactersBy
 
 ```text
@@ -524,6 +544,46 @@ dasherize("HTTPServer status")
 ```
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## defaultIfBlank
+
+```text
+defaultIfBlank(text: String | Null, fallback: String): String
+```
+
+Returns `fallback` when `text` is `null` or contains only whitespace, else returns `text` unchanged.
+
+Example:
+
+```lina test="defaultIfBlank"
+defaultIfBlank("   ", "N/A")
+```
+
+```json test="defaultIfBlank" title="Output" output
+"N/A"
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
+
+## equalsIgnoreCase
+
+```text
+equalsIgnoreCase(left: String | Null, right: String | Null): Boolean
+```
+
+True when both texts are equal ignoring Unicode case, or when both are `null`.
+
+Example:
+
+```lina test="equalsIgnoreCase"
+equalsIgnoreCase("Order", "ORDER")
+```
+
+```json test="equalsIgnoreCase" title="Output" output
+true
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
 
 ## everyCharacter
 
@@ -1361,6 +1421,27 @@ mapString("12-34-56", (c, i) -> if (c == "-") "" else c)
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
 
+## normalizeWhitespace
+
+```text
+normalizeWhitespace(text: String): String
+normalizeWhitespace(text: Null): Null
+```
+
+Trims leading and trailing whitespace and collapses every internal run of whitespace into a single ASCII space.
+
+Example:
+
+```lina test="normalizeWhitespace"
+normalizeWhitespace("  hello\t\n  world   ")
+```
+
+```json test="normalizeWhitespace" title="Output" output
+"hello world"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
 ## ordinalize
 
 ```text
@@ -1881,6 +1962,27 @@ singularize("order")
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
 
+## slugify
+
+```text
+slugify(text: String): String
+slugify(text: Null): Null
+```
+
+Turns `text` into a lowercase URL-safe slug: folds common Latin diacritics, replaces non-alphanumeric runs with `-`, and trims leading or trailing hyphens.
+
+Example:
+
+```lina test="slugify"
+slugify("Über Order #42!")
+```
+
+```json test="slugify" title="Output" output
+"uber-order-42"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
 ## someCharacter
 
 ```text
@@ -2337,6 +2439,90 @@ substringEvery("", 4)
 
 ```json test="substringEvery-3" output title="Output"
 []
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## toConstantCase
+
+```text
+toConstantCase(text: String): String
+toConstantCase(text: Null): Null
+```
+
+Splits `text` into words and joins them in `UPPER_SNAKE_CASE`.
+
+Example:
+
+```lina test="toConstantCase"
+toConstantCase("orderLineId")
+```
+
+```json test="toConstantCase" title="Output" output
+"ORDER_LINE_ID"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## toPascalCase
+
+```text
+toPascalCase(text: String): String
+toPascalCase(text: Null): Null
+```
+
+Splits `text` into words and joins them in UpperCamelCase (`PascalCase`).
+
+Example:
+
+```lina test="toPascalCase"
+toPascalCase("order_line-id")
+```
+
+```json test="toPascalCase" title="Output" output
+"OrderLineId"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## toTitleCase
+
+```text
+toTitleCase(text: String): String
+toTitleCase(text: Null): Null
+```
+
+Splits `text` into words, capitalizes the first letter of each word, and joins them with spaces.
+
+Example:
+
+```lina test="toTitleCase"
+toTitleCase("order_line-summary")
+```
+
+```json test="toTitleCase" title="Output" output
+"Order Line Summary"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## truncate
+
+```text
+truncate(text: String, maxLength: Number, suffix: String = "..."): String
+truncate(text: Null, maxLength: Number, suffix: String = "..."): Null
+```
+
+Shortens `text` to at most `maxLength` characters, ending with `suffix` (default `"..."`) when truncated.
+
+Example:
+
+```lina test="truncate"
+truncate("Hello, Lina runtime", 12)
+```
+
+```json test="truncate" title="Output" output
+"Hello, Li..."
 ```
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no

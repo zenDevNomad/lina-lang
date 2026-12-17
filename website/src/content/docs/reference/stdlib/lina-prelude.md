@@ -1,6 +1,6 @@
 ---
 title: "lina::Prelude"
-description: "Reference of the 37 functions of the Lina standard library module lina::Prelude."
+description: "Reference of the 62 functions of the Lina standard library module lina::Prelude."
 sidebar:
   order: 3
 tableOfContents:
@@ -22,7 +22,28 @@ A few names, such as `divideBy`, `takeWhile`, `toBinary` and `toHex`, exist
 in two prelude modules. Here they pick the module by the type of the first
 argument, so each call means the function for that type.
 
-37 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
+62 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
+
+## addBusinessDays
+
+```text
+addBusinessDays(value: Date | DateTime | LocalDateTime, days: Number): Date | DateTime | LocalDateTime
+addBusinessDays(value: Null, days: Number): Null
+```
+
+Advances (or moves back when `days` is negative) by `days` Monday–Friday business days, skipping weekends.
+
+Example:
+
+```lina test="addBusinessDays"
+addBusinessDays(|2026-06-05|, 1)
+```
+
+```json test="addBusinessDays" title="Output" output
+"2026-06-08"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
 
 ## addDays
 
@@ -468,6 +489,27 @@ atEndOfYear("2024-03-15T10:00:00-05:00" as DateTime)
 
 **Null first argument:** fails · **Effects:** none · **Streams:** no
 
+## avgBy
+
+```text
+avgBy(items: Array<T>, selector: (item: T) -> Number): Number | Null
+avgBy(items: Null, selector: Any): Null
+```
+
+The arithmetic mean of `selector(item)` over `items`, or `null` for an empty array or `null`.
+
+Example:
+
+```lina test="avgBy"
+avgBy([{price: 10}, {price: 20}, {price: 30}], (item) -> item.price)
+```
+
+```json test="avgBy" title="Output" output
+20
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
 ## base64Decode
 
 ```text
@@ -557,6 +599,52 @@ base64Encode("Grüße")
 
 ```json test="base64Encode-2" output title="Output"
 "R3LDvMOfZQ=="
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## businessDaysBetween
+
+```text
+businessDaysBetween(start: Date | DateTime | LocalDateTime, end: Date | DateTime | LocalDateTime): Number
+businessDaysBetween(start: Null, end: Any): Null
+```
+
+The signed count of Monday–Friday business days between `start` (exclusive) and `end` (inclusive).
+
+Example:
+
+```lina test="businessDaysBetween"
+businessDaysBetween(|2026-06-05|, |2026-06-09|)
+```
+
+```json test="businessDaysBetween" title="Output" output
+2
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## compact
+
+```text
+compact(items: Array<T>): Array<T>
+compact(items: Null): Null
+```
+
+Removes `null` items from an array while keeping order.
+
+Example:
+
+```lina test="compact"
+compact([1, null, 2, null, 3])
+```
+
+```json test="compact" title="Output" output
+[
+  1,
+  2,
+  3
+]
 ```
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
@@ -758,6 +846,30 @@ deepMerge({ qty: 1, sku: "A1" }, { qty: null })
 
 **Null first argument:** accepts · **Effects:** none · **Streams:** no
 
+## difference
+
+```text
+difference(left: Array<T>, right: Array<T>): Array<T>
+difference(left: Null, right: Any): Null
+```
+
+Distinct items in `left` that do not appear in `right` (by `==`), in `left`'s order.
+
+Example:
+
+```lina test="difference"
+difference([1, 2, 3, 2], [2, 4])
+```
+
+```json test="difference" title="Output" output
+[
+  1,
+  3
+]
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
 ## distinct
 
 ```text
@@ -866,6 +978,82 @@ divideBy({ sku: "A1", qty: 2, price: 9.5 }, 2)
     "price": 9.5
   }
 ]
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## ensureArray
+
+```text
+ensureArray(value: Any): Array
+```
+
+Returns `[]` for `null`, `value` unchanged when it is already an `Array`, and `[value]` for any other value.
+
+Example:
+
+```lina test="ensureArray"
+ensureArray({sku: "A1"})
+```
+
+```json test="ensureArray" title="Output" output
+[
+  {
+    "sku": "A1"
+  }
+]
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
+
+## flattenDeep
+
+```text
+flattenDeep(items: Array): Array
+flattenDeep(items: Null): Null
+```
+
+Recursively flattens nested arrays of any depth into one flat array.
+
+Example:
+
+```lina test="flattenDeep"
+flattenDeep([1, [2, [3, [4]]], 5])
+```
+
+```json test="flattenDeep" title="Output" output
+[
+  1,
+  2,
+  3,
+  4,
+  5
+]
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## flattenObject
+
+```text
+flattenObject(object: Object, separator: String = "."): Object
+flattenObject(object: Null, separator: String = "."): Null
+```
+
+Flattens nested objects into a single-level object whose keys are joined by `separator` (default `"."`).
+
+Example:
+
+```lina test="flattenObject"
+flattenObject({user: {name: "Ada", addr: {city: "Graz"}}, active: true})
+```
+
+```json test="flattenObject" title="Output" output
+{
+  "user.name": "Ada",
+  "user.addr.city": "Graz",
+  "active": true
+}
 ```
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
@@ -982,6 +1170,31 @@ formatNumber(0.125, 2, "halfEven")
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
 
+## frequencies
+
+```text
+frequencies(items: Array): Object
+frequencies(items: Null): Null
+```
+
+Counts how many times each item occurs, returning an object keyed by item text in order of first appearance.
+
+Example:
+
+```lina test="frequencies"
+frequencies(["EUR", "USD", "EUR", "GBP", "EUR"])
+```
+
+```json test="frequencies" title="Output" output
+{
+  "EUR": 3,
+  "USD": 1,
+  "GBP": 1
+}
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
 ## fromEntries
 
 ```text
@@ -1029,6 +1242,67 @@ fromEntries([{ key: "tag", value: "cold" }, { key: "tag", value: "fragile" }])
 ```
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## fromEpochMillis
+
+```text
+fromEpochMillis(millis: Number): DateTime
+fromEpochMillis(millis: Null): Null
+```
+
+The UTC `DateTime` for a Unix timestamp in milliseconds.
+
+Example:
+
+```lina test="fromEpochMillis"
+fromEpochMillis(1767225600000)
+```
+
+```json test="fromEpochMillis" title="Output" output
+"2026-01-01T00:00:00Z"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## getPath
+
+```text
+getPath(value: Any, path: String | Array<String | Number>): Any
+```
+
+Reads a nested value along a dot-separated path string (e.g. `"user.items.0.sku"`) or an array of keys and indexes; returns `null` when any step is missing.
+
+Example:
+
+```lina test="getPath"
+getPath({user: {tags: ["vip", "eu"]}}, "user.tags.1")
+```
+
+```json test="getPath" title="Output" output
+"eu"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## hasPath
+
+```text
+hasPath(value: Any, path: String | Array<String | Number>): Boolean
+```
+
+True when every step of `path` exists in `value`, even if the leaf value itself is `null`.
+
+Example:
+
+```lina test="hasPath"
+hasPath({user: {note: null}}, "user.note")
+```
+
+```json test="hasPath" title="Output" output
+true
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
 
 ## hoursBetween
 
@@ -1081,6 +1355,27 @@ hoursBetween("2024-03-15T08:00:00+01:00" as DateTime, "2024-03-15T08:00:00Z" as 
 ```
 
 **Null first argument:** fails · **Effects:** none · **Streams:** no
+
+## inTimeZone
+
+```text
+inTimeZone(value: DateTime, zone: String | TimeZone): DateTime
+inTimeZone(value: Null, zone: Any): Null
+```
+
+The same instant expressed in `zone` (an IANA zone such as `"Europe/Vienna"` or an offset such as `"+02:00"`).
+
+Example:
+
+```lina test="inTimeZone"
+inTimeZone("2026-06-01T12:00:00Z" as DateTime, "+02:00")
+```
+
+```json test="inTimeZone" title="Output" output
+"2026-06-01T14:00:00+02:00"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
 
 ## indexBy
 
@@ -1160,6 +1455,121 @@ indexBy([{ n: 100 }, { n: 200 }], (item, index) -> "$(index)")
 ```
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## intersection
+
+```text
+intersection(left: Array<T>, right: Array<T>): Array<T>
+intersection(left: Null, right: Any): Null
+```
+
+Distinct items present in both `left` and `right` (by `==`), in `left`'s order.
+
+Example:
+
+```lina test="intersection"
+intersection([1, 2, 3, 2], [2, 3, 4])
+```
+
+```json test="intersection" title="Output" output
+[
+  2,
+  3
+]
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## invert
+
+```text
+invert(object: Object): Object
+invert(object: Null): Null
+```
+
+Swaps each entry's key and scalar value (`{a: "x"}` becomes `{x: "a"}`).
+
+Example:
+
+```lina test="invert"
+invert({DE: "Germany", AT: "Austria"})
+```
+
+```json test="invert" title="Output" output
+{
+  "Germany": "DE",
+  "Austria": "AT"
+}
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## isBusinessDay
+
+```text
+isBusinessDay(value: Date | DateTime | LocalDateTime): Boolean
+isBusinessDay(value: Null): Null
+```
+
+True when `value` falls on Monday through Friday.
+
+Example:
+
+```lina test="isBusinessDay"
+isBusinessDay(|2026-06-08|)
+```
+
+```json test="isBusinessDay" title="Output" output
+true
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## isWeekend
+
+```text
+isWeekend(value: Date | DateTime | LocalDateTime): Boolean
+isWeekend(value: Null): Null
+```
+
+True when `value` falls on Saturday or Sunday.
+
+Example:
+
+```lina test="isWeekend"
+isWeekend(|2026-06-06|)
+```
+
+```json test="isWeekend" title="Output" output
+true
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## mapKeysDeep
+
+```text
+mapKeysDeep(value: Any, mapper: (key: Key) -> String | Key): Any
+```
+
+Recursively transforms every object key at any depth (entering objects and arrays) with `mapper(key)`.
+
+Example:
+
+```lina test="mapKeysDeep"
+mapKeysDeep({user_id: 1, ship_to: {zip_code: "1010"}}, (k) -> camelize(k))
+```
+
+```json test="mapKeysDeep" title="Output" output
+{
+  "userId": 1,
+  "shipTo": {
+    "zipCode": "1010"
+  }
+}
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
 
 ## mapValues
 
@@ -1439,6 +1849,77 @@ quarter("2024-12-31T23:59:59" as LocalDateTime)
 
 **Null first argument:** fails · **Effects:** none · **Streams:** no
 
+## removeEmpty
+
+```text
+removeEmpty(value: Any, deep: Boolean = false): Any
+```
+
+Removes entries or items that are `null`, blank strings, empty arrays, or empty objects. When `deep` is `true`, prunes recursively from the leaves up.
+
+Example:
+
+```lina test="removeEmpty"
+removeEmpty({id: 1, name: "  ", tags: [], nested: {x: ""}}, true)
+```
+
+```json test="removeEmpty" title="Output" output
+{
+  "id": 1
+}
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
+
+## removeNulls
+
+```text
+removeNulls(value: Any, deep: Boolean = false): Any
+```
+
+Removes `null` entries from an object and `null` items from an array. When `deep` is `true`, recurses into nested objects and arrays.
+
+Example:
+
+```lina test="removeNulls"
+removeNulls({id: 1, note: null, meta: {tag: null, ok: true}}, true)
+```
+
+```json test="removeNulls" title="Output" output
+{
+  "id": 1,
+  "meta": {
+    "ok": true
+  }
+}
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
+
+## renameKeys
+
+```text
+renameKeys(object: Object, mapping: Object): Object
+renameKeys(object: Null, mapping: Object): Null
+```
+
+Renames entries of `object` whose key name appears in `mapping`, keeping entry order and untouched entries.
+
+Example:
+
+```lina test="renameKeys"
+renameKeys({first_name: "Ada", age: 36}, {first_name: "firstName"})
+```
+
+```json test="renameKeys" title="Output" output
+{
+  "firstName": "Ada",
+  "age": 36
+}
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
 ## scaleOf
 
 ```text
@@ -1650,6 +2131,27 @@ in UTF-8 and one in ISO-8859-1.
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
 
+## toEpochMillis
+
+```text
+toEpochMillis(value: DateTime): Number
+toEpochMillis(value: Null): Null
+```
+
+Milliseconds since the Unix epoch (`1970-01-01T00:00:00Z`).
+
+Example:
+
+```lina test="toEpochMillis"
+toEpochMillis("2026-01-01T00:00:00Z" as DateTime)
+```
+
+```json test="toEpochMillis" title="Output" output
+1767225600000
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
 ## toHex
 
 ```text
@@ -1705,6 +2207,52 @@ toHex(toBinary("A1", "UTF-8"))
 ```
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## toUtc
+
+```text
+toUtc(value: DateTime): DateTime
+toUtc(value: Null): Null
+```
+
+The same instant expressed in UTC (`Z`).
+
+Example:
+
+```lina test="toUtc"
+toUtc("2026-06-01T14:00:00+02:00" as DateTime)
+```
+
+```json test="toUtc" title="Output" output
+"2026-06-01T12:00:00Z"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## union
+
+```text
+union(left: Array<T>, right: Array<T>): Array<T>
+```
+
+Distinct items from `left` followed by those from `right` (by `==`), in order of first appearance. A `null` side counts as empty.
+
+Example:
+
+```lina test="union"
+union([1, 2], [2, 3, 4])
+```
+
+```json test="union" title="Output" output
+[
+  1,
+  2,
+  3,
+  4
+]
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
 
 ## urlDecode
 
@@ -1910,6 +2458,30 @@ withScale(19.995, 2)
 
 ```json test="withScale-3" output title="Output"
 20
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## zipToObject
+
+```text
+zipToObject(keys: Array<String>, values: Array<T>): Object
+zipToObject(keys: Null, values: Any): Null
+```
+
+Builds an object by pairing each key in `keys` with the item at the same index in `values` (stopping at the shorter array).
+
+Example:
+
+```lina test="zipToObject"
+zipToObject(["sku", "qty"], ["A1", 3])
+```
+
+```json test="zipToObject" title="Output" output
+{
+  "sku": "A1",
+  "qty": 3
+}
 ```
 
 **Null first argument:** propagates · **Effects:** none · **Streams:** no

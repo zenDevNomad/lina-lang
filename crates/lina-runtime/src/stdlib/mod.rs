@@ -30,6 +30,7 @@ pub(crate) mod types;
 pub(crate) mod uri_syntax;
 pub(crate) mod url;
 pub mod util;
+pub(crate) mod validate;
 pub(crate) mod values;
 
 use crate::registry::RegistryBuilder;
@@ -49,6 +50,7 @@ pub(crate) fn register_all(registry: &mut RegistryBuilder) {
     runtime::register(registry);
     system::register(registry);
     tree::register(registry);
+    validate::register(registry);
     values::register(registry);
     diff::register(registry);
     coercions::register(registry);

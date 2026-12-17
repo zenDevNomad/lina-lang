@@ -1,8 +1,8 @@
 ---
 title: "lina::util::Values"
-description: "Reference of the 5 functions of the Lina standard library module lina::util::Values."
+description: "Reference of the 9 functions of the Lina standard library module lina::util::Values."
 sidebar:
-  order: 23
+  order: 24
 tableOfContents:
   maxHeadingLevel: 2
 editUrl: false
@@ -28,7 +28,7 @@ plain value or a function of the old value.
 `mask` accept. The path element shape is described under
 [`lina::util::Tree`](/lina/reference/stdlib/lina-util-tree/#types).
 
-5 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
+9 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
 
 ## attr
 
@@ -325,6 +325,103 @@ Core.with(Values.mask({ card: { number: "4111", cvc: "123" } }, "card"), "****")
 ```
 
 **Null first argument:** accepts · **Effects:** none · **Streams:** no
+
+## maskFields
+
+```text
+maskFields(value: Any, fields: Array<String>, replacement: Any = "***"): Any
+```
+
+Recursively masks every object entry at any depth whose key name is listed in `fields`. `replacement` may be a literal value (default `"***"`) or a function `(oldValue) -> newValue`.
+
+Example:
+
+```lina test="maskFields"
+import Values from "lina::util::Values"
+---
+Values.maskFields({user: "Ada", auth: {password: "s3cr3t", token: "abc"}}, ["password", "token"])
+```
+
+```json test="maskFields" title="Output" output
+{
+  "user": "Ada",
+  "auth": {
+    "password": "***",
+    "token": "***"
+  }
+}
+```
+
+**Null first argument:** accepts · **Effects:** none · **Streams:** no
+
+## maskFirst
+
+```text
+maskFirst(text: String, keep: Number, maskChar: String = "*"): String
+maskFirst(text: Null, keep: Number, maskChar: String = "*"): Null
+```
+
+Keeps the first `keep` characters of `text` and masks every remaining character with `maskChar`.
+
+Example:
+
+```lina test="maskFirst"
+import Values from "lina::util::Values"
+---
+Values.maskFirst("secret123", 2)
+```
+
+```json test="maskFirst" title="Output" output
+"se*******"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## maskLast
+
+```text
+maskLast(text: String, keep: Number, maskChar: String = "*"): String
+maskLast(text: Null, keep: Number, maskChar: String = "*"): Null
+```
+
+Keeps the last `keep` characters of `text` and masks every preceding character with `maskChar`.
+
+Example:
+
+```lina test="maskLast"
+import Values from "lina::util::Values"
+---
+Values.maskLast("4111111111114242", 4)
+```
+
+```json test="maskLast" title="Output" output
+"************4242"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
+## maskMiddle
+
+```text
+maskMiddle(text: String, keepStart: Number, keepEnd: Number, maskChar: String = "*"): String
+maskMiddle(text: Null, keepStart: Number, keepEnd: Number, maskChar: String = "*"): Null
+```
+
+Keeps `keepStart` leading and `keepEnd` trailing characters of `text` and masks everything between them with `maskChar`.
+
+Example:
+
+```lina test="maskMiddle"
+import Values from "lina::util::Values"
+---
+Values.maskMiddle("ada@example.com", 2, 4)
+```
+
+```json test="maskMiddle" title="Output" output
+"ad*********.com"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
 
 ## update
 

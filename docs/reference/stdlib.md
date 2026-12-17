@@ -1068,7 +1068,20 @@ Null first argument: fails. Effects: none. Streams: no.
 
 ## `lina::Prelude`
 
-37 functions.
+62 functions.
+
+### `addBusinessDays`
+
+```lina
+addBusinessDays(value: Date | DateTime | LocalDateTime, days: Number): Date | DateTime | LocalDateTime
+addBusinessDays(value: Null, days: Number): Null
+```
+
+Advances (or moves back when `days` is negative) by `days` Monday–Friday business days, skipping weekends.
+
+Example: `addBusinessDays(|2026-06-05|, 1)` gives `|2026-06-08|`.
+
+Null first argument: propagates. Effects: none. Streams: no.
 
 ### `addDays`
 
@@ -1182,6 +1195,19 @@ Example: `atEndOfYear(("2024-03-15" as Date))` gives `|2024-12-31|`.
 
 Null first argument: fails. Effects: none. Streams: no.
 
+### `avgBy`
+
+```lina
+avgBy(items: Array<T>, selector: (item: T) -> Number): Number | Null
+avgBy(items: Null, selector: Any): Null
+```
+
+The arithmetic mean of `selector(item)` over `items`, or `null` for an empty array or `null`.
+
+Example: `avgBy([{price: 10}, {price: 20}, {price: 30}], (item) -> item.price)` gives `20`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
 ### `base64Decode`
 
 ```lina
@@ -1205,6 +1231,32 @@ base64Encode(text: Null): Null
 The base64 text of the UTF-8 bytes of `text`.
 
 Example: `base64Encode("Lina")` gives `"TGluYQ=="`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `businessDaysBetween`
+
+```lina
+businessDaysBetween(start: Date | DateTime | LocalDateTime, end: Date | DateTime | LocalDateTime): Number
+businessDaysBetween(start: Null, end: Any): Null
+```
+
+The signed count of Monday–Friday business days between `start` (exclusive) and `end` (inclusive).
+
+Example: `businessDaysBetween(|2026-06-05|, |2026-06-09|)` gives `2`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `compact`
+
+```lina
+compact(items: Array<T>): Array<T>
+compact(items: Null): Null
+```
+
+Removes `null` items from an array while keeping order.
+
+Example: `compact([1, null, 2, null, 3])` gives `[1, 2, 3]`.
 
 Null first argument: propagates. Effects: none. Streams: no.
 
@@ -1259,6 +1311,19 @@ Example: `deepMerge({ship: {city: "Graz", zip: "8010"}}, {ship: {zip: "8020"}})`
 
 Null first argument: accepts. Effects: none. Streams: no.
 
+### `difference`
+
+```lina
+difference(left: Array<T>, right: Array<T>): Array<T>
+difference(left: Null, right: Any): Null
+```
+
+Distinct items in `left` that do not appear in `right` (by `==`), in `left`'s order.
+
+Example: `difference([1, 2, 3, 2], [2, 4])` gives `[1, 3]`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
 ### `distinct`
 
 ```lina
@@ -1283,6 +1348,44 @@ divideBy(items: Null, amount: Any): Null
 `lina::core::Objects::divideBy` for an object, `lina::core::Arrays::divideBy` otherwise.
 
 Example: `divideBy(["A1", "B2", "C3"], 2)` gives `[["A1", "B2"], ["C3"]]`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `ensureArray`
+
+```lina
+ensureArray(value: Any): Array
+```
+
+Returns `[]` for `null`, `value` unchanged when it is already an `Array`, and `[value]` for any other value.
+
+Example: `ensureArray({sku: "A1"})` gives `[{sku: "A1"}]`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `flattenDeep`
+
+```lina
+flattenDeep(items: Array): Array
+flattenDeep(items: Null): Null
+```
+
+Recursively flattens nested arrays of any depth into one flat array.
+
+Example: `flattenDeep([1, [2, [3, [4]]], 5])` gives `[1, 2, 3, 4, 5]`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `flattenObject`
+
+```lina
+flattenObject(object: Object, separator: String = "."): Object
+flattenObject(object: Null, separator: String = "."): Null
+```
+
+Flattens nested objects into a single-level object whose keys are joined by `separator` (default `"."`).
+
+Example: `flattenObject({user: {name: "Ada", addr: {city: "Graz"}}, active: true})` gives `{"user.name": "Ada", "user.addr.city": "Graz", active: true}`.
 
 Null first argument: propagates. Effects: none. Streams: no.
 
@@ -1312,6 +1415,19 @@ Example: `formatNumber(19.5, 2)` gives `"19.50"`.
 
 Null first argument: propagates. Effects: none. Streams: no.
 
+### `frequencies`
+
+```lina
+frequencies(items: Array): Object
+frequencies(items: Null): Null
+```
+
+Counts how many times each item occurs, returning an object keyed by item text in order of first appearance.
+
+Example: `frequencies(["EUR", "USD", "EUR", "GBP", "EUR"])` gives `{EUR: 3, USD: 1, GBP: 1}`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
 ### `fromEntries`
 
 ```lina
@@ -1325,6 +1441,43 @@ Example: `fromEntries([{key: "sku", value: "A1"}, {key: "qty", value: 2}])` give
 
 Null first argument: propagates. Effects: none. Streams: no.
 
+### `fromEpochMillis`
+
+```lina
+fromEpochMillis(millis: Number): DateTime
+fromEpochMillis(millis: Null): Null
+```
+
+The UTC `DateTime` for a Unix timestamp in milliseconds.
+
+Example: `fromEpochMillis(1767225600000)` gives `|2026-01-01T00:00:00Z|`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `getPath`
+
+```lina
+getPath(value: Any, path: String | Array<String | Number>): Any
+```
+
+Reads a nested value along a dot-separated path string (e.g. `"user.items.0.sku"`) or an array of keys and indexes; returns `null` when any step is missing.
+
+Example: `getPath({user: {tags: ["vip", "eu"]}}, "user.tags.1")` gives `"eu"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `hasPath`
+
+```lina
+hasPath(value: Any, path: String | Array<String | Number>): Boolean
+```
+
+True when every step of `path` exists in `value`, even if the leaf value itself is `null`.
+
+Example: `hasPath({user: {note: null}}, "user.note")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
 ### `hoursBetween`
 
 ```lina
@@ -1336,6 +1489,19 @@ Whole hours from `from` to `to`, negative when `to` is earlier. A LocalDateTime 
 Example: `hoursBetween(("2024-03-15T08:00:00" as LocalDateTime), ("2024-03-15T17:30:00" as LocalDateTime))` gives `9`.
 
 Null first argument: fails. Effects: none. Streams: no.
+
+### `inTimeZone`
+
+```lina
+inTimeZone(value: DateTime, zone: String | TimeZone): DateTime
+inTimeZone(value: Null, zone: Any): Null
+```
+
+The same instant expressed in `zone` (an IANA zone such as `"Europe/Vienna"` or an offset such as `"+02:00"`).
+
+Example: `inTimeZone("2026-06-01T12:00:00Z" as DateTime, "+02:00")` gives `|2026-06-01T14:00:00+02:00|`.
+
+Null first argument: propagates. Effects: none. Streams: no.
 
 ### `indexBy`
 
@@ -1349,6 +1515,70 @@ An object of the items by `key(item, index)`, which must be text. Keys are in or
 Example: `indexBy([{id: "A1", qty: 2}, {id: "B2", qty: 5}], (item) -> item.id)` gives `{A1: {id: "A1", qty: 2}, B2: {id: "B2", qty: 5}}`.
 
 Null first argument: propagates. Effects: none. Streams: no.
+
+### `intersection`
+
+```lina
+intersection(left: Array<T>, right: Array<T>): Array<T>
+intersection(left: Null, right: Any): Null
+```
+
+Distinct items present in both `left` and `right` (by `==`), in `left`'s order.
+
+Example: `intersection([1, 2, 3, 2], [2, 3, 4])` gives `[2, 3]`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `invert`
+
+```lina
+invert(object: Object): Object
+invert(object: Null): Null
+```
+
+Swaps each entry's key and scalar value (`{a: "x"}` becomes `{x: "a"}`).
+
+Example: `invert({DE: "Germany", AT: "Austria"})` gives `{Germany: "DE", Austria: "AT"}`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `isBusinessDay`
+
+```lina
+isBusinessDay(value: Date | DateTime | LocalDateTime): Boolean
+isBusinessDay(value: Null): Null
+```
+
+True when `value` falls on Monday through Friday.
+
+Example: `isBusinessDay(|2026-06-08|)` gives `true`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `isWeekend`
+
+```lina
+isWeekend(value: Date | DateTime | LocalDateTime): Boolean
+isWeekend(value: Null): Null
+```
+
+True when `value` falls on Saturday or Sunday.
+
+Example: `isWeekend(|2026-06-06|)` gives `true`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `mapKeysDeep`
+
+```lina
+mapKeysDeep(value: Any, mapper: (key: Key) -> String | Key): Any
+```
+
+Recursively transforms every object key at any depth (entering objects and arrays) with `mapper(key)`.
+
+Example: `mapKeysDeep({user_id: 1, ship_to: {zip_code: "1010"}}, (k) -> camelize(k))` gives `{userId: 1, shipTo: {zipCode: "1010"}}`.
+
+Null first argument: accepts. Effects: none. Streams: no.
 
 ### `mapValues`
 
@@ -1425,6 +1655,43 @@ Example: `quarter(("2024-08-15" as Date))` gives `3`.
 
 Null first argument: fails. Effects: none. Streams: no.
 
+### `removeEmpty`
+
+```lina
+removeEmpty(value: Any, deep: Boolean = false): Any
+```
+
+Removes entries or items that are `null`, blank strings, empty arrays, or empty objects. When `deep` is `true`, prunes recursively from the leaves up.
+
+Example: `removeEmpty({id: 1, name: "  ", tags: [], nested: {x: ""}}, true)` gives `{id: 1}`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `removeNulls`
+
+```lina
+removeNulls(value: Any, deep: Boolean = false): Any
+```
+
+Removes `null` entries from an object and `null` items from an array. When `deep` is `true`, recurses into nested objects and arrays.
+
+Example: `removeNulls({id: 1, note: null, meta: {tag: null, ok: true}}, true)` gives `{id: 1, meta: {ok: true}}`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `renameKeys`
+
+```lina
+renameKeys(object: Object, mapping: Object): Object
+renameKeys(object: Null, mapping: Object): Null
+```
+
+Renames entries of `object` whose key name appears in `mapping`, keeping entry order and untouched entries.
+
+Example: `renameKeys({first_name: "Ada", age: 36}, {first_name: "firstName"})` gives `{firstName: "Ada", age: 36}`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
 ### `scaleOf`
 
 ```lina
@@ -1478,6 +1745,19 @@ Example: `toBinary(10)` gives `"1010"`.
 
 Null first argument: propagates. Effects: none. Streams: no.
 
+### `toEpochMillis`
+
+```lina
+toEpochMillis(value: DateTime): Number
+toEpochMillis(value: Null): Null
+```
+
+Milliseconds since the Unix epoch (`1970-01-01T00:00:00Z`).
+
+Example: `toEpochMillis("2026-01-01T00:00:00Z" as DateTime)` gives `1767225600000`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
 ### `toHex`
 
 ```lina
@@ -1491,6 +1771,31 @@ toHex(value: Null): Null
 Example: `toHex(255)` gives `"ff"`.
 
 Null first argument: propagates. Effects: none. Streams: no.
+
+### `toUtc`
+
+```lina
+toUtc(value: DateTime): DateTime
+toUtc(value: Null): Null
+```
+
+The same instant expressed in UTC (`Z`).
+
+Example: `toUtc("2026-06-01T14:00:00+02:00" as DateTime)` gives `|2026-06-01T12:00:00Z|`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `union`
+
+```lina
+union(left: Array<T>, right: Array<T>): Array<T>
+```
+
+Distinct items from `left` followed by those from `right` (by `==`), in order of first appearance. A `null` side counts as empty.
+
+Example: `union([1, 2], [2, 3, 4])` gives `[1, 2, 3, 4]`.
+
+Null first argument: accepts. Effects: none. Streams: no.
 
 ### `urlDecode`
 
@@ -1538,6 +1843,19 @@ withScale(value: Null, scale: Number, mode: String = "halfUp"): Null
 The number rounded to `scale` fraction digits with `mode`. Trailing zeros are not kept: `withScale(19.995, 2)` is `20`.
 
 Example: `withScale(2.345, 2)` gives `2.35`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `zipToObject`
+
+```lina
+zipToObject(keys: Array<String>, values: Array<T>): Object
+zipToObject(keys: Null, values: Any): Null
+```
+
+Builds an object by pairing each key in `keys` with the item at the same index in `values` (stopping at the shorter array).
+
+Example: `zipToObject(["sku", "qty"], ["A1", 3])` gives `{sku: "A1", qty: 3}`.
 
 Null first argument: propagates. Effects: none. Streams: no.
 
@@ -2328,7 +2646,20 @@ Null first argument: none. Effects: clock. Streams: no.
 
 ## `lina::core::Numbers`
 
-6 functions.
+10 functions.
+
+### `clamp`
+
+```lina
+clamp(value: Number, min: Number, max: Number): Number
+clamp(value: Null, min: Number, max: Number): Null
+```
+
+Constrains `value` to the inclusive range `[min, max]`. Fails if `min > max`.
+
+Example: `clamp(150, 0, 100)` gives `100`.
+
+Null first argument: propagates. Effects: none. Streams: no.
 
 ### `fromBinary`
 
@@ -2367,6 +2698,45 @@ Reads an integer written in the given radix (2 to 36).
 Example: `Numbers::fromRadixNumber("zz", 36)` gives `1295`.
 
 Null first argument: fails. Effects: none. Streams: no.
+
+### `median`
+
+```lina
+median(items: Array<Number>): Number | Null
+median(items: Null): Null
+```
+
+The median of a numeric array, or `null` when empty or `null`.
+
+Example: `median([10, 2, 8, 4])` gives `6`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `roundTo`
+
+```lina
+roundTo(value: Number, decimals: Number): Number
+roundTo(value: Null, decimals: Number): Null
+```
+
+Rounds `value` half-up to `decimals` decimal places (non-negative whole number).
+
+Example: `roundTo(3.14159, 2)` gives `3.14`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `safeDivide`
+
+```lina
+safeDivide(numerator: Number, denominator: Number, fallback: Number = 0): Number
+safeDivide(numerator: Null, denominator: Number, fallback: Number = 0): Null
+```
+
+Divides `numerator` by `denominator`, returning `fallback` (default `0`) instead of failing when `denominator` is zero.
+
+Example: `safeDivide(100, 0, -1)` gives `-1`.
+
+Null first argument: propagates. Effects: none. Streams: no.
 
 ### `toBinary`
 
@@ -2636,7 +3006,7 @@ Null first argument: fails. Effects: none. Streams: no.
 
 ## `lina::core::Strings`
 
-47 functions.
+56 functions.
 
 ### `appendIfMissing`
 
@@ -2716,6 +3086,18 @@ Example: `Strings::collapse("aaabccc")` gives `["aaa", "b", "ccc"]`.
 
 Null first argument: propagates. Effects: none. Streams: no.
 
+### `containsIgnoreCase`
+
+```lina
+containsIgnoreCase(text: String | Null, needle: String): Boolean
+```
+
+True when `text` contains `needle` ignoring Unicode case; `false` when `text` is `null`.
+
+Example: `containsIgnoreCase("Lina Engine", "engine")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
 ### `countCharactersBy`
 
 ```lina
@@ -2755,6 +3137,30 @@ Like `underscore`, with dashes instead of underscores.
 Example: `Strings::dasherize("orderLineId")` gives `"order-line-id"`.
 
 Null first argument: propagates. Effects: none. Streams: no.
+
+### `defaultIfBlank`
+
+```lina
+defaultIfBlank(text: String | Null, fallback: String): String
+```
+
+Returns `fallback` when `text` is `null` or contains only whitespace, else returns `text` unchanged.
+
+Example: `defaultIfBlank("   ", "N/A")` gives `"N/A"`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `equalsIgnoreCase`
+
+```lina
+equalsIgnoreCase(left: String | Null, right: String | Null): Boolean
+```
+
+True when both texts are equal ignoring Unicode case, or when both are `null`.
+
+Example: `equalsIgnoreCase("Order", "ORDER")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
 
 ### `everyCharacter`
 
@@ -2949,6 +3355,19 @@ Example: `Strings::mapString("a1b2", (c, i) -> if (isEven(i)) upper(c) else c)` 
 
 Null first argument: propagates. Effects: none. Streams: no.
 
+### `normalizeWhitespace`
+
+```lina
+normalizeWhitespace(text: String): String
+normalizeWhitespace(text: Null): Null
+```
+
+Trims leading and trailing whitespace and collapses every internal run of whitespace into a single ASCII space.
+
+Example: `normalizeWhitespace("  hello\t\n  world   ")` gives `"hello world"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
 ### `ordinalize`
 
 ```lina
@@ -3066,6 +3485,19 @@ Example: `Strings::singularize("categories")` gives `"category"`.
 
 Null first argument: propagates. Effects: none. Streams: no.
 
+### `slugify`
+
+```lina
+slugify(text: String): String
+slugify(text: Null): Null
+```
+
+Turns `text` into a lowercase URL-safe slug: folds common Latin diacritics, replaces non-alphanumeric runs with `-`, and trims leading or trailing hyphens.
+
+Example: `slugify("Über Order #42!")` gives `"uber-order-42"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
 ### `someCharacter`
 
 ```lina
@@ -3167,6 +3599,58 @@ substringEvery(text: Null, amount: Any): Null
 Splits the text into pieces of `amount` characters, a whole number of at least 1; the last piece may be shorter.
 
 Example: `Strings::substringEvery("ABCDEFG", 3)` gives `["ABC", "DEF", "G"]`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `toConstantCase`
+
+```lina
+toConstantCase(text: String): String
+toConstantCase(text: Null): Null
+```
+
+Splits `text` into words and joins them in `UPPER_SNAKE_CASE`.
+
+Example: `toConstantCase("orderLineId")` gives `"ORDER_LINE_ID"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `toPascalCase`
+
+```lina
+toPascalCase(text: String): String
+toPascalCase(text: Null): Null
+```
+
+Splits `text` into words and joins them in UpperCamelCase (`PascalCase`).
+
+Example: `toPascalCase("order_line-id")` gives `"OrderLineId"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `toTitleCase`
+
+```lina
+toTitleCase(text: String): String
+toTitleCase(text: Null): Null
+```
+
+Splits `text` into words, capitalizes the first letter of each word, and joins them with spaces.
+
+Example: `toTitleCase("order_line-summary")` gives `"Order Line Summary"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `truncate`
+
+```lina
+truncate(text: String, maxLength: Number, suffix: String = "..."): String
+truncate(text: Null, maxLength: Number, suffix: String = "..."): Null
+```
+
+Shortens `text` to at most `maxLength` characters, ending with `suffix` (default `"..."`) when truncated.
+
+Example: `truncate("Hello, Lina runtime", 12)` gives `"Hello, Li..."`.
 
 Null first argument: propagates. Effects: none. Streams: no.
 
@@ -3698,7 +4182,7 @@ Null first argument: fails. Effects: none. Streams: no.
 
 ## `lina::core::URL`
 
-6 functions.
+8 functions.
 
 ### `compose`
 
@@ -3760,6 +4244,19 @@ Example: `URL::encodeURIComponent("blue mug & cup")` gives `"blue%20mug%20%26%20
 
 Null first argument: fails. Effects: none. Streams: no.
 
+### `parseQueryString`
+
+```lina
+parseQueryString(query: String): Object
+parseQueryString(query: Null): Null
+```
+
+Parses a URL query string (with or without a leading `?`) into an object, percent-decoding keys and values (`+` becomes space). Repeated keys are preserved in order.
+
+Example: `URL::parseQueryString("?q=blue%20mug&page=2")` gives `{q: "blue mug", page: "2"}`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
 ### `parseURI`
 
 ```lina
@@ -3771,6 +4268,19 @@ The parts of a URI: scheme, authority, user, host, port, path, query and fragmen
 Example: `URL::parseURI("https://shop.example:8443/orders?id=42#lines")` gives `{isValid: true, raw: "https://shop.example:8443/orders?id=42#lines", host: "shop.example", authority: "shop.example:8443", fragment: "lines", path: "/orders", port: 8443, query: "id=42", scheme: "https", isAbsolute: true, isOpaque: false}`.
 
 Null first argument: fails. Effects: none. Streams: no.
+
+### `toQueryString`
+
+```lina
+toQueryString(params: Object): String
+toQueryString(params: Null): Null
+```
+
+Encodes an object's entries as a URL query string (`key=value&...`), percent-encoding keys and values. Array values repeat the key for each non-null item; `null` entries are omitted.
+
+Example: `URL::toQueryString({q: "blue mug", page: 2, tag: ["sale", "new"]})` gives `"q=blue%20mug&page=2&tag=sale&tag=new"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
 
 ## `lina::module::Mime`
 
@@ -4442,9 +4952,109 @@ Example: `Tree::nodeExists({order: {status: "paid"}}, (v, p) -> v == "paid")` gi
 
 Null first argument: accepts. Effects: none. Streams: no.
 
+## `lina::util::Validate`
+
+8 functions.
+
+### `isEmail`
+
+```lina
+isEmail(text: String | Null): Boolean
+```
+
+True when `text` is a valid email address (`local@domain.tld`). Returns `false` for `null` or blank text.
+
+Example: `Validate::isEmail("ada@example.org")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `isIpv4`
+
+```lina
+isIpv4(text: String | Null): Boolean
+```
+
+True when `text` is a dotted-quad IPv4 address with four octets from `0` to `255` and no leading zeros.
+
+Example: `Validate::isIpv4("192.168.1.42")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `isJson`
+
+```lina
+isJson(text: String | Null): Boolean
+```
+
+True when `text` is a valid RFC 8259 JSON document.
+
+Example: `Validate::isJson("{\"id\":1,\"ok\":true}")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `isLuhn`
+
+```lina
+isLuhn(text: String | Null): Boolean
+```
+
+True when `text` passes the Luhn checksum (12 to 19 ASCII digits; spaces and hyphens are ignored).
+
+Example: `Validate::isLuhn("4532 0151 1283 0366")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `isPhoneE164`
+
+```lina
+isPhoneE164(text: String | Null): Boolean
+```
+
+True when `text` matches E.164 international phone format (`+` followed by 7 to 15 digits, starting with 1-9).
+
+Example: `Validate::isPhoneE164("+4315550199")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `isUrl`
+
+```lina
+isUrl(text: String | Null): Boolean
+```
+
+True when `text` is a valid `http` or `https` URL with a non-empty host.
+
+Example: `Validate::isUrl("https://lina.example/orders?page=1")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `isUuid`
+
+```lina
+isUuid(text: String | Null): Boolean
+```
+
+True when `text` is a canonical 36-character UUID (`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`), case-insensitively.
+
+Example: `Validate::isUuid("550e8400-e29b-41d4-a716-446655440000")` gives `true`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `missingFields`
+
+```lina
+missingFields(object: Object | Null, required: Array<String>): Array<String>
+```
+
+The names in `required` that are missing from `object` or whose value is `null`, in the order listed. For a `null` object, every required name is returned.
+
+Example: `Validate::missingFields({id: "A1", email: null}, ["id", "email", "total"])` gives `["email", "total"]`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
 ## `lina::util::Values`
 
-5 functions.
+9 functions.
 
 ### `attr`
 
@@ -4495,6 +5105,57 @@ Replaces every leaf whose last path element matches the selector: `value mask se
 Example: `Values::mask({card: "4111 1111", name: "Ana"}, "card") with "****"` gives `{card: "****", name: "Ana"}`.
 
 Null first argument: accepts. Effects: none. Streams: no.
+
+### `maskFields`
+
+```lina
+maskFields(value: Any, fields: Array<String>, replacement: Any = "***"): Any
+```
+
+Recursively masks every object entry at any depth whose key name is listed in `fields`. `replacement` may be a literal value (default `"***"`) or a function `(oldValue) -> newValue`.
+
+Example: `Values::maskFields({user: "Ada", auth: {password: "s3cr3t", token: "abc"}}, ["password", "token"])` gives `{user: "Ada", auth: {password: "***", token: "***"}}`.
+
+Null first argument: accepts. Effects: none. Streams: no.
+
+### `maskFirst`
+
+```lina
+maskFirst(text: String, keep: Number, maskChar: String = "*"): String
+maskFirst(text: Null, keep: Number, maskChar: String = "*"): Null
+```
+
+Keeps the first `keep` characters of `text` and masks every remaining character with `maskChar`.
+
+Example: `Values::maskFirst("secret123", 2)` gives `"se*******"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `maskLast`
+
+```lina
+maskLast(text: String, keep: Number, maskChar: String = "*"): String
+maskLast(text: Null, keep: Number, maskChar: String = "*"): Null
+```
+
+Keeps the last `keep` characters of `text` and masks every preceding character with `maskChar`.
+
+Example: `Values::maskLast("4111111111114242", 4)` gives `"************4242"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
+
+### `maskMiddle`
+
+```lina
+maskMiddle(text: String, keepStart: Number, keepEnd: Number, maskChar: String = "*"): String
+maskMiddle(text: Null, keepStart: Number, keepEnd: Number, maskChar: String = "*"): Null
+```
+
+Keeps `keepStart` leading and `keepEnd` trailing characters of `text` and masks everything between them with `maskChar`.
+
+Example: `Values::maskMiddle("ada@example.com", 2, 4)` gives `"ad*********.com"`.
+
+Null first argument: propagates. Effects: none. Streams: no.
 
 ### `update`
 

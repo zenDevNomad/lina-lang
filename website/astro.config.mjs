@@ -78,7 +78,7 @@ export default defineConfig({
                 errorOnLocalLinks: true,
                 errorOnFallbackPages: false,
                 // Application routes are checked against the built site by the browser tests.
-                exclude: ["/", "/playground/", "/playground/#*", "/tutorial/", "/tutorial/#*", "/download/", "/reference/", "/reference/#*", "/licenses/"].map(withBase),
+                exclude: ["/", "/playground/", "/playground/#*", "/tutorial/", "/tutorial/#*", "/download/", "/reference/", "/reference/#*", "/benchmarks/", "/connector/", "/licenses/"].map(withBase),
               }),
             ]),
         starlightLlmsTxt({

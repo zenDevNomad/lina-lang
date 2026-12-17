@@ -90,6 +90,32 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
         "Joins the text parts with each value percent-encoded as a URI component: compose([\"/orders/\", \"/lines\"], [id]) puts the encoded id between the two parts. There is one part more than values; any other count fails with `CoercionFailed`.",
         compose,
     ).example(r#"URL::compose(["https://shop.example/search?q=", ""], ["blue mug"])"#, r#""https://shop.example/search?q=blue%20mug""#);
+    r.func(
+        MODULE,
+        "toQueryString",
+        1,
+        1,
+        "toQueryString(params: Object): String\ntoQueryString(params: Null): Null",
+        "Encodes an object's entries as a URL query string (`key=value&...`), percent-encoding keys and values. Array values repeat the key for each non-null item; `null` entries are omitted.",
+        to_query_string,
+    )
+    .example(
+        r#"URL::toQueryString({q: "blue mug", page: 2, tag: ["sale", "new"]})"#,
+        r#""q=blue%20mug&page=2&tag=sale&tag=new""#,
+    );
+    r.func(
+        MODULE,
+        "parseQueryString",
+        1,
+        1,
+        "parseQueryString(query: String): Object\nparseQueryString(query: Null): Null",
+        "Parses a URL query string (with or without a leading `?`) into an object, percent-decoding keys and values (`+` becomes space). Repeated keys are preserved in order.",
+        parse_query_string,
+    )
+    .example(
+        r#"URL::parseQueryString("?q=blue%20mug&page=2")"#,
+        r#"{q: "blue mug", page: "2"}"#,
+    );
 }
 
 /// Characters `encodeURIComponent` keeps.
@@ -482,6 +508,90 @@ fn valid_hostname(host: &str) -> bool {
 
 fn valid_ipv6(address: &str) -> bool {
     address.parse::<std::net::Ipv6Addr>().is_ok()
+}
+
+fn scalar_query_text(v: &Value) -> Option<String> {
+    match v.plain() {
+        Value::String(s) => Some(s.to_string()),
+        Value::Key(k) => Some(k.name.to_string()),
+        Value::Number(n) => Some(n.to_canonical_string()),
+        Value::Bool(b) => Some(if *b { "true" } else { "false" }.to_owned()),
+        other => crate::coerce::to_string(other, None).ok(),
+    }
+}
+
+fn to_query_string(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let Some(obj) = first.as_object() else {
+        return Err(expecting("Object", first));
+    };
+    let mut parts = Vec::new();
+    for (key, value) in obj.entries() {
+        let enc_key = encode_component(&key.name);
+        match value.plain() {
+            Value::Null => {}
+            Value::Array(items) => {
+                for item in items.iter() {
+                    if !item.plain().is_null() {
+                        let text = scalar_query_text(item)
+                            .ok_or_else(|| expecting("String", item.plain()))?;
+                        parts.push(format!("{enc_key}={}", encode_component(&text)));
+                    }
+                }
+            }
+            other => {
+                let text = scalar_query_text(other)
+                    .ok_or_else(|| expecting("String", other))?;
+                parts.push(format!("{enc_key}={}", encode_component(&text)));
+            }
+        }
+    }
+    let out = Value::string(parts.join("&"));
+    interp.check_size(&out)?;
+    Ok(out)
+}
+
+fn parse_query_string(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let first = arg_at(args, 0).plain();
+    if first.is_null() {
+        return Ok(Value::Null);
+    }
+    let raw = text_arg(args, 0)?;
+    let query = raw.strip_prefix('?').unwrap_or(&raw);
+    let mut builder = ObjectBuilder::new();
+    if query.is_empty() {
+        return Ok(Value::Object(builder.build()));
+    }
+    for pair in query.split('&') {
+        if pair.is_empty() {
+            continue;
+        }
+        let (raw_k, raw_v) = match pair.split_once('=') {
+            Some((k, v)) => (k, v),
+            None => (pair, ""),
+        };
+        let key = percent_decode(raw_k, true).ok_or_else(|| {
+            RuntimeError::coercion(format!(
+                "`{}` is not valid URL encoding: a `%` must be followed by two hexadecimal digits of UTF-8 text",
+                crate::message::cut(raw_k)
+            ))
+            .with_kind_label(crate::error::kind::INVALID_ENCODING)
+        })?;
+        let val = percent_decode(raw_v, true).ok_or_else(|| {
+            RuntimeError::coercion(format!(
+                "`{}` is not valid URL encoding: a `%` must be followed by two hexadecimal digits of UTF-8 text",
+                crate::message::cut(raw_v)
+            ))
+            .with_kind_label(crate::error::kind::INVALID_ENCODING)
+        })?;
+        builder.push(key, Value::string(val));
+    }
+    let out = Value::Object(builder.build());
+    interp.check_size(&out)?;
+    Ok(out)
 }
 
 #[cfg(test)]

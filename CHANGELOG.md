@@ -2,6 +2,27 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow the policy in [docs/stability.md](docs/stability.md).
 
+## 0.1.0-rc2
+
+The second release candidate of 0.1.0, expanding the batteries-included standard library with 52 new everyday transformation, date, masking, URL, and validation helpers.
+
+### Standard library
+
+- **Object & deep transform utilities (`lina::Prelude`)**: added `renameKeys`, `mapKeysDeep`, `removeNulls`, `removeEmpty`, `flattenObject`, `getPath`, `hasPath`, and `invert`.
+- **Array & set utilities (`lina::Prelude`)**: added `ensureArray`, `compact`, `flattenDeep`, `frequencies`, `difference`, `intersection`, `union`, `zipToObject`, and `avgBy`.
+- **String utilities (`lina::core::Strings`)**: added `defaultIfBlank`, `normalizeWhitespace`, `slugify`, `truncate`, `equalsIgnoreCase`, `containsIgnoreCase`, `toPascalCase`, `toConstantCase`, and `toTitleCase`.
+- **Number utilities (`lina::core::Numbers`)**: added `clamp`, `roundTo`, `safeDivide`, and `median`.
+- **Epoch, time zone & business-day utilities (`lina::Prelude`)**: added `toEpochMillis`, `fromEpochMillis`, `toUtc`, `inTimeZone`, `isWeekend`, `isBusinessDay`, `addBusinessDays`, and `businessDaysBetween`.
+- **URL query-string utilities (`lina::core::URL`)**: added `toQueryString` and `parseQueryString`.
+- **String & multi-field masking (`lina::util::Values`)**: added `maskFirst`, `maskLast`, `maskMiddle`, and `maskFields`.
+- **Validation module (`lina::util::Validate`)**: new opt-in module providing `isEmail`, `isUuid`, `isUrl`, `isIpv4`, `isPhoneE164`, `isLuhn`, `isJson`, and `missingFields`.
+
+### Website & playground
+
+- **1-to-1 Benchmarks page**: added verified wall-time, peak-memory, and scaling comparisons across 10 transformation engines with side-by-side scripts.
+- **Single-file offline playground**: the browser WebAssembly playground can now be downloaded as a self-contained single HTML file (`lina-playground.html`) that runs offline directly via `file://`.
+- **Reference & overview**: updated the reference catalog, Why Lina overview, and embedding documentation for 0.1.0-rc2.
+
 ## 0.1.0-rc1
 
 The first release candidate of 0.1.0, the first public release.

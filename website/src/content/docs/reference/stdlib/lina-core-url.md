@@ -1,6 +1,6 @@
 ---
 title: "lina::core::URL"
-description: "Reference of the 6 functions of the Lina standard library module lina::core::URL."
+description: "Reference of the 8 functions of the Lina standard library module lina::core::URL."
 sidebar:
   order: 15
 tableOfContents:
@@ -20,7 +20,7 @@ The module percent-encodes and decodes text for URLs and splits a URI into
 its parts. Percent-encoding writes each character that is not kept as the
 `%XX` escapes of its UTF-8 bytes.
 
-6 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
+8 functions. Every example on this page runs as shown; its output is what the `lina` command printed.
 
 ## compose
 
@@ -292,6 +292,32 @@ URL.encodeURIComponent("Müller & Söhne/GmbH")
 
 **Null first argument:** fails · **Effects:** none · **Streams:** no
 
+## parseQueryString
+
+```text
+parseQueryString(query: String): Object
+parseQueryString(query: Null): Null
+```
+
+Parses a URL query string (with or without a leading `?`) into an object, percent-decoding keys and values (`+` becomes space). Repeated keys are preserved in order.
+
+Example:
+
+```lina test="parseQueryString"
+import URL from "lina::core::URL"
+---
+URL.parseQueryString("?q=blue%20mug&page=2")
+```
+
+```json test="parseQueryString" title="Output" output
+{
+  "q": "blue mug",
+  "page": "2"
+}
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
+
 ## parseURI
 
 ```text
@@ -392,6 +418,29 @@ URL.parseURI("mailto:billing@shop.example")
 ```
 
 **Null first argument:** fails · **Effects:** none · **Streams:** no
+
+## toQueryString
+
+```text
+toQueryString(params: Object): String
+toQueryString(params: Null): Null
+```
+
+Encodes an object's entries as a URL query string (`key=value&...`), percent-encoding keys and values. Array values repeat the key for each non-null item; `null` entries are omitted.
+
+Example:
+
+```lina test="toQueryString"
+import URL from "lina::core::URL"
+---
+URL.toQueryString({q: "blue mug", page: 2, tag: ["sale", "new"]})
+```
+
+```json test="toQueryString" title="Output" output
+"q=blue%20mug&page=2&tag=sale&tag=new"
+```
+
+**Null first argument:** propagates · **Effects:** none · **Streams:** no
 
 ## Types
 

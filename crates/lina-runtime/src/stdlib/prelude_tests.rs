@@ -298,3 +298,179 @@ fn base64_decode_reports_invalid_encoding() {
     assert_eq!(kind("/w=="), Some(("LR002", "CoercionFailed")));
     assert_eq!(kind("QQ=="), None);
 }
+
+#[test]
+fn tier_one_object_array_string_number_date_helpers() {
+    // Objects
+    assert_eq!(
+        lina(r#"renameKeys({first_name: "Ada", age: 36}, {first_name: "firstName"})"#),
+        r#"{"firstName": "Ada", "age": 36}"#
+    );
+    assert_eq!(
+        lina(r#"mapKeysDeep({user_id: 1, ship_to: [{zip_code: "1010"}]}, (k) -> camelize(k))"#),
+        r#"{"userId": 1, "shipTo": [{"zipCode": "1010"}]}"#
+    );
+    assert_eq!(
+        lina(r#"removeNulls({a: 1, b: null, c: {d: null, e: 2}}, true)"#),
+        r#"{"a": 1, "c": {"e": 2}}"#
+    );
+    assert_eq!(
+        lina(r#"removeEmpty({a: 1, b: "  ", c: [], d: {e: ""}}, true)"#),
+        r#"{"a": 1}"#
+    );
+    assert_eq!(
+        lina(r#"flattenObject({user: {name: "Ada", addr: {city: "Graz"}}, ok: true})"#),
+        r#"{"user.name": "Ada", "user.addr.city": "Graz", "ok": true}"#
+    );
+    assert_eq!(
+        lina(r#"getPath({user: {tags: ["vip", "eu"]}}, "user.tags.1")"#),
+        r#""eu""#
+    );
+    assert_eq!(
+        lina(r#"hasPath({user: {note: null}}, "user.note")"#),
+        "true"
+    );
+    assert_eq!(
+        lina(r#"hasPath({user: {}}, "user.note")"#),
+        "false"
+    );
+    assert_eq!(
+        lina(r#"invert({DE: "Germany", AT: "Austria"})"#),
+        r#"{"Germany": "DE", "Austria": "AT"}"#
+    );
+
+    // Arrays & sets
+    assert_eq!(lina(r#"ensureArray(null)"#), "[]");
+    assert_eq!(lina(r#"ensureArray(42)"#), "[42]");
+    assert_eq!(lina(r#"ensureArray([1, 2])"#), "[1, 2]");
+    assert_eq!(lina(r#"compact([1, null, 2, null, 3])"#), "[1, 2, 3]");
+    assert_eq!(lina(r#"flattenDeep([1, [2, [3, [4]]], 5])"#), "[1, 2, 3, 4, 5]");
+    assert_eq!(
+        lina(r#"frequencies(["EUR", "USD", "EUR"])"#),
+        r#"{"EUR": 2, "USD": 1}"#
+    );
+    assert_eq!(lina(r#"difference([1, 2, 3, 2], [2, 4])"#), "[1, 3]");
+    assert_eq!(lina(r#"intersection([1, 2, 3, 2], [2, 3, 4])"#), "[2, 3]");
+    assert_eq!(lina(r#"union([1, 2], [2, 3])"#), "[1, 2, 3]");
+    assert_eq!(
+        lina(r#"zipToObject(["sku", "qty"], ["A1", 3])"#),
+        r#"{"sku": "A1", "qty": 3}"#
+    );
+    assert_eq!(
+        lina(r#"avgBy([{p: 10}, {p: 20}, {p: 30}], (x) -> x.p)"#),
+        "20"
+    );
+
+    // Strings
+    assert_eq!(lina(r#"defaultIfBlank("  ", "N/A")"#), r#""N/A""#);
+    assert_eq!(lina(r#"defaultIfBlank(null, "N/A")"#), r#""N/A""#);
+    assert_eq!(lina(r#"defaultIfBlank("ok", "N/A")"#), r#""ok""#);
+    assert_eq!(
+        lina(r#"normalizeWhitespace("  a\t\n  b  ")"#),
+        r#""a b""#
+    );
+    assert_eq!(
+        lina(r#"slugify("Über Order #42!")"#),
+        r#""uber-order-42""#
+    );
+    assert_eq!(
+        lina(r#"truncate("Hello, Lina runtime", 12)"#),
+        r#""Hello, Li...""#
+    );
+    assert_eq!(lina(r#"equalsIgnoreCase("Order", "ORDER")"#), "true");
+    assert_eq!(lina(r#"containsIgnoreCase("Lina Engine", "engine")"#), "true");
+    assert_eq!(lina(r#"toPascalCase("order_line-id")"#), r#""OrderLineId""#);
+    assert_eq!(lina(r#"toConstantCase("orderLineId")"#), r#""ORDER_LINE_ID""#);
+    assert_eq!(
+        lina(r#"toTitleCase("order_line-summary")"#),
+        r#""Order Line Summary""#
+    );
+
+    // Numbers
+    assert_eq!(lina(r#"clamp(150, 0, 100)"#), "100");
+    assert_eq!(lina(r#"clamp(-5, 0, 100)"#), "0");
+    assert_eq!(lina(r#"roundTo(3.14159, 2)"#), "3.14");
+    assert_eq!(lina(r#"safeDivide(100, 0, -1)"#), "-1");
+    assert_eq!(lina(r#"safeDivide(10, 4)"#), "2.5");
+    assert_eq!(lina(r#"median([10, 2, 8, 4])"#), "6");
+    assert_eq!(lina(r#"median([10, 2, 8])"#), "8");
+
+    // Dates & business days
+    assert_eq!(
+        lina(r#"toEpochMillis("2026-01-01T00:00:00Z" as DateTime)"#),
+        "1767225600000"
+    );
+    assert_eq!(
+        lina(r#"fromEpochMillis(1767225600000)"#),
+        "|2026-01-01T00:00:00Z|"
+    );
+    assert_eq!(
+        lina(r#"toUtc("2026-06-01T14:00:00+02:00" as DateTime)"#),
+        "|2026-06-01T12:00:00Z|"
+    );
+    assert_eq!(
+        lina(r#"inTimeZone("2026-06-01T12:00:00Z" as DateTime, "+02:00")"#),
+        "|2026-06-01T14:00:00+02:00|"
+    );
+    assert_eq!(lina(r#"isWeekend(|2026-06-06|)"#), "true");
+    assert_eq!(lina(r#"isBusinessDay(|2026-06-08|)"#), "true");
+    assert_eq!(lina(r#"addBusinessDays(|2026-06-05|, 1)"#), "|2026-06-08|");
+    assert_eq!(lina(r#"addBusinessDays(|2026-06-06|, 5)"#), "|2026-06-12|");
+    assert_eq!(lina(r#"addBusinessDays(|2026-06-08|, -1)"#), "|2026-06-05|");
+    assert_eq!(lina(r#"businessDaysBetween(|2026-06-05|, |2026-06-09|)"#), "2");
+    assert_eq!(lina(r#"businessDaysBetween(|2026-06-09|, |2026-06-05|)"#), "-2");
+}
+
+#[test]
+fn url_masking_and_validate_modules() {
+    let run = |src: &str| eval(lina_lower::parse(src)).unwrap();
+    assert_eq!(
+        run(r#"%lina 0.1
+import * from lina::core::URL
+---
+toQueryString({q: "blue mug", page: 2, tag: ["sale", "new"], empty: null})"#),
+        r#""q=blue%20mug&page=2&tag=sale&tag=new""#
+    );
+    assert_eq!(
+        run(r#"%lina 0.1
+import * from lina::core::URL
+---
+parseQueryString("?q=blue%20mug&page=2")"#),
+        r#"{"q": "blue mug", "page": "2"}"#
+    );
+    assert_eq!(
+        run(r#"%lina 0.1
+import * from lina::util::Values
+---
+[maskFirst("secret123", 2), maskLast("4111111111114242", 4), maskMiddle("ada@example.com", 2, 4)]"#),
+        r#"["se*******", "************4242", "ad*********.com"]"#
+    );
+    assert_eq!(
+        run(r#"%lina 0.1
+import * from lina::util::Values
+---
+maskFields({user: "Ada", auth: {password: "s3cr3t", card: "4111111111114242"}}, ["password", "card"], (v) -> maskLast(v, 4))"#),
+        r#"{"user": "Ada", "auth": {"password": "**cr3t", "card": "************4242"}}"#
+    );
+    assert_eq!(
+        run(r#"%lina 0.1
+import * from lina::util::Validate
+---
+{
+  emailOk: isEmail("ada@example.org"),
+  emailBad: isEmail("not-an-email"),
+  uuidOk: isUuid("550e8400-e29b-41d4-a716-446655440000"),
+  urlOk: isUrl("https://lina.example/orders?page=1"),
+  urlBad: isUrl("ftp://lina.example"),
+  ipOk: isIpv4("192.168.1.42"),
+  ipBad: isIpv4("192.168.01.1"),
+  phoneOk: isPhoneE164("+4315550199"),
+  luhnOk: isLuhn("4532 0151 1283 0366"),
+  luhnBad: isLuhn("4532 0151 1283 0367"),
+  jsonOk: isJson("{\"id\":1}"),
+  jsonBad: isJson("{bad}"),
+  missing: missingFields({id: "A1", email: null}, ["id", "email", "total"])
+}"#),
+        r#"{"emailOk": true, "emailBad": false, "uuidOk": true, "urlOk": true, "urlBad": false, "ipOk": true, "ipBad": false, "phoneOk": true, "luhnOk": true, "luhnBad": false, "jsonOk": true, "jsonBad": false, "missing": ["email", "total"]}"#
+    );
+}
