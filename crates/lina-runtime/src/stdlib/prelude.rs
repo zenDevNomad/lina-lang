@@ -608,7 +608,10 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
         "Recursively flattens nested arrays of any depth into one flat array.",
         flatten_deep,
     )
-    .example(r#"flattenDeep([1, [2, [3, [4]]], 5])"#, r#"[1, 2, 3, 4, 5]"#);
+    .example(
+        r#"flattenDeep([1, [2, [3, [4]]], 5])"#,
+        r#"[1, 2, 3, 4, 5]"#,
+    );
     r.func(
         MODULE,
         "frequencies",
@@ -1494,14 +1497,14 @@ fn bool_opt(args: &[Value], index: usize, _name: &str) -> Result<bool> {
     }
 }
 
-fn remove_nulls(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+fn remove_nulls(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let deep = bool_opt(args, 1, "removeNulls")?;
-    prune_value(interp, arg_at(args, 0), false, deep, 0)
+    prune_value(arg_at(args, 0), false, deep, 0)
 }
 
-fn remove_empty(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+fn remove_empty(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let deep = bool_opt(args, 1, "removeEmpty")?;
-    prune_value(interp, arg_at(args, 0), true, deep, 0)
+    prune_value(arg_at(args, 0), true, deep, 0)
 }
 
 fn is_empty_value(v: &Value) -> bool {
@@ -1514,13 +1517,7 @@ fn is_empty_value(v: &Value) -> bool {
     }
 }
 
-fn prune_value(
-    interp: &mut Interp<'_>,
-    value: &Value,
-    drop_empty: bool,
-    deep: bool,
-    depth: usize,
-) -> Result<Value> {
+fn prune_value(value: &Value, drop_empty: bool, deep: bool, depth: usize) -> Result<Value> {
     if depth > 512 {
         return Err(RuntimeError::limit("maximum nesting depth exceeded"));
     }
@@ -1529,7 +1526,7 @@ fn prune_value(
             let mut entries = Vec::with_capacity(obj.len());
             for (k, v) in obj.entries() {
                 let next = if deep {
-                    prune_value(interp, v, drop_empty, true, depth + 1)?
+                    prune_value(v, drop_empty, true, depth.saturating_add(1))?
                 } else {
                     v.clone()
                 };
@@ -1548,7 +1545,7 @@ fn prune_value(
             let mut out = Vec::with_capacity(items.len());
             for item in items.iter() {
                 let next = if deep {
-                    prune_value(interp, item, drop_empty, true, depth + 1)?
+                    prune_value(item, drop_empty, true, depth.saturating_add(1))?
                 } else {
                     item.clone()
                 };
@@ -1580,14 +1577,13 @@ fn flatten_object(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resul
         Some(other) => strict_text_val(other)?.to_owned(),
     };
     let mut entries = Vec::new();
-    flatten_object_rec(interp, obj, "", &sep, &mut entries, 0)?;
+    flatten_object_rec(obj, "", &sep, &mut entries, 0)?;
     let out = Value::Object(Object::from_entries(entries));
     interp.check_size(&out)?;
     Ok(out)
 }
 
 fn flatten_object_rec(
-    interp: &mut Interp<'_>,
     obj: &Object,
     prefix: &str,
     sep: &str,
@@ -1605,7 +1601,7 @@ fn flatten_object_rec(
         };
         match v.plain() {
             Value::Object(nested) if !nested.is_empty() => {
-                flatten_object_rec(interp, nested, &key, sep, out, depth + 1)?;
+                flatten_object_rec(nested, &key, sep, out, depth.saturating_add(1))?;
             }
             _ => {
                 out.push((Key::from(key.as_str()), v.clone()));
@@ -1990,7 +1986,9 @@ fn to_utc(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value
         return Ok(Value::Null);
     }
     match first {
-        Value::DateTime(zoned) => Ok(Value::datetime(zoned.with_time_zone(jiff::tz::TimeZone::UTC))),
+        Value::DateTime(zoned) => Ok(Value::datetime(
+            zoned.with_time_zone(jiff::tz::TimeZone::UTC),
+        )),
         _ => Err(no_overload("toUtc", args)),
     }
 }
@@ -2118,10 +2116,7 @@ fn business_days_between(_interp: &mut Interp<'_>, args: &[Value], _span: Span) 
     } else {
         (end, start, -1i64)
     };
-    let total_days = lo
-        .until(hi)
-        .map_err(|_| out_of_range())?
-        .get_days();
+    let total_days = lo.until(hi).map_err(|_| out_of_range())?.get_days();
     let total = i64::from(total_days);
     let full_weeks = total / 7;
     let rem = total % 7;

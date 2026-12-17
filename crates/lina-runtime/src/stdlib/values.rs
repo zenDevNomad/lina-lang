@@ -623,10 +623,10 @@ fn mask_first(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Va
     let ch = mask_char_arg(args, 2)?;
     let chars: Vec<char> = s.chars().collect();
     let kept = keep.min(chars.len());
-    let masked_count = chars.len() - kept;
+    let masked_count = chars.len().saturating_sub(kept);
     let mut out = String::new();
-    for c in &chars[..kept] {
-        out.push(*c);
+    for &c in chars.iter().take(kept) {
+        out.push(c);
     }
     for _ in 0..masked_count {
         out.push_str(&ch);
@@ -646,13 +646,13 @@ fn mask_last(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Val
     let ch = mask_char_arg(args, 2)?;
     let chars: Vec<char> = s.chars().collect();
     let kept = keep.min(chars.len());
-    let masked_count = chars.len() - kept;
+    let masked_count = chars.len().saturating_sub(kept);
     let mut out = String::new();
     for _ in 0..masked_count {
         out.push_str(&ch);
     }
-    for c in &chars[masked_count..] {
-        out.push(*c);
+    for &c in chars.iter().skip(masked_count) {
+        out.push(c);
     }
     let val = Value::string(out);
     interp.check_size(&val)?;
@@ -672,17 +672,17 @@ fn mask_middle(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<V
     if keep_start.saturating_add(keep_end) >= chars.len() {
         return Ok(Value::string(s.to_owned()));
     }
-    let tail_start = chars.len() - keep_end;
-    let masked_count = tail_start - keep_start;
+    let tail_start = chars.len().saturating_sub(keep_end);
+    let masked_count = tail_start.saturating_sub(keep_start);
     let mut out = String::new();
-    for c in &chars[..keep_start] {
-        out.push(*c);
+    for &c in chars.iter().take(keep_start) {
+        out.push(c);
     }
     for _ in 0..masked_count {
         out.push_str(&ch);
     }
-    for c in &chars[tail_start..] {
-        out.push(*c);
+    for &c in chars.iter().skip(tail_start) {
+        out.push(c);
     }
     let val = Value::string(out);
     interp.check_size(&val)?;
@@ -698,10 +698,7 @@ fn mask_fields(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Va
     for item in field_arr {
         targets.insert(strict_text(item)?.to_owned());
     }
-    let replacement = args
-        .get(2)
-        .cloned()
-        .unwrap_or_else(|| Value::string("***"));
+    let replacement = args.get(2).cloned().unwrap_or_else(|| Value::string("***"));
     mask_fields_rec(interp, arg_at(args, 0), &targets, &replacement, span, 0)
 }
 
@@ -726,7 +723,14 @@ fn mask_fields_rec(
                     }
                 } else {
                     with_stack(|| {
-                        mask_fields_rec(interp, v, targets, replacement, span, depth.saturating_add(1))
+                        mask_fields_rec(
+                            interp,
+                            v,
+                            targets,
+                            replacement,
+                            span,
+                            depth.saturating_add(1),
+                        )
                     })?
                 };
                 entries.push((k.clone(), next));
@@ -737,7 +741,14 @@ fn mask_fields_rec(
             let mut out = Vec::with_capacity(items.len());
             for item in items.iter() {
                 out.push(with_stack(|| {
-                    mask_fields_rec(interp, item, targets, replacement, span, depth.saturating_add(1))
+                    mask_fields_rec(
+                        interp,
+                        item,
+                        targets,
+                        replacement,
+                        span,
+                        depth.saturating_add(1),
+                    )
                 })?);
             }
             Ok(rebuild(value, Value::array(out)))

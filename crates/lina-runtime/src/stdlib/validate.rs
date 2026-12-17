@@ -53,7 +53,10 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
         is_url,
     )
     .nulls(NullPolicy::Accepts)
-    .example(r#"Validate::isUrl("https://lina.example/orders?page=1")"#, r#"true"#);
+    .example(
+        r#"Validate::isUrl("https://lina.example/orders?page=1")"#,
+        r#"true"#,
+    );
 
     r.func(
         MODULE,
@@ -132,21 +135,29 @@ fn opt_text(args: &[Value], _name: &str) -> Result<Option<String>> {
 }
 
 fn is_email(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    static RE: OnceLock<Regex> = OnceLock::new();
+    static RE: OnceLock<Option<Regex>> = OnceLock::new();
     let Some(text) = opt_text(args, "isEmail")? else {
         return Ok(Value::Bool(false));
     };
     if text.len() > 254 {
         return Ok(Value::Bool(false));
     }
-    let re = RE.get_or_init(|| {
-        Regex::new(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$")
-            .expect("valid regex")
-    });
+    let Some(re) = RE
+        .get_or_init(|| {
+            Regex::new(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$")
+                .ok()
+        })
+        .as_ref()
+    else {
+        return Ok(Value::Bool(false));
+    };
     let valid = re.is_match(&text)
         && !text.starts_with('.')
         && !text.contains("..")
-        && !text.split('@').next().is_some_and(|local| local.ends_with('.'));
+        && !text
+            .split('@')
+            .next()
+            .is_some_and(|local| local.ends_with('.'));
     Ok(Value::Bool(valid))
 }
 
@@ -217,9 +228,8 @@ fn is_phone_e164(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resul
         return Ok(Value::Bool(false));
     };
     let bytes = rest.as_bytes();
-    let valid = (7..=15).contains(&bytes.len())
-        && bytes[0] != b'0'
-        && bytes.iter().all(u8::is_ascii_digit);
+    let valid =
+        (7..=15).contains(&bytes.len()) && bytes[0] != b'0' && bytes.iter().all(u8::is_ascii_digit);
     Ok(Value::Bool(valid))
 }
 
@@ -249,7 +259,7 @@ fn is_luhn(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Valu
             sum += d;
         }
     }
-    Ok(Value::Bool(sum % 10 == 0))
+    Ok(Value::Bool(sum.is_multiple_of(10)))
 }
 
 fn is_json(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
@@ -286,7 +296,7 @@ fn missing_fields(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resul
                 let present = obj
                     .entries()
                     .iter()
-                    .any(|(k, v)| &*k.name == name && !v.plain().is_null());
+                    .any(|(k, v)| *k.name == name && !v.plain().is_null());
                 if !present {
                     missing.push(Value::string(name));
                 }

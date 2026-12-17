@@ -330,10 +330,7 @@ fn tier_one_object_array_string_number_date_helpers() {
         lina(r#"hasPath({user: {note: null}}, "user.note")"#),
         "true"
     );
-    assert_eq!(
-        lina(r#"hasPath({user: {}}, "user.note")"#),
-        "false"
-    );
+    assert_eq!(lina(r#"hasPath({user: {}}, "user.note")"#), "false");
     assert_eq!(
         lina(r#"invert({DE: "Germany", AT: "Austria"})"#),
         r#"{"Germany": "DE", "Austria": "AT"}"#
@@ -344,7 +341,10 @@ fn tier_one_object_array_string_number_date_helpers() {
     assert_eq!(lina(r#"ensureArray(42)"#), "[42]");
     assert_eq!(lina(r#"ensureArray([1, 2])"#), "[1, 2]");
     assert_eq!(lina(r#"compact([1, null, 2, null, 3])"#), "[1, 2, 3]");
-    assert_eq!(lina(r#"flattenDeep([1, [2, [3, [4]]], 5])"#), "[1, 2, 3, 4, 5]");
+    assert_eq!(
+        lina(r#"flattenDeep([1, [2, [3, [4]]], 5])"#),
+        "[1, 2, 3, 4, 5]"
+    );
     assert_eq!(
         lina(r#"frequencies(["EUR", "USD", "EUR"])"#),
         r#"{"EUR": 2, "USD": 1}"#
@@ -365,22 +365,22 @@ fn tier_one_object_array_string_number_date_helpers() {
     assert_eq!(lina(r#"defaultIfBlank("  ", "N/A")"#), r#""N/A""#);
     assert_eq!(lina(r#"defaultIfBlank(null, "N/A")"#), r#""N/A""#);
     assert_eq!(lina(r#"defaultIfBlank("ok", "N/A")"#), r#""ok""#);
-    assert_eq!(
-        lina(r#"normalizeWhitespace("  a\t\n  b  ")"#),
-        r#""a b""#
-    );
-    assert_eq!(
-        lina(r#"slugify("Über Order #42!")"#),
-        r#""uber-order-42""#
-    );
+    assert_eq!(lina(r#"normalizeWhitespace("  a\t\n  b  ")"#), r#""a b""#);
+    assert_eq!(lina(r#"slugify("Über Order #42!")"#), r#""uber-order-42""#);
     assert_eq!(
         lina(r#"truncate("Hello, Lina runtime", 12)"#),
         r#""Hello, Li...""#
     );
     assert_eq!(lina(r#"equalsIgnoreCase("Order", "ORDER")"#), "true");
-    assert_eq!(lina(r#"containsIgnoreCase("Lina Engine", "engine")"#), "true");
+    assert_eq!(
+        lina(r#"containsIgnoreCase("Lina Engine", "engine")"#),
+        "true"
+    );
     assert_eq!(lina(r#"toPascalCase("order_line-id")"#), r#""OrderLineId""#);
-    assert_eq!(lina(r#"toConstantCase("orderLineId")"#), r#""ORDER_LINE_ID""#);
+    assert_eq!(
+        lina(r#"toConstantCase("orderLineId")"#),
+        r#""ORDER_LINE_ID""#
+    );
     assert_eq!(
         lina(r#"toTitleCase("order_line-summary")"#),
         r#""Order Line Summary""#
@@ -417,8 +417,14 @@ fn tier_one_object_array_string_number_date_helpers() {
     assert_eq!(lina(r#"addBusinessDays(|2026-06-05|, 1)"#), "|2026-06-08|");
     assert_eq!(lina(r#"addBusinessDays(|2026-06-06|, 5)"#), "|2026-06-12|");
     assert_eq!(lina(r#"addBusinessDays(|2026-06-08|, -1)"#), "|2026-06-05|");
-    assert_eq!(lina(r#"businessDaysBetween(|2026-06-05|, |2026-06-09|)"#), "2");
-    assert_eq!(lina(r#"businessDaysBetween(|2026-06-09|, |2026-06-05|)"#), "-2");
+    assert_eq!(
+        lina(r#"businessDaysBetween(|2026-06-05|, |2026-06-09|)"#),
+        "2"
+    );
+    assert_eq!(
+        lina(r#"businessDaysBetween(|2026-06-09|, |2026-06-05|)"#),
+        "-2"
+    );
 }
 
 #[test]

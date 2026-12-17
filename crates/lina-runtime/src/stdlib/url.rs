@@ -543,8 +543,7 @@ fn to_query_string(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resu
                 }
             }
             other => {
-                let text = scalar_query_text(other)
-                    .ok_or_else(|| expecting("String", other))?;
+                let text = scalar_query_text(other).ok_or_else(|| expecting("String", other))?;
                 parts.push(format!("{enc_key}={}", encode_component(&text)));
             }
         }

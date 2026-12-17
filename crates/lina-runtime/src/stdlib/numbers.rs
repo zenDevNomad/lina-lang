@@ -350,10 +350,16 @@ fn median(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value
     nums.sort();
     let mid = nums.len() / 2;
     if nums.len() % 2 == 1 {
-        Ok(Value::Number(nums[mid].clone()))
+        let Some(middle) = nums.get(mid) else {
+            return Ok(Value::Null);
+        };
+        Ok(Value::Number(middle.clone()))
     } else {
-        let sum = nums[mid - 1]
-            .add(&nums[mid])
+        let (Some(left), Some(right)) = (nums.get(mid.saturating_sub(1)), nums.get(mid)) else {
+            return Ok(Value::Null);
+        };
+        let sum = left
+            .add(right)
             .map_err(|_| RuntimeError::arithmetic("numeric overflow"))?;
         let avg = sum
             .div(&Number::from(2i64))

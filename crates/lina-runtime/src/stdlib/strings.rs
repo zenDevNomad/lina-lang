@@ -351,10 +351,7 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
         contains_ignore_case,
     )
     .nulls(crate::registry::NullPolicy::Accepts)
-    .example(
-        r#"containsIgnoreCase("Lina Engine", "engine")"#,
-        r#"true"#,
-    );
+    .example(r#"containsIgnoreCase("Lina Engine", "engine")"#, r#"true"#);
     r.func(
         MODULE,
         "toPascalCase",
