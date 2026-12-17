@@ -30,8 +30,9 @@ cpSync("dist",site,{recursive:true});
 
 const downloads = join(site,"cli");
 mkdirSync(downloads);
+const publishOrigin = process.env.STAGE_ORIGIN ?? production;
 async function publishedArchive(file) {
-  const response = await fetch(production+"/cli/"+file);
+  const response = await fetch(publishOrigin+"/cli/"+file);
   if (!response.ok) throw new Error(`Could not download ${file} (HTTP ${response.status})`);
   return new Uint8Array(await response.arrayBuffer());
 }

@@ -39,7 +39,7 @@ Publisher: Maximilian Ralser
 PublisherUrl: https://ralser.me/
 PublisherSupportUrl: {repo}/issues
 PackageName: Lina
-PackageUrl: https://lina-lang.up.railway.app/
+PackageUrl: https://lina.ralsr.de/
 License: Apache-2.0
 LicenseUrl: {repo}/blob/cli-{version}/LICENSE
 ShortDescription: Data transformation language, command-line tool and language server.
@@ -71,7 +71,7 @@ Installers:
     <version>{version}</version>
     <authors>Maximilian Ralser</authors>
     <title>Lina</title>
-    <projectUrl>https://lina-lang.up.railway.app/</projectUrl>
+    <projectUrl>https://lina.ralsr.de/</projectUrl>
     <licenseUrl>{repo}/blob/cli-{version}/LICENSE</licenseUrl>
     <description>Lina data transformation language, CLI and language server for Windows x64.</description>
     <tags>lina cli data-transformation</tags>

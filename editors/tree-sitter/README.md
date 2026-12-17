@@ -22,7 +22,7 @@ The [Helix configuration directory](https://docs.helix-editor.com/configuration.
 1. Append the contents of [languages.toml](helix/languages.toml) to `languages.toml` in that directory. If you restrict builds with `use-grammars`, make sure the list allows `lina`. Keep that setting above the first table.
 2. Create `runtime/queries/lina/` in the same directory. Copy both [`.scm` files](helix/runtime/queries/lina) directly into it.
 3. Run `hx --grammar fetch` and `hx --grammar build`. By default these commands fetch and build [all configured grammars](https://docs.helix-editor.com/languages.html#choosing-grammars).
-4. Run `hx --health lina` to check the parser and highlighting. For diagnostics and completion, put `lina-lsp` from the [CLI download](https://lina-lang.up.railway.app/download/) on your `PATH`.
+4. Run `hx --health lina` to check the parser and highlighting. For diagnostics and completion, put `lina-lsp` from the [CLI download](https://lina.ralsr.de/download/) on your `PATH`.
 
 ## Zed
 

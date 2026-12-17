@@ -1,6 +1,6 @@
 # Lina website
 
-[Main site](https://lina-lang.up.railway.app/) · [Playground](https://lina-lang.up.railway.app/playground/) · [Tutorial](https://lina-lang.up.railway.app/tutorial/) · [Reference](https://lina-lang.up.railway.app/reference/) · [Downloads](https://lina-lang.up.railway.app/download/)
+[Main site](https://lina.ralsr.de/) · [Playground](https://lina.ralsr.de/playground/) · [Tutorial](https://lina.ralsr.de/tutorial/) · [Reference](https://lina.ralsr.de/reference/) · [Downloads](https://lina.ralsr.de/download/)
 
 Astro builds the application pages and Starlight builds the documentation. Caddy serves the static output on Railway. No application server, database or server-side script evaluation is required. Each editor starts a dedicated Web Worker running the Rust engine compiled to WebAssembly. The home page never starts that worker. Its movie loads on demand.
 

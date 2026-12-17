@@ -2,7 +2,7 @@
 title: C
 description: Embed Lina in C, or any language with a C foreign function interface, through the lina_capi library and lina.h.
 sidebar:
-  order: 8
+  order: 9
 ---
 
 `crates/lina-capi` exposes the engine as a C library with a stable ABI. The Java binding is built on it, and so can bindings for Go, C#, Swift or any other language with a C FFI.

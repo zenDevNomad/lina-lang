@@ -91,7 +91,7 @@ On the [download page](/lina/download/), choose your platform and open **Verify 
 
 The command checks a signed statement from [Lina’s signing workflow](https://github.com/zenDevNomad/lina-lang/blob/main/.github/workflows/sign-downloads.yml) on `main`. It confirms that the project approved the exact bytes you downloaded. The tools are built separately. The [manifest](https://github.com/zenDevNomad/lina-lang/blob/main/website/src/generated/downloads.json) records their build revision and checksums.
 
-To check the Rust source archive, either extracted executable or the [browser engine](https://lina-lang.up.railway.app/playground/lina.wasm), replace the archive filename in the command with the path to that file. Stop if verification fails.
+To check the Rust source archive, either extracted executable or the [browser engine](https://lina.ralsr.de/playground/lina.wasm), replace the archive filename in the command with the path to that file. Stop if verification fails.
 
 On macOS, you can check the Apple Developer ID signature on the extracted binaries with `codesign --verify --strict lina lina-lsp` (or `codesign -dv lina` to inspect the certificate). Gatekeeper may block a browser download because the Mac binaries are not notarized. Windows may show an unknown publisher warning because the executables have no Authenticode signature.
 

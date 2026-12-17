@@ -1,0 +1,72 @@
+---
+import { withBase } from "../site.mjs";
+
+interface Props {
+  light: string;
+  dark: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  lazy?: boolean;
+}
+
+const { light, dark, alt, width = 2880, height = 1800, lazy = false } = Astro.props;
+---
+
+<figure class="lina-shot not-content">
+  <img
+    class="shot-light"
+    src={withBase(light)}
+    width={width}
+    height={height}
+    loading={lazy ? "lazy" : undefined}
+    alt={alt}
+  />
+  <img
+    class="shot-dark"
+    src={withBase(dark)}
+    width={width}
+    height={height}
+    loading={lazy ? "lazy" : undefined}
+    alt={alt}
+  />
+  <figcaption><slot /></figcaption>
+</figure>
+
+<style>
+  .lina-shot {
+    margin: 1.5rem 0;
+    background: var(--sl-color-gray-7, var(--soft));
+    border: 1px solid var(--sl-color-hairline, var(--line));
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .lina-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--sl-color-hairline, var(--line));
+  }
+  .lina-shot img.shot-dark {
+    display: none;
+  }
+  :global(html[data-theme="dark"]) .lina-shot img.shot-light {
+    display: none;
+  }
+  :global(html[data-theme="dark"]) .lina-shot img.shot-dark {
+    display: block;
+  }
+  .lina-shot figcaption {
+    padding: 0.85rem 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--sl-color-gray-2, var(--body));
+  }
+  .lina-shot figcaption :global(strong) {
+    color: var(--sl-color-white, var(--ink));
+  }
+  .lina-shot figcaption :global(code) {
+    font-family: var(--sl-font-mono);
+    font-size: 0.85em;
+  }
+</style>

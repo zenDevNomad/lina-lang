@@ -47,10 +47,28 @@ function text(file) {
 // Lock-file integrity hashes are base64 and may spell anything.
 const IGNORED_LINE = /^\s*"integrity": "sha\d+-/;
 
-// The public 1-to-1 benchmarks page, its harness, and the connector showcase
-// page reference peer tools/runtimes by name, so those specific files are
-// exempt from the repository-wide guard.
-const BENCHMARK_EXEMPT = /^(?:website\/)?(?:src\/(?:pages\/(?:benchmarks|connector)\.astro|client\/benchmarks\.ts|generated\/benchmarks\.json|content\/docs\/embedding\/index\.md)|scripts\/run-benchmarks\.mjs|dist\/(?:benchmarks|connector|embedding)\/index\.html|dist\/_astro\/(?:benchmarks|connector)\.[^/]+\.(?:js|css)|dist\/playground\/lina-playground\.html|dist\/llms(?:-full|-small)?\.txt|dist\/embedding(?:\.md|\/index\.md))$/;
+// The public 1-to-1 benchmarks page, its harness, and the connector embedding
+// page (any .mdx page under src/content/docs/embedding/) reference peer
+// tools/runtimes by name, so those specific files — and Starlight's generated
+// sidebar/pagination/sitemap links to them — are exempt from the guard.
+const embeddingDir = join(site, "src/content/docs/embedding");
+const exemptEmbeddingSlugs = existsSync(embeddingDir)
+  ? readdirSync(embeddingDir)
+      .filter((entry) => entry.endsWith(".mdx"))
+      .map((entry) => entry.slice(0, -4))
+  : [];
+const exemptSlugPattern = exemptEmbeddingSlugs.length
+  ? exemptEmbeddingSlugs.map((slug) => slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")
+  : null;
+const BENCHMARK_EXEMPT = new RegExp(
+  `^(?:website/)?(?:src/(?:pages/benchmarks\\.astro|client/benchmarks\\.ts|generated/benchmarks\\.json|content/docs/embedding/(?:index\\.md${exemptSlugPattern ? `|(?:${exemptSlugPattern})\\.mdx` : ""}))|scripts/run-benchmarks\\.mjs|dist/(?:benchmarks|embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""})/index\\.html|dist/_astro/benchmarks\\.[^/]+\\.(?:js|css)|dist/playground/lina-playground\\.html|dist/llms(?:-full|-small)?\\.txt|dist/embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""}(?:\\.md|/index\\.md))$`,
+);
+const EXEMPT_NAV_LINK = exemptSlugPattern
+  ? new RegExp(
+      `<a [^>]*href="[^"]*/embedding/(?:${exemptSlugPattern})/"[^>]*>.*?</a>|<loc>[^<]*/embedding/(?:${exemptSlugPattern})/</loc>`,
+      "g",
+    )
+  : null;
 
 // Lezer stores the YAML parser automaton as packed bytes in a JS string.
 // In built bundles, treat only an exact copy of the installed parser's
@@ -89,6 +107,9 @@ for (const file of scanned) {
     if (IGNORED_LINE.test(line)) return;
     if (yamlStates && name.startsWith("dist/") && name.endsWith(".js") && line.includes("states:")) {
       line = line.replaceAll(yamlStates, "x".repeat(yamlStates.length));
+    }
+    if (EXEMPT_NAV_LINK && !repoMode && name.startsWith("dist/") && (name.endsWith(".html") || name.endsWith(".xml"))) {
+      line = line.replace(EXEMPT_NAV_LINK, "");
     }
     const found = firstMatch(line);
     if (found) hits.push(`${relative(base, file)}:${index + 1}:${found.index + 1}: a forbidden term (${found.length} characters)`);

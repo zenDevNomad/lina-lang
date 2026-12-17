@@ -31,7 +31,7 @@ config = {
     "platform": "linux",
     "version_schema": "none",
     "maintainer": "Maximilian Ralser <maximilian@ralser.business>",
-    "homepage": "https://lina-lang.up.railway.app/",
+    "homepage": "https://lina.ralsr.de/",
     "description": "Lina data transformation language, CLI and language server",
     "license": "Apache-2.0",
     "contents": contents,

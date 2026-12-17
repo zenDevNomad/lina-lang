@@ -10,5 +10,5 @@ export function withBase(path) {
   return `${base.replace(/\/$/, "")}${path}`;
 }
 
-/** The CLI archives are published on the Railway origin. */
-export const production = "https://lina-lang.up.railway.app";
+/** The CLI archives are published on the production origin. */
+export const production = "https://lina.ralsr.de";

@@ -19,7 +19,7 @@ const groups = [
       ))}
     </div>
     <div class="fine">
-      <span>© Lina contributors</span>
+      <span>Created by <a href="https://ralser.me/en/#lina">Maximilian Ralser</a> · Apache-2.0</span>
       <a href={withBase("/reference/changelog/")}>Changelog</a>
       <a href={withBase("/licenses/")}>Licenses</a>
       <a href="https://github.com/zenDevNomad/lina-lang">GitHub</a>
@@ -37,6 +37,8 @@ const groups = [
   a:hover { color:var(--link); text-decoration:underline; }
   .fine { padding:24px 0; border-top:1px solid var(--line); display:flex; gap:20px; color:var(--dim); font-size:.85rem; }
   .fine span { margin-right:auto; }
+  .fine span a { color:var(--ink); font-weight:500; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.22em; }
+  .fine span a:hover { color:var(--link); text-decoration-color:currentColor; }
   @media(max-width: 46rem) {
     .top { grid-template-columns: 1fr 1fr; gap:32px 12px; padding-block:40px; font-size:.875rem; }
     .fine { gap:16px; flex-wrap:wrap; }

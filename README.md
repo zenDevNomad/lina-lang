@@ -4,7 +4,7 @@ Lina is an open-source language for transforming data. It reads JSON, XML, CSV, 
 
 A script is a `.lina` file: a header that declares inputs, output, types and functions, then `---` and the expression that produces the result.
 
-[Try Lina in the playground](https://lina-lang.up.railway.app/playground/) · [Take the interactive tutorial](https://lina-lang.up.railway.app/tutorial/) · [Look up a function](https://lina-lang.up.railway.app/reference/) · [Download the CLI](https://lina-lang.up.railway.app/download/)
+[Try Lina in the playground](https://lina.ralsr.de/playground/) · [Take the interactive tutorial](https://lina.ralsr.de/tutorial/) · [Look up a function](https://lina.ralsr.de/reference/) · [Download the CLI](https://lina.ralsr.de/download/)
 
 [Maximilian Ralser](https://ralser.me/en/#lina) created Lina. The source is available under the [Apache License 2.0](LICENSE).
 

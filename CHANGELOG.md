@@ -4,7 +4,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## 0.1.0-rc2
 
-The second release candidate of 0.1.0, expanding the batteries-included standard library with 52 new everyday transformation, date, masking, URL, and validation helpers.
+The second release candidate of 0.1.0, expanding the standard library with 52 new transformation, date, masking, URL, and validation helpers.
 
 ### Standard library
 

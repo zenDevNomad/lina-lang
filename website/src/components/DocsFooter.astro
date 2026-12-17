@@ -1,0 +1,28 @@
+---
+import Default from "@astrojs/starlight/components/Footer.astro";
+---
+
+<Default><slot /></Default>
+<p class="lina-docs-credit">
+  Created by <a href="https://ralser.me/en/#lina">Maximilian Ralser</a> · Apache-2.0 · <a href="https://github.com/zenDevNomad/lina-lang">GitHub</a>
+</p>
+
+<style>
+  .lina-docs-credit {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+  .lina-docs-credit a {
+    color: var(--sl-color-gray-2);
+    text-decoration: underline;
+    text-decoration-color: var(--sl-color-hairline-shade);
+    text-underline-offset: 0.2em;
+  }
+  .lina-docs-credit a:hover {
+    color: var(--sl-color-accent);
+    text-decoration-color: currentColor;
+  }
+</style>

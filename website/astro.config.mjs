@@ -57,6 +57,7 @@ export default defineConfig({
       disable404Route: true,
       customCss: ["./src/styles/custom.css"],
       components: {
+        Footer: "./src/components/DocsFooter.astro",
         Header: "./src/components/Header.astro",
         MobileMenuFooter: "./src/components/MobileMenuFooter.astro",
         PageTitle: "./src/components/PageTitle.astro",
@@ -78,7 +79,7 @@ export default defineConfig({
                 errorOnLocalLinks: true,
                 errorOnFallbackPages: false,
                 // Application routes are checked against the built site by the browser tests.
-                exclude: ["/", "/playground/", "/playground/#*", "/tutorial/", "/tutorial/#*", "/download/", "/reference/", "/reference/#*", "/benchmarks/", "/connector/", "/licenses/"].map(withBase),
+                exclude: ["/", "/playground/", "/playground/#*", "/tutorial/", "/tutorial/#*", "/download/", "/reference/", "/reference/#*", "/benchmarks/", "/licenses/"].map(withBase),
               }),
             ]),
         starlightLlmsTxt({

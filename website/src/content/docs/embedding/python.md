@@ -2,7 +2,7 @@
 title: Python
 description: Compile and run Lina scripts from Python with the ralsr-lina package.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 Use CPython 3.9 or newer with Git and Rust 1.95 or newer installed. In a virtual environment, build the native extension from the public Git tag. The package is not published on PyPI.

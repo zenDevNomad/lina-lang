@@ -3,11 +3,11 @@
 This folder includes the Lina command, the Lina language server, two
 examples with their input files, and license notices.
 
-[Verify the signature](https://lina-lang.up.railway.app/getting-started/installation/#verify-a-download)
+[Verify the signature](https://lina.ralsr.de/getting-started/installation/#verify-a-download)
 before running either tool. The Lina project signs the archive and each
 executable with GitHub artifact attestations. The macOS executables also
 carry Maximilian Ralser’s Apple Developer ID signature. See the
-[download page](https://lina-lang.up.railway.app/download/) for platform
+[download page](https://lina.ralsr.de/download/) for platform
 instructions. Open a terminal in this extracted folder to try the examples.
 
 `lina --version` and `lina-lsp --version` report the same source revision.
@@ -61,6 +61,6 @@ Changing `flight` in `attributes.json` updates the flight number independently.
 
 - Review commands with `lina --help` and `lina run --help`.
 - For editor integration, set the language server command to `lina-lsp`.
-- [Open the interactive tutorial](https://lina-lang.up.railway.app/tutorial/)
-- [Look up a function](https://lina-lang.up.railway.app/reference/)
-- [Read the CLI reference](https://lina-lang.up.railway.app/tools/cli/)
+- [Open the interactive tutorial](https://lina.ralsr.de/tutorial/)
+- [Look up a function](https://lina.ralsr.de/reference/)
+- [Read the CLI reference](https://lina.ralsr.de/tools/cli/)

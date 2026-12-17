@@ -2,7 +2,7 @@
 title: WebAssembly
 description: Run Lina in browsers and in Node.js without native code, with the WebAssembly engine and its small JavaScript loader.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 `crates/lina-wasm` compiles the engine to WebAssembly for `wasm32-unknown-unknown`. The module imports nothing: no files, no network, no clock. The [playground](/lina/playground/) runs on it, and so can your own pages, browser extensions and Node.js programs.

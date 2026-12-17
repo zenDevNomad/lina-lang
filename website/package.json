@@ -21,7 +21,7 @@
     "test:engine": "node --test scripts/browser-engine.test.mjs",
     "test:browser": "playwright test --project=chrome",
     "typecheck": "astro check",
-    "build:railway": "SITE_BASE=/ SITE_URL=https://lina-lang.up.railway.app npm run build",
+    "build:railway": "SITE_BASE=/ SITE_URL=https://lina.ralsr.de npm run build",
     "stage": "node scripts/stage.mjs"
   },
   "dependencies": {

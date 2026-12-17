@@ -1,6 +1,6 @@
 # Lina WebAssembly engine and standalone demo
 
-The [full playground](https://lina-lang.up.railway.app/playground/) lives in [website](../website/README.md) and supports multiple inputs and files. This folder contains the shared engine loader, smoke tests and a standalone one-input demo for embedding. Both use `crates/lina-wasm` compiled to WebAssembly.
+The [full playground](https://lina.ralsr.de/playground/) lives in [website](../website/README.md) and supports multiple inputs and files. This folder contains the shared engine loader, smoke tests and a standalone one-input demo for embedding. Both use `crates/lina-wasm` compiled to WebAssembly.
 
 ## Build and open
 

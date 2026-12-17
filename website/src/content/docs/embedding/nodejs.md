@@ -2,7 +2,7 @@
 title: Node.js
 description: Compile and run Lina scripts from Node.js with the @ralsr/lina native addon.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 The Node.js binding requires Node.js 18 or newer, Git and Rust 1.95 or newer. Build the native addon from the public Git tag. The resulting npm package works on the platform where you built it.
