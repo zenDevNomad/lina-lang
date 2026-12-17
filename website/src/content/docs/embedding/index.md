@@ -15,7 +15,7 @@ The engine behind the `lina` command is a library. Applications compile a script
 | Spring Boot 4 | `de.ralsr.lina:lina-spring-boot-starter` | [Spring Boot](/lina/embedding/spring-boot/) |
 | Quarkus | `de.ralsr.lina:quarkus-lina` | [Quarkus](/lina/embedding/quarkus/) |
 | Apache Camel | `de.ralsr.lina:camel-lina`, `de.ralsr.lina:camel-quarkus-lina` | [Camel](/lina/embedding/camel/) |
-| Mule 4 (Studio & ACB) | `de.ralsr.lina:mule-lina-connector` (`mule-plugin`) | [Mule 4 Connector](/lina/connector/) |
+| MuleSoft (Studio & ACB) | `de.ralsr.lina:mule-lina-connector` (`mule-plugin`) | [MuleSoft Connector](/lina/connector/) |
 | Node.js 18+ | `@ralsr/lina` | [Node.js](/lina/embedding/nodejs/) |
 | Python 3.9+ | `ralsr-lina` (module `lina`) | [Python](/lina/embedding/python/) |
 | C, and anything with a C FFI | `crates/lina-capi`, header `lina.h` | [C](/lina/embedding/c/) |

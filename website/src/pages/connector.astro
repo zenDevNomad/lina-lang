@@ -29,52 +29,42 @@ const pomSnippet = code(
 const configSnippet = code(
   `<configuration-properties file="app.properties"/>
 
-<lina:config name="Lina_Config"
-             backend="WASM"
-             resolveMuleProperties="true"
-             autoHeader="true"
-             defaultOutputMediaType="application/json"
-             timeoutMs="30000"
-             maxMemoryBytes="67108864"
-             scriptCacheSize="256">
-  <lina:module-paths>
-    <lina:module-path value="lina"/>
-  </lina:module-paths>
-</lina:config>`,
+<!-- Defaults: pure-Java WASM, Mule property bridging, auto-header, src/main/resources modules -->
+<lina:config name="Lina_Config"/>`,
   "xml",
 );
 
 const transformSnippet = code(
-  `<!-- 1. Primary transform: emits exact MIME type & stream (like ee:set-payload) -->
+  `<!-- 1. Transform payload (payload, attributes, vars, and prop() are bound automatically) -->
 <lina:transform config-ref="Lina_Config"
-                scriptResource="lina/orders.lina"
-                attributes="#[attributes]"
-                vars="#[vars]">
-  <lina:extra-inputs>
-    <lina:extra-input key="customers" value="#[vars.directory]"/>
-  </lina:extra-inputs>
+                scriptResource="lina/orders.lina"/>
+
+<!-- 2. Set a single flow variable without modifying payload -> #[vars.greeting] -->
+<lina:transform config-ref="Lina_Config" target="greeting">
+  <lina:script><![CDATA["Hello, " ++ payload.name]]></lina:script>
 </lina:transform>
 
-<!-- 2. Multi-target variables: computes named Java values in one step -->
-<lina:transform-variables config-ref="Lina_Config" target="computed">
-  <lina:targets>
-    <lina:target key="greeting" value='"Hello, " ++ payload.name'/>
-    <lina:target key="total" value="sum(payload.items map $.price)"/>
-    <lina:target key="isVip" value="payload.tier == 'GOLD'"/>
-  </lina:targets>
-</lina:transform-variables>`,
+<!-- 3. Compute multiple derived values in one step -> #[vars.computed.total], #[vars.computed.isVip] -->
+<lina:transform config-ref="Lina_Config" target="computed">
+  <lina:script><![CDATA[{
+  greeting: "Hello, " ++ payload.name,
+  total: sum(payload.items map $.price),
+  isVip: payload.tier == "GOLD"
+}]]></lina:script>
+</lina:transform>`,
   "xml",
 );
 
 const linaScriptSnippet = code(
   `%lina 0.1
 output application/json
-import applyTax from lib::pricing
+import applyTax from modules::pricing
 import prop from lina::Runtime
 import * from lina::util::Values
 ---
 {
   orderId: payload.orderId,
+  region: vars.region default "GLOBAL",
   customer: mapKeysDeep(removeNulls(payload.customer, true), (k) -> camelize(k)),
   card: maskLast(payload.cardNumber, 4),
   shipBy: addBusinessDays(today(), 3),
@@ -87,22 +77,22 @@ highlighter.dispose();
 ---
 
 <Site
-  title="Mule 4 Connector"
-  description="Run Lina transformations inside Mule 4, Anypoint Studio, and Anypoint Code Builder with pure-Java WebAssembly (zero native binaries) or a pooled lina serve backend."
+  title="MuleSoft Connector"
+  description="Run Lina transformations inside Mule Runtime, Anypoint Studio, and Anypoint Code Builder with pure-Java WebAssembly (zero native binaries) or a pooled lina serve backend."
   current="Docs"
 >
   <article class="mule-page read-width">
     <header class="hero">
-      <span class="eyebrow"><Icon name="plugs-connected" size={18} weight="bold" /> Mule 4 Extension · Java 17+</span>
-      <h1>Lina Connector for <em>Mule 4.</em></h1>
+      <span class="eyebrow"><Icon name="plugs-connected" size={18} weight="bold" /> MuleSoft Extension · Java 17+</span>
+      <h1>Lina Connector for <em>MuleSoft.</em></h1>
       <p class="lead">
         Drop Lina straight into <strong>Anypoint Studio</strong>, <strong>Anypoint Code Builder (ACB)</strong>,
         CloudHub 2.0, and Runtime Fabric. Ships as a single 3.9&nbsp;MB pure-Java WebAssembly plugin (Chicory AOT bytecode,
         zero native binaries) with an optional pooled <code>lina serve</code> native backend.
       </p>
       <div class="hero-pills">
-        <a class="pill primary" href="#studio-views">See Studio &amp; ACB views <Icon name="arrow-down" size={16} weight="bold" /></a>
-        <a class="pill secondary" href="#quick-setup">XML setup &amp; Maven <Icon name="code" size={16} weight="bold" /></a>
+        <a class="pill primary" href="#quick-setup">Quick start &amp; XML <Icon name="arrow-down" size={16} weight="bold" /></a>
+        <a class="pill secondary" href="#operations">Operations <Icon name="code" size={16} weight="bold" /></a>
         <a class="pill secondary" href={withBase("/benchmarks/")}>Compare benchmarks <Icon name="chart-bar" size={16} weight="bold" /></a>
       </div>
     </header>
@@ -114,11 +104,11 @@ highlighter.dispose();
       </div>
       <div class="hl-card">
         <h3>Optional <code>lina serve</code> pool</h3>
-        <p>Flip <code>backend="SERVE"</code> on <code>&lt;lina:config&gt;</code> in Docker, Kubernetes, or on-prem runtimes to dispatch to pooled native Rust worker processes with automatic crash recovery.</p>
+        <p>Flip <code>backend="SERVE"</code> on <code>&lt;lina:config&gt;</code> in Docker, Kubernetes, or on-prem Mule runtimes to dispatch to pooled native Rust worker processes with automatic crash recovery.</p>
       </div>
       <div class="hl-card">
-        <h3>Native Mule 4 integration</h3>
-        <p>Preserves Mule MIME types, unwraps <code>CursorStreamProvider</code> streams for chaining, bridges <code>&lt;configuration-properties&gt;</code> into <code>prop()</code>, and routes <code>log()</code> to SLF4J.</p>
+        <h3>Zero-boilerplate Mule defaults</h3>
+        <p>Automatically binds <code>payload</code>, <code>attributes</code>, and <code>vars</code>, resolves shared modules from <code>src/main/resources</code> just like DataWeave, bridges <code>&lt;configuration-properties&gt;</code> into <code>prop()</code>, and routes <code>log()</code> to SLF4J.</p>
       </div>
       <div class="hl-card">
         <h3>Typed <code>LINA:*</code> error handling</h3>
@@ -126,79 +116,32 @@ highlighter.dispose();
       </div>
     </section>
 
-    <section id="studio-views" class="gallery">
-      <div class="sec-head">
-        <span class="eyebrow">Visual walkthrough</span>
-        <h2>How it looks in Anypoint Studio &amp; Code Builder</h2>
-        <p>Built strictly with standard Mule 4 Java SDK annotations (<code>@Text</code>, <code>@Path</code>, <code>@Placement</code>, <code>@OutputResolver</code>, and <code>icon/icon.svg</code>) so every panel renders cleanly in both IDEs.</p>
-      </div>
-
-      <figure class="shot">
-        <img
-          src={withBase("/images/connector/studio-transform.png")}
-          width="2560"
-          height="1560"
-          alt="Anypoint Studio showing the Lina module in the Mule Palette with 4 operations, a flow canvas with Check and Transform nodes, and the Transform properties panel with an inline script editor and .lina file picker."
-        />
-        <figcaption>
-          <strong>Anypoint Studio — Mule Palette, Flow Canvas &amp; <code>&lt;lina:transform&gt;</code>.</strong>
-          The connector registers four palette operations under the Lina icon. Inline scripts render in a multi-line <code>@Text</code> box with optional auto-header prepending, or you can pick an external <code>.lina</code> file from <code>src/main/resources</code>.
-        </figcaption>
-      </figure>
-
-      <figure class="shot">
-        <img
-          src={withBase("/images/connector/studio-config.png")}
-          width="2560"
-          height="1480"
-          alt="Global Element Properties dialog for lina:config showing four organized tabs: General, Language and Security, Limits, and Serve Backend."
-        />
-        <figcaption>
-          <strong>Global configuration — <code>&lt;lina:config&gt;</code> organized into four tabs.</strong>
-          Configure execution backend (<code>WASM</code> vs <code>SERVE</code>), language defaults (auto-header, time zone, fixed clock, deterministic random seed, sandbox mode), safety limits (timeout, 64&nbsp;MiB heap cap, call depth, LRU compile cache), and native worker pooling.
-        </figcaption>
-      </figure>
-
-      <figure class="shot">
-        <img
-          src={withBase("/images/connector/acb-vscode.png")}
-          width="2560"
-          height="1520"
-          alt="Anypoint Code Builder in VS Code with orders-api.xml on the left and lina/orders.lina on the right showing lina-lsp syntax highlighting, autocomplete suggestions, and type hover documentation."
-        />
-        <figcaption>
-          <strong>Anypoint Code Builder (VS Code) — side-by-side XML + <code>.lina</code> with <code>lina-lsp</code>.</strong>
-          Externalizing scripts into <code>src/main/resources/lina/*.lina</code> unlocks Lina’s VS Code language server directly inside ACB: live autocomplete across all 250+ stdlib functions, type hover, diagnostics, and formatting.
-        </figcaption>
-      </figure>
-    </section>
-
     <section class="why-two">
       <div class="sec-head">
-        <span class="eyebrow">Design note</span>
-        <h2>Why <code>Transform</code> and <code>Transform Multiple Targets</code> are separate</h2>
+        <span class="eyebrow">Working with variables</span>
+        <h2>Setting flow variables with Mule’s <code>target</code> attribute</h2>
       </div>
       <div class="two-col">
         <div class="explain-box">
-          <h3>Mule 4 SDK constraint</h3>
+          <h3>Mule Java SDK single-output constraint</h3>
           <p>
-            MuleSoft’s built-in <code>ee:transform</code> uses an internal core XML processor that mutates <code>payload</code> and multiple arbitrary <code>vars.*</code> slots at once. Third-party Mule 4 Java SDK extensions cannot mutate arbitrary <code>vars</code> from Java—every SDK operation returns exactly one typed <code>Result&lt;T, Attributes&gt;</code>, which Mule either assigns to <code>payload</code> or stores into one <code>target</code> variable.
+            MuleSoft’s built-in <code>ee:transform</code> is an internal core processor that can overwrite <code>payload</code> and write multiple arbitrary <code>vars.*</code> slots in one step. Third-party Mule Java SDK connectors cannot mutate <code>vars</code> directly—every SDK operation returns a single typed <code>Result</code>, which Mule assigns to <code>payload</code> by default or stores into one variable when <code>target="..."</code> is set.
           </p>
         </div>
         <div class="explain-box">
-          <h3>Clean split, zero compromises</h3>
+          <h3>Two clean patterns without touching <code>payload</code></h3>
           <ul>
-            <li><strong><code>&lt;lina:transform&gt;</code></strong> returns <code>Result&lt;InputStream, LinaMetadata&gt;</code> so Mule preserves exact MIME types (<code>application/json</code>, <code>application/xml</code>, <code>application/csv</code>) and repeatable streaming without JSON re-serialization overhead.</li>
-            <li><strong><code>&lt;lina:transform-variables&gt;</code></strong> evaluates multiple named scripts against the same parsed inputs in one step and returns a native <code>application/java</code> <code>Map&lt;String, Object&gt;</code>—store it in <code>target="computed"</code> and reference <code>#[vars.computed.total]</code> directly in downstream routers and connectors.</li>
+            <li><strong>Single variable:</strong> set <code>target="greeting"</code> on <code>&lt;lina:transform&gt;</code> (under <strong>Advanced → Target Variable</strong>) and read <code>#[vars.greeting]</code> downstream while <code>payload</code> stays intact.</li>
+            <li><strong>Multiple derived values in one step:</strong> return an object <code>{`{ greeting: ..., total: ..., isVip: ... }`}</code> into <code>target="computed"</code> and read <code>#[vars.computed.greeting]</code>, <code>#[vars.computed.total]</code>, and <code>#[vars.computed.isVip]</code> directly in Mule expressions and downstream Lina transforms.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="ops-table">
+    <section id="operations" class="ops-table">
       <div class="sec-head">
         <span class="eyebrow">Operations</span>
-        <h2>All four connector operations</h2>
+        <h2>All three connector operations</h2>
       </div>
       <div class="table-wrap">
         <table>
@@ -215,13 +158,7 @@ highlighter.dispose();
               <td><strong>Transform</strong></td>
               <td><code>&lt;lina:transform&gt;</code></td>
               <td><code>InputStream</code> + MIME type + <code>LinaMetadata</code></td>
-              <td>Primary payload transforms (inline or <code>.lina</code> file) with per-call format overrides.</td>
-            </tr>
-            <tr>
-              <td><strong>Transform Multiple Targets</strong></td>
-              <td><code>&lt;lina:transform-variables&gt;</code></td>
-              <td><code>Map&lt;String, Object&gt;</code> (<code>application/java</code>)</td>
-              <td>Computing several derived variables (routing flags, totals, audit summaries) in one step.</td>
+              <td>Payload transformations (inline or <code>.lina</code> file), per-call format overrides, and setting flow variables via <code>target="..."</code>.</td>
             </tr>
             <tr>
               <td><strong>Stream Transform</strong></td>
@@ -243,7 +180,7 @@ highlighter.dispose();
     <section id="quick-setup" class="setup">
       <div class="sec-head">
         <span class="eyebrow">Quick start</span>
-        <h2>Add to a Mule 4 project</h2>
+        <h2>Add to a Mule project</h2>
       </div>
 
       <h3>1. Dependency in <code>pom.xml</code></h3>
@@ -251,6 +188,9 @@ highlighter.dispose();
 
       <h3>2. Global configuration (<code>&lt;lina:config&gt;</code>)</h3>
       <div class="code-card" set:html={configSnippet} />
+      <p class="setup-note">
+        All advanced settings—safety limits, fixed clock/seed, custom <code>&lt;lina:module-paths&gt;</code> subfolders (defaulting to <code>src/main/resources</code> first, just like DataWeave), or switching to <code>backend="SERVE"</code>—are optional and available in the tabbed configuration dialog.
+      </p>
 
       <h3>3. Flow usage</h3>
       <div class="code-card" set:html={transformSnippet} />
@@ -440,6 +380,12 @@ highlighter.dispose();
     font: 650 1rem/1.3 var(--sans);
     color: var(--ink);
     margin: 22px 0 10px;
+  }
+  .setup-note {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--dim);
   }
   .code-card {
     border: 1px solid var(--line);
