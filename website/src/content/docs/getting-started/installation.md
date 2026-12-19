@@ -15,7 +15,7 @@ You can also [run Lina in the browser](/lina/playground/) without installing any
 
 ## Package managers
 
-These commands install the **0.1.0-rc1** preview. Choose one method to keep both tools on the same version.
+The signed archives, Nix, Docker and the source commands below use **0.1.0-rc2**. Homebrew, Scoop, the Linux packages and Chocolatey currently provide **0.1.0-rc1**. Choose one method to keep the CLI and language server on the same version.
 
 ### Homebrew on macOS and Linux
 
@@ -76,13 +76,13 @@ Run the command for your system. The Linux examples use x86-64. For Chocolatey, 
 The Linux image includes the CLI for AMD64 and ARM64. This command runs a calculation and removes the container after it prints `42`.
 
 ```sh
-docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0-rc1 run '6 * 7'
+docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0-rc2 run '6 * 7'
 ```
 
 You can check the image signature with the GitHub CLI before running it.
 
 ```sh
-gh attestation verify oci://ghcr.io/zendevnomad/lina-lang:0.1.0-rc1 --repo zenDevNomad/lina-lang --cert-identity https://github.com/zenDevNomad/lina-lang/.github/workflows/preview-image.yml@refs/heads/main
+gh attestation verify oci://ghcr.io/zendevnomad/lina-lang:0.1.0-rc2 --repo zenDevNomad/lina-lang --cert-identity https://github.com/zenDevNomad/lina-lang/.github/workflows/preview-image.yml@refs/heads/main
 ```
 
 ## Verify a download
@@ -100,7 +100,7 @@ On macOS, you can check the Apple Developer ID signature on the extracted binari
 With Rust 1.95 or newer, install both programs from the public Git tag. A source build reports the Git tag’s commit. The prebuilt archives report their original build revision.
 
 ```sh
-cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-0.1.0-rc1 lina-cli lina-lsp
+cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-0.1.0-rc2 lina-cli lina-lsp
 ```
 
 If you already have a checkout, you can install just the CLI from its root.

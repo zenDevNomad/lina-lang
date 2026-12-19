@@ -202,7 +202,7 @@ Downloads the dependencies listed in the project's `lina.toml` (in `DIR` or a di
 
 ## `lina serve`
 
-`lina serve` is a long-lived worker for hosts that would rather not link the engine: it reads compile and run requests as length-prefixed JSON-RPC on standard input and answers on standard output. The Java binding uses it for its out-of-process mode; see [Java](/lina/embedding/java/).
+`lina serve` is a long-lived worker. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output. Use a matching [Java client](/lina/embedding/java/#worker-processes) and executable. The signed 0.1.0-rc2 preview speaks protocol 1. The development build uses [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/main/docs/serve.md) and accepts chunked payloads with `run_stream`.
 
 ## Error output
 

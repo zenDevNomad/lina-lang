@@ -21,7 +21,7 @@ For local development, start with the [quickstart](website/src/content/docs/gett
 
 ## Installing
 
-[Lina 0.1.0-rc1](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc1) includes the CLI and language server. On macOS or Linux, install both with Homebrew.
+The [signed 0.1.0-rc2 downloads](https://lina.ralsr.de/download/) include the CLI and language server. Homebrew and Scoop currently install 0.1.0-rc1. On macOS or Linux, install both tools with Homebrew.
 
 ```sh
 brew install zendevnomad/tap/lina
@@ -34,7 +34,7 @@ scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket
 scoop install zendevnomad/lina
 ```
 
-To try Lina with Docker, run `docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0-rc1 run '6 * 7'`. The result is `42`.
+To try Lina with Docker, run `docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0-rc2 run '6 * 7'`. The result is `42`.
 
 To build the CLI from this checkout with Rust 1.95 or newer, run these commands from the repository root.
 

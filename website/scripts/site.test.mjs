@@ -86,3 +86,15 @@ test("marketing, reference and editor entry points have separate assets",()=>{
     }
   }
 });
+
+test("the source installation guides use the signed preview's tag and package versions",()=>{
+  const guide = slug => readFileSync(`src/content/docs/${slug}.md`, "utf8");
+  for (const host of ["java", "nodejs", "python", "rust"]) {
+    assert.ok(guide("embedding/"+host).includes(`cli-${manifest.version}`), host);
+  }
+  for (const host of ["java", "camel", "quarkus", "spring-boot"]) {
+    assert.ok(guide("embedding/"+host).includes(`<version>${manifest.version}-SNAPSHOT</version>`), host);
+  }
+  assert.ok(guide("embedding/nodejs").includes(`ralsr-lina-${manifest.version}.tgz`));
+  assert.ok(guide("getting-started/installation").includes(`--tag cli-${manifest.version}`));
+});

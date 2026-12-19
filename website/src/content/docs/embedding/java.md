@@ -11,7 +11,7 @@ sidebar:
 | --- | --- | --- | --- |
 | FFM (default) | `de.ralsr.lina:lina-java` | the native engine in-process, through the Foreign Function and Memory API | you want the fastest runs |
 | WebAssembly | `de.ralsr.lina:lina-java-wasm` | the engine compiled to JVM bytecode | native code is not allowed or not available for your platform |
-| Worker processes | `de.ralsr.lina:lina-java` (`de.ralsr.lina.serve`) | `lina serve` processes beside the JVM | a crash or runaway script must never touch the host |
+| Worker processes | `de.ralsr.lina:lina-java` (`de.ralsr.lina.serve`) | `lina serve` processes beside the JVM | you want process isolation and worker replacement |
 
 ## Install the JVM bindings
 
@@ -20,7 +20,7 @@ The preview is available from source. You need Git, JDK 25 or newer, Maven 3.9 a
 With Rust installed through rustup, run these commands to build the preview and install the artifacts in your local Maven repository.
 
 ```sh
-git clone --branch cli-0.1.0-rc1 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+git clone --branch cli-0.1.0-rc2 --depth 1 https://github.com/zenDevNomad/lina-lang.git
 cd lina-lang
 rustup target add wasm32-wasip1
 mvn install -f bindings/pom.xml
@@ -32,7 +32,7 @@ The build also installs the Spring Boot, Quarkus and Apache Camel integrations. 
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-java</artifactId>
-  <version>0.1.0-rc1-SNAPSHOT</version>
+  <version>0.1.0-rc2-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -136,7 +136,7 @@ LinaEngine engine = LinaEngine.builder()
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-java-wasm</artifactId>
-  <version>0.1.0-rc1-SNAPSHOT</version>
+  <version>0.1.0-rc2-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -148,7 +148,9 @@ Use `-Dlina.backend=wasm` to select this backend for every engine. Runs take 10 
 
 ## Worker processes
 
-`de.ralsr.lina.serve` is a pure-Java client of [`lina serve`](/lina/tools/cli/#lina-serve). It needs only the `lina` executable, loads no native library, and replaces workers that crash or hang:
+`de.ralsr.lina.serve` is a pure-Java client of [`lina serve`](/lina/tools/cli/#lina-serve). It needs only the `lina` executable. The pool replaces workers that crash or time out. Workers share the host’s CPU, memory and filesystem permissions.
+
+Use the **0.1.0-rc2** executable with the tagged Java client above. Both speak protocol 1. To use `runStream`, build the Java client and CLI together from `main`. They use [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/main/docs/serve.md).
 
 ```java
 try (LinaServePool pool = LinaServePool.builder()

@@ -11,8 +11,8 @@ const options=downloads.map(item=>({...item,...installer(item)}));
 const guide="/getting-started/installation/";
 const release=`https://github.com/zenDevNomad/lina-lang/releases/tag/cli-${version}`;
 const methods=[
-  ["Homebrew", "macOS and Linux", "brew install zendevnomad/tap/lina", "homebrew-on-macos-and-linux"],
-  ["Scoop", "Windows x64 · PowerShell", "scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket\nscoop install zendevnomad/lina", "scoop-on-windows-x64"],
+  ["Homebrew", "macOS and Linux · 0.1.0-rc1", "brew install zendevnomad/tap/lina", "homebrew-on-macos-and-linux"],
+  ["Scoop", "Windows x64 · PowerShell · 0.1.0-rc1", "scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket\nscoop install zendevnomad/lina", "scoop-on-windows-x64"],
   ["Docker", "Run the CLI in a Linux container", `docker run --rm ghcr.io/zendevnomad/lina-lang:${version} run '6 * 7'`, "run-the-cli-with-docker"],
   ["Nix", "macOS and Linux · flakes enabled", "nix profile add git+https://github.com/zenDevNomad/lina-lang.git", "nix-on-linux-and-macos"],
   ["Cargo", "Build both tools from source", `cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-${version} lina-cli lina-lsp`, "from-source-with-cargo"],
