@@ -51,16 +51,7 @@ public final class LinaServeClient implements AutoCloseable {
     /** The protocol version this client speaks. */
     public static final long PROTOCOL = 2;
 
-    /** Kills workers whose requests run over the timeout. */
-    private static final ScheduledThreadPoolExecutor WATCHDOG;
     private static final int STREAM_CHUNK_BYTES = 64 * 1024;
-
-    static {
-        WATCHDOG = new ScheduledThreadPoolExecutor(1, task -> daemon(task, "lina-serve-watchdog"));
-        WATCHDOG.setRemoveOnCancelPolicy(true);
-        WATCHDOG.setKeepAliveTime(10, TimeUnit.SECONDS);
-        WATCHDOG.allowCoreThreadTimeOut(true);
-    }
 
     private static Thread daemon(Runnable task, String name) {
         Thread thread = new Thread(null, task, name, 0, false);
@@ -82,7 +73,10 @@ public final class LinaServeClient implements AutoCloseable {
     private final int chunkBytes;
     // A worker handles one request at a time. Its writer must run in parallel
     // with the reader, or two full OS pipes can deadlock.
-    private final ExecutorService pump = Executors.newSingleThreadExecutor(task -> daemon(task, "lina-serve-pump"));
+    private final ExecutorService pump;
+    // Own the timer just like the writer. A static timer can outlive an app's
+    // scheduler thread group after the connector is undeployed.
+    private final ScheduledThreadPoolExecutor timer;
     private final String linaVersion;
     /** The handles of the scripts compiled on this worker. Guarded by {@code this}. */
     private final Map<ServeScript, String> handles = new IdentityHashMap<>();
@@ -105,6 +99,9 @@ public final class LinaServeClient implements AutoCloseable {
         } catch (IOException e) {
             throw new LinaServeWorkerException("cannot start " + settings.command() + ": " + e.getMessage(), false, e);
         }
+        pump = Executors.newSingleThreadExecutor(task -> daemon(task, "lina-serve-pump-" + process.pid()));
+        timer = new ScheduledThreadPoolExecutor(1, task -> daemon(task, "lina-serve-watchdog-" + process.pid()));
+        timer.setRemoveOnCancelPolicy(true);
         in = new DataInputStream(new BufferedInputStream(process.getInputStream(), 1 << 16));
         out = new DataOutputStream(new BufferedOutputStream(process.getOutputStream(), 1 << 16));
         try {
@@ -265,6 +262,7 @@ public final class LinaServeClient implements AutoCloseable {
             }
         }
         closed = true;
+        timer.shutdownNow();
         pump.shutdownNow();
         try {
             out.close();
@@ -295,6 +293,7 @@ public final class LinaServeClient implements AutoCloseable {
         // Process.destroyForcibly also closes the pipes and can wait for
         // their locks while the peer is stalled in a read or a write.
         process.toHandle().destroyForcibly();
+        timer.shutdownNow();
         pump.shutdownNow();
     }
 
@@ -458,18 +457,18 @@ public final class LinaServeClient implements AutoCloseable {
         // Exactly one of this response and its watchdog claims the request.
         AtomicBoolean pending = new AtomicBoolean(true);
         ScheduledFuture<?> watchdog = null;
-        if (timeout != null && !timeout.isZero() && !timeout.isNegative()) {
-            watchdog = WATCHDOG.schedule(() -> {
-                if (pending.compareAndSet(true, false)) {
-                    kill();
-                }
-            }, timeout.toNanos(), TimeUnit.NANOSECONDS);
-        }
         byte[] frame = null;
         Throwable failure = null;
         boolean timedOut;
         AtomicReference<Throwable> inputError = new AtomicReference<>();
         try {
+            if (timeout != null && !timeout.isZero() && !timeout.isNegative()) {
+                watchdog = timer.schedule(() -> {
+                    if (pending.compareAndSet(true, false)) {
+                        kill();
+                    }
+                }, timeout.toNanos(), TimeUnit.NANOSECONDS);
+            }
             out.writeInt(body.length);
             out.write(body);
             out.flush();

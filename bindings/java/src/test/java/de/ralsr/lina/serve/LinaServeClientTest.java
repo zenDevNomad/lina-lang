@@ -156,6 +156,23 @@ class LinaServeClientTest {
     }
 
     @Test
+    void closingAStreamClientStopsItsWriterAndTimer() throws Exception {
+        List<Thread> threads;
+        try (LinaServeClient client = start(); ServeScript script = client.compile(DOUBLE)) {
+            client.runStream(script, Map.of(), new ByteArrayInputStream("[1]".getBytes(StandardCharsets.UTF_8)),
+                    "application/json", OutputStream.nullOutputStream(), ServeRunOptions.defaults());
+            threads = Thread.getAllStackTraces().keySet().stream()
+                    .filter(t -> t.getName().startsWith("lina-serve-") && t.getName().endsWith("-" + client.pid()))
+                    .toList();
+            assertEquals(2, threads.size());
+        }
+        for (Thread thread : threads) {
+            thread.join(2000);
+            assertFalse(thread.isAlive(), thread.getName());
+        }
+    }
+
+    @Test
     void aMissingBinaryFailsToStart() {
         LinaServeWorkerException error = assertThrows(LinaServeWorkerException.class,
                 () -> LinaServeClient.builder().binary("/nonexistent/lina").start());
