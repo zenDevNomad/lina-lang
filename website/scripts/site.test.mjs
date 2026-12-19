@@ -8,6 +8,7 @@ import { contentSecurityPolicy } from "./content-security.mjs";
 import { unpack } from "../src/lib/workspace.mjs";
 import catalogue from "../src/generated/functions.json" with {type:"json"};
 import manifest from "../src/generated/downloads.json" with {type:"json"};
+import bench from "../src/generated/benchmarks.json" with {type:"json"};
 import { production } from "../src/site.mjs";
 
 const files = new Set(readdirSync("dist",{recursive:true}));
@@ -97,4 +98,39 @@ test("the source installation guides use the signed preview's tag and package ve
   }
   assert.ok(guide("embedding/nodejs").includes(`ralsr-lina-${manifest.version}.tgz`));
   assert.ok(guide("getting-started/installation").includes(`--tag cli-${manifest.version}`));
+});
+
+test("benchmark results include measured scripts, matching warm trials and reproducible medians",()=>{
+  const flows = bench.engines.filter(e=>e.sharedJvm);
+  assert.equal(flows.length,2);
+  assert.match(bench.warmFlows.connectorRevision,/^[0-9a-f]{40}$/);
+  assert.match(bench.warmFlows.workerRevision,/^[0-9a-f]{40}$/);
+  for (const w of bench.workloads) {
+    assert.deepEqual(Object.keys(w.scripts).sort(), Object.keys(w.results).sort(), w.id);
+    for (const engine of flows) {
+      if (w.id === "startup") assert.ok(!(engine.id in w.results));
+      else assert.match(w.scripts[engine.id], engine.id.endsWith("lina") ? /^<lina:transform / : /^<ee:transform>/);
+    }
+  }
+  const small = bench.warmFlows.smallApiWorkload;
+  for (const w of [...bench.workloads, small, ...bench.scaling]) {
+    const label = w.id ?? String(w.rows);
+    for (const [id, stats] of Object.entries(w.results)) {
+      const trials = stats.runs.toSorted((a,b)=>a-b);
+      assert.ok(trials.length % 2 === 1 && trials.every(t=>Number.isFinite(t) && t>0), label);
+      assert.equal(stats.minMs,trials[0],label);
+      assert.equal(stats.maxMs,trials.at(-1),label);
+      assert.equal(stats.medianMs,trials[Math.floor(trials.length / 2)],label);
+      if (flows.some(e=>e.id===id)) assert.equal(stats.rssMib,null,label);
+      else assert.ok(stats.rssMib>0,label);
+    }
+    if (w.id !== "startup") {
+      for (const {id} of flows) {
+        assert.equal(w.results[id].warmups, w === small ? 20 : 5, label);
+        assert.equal(w.results[id].runs.length, w === small ? 31 : 7, label);
+      }
+    }
+  }
+  assert.deepEqual(bench.scaling.find(p=>p.rows===50000).results,
+    bench.workloads.find(w=>w.id==="json-filter").results);
 });

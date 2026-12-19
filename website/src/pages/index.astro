@@ -29,7 +29,7 @@ highlighter.dispose();
 
 const fnCount = catalogue.filter(item => !item.constant).length;
 const advantages = [
-  ["gauge", "Native Rust speed & streaming", "Sub-10 ms startup, 90+ MiB/s transforms, and constant-memory streaming over 40–100+ MiB files in ~8.5 MiB peak RAM, outperforming peer engines in 1-to-1 benchmarks.", "/benchmarks/", "See 10-engine benchmarks"],
+  ["gauge", "Native Rust speed & streaming", "See how startup, throughput and peak memory change as inputs grow, from a single record to a 250,000-order stream.", "/benchmarks/", "See benchmarks"],
   ["cpu", "100% browser WebAssembly", "The full Rust engine runs locally inside a browser Web Worker with zero server calls. Download a single-file offline copy of the playground to run air-gapped.", "/playground/", "Try or download offline"],
   ["sparkle", `${fnCount}+ built-in functions`, "Deep object & key reshaping, removeNulls/removeEmpty, ensureArray, set math, case conversions, slugify, business-day dates, PII masking, URL query strings, and Validate. No utility packs needed.", "/reference/", "Browse all functions"],
   ["arrows-left-right", `${formats.length} native data formats`, "JSON, XML with attributes and namespaces, CSV, YAML, NDJSON, Excel, Avro, Protobuf, Multipart, and flat files, all under one unified syntax.", "/formats/", "Browse data formats"],
@@ -40,7 +40,7 @@ const advantages = [
 const cards = [
   ["compass", "Take the tutorial", "Edit a working script, try a change and check your answer as you go.", "/tutorial/"],
   ["function", "Find a function", `Browse all ${catalogue.filter(item => !item.constant).length} functions by name, module or signature. Each comes with an example.`, "/reference/"],
-  ["chart-bar", "Compare benchmarks", "Explore verified 1-to-1 wall time, peak memory, scaling curves and side-by-side scripts across 10 engines.", "/benchmarks/"],
+  ["chart-bar", "Compare benchmarks", "Compare CLI tools and warm Mule flows with measured times, scaling curves and the scripts behind each run.", "/benchmarks/"],
   ["book-open-text", "Read the docs", `Explore the language, ${formats.length} data formats, and recipes for real transformations.`, "/docs/"],
   ["terminal-window", "Run it locally", "Install with Homebrew, Scoop, Nix or Cargo, run Docker or download an archive.", "/download/"],
 ];

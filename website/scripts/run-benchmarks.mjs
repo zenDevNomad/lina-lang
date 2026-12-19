@@ -2,8 +2,9 @@
 // Reproducible 1-to-1 benchmark harness comparing Lina against DataWeave, jaq,
 // VRL, Bloblang, Miller, jq, yq, JSONata, and xsltproc on deterministic datasets.
 //
-// Usage: node website/scripts/run-benchmarks.mjs [output-json]
-// Writes website/src/generated/benchmarks.json by default.
+// With no arguments this refreshes the whole site snapshot. Use --mule-only to
+// refresh just the warm flows on the same host, or pass an output path to run
+// the CLIs separately. Use --with-mule for a full run at a custom path.
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -12,11 +13,17 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const outPath = resolve(process.argv[2] ?? join(here, "../src/generated/benchmarks.json"));
+const cliArgs = process.argv.slice(2);
+const muleOnly = cliArgs.includes("--mule-only");
+const outArg = cliArgs.find(a => !a.startsWith("--"));
+const withMule = muleOnly || !outArg || cliArgs.includes("--with-mule");
+const outPath = resolve(outArg ?? join(here, "../src/generated/benchmarks.json"));
+const muleConnectorDir = resolve(process.env.MULE_CONNECTOR_DIR ?? join(here, "../../../mule-lina-connector"));
 const jsonataModule = process.env.JSONATA_PATH ?? "/tmp/lina-bench-tools/node_modules/jsonata/jsonata.js";
 const vectorBin = process.env.VECTOR_BIN ?? "/tmp/lina-bench-tools/vector/vector-arm64-apple-darwin/bin/vector";
 
 const RUNS = Number(process.env.BENCH_RUNS ?? 5);
+if (!Number.isSafeInteger(RUNS) || RUNS < 1 || RUNS % 2 === 0) throw new Error("BENCH_RUNS must be a positive odd integer");
 const WARMUP = 1;
 
 function versionLine(cmd, args) {
@@ -44,14 +51,14 @@ function getHardware() {
 function getEngineMeta() {
   const linaVer = versionLine("lina", ["--version"]).replace(/^lina\s+/, "");
   const dwRaw = versionLine("dw", ["--version"]);
-  const dwCli = dwRaw.match(/Command Line\s*:\s*(\S+)/)?.[1] ?? "2.12.1";
-  const dwRt = dwRaw.match(/Runtime\s*:\s*(\S+)/)?.[1] ?? "2.12.2";
+  const dwCli = dwRaw.match(/Command Line\s*:\s*(\S+)/)?.[1] ?? "unknown";
+  const dwRt = dwRaw.match(/Runtime\s*:\s*(\S+)/)?.[1] ?? "unknown";
   const jaqVer = versionLine("jaq", ["--version"]).replace(/^jaq\s+/, "");
-  const vecVer = versionLine(vectorBin, ["--version"]).match(/vector\s+(\S+)/)?.[1] ?? "0.64.0";
-  const benthosVer = versionLine("brew", ["list", "--versions", "benthos"]).split(/\s+/)[1] ?? "4.86.0";
+  const vecVer = versionLine(vectorBin, ["--version"]).match(/vector\s+(\S+)/)?.[1] ?? "unknown";
+  const benthosVer = versionLine("brew", ["list", "--versions", "benthos"]).split(/\s+/)[1] ?? "unknown";
   const mlrVer = versionLine("mlr", ["--version"]).replace(/^mlr\s+/, "");
   const jqVer = versionLine("jq", ["--version"]).replace(/^jq-/, "");
-  const yqVer = versionLine("yq", ["--version"]).match(/v?(\d+\.\d+\.\d+)/)?.[1] ?? "4.x";
+  const yqVer = versionLine("yq", ["--version"]).match(/v?(\d+\.\d+\.\d+)/)?.[1] ?? "unknown";
   const xsltRaw = versionLine("xsltproc", ["--version"]);
   const libxslt = xsltRaw.match(/libxslt\s+(\d+)/)?.[1] ?? "";
   const jsonataPkg = JSON.parse(readFileSync(join(dirname(jsonataModule), "package.json"), "utf8"));
@@ -234,7 +241,7 @@ function writeOrdersXml(path, count) {
 
 // Measure exact child wall time and kernel peak RSS via os.wait4 (zero shell wrapper overhead).
 const WAIT4_HELPER = `
-import json, os, subprocess, sys, time
+import json, os, subprocess, sys, tempfile, time
 req = json.loads(sys.stdin.read())
 cmd = [req["cmd"], *req["args"]]
 out_path = req["outPath"]
@@ -242,15 +249,15 @@ runs = req["runs"]
 warmup = req["warmup"]
 
 def run_one():
-    with open(out_path, "wb") as out_f, open(os.devnull, "rb") as devnull:
+    with open(out_path, "wb") as out_f, open(os.devnull, "rb") as devnull, tempfile.TemporaryFile() as errors:
         t0 = time.perf_counter()
-        p = subprocess.Popen(cmd, stdin=devnull, stdout=out_f, stderr=subprocess.PIPE)
+        p = subprocess.Popen(cmd, stdin=devnull, stdout=out_f, stderr=errors)
         _, status, ru = os.wait4(p.pid, 0)
         dt_ms = (time.perf_counter() - t0) * 1000.0
-        err = p.stderr.read().decode("utf-8", errors="replace")
-        p.stderr.close()
-        rc = os.waitstatus_to_exitcode(status)
+        p.returncode = rc = os.waitstatus_to_exitcode(status)
         if rc != 0:
+            errors.seek(0)
+            err = errors.read().decode("utf-8", errors="replace")
             sys.stderr.write(f"rc={rc}\\n{err}")
             sys.exit(1)
         rss_mib = (ru.ru_maxrss / 1048576.0) if sys.platform == "darwin" else (ru.ru_maxrss / 1024.0)
@@ -336,7 +343,7 @@ function verifyXmlParity(refPath, testPath, engine) {
 const work = mkdtempSync(join(tmpdir(), "lina-bench-"));
 console.log("Working directory:", work);
 
-try {
+function run() {
   // Prepare Node JSONata runner wrapper
   const jsonataRunner = join(work, "run-jsonata.mjs");
   writeFileSync(
@@ -398,6 +405,21 @@ process.stdout.write(JSON.stringify(result));
     return p;
   };
 
+  const scalePaths = new Map([
+    [5000, join(work, "orders-5000.json")], [25000, orders25kPath],
+    [50000, orders50kPath], [100000, join(work, "orders-100000.json")],
+  ]);
+  for (const count of [5000, 100000]) {
+    writeFileSync(scalePaths.get(count), JSON.stringify(generateOrders(count)) + "\n");
+  }
+  if (muleOnly) {
+    const snapshot = JSON.parse(readFileSync(outPath, "utf8"));
+    if (JSON.stringify(snapshot.hardware) !== JSON.stringify(getHardware())) {
+      throw new Error("Run the full benchmark suite when changing hardware");
+    }
+    return measureMule(snapshot);
+  }
+
   const workloads = [];
 
   // ---------------------------------------------------------------------------
@@ -411,7 +433,7 @@ process.stdout.write(JSON.stringify(result));
       jaq: `.`,
       vrl: `.`,
       bloblang: `root = this`,
-      miller: `mlr --ijson --ojson cat tiny.json`,
+      miller: `mlr --ijson --ojson --no-jlistwrap cat tiny.json`,
       jq: `.`,
       yq: `.`,
       jsonata: `$`,
@@ -436,6 +458,7 @@ process.stdout.write(JSON.stringify(result));
     results.yq = benchmark("yq", "yq", ["-o=json", "-I=0", scripts.yq, tinyJson], out("yq"));
     results.jsonata = benchmark("jsonata", "node", [jsonataRunner, fJsn, tinyJson], out("jsonata"));
     results.xsltproc = benchmark("xsltproc", "xsltproc", [fXsl, tinyXml], out("xsltproc"));
+    verifyXmlParity(tinyXml, out("xsltproc"), "xsltproc");
 
     for (const e of ["dw", "jaq", "vrl", "bloblang", "miller", "jq", "yq", "jsonata"]) verifyJsonParity(out("lina"), out(e), e);
 
@@ -981,19 +1004,12 @@ output application/json indent=false
   const jqFilter = `[.[] | select(.status == "paid" and .total >= 100) | {id, region, total, itemCount: (.items | length)}]`;
   const yqFilter = `[.[] | select(.status == "paid" and .total >= 100) | {"id": .id, "region": .region, "total": .total, "itemCount": (.items | length)}]`;
 
-  for (const count of [5000, 25000, 50000, 100000]) {
+  for (const [count, targetPath] of scalePaths) {
     if (count === 50000) {
       const w2 = workloads.find(w => w.id === "json-filter");
       scaling.push({ rows: count, inputMib: w2.inputMib, results: w2.results });
       continue;
     }
-    const p = join(work, `orders-${count}.json`);
-    if (count === 25000) {
-      // Reuse orders25kPath
-    } else {
-      writeFileSync(p, JSON.stringify(generateOrders(count)) + "\n");
-    }
-    const targetPath = count === 25000 ? orders25kPath : p;
     const mib = Number((statSync(targetPath).size / 1048576).toFixed(2));
     console.log(`  Size ${count} orders (${mib} MiB):`);
     const out = (e) => join(work, `out-scale-${count}-${e}.json`);
@@ -1011,7 +1027,7 @@ output application/json indent=false
     scaling.push({ rows: count, inputMib: mib, results: res });
   }
 
-  const output = {
+  const snapshot = {
     generatedAt: new Date().toISOString().slice(0, 10),
     runsPerCase: RUNS,
     hardware: getHardware(),
@@ -1019,9 +1035,130 @@ output application/json indent=false
     workloads,
     scaling,
   };
+  return withMule ? measureMule(snapshot) : snapshot;
+}
 
+// Read the actual components measured by Mule, including the script directives.
+// The harness owns the simple flow wrappers and fails if a component is missing.
+function flowComponent(xml, flow) {
+  const opening = `<flow name="${flow}">`;
+  const start = xml.indexOf(opening);
+  const end = xml.indexOf("</flow>", start);
+  if (start < 0 || end < 0 || xml.lastIndexOf(opening) !== start) throw new Error(`Expected one flow named ${flow}`);
+  const component = xml.slice(start + opening.length, end).trim();
+  const tag = flow.startsWith("dw-") ? "ee:transform" : "lina:transform";
+  if (!component.startsWith(`<${tag}`) || !component.endsWith(`</${tag}>`)) {
+    throw new Error(`Expected ${tag} in ${flow}`);
+  }
+  return component;
+}
+
+function measureMule(snapshot) {
+  const { workloads, scaling } = snapshot;
+  // Only link a commit when it describes the actual flows and worker bundle.
+  const git = { cwd: muleConnectorDir, encoding: "utf8" };
+  const status = spawnSync("git", ["status", "--porcelain", "--", "pom.xml", "src"], git);
+  const connectorRevision = status.status === 0 && !status.stdout
+    ? execFileSync("git", ["rev-parse", "HEAD"], git).trim() : null;
+  const small = join(work, "orders-small.json");
+  writeFileSync(small, JSON.stringify(generateOrders(25)) + "\n");
+  console.log("\n[Mule 4] Measuring warm Transform Message and Lina connector flows");
+  execFileSync("./mvnw", [
+    "--batch-mode", "--no-transfer-progress", "test", "-Dtest=MuleBenchmarks",
+    "-DrunMuleBench=true", "-Dmule.test.timeoutSecs=600", `-DmuleBenchDir=${work}`,
+  ], { cwd: muleConnectorDir, stdio: "inherit" });
+
+  const mule = JSON.parse(readFileSync(join(work, "mule-results.json"), "utf8"));
+  const xml = readFileSync(join(muleConnectorDir, "src/test/resources/bench-mule-config.xml"), "utf8");
+  const { revision } = JSON.parse(readFileSync(join(muleConnectorDir, "src/main/resources/META-INF/lina-native/workers.json"), "utf8"));
+  const engines = snapshot.engines.filter(e => !e.sharedJvm);
+  engines.splice(2, 0,
+    {
+      id: "mule-lina", name: "Mule Lina Connector",
+      version: `Connector ${mule.connectorVersion} (Lina ${revision.slice(0, 12)})`,
+      runtime: "Mule 4 · isolated native workers (warm)",
+      formats: ["JSON", "XML", "CSV", "YAML", "NDJSON", "10+ more"],
+      streaming: true, sharedJvm: true, color: "#c93822", darkColor: "#ff967a",
+    },
+    {
+      id: "mule-dw", name: "Mule Transform Message",
+      version: `Mule ${mule.muleRuntimeVersion} (DW ${mule.dataWeaveVersion})`,
+      runtime: "Mule 4 · in-JVM DataWeave (warm)",
+      formats: ["JSON", "XML", "CSV", "YAML", "NDJSON", "more"],
+      streaming: true, sharedJvm: true, color: "#005a87", darkColor: "#38bdf8",
+    }
+  );
+
+  // Always use an independent CLI reference, including the small payload and
+  // every scaling input. The 50k point reuses the measured filter case.
+  const inputs = {
+    "json-filter": "orders-50k.json", "json-groupby": "orders-50k.json",
+    "json-sort": "orders-25k.json", "json-join": "orders-25k.json",
+    "csv-to-json": "users-100k.csv", "xml-to-json": "orders-25k.xml",
+    "xml-to-xml": "orders-25k.xml", "json-stream": "orders-250k.json",
+    "api-small": "orders-small.json", "scale-5000": "orders-5000.json",
+    "scale-25000": "orders-25k.json", "scale-100000": "orders-100000.json",
+  };
+  if (Object.keys(inputs).sort().join() !== Object.keys(mule.workloads).sort().join()) {
+    throw new Error("The set of measured Mule workloads does not match the benchmark cases");
+  }
+  const verified = {};
+  for (const [id, input] of Object.entries(inputs)) {
+    const filter = id === "api-small" || id.startsWith("scale-");
+    const workload = workloads.find(w => w.id === (filter ? "json-filter" : id));
+    const script = join(work, `ref-${id}.lina`);
+    const ref = join(work, `ref-${id}.out`);
+    writeFileSync(script, workload.scripts.lina);
+    const args = ["run", "-f", script, "-i", `payload=${join(work, input)}`];
+    if (id === "json-stream") args.push("--stream");
+    if (id === "json-join") args.push("-i", `customers=${join(work, "customers.json")}`);
+    writeFileSync(ref, execFileSync("lina", args, { maxBuffer: 128 * 1024 * 1024 }));
+    verified[id] = {};
+    for (const suffix of ["lina", "dw"]) {
+      const engine = `mule-${suffix}`;
+      const stats = mule.workloads[id][engine];
+      if (!stats?.runs?.length || !stats.runs.every(t => Number.isFinite(t) && t > 0)) {
+        throw new Error(`Missing or invalid timing for ${id}/${engine}`);
+      }
+      const parity = workload.outputFormat === "XML" ? verifyXmlParity : verifyJsonParity;
+      parity(ref, join(work, `out-mule-${id}-${suffix}`), `${id}/${engine}`);
+      verified[id][engine] = { ...stats, rssMib: null };
+      if (!filter) {
+        workload.scripts[engine] = flowComponent(xml, `${suffix}-${id}`);
+        workload.results[engine] = verified[id][engine];
+      }
+    }
+    const a = verified[id]["mule-lina"], b = verified[id]["mule-dw"];
+    if (a.runs.length !== b.runs.length || a.warmups !== b.warmups) throw new Error(`Unequal trials for ${id}`);
+    console.log(`  Verified both Mule outputs for ${id}`);
+  }
+  for (const point of scaling) {
+    const pair = verified[point.rows === 50000 ? "json-filter" : `scale-${point.rows}`];
+    if (!pair) throw new Error(`Missing Mule scaling case for ${point.rows}`);
+    Object.assign(point.results, pair);
+  }
+
+  return {
+    ...snapshot, engines,
+    warmFlows: {
+      measuredAt: new Date().toISOString().slice(0, 10),
+      muleRuntimeVersion: mule.muleRuntimeVersion, dataWeaveVersion: mule.dataWeaveVersion,
+      javaVersion: mule.javaVersion, connectorVersion: mule.connectorVersion, connectorRevision, workerRevision: revision,
+      smallApiWorkload: {
+        id: "api-small", name: "Small REST API payload",
+        inputLabel: `25 orders (${(statSync(small).size / 1024).toFixed(1)} KiB)`,
+        inputFormat: "JSON", outputFormat: "JSON",
+        description: "Filter and project 25 JSON orders in a warm flow. HTTP transport is excluded.",
+        results: verified["api-small"],
+      },
+    },
+  };
+}
+
+try {
+  const output = run();
   writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n");
-  console.log(`\nWrote 10-engine benchmark results to ${outPath}`);
+  console.log(`\nWrote ${output.engines.length}-engine benchmark results to ${outPath}`);
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

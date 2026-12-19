@@ -97,7 +97,7 @@ For CSV, change the header to `output application/csv`. XML needs a single root 
 
 ## Embedding
 
-The CLI and all bindings use the same engine. The [embedding guide](https://lina.ralsr.de/embedding/) (and [docs/hosts.md](docs/hosts.md)) covers the C ABI, Java, Spring Boot, Quarkus, Apache Camel, [MuleSoft](https://lina.ralsr.de/embedding/mulesoft/) ([mule-lina-connector](https://github.com/zenDevNomad/mule-lina-connector), pure-Java WebAssembly or `lina serve` pool for Anypoint Studio and Anypoint Code Builder), Node.js, Python and WebAssembly. Rust applications can use the [`lina` crate](crates/lina) directly.
+The CLI and all bindings use the same engine. The [embedding guide](https://lina.ralsr.de/embedding/) (and [docs/hosts.md](docs/hosts.md)) covers the C ABI, Java, Spring Boot, Quarkus, Apache Camel, [MuleSoft](https://lina.ralsr.de/embedding/mulesoft/) ([mule-lina-connector](https://github.com/zenDevNomad/mule-lina-connector), bundled native `lina serve` workers for Anypoint Studio and Anypoint Code Builder), Node.js, Python and WebAssembly. Rust applications can use the [`lina` crate](crates/lina) directly.
 
 ## Repository layout
 

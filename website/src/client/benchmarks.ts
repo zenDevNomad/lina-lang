@@ -4,7 +4,7 @@ interface RunStats {
   medianMs: number;
   minMs: number;
   maxMs: number;
-  rssMib: number;
+  rssMib: number | null;
   runs: number[];
 }
 
@@ -15,6 +15,7 @@ interface Engine {
   runtime: string;
   formats: string[];
   streaming: boolean;
+  sharedJvm?: boolean;
   color: string;
   darkColor: string;
 }
@@ -50,6 +51,7 @@ if (payloadEl?.textContent) {
   const engineMap = new Map(data.engines.map(e => [e.id, e]));
 
   let activeCategory = "All";
+  let activeScope: "all" | "cli" | "warm" = "cli";
   let activeWorkloadId = "json-filter";
   let activeMetric: "time" | "rss" | "throughput" = "time";
   let activeScale: "linear" | "log" = "linear";
@@ -60,14 +62,17 @@ if (payloadEl?.textContent) {
 
   const isDark = () => document.documentElement.dataset.theme === "dark";
   const engineColor = (engine: Engine) => (isDark() ? engine.darkColor : engine.color);
+  const isMuleEngine = (engine: Engine) => Boolean(engine.sharedJvm);
 
-  const fmtMs = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms.toFixed(1)} ms`);
-  const fmtRss = (mib: number) => (mib >= 1024 ? `${(mib / 1024).toFixed(2)} GiB` : `${mib.toFixed(1)} MiB`);
+  const fmtMs = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms.toFixed(ms < 2 ? 2 : 1)} ms`);
+  const fmtRss = (mib: number | null) =>
+    mib === null ? "Shared JVM" : mib >= 1024 ? `${(mib / 1024).toFixed(2)} GiB` : `${mib.toFixed(1)} MiB`;
   const fmtThroughput = (mib: number, ms: number) =>
     mib > 0 && ms > 0 ? `${(mib / (ms / 1000)).toFixed(1)} MiB/s` : "—";
 
   // Elements
   const catButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-category]")];
+  const scopeButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-scope]")];
   const workloadTabs = [...document.querySelectorAll<HTMLButtonElement>("[data-workload]")];
   const metricButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-metric]")];
   const scaleButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-scale]")];
@@ -83,6 +88,7 @@ if (payloadEl?.textContent) {
   const outlierEl = document.getElementById("exp-outlier")!;
   const unsupportedEl = document.getElementById("exp-unsupported")!;
   const compareTabsEl = document.getElementById("compare-tabs")!;
+  const linaLabelEl = document.getElementById("code-lina-label")!;
   const linaCodeEl = document.getElementById("code-lina")!;
   const otherLabelEl = document.getElementById("code-other-label")!;
   const otherCodeEl = document.getElementById("code-other")!;
@@ -94,13 +100,28 @@ if (payloadEl?.textContent) {
     return data.workloads.find(w => w.id === activeWorkloadId) ?? data.workloads[0];
   }
 
+  function matchesScope(engine: Engine): boolean {
+    if (activeScope === "cli") return !isMuleEngine(engine);
+    if (activeScope === "warm") return isMuleEngine(engine);
+    return true;
+  }
+
   function renderCategoryFilter() {
+    if (activeScope === "warm" && activeCategory === "Startup") activeCategory = "All";
     catButtons.forEach(btn => {
+      const disabled = activeScope === "warm" && btn.dataset.category === "Startup";
+      btn.disabled = disabled;
       btn.setAttribute("aria-pressed", String(btn.dataset.category === activeCategory));
+    });
+    scopeButtons.forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.scope === activeScope));
     });
     let activeVisible = false;
     workloadTabs.forEach(tab => {
-      const visible = activeCategory === "All" || tab.dataset.workloadCategory === activeCategory;
+      const isStartup = tab.dataset.workload === "startup";
+      const visible =
+        (activeCategory === "All" || tab.dataset.workloadCategory === activeCategory) &&
+        !(activeScope === "warm" && isStartup);
       tab.hidden = !visible;
       if (visible && tab.dataset.workload === activeWorkloadId) activeVisible = true;
     });
@@ -120,44 +141,48 @@ if (payloadEl?.textContent) {
     formatPill.textContent = `${w.inputFormat} → ${w.outputFormat}`;
     sizePill.textContent = w.inputLabel;
 
-    // Disable throughput for startup (0 MiB)
+    // Disable throughput for startup (0 MiB), and Peak RAM for Mule-only scope (shared JVM)
     const tpBtn = metricButtons.find(b => b.dataset.metric === "throughput");
     if (tpBtn) {
       tpBtn.disabled = w.inputMib <= 0;
       if (w.inputMib <= 0 && activeMetric === "throughput") activeMetric = "time";
     }
+    const rssBtn = metricButtons.find(b => b.dataset.metric === "rss");
+    if (rssBtn) {
+      rssBtn.disabled = activeScope === "warm";
+      if (activeScope === "warm" && activeMetric === "rss") activeMetric = "time";
+    }
     metricButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.metric === activeMetric)));
     scaleButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scale === activeScale)));
 
-    const entries = Object.entries(w.results).map(([id, stats]) => ({
-      id,
-      engine: engineMap.get(id)!,
-      stats,
-      val:
-        activeMetric === "time"
-          ? stats.medianMs
-          : activeMetric === "rss"
-            ? stats.rssMib
-            : w.inputMib / (stats.medianMs / 1000),
-    }));
+    const entries = Object.entries(w.results)
+      .map(([id, stats]) => ({ id, engine: engineMap.get(id)!, stats }))
+      .filter(({ engine, stats }) => {
+        if (!engine || !matchesScope(engine)) return false;
+        if (activeMetric === "rss" && stats.rssMib === null) return false;
+        return true;
+      })
+      .map(({ id, engine, stats }) => ({
+        id,
+        engine,
+        stats,
+        val:
+          activeMetric === "time"
+            ? stats.medianMs
+            : activeMetric === "rss"
+              ? (stats.rssMib ?? 0)
+              : w.inputMib / (stats.medianMs / 1000),
+      }));
 
-    entries.sort((a, b) => (activeMetric === "throughput" ? b.val - a.val : a.val - b.val));
+    entries.sort((a, b) => {
+      const byRuntime = Number(isMuleEngine(a.engine)) - Number(isMuleEngine(b.engine));
+      return byRuntime || (activeMetric === "throughput" ? b.val - a.val : a.val - b.val);
+    });
 
     const maxVal = Math.max(...entries.map(e => e.val), 1);
     const minVal = Math.min(...entries.map(e => e.val));
-    const linaEntry = entries.find(e => e.id === "lina")!;
-
-    // Outlier note when DataWeave orderBy or yq dominates linear scale
-    if (activeScale === "linear" && activeMetric === "time" && maxVal / Math.max(minVal, 0.1) > 25) {
-      const slowest = entries[entries.length - 1];
-      outlierEl.hidden = false;
-      outlierEl.textContent =
-        w.id === "json-sort"
-          ? `${slowest.engine.name}'s orderBy scales super-linearly past ~10k nested objects (${fmtMs(slowest.stats.medianMs)} vs Lina's ${fmtMs(linaEntry.stats.medianMs)}). Switch to Log scale to compare the faster engines in detail.`
-          : `${slowest.engine.name} takes ${fmtMs(slowest.stats.medianMs)} here. Switch to Log scale to inspect the faster bars closely.`;
-    } else {
-      outlierEl.hidden = true;
-    }
+    outlierEl.hidden = activeScale !== "linear" || activeMetric !== "time" || maxVal / minVal <= 25;
+    outlierEl.textContent = "The times span more than 25×. Switch to Log to see the shorter bars in detail.";
 
     const logMax = Math.log10(maxVal + 1);
     barsEl.innerHTML = "";
@@ -174,31 +199,21 @@ if (payloadEl?.textContent) {
             ? fmtRss(item.stats.rssMib)
             : fmtThroughput(w.inputMib, item.stats.medianMs);
 
-      let relHtml = "";
-      if (item.id === "lina") {
-        const isBest = item === entries[0];
-        relHtml = isBest
-          ? `<span class="fast-tag">Fastest</span> · ${activeMetric === "rss" ? fmtMs(item.stats.medianMs) : fmtRss(item.stats.rssMib)}`
-          : `Baseline · ${activeMetric === "rss" ? fmtMs(item.stats.medianMs) : fmtRss(item.stats.rssMib)}`;
-      } else if (activeMetric === "throughput") {
-        const ratio = linaEntry.val / item.val;
-        relHtml =
-          ratio >= 1.05
-            ? `<span class="slow-tag">${ratio.toFixed(1)}× slower</span>`
-            : `${(1 / ratio).toFixed(1)}× faster`;
-      } else {
-        const ratio = item.val / linaEntry.val;
-        const unitWord = activeMetric === "rss" ? "RAM" : "slower";
-        relHtml =
-          ratio >= 1.05
-            ? `<span class="slow-tag">${ratio.toFixed(1)}× ${unitWord}</span> · ${activeMetric === "rss" ? fmtMs(item.stats.medianMs) : fmtRss(item.stats.rssMib)}`
-            : ratio <= 0.95
-              ? `<span class="fast-tag">${(1 / ratio).toFixed(1)}× ${activeMetric === "rss" ? "less RAM" : "faster"}</span>`
-              : `~1.0× · ${activeMetric === "rss" ? fmtMs(item.stats.medianMs) : fmtRss(item.stats.rssMib)}`;
-      }
+      const secondaryDetail =
+        activeMetric === "rss"
+          ? fmtMs(item.stats.medianMs)
+          : item.stats.rssMib === null
+            ? "warm JVM"
+            : fmtRss(item.stats.rssMib);
 
+      const baselineId = isMuleEngine(item.engine) ? "mule-lina" : "lina";
+      const baseline = entries.find(e => e.id === baselineId)!;
+      const ratio = item.val / baseline.val;
+      const detail = item.id === baselineId ? "Baseline" : `${ratio.toFixed(ratio < 2 ? 2 : 1)}×`;
+      const relHtml = `${detail} · ${secondaryDetail}`;
+      const isHighlight = item.id === "lina" || item.id === "mule-lina";
       const row = document.createElement("div");
-      row.className = `bar-row${item.id === "lina" ? " is-lina" : ""}`;
+      row.className = `bar-row${isHighlight ? " is-lina" : ""}`;
       const col = engineColor(item.engine);
       row.innerHTML = `
         <div class="bar-engine">
@@ -216,29 +231,32 @@ if (payloadEl?.textContent) {
       barsEl.appendChild(row);
     }
 
-    // Unsupported engines note
-    const missing = data.engines.filter(e => !(e.id in w.results));
+    // Unsupported / omitted engines note
+    const scopedEngines = data.engines.filter(matchesScope);
+    const missing = scopedEngines.filter(e => {
+      const st = w.results[e.id];
+      if (!st) return true;
+      if (activeMetric === "rss" && st.rssMib === null) return true;
+      return false;
+    });
     if (missing.length) {
       unsupportedEl.hidden = false;
-      const reason =
-        w.id === "json-stream"
-          ? "Not included in streaming case:"
-          : "No native parser/writer for this format:";
-      unsupportedEl.innerHTML = `<span>${reason}</span>${missing.map(e => `<span class="unsupported-chip">${e.name}</span>`).join("")}`;
+      unsupportedEl.innerHTML = `<span>No measurement for this selection</span>${missing.map(e => `<span class="unsupported-chip">${e.name}</span>`).join("")}`;
     } else {
       unsupportedEl.hidden = true;
     }
 
-    // Code comparison tabs (all participating engines except lina)
-    const others = Object.keys(w.scripts).filter(id => id !== "lina");
-    if (!others.includes(compareEngineId)) {
-      compareEngineId = others[0] ?? "dataweave";
-    }
+    const others = scopedEngines
+      .map(e => e.id)
+      .filter(id => id !== "lina" && id !== "mule-lina" && w.scripts[id]);
+    if (!others.includes(compareEngineId)) compareEngineId = others[0];
     compareTabsEl.innerHTML = "";
     for (const id of others) {
-      const eng = engineMap.get(id)!;
+      const eng = engineMap.get(id);
+      if (!eng) continue;
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.dataset.engine = id;
       btn.textContent = eng.name;
       btn.setAttribute("aria-pressed", String(id === compareEngineId));
       btn.addEventListener("click", () => {
@@ -252,25 +270,28 @@ if (payloadEl?.textContent) {
 
   function renderCodePair(w: Workload) {
     compareTabsEl.querySelectorAll("button").forEach(btn => {
-      const eng = data.engines.find(e => e.name === btn.textContent);
-      btn.setAttribute("aria-pressed", String(eng?.id === compareEngineId));
+      btn.setAttribute("aria-pressed", String(btn.dataset.engine === compareEngineId));
     });
-    linaCodeEl.textContent = w.scripts.lina ?? "";
-    const otherEng = engineMap.get(compareEngineId);
-    otherLabelEl.textContent = otherEng ? `${otherEng.name} · ${otherEng.version}` : compareEngineId;
-    otherCodeEl.textContent = w.scripts[compareEngineId] ?? "";
+    const other = engineMap.get(compareEngineId)!;
+    const lina = engineMap.get(isMuleEngine(other) ? "mule-lina" : "lina")!;
+    linaLabelEl.textContent = `${lina.name} · ${lina.version}`;
+    linaCodeEl.textContent = w.scripts[lina.id];
+    otherLabelEl.textContent = `${other.name} · ${other.version}`;
+    otherCodeEl.textContent = w.scripts[other.id];
   }
 
   function renderScaling() {
     scalingMetricButtons.forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.scalingMetric === scalingMetric))
     );
-    legendButtons.forEach(b =>
-      b.setAttribute("aria-pressed", String(!hiddenSeries.has(b.dataset.series!)))
-    );
-
-    const allScalingIds = data.engines.map(e => e.id).filter(id => id !== "xsltproc");
-    const seriesIds = allScalingIds.filter(id => !hiddenSeries.has(id));
+    const eligible = legendButtons.filter(b => scalingMetric === "time" || !engineMap.get(b.dataset.series!)?.sharedJvm);
+    if (eligible.every(b => hiddenSeries.has(b.dataset.series!))) hiddenSeries.delete("lina");
+    const seriesIds = eligible.map(b => b.dataset.series!).filter(id => !hiddenSeries.has(id));
+    legendButtons.forEach(b => {
+      const visible = seriesIds.includes(b.dataset.series!);
+      b.disabled = !eligible.includes(b) || (visible && seriesIds.length === 1);
+      b.setAttribute("aria-pressed", String(visible));
+    });
     const W = 760;
     const H = 310;
     const pad = { top: 20, right: 28, bottom: 44, left: 68 };
@@ -282,7 +303,10 @@ if (payloadEl?.textContent) {
     for (const pt of data.scaling) {
       for (const id of seriesIds) {
         const st = pt.results[id];
-        if (st) vals.push(scalingMetric === "time" ? st.medianMs : st.rssMib);
+        if (st) {
+          const v = scalingMetric === "time" ? st.medianMs : st.rssMib;
+          if (v !== null) vals.push(v);
+        }
       }
     }
     const rawMaxY = Math.max(...vals, 10);
@@ -293,7 +317,6 @@ if (payloadEl?.textContent) {
     const sy = (y: number) => pad.top + plotH - (y / maxY) * plotH;
 
     let svg = "";
-    // Horizontal gridlines
     const ticks = 4;
     for (let i = 0; i <= ticks; i++) {
       const v = (maxY / ticks) * i;
@@ -303,7 +326,6 @@ if (payloadEl?.textContent) {
       svg += `<text x="${pad.left - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11">${label}</text>`;
     }
 
-    // X-axis ticks
     svg += `<line class="axis-line" x1="${pad.left}" y1="${pad.top + plotH}" x2="${W - pad.right}" y2="${pad.top + plotH}"/>`;
     for (const pt of data.scaling) {
       const x = sx(pt.inputMib);
@@ -312,21 +334,27 @@ if (payloadEl?.textContent) {
       svg += `<text x="${x.toFixed(1)}" y="${pad.top + plotH + 36}" text-anchor="middle" font-size="10">${(pt.rows / 1000).toFixed(0)}k rows</text>`;
     }
 
-    // Lines & points
     for (const id of seriesIds) {
       const eng = engineMap.get(id)!;
       const col = engineColor(eng);
-      const pts = data.scaling.map(pt => {
-        const st = pt.results[id];
-        const v = scalingMetric === "time" ? st.medianMs : st.rssMib;
-        return { x: sx(pt.inputMib), y: sy(v), v, pt, st };
-      });
+      const pts = data.scaling
+        .map(pt => {
+          const st = pt.results[id];
+          if (!st) return null;
+          const v = scalingMetric === "time" ? st.medianMs : st.rssMib;
+          if (v === null) return null;
+          return { x: sx(pt.inputMib), y: sy(v), v, pt, st };
+        })
+        .filter((p): p is NonNullable<typeof p> => p !== null);
+      if (!pts.length) continue;
       const d = pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-      svg += `<path class="series-line" d="${d}" stroke="${col}"/>`;
+      const dash = eng.sharedJvm ? ` stroke-dasharray="6 4"` : "";
+      svg += `<path class="series-line" d="${d}" stroke="${col}"${dash}/>`;
       for (const p of pts) {
         const valText = scalingMetric === "time" ? fmtMs(p.v) : fmtRss(p.v);
-        const info = `${eng.name} at ${p.pt.rows.toLocaleString()} orders (${p.pt.inputMib} MiB): ${fmtMs(p.st.medianMs)} · ${fmtRss(p.st.rssMib)}`;
-        svg += `<circle class="series-point" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${id === "lina" ? 5.5 : 4.5}" fill="${col}" tabindex="0" role="img" aria-label="${info}" data-info="${info}"><title>${eng.name}: ${valText}</title></circle>`;
+        const memNote = p.st.rssMib === null ? "warm Mule 4 JVM" : fmtRss(p.st.rssMib);
+        const info = `${eng.name} at ${p.pt.rows.toLocaleString()} orders (${p.pt.inputMib} MiB): ${fmtMs(p.st.medianMs)} · ${memNote}`;
+        svg += `<circle class="series-point" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${id === "lina" || id === "mule-lina" ? 5.5 : 4.5}" fill="${col}" tabindex="0" role="img" aria-label="${info}" data-info="${info}"><title>${eng.name}: ${valText}</title></circle>`;
       }
     }
 
@@ -346,30 +374,29 @@ if (payloadEl?.textContent) {
     matrixMetricButtons.forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.matrixMetric === matrixMetric))
     );
-    const ids = data.engines.map(e => e.id);
     matrixBody.innerHTML = "";
     for (const w of data.workloads) {
       const tr = document.createElement("tr");
-      const vals = ids.map(id => w.results[id]).filter(Boolean);
-      const best = Math.min(...vals.map(s => (matrixMetric === "time" ? s.medianMs : s.rssMib)));
-      const linaVal = matrixMetric === "time" ? w.results.lina.medianMs : w.results.lina.rssMib;
-
+      function value(id: string) {
+        const stats = w.results[id];
+        return (matrixMetric === "time" ? stats?.medianMs : stats?.rssMib) ?? null;
+      }
+      const minimum = (mule: boolean) => Math.min(...data.engines
+        .filter(engine => isMuleEngine(engine) === mule)
+        .map(engine => value(engine.id) ?? Infinity));
+      const cliBest = minimum(false);
+      const muleBest = minimum(true);
       let cells = `<td><strong>${w.name}</strong><span class="row-sub">${w.inputLabel}</span></td>`;
-      for (const id of ids) {
-        const st = w.results[id];
-        if (!st) {
+      for (const engine of data.engines) {
+        const v = value(engine.id);
+        if (v === null) {
           cells += `<td class="na">—</td>`;
           continue;
         }
-        const v = matrixMetric === "time" ? st.medianMs : st.rssMib;
-        const isBest = Math.abs(v - best) < 0.05;
-        const ratio = v / linaVal;
-        const sub =
-          id === "lina"
-            ? "1.0×"
-            : ratio >= 1.05
-              ? `${ratio.toFixed(1)}×`
-              : `${ratio.toFixed(2)}×`;
+        const mule = isMuleEngine(engine);
+        const isBest = v === (mule ? muleBest : cliBest);
+        const ratio = v / value(mule ? "mule-lina" : "lina")!;
+        const sub = `${ratio.toFixed(ratio < 2 ? 2 : 1)}×`;
         cells += `<td class="num${isBest ? " best" : ""}">${matrixMetric === "time" ? fmtMs(v) : fmtRss(v)}<span class="ratio">${sub}</span></td>`;
       }
       tr.innerHTML = cells;
@@ -381,6 +408,13 @@ if (payloadEl?.textContent) {
   catButtons.forEach(btn =>
     btn.addEventListener("click", () => {
       activeCategory = btn.dataset.category!;
+      renderCategoryFilter();
+      renderExplorer();
+    })
+  );
+  scopeButtons.forEach(btn =>
+    btn.addEventListener("click", () => {
+      activeScope = btn.dataset.scope as "all" | "cli" | "warm";
       renderCategoryFilter();
       renderExplorer();
     })
@@ -421,7 +455,7 @@ if (payloadEl?.textContent) {
       const id = btn.dataset.series!;
       if (hiddenSeries.has(id)) {
         hiddenSeries.delete(id);
-      } else if (hiddenSeries.size < data.engines.length - 2) {
+      } else {
         hiddenSeries.add(id);
       }
       renderScaling();

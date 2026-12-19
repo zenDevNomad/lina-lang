@@ -1,26 +1,36 @@
 ---
 title: MuleSoft
-description: Run Lina transformations inside Mule Runtime, Anypoint Studio, and Anypoint Code Builder with pure-Java WebAssembly (zero native binaries) or a pooled lina serve backend.
+description: Validate and transform Mule events with the Lina connector, its bundled native workers and chunked stream transport.
 sidebar:
   order: 6
 ---
 
 import ThemeScreenshot from "../../../components/ThemeScreenshot.astro";
 
-`mule-lina-connector` runs Lina transformations directly inside **Mule Runtime 4.6+**, **Anypoint Studio**, **Anypoint Code Builder (ACB)**, CloudHub 2.0, and Runtime Fabric.
+The Lina connector adds **Transform** and **Check / Validate** to a Mule app.
+One Maven dependency includes both operations and the native Lina workers.
+There is no separate CLI installation or service to manage.
 
-It ships as a single 3.9 MB pure-Java WebAssembly plugin (`lina_capi.wasm` ahead-of-time compiled to Java 17 bytecode via Chicory), so there are no `.so`/`.dylib`/`.dll` native libraries to bundle and no `--enable-native-access` JVM flags required. On self-managed, Docker, or Kubernetes runtimes, you can optionally flip `backend="SERVE"` on `<lina:config>` to dispatch to a managed pool of native `lina serve` worker processes.
+Each configuration starts a pool of `lina serve` processes outside Mule’s JVM.
+A worker crash can fail the current event. The connector replaces the worker
+and never retries a streamed request. The processes share the host’s available
+CPU, memory and disk. See the [warm Mule benchmarks](/lina/benchmarks/#warm-flows)
+for measurements against DataWeave Transform Message.
 
-## Highlights
+## Add the connector
 
-- **Zero native binaries (WASM AOT by default):** works out of the box on Java 17+, CloudHub 2.0, Anypoint Studio, and ACB.
-- **Optional `lina serve` worker pool:** set `backend="SERVE"` on `<lina:config>` for native Rust worker throughput with automatic crash recovery.
-- **Zero-boilerplate Mule defaults:** automatically binds `payload`, `attributes`, and `vars`, resolves shared modules from `src/main/resources` first (just like DataWeave, with `src/main/resources/lina/` as a fallback), bridges `<configuration-properties>` into `lina::Runtime::prop(...)`, and routes `log(...)` calls to SLF4J.
-- **Typed `LINA:*` error handling:** maps Lina caret diagnostics directly into Mule error types (`LINA:SYNTAX`, `LINA:COMPILATION`, `LINA:TYPE_ERROR`, `LINA:FORMAT_ERROR`, `LINA:TIMEOUT`, `LINA:LIMIT_EXCEEDED`, `LINA:RUNTIME`, and `LINA:BACKEND`).
+Use Java 17 and Mule 4.9 or later. The JAR includes Linux and macOS binaries
+for ARM64 and x86-64, plus Windows x86-64. Check that the deployment environment
+allows child processes and temporary storage. If execution from the temporary
+directory is disabled, set `serveBinary` to an absolute path on an approved
+filesystem. That executable must support `lina serve` protocol 2. Use the
+bundled worker for your platform. The standalone 0.1.0-rc2 download uses
+protocol 1 and cannot replace it.
 
-## Add to a Mule project
-
-Clone [zenDevNomad/mule-lina-connector](https://github.com/zenDevNomad/mule-lina-connector) and install it locally (`mvn clean install`), then add the plugin dependency to your Mule application's `pom.xml`:
+Clone [mule-lina-connector](https://github.com/zenDevNomad/mule-lina-connector)
+and run `./mvnw clean install` (`mvnw.cmd clean install` on Windows). The wrapper
+uses Maven 3.9.9. Add the installed artifact to the application’s dependencies.
+CI agents need access to the same Maven artifact.
 
 ```xml title="pom.xml"
 <dependency>
@@ -31,71 +41,86 @@ Clone [zenDevNomad/mule-lina-connector](https://github.com/zenDevNomad/mule-lina
 </dependency>
 ```
 
-### Global configuration
+## Check an order before transforming it
 
-`<lina:config>` works with defaults: pure-Java WebAssembly (`backend="WASM"`), Mule property bridging, auto-header mode, and `src/main/resources` module resolution are all enabled automatically:
-
-```xml title="mule-config.xml"
-<configuration-properties file="app.properties"/>
-
-<lina:config name="Lina_Config"/>
-```
-
-### Flow usage
+The [orders example](https://github.com/zenDevNomad/mule-lina-connector/tree/main/examples/orders-api)
+includes the XML namespace and schema declarations. Declare `Lina_Config` once
+and use it in both operations.
 
 ```xml title="orders-api.xml"
-<!-- 1. Transform payload with an external .lina file (payload, attributes, vars, and prop() are bound automatically) -->
-<lina:transform config-ref="Lina_Config"
-                scriptResource="lina/orders.lina"/>
+<configuration-properties file="app.properties"/>
+<lina:config name="Lina_Config"/>
 
-<!-- 2. Set a single flow variable without modifying payload -> #[vars.greeting] -->
-<lina:transform config-ref="Lina_Config" target="greeting">
-  <lina:script><![CDATA["Hello, " ++ payload.name]]></lina:script>
-</lina:transform>
-
-<!-- 3. Compute multiple derived values in one step -> #[vars.computed.total], #[vars.computed.isVip] -->
-<lina:transform config-ref="Lina_Config" target="computed">
-  <lina:script><![CDATA[{
-  greeting: "Hello, " ++ payload.name,
-  total: sum(payload.items map $.price),
-  isVip: payload.tier == "GOLD"
-}]]></lina:script>
-</lina:transform>
+<flow name="process-order">
+  <lina:check config-ref="Lina_Config" target="validation"
+              scriptResource="lina/validate-order.lina"/>
+  <lina:transform config-ref="Lina_Config" scriptResource="lina/orders.lina"/>
+</flow>
 ```
 
-And an external script in `src/main/resources/lina/orders.lina`:
+**Keep the validation target.** By default, both operations replace the
+payload. `target="validation"` stores the validation result in `vars.validation`
+so the transform still receives the order. Use a repeatable stream when two
+processors read the same input.
+
+```lina title="src/main/resources/lina/validate-order.lina"
+%lina 0.1
+input payload: { orderId: String, subtotal: Number, customer: Object }
+output application/json
+---
+{ ok: true }
+```
+
+A nonnumeric subtotal raises `LINA:TYPE_ERROR`. To inspect the failure in the
+flow instead, set `failOnError="false"` and read `#[vars.validation.valid]`.
+Use `compileOnly="true"` to check the script without running it.
 
 ```lina title="src/main/resources/lina/orders.lina"
 %lina 0.1
 output application/json
 import applyTax from modules::pricing
 import prop from lina::Runtime
-import * from lina::util::Values
+var rate = (prop("app.taxRate") default "0.20") as Number
 ---
 {
   orderId: payload.orderId,
-  region: vars.region default "GLOBAL",
-  customer: mapKeysDeep(removeNulls(payload.customer, true), (k) -> camelize(k)),
-  card: maskLast(payload.cardNumber, 4),
-  shipBy: addBusinessDays(today(), 3),
-  totalWithTax: applyTax(payload.subtotal, (prop("app.taxRate") default "0.20") as Number)
+  customer: mapKeysDeep(payload.customer, (key) -> camelize(key)),
+  totalWithTax: applyTax(payload.subtotal, rate)
 }
 ```
 
-## Operations
+```lina title="src/main/resources/modules/pricing.lina"
+%lina 0.1
+export var applyTax = (amount: Number, rate: Number): Number -> round((amount * (1 + rate)) * 100) / 100
+```
 
-| Operation | XML element | Output | Best for |
-| --- | --- | --- | --- |
-| **Transform** | `<lina:transform>` | `InputStream` + MIME type + `LinaMetadata` | Payload transformations (inline or `.lina` file), per-call format overrides, constant-memory streaming, and setting flow variables via `target="..."`. |
-| **Check / Validate** | `<lina:check>` | `LinaValidationResult` or `LINA:TYPE_ERROR` | Enforcing typed payload contracts (`input payload: Order`) or compile-only script checks. |
+With `app.taxRate=0.20` in `src/main/resources/app.properties`, a subtotal of
+100 becomes 120. Modules resolve relative to the application resources, then
+`lina/`. Scripts can use `payload`, `attributes` and `vars`. Literal
+`prop("app.taxRate")` calls can read Mule properties when
+`resolveMuleProperties` is enabled. Supply computed property names explicitly
+through configuration defaults or operation properties.
 
-## Constant-memory streaming
+## Set flow variables
 
-Streaming uses the same `<lina:transform>` operation. Just like DataWeave, there is no separate streaming processor. Turn streaming on either in the script header or via the operation's **Advanced → Streaming** flag (WASM backend):
+For a short expression, put the script directly inside the operation.
+Use `target` to save a single result object, then read fields such as
+`#[vars.computed.total]` or `#[vars.computed.isVip]` downstream.
 
-- Set `streaming=true` on `input payload` (for example `input payload application/csv streaming=true`),
-- or set `deferred=true` on `output` (for example `output application/json deferred=true`),
-- or set `streaming="true"` on `<lina:transform>`.
+```xml
+<lina:transform config-ref="Lina_Config" target="computed">
+  <lina:script><![CDATA[{
+    total: sum(payload.items map $.price),
+    isVip: payload.tier == "GOLD"
+  }]]></lina:script>
+</lina:transform>
+```
+
+## Stream a large payload
+
+The connector sends stream payloads and byte arrays of at least 64 KiB in
+binary chunks. You can also request chunking with `streaming="true"` on the
+operation, `streaming=true` on the payload input or `deferred=true` on the output.
 
 ```lina title="src/main/resources/lina/stream-filter.lina"
 %lina 0.1
@@ -106,27 +131,25 @@ output application/json
   map (item) -> { id: item.id, doubled: item.amount * 2 }
 ```
 
-```xml title="stream-flow.xml"
+```xml
 <lina:transform config-ref="Lina_Config"
                 scriptResource="lina/stream-filter.lina"/>
 ```
 
-When streaming is active, `<lina:transform>` reads the Mule `InputStream` / `CursorStreamProvider` record by record in constant memory and spills outputs larger than 2 MiB to a temporary file that is cleaned up when the downstream stream closes. See [Streaming large inputs](/lina/guide/streaming/) for which script shapes stream.
+A filter can process records as they arrive. A global sort may need the whole
+input. See [Streaming large inputs](/lina/guide/streaming/) for the supported
+plans. Transform attributes report whether the plan streamed.
 
-## Setting flow variables (`target`)
+The operation completes before the downstream processor receives its output
+stream. On the chunked path, output above 2 MiB spills to a temporary file
+that is removed when the stream closes. Mule may also buffer repeatable
+streams. Streams nested in variables must be repeatable and at most 2 MiB
+each. Pass large inputs as the payload.
 
-:::note[Mule Java SDK single-output constraint]
-MuleSoft's built-in `ee:transform` is an internal core processor that can overwrite `payload` and write multiple arbitrary `vars.*` slots in one step. Third-party Mule Java SDK extensions cannot mutate `vars` directly: every SDK operation returns a single typed `Result`, which Mule assigns to `payload` by default or stores into one variable when `target="..."` is set.
-:::
+## Anypoint Studio and Anypoint Code Builder
 
-Two clean patterns keep `payload` intact:
-
-- **Single variable:** set `target="greeting"` on `<lina:transform>` (**Advanced → Target Variable**) and read `#[vars.greeting]` downstream while `payload` stays untouched.
-- **Multiple derived values in one step:** return an object `{ greeting: ..., total: ..., isVip: ... }` into `target="computed"` and read `#[vars.computed.greeting]`, `#[vars.computed.total]`, and `#[vars.computed.isVip]` in Mule expressions and downstream Lina transforms.
-
-## Anypoint Studio & Anypoint Code Builder
-
-Built with standard Mule Runtime Java SDK annotations (`@Text`, `@Path`, `@Placement`, and `icon/icon.svg`). Captured from Anypoint Studio 7.24 and Anypoint Code Builder (VS Code) running Mule Runtime 4.11:
+Use the Transform operation’s script editor or reference a `.lina` file.
+The following screenshots show the editor workflow in earlier builds.
 
 <ThemeScreenshot
   light="/images/connector/studio-transform-light.png"
@@ -134,15 +157,6 @@ Built with standard Mule Runtime Java SDK annotations (`@Text`, `@Path`, `@Place
   alt="Anypoint Studio 7.24 showing the Lina module in the Mule Palette, a process-orders-flow canvas, and the Transform Order properties panel."
 >
   <strong>Mule Palette, Message Flow &amp; <code>&lt;lina:transform&gt;</code>.</strong> Write scripts inline in the multi-line <code>@Text</code> editor or reference an external <code>.lina</code> file in <code>src/main/resources</code>.
-</ThemeScreenshot>
-
-<ThemeScreenshot
-  light="/images/connector/studio-config-light.png"
-  dark="/images/connector/studio-config-dark.png"
-  alt="Global Element Properties dialog for Lina Config in Anypoint Studio 7.24 showing General, Language & Security, Limits, and Serve Backend tabs."
-  lazy
->
-  <strong>Global configuration (<code>&lt;lina:config&gt;</code>).</strong> Works out of the box with defaults (<code>WASM</code> backend, Mule property resolution, and <code>src/main/resources</code> module lookup). Additional tabs expose language &amp; security options, safety limits, and optional native <code>lina serve</code> worker pools.
 </ThemeScreenshot>
 
 <ThemeScreenshot
@@ -158,7 +172,7 @@ Built with standard Mule Runtime Java SDK annotations (`@Text`, `@Path`, `@Place
 
 | Tab | Key settings |
 | --- | --- |
-| **General** | `backend` (`WASM` \| `SERVE`), `modulePaths` (defaults to `src/main/resources` first, then `lina/`), `resolveMuleProperties`, `defaultProperties` |
+| **General** | `modulePaths` (defaults to `src/main/resources` first, then `lina/`), `resolveMuleProperties`, `defaultProperties` |
 | **Language & Security** | `languageVersion`, `defaultOutputMediaType`, `autoHeader`, `defaultTimeZone`, `untrusted`, `fixedClockIso`, `randomSeed`, `captureLogsInAttributes` |
 | **Limits** | `timeoutMs`, `maxMemoryBytes`, `maxSteps`, `maxCallDepth`, `maxStringBytes`, `maxCollectionLen`, `maxOutputBytes`, `maxJsonDepth`, `scriptCacheSize` |
-| **Serve Backend** | `serveBinary`, `servePoolSize`, `serveRequestTimeoutMs`, `serveBorrowTimeoutMs`, `serveRetries`, `serveModuleDirectories` |
+| **Worker Pool** | `serveBinary` (optional absolute path), `servePoolSize`, `serveRequestTimeoutMs`, `serveBorrowTimeoutMs`, `serveRetries`, `serveModuleDirectories` |

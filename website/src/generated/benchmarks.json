@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-19",
   "runsPerCase": 5,
   "hardware": {
     "cpu": "Apple M3 Pro",
     "cores": 11,
     "ramGb": 36,
-    "os": "macOS 27.2.1",
+    "os": "macOS 27.3",
     "arch": "arm64"
   },
   "engines": [
     {
       "id": "lina",
       "name": "Lina",
-      "version": "0.1.0-rc1 (commit 03e5a259b677)",
+      "version": "0.1.0-rc2 (commit 1a5882825a2c)",
       "runtime": "Rust native",
       "formats": [
         "JSON",
@@ -42,6 +42,42 @@
       "streaming": true,
       "color": "#0073a8",
       "darkColor": "#4fc3f7"
+    },
+    {
+      "id": "mule-lina",
+      "name": "Mule Lina Connector",
+      "version": "Connector 0.1.0 (Lina 1a5882825a2c)",
+      "runtime": "Mule 4 · isolated native workers (warm)",
+      "formats": [
+        "JSON",
+        "XML",
+        "CSV",
+        "YAML",
+        "NDJSON",
+        "10+ more"
+      ],
+      "streaming": true,
+      "sharedJvm": true,
+      "color": "#c93822",
+      "darkColor": "#ff967a"
+    },
+    {
+      "id": "mule-dw",
+      "name": "Mule Transform Message",
+      "version": "Mule 4.11.7 (DW 2.11.5)",
+      "runtime": "Mule 4 · in-JVM DataWeave (warm)",
+      "formats": [
+        "JSON",
+        "XML",
+        "CSV",
+        "YAML",
+        "NDJSON",
+        "more"
+      ],
+      "streaming": true,
+      "sharedJvm": true,
+      "color": "#005a87",
+      "darkColor": "#38bdf8"
     },
     {
       "id": "jaq",
@@ -165,7 +201,7 @@
         "jaq": ".",
         "vrl": ".",
         "bloblang": "root = this",
-        "miller": "mlr --ijson --ojson cat tiny.json",
+        "miller": "mlr --ijson --ojson --no-jlistwrap cat tiny.json",
         "jq": ".",
         "yq": ".",
         "jsonata": "$",
@@ -173,133 +209,133 @@
       },
       "results": {
         "lina": {
-          "medianMs": 12.9,
-          "minMs": 12.2,
-          "maxMs": 14.6,
-          "rssMib": 6.9,
+          "medianMs": 8.3,
+          "minMs": 7.9,
+          "maxMs": 8.4,
+          "rssMib": 6.7,
           "runs": [
-            12.2,
-            12.8,
-            12.9,
-            13.5,
-            14.6
+            7.9,
+            8.1,
+            8.3,
+            8.4,
+            8.4
           ]
         },
         "dataweave": {
-          "medianMs": 38.9,
-          "minMs": 37.5,
-          "maxMs": 43.3,
-          "rssMib": 69.8,
+          "medianMs": 33.6,
+          "minMs": 33.3,
+          "maxMs": 36,
+          "rssMib": 66.7,
           "runs": [
-            37.5,
-            38.2,
-            38.9,
-            40.5,
-            43.3
+            33.3,
+            33.3,
+            33.6,
+            33.7,
+            36
           ]
         },
         "jaq": {
-          "medianMs": 7.6,
-          "minMs": 7.1,
-          "maxMs": 8.1,
-          "rssMib": 4.2,
+          "medianMs": 6.3,
+          "minMs": 6.1,
+          "maxMs": 6.4,
+          "rssMib": 3.8,
           "runs": [
-            7.1,
-            7.4,
-            7.6,
-            7.8,
-            8.1
+            6.1,
+            6.1,
+            6.3,
+            6.3,
+            6.4
           ]
         },
         "vrl": {
-          "medianMs": 16.8,
-          "minMs": 14.4,
-          "maxMs": 19.1,
-          "rssMib": 22.9,
+          "medianMs": 12,
+          "minMs": 11.5,
+          "maxMs": 12.2,
+          "rssMib": 21.3,
           "runs": [
-            14.4,
-            15.8,
-            16.8,
-            18.5,
-            19.1
+            11.5,
+            11.7,
+            12,
+            12,
+            12.2
           ]
         },
         "bloblang": {
-          "medianMs": 21.5,
-          "minMs": 18.5,
-          "maxMs": 23.6,
-          "rssMib": 27.8,
+          "medianMs": 16.3,
+          "minMs": 15.9,
+          "maxMs": 17.7,
+          "rssMib": 26.3,
           "runs": [
-            18.5,
-            20.5,
-            21.5,
-            21.7,
-            23.6
+            15.9,
+            16,
+            16.3,
+            16.7,
+            17.7
           ]
         },
         "miller": {
-          "medianMs": 21.2,
-          "minMs": 17.9,
-          "maxMs": 23.4,
-          "rssMib": 32.9,
+          "medianMs": 17.1,
+          "minMs": 16.7,
+          "maxMs": 18.8,
+          "rssMib": 31.7,
           "runs": [
-            17.9,
-            20.2,
-            21.2,
-            23.1,
-            23.4
+            16.7,
+            17.1,
+            17.1,
+            18.5,
+            18.8
           ]
         },
         "jq": {
-          "medianMs": 9.1,
-          "minMs": 7.1,
-          "maxMs": 10.1,
+          "medianMs": 6.5,
+          "minMs": 6.2,
+          "maxMs": 8.4,
           "rssMib": 2.2,
           "runs": [
+            6.2,
+            6.4,
+            6.5,
             7.1,
-            7.2,
-            9.1,
-            9.7,
-            10.1
+            8.4
           ]
         },
         "yq": {
-          "medianMs": 13.6,
-          "minMs": 11.5,
-          "maxMs": 16.1,
-          "rssMib": 15.1,
+          "medianMs": 10.1,
+          "minMs": 9.8,
+          "maxMs": 11.2,
+          "rssMib": 13.6,
           "runs": [
-            11.5,
-            13.4,
-            13.6,
-            15.4,
-            16.1
+            9.8,
+            10.1,
+            10.1,
+            10.3,
+            11.2
           ]
         },
         "jsonata": {
-          "medianMs": 50.4,
-          "minMs": 47.3,
-          "maxMs": 56.7,
-          "rssMib": 47.3,
+          "medianMs": 45.9,
+          "minMs": 44.8,
+          "maxMs": 48.7,
+          "rssMib": 47.2,
           "runs": [
-            47.3,
-            50.3,
-            50.4,
-            54.8,
-            56.7
+            44.8,
+            45,
+            45.9,
+            46.9,
+            48.7
           ]
         },
         "xsltproc": {
-          "medianMs": 8.8,
-          "minMs": 7.7,
-          "maxMs": 9.9,
-          "rssMib": 1.3,
+          "medianMs": 5.8,
+          "minMs": 4.9,
+          "maxMs": 7.2,
+          "rssMib": 1.2,
           "runs": [
-            7.7,
-            7.7,
-            8.8,
-            8.9,
-            9.9
+            4.9,
+            5.4,
+            5.8,
+            6.6,
+            7.2
           ]
         }
       }
@@ -322,125 +358,159 @@
         "miller": "mlr --ijson --ojson \\\n  filter '$status == \"paid\" && $total >= 100' \\\n  then put '$itemCount = length($items)' \\\n  then cut -f id,region,total,itemCount orders.json",
         "jq": "[.[] | select(.status == \"paid\" and .total >= 100) | {id, region, total, itemCount: (.items | length)}]",
         "yq": "[.[] | select(.status == \"paid\" and .total >= 100) | {\"id\": .id, \"region\": .region, \"total\": .total, \"itemCount\": (.items | length)}]",
-        "jsonata": "$[status = \"paid\" and total >= 100].{\"id\": id, \"region\": region, \"total\": total, \"itemCount\": $count(items)}"
+        "jsonata": "$[status = \"paid\" and total >= 100].{\"id\": id, \"region\": region, \"total\": total, \"itemCount\": $count(items)}",
+        "mule-lina": "<lina:transform config-ref=\"bench-lina\">\n      <lina:script><![CDATA[%lina 0.1\noutput application/json indent=false\n---\n(payload filter (o) -> o.status == \"paid\" && o.total >= 100)\n  map (o) -> {\n    id: o.id,\n    region: o.region,\n    total: o.total,\n    itemCount: sizeOf(o.items)\n  }]]></lina:script>\n    </lina:transform>",
+        "mule-dw": "<ee:transform>\n      <ee:message>\n        <ee:set-payload><![CDATA[%dw 2.0\noutput application/json indent=false\n---\n(payload filter (o) -> o.status == \"paid\" and o.total >= 100) map (o) -> { id: o.id, region: o.region, total: o.total, itemCount: sizeOf(o.items) }]]></ee:set-payload>\n      </ee:message>\n    </ee:transform>"
       },
       "results": {
         "lina": {
-          "medianMs": 91,
-          "minMs": 90.5,
-          "maxMs": 92.5,
-          "rssMib": 42.4,
+          "medianMs": 89,
+          "minMs": 86.8,
+          "maxMs": 90,
+          "rssMib": 42.3,
           "runs": [
-            90.5,
-            90.6,
-            91,
-            91.4,
-            92.5
+            86.8,
+            87,
+            89,
+            89.1,
+            90
           ]
         },
         "dataweave": {
-          "medianMs": 440.2,
-          "minMs": 431.5,
-          "maxMs": 449.1,
-          "rssMib": 142.9,
+          "medianMs": 431.7,
+          "minMs": 422.8,
+          "maxMs": 451.1,
+          "rssMib": 140.4,
           "runs": [
-            431.5,
-            439.2,
-            440.2,
-            441.3,
-            449.1
+            422.8,
+            425.6,
+            431.7,
+            432.7,
+            451.1
           ]
         },
         "jaq": {
-          "medianMs": 177.7,
-          "minMs": 172.1,
-          "maxMs": 180.5,
-          "rssMib": 137.3,
+          "medianMs": 173.3,
+          "minMs": 171.9,
+          "maxMs": 176.6,
+          "rssMib": 137,
           "runs": [
+            171.9,
             172.1,
-            177.3,
-            177.7,
-            178.4,
-            180.5
+            173.3,
+            175.5,
+            176.6
           ]
         },
         "vrl": {
-          "medianMs": 334,
-          "minMs": 330.5,
-          "maxMs": 336.6,
-          "rssMib": 446.8,
+          "medianMs": 331.7,
+          "minMs": 310.4,
+          "maxMs": 391.9,
+          "rssMib": 445.2,
           "runs": [
-            330.5,
-            331.3,
-            334,
-            334.8,
-            336.6
+            310.4,
+            325,
+            331.7,
+            343.4,
+            391.9
           ]
         },
         "bloblang": {
-          "medianMs": 225.7,
-          "minMs": 214.2,
-          "maxMs": 241.2,
-          "rssMib": 152.6,
+          "medianMs": 207.9,
+          "minMs": 204.8,
+          "maxMs": 211.4,
+          "rssMib": 151.4,
           "runs": [
-            214.2,
-            218.5,
-            225.7,
-            238.7,
-            241.2
+            204.8,
+            206.5,
+            207.9,
+            208.1,
+            211.4
           ]
         },
         "miller": {
-          "medianMs": 233.5,
-          "minMs": 231.3,
-          "maxMs": 236,
-          "rssMib": 319.6,
+          "medianMs": 228.7,
+          "minMs": 225.3,
+          "maxMs": 260.2,
+          "rssMib": 314.3,
           "runs": [
-            231.3,
-            231.8,
-            233.5,
-            234.2,
-            236
+            225.3,
+            228.4,
+            228.7,
+            230,
+            260.2
           ]
         },
         "jq": {
-          "medianMs": 218.2,
-          "minMs": 214.2,
-          "maxMs": 220.2,
+          "medianMs": 208.7,
+          "minMs": 206.4,
+          "maxMs": 260.4,
           "rssMib": 134.3,
           "runs": [
-            214.2,
-            215.7,
-            218.2,
-            218.6,
-            220.2
+            206.4,
+            206.5,
+            208.7,
+            214.5,
+            260.4
           ]
         },
         "yq": {
-          "medianMs": 1399.1,
-          "minMs": 1393.6,
-          "maxMs": 1432.4,
-          "rssMib": 1114.3,
+          "medianMs": 1392.9,
+          "minMs": 1352.2,
+          "maxMs": 1433.8,
+          "rssMib": 1108.3,
           "runs": [
-            1393.6,
-            1398,
-            1399.1,
-            1418.1,
-            1432.4
+            1352.2,
+            1378.6,
+            1392.9,
+            1429.4,
+            1433.8
           ]
         },
         "jsonata": {
-          "medianMs": 287.9,
-          "minMs": 287.5,
-          "maxMs": 297.8,
-          "rssMib": 163.5,
+          "medianMs": 287.2,
+          "minMs": 278.1,
+          "maxMs": 289.6,
+          "rssMib": 163.2,
           "runs": [
-            287.5,
-            287.9,
-            287.9,
-            291.4,
-            297.8
+            278.1,
+            280.3,
+            287.2,
+            287.2,
+            289.6
           ]
+        },
+        "mule-lina": {
+          "maxMs": 88.759917,
+          "runs": [
+            87.759458,
+            88.178625,
+            87.781875,
+            87.268792,
+            88.759917,
+            88.190458,
+            87.922042
+          ],
+          "minMs": 87.268792,
+          "medianMs": 87.922042,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 279.822209,
+          "runs": [
+            250.978542,
+            267.980625,
+            258.209458,
+            279.822209,
+            248.08825,
+            245.789375,
+            251.245416
+          ],
+          "minMs": 245.789375,
+          "medianMs": 251.245416,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -461,112 +531,146 @@
         "bloblang": "root = this.fold({}, item -> item.tally.assign({\n  item.value.region: {\n    \"orders\": item.tally.get(item.value.region).orders.or(0) + 1,\n    \"revenue\": item.tally.get(item.value.region).revenue.or(0) + item.value.total\n  }\n}))",
         "jq": "group_by(.region) | map({key: .[0].region, value: {orders: length, revenue: (map(.total) | add)}}) | from_entries",
         "yq": "group_by(.region) | map({.[0].region: {\"orders\": length, \"revenue\": ([.[].total] | .[] as $x ireduce (0; . + $x))}}) | .[] as $i ireduce ({}; . * $i)",
-        "jsonata": "$ { region: { \"orders\": $count($), \"revenue\": $sum(total) } }"
+        "jsonata": "$ { region: { \"orders\": $count($), \"revenue\": $sum(total) } }",
+        "mule-lina": "<lina:transform config-ref=\"bench-lina\">\n      <lina:script><![CDATA[%lina 0.1\noutput application/json indent=false\n---\n(payload groupBy (o) -> o.region)\n  mapObject (orders, region) -> {\n    (region): {\n      orders: sizeOf(orders),\n      revenue: sum(orders map (o) -> o.total)\n    }\n  }]]></lina:script>\n    </lina:transform>",
+        "mule-dw": "<ee:transform>\n      <ee:message>\n        <ee:set-payload><![CDATA[%dw 2.0\noutput application/json indent=false\n---\n(payload groupBy (o) -> o.region) mapObject (orders, region) -> { (region): { orders: sizeOf(orders), revenue: sum(orders map (o) -> o.total) } }]]></ee:set-payload>\n      </ee:message>\n    </ee:transform>"
       },
       "results": {
         "lina": {
-          "medianMs": 86,
-          "minMs": 84.8,
-          "maxMs": 120.9,
-          "rssMib": 40.8,
+          "medianMs": 84.2,
+          "minMs": 81.4,
+          "maxMs": 86.7,
+          "rssMib": 39.6,
           "runs": [
-            84.8,
-            85,
-            86,
-            107.8,
-            120.9
+            81.4,
+            82.9,
+            84.2,
+            85.6,
+            86.7
           ]
         },
         "dataweave": {
-          "medianMs": 656.3,
-          "minMs": 646.7,
-          "maxMs": 702.1,
-          "rssMib": 179.4,
+          "medianMs": 631.3,
+          "minMs": 623.9,
+          "maxMs": 640.6,
+          "rssMib": 171.8,
           "runs": [
-            646.7,
-            653.5,
-            656.3,
-            664.3,
-            702.1
+            623.9,
+            631.2,
+            631.3,
+            635.9,
+            640.6
           ]
         },
         "jaq": {
-          "medianMs": 146.2,
-          "minMs": 143,
-          "maxMs": 147.8,
-          "rssMib": 146.6,
+          "medianMs": 139.8,
+          "minMs": 136.3,
+          "maxMs": 213.5,
+          "rssMib": 146,
           "runs": [
-            143,
-            143.6,
-            146.2,
-            146.3,
-            147.8
+            136.3,
+            136.9,
+            139.8,
+            158.2,
+            213.5
           ]
         },
         "vrl": {
-          "medianMs": 293.9,
-          "minMs": 278.1,
-          "maxMs": 330.7,
-          "rssMib": 324.5,
+          "medianMs": 275.7,
+          "minMs": 266.4,
+          "maxMs": 277.6,
+          "rssMib": 323,
           "runs": [
-            278.1,
-            280.4,
-            293.9,
-            319.3,
-            330.7
+            266.4,
+            274.2,
+            275.7,
+            276,
+            277.6
           ]
         },
         "bloblang": {
-          "medianMs": 316.2,
-          "minMs": 314.7,
-          "maxMs": 324.7,
-          "rssMib": 200.9,
+          "medianMs": 314.6,
+          "minMs": 312.5,
+          "maxMs": 319.3,
+          "rssMib": 191,
           "runs": [
+            312.5,
+            314.2,
+            314.6,
             314.7,
-            315.3,
-            316.2,
-            316.4,
-            324.7
+            319.3
           ]
         },
         "jq": {
-          "medianMs": 262.4,
-          "minMs": 258.4,
-          "maxMs": 269.8,
+          "medianMs": 266,
+          "minMs": 264.8,
+          "maxMs": 266.2,
           "rssMib": 130.5,
           "runs": [
-            258.4,
-            259,
-            262.4,
-            263.6,
-            269.8
+            264.8,
+            265,
+            266,
+            266.2,
+            266.2
           ]
         },
         "yq": {
-          "medianMs": 962.7,
-          "minMs": 943.1,
-          "maxMs": 995.2,
-          "rssMib": 1344.9,
+          "medianMs": 918.5,
+          "minMs": 901,
+          "maxMs": 982.3,
+          "rssMib": 1352.9,
           "runs": [
-            943.1,
-            954.6,
-            962.7,
-            970.5,
-            995.2
+            901,
+            917.8,
+            918.5,
+            919.9,
+            982.3
           ]
         },
         "jsonata": {
-          "medianMs": 738.6,
-          "minMs": 726.2,
-          "maxMs": 742.9,
-          "rssMib": 217.4,
+          "medianMs": 705.6,
+          "minMs": 696.2,
+          "maxMs": 725.6,
+          "rssMib": 217.3,
           "runs": [
-            726.2,
-            738.1,
-            738.6,
-            740,
-            742.9
+            696.2,
+            701.9,
+            705.6,
+            715.8,
+            725.6
           ]
+        },
+        "mule-lina": {
+          "maxMs": 73.77325,
+          "runs": [
+            72.941458,
+            72.864959,
+            72.631708,
+            73.77325,
+            72.724875,
+            73.51625,
+            73.173125
+          ],
+          "minMs": 72.631708,
+          "medianMs": 72.941458,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 433.614833,
+          "runs": [
+            430.361875,
+            418.243125,
+            414.448458,
+            410.087583,
+            433.614833,
+            408.888875,
+            419.494584
+          ],
+          "minMs": 408.888875,
+          "medianMs": 418.243125,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -587,110 +691,144 @@
         "miller": "mlr --ijson --ojson \\\n  sort -nr total \\\n  then head -n 100 \\\n  then cut -f id,region,total orders.json",
         "jq": "[sort_by(-.total)[:100][] | {id, region, total}]",
         "yq": "sort_by(.total) | reverse | .[0:100] | [.[] | {\"id\": .id, \"region\": .region, \"total\": .total}]",
-        "jsonata": "($^(>total))[[0..99]].{\"id\": id, \"region\": region, \"total\": total}"
+        "jsonata": "($^(>total))[[0..99]].{\"id\": id, \"region\": region, \"total\": total}",
+        "mule-lina": "<lina:transform config-ref=\"bench-lina\">\n      <lina:script><![CDATA[%lina 0.1\noutput application/json indent=false\n---\n((payload orderBy (o) -> -o.total)[0 to 99])\n  map (o) -> { id: o.id, region: o.region, total: o.total }]]></lina:script>\n    </lina:transform>",
+        "mule-dw": "<ee:transform>\n      <ee:message>\n        <ee:set-payload><![CDATA[%dw 2.0\noutput application/json indent=false\n---\n((payload orderBy (o) -> -o.total)[0 to 99]) map (o) -> { id: o.id, region: o.region, total: o.total }]]></ee:set-payload>\n      </ee:message>\n    </ee:transform>"
       },
       "results": {
         "lina": {
-          "medianMs": 51.6,
-          "minMs": 46.7,
-          "maxMs": 52.5,
-          "rssMib": 26.1,
+          "medianMs": 47.9,
+          "minMs": 46.8,
+          "maxMs": 48.6,
+          "rssMib": 25.9,
           "runs": [
-            46.7,
-            50.8,
-            51.6,
-            51.8,
-            52.5
+            46.8,
+            47.2,
+            47.9,
+            48.6,
+            48.6
           ]
         },
         "dataweave": {
-          "medianMs": 17067,
-          "minMs": 16746.6,
-          "maxMs": 17085.7,
-          "rssMib": 185.2,
+          "medianMs": 14889.7,
+          "minMs": 14831.4,
+          "maxMs": 15142.8,
+          "rssMib": 182.6,
           "runs": [
-            16746.6,
-            17067,
-            17085.7
+            14831.4,
+            14889.7,
+            15142.8
           ]
         },
         "jaq": {
-          "medianMs": 82.9,
-          "minMs": 80,
-          "maxMs": 86.1,
-          "rssMib": 74.2,
+          "medianMs": 81.3,
+          "minMs": 78.4,
+          "maxMs": 82,
+          "rssMib": 73.8,
           "runs": [
-            80,
-            81.8,
-            82.9,
-            84.3,
-            86.1
+            78.4,
+            80.3,
+            81.3,
+            81.6,
+            82
           ]
         },
         "bloblang": {
-          "medianMs": 245.6,
-          "minMs": 242.7,
-          "maxMs": 252.4,
-          "rssMib": 116.8,
+          "medianMs": 246.2,
+          "minMs": 244.1,
+          "maxMs": 248.5,
+          "rssMib": 112.2,
           "runs": [
-            242.7,
             244.1,
-            245.6,
-            246.5,
-            252.4
+            245,
+            246.2,
+            248.4,
+            248.5
           ]
         },
         "miller": {
-          "medianMs": 141.8,
-          "minMs": 138.2,
-          "maxMs": 142.2,
-          "rssMib": 193,
+          "medianMs": 134,
+          "minMs": 130.6,
+          "maxMs": 134.8,
+          "rssMib": 188.7,
           "runs": [
-            138.2,
-            141.5,
-            141.8,
-            141.9,
-            142.2
+            130.6,
+            132.8,
+            134,
+            134.4,
+            134.8
           ]
         },
         "jq": {
-          "medianMs": 105.5,
-          "minMs": 103.6,
-          "maxMs": 105.6,
+          "medianMs": 99.5,
+          "minMs": 98.5,
+          "maxMs": 100.1,
           "rssMib": 65.3,
           "runs": [
-            103.6,
-            104.4,
-            105.5,
-            105.6,
-            105.6
+            98.5,
+            99.1,
+            99.5,
+            99.9,
+            100.1
           ]
         },
         "yq": {
-          "medianMs": 526.6,
-          "minMs": 496.3,
-          "maxMs": 696.3,
-          "rssMib": 682,
+          "medianMs": 500.5,
+          "minMs": 491.8,
+          "maxMs": 509.1,
+          "rssMib": 677.5,
           "runs": [
-            496.3,
-            511.7,
-            526.6,
-            532.7,
-            696.3
+            491.8,
+            497.1,
+            500.5,
+            505.6,
+            509.1
           ]
         },
         "jsonata": {
-          "medianMs": 442.2,
-          "minMs": 439.9,
-          "maxMs": 451,
+          "medianMs": 445.5,
+          "minMs": 441.4,
+          "maxMs": 455.2,
           "rssMib": 107,
           "runs": [
-            439.9,
-            440.6,
-            442.2,
-            449.8,
-            451
+            441.4,
+            445,
+            445.5,
+            450.5,
+            455.2
           ]
+        },
+        "mule-lina": {
+          "maxMs": 39.018375,
+          "runs": [
+            39.018375,
+            38.198958,
+            37.944625,
+            38.702583,
+            38.414459,
+            38.275542,
+            38.0225
+          ],
+          "minMs": 37.944625,
+          "medianMs": 38.275542,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 14060.425167,
+          "runs": [
+            13902.786042,
+            13942.643875,
+            13868.779375,
+            14060.425167,
+            13975.732375,
+            13743.117291,
+            13771.163458
+          ],
+          "minMs": 13743.117291,
+          "medianMs": 13902.786042,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -710,97 +848,131 @@
         "miller": "mlr --ijson --ojson \\\n  join -u -j customerId -l id -r customerId --lp cust_ -f customers.json \\\n  then rename cust_name,customer,cust_tier,tier \\\n  then cut -f id,customer,tier,total orders.json",
         "jq": "($customers[0] | map({key: .id, value: .}) | from_entries) as $byId | [.[] | $byId[.customerId] as $c | {id, customer: $c.name, tier: $c.tier, total}]",
         "yq": "select(fi == 1) as $cust | ($cust | map({.id: .}) | .[] as $i ireduce ({}; . * $i)) as $byId | select(fi == 0) | [.[] | . as $o | $byId[$o.customerId] as $c | {\"id\": $o.id, \"customer\": $c.name, \"tier\": $c.tier, \"total\": $o.total}]",
-        "jsonata": "(\n  $byId := $customers { id: $ };\n  $.{\"id\": id, \"customer\": $lookup($byId, customerId).name, \"tier\": $lookup($byId, customerId).tier, \"total\": total}\n)"
+        "jsonata": "(\n  $byId := $customers { id: $ };\n  $.{\"id\": id, \"customer\": $lookup($byId, customerId).name, \"tier\": $lookup($byId, customerId).tier, \"total\": total}\n)",
+        "mule-lina": "<lina:transform config-ref=\"bench-lina\">\n      <lina:script><![CDATA[%lina 0.1\noutput application/json indent=false\nvar byId = { (vars.customers map (c) -> { (c.id): c }) }\n---\npayload map (o) -> do {\n  var c = byId[o.customerId]\n  ---\n  { id: o.id, customer: c.name, tier: c.tier, total: o.total }\n}]]></lina:script>\n    </lina:transform>",
+        "mule-dw": "<ee:transform>\n      <ee:message>\n        <ee:set-payload><![CDATA[%dw 2.0\noutput application/json indent=false\nvar byId = { (vars.customers map (c) -> (c.id): c) }\n---\npayload map (o) -> do { var c = byId[o.customerId] --- { id: o.id, customer: c.name, tier: c.tier, total: o.total } }]]></ee:set-payload>\n      </ee:message>\n    </ee:transform>"
       },
       "results": {
         "lina": {
-          "medianMs": 62,
-          "minMs": 61.1,
-          "maxMs": 62.7,
-          "rssMib": 28.5,
+          "medianMs": 55.9,
+          "minMs": 55.9,
+          "maxMs": 56.1,
+          "rssMib": 28.3,
           "runs": [
-            61.1,
-            62,
-            62,
-            62.3,
-            62.7
+            55.9,
+            55.9,
+            55.9,
+            56,
+            56.1
           ]
         },
         "dataweave": {
-          "medianMs": 454.1,
-          "minMs": 452.9,
-          "maxMs": 457.6,
-          "rssMib": 143.2,
+          "medianMs": 445.1,
+          "minMs": 436.9,
+          "maxMs": 451.8,
+          "rssMib": 139.8,
           "runs": [
-            452.9,
-            453.6,
-            454.1,
-            454.6,
-            457.6
+            436.9,
+            443.6,
+            445.1,
+            451.2,
+            451.8
           ]
         },
         "jaq": {
-          "medianMs": 128.6,
-          "minMs": 126.5,
-          "maxMs": 129.7,
-          "rssMib": 94.9,
+          "medianMs": 124.6,
+          "minMs": 120.5,
+          "maxMs": 127.1,
+          "rssMib": 94.6,
           "runs": [
-            126.5,
-            127,
-            128.6,
-            128.8,
-            129.7
+            120.5,
+            121.9,
+            124.6,
+            124.8,
+            127.1
           ]
         },
         "miller": {
-          "medianMs": 163,
-          "minMs": 156.6,
-          "maxMs": 176.7,
-          "rssMib": 229.4,
+          "medianMs": 156.8,
+          "minMs": 148.7,
+          "maxMs": 159.4,
+          "rssMib": 259,
           "runs": [
-            156.6,
-            158.7,
-            163,
-            163.6,
-            176.7
+            148.7,
+            154.4,
+            156.8,
+            158.3,
+            159.4
           ]
         },
         "jq": {
-          "medianMs": 155.5,
-          "minMs": 154.2,
-          "maxMs": 161.5,
+          "medianMs": 148.1,
+          "minMs": 145.3,
+          "maxMs": 149.8,
           "rssMib": 76,
           "runs": [
-            154.2,
-            154.8,
-            155.5,
-            157.3,
-            161.5
+            145.3,
+            147.2,
+            148.1,
+            149.6,
+            149.8
           ]
         },
         "yq": {
-          "medianMs": 4911.5,
-          "minMs": 4867.4,
-          "maxMs": 5053.6,
-          "rssMib": 596.7,
+          "medianMs": 4754,
+          "minMs": 4616.2,
+          "maxMs": 4776.3,
+          "rssMib": 581.4,
           "runs": [
-            4867.4,
-            4911.5,
-            5053.6
+            4616.2,
+            4754,
+            4776.3
           ]
         },
         "jsonata": {
-          "medianMs": 291.1,
-          "minMs": 286,
-          "maxMs": 295.6,
-          "rssMib": 118.8,
+          "medianMs": 289.9,
+          "minMs": 282.1,
+          "maxMs": 321.5,
+          "rssMib": 118.5,
           "runs": [
-            286,
-            286.6,
-            291.1,
-            293.3,
-            295.6
+            282.1,
+            287.1,
+            289.9,
+            292.5,
+            321.5
           ]
+        },
+        "mule-lina": {
+          "maxMs": 51.895917,
+          "runs": [
+            51.895917,
+            51.11325,
+            51.549,
+            51.281292,
+            50.405958,
+            51.672,
+            50.7065
+          ],
+          "minMs": 50.405958,
+          "medianMs": 51.281292,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 213.6945,
+          "runs": [
+            213.6945,
+            187.43625,
+            206.25425,
+            185.6055,
+            200.116125,
+            206.221416,
+            190.117667
+          ],
+          "minMs": 185.6055,
+          "medianMs": 200.116125,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -817,60 +989,94 @@
         "lina": "%lina 0.1\noutput application/json indent=false\n---\n(payload filter (r) -> r.active == \"true\" && (r.score as Number) >= 80)\n  map (r) -> { id: r.id, region: r.region, score: r.score as Number }",
         "dataweave": "%dw 2.0\noutput application/json indent=false\n---\n(payload filter (r) -> r.active == \"true\" and (r.score as Number) >= 80)\n  map (r) -> { id: r.id, region: r.region, score: r.score as Number }",
         "miller": "mlr --icsv --ojson \\\n  filter '$active == \"true\" && int($score) >= 80' \\\n  then put '$score = int($score)' \\\n  then cut -f id,region,score users.csv",
-        "yq": "[.[] | select(.active == true and .score >= 80) | {\"id\": .id, \"region\": .region, \"score\": .score}]"
+        "yq": "[.[] | select(.active == true and .score >= 80) | {\"id\": .id, \"region\": .region, \"score\": .score}]",
+        "mule-lina": "<lina:transform config-ref=\"bench-lina\">\n      <lina:script><![CDATA[%lina 0.1\noutput application/json indent=false\n---\n(payload filter (r) -> r.active == \"true\" && (r.score as Number) >= 80)\n  map (r) -> { id: r.id, region: r.region, score: r.score as Number }]]></lina:script>\n    </lina:transform>",
+        "mule-dw": "<ee:transform>\n      <ee:message>\n        <ee:set-payload><![CDATA[%dw 2.0\noutput application/json indent=false\n---\n(payload filter (r) -> r.active == \"true\" and (r.score as Number) >= 80) map (r) -> { id: r.id, region: r.region, score: r.score as Number }]]></ee:set-payload>\n      </ee:message>\n    </ee:transform>"
       },
       "results": {
         "lina": {
-          "medianMs": 67.7,
-          "minMs": 65.1,
-          "maxMs": 68.3,
-          "rssMib": 41.2,
+          "medianMs": 64.9,
+          "minMs": 64.1,
+          "maxMs": 89.2,
+          "rssMib": 41.6,
           "runs": [
-            65.1,
+            64.1,
+            64.3,
+            64.9,
             66.3,
-            67.7,
-            68,
-            68.3
+            89.2
           ]
         },
         "dataweave": {
-          "medianMs": 198.8,
-          "minMs": 197.1,
-          "maxMs": 206,
-          "rssMib": 136.7,
+          "medianMs": 199,
+          "minMs": 195.2,
+          "maxMs": 230.1,
+          "rssMib": 133.3,
           "runs": [
-            197.1,
-            198.8,
-            198.8,
+            195.2,
+            198.5,
+            199,
             199.1,
-            206
+            230.1
           ]
         },
         "miller": {
-          "medianMs": 40.7,
-          "minMs": 37.4,
-          "maxMs": 42,
-          "rssMib": 123.2,
+          "medianMs": 34.4,
+          "minMs": 33.4,
+          "maxMs": 36,
+          "rssMib": 122.9,
           "runs": [
-            37.4,
-            37.5,
-            40.7,
-            41.9,
-            42
+            33.4,
+            34,
+            34.4,
+            35.7,
+            36
           ]
         },
         "yq": {
-          "medianMs": 3008.7,
-          "minMs": 2997.5,
-          "maxMs": 3204,
-          "rssMib": 882.8,
+          "medianMs": 2827.7,
+          "minMs": 2818.5,
+          "maxMs": 2843.2,
+          "rssMib": 880.9,
           "runs": [
-            2997.5,
-            3001.4,
-            3008.7,
-            3036.3,
-            3204
+            2818.5,
+            2827,
+            2827.7,
+            2830.4,
+            2843.2
           ]
+        },
+        "mule-lina": {
+          "maxMs": 63.424,
+          "runs": [
+            61.976667,
+            62.144917,
+            62.437375,
+            62.993916,
+            62.439375,
+            63.128875,
+            63.424
+          ],
+          "minMs": 61.976667,
+          "medianMs": 62.439375,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 366.468042,
+          "runs": [
+            360.077,
+            360.658667,
+            361.348292,
+            361.070834,
+            363.335833,
+            366.468042,
+            361.786667
+          ],
+          "minMs": 360.077,
+          "medianMs": 361.348292,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -886,47 +1092,81 @@
       "scripts": {
         "lina": "%lina 0.1\noutput application/json indent=false\n---\n(payload.orders.*order filter (o) -> o.@status == \"paid\")\n  map (o) -> {\n    id: o.@id,\n    region: o.@region,\n    total: o.total as Number,\n    itemCount: sizeOf(o.items.*item)\n  }",
         "dataweave": "%dw 2.0\noutput application/json indent=false\n---\n(payload.orders.*order filter (o) -> o.@status == \"paid\")\n  map (o) -> {\n    id: o.@id,\n    region: o.@region,\n    total: o.total as Number,\n    itemCount: sizeOf(o.items.*item)\n  }",
-        "yq": "[.orders.order[] | select(.[\"+@status\"] == \"paid\") | {\"id\": .[\"+@id\"], \"region\": .[\"+@region\"], \"total\": (.total | tonumber), \"itemCount\": ((.items.item | (select(kind == \"seq\") // [.])) | length)}]"
+        "yq": "[.orders.order[] | select(.[\"+@status\"] == \"paid\") | {\"id\": .[\"+@id\"], \"region\": .[\"+@region\"], \"total\": (.total | tonumber), \"itemCount\": ((.items.item | (select(kind == \"seq\") // [.])) | length)}]",
+        "mule-lina": "<lina:transform config-ref=\"bench-lina\">\n      <lina:script><![CDATA[%lina 0.1\noutput application/json indent=false\n---\n(payload.orders.*order filter (o) -> o.@status == \"paid\")\n  map (o) -> {\n    id: o.@id,\n    region: o.@region,\n    total: o.total as Number,\n    itemCount: sizeOf(o.items.*item)\n  }]]></lina:script>\n    </lina:transform>",
+        "mule-dw": "<ee:transform>\n      <ee:message>\n        <ee:set-payload><![CDATA[%dw 2.0\noutput application/json indent=false\n---\n(payload.orders.*order filter (o) -> o.@status == \"paid\") map (o) -> { id: o.@id, region: o.@region, total: o.total as Number, itemCount: sizeOf(o.items.*item) }]]></ee:set-payload>\n      </ee:message>\n    </ee:transform>"
       },
       "results": {
         "lina": {
-          "medianMs": 72.9,
-          "minMs": 69.9,
-          "maxMs": 74.1,
-          "rssMib": 46.8,
+          "medianMs": 73.4,
+          "minMs": 71.9,
+          "maxMs": 75.7,
+          "rssMib": 46.6,
           "runs": [
-            69.9,
-            72.5,
-            72.9,
-            73.8,
-            74.1
+            71.9,
+            73.4,
+            73.4,
+            74.3,
+            75.7
           ]
         },
         "dataweave": {
-          "medianMs": 318.7,
-          "minMs": 314.2,
+          "medianMs": 321.8,
+          "minMs": 315.3,
           "maxMs": 322.8,
-          "rssMib": 258.1,
+          "rssMib": 255.5,
           "runs": [
-            314.2,
-            318.1,
+            315.3,
             318.7,
-            319.7,
+            321.8,
+            321.8,
             322.8
           ]
         },
         "yq": {
-          "medianMs": 1395.9,
-          "minMs": 1344.6,
-          "maxMs": 1440.6,
-          "rssMib": 669.7,
+          "medianMs": 1333.6,
+          "minMs": 1293.6,
+          "maxMs": 1355.2,
+          "rssMib": 622.9,
           "runs": [
-            1344.6,
-            1380.1,
-            1395.9,
-            1418.8,
-            1440.6
+            1293.6,
+            1310.1,
+            1333.6,
+            1335.5,
+            1355.2
           ]
+        },
+        "mule-lina": {
+          "maxMs": 68.90275,
+          "runs": [
+            68.309083,
+            67.493166,
+            68.246208,
+            67.360917,
+            68.90275,
+            67.503917,
+            68.609625
+          ],
+          "minMs": 67.360917,
+          "medianMs": 68.246208,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 113.604916,
+          "runs": [
+            111.010792,
+            113.604916,
+            108.773792,
+            112.4475,
+            110.148667,
+            113.467333,
+            109.780792
+          ],
+          "minMs": 108.773792,
+          "medianMs": 111.010792,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -943,60 +1183,94 @@
         "lina": "%lina 0.1\noutput application/xml indent=false\n---\n{\n  summary: {\n    ((payload.orders.*order filter (o) -> o.@status == \"paid\")\n      map (o) -> {\n        order @(id: o.@id, region: o.@region): {\n          total: o.total,\n          itemCount: sizeOf(o.items.*item)\n        }\n      })\n  }\n}",
         "dataweave": "%dw 2.0\noutput application/xml indent=false\n---\nsummary: {\n  ((payload.orders.*order filter (o) -> o.@status == \"paid\")\n    map (o) -> {\n      order @(id: o.@id, region: o.@region): {\n        total: o.total,\n        itemCount: sizeOf(o.items.*item)\n      }\n    })\n}",
         "yq": "{\"summary\": {\"order\": [.orders.order[] | select(.[\"+@status\"] == \"paid\") | {\"+@id\": .[\"+@id\"], \"+@region\": .[\"+@region\"], \"total\": .total, \"itemCount\": ((.items.item | (select(kind == \"seq\") // [.])) | length)}]}}",
-        "xsltproc": "<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n  <xsl:output method=\"xml\" indent=\"no\"/>\n  <xsl:template match=\"/orders\">\n    <summary>\n      <xsl:for-each select=\"order[@status='paid']\">\n        <order id=\"{@id}\" region=\"{@region}\">\n          <total><xsl:value-of select=\"total\"/></total>\n          <itemCount><xsl:value-of select=\"count(items/item)\"/></itemCount>\n        </order>\n      </xsl:for-each>\n    </summary>\n  </xsl:template>\n</xsl:stylesheet>"
+        "xsltproc": "<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n  <xsl:output method=\"xml\" indent=\"no\"/>\n  <xsl:template match=\"/orders\">\n    <summary>\n      <xsl:for-each select=\"order[@status='paid']\">\n        <order id=\"{@id}\" region=\"{@region}\">\n          <total><xsl:value-of select=\"total\"/></total>\n          <itemCount><xsl:value-of select=\"count(items/item)\"/></itemCount>\n        </order>\n      </xsl:for-each>\n    </summary>\n  </xsl:template>\n</xsl:stylesheet>",
+        "mule-lina": "<lina:transform config-ref=\"bench-lina\">\n      <lina:script><![CDATA[%lina 0.1\noutput application/xml indent=false\n---\n{\n  summary: {\n    ((payload.orders.*order filter (o) -> o.@status == \"paid\")\n      map (o) -> {\n        order @(id: o.@id, region: o.@region): {\n          total: o.total,\n          itemCount: sizeOf(o.items.*item)\n        }\n      })\n  }\n}]]></lina:script>\n    </lina:transform>",
+        "mule-dw": "<ee:transform>\n      <ee:message>\n        <ee:set-payload><![CDATA[%dw 2.0\noutput application/xml indent=false\n---\nsummary: { ((payload.orders.*order filter (o) -> o.@status == \"paid\") map (o) -> { order @(id: o.@id, region: o.@region): { total: o.total, itemCount: sizeOf(o.items.*item) } }) }]]></ee:set-payload>\n      </ee:message>\n    </ee:transform>"
       },
       "results": {
         "lina": {
-          "medianMs": 77,
-          "minMs": 75.4,
-          "maxMs": 80.7,
-          "rssMib": 50.4,
+          "medianMs": 79.8,
+          "minMs": 77.5,
+          "maxMs": 80.6,
+          "rssMib": 50,
           "runs": [
-            75.4,
-            76.4,
-            77,
-            78,
-            80.7
+            77.5,
+            79,
+            79.8,
+            79.9,
+            80.6
           ]
         },
         "dataweave": {
-          "medianMs": 353.1,
-          "minMs": 345.9,
-          "maxMs": 377.3,
-          "rssMib": 267.4,
+          "medianMs": 356.4,
+          "minMs": 346.4,
+          "maxMs": 487.4,
+          "rssMib": 303.2,
           "runs": [
-            345.9,
-            349.4,
-            353.1,
-            354.2,
-            377.3
+            346.4,
+            354.3,
+            356.4,
+            357.2,
+            487.4
           ]
         },
         "yq": {
-          "medianMs": 1554.6,
-          "minMs": 1430.9,
-          "maxMs": 1611,
-          "rssMib": 696,
+          "medianMs": 1430.3,
+          "minMs": 1335.5,
+          "maxMs": 1554.8,
+          "rssMib": 711.8,
           "runs": [
-            1430.9,
-            1446.2,
-            1554.6,
-            1595.2,
-            1611
+            1335.5,
+            1410,
+            1430.3,
+            1450.7,
+            1554.8
           ]
         },
         "xsltproc": {
-          "medianMs": 81.3,
-          "minMs": 80.3,
-          "maxMs": 83.9,
-          "rssMib": 76.9,
+          "medianMs": 85.4,
+          "minMs": 81.2,
+          "maxMs": 88.7,
+          "rssMib": 76.7,
           "runs": [
-            80.3,
-            80.9,
-            81.3,
-            83.8,
-            83.9
+            81.2,
+            84,
+            85.4,
+            88.1,
+            88.7
           ]
+        },
+        "mule-lina": {
+          "maxMs": 69.097542,
+          "runs": [
+            66.633958,
+            67.184709,
+            66.783917,
+            68.191875,
+            67.064208,
+            69.097542,
+            66.682833
+          ],
+          "minMs": 66.633958,
+          "medianMs": 67.064208,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 125.81625,
+          "runs": [
+            122.316958,
+            125.81625,
+            114.920375,
+            114.384708,
+            112.982833,
+            113.631541,
+            112.266167
+          ],
+          "minMs": 112.266167,
+          "medianMs": 114.384708,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -1014,63 +1288,97 @@
         "dataweave": "%dw 2.0\ninput payload application/json streaming=true\noutput application/json indent=false\n---\n(payload filter (o) -> o.status == \"paid\" and o.total >= 100)\n  map (o) -> { id: o.id, region: o.region, total: o.total }",
         "miller": "mlr --ijson --ojson \\\n  filter '$status == \"paid\" && $total >= 100' \\\n  then cut -f id,region,total orders.json",
         "jaq": "[.[] | select(.status == \"paid\" and .total >= 100) | {id, region, total}]",
-        "jq": "[.[] | select(.status == \"paid\" and .total >= 100) | {id, region, total}]"
+        "jq": "[.[] | select(.status == \"paid\" and .total >= 100) | {id, region, total}]",
+        "mule-lina": "<lina:transform config-ref=\"bench-lina\" streaming=\"true\">\n      <lina:script><![CDATA[%lina 0.1\ninput payload application/json streaming=true\noutput application/json indent=false\n---\n(payload filter (o) -> o.status == \"paid\" && o.total >= 100)\n  map (o) -> { id: o.id, region: o.region, total: o.total }]]></lina:script>\n    </lina:transform>",
+        "mule-dw": "<ee:transform>\n      <ee:message>\n        <ee:set-payload><![CDATA[%dw 2.0\noutput application/json indent=false, deferred=true\n---\n(payload filter (o) -> o.status == \"paid\" and o.total >= 100) map (o) -> { id: o.id, region: o.region, total: o.total }]]></ee:set-payload>\n      </ee:message>\n    </ee:transform>"
       },
       "results": {
         "lina": {
-          "medianMs": 397.8,
-          "minMs": 391.1,
-          "maxMs": 400.5,
-          "rssMib": 8.4,
+          "medianMs": 428.7,
+          "minMs": 421.6,
+          "maxMs": 429.8,
+          "rssMib": 8.1,
           "runs": [
-            391.1,
-            397.8,
-            400.5
+            421.6,
+            428.7,
+            429.8
           ]
         },
         "dataweave": {
-          "medianMs": 1755.7,
-          "minMs": 1747.7,
-          "maxMs": 1771.5,
-          "rssMib": 150.2,
+          "medianMs": 1800.5,
+          "minMs": 1782,
+          "maxMs": 1845.1,
+          "rssMib": 151.9,
           "runs": [
-            1747.7,
-            1755.7,
-            1771.5
+            1782,
+            1800.5,
+            1845.1
           ]
         },
         "miller": {
-          "medianMs": 1033.7,
-          "minMs": 1022.1,
-          "maxMs": 1075.5,
-          "rssMib": 1499.6,
+          "medianMs": 1118.8,
+          "minMs": 1078.3,
+          "maxMs": 1126.5,
+          "rssMib": 1483,
           "runs": [
-            1022.1,
-            1033.7,
-            1075.5
+            1078.3,
+            1118.8,
+            1126.5
           ]
         },
         "jaq": {
-          "medianMs": 726.8,
-          "minMs": 719,
-          "maxMs": 728.7,
-          "rssMib": 669.5,
+          "medianMs": 767.6,
+          "minMs": 752,
+          "maxMs": 816.8,
+          "rssMib": 669.1,
           "runs": [
-            719,
-            726.8,
-            728.7
+            752,
+            767.6,
+            816.8
           ]
         },
         "jq": {
-          "medianMs": 963.4,
-          "minMs": 953.1,
-          "maxMs": 1179.9,
-          "rssMib": 658,
+          "medianMs": 993.7,
+          "minMs": 988.1,
+          "maxMs": 998.7,
+          "rssMib": 657.9,
           "runs": [
-            953.1,
-            963.4,
-            1179.9
+            988.1,
+            993.7,
+            998.7
           ]
+        },
+        "mule-lina": {
+          "maxMs": 421.216042,
+          "runs": [
+            415.308292,
+            411.065208,
+            416.026708,
+            410.082042,
+            421.216042,
+            411.566375,
+            414.028625
+          ],
+          "minMs": 410.082042,
+          "medianMs": 414.028625,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 435.855292,
+          "runs": [
+            434.260083,
+            435.855292,
+            433.953208,
+            434.285834,
+            434.824167,
+            434.45875,
+            433.282792
+          ],
+          "minMs": 433.282792,
+          "medianMs": 434.285834,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     }
@@ -1081,103 +1389,135 @@
       "inputMib": 0.85,
       "results": {
         "lina": {
-          "medianMs": 19.2,
-          "minMs": 18.7,
-          "maxMs": 20,
-          "rssMib": 11.2,
+          "medianMs": 17.1,
+          "minMs": 16.6,
+          "maxMs": 17.6,
+          "rssMib": 11.1,
           "runs": [
-            18.7,
-            19.2,
-            20
+            16.6,
+            17.1,
+            17.6
           ]
         },
         "dataweave": {
-          "medianMs": 102.3,
-          "minMs": 98.3,
-          "maxMs": 103.4,
-          "rssMib": 119,
+          "medianMs": 102.6,
+          "minMs": 102,
+          "maxMs": 105.4,
+          "rssMib": 116.6,
           "runs": [
-            98.3,
-            102.3,
-            103.4
+            102,
+            102.6,
+            105.4
           ]
         },
         "jaq": {
-          "medianMs": 26,
-          "minMs": 24.4,
-          "maxMs": 26.6,
-          "rssMib": 17.5,
+          "medianMs": 25.1,
+          "minMs": 23.8,
+          "maxMs": 25.4,
+          "rssMib": 17.1,
           "runs": [
-            24.4,
-            26,
-            26.6
+            23.8,
+            25.1,
+            25.4
           ]
         },
         "vrl": {
-          "medianMs": 44.4,
-          "minMs": 42.9,
-          "maxMs": 46.5,
-          "rssMib": 68,
+          "medianMs": 44.5,
+          "minMs": 42.2,
+          "maxMs": 44.7,
+          "rssMib": 66.4,
           "runs": [
-            42.9,
-            44.4,
-            46.5
+            42.2,
+            44.5,
+            44.7
           ]
         },
         "bloblang": {
-          "medianMs": 37.1,
-          "minMs": 35.8,
-          "maxMs": 38,
-          "rssMib": 38.3,
+          "medianMs": 38.4,
+          "minMs": 37.6,
+          "maxMs": 42.5,
+          "rssMib": 37.1,
           "runs": [
-            35.8,
-            37.1,
-            38
+            37.6,
+            38.4,
+            42.5
           ]
         },
         "miller": {
-          "medianMs": 40.7,
-          "minMs": 39.1,
-          "maxMs": 43.7,
-          "rssMib": 70.6,
+          "medianMs": 39.6,
+          "minMs": 38.3,
+          "maxMs": 40.7,
+          "rssMib": 68.7,
           "runs": [
-            39.1,
-            40.7,
-            43.7
+            38.3,
+            39.6,
+            40.7
           ]
         },
         "jq": {
-          "medianMs": 28.9,
-          "minMs": 28.5,
-          "maxMs": 29,
+          "medianMs": 27.7,
+          "minMs": 27,
+          "maxMs": 29.6,
           "rssMib": 15.4,
           "runs": [
-            28.5,
-            28.9,
-            29
+            27,
+            27.7,
+            29.6
           ]
         },
         "yq": {
-          "medianMs": 146.2,
-          "minMs": 139.6,
-          "maxMs": 147.2,
-          "rssMib": 124.3,
+          "medianMs": 148.8,
+          "minMs": 148.1,
+          "maxMs": 155.3,
+          "rssMib": 127.6,
           "runs": [
-            139.6,
-            146.2,
-            147.2
+            148.1,
+            148.8,
+            155.3
           ]
         },
         "jsonata": {
-          "medianMs": 81.7,
-          "minMs": 80.5,
-          "maxMs": 82.8,
-          "rssMib": 63,
+          "medianMs": 80.9,
+          "minMs": 78.4,
+          "maxMs": 81.5,
+          "rssMib": 62.7,
           "runs": [
-            80.5,
-            81.7,
-            82.8
+            78.4,
+            80.9,
+            81.5
           ]
+        },
+        "mule-lina": {
+          "maxMs": 9.489125,
+          "runs": [
+            9.302083,
+            9.307625,
+            9.315416,
+            9.423833,
+            9.203458,
+            9.489125,
+            9.320958
+          ],
+          "minMs": 9.203458,
+          "medianMs": 9.315416,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 13.942375,
+          "runs": [
+            11.888917,
+            11.423625,
+            11.556625,
+            11.608958,
+            13.942375,
+            11.29125,
+            11.603417
+          ],
+          "minMs": 11.29125,
+          "medianMs": 11.603417,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -1186,103 +1526,135 @@
       "inputMib": 4.24,
       "results": {
         "lina": {
-          "medianMs": 50.9,
-          "minMs": 50.2,
-          "maxMs": 51.6,
-          "rssMib": 24.6,
+          "medianMs": 49.2,
+          "minMs": 48,
+          "maxMs": 51.9,
+          "rssMib": 24.5,
           "runs": [
-            50.2,
-            50.9,
-            51.6
+            48,
+            49.2,
+            51.9
           ]
         },
         "dataweave": {
-          "medianMs": 242.9,
-          "minMs": 241.6,
-          "maxMs": 244.8,
-          "rssMib": 134.4,
+          "medianMs": 250,
+          "minMs": 249.8,
+          "maxMs": 253.8,
+          "rssMib": 132.3,
           "runs": [
-            241.6,
-            242.9,
-            244.8
+            249.8,
+            250,
+            253.8
           ]
         },
         "jaq": {
-          "medianMs": 88.8,
-          "minMs": 88.4,
-          "maxMs": 92,
-          "rssMib": 70.8,
+          "medianMs": 91,
+          "minMs": 89.5,
+          "maxMs": 91.2,
+          "rssMib": 70.4,
           "runs": [
-            88.4,
-            88.8,
-            92
+            89.5,
+            91,
+            91.2
           ]
         },
         "vrl": {
-          "medianMs": 160.5,
-          "minMs": 159.2,
-          "maxMs": 161.7,
-          "rssMib": 237.5,
+          "medianMs": 160.3,
+          "minMs": 158.3,
+          "maxMs": 162.5,
+          "rssMib": 235.3,
           "runs": [
-            159.2,
-            160.5,
-            161.7
+            158.3,
+            160.3,
+            162.5
           ]
         },
         "bloblang": {
-          "medianMs": 113.2,
-          "minMs": 112.9,
-          "maxMs": 116.5,
-          "rssMib": 89.5,
+          "medianMs": 115.7,
+          "minMs": 114.9,
+          "maxMs": 116.1,
+          "rssMib": 87.9,
           "runs": [
-            112.9,
-            113.2,
-            116.5
+            114.9,
+            115.7,
+            116.1
           ]
         },
         "miller": {
-          "medianMs": 122.4,
-          "minMs": 120.9,
-          "maxMs": 131.1,
-          "rssMib": 191,
+          "medianMs": 127.1,
+          "minMs": 125.6,
+          "maxMs": 127.4,
+          "rssMib": 189.5,
           "runs": [
-            120.9,
-            122.4,
-            131.1
+            125.6,
+            127.1,
+            127.4
           ]
         },
         "jq": {
-          "medianMs": 106.7,
-          "minMs": 106.5,
-          "maxMs": 109.6,
+          "medianMs": 111.1,
+          "minMs": 109,
+          "maxMs": 112,
           "rssMib": 67.6,
           "runs": [
-            106.5,
-            106.7,
-            109.6
+            109,
+            111.1,
+            112
           ]
         },
         "yq": {
-          "medianMs": 674.7,
-          "minMs": 663.9,
-          "maxMs": 678,
-          "rssMib": 560.7,
+          "medianMs": 691.2,
+          "minMs": 683.7,
+          "maxMs": 706.4,
+          "rssMib": 564.9,
           "runs": [
-            663.9,
-            674.7,
-            678
+            683.7,
+            691.2,
+            706.4
           ]
         },
         "jsonata": {
-          "medianMs": 174.9,
+          "medianMs": 174.3,
           "minMs": 172.8,
-          "maxMs": 189.3,
-          "rssMib": 107.7,
+          "maxMs": 175.3,
+          "rssMib": 107.4,
           "runs": [
             172.8,
-            174.9,
-            189.3
+            174.3,
+            175.3
           ]
+        },
+        "mule-lina": {
+          "maxMs": 43.62,
+          "runs": [
+            43.046542,
+            43.492208,
+            43.301292,
+            43.296584,
+            43.62,
+            43.130333,
+            43.373667
+          ],
+          "minMs": 43.046542,
+          "medianMs": 43.301292,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 125.327417,
+          "runs": [
+            122.137125,
+            121.856584,
+            123.069709,
+            121.597875,
+            122.155292,
+            121.034208,
+            125.327417
+          ],
+          "minMs": 121.034208,
+          "medianMs": 122.137125,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -1291,121 +1663,153 @@
       "inputMib": 8.47,
       "results": {
         "lina": {
-          "medianMs": 91,
-          "minMs": 90.5,
-          "maxMs": 92.5,
-          "rssMib": 42.4,
+          "medianMs": 89,
+          "minMs": 86.8,
+          "maxMs": 90,
+          "rssMib": 42.3,
           "runs": [
-            90.5,
-            90.6,
-            91,
-            91.4,
-            92.5
+            86.8,
+            87,
+            89,
+            89.1,
+            90
           ]
         },
         "dataweave": {
-          "medianMs": 440.2,
-          "minMs": 431.5,
-          "maxMs": 449.1,
-          "rssMib": 142.9,
+          "medianMs": 431.7,
+          "minMs": 422.8,
+          "maxMs": 451.1,
+          "rssMib": 140.4,
           "runs": [
-            431.5,
-            439.2,
-            440.2,
-            441.3,
-            449.1
+            422.8,
+            425.6,
+            431.7,
+            432.7,
+            451.1
           ]
         },
         "jaq": {
-          "medianMs": 177.7,
-          "minMs": 172.1,
-          "maxMs": 180.5,
-          "rssMib": 137.3,
+          "medianMs": 173.3,
+          "minMs": 171.9,
+          "maxMs": 176.6,
+          "rssMib": 137,
           "runs": [
+            171.9,
             172.1,
-            177.3,
-            177.7,
-            178.4,
-            180.5
+            173.3,
+            175.5,
+            176.6
           ]
         },
         "vrl": {
-          "medianMs": 334,
-          "minMs": 330.5,
-          "maxMs": 336.6,
-          "rssMib": 446.8,
+          "medianMs": 331.7,
+          "minMs": 310.4,
+          "maxMs": 391.9,
+          "rssMib": 445.2,
           "runs": [
-            330.5,
-            331.3,
-            334,
-            334.8,
-            336.6
+            310.4,
+            325,
+            331.7,
+            343.4,
+            391.9
           ]
         },
         "bloblang": {
-          "medianMs": 225.7,
-          "minMs": 214.2,
-          "maxMs": 241.2,
-          "rssMib": 152.6,
+          "medianMs": 207.9,
+          "minMs": 204.8,
+          "maxMs": 211.4,
+          "rssMib": 151.4,
           "runs": [
-            214.2,
-            218.5,
-            225.7,
-            238.7,
-            241.2
+            204.8,
+            206.5,
+            207.9,
+            208.1,
+            211.4
           ]
         },
         "miller": {
-          "medianMs": 233.5,
-          "minMs": 231.3,
-          "maxMs": 236,
-          "rssMib": 319.6,
+          "medianMs": 228.7,
+          "minMs": 225.3,
+          "maxMs": 260.2,
+          "rssMib": 314.3,
           "runs": [
-            231.3,
-            231.8,
-            233.5,
-            234.2,
-            236
+            225.3,
+            228.4,
+            228.7,
+            230,
+            260.2
           ]
         },
         "jq": {
-          "medianMs": 218.2,
-          "minMs": 214.2,
-          "maxMs": 220.2,
+          "medianMs": 208.7,
+          "minMs": 206.4,
+          "maxMs": 260.4,
           "rssMib": 134.3,
           "runs": [
-            214.2,
-            215.7,
-            218.2,
-            218.6,
-            220.2
+            206.4,
+            206.5,
+            208.7,
+            214.5,
+            260.4
           ]
         },
         "yq": {
-          "medianMs": 1399.1,
-          "minMs": 1393.6,
-          "maxMs": 1432.4,
-          "rssMib": 1114.3,
+          "medianMs": 1392.9,
+          "minMs": 1352.2,
+          "maxMs": 1433.8,
+          "rssMib": 1108.3,
           "runs": [
-            1393.6,
-            1398,
-            1399.1,
-            1418.1,
-            1432.4
+            1352.2,
+            1378.6,
+            1392.9,
+            1429.4,
+            1433.8
           ]
         },
         "jsonata": {
-          "medianMs": 287.9,
-          "minMs": 287.5,
-          "maxMs": 297.8,
-          "rssMib": 163.5,
+          "medianMs": 287.2,
+          "minMs": 278.1,
+          "maxMs": 289.6,
+          "rssMib": 163.2,
           "runs": [
-            287.5,
-            287.9,
-            287.9,
-            291.4,
-            297.8
+            278.1,
+            280.3,
+            287.2,
+            287.2,
+            289.6
           ]
+        },
+        "mule-lina": {
+          "maxMs": 88.759917,
+          "runs": [
+            87.759458,
+            88.178625,
+            87.781875,
+            87.268792,
+            88.759917,
+            88.190458,
+            87.922042
+          ],
+          "minMs": 87.268792,
+          "medianMs": 87.922042,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 279.822209,
+          "runs": [
+            250.978542,
+            267.980625,
+            258.209458,
+            279.822209,
+            248.08825,
+            245.789375,
+            251.245416
+          ],
+          "minMs": 245.789375,
+          "medianMs": 251.245416,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     },
@@ -1414,105 +1818,236 @@
       "inputMib": 16.95,
       "results": {
         "lina": {
-          "medianMs": 167.9,
-          "minMs": 165.1,
-          "maxMs": 175,
-          "rssMib": 77.5,
+          "medianMs": 171.6,
+          "minMs": 170.4,
+          "maxMs": 173.9,
+          "rssMib": 77.3,
           "runs": [
-            165.1,
-            167.9,
-            175
+            170.4,
+            171.6,
+            173.9
           ]
         },
         "dataweave": {
-          "medianMs": 759.8,
-          "minMs": 758.9,
-          "maxMs": 761.5,
-          "rssMib": 150.8,
+          "medianMs": 782.3,
+          "minMs": 781,
+          "maxMs": 784.5,
+          "rssMib": 148.4,
           "runs": [
-            758.9,
-            759.8,
-            761.5
+            781,
+            782.3,
+            784.5
           ]
         },
         "jaq": {
-          "medianMs": 328.5,
-          "minMs": 328.3,
+          "medianMs": 327.8,
+          "minMs": 327.3,
           "maxMs": 328.6,
-          "rssMib": 270.6,
+          "rssMib": 270.3,
           "runs": [
-            328.3,
-            328.5,
+            327.3,
+            327.8,
             328.6
           ]
         },
         "vrl": {
-          "medianMs": 611.3,
-          "minMs": 609.4,
-          "maxMs": 613.1,
-          "rssMib": 868.7,
+          "medianMs": 650.2,
+          "minMs": 633.9,
+          "maxMs": 652.8,
+          "rssMib": 867.2,
           "runs": [
-            609.4,
-            611.3,
-            613.1
+            633.9,
+            650.2,
+            652.8
           ]
         },
         "bloblang": {
-          "medianMs": 403.5,
-          "minMs": 398.2,
-          "maxMs": 416.2,
-          "rssMib": 295.6,
+          "medianMs": 410.3,
+          "minMs": 409.6,
+          "maxMs": 413.6,
+          "rssMib": 291.9,
           "runs": [
-            398.2,
-            403.5,
-            416.2
+            409.6,
+            410.3,
+            413.6
           ]
         },
         "miller": {
-          "medianMs": 435.4,
-          "minMs": 422.9,
-          "maxMs": 436.6,
-          "rssMib": 633.2,
+          "medianMs": 457.2,
+          "minMs": 448.1,
+          "maxMs": 494.2,
+          "rssMib": 569.4,
           "runs": [
-            422.9,
-            435.4,
-            436.6
+            448.1,
+            457.2,
+            494.2
           ]
         },
         "jq": {
-          "medianMs": 492.3,
-          "minMs": 431.3,
-          "maxMs": 546.2,
-          "rssMib": 264.3,
+          "medianMs": 423.7,
+          "minMs": 423.2,
+          "maxMs": 464.9,
+          "rssMib": 264,
           "runs": [
-            431.3,
-            492.3,
-            546.2
+            423.2,
+            423.7,
+            464.9
           ]
         },
         "yq": {
-          "medianMs": 2676.7,
-          "minMs": 2597.5,
-          "maxMs": 2680.5,
-          "rssMib": 2121.8,
+          "medianMs": 2709.4,
+          "minMs": 2700.9,
+          "maxMs": 2757.4,
+          "rssMib": 2178.7,
           "runs": [
-            2597.5,
-            2676.7,
-            2680.5
+            2700.9,
+            2709.4,
+            2757.4
           ]
         },
         "jsonata": {
-          "medianMs": 502.6,
-          "minMs": 502.2,
-          "maxMs": 507.8,
-          "rssMib": 272.3,
+          "medianMs": 501.2,
+          "minMs": 495,
+          "maxMs": 503.5,
+          "rssMib": 269.9,
           "runs": [
-            502.2,
-            502.6,
-            507.8
+            495,
+            501.2,
+            503.5
           ]
+        },
+        "mule-lina": {
+          "maxMs": 174.188083,
+          "runs": [
+            174.188083,
+            172.238583,
+            173.548542,
+            171.088,
+            174.156,
+            173.380875,
+            173.380542
+          ],
+          "minMs": 171.088,
+          "medianMs": 173.380875,
+          "warmups": 5,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 491.11325,
+          "runs": [
+            490.180917,
+            488.387541,
+            490.554041,
+            491.11325,
+            489.130792,
+            486.023125,
+            489.045708
+          ],
+          "minMs": 486.023125,
+          "medianMs": 489.130792,
+          "warmups": 5,
+          "rssMib": null
         }
       }
     }
-  ]
+  ],
+  "warmFlows": {
+    "measuredAt": "2026-12-19",
+    "muleRuntimeVersion": "4.11.7",
+    "dataWeaveVersion": "2.11.5",
+    "javaVersion": "17.0.21.1",
+    "connectorVersion": "0.1.0",
+    "connectorRevision": "021b60d92b30512b2c027a269d809cca06c66c2b",
+    "workerRevision": "1a5882825a2cf91779d5ea412d0e3a0d573a5181",
+    "smallApiWorkload": {
+      "id": "api-small",
+      "name": "Small REST API payload",
+      "inputLabel": "25 orders (4.3 KiB)",
+      "inputFormat": "JSON",
+      "outputFormat": "JSON",
+      "description": "Filter and project 25 JSON orders in a warm flow. HTTP transport is excluded.",
+      "results": {
+        "mule-lina": {
+          "maxMs": 0.934291,
+          "runs": [
+            0.57675,
+            0.494,
+            0.724375,
+            0.519416,
+            0.637083,
+            0.581625,
+            0.755875,
+            0.584125,
+            0.551208,
+            0.4515,
+            0.544708,
+            0.496917,
+            0.721791,
+            0.510333,
+            0.541667,
+            0.470667,
+            0.649583,
+            0.764167,
+            0.672292,
+            0.518792,
+            0.565333,
+            0.457417,
+            0.934291,
+            0.529625,
+            0.550125,
+            0.486584,
+            0.501792,
+            0.831,
+            0.603875,
+            0.468333,
+            0.684125
+          ],
+          "minMs": 0.4515,
+          "medianMs": 0.551208,
+          "warmups": 20,
+          "rssMib": null
+        },
+        "mule-dw": {
+          "maxMs": 1.590292,
+          "runs": [
+            1.104,
+            1.188041,
+            1.446542,
+            1.121666,
+            0.93825,
+            1.001708,
+            1.164625,
+            1.169084,
+            0.907584,
+            0.891167,
+            0.876792,
+            1.227459,
+            1.07175,
+            0.868583,
+            0.81225,
+            0.959417,
+            0.839458,
+            1.590292,
+            1.000459,
+            0.90675,
+            0.838166,
+            1.067083,
+            1.534083,
+            1.038625,
+            0.769167,
+            0.837708,
+            0.754459,
+            1.336,
+            0.893709,
+            0.846292,
+            0.780166
+          ],
+          "minMs": 0.754459,
+          "medianMs": 0.959417,
+          "warmups": 20,
+          "rssMib": null
+        }
+      }
+    }
+  }
 }

@@ -158,31 +158,82 @@ test("search the documentation for the playground guide",async({page})=>{
   await expect(dialog.getByRole("link",{name:"Using the playground",exact:true}).first()).toHaveAttribute("href",/\/tools\/playground\//);
 });
 
-test("benchmarks page compares workloads 1-to-1, switches metrics and renders scaling charts",async({page})=>{
+test("benchmark controls keep warm flows separate from CLI timings",async({page})=>{
   await page.goto(url("benchmarks/"));
   await expect(page.getByRole("heading",{level:1})).toContainText("Fast transforms");
-  await expect(page.locator("#exp-bars .bar-row")).toHaveCount(9);
+  const bars = page.locator("#exp-bars .bar-row");
+  const filter = bench.workloads.find(w=>w.id==="json-filter")!;
+  const cli = bench.engines.filter(e=>!e.sharedJvm);
+  const transform = bench.engines.find(e=>e.sharedJvm && !e.id.endsWith("lina"))!;
+  const scope = (id:string)=>page.locator(`[data-scope="${id}"]`);
+  const metric = (id:string)=>page.locator(`[data-metric="${id}"]`);
+  await expect(bars).toHaveCount(cli.filter(e=>e.id in filter.results).length);
   await expect(page.locator("#code-lina")).toContainText("%lina 0.1");
   await expect(page.locator("#code-other")).not.toBeEmpty();
-  // Switch metric and scale
-  await page.getByRole("button",{name:"Peak RAM",exact:true}).click();
+
+  await scope("all").click();
+  await expect(bars).toHaveCount(Object.keys(filter.results).length);
+  await page.locator(`#compare-tabs [data-engine="${transform.id}"]`).click();
+  await expect(page.locator("#code-lina")).toContainText("<lina:transform");
+  await expect(page.locator("#code-other")).toContainText("<ee:transform>");
+  await metric("rss").click();
+  await expect(bars).toHaveCount(cli.filter(e=>e.id in filter.results).length);
+  await scope("warm").click();
+  await expect(metric("rss")).toBeDisabled();
+  await expect(metric("time")).toHaveAttribute("aria-pressed","true");
+  await expect(bars).toHaveCount(2);
+  await expect(page.locator("#compare-tabs button")).toHaveCount(1);
+  await expect(page.locator('[data-workload="startup"]')).toBeHidden();
+  await page.locator('[data-workload="json-join"]').click();
+  await expect(page.locator("#code-lina")).toContainText("vars.customers");
+  await expect(page.locator("#code-other")).toContainText("vars.customers");
+  await expect(page.locator("[data-flow-case]")).toHaveCount(bench.workloads.filter(w=>transform.id in w.results).length+1);
+  await expect(page.locator('[data-flow-case="api-small"]')).toContainText("25 orders");
+
+  await scope("cli").click();
+  await expect(page.locator("#code-lina")).not.toContainText("<lina:transform");
+  await metric("rss").click();
   await expect(page.locator("#exp-bars")).toContainText("MiB");
   await page.getByRole("button",{name:"Log",exact:true}).click();
-  // Switch to XML -> XML workload and verify 4 engines including xsltproc
   await page.getByRole("button",{name:"Multi-format",exact:true}).click();
   await page.locator('[data-workload="xml-to-xml"]').click();
-  await expect(page.locator("#exp-bars .bar-row")).toHaveCount(4);
+  const xml = bench.workloads.find(w=>w.id==="xml-to-xml")!;
+  await expect(bars).toHaveCount(cli.filter(e=>e.id in xml.results).length);
   await expect(page.locator("#exp-bars")).toContainText("XSLT");
-  // Toggle scaling chart series (yq starts hidden, clicking shows all 9) and metric
-  await expect(page.locator("#scaling-svg path.series-line")).toHaveCount(8);
+  await page.locator('[data-category="Startup"]').click();
+  await scope("warm").click();
+  await expect(page.locator('[data-category="All"]')).toHaveAttribute("aria-pressed","true");
+  await expect(bars).toHaveCount(2);
+  await noOverflow(page);
+});
+
+test("scaling and matrix show measured values for each runtime",async({page})=>{
+  await page.goto(url("benchmarks/"));
+  const lines=page.locator("#scaling-svg path.series-line");
+  const series=bench.engines.filter(e=>bench.scaling.every(p=>e.id in p.results));
+  const baseline=series.find(e=>e.sharedJvm && e.id.endsWith("lina"))!;
+  await expect(lines).toHaveCount(series.length-1);
   await page.locator('[data-series="yq"]').click();
-  await expect(page.locator('[data-series="yq"]')).toHaveAttribute("aria-pressed","true");
+  await expect(lines).toHaveCount(series.length);
   await page.locator('[data-scaling-metric="rss"]').click();
-  await expect(page.locator("#scaling-svg path.series-line")).toHaveCount(9);
-  // Matrix shows all workloads across all 10 engines
-  await expect(page.locator("#matrix-body tr")).toHaveCount(bench.workloads.length);
+  await expect(lines).toHaveCount(series.filter(e=>!e.sharedJvm).length);
+  await expect(page.locator(`[data-series="${baseline.id}"]`)).toBeDisabled();
+  await page.locator('[data-scaling-metric="time"]').click();
+  for (const engine of series.filter(e=>!e.sharedJvm)) await page.locator(`[data-series="${engine.id}"]`).click();
+  await expect(lines).toHaveCount(2);
+  await page.locator('[data-scaling-metric="rss"]').click();
+  await expect(lines).toHaveCount(1);
+  await expect(page.locator('[data-series="lina"]')).toBeDisabled();
+
+  const rows=page.locator("#matrix-body tr");
+  await expect(rows).toHaveCount(bench.workloads.length);
+  const filter=rows.nth(bench.workloads.findIndex(w=>w.id==="json-filter"));
+  await expect(filter.locator(".best")).toHaveCount(2);
+  const connector=filter.locator("td").nth(1+bench.engines.indexOf(baseline));
+  await expect(connector).toContainText("1.00×");
   await page.locator('[data-matrix-metric="rss"]').click();
-  await expect(page.locator("#matrix-body")).toContainText("MiB");
+  await expect(connector).toHaveText("—");
+  await expect(filter).toContainText("MiB");
   await noOverflow(page);
 });
 

@@ -312,15 +312,6 @@
   color: var(--dim);
   white-space: nowrap;
 }
-.bar-secondary .fast-tag {
-  color: var(--good);
-  font-weight: 700;
-}
-.bar-secondary .slow-tag {
-  color: var(--accent);
-  font-weight: 650;
-}
-
 .unsupported-note {
   display: flex;
   flex-wrap: wrap;
@@ -491,7 +482,7 @@
   display: grid;
   gap: 14px;
 }
-.stream-card.winner {
+.stream-card.baseline {
   border-color: color-mix(in srgb, var(--coral) 50%, var(--line));
   background: linear-gradient(160deg, var(--tint) 0%, var(--soft) 68%);
 }
@@ -529,7 +520,7 @@
   font: 750 1.45rem/1.1 var(--display);
   color: var(--ink);
 }
-.stream-card.winner .stream-metric strong {
+.stream-card.baseline .stream-metric strong {
   color: var(--accent);
 }
 .stream-bar-wrap {
@@ -708,12 +699,47 @@
   flex: none;
 }
 
+/* Runtime backend comparison cards */
+.backend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.backend-card {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.backend-card h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.04rem;
+}
+.backend-card p {
+  color: var(--body);
+  font-size: .92rem;
+  line-height: 1.56;
+}
+.segmented button:disabled,
+.category-pills button:disabled,
+.legend-toggle:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
 @media (max-width: 62rem) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workload-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .code-panels { grid-template-columns: 1fr; }
   .stream-grid { grid-template-columns: 1fr; }
   .method-grid { grid-template-columns: 1fr; }
+  .backend-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 44rem) {
   .bench-hero { padding: 36px 0 24px; }
