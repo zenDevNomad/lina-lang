@@ -1,6 +1,8 @@
 package de.ralsr.lina.serve;
 
 import de.ralsr.lina.LinaInput;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -180,6 +182,27 @@ public final class LinaServePool implements AutoCloseable {
     }
 
     /**
+     * Streams {@code payload} through an idle worker directly to {@code output}.
+     * Because {@code payload} is a single-pass {@link InputStream}, worker
+     * crashes during streaming are not automatically retried.
+     */
+    public ServeStreamResult runStream(
+            ServeScript script,
+            Map<String, LinaInput> otherInputs,
+            InputStream payload,
+            String payloadMediaType,
+            OutputStream output,
+            ServeRunOptions options) {
+        Objects.requireNonNull(script, "script");
+        Objects.requireNonNull(otherInputs, "otherInputs");
+        Objects.requireNonNull(payload, "payload");
+        Objects.requireNonNull(output, "output");
+        Objects.requireNonNull(options, "options");
+        script.requireOpen();
+        return withWorker(client -> client.runStream(script, otherInputs, payload, payloadMediaType, output, options), 0);
+    }
+
+    /**
      * Runs a script given by its source. The compiled script is cached by
      * source (see {@link Builder#scriptCacheSize}), so repeated runs of the
      * same text compile once per worker.
@@ -268,6 +291,10 @@ public final class LinaServePool implements AutoCloseable {
 
     /** Runs {@code request} on a borrowed worker, replacing workers that failed. */
     private <T> T withWorker(Function<LinaServeClient, T> request) {
+        return withWorker(request, retries);
+    }
+
+    private <T> T withWorker(Function<LinaServeClient, T> request, int maxRetries) {
         for (int attempt = 0;; attempt++) {
             Slot slot = borrow();
             try {
@@ -281,7 +308,7 @@ public final class LinaServePool implements AutoCloseable {
                 throw e;
             } catch (LinaServeWorkerException e) {
                 failed(slot);
-                if (e.timedOut() || attempt >= retries || closed.get()) {
+                if (e.timedOut() || attempt >= maxRetries || closed.get()) {
                     throw e;
                 }
             } finally {

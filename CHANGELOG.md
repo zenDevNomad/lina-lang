@@ -2,6 +2,11 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow the policy in [docs/stability.md](docs/stability.md).
 
+## Unreleased
+
+- `lina serve` and its Java client use protocol 2. `run_stream` accepts a chunked payload and writes chunked output. The worker reports whether it ran a streaming plan. Upgrade the worker and client together.
+- Dotted paths keep numeric-looking object keys intact. Business-day calculations handle negative spans and reject out-of-range dates. Array, object, masking and query helpers enforce run limits as they build results.
+
 ## 0.1.0-rc2
 
 The second release candidate of 0.1.0, expanding the standard library with 52 new transformation, date, masking, URL, and validation helpers.

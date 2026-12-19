@@ -4,8 +4,10 @@ import de.ralsr.lina.LinaInput;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.EOFException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -18,10 +20,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * One {@code lina serve} worker process, driven over its standard input and
@@ -44,18 +49,24 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class LinaServeClient implements AutoCloseable {
     /** The protocol version this client speaks. */
-    public static final long PROTOCOL = 1;
+    public static final long PROTOCOL = 2;
 
     /** Kills workers whose requests run over the timeout. */
     private static final ScheduledThreadPoolExecutor WATCHDOG;
+    private static final int STREAM_CHUNK_BYTES = 64 * 1024;
 
     static {
-        WATCHDOG = new ScheduledThreadPoolExecutor(1, task -> {
-            Thread thread = new Thread(task, "lina-serve-watchdog");
-            thread.setDaemon(true);
-            return thread;
-        });
+        WATCHDOG = new ScheduledThreadPoolExecutor(1, task -> daemon(task, "lina-serve-watchdog"));
         WATCHDOG.setRemoveOnCancelPolicy(true);
+        WATCHDOG.setKeepAliveTime(10, TimeUnit.SECONDS);
+        WATCHDOG.allowCoreThreadTimeOut(true);
+    }
+
+    private static Thread daemon(Runnable task, String name) {
+        Thread thread = new Thread(null, task, name, 0, false);
+        thread.setDaemon(true);
+        thread.setContextClassLoader(ClassLoader.getSystemClassLoader());
+        return thread;
     }
 
     private static final Duration SHUTDOWN_GRACE = Duration.ofSeconds(2);
@@ -67,7 +78,11 @@ public final class LinaServeClient implements AutoCloseable {
     private final Settings settings;
     private final Process process;
     private final DataInputStream in;
-    private final OutputStream out;
+    private final DataOutputStream out;
+    private final int chunkBytes;
+    // A worker handles one request at a time. Its writer must run in parallel
+    // with the reader, or two full OS pipes can deadlock.
+    private final ExecutorService pump = Executors.newSingleThreadExecutor(task -> daemon(task, "lina-serve-pump"));
     private final String linaVersion;
     /** The handles of the scripts compiled on this worker. Guarded by {@code this}. */
     private final Map<ServeScript, String> handles = new IdentityHashMap<>();
@@ -91,7 +106,7 @@ public final class LinaServeClient implements AutoCloseable {
             throw new LinaServeWorkerException("cannot start " + settings.command() + ": " + e.getMessage(), false, e);
         }
         in = new DataInputStream(new BufferedInputStream(process.getInputStream(), 1 << 16));
-        out = new BufferedOutputStream(process.getOutputStream(), 1 << 16);
+        out = new DataOutputStream(new BufferedOutputStream(process.getOutputStream(), 1 << 16));
         try {
             Map<String, Object> version = Json.object(call("version", null));
             long protocol = Json.integer(version, "protocol", -1);
@@ -99,6 +114,11 @@ public final class LinaServeClient implements AutoCloseable {
                 throw new LinaServeWorkerException("the worker speaks protocol " + protocol
                         + ", this client protocol " + PROTOCOL, false, null);
             }
+            long limit = Json.integer(version, "max_chunk_bytes", 0);
+            if (limit < 1 || limit > STREAM_CHUNK_BYTES) {
+                throw protocolFailure("invalid stream chunk limit " + limit);
+            }
+            chunkBytes = (int) limit;
             linaVersion = Json.string(version, "lina");
         } catch (RuntimeException e) {
             kill();
@@ -196,6 +216,39 @@ public final class LinaServeClient implements AutoCloseable {
     }
 
     /**
+     * Streams {@code payload} as raw binary chunks into the worker and writes
+     * raw output chunks directly to {@code output}, avoiding base64 encoding
+     * of the payload. Callers own both streams and must discard any partial
+     * output if the call fails. Only supported plans read record by record.
+     */
+    public synchronized ServeStreamResult runStream(
+            ServeScript script,
+            Map<String, LinaInput> otherInputs,
+            InputStream payload,
+            String payloadMediaType,
+            OutputStream output,
+            ServeRunOptions options) {
+        Objects.requireNonNull(script, "script");
+        Objects.requireNonNull(otherInputs, "otherInputs");
+        Objects.requireNonNull(payload, "payload");
+        Objects.requireNonNull(output, "output");
+        Objects.requireNonNull(options, "options");
+        if (otherInputs.containsKey("payload")) {
+            throw new IllegalArgumentException("the payload is already supplied as a stream");
+        }
+        Map<String, Object> params = runParams(handleFor(script), otherInputs, options);
+        if (payloadMediaType != null && !payloadMediaType.isBlank()) {
+            params.put("payload_mime", payloadMediaType);
+        }
+        Map<String, Object> result = Json.object(request("run_stream", params, settings.requestTimeout(),
+                new Streams(payload, output)));
+        if (result == null || !(result.get("streamed") instanceof Boolean streamed)) {
+            throw protocolFailure("the streamed result is missing its execution mode");
+        }
+        return new ServeStreamResult(Json.string(result, "mime"), streamed, ServeLog.list(result.get("logs")));
+    }
+
+    /**
      * Stops the worker: asks it to shut down, then kills it if it has not
      * exited within two seconds. Waits for a request in progress.
      */
@@ -206,12 +259,13 @@ public final class LinaServeClient implements AutoCloseable {
         }
         if (!broken && process.isAlive()) {
             try {
-                request("shutdown", null, SHUTDOWN_GRACE);
+                request("shutdown", null, SHUTDOWN_GRACE, null);
             } catch (RuntimeException ignored) {
                 // The worker is killed below if it is still running.
             }
         }
         closed = true;
+        pump.shutdownNow();
         try {
             out.close();
         } catch (IOException ignored) {
@@ -238,7 +292,10 @@ public final class LinaServeClient implements AutoCloseable {
     /** Kills the worker at once, also while another thread waits for a response. */
     void kill() {
         broken = true;
-        process.destroyForcibly();
+        // Process.destroyForcibly also closes the pipes and can wait for
+        // their locks while the peer is stalled in a read or a write.
+        process.toHandle().destroyForcibly();
+        pump.shutdownNow();
     }
 
     synchronized ServeScript compile(String source, String name, ServeScript.Owner owner) {
@@ -299,7 +356,7 @@ public final class LinaServeClient implements AutoCloseable {
         return described;
     }
 
-    private ServeResult runHandle(String handle, Map<String, LinaInput> inputs, ServeRunOptions options) {
+    private static Map<String, Object> runParams(String handle, Map<String, LinaInput> inputs, ServeRunOptions options) {
         Base64.Encoder base64 = Base64.getEncoder();
         List<Object> encoded = new ArrayList<>(inputs.size());
         for (Map.Entry<String, LinaInput> input : inputs.entrySet()) {
@@ -322,7 +379,11 @@ public final class LinaServeClient implements AutoCloseable {
         if (!options.toJson().isEmpty()) {
             params.put("options", options.toJson());
         }
-        Map<String, Object> result = Json.object(call("run", params));
+        return params;
+    }
+
+    private ServeResult runHandle(String handle, Map<String, LinaInput> inputs, ServeRunOptions options) {
+        Map<String, Object> result = Json.object(call("run", runParams(handle, inputs, options)));
         String output = Json.string(result, "output");
         if (output == null) {
             throw protocolFailure("`run` returned no output");
@@ -336,12 +397,47 @@ public final class LinaServeClient implements AutoCloseable {
         return new ServeResult(bytes, Json.string(result, "mime"), ServeLog.list(result.get("logs")));
     }
 
+    private record Streams(InputStream payload, OutputStream output) {}
+
+    private void sendPayload(InputStream payload, AtomicReference<Throwable> error) {
+        try {
+            byte[] buf = new byte[chunkBytes];
+            for (int n; (n = payload.read(buf)) != -1;) {
+                if (n == 0) {
+                    throw new IOException("the payload stream returned zero bytes without reaching EOF");
+                }
+                out.writeInt(n);
+                out.write(buf, 0, n);
+                out.flush();
+            }
+            out.writeInt(0);
+            out.flush();
+        } catch (IOException | RuntimeException | Error cause) {
+            // The worker is waiting for input. Wake the response reader even
+            // when the caller disabled the watchdog, keeping the real cause.
+            error.set(cause);
+            kill();
+        }
+    }
+
+    private void receiveOutput(OutputStream output) throws IOException {
+        byte[] buf = new byte[chunkBytes];
+        for (int n; (n = in.readInt()) != 0;) {
+            if (n < 0 || n > chunkBytes || n > settings.maxResponseBytes()) {
+                throw new IOException("invalid output chunk length " + Integer.toUnsignedLong(n));
+            }
+            in.readFully(buf, 0, n);
+            output.write(buf, 0, n);
+        }
+        output.flush();
+    }
+
     private Object call(String method, Map<String, Object> params) {
-        return request(method, params, settings.requestTimeout());
+        return request(method, params, settings.requestTimeout(), null);
     }
 
     /** Sends one request and returns its result, or throws its error. */
-    private synchronized Object request(String method, Map<String, Object> params, Duration timeout) {
+    private synchronized Object request(String method, Map<String, Object> params, Duration timeout, Streams streams) {
         if (closed) {
             throw new IllegalStateException("the client is closed");
         }
@@ -370,16 +466,25 @@ public final class LinaServeClient implements AutoCloseable {
             }, timeout.toNanos(), TimeUnit.NANOSECONDS);
         }
         byte[] frame = null;
-        IOException failure = null;
+        Throwable failure = null;
         boolean timedOut;
+        AtomicReference<Throwable> inputError = new AtomicReference<>();
         try {
-            out.write(new byte[] {(byte) (body.length >>> 24), (byte) (body.length >>> 16),
-                    (byte) (body.length >>> 8), (byte) body.length});
+            out.writeInt(body.length);
             out.write(body);
             out.flush();
+            if (streams != null) {
+                pump.execute(() -> sendPayload(streams.payload(), inputError));
+                receiveOutput(streams.output());
+            }
+            // Protocol 2 drains the complete input before replying, even on
+            // script errors, so no payload writer can overlap the next call.
             frame = readFrame();
-        } catch (IOException e) {
-            failure = e;
+        } catch (IOException | RuntimeException e) {
+            failure = inputError.get() != null ? inputError.get() : e;
+        } catch (Error e) {
+            kill();
+            throw e;
         } finally {
             timedOut = !pending.getAndSet(false);
             if (watchdog != null) {

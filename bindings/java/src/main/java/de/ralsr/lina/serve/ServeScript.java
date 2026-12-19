@@ -30,6 +30,7 @@ public final class ServeScript implements AutoCloseable {
     private final String name;
     private final List<Input> inputs;
     private final String outputMediaType;
+    private final boolean requestsStreaming;
     private final Owner owner;
     private volatile boolean closed;
 
@@ -41,6 +42,7 @@ public final class ServeScript implements AutoCloseable {
                 .map(input -> new Input(Json.string(input, "name"), Json.string(input, "mime")))
                 .toList();
         this.outputMediaType = Json.string(Json.object(described.get("output")), "mime");
+        this.requestsStreaming = Boolean.TRUE.equals(described.get("requests_streaming"));
         this.owner = owner;
     }
 
@@ -62,6 +64,11 @@ public final class ServeScript implements AutoCloseable {
     /** The media type of the {@code output} directive, or null when there is none (runs write JSON). */
     public String outputMediaType() {
         return outputMediaType;
+    }
+
+    /** True when the script asks to stream its payload or defer its output. */
+    public boolean requestsStreaming() {
+        return requestsStreaming;
     }
 
     public boolean isClosed() {

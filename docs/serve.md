@@ -23,11 +23,11 @@ lina serve [--path DIR[:DIR...]]... [--max-message-bytes SIZE] [--socket PATH]
 | `--time-zone` | Default time zone of runs. Default: the system's. |
 | `--timeout`, `--max-steps`, `--max-depth`, `--max-string-size`, `--max-items`, `--max-output-size`, `--max-json-depth`, `--max-memory` | Default limits of every run. Compilation also uses `--timeout` and `--max-memory`. Each request starts a new budget and can override its defaults with `options`. |
 
-Scripts get the privileges `lina run` grants without `--privileges`: `Resource`, `Execution` and `Properties`, not `Environment`, so `envVar` and `envVars` fail with `LR009`. `readUrl("classpath://…")` reads from the `--path` directories, and `file:` URLs are refused. There is no option to grant fewer.
+Scripts get the privileges `lina run` grants without `--privileges`: `Resource`, `Execution` and `Properties`, not `Environment`, so `envVar` and `envVars` fail with `LR009`. `readUrl("classpath://…")` reads from the `--path` directories, and `file:` URLs are refused. Use `--untrusted` to deny host privileges and ignore `LINA_PATH`. Grant module roots explicitly with `--path`.
 
 ## Framing
 
-Every message, in both directions, is one frame: a 4-byte unsigned big-endian length, then that many bytes of UTF-8 JSON. There are no delimiters between frames.
+Each frame starts with a 4-byte unsigned big-endian length followed by exactly that many bytes. Requests and responses carry UTF-8 JSON. During `run_stream` the intervening frames carry raw input and output bytes. There are no delimiters between frames.
 
 ```text
 00 00 00 2b  {"jsonrpc":"2.0","id":1,"method":"version"}
@@ -60,10 +60,13 @@ Compiles a script and keeps it until it is released.
 {"jsonrpc": "2.0", "id": 1, "result": {
   "handle": "h1",
   "inputs": [{"name": "payload", "mime": "application/json"}],
-  "output": {"mime": "application/xml"}}}
+  "output": {"mime": "application/xml"},
+  "requests_streaming": false}}
 ```
 
 `handle` is an opaque string. `inputs` lists the declared inputs and the inputs the script uses without declaring them; `mime` is `null` for the latter. `output` is `null` when the script has no `output` directive; runs then write `application/json`.
+
+`requests_streaming` is true when the payload declares `streaming=true` or the output declares `deferred=true`. The `streamed` result of `run_stream` tells the host whether this run actually processed records incrementally.
 
 ### `run`
 
@@ -112,6 +115,24 @@ Runs a compiled script.
 
 A compiled script may be run any number of times. On a socket, runs on different connections proceed in parallel.
 
+### `run_stream`
+
+Use protocol 2 for a streamed payload. First send a JSON request with a handle and an optional `payload_mime`. The optional `inputs` array and `options` have the same format as `run`. Reserve the name `payload` for the stream.
+
+```json
+{"jsonrpc":"2.0","id":3,"method":"run_stream","params":{"handle":"h1","payload_mime":"application/json"}}
+```
+
+Send the payload in binary frames of at most `max_chunk_bytes` each, followed by a zero-length frame. Read output concurrently so neither pipe fills while the other waits. The worker sends raw output frames, a zero-length frame and then a JSON response.
+
+```json
+{"jsonrpc":"2.0","id":3,"result":{"mime":"application/xml","streamed":false,"logs":[]}}
+```
+
+Treat the output as provisional until the final response succeeds. A bad record can fail after earlier records were written. A script error still consumes the input through its zero-length frame. A notification consumes the input and sends no frames. An oversized or truncated binary frame ends the connection.
+
+A plan that can read the input record by record returns `streamed: true`. Other plans read the whole input before transforming it. `max_output_bytes` limits the entire output across all frames. The frame limit applies to each chunk and to the final JSON response separately.
+
 ### `release`
 
 Drops a compiled script.
@@ -142,7 +163,7 @@ A handle that is unknown or already released is an error (`LI092`).
 {"jsonrpc": "2.0", "id": 6, "method": "load", "params": {"program": "TElOQVBST0cB..."}}
 ```
 
-`load` answers like `compile`: `{handle, inputs, output}`. A program written by another Lina version, or damaged, is a script error with `data.code` `LI093`; compile the source again then. `program` that is not base64 is invalid params (-32602). See [Compiled programs](hosts.md#compiled-programs) for the format.
+`load` returns the same fields as `compile`. A program written by another Lina version, or damaged, is a script error with `data.code` `LI093`; compile the source again then. `program` that is not base64 is invalid params (-32602). See [Compiled programs](hosts.md#compiled-programs) for the format.
 
 The checksum of a program detects accidental damage, not tampering: a program modified on purpose can load and then fail with `LI099` or abort the worker when it runs. Load only programs that `serialize` produced and that the client kept where nobody else could change them.
 
@@ -153,10 +174,10 @@ The checksum of a program detects accidental damage, not tampering: a program mo
 ```
 
 ```json
-{"jsonrpc": "2.0", "id": 4, "result": {"lina": "0.1.0", "protocol": 1}}
+{"jsonrpc": "2.0", "id": 4, "result": {"lina": "0.1.0", "protocol": 2, "max_chunk_bytes": 65536}}
 ```
 
-`protocol` changes when a method or a message shape changes incompatibly.
+The Java client requires protocol 2. `max_chunk_bytes` is the smaller of 65,536 bytes and `--max-message-bytes`.
 
 ### `shutdown`
 
@@ -263,9 +284,10 @@ try (LinaServePool pool = LinaServePool.builder()
 | --- | --- |
 | `LinaServeClient` | One worker started with `ProcessBuilder` (`<binary> serve <args>`). `compile`, `run(script, inputs, options)`, `run(source, inputs, options)` (compile, run, release), `linaVersion()`, `isAlive()`, `close()`. Calls from several threads are serialized. |
 | `LinaServePool` | `size` workers shared by any number of threads: `compile`, `run(script, …)` and `run(source, …)`, which caches compiled scripts by source (`scriptCacheSize`, default 256). `restarts()` counts replaced workers. |
-| `ServeScript` | A compiled script: `source()`, `name()`, `inputs()`, `outputMediaType()`; `close()` releases it on every worker. |
+| `ServeScript` | A compiled script: `source()`, `name()`, `inputs()`, `requestsStreaming()`, `outputMediaType()`; `close()` releases it on every worker. |
 | `ServeResult` | `bytes()`, `mediaType()`, `text()`, `logs()` (`ServeLog`: level, prefix, text). |
-| `ServeRunOptions` | The `options` of `run`: `timeout`, `maxSteps`, `maxCallDepth`, `maxStringBytes`, `maxCollectionLen`, `timeZone`, `fixedClock`, `randomSeed`, `property`. |
+| `ServeStreamResult` | `runStream(script, otherInputs, payload, payloadMediaType, output, options)` on either the client or pool returns `mediaType()`, `streamed()` and `logs()`. The caller owns both streams. |
+| `ServeRunOptions` | The `options` of `run`: `timeout`, `maxSteps`, `maxCallDepth`, `maxStringBytes`, `maxCollectionLen`, `maxOutputBytes`, `maxMemoryBytes`, `maxJsonDepth`, `timeZone`, `fixedClock`, `randomSeed`, `property`. |
 | `LinaServeException` | The worker answered with an error. A `LinaException`: `code()` is `data.code` (`LP…`, `LR…`, `LI092`, …), or `LI090` for a protocol error without one; `rpcCode()` is the JSON-RPC code; `logs()` holds what a failed run logged. The worker stays usable. |
 | `LinaServeWorkerException` | The worker could not answer: it could not start, exited, broke its pipes, sent a malformed response, or ran over the request timeout and was killed (`timedOut()`). |
 
@@ -278,7 +300,7 @@ How the pool behaves:
 - The request timeout is a hard limit: when it passes, a watchdog thread kills the worker, and the request throws. The run option `timeout` is Lina's own limit: a run over it fails with `LR011` and the worker keeps serving. Set the option below the request timeout.
 - A worker that exited, was killed or broke its pipes is replaced when its slot is next borrowed. The first replacement starts at once; further consecutive failures of the slot wait `initial`, doubling up to `max`. An answered request, error or not, resets the count.
 - The pool keeps the source of every script it compiled. A new worker compiles them all when it starts, and a worker compiles a script it has not seen on first use, so a `ServeScript` stays valid across restarts. A worker that answers `LI092` (unknown handle) gets the script compiled again.
-- A request whose worker died under it is retried on a new worker, `retries` times. A request that timed out is not retried, since the script may be the cause.
+- After a worker dies, the pool retries buffered requests up to `retries` times. Timeouts and `runStream` calls always return the failure to the caller. A single-pass stream cannot be replayed safely.
 - `close()` shuts idle workers down with `shutdown` at once and busy ones when their request ends. Workers still busy after `closeTimeout` are killed. Later calls throw `IllegalStateException`.
 
 The worker's standard error is inherited by default; pass `stderr(ProcessBuilder.Redirect.DISCARD)` or a file to change that. An interrupted thread does not stop a request in progress: pipe reads cannot be interrupted, so rely on the request timeout.

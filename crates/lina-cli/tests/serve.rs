@@ -133,7 +133,7 @@ fn compiles_and_runs_many_times() {
     assert_eq!(value, json!([{"a": "1", "b": "2"}]));
 
     let version = client.call("version", Value::Null);
-    assert_eq!(version["result"]["protocol"], 1);
+    assert_eq!(version["result"]["protocol"], 2);
     assert!(version["result"]["lina"].is_string());
 
     let released = client.call("release", json!({"handle": handle}));
@@ -259,7 +259,7 @@ fn reports_script_and_protocol_errors() {
 
     // The worker still serves after all of these.
     let version = client.call("version", Value::Null);
-    assert_eq!(version["result"]["protocol"], 1);
+    assert_eq!(version["result"]["protocol"], 2);
     assert_eq!(client.exit_code(), 0);
 }
 
@@ -273,7 +273,7 @@ fn eof_exits_cleanly() {
 fn rejects_oversized_frames() {
     let mut client = Client::start(&["--max-message-bytes", "128"]);
     let small = client.call("version", Value::Null);
-    assert_eq!(small["result"]["protocol"], 1);
+    assert_eq!(small["result"]["protocol"], 2);
     // The server rejects the frame from its length and may exit before
     // the body is written, so writing the body may fail.
     client.stdin.write_all(&129u32.to_be_bytes()).unwrap();

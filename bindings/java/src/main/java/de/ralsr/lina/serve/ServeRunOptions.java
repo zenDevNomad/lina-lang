@@ -79,6 +79,18 @@ public final class ServeRunOptions {
             return nonNegative("max_collection_len", items);
         }
 
+        public Builder maxOutputBytes(long bytes) {
+            return nonNegative("max_output_bytes", bytes);
+        }
+
+        public Builder maxJsonDepth(long depth) {
+            return nonNegative("max_json_depth", depth);
+        }
+
+        public Builder maxMemoryBytes(long bytes) {
+            return nonNegative("max_memory_bytes", bytes);
+        }
+
         /** An IANA name, an offset such as {@code +02:00}, or {@code system}. */
         public Builder timeZone(String zone) {
             options.put("time_zone", Objects.requireNonNull(zone, "zone"));

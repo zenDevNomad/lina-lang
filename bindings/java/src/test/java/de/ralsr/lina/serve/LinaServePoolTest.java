@@ -11,6 +11,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.ralsr.lina.LinaInput;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -89,6 +92,25 @@ class LinaServePoolTest {
             Set<Long> pids = new HashSet<>();
             pool.processes().forEach(process -> pids.add(process.pid()));
             assertEquals(4, pids.size());
+        }
+    }
+
+    @Test
+    void singlePassPayloadIsNeverRetriedAndTheNextRunGetsANewWorker() {
+        try (LinaServePool pool = pool(1).build(); ServeScript script = pool.compile(DOUBLE)) {
+            var source = new InputStream() {
+                int reads;
+                @Override public int read() throws IOException {
+                    reads++;
+                    throw new IOException("disconnected source");
+                }
+            };
+            var error = assertThrows(LinaServeWorkerException.class, () -> pool.runStream(script, Map.of(),
+                    source, "application/json", OutputStream.nullOutputStream(), ServeRunOptions.defaults()));
+            assertFalse(error.timedOut());
+            assertEquals(1, source.reads);
+            assertEquals("[4]", doubled(pool.run(script, LinaInput.json("[2]"))));
+            assertEquals(1, pool.restarts());
         }
     }
 
