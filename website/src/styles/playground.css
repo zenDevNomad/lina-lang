@@ -30,7 +30,7 @@ body:has(.lab) { background:var(--soft); }
 #run { background:#ce3b22; color:white; border-color:#c53620; min-width:112px; padding-inline:16px; font-size:.94rem; box-shadow:0 2px 3px #8a230812; }
 #run:hover { background:#b72f19; }
 #run[data-running=true] svg { background:white; width:12px; height:12px; margin:0 2px; border-radius:2px; color:transparent; }
-#run kbd { border:0; color:white; background:#fff2; padding:4px 6px; font-size:.73rem; font-weight:500; margin-left:6px; }
+#run kbd { border:0; color:white; background:#0002; padding:4px 6px; font-size:.73rem; font-weight:500; margin-left:6px; }
 .choose-pane { display:none; }
 .panels {
   --left:31%; --right:30%; display:grid; min-height:320px; flex:auto;

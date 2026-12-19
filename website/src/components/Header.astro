@@ -13,6 +13,9 @@ const { hasSidebar } = Astro.locals.starlightRoute;
     const label = button.querySelector("span");
     const keys = button.querySelector("kbd");
     if (label && keys) {
+      // Flex gaps alone leave the visible text as "Search docsCtrlK".
+      label.after(" ");
+      keys.firstElementChild?.after(" ");
       label.id = "docs-search-label";
       keys.id = "docs-search-keys";
       button.setAttribute("aria-labelledby", label.id+" "+keys.id);

@@ -78,6 +78,9 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -.035em; }
 .lina-sidebar-search button[data-open-modal]:hover {
   border-color: var(--sl-color-accent);
 }
+site-search button[data-open-modal] kbd {
+  color: var(--sl-color-gray-2);
+}
 
 .sidebar-content ul {
   --sl-sidebar-item-padding-inline: 0.6rem;
