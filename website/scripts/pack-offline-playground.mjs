@@ -45,18 +45,9 @@ try {
   const setupPath = join(tempDir, "offline-setup.ts");
   writeFileSync(
     setupPath,
-    `import { load } from ${JSON.stringify(join(siteRoot, ".playground/lina.js"))};
+    `import OfflineWorker from ${JSON.stringify(join(siteRoot, "src/client/engine.worker.ts") + "?worker&inline")};
 
-async function decodeWasm(): Promise<ArrayBuffer> {
-  const b64 = (document.getElementById("lina-wasm-b64")?.textContent ?? "").trim();
-  const bin = atob(b64);
-  const gz = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) gz[i] = bin.charCodeAt(i);
-  const stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
-  return await new Response(stream).arrayBuffer();
-}
-
-(globalThis as Record<string, unknown>).__linaOfflineLoad = async () => load(await decodeWasm());
+window.__linaOfflineWorker = () => new OfflineWorker();
 
 // Dark/light mode toggle (matches Navigation.astro)
 const root = document.documentElement;

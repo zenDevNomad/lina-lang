@@ -1,6 +1,6 @@
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
-import { test, expect, url, noOverflow, done } from "./site";
+import { test, expect, url, noOverflow, done, edit } from "./site";
 import builds from "../src/generated/downloads.json" with { type:"json" };
 import bench from "../src/generated/benchmarks.json" with { type:"json" };
 import { installer, verifyArgs } from "../src/lib/install.mjs";
@@ -202,11 +202,25 @@ test("playground exposes single-file offline HTML download and runs directly ove
     const offlinePage = await offlineCtx.newPage();
     const errors: string[] = [];
     offlinePage.on("pageerror", e => errors.push(e.message));
+    const requests: string[] = [];
+    offlinePage.on("request", r => { if (/^https?:/.test(r.url())) requests.push(r.url()); });
     const fileUrl = pathToFileURL(resolve("dist/playground/lina-playground.html")).href;
     await offlinePage.goto(fileUrl);
     await done(offlinePage);
     await expect(offlinePage.locator("#result-editor")).toContainText("LN-204");
     await expect(offlinePage.locator("#result-editor")).toContainText("38.5");
+    expect(offlinePage.workers()).toHaveLength(1);
+    // Pause the worker during its next job. The editor must stay responsive
+    // and be able to discard the blocked worker and load a fresh copy.
+    await offlinePage.workers()[0].evaluate(() => { self.onmessage = () => {}; });
+    const script = offlinePage.locator("#script-editor");
+    await edit(script, "1 + 1");
+    await expect(offlinePage.locator("#run")).toHaveAttribute("data-running", "true");
+    await offlinePage.locator("#run").click();
+    await expect(offlinePage.locator("#status")).toContainText("Stopped");
+    await edit(script, "40 + 2");
+    await expect(offlinePage.locator("#result-editor")).toContainText("42");
+    expect(requests).toEqual([]);
     expect(errors).toEqual([]);
     await offlineCtx.close();
   }

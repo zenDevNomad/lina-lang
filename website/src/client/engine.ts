@@ -1,9 +1,11 @@
 import { version } from "../../.playground/version.json";
-import { run, validate } from "../lib/workspace.mjs";
+import { validate } from "../lib/workspace.mjs";
 
-type OfflineLoader = () => Promise<{ run: (script: string, inputs: unknown[], options: unknown) => unknown }>;
-const offlineLoader = (): OfflineLoader | undefined =>
-  (globalThis as unknown as { __linaOfflineLoad?: OfflineLoader }).__linaOfflineLoad;
+declare global {
+  interface Window {
+    __linaOfflineWorker?: () => Worker;
+  }
+}
 
 export interface Resource { name: string; text: string; mime?: string; binary?: boolean }
 export interface Project { name: string; script: string; inputs: Resource[]; files: Resource[] }
@@ -26,47 +28,24 @@ export class Engine {
   private busy = false;
   private timer?: number;
   private pending?: { project: Project; finish: (result?: Result) => void };
-  private offlineEngine?: Promise<Awaited<ReturnType<OfflineLoader>>>;
 
   evaluate(project: Project): Promise<Result | undefined> {
     this.cancel();
-    const loader = offlineLoader();
-    if (!loader && version === "missing") return Promise.resolve(failure("Run cargo run -p xtask -- playground, then rebuild the website to enable the editor."));
+    const offline = window.__linaOfflineWorker;
+    if (!offline && version === "missing") return Promise.resolve(failure("Run cargo run -p xtask -- playground, then rebuild the website to enable the editor."));
     try {
       project = validate(project);
     } catch (error) {
       return Promise.resolve(failure((error as Error).message));
-    }
-    if (loader) {
-      return new Promise((finish) => {
-        this.pending = { project, finish };
-        this.busy = true;
-        this.offlineEngine ??= loader();
-        this.offlineEngine.then(
-          (eng) => {
-            if (!this.pending || this.pending.project !== project) return;
-            const start = performance.now();
-            const res = run(eng, project) as Omit<Result, "elapsed">;
-            this.busy = false;
-            this.pending.finish({ ...res, elapsed: performance.now() - start } as Result);
-            this.pending = undefined;
-          },
-          (err) => {
-            this.busy = false;
-            this.pending?.finish(failure(err instanceof Error ? err.message : String(err)));
-            this.pending = undefined;
-          }
-        );
-      });
     }
     return new Promise((finish) => {
       this.pending = { project, finish };
       if (this.ready) return this.send();
       if (this.worker) return;
       try {
-        const worker = new Worker(new URL("./engine.worker.ts", import.meta.url), { type: "module" });
+        const worker = offline ? offline() : new Worker(new URL("./engine.worker.ts", import.meta.url), { type: "module" });
         this.worker = worker;
-        this.timer = window.setTimeout(() => this.stop("The engine took too long to download. Check your connection and run again."), 45000);
+        this.timer = window.setTimeout(() => this.stop("The engine took too long to start. Try running the script again."), 45000);
         worker.onmessage = ({ data }) => {
           if (worker !== this.worker) return;
           window.clearTimeout(this.timer);
@@ -82,8 +61,12 @@ export class Engine {
         worker.onerror = () => {
           if (worker === this.worker) this.stop("Could not start the browser engine. Reload the page and try again.");
         };
-        const root = import.meta.env.BASE_URL.replace(/\/$/, "");
-        worker.postMessage({url: `${root}/playground/lina.wasm?v=${version}`});
+        if (offline) {
+          worker.postMessage({ gzip: document.getElementById("lina-wasm-b64")?.textContent?.trim() });
+        } else {
+          const root = import.meta.env.BASE_URL.replace(/\/$/, "");
+          worker.postMessage({ url: `${root}/playground/lina.wasm?v=${version}` });
+        }
       } catch {
         this.stop("This browser cannot start a web worker. Try a current browser or the CLI.");
       }
