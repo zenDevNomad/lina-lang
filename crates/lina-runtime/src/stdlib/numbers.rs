@@ -329,7 +329,7 @@ fn safe_divide(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<
         .map_err(|_| RuntimeError::arithmetic("division overflow"))
 }
 
-fn median(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+fn median(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let first = arg_at(args, 0).plain();
     if first.is_null() {
         return Ok(Value::Null);
@@ -342,12 +342,14 @@ fn median(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value
     }
     let mut nums = Vec::with_capacity(items.len());
     for item in items {
+        interp.tick(1)?;
         let Some(n) = item.plain().as_number() else {
             return Err(expecting("Number", item.plain()));
         };
         nums.push(n.clone());
     }
-    nums.sort();
+    nums.sort_unstable();
+    interp.check_interrupt()?;
     let mid = nums.len() / 2;
     if nums.len() % 2 == 1 {
         let Some(middle) = nums.get(mid) else {

@@ -528,29 +528,33 @@ fn to_query_string(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resu
     let Some(obj) = first.as_object() else {
         return Err(expecting("Object", first));
     };
-    let mut parts = Vec::new();
+    let mut out = crate::grow::Text::new(interp);
     for (key, value) in obj.entries() {
+        interp.tick(1)?;
         let enc_key = encode_component(&key.name);
+        let mut append = |item: &Value| -> Result<()> {
+            if item.plain().is_null() {
+                return Ok(());
+            }
+            let text = scalar_query_text(item).ok_or_else(|| expecting("String", item.plain()))?;
+            if !out.is_empty() {
+                out.push_str("&")?;
+            }
+            out.push_str(&enc_key)?;
+            out.push_str("=")?;
+            out.push_str(&encode_component(&text))
+        };
         match value.plain() {
-            Value::Null => {}
             Value::Array(items) => {
                 for item in items.iter() {
-                    if !item.plain().is_null() {
-                        let text = scalar_query_text(item)
-                            .ok_or_else(|| expecting("String", item.plain()))?;
-                        parts.push(format!("{enc_key}={}", encode_component(&text)));
-                    }
+                    interp.tick(1)?;
+                    append(item)?;
                 }
             }
-            other => {
-                let text = scalar_query_text(other).ok_or_else(|| expecting("String", other))?;
-                parts.push(format!("{enc_key}={}", encode_component(&text)));
-            }
+            other => append(other)?,
         }
     }
-    let out = Value::string(parts.join("&"));
-    interp.check_size(&out)?;
-    Ok(out)
+    Ok(Value::string(out.into_string()))
 }
 
 fn parse_query_string(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
@@ -565,6 +569,7 @@ fn parse_query_string(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> R
         return Ok(Value::Object(builder.build()));
     }
     for pair in query.split('&') {
+        interp.tick(1)?;
         if pair.is_empty() {
             continue;
         }
@@ -586,6 +591,9 @@ fn parse_query_string(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> R
             ))
             .with_kind_label(crate::error::kind::INVALID_ENCODING)
         })?;
+        interp.check_string_len(key.len())?;
+        interp.check_string_len(val.len())?;
+        interp.check_len(builder.len().saturating_add(1))?;
         builder.push(key, Value::string(val));
     }
     let out = Value::Object(builder.build());

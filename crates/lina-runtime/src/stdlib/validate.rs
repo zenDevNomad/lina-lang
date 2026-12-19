@@ -122,21 +122,21 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
     );
 }
 
-fn opt_text(args: &[Value], _name: &str) -> Result<Option<String>> {
+fn opt_text(args: &[Value]) -> Result<Option<&str>> {
     let v = arg_at(args, 0).plain();
     if v.is_null() {
         return Ok(None);
     }
     match v {
-        Value::String(s) => Ok(Some(s.to_string())),
-        Value::Key(k) => Ok(Some(k.name.to_string())),
+        Value::String(s) => Ok(Some(s)),
+        Value::Key(k) => Ok(Some(&k.name)),
         _ => Err(expecting("String", v)),
     }
 }
 
 fn is_email(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     static RE: OnceLock<Option<Regex>> = OnceLock::new();
-    let Some(text) = opt_text(args, "isEmail")? else {
+    let Some(text) = opt_text(args)? else {
         return Ok(Value::Bool(false));
     };
     if text.len() > 254 {
@@ -151,7 +151,7 @@ fn is_email(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Val
     else {
         return Ok(Value::Bool(false));
     };
-    let valid = re.is_match(&text)
+    let valid = re.is_match(text)
         && !text.starts_with('.')
         && !text.contains("..")
         && !text
@@ -162,7 +162,7 @@ fn is_email(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Val
 }
 
 fn is_uuid(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let Some(text) = opt_text(args, "isUuid")? else {
+    let Some(text) = opt_text(args)? else {
         return Ok(Value::Bool(false));
     };
     let bytes = text.as_bytes();
@@ -177,10 +177,10 @@ fn is_uuid(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Valu
 }
 
 fn is_url(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let Some(text) = opt_text(args, "isUrl")? else {
+    let Some(text) = opt_text(args)? else {
         return Ok(Value::Bool(false));
     };
-    if crate::stdlib::uri_syntax::check(&text).is_err() {
+    if crate::stdlib::uri_syntax::check(text).is_err() {
         return Ok(Value::Bool(false));
     }
     let lower = text.to_ascii_lowercase();
@@ -202,26 +202,14 @@ fn is_url(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value
 }
 
 fn is_ipv4(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let Some(text) = opt_text(args, "isIpv4")? else {
+    let Some(text) = opt_text(args)? else {
         return Ok(Value::Bool(false));
     };
-    let mut count = 0usize;
-    for part in text.split('.') {
-        count += 1;
-        if part.is_empty()
-            || part.len() > 3
-            || (part.len() > 1 && part.starts_with('0'))
-            || !part.bytes().all(|b| b.is_ascii_digit())
-            || part.parse::<u8>().is_err()
-        {
-            return Ok(Value::Bool(false));
-        }
-    }
-    Ok(Value::Bool(count == 4))
+    Ok(Value::Bool(text.parse::<std::net::Ipv4Addr>().is_ok()))
 }
 
 fn is_phone_e164(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let Some(text) = opt_text(args, "isPhoneE164")? else {
+    let Some(text) = opt_text(args)? else {
         return Ok(Value::Bool(false));
     };
     let Some(rest) = text.strip_prefix('+') else {
@@ -234,15 +222,15 @@ fn is_phone_e164(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resul
 }
 
 fn is_luhn(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let Some(text) = opt_text(args, "isLuhn")? else {
+    let Some(text) = opt_text(args)? else {
         return Ok(Value::Bool(false));
     };
-    let mut digits = Vec::with_capacity(text.len());
+    let mut digits = Vec::with_capacity(19);
     for b in text.bytes() {
         if b == b' ' || b == b'-' {
             continue;
         }
-        if !b.is_ascii_digit() {
+        if digits.len() >= 19 || !b.is_ascii_digit() {
             return Ok(Value::Bool(false));
         }
         digits.push(u32::from(b - b'0'));
@@ -262,11 +250,16 @@ fn is_luhn(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Valu
     Ok(Value::Bool(sum.is_multiple_of(10)))
 }
 
-fn is_json(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let Some(text) = opt_text(args, "isJson")? else {
+fn is_json(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    let Some(text) = opt_text(args)? else {
         return Ok(Value::Bool(false));
     };
-    Ok(Value::Bool(validate_rfc8259_json(text.as_bytes())))
+    // IgnoredAny validates a complete document iteratively, without
+    // constructing a value tree or converting large numbers to floats.
+    interp.work(text.len())?;
+    let valid = serde_json::from_str::<serde::de::IgnoredAny>(text).is_ok();
+    interp.check_interrupt()?;
+    Ok(Value::Bool(valid))
 }
 
 fn missing_fields(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
@@ -274,226 +267,30 @@ fn missing_fields(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resul
     let Some(required) = req_val.as_array() else {
         return Err(expecting("Array", req_val));
     };
-    let mut names = Vec::with_capacity(required.len());
+    let mut present = std::collections::HashSet::new();
+    match arg_at(args, 0).plain() {
+        Value::Null => {}
+        Value::Object(obj) => {
+            for (k, v) in obj.entries() {
+                interp.tick(1)?;
+                if !v.plain().is_null() {
+                    present.insert(&*k.name);
+                }
+            }
+        }
+        other => return Err(expecting("Object", other)),
+    }
+    let mut missing = crate::grow::Items::new(interp);
     for item in required {
-        let s = match item.plain() {
-            Value::String(s) => s.to_string(),
-            Value::Key(k) => k.name.to_string(),
+        interp.tick(1)?;
+        let name = match item.plain() {
+            Value::String(s) => s,
+            Value::Key(k) => &k.name,
             other => return Err(expecting("String", other)),
         };
-        names.push(s);
-    }
-    let obj_val = arg_at(args, 0).plain();
-    match obj_val {
-        Value::Null => {
-            let out = Value::array(names.into_iter().map(Value::string).collect());
-            interp.check_size(&out)?;
-            Ok(out)
-        }
-        Value::Object(obj) => {
-            let mut missing = Vec::new();
-            for name in names {
-                let present = obj
-                    .entries()
-                    .iter()
-                    .any(|(k, v)| *k.name == name && !v.plain().is_null());
-                if !present {
-                    missing.push(Value::string(name));
-                }
-            }
-            let out = Value::array(missing);
-            interp.check_size(&out)?;
-            Ok(out)
-        }
-        other => Err(expecting("Object", other)),
-    }
-}
-
-/// Strict RFC 8259 JSON syntax validator (depth-bounded, zero DOM allocation).
-fn validate_rfc8259_json(input: &[u8]) -> bool {
-    const MAX_DEPTH: usize = 512;
-    let mut p = JsonValidator { input, pos: 0 };
-    p.skip_ws();
-    if !p.parse_value(0, MAX_DEPTH) {
-        return false;
-    }
-    p.skip_ws();
-    p.pos == p.input.len()
-}
-
-struct JsonValidator<'a> {
-    input: &'a [u8],
-    pos: usize,
-}
-
-impl JsonValidator<'_> {
-    fn skip_ws(&mut self) {
-        while let Some(&b) = self.input.get(self.pos) {
-            if matches!(b, b' ' | b'\t' | b'\n' | b'\r') {
-                self.pos += 1;
-            } else {
-                break;
-            }
+        if !present.contains(&**name) {
+            missing.push(Value::string(name.clone()))?;
         }
     }
-
-    fn parse_value(&mut self, depth: usize, max_depth: usize) -> bool {
-        if depth > max_depth {
-            return false;
-        }
-        let Some(&b) = self.input.get(self.pos) else {
-            return false;
-        };
-        match b {
-            b'"' => self.parse_string(),
-            b'{' => self.parse_object(depth + 1, max_depth),
-            b'[' => self.parse_array(depth + 1, max_depth),
-            b't' => self.consume_lit(b"true"),
-            b'f' => self.consume_lit(b"false"),
-            b'n' => self.consume_lit(b"null"),
-            b'-' | b'0'..=b'9' => self.parse_number(),
-            _ => false,
-        }
-    }
-
-    fn consume_lit(&mut self, lit: &[u8]) -> bool {
-        if self.input[self.pos..].starts_with(lit) {
-            self.pos += lit.len();
-            true
-        } else {
-            false
-        }
-    }
-
-    fn parse_string(&mut self) -> bool {
-        if self.input.get(self.pos) != Some(&b'"') {
-            return false;
-        }
-        self.pos += 1;
-        while let Some(&b) = self.input.get(self.pos) {
-            self.pos += 1;
-            match b {
-                b'"' => return true,
-                b'\\' => {
-                    let Some(&esc) = self.input.get(self.pos) else {
-                        return false;
-                    };
-                    self.pos += 1;
-                    match esc {
-                        b'"' | b'\\' | b'/' | b'b' | b'f' | b'n' | b'r' | b't' => {}
-                        b'u' => {
-                            for _ in 0..4 {
-                                let Some(&h) = self.input.get(self.pos) else {
-                                    return false;
-                                };
-                                if !h.is_ascii_hexdigit() {
-                                    return false;
-                                }
-                                self.pos += 1;
-                            }
-                        }
-                        _ => return false,
-                    }
-                }
-                0x00..=0x1F => return false,
-                _ => {}
-            }
-        }
-        false
-    }
-
-    fn parse_number(&mut self) -> bool {
-        if self.input.get(self.pos) == Some(&b'-') {
-            self.pos += 1;
-        }
-        match self.input.get(self.pos) {
-            Some(&b'0') => self.pos += 1,
-            Some(b'1'..=b'9') => {
-                self.pos += 1;
-                while matches!(self.input.get(self.pos), Some(b'0'..=b'9')) {
-                    self.pos += 1;
-                }
-            }
-            _ => return false,
-        }
-        if self.input.get(self.pos) == Some(&b'.') {
-            self.pos += 1;
-            if !matches!(self.input.get(self.pos), Some(b'0'..=b'9')) {
-                return false;
-            }
-            while matches!(self.input.get(self.pos), Some(b'0'..=b'9')) {
-                self.pos += 1;
-            }
-        }
-        if matches!(self.input.get(self.pos), Some(b'e' | b'E')) {
-            self.pos += 1;
-            if matches!(self.input.get(self.pos), Some(b'+' | b'-')) {
-                self.pos += 1;
-            }
-            if !matches!(self.input.get(self.pos), Some(b'0'..=b'9')) {
-                return false;
-            }
-            while matches!(self.input.get(self.pos), Some(b'0'..=b'9')) {
-                self.pos += 1;
-            }
-        }
-        true
-    }
-
-    fn parse_array(&mut self, depth: usize, max_depth: usize) -> bool {
-        self.pos += 1; // '['
-        self.skip_ws();
-        if self.input.get(self.pos) == Some(&b']') {
-            self.pos += 1;
-            return true;
-        }
-        loop {
-            self.skip_ws();
-            if !self.parse_value(depth, max_depth) {
-                return false;
-            }
-            self.skip_ws();
-            match self.input.get(self.pos) {
-                Some(&b',') => self.pos += 1,
-                Some(&b']') => {
-                    self.pos += 1;
-                    return true;
-                }
-                _ => return false,
-            }
-        }
-    }
-
-    fn parse_object(&mut self, depth: usize, max_depth: usize) -> bool {
-        self.pos += 1; // '{'
-        self.skip_ws();
-        if self.input.get(self.pos) == Some(&b'}') {
-            self.pos += 1;
-            return true;
-        }
-        loop {
-            self.skip_ws();
-            if !self.parse_string() {
-                return false;
-            }
-            self.skip_ws();
-            if self.input.get(self.pos) != Some(&b':') {
-                return false;
-            }
-            self.pos += 1;
-            self.skip_ws();
-            if !self.parse_value(depth, max_depth) {
-                return false;
-            }
-            self.skip_ws();
-            match self.input.get(self.pos) {
-                Some(&b',') => self.pos += 1,
-                Some(&b'}') => {
-                    self.pos += 1;
-                    return true;
-                }
-                _ => return false,
-            }
-        }
-    }
+    Ok(Value::array(missing.into_vec()))
 }

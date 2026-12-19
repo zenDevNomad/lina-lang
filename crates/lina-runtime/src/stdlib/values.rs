@@ -604,89 +604,73 @@ fn non_neg_count(value: &Value, name: &str) -> Result<usize> {
     let Some(n) = value.plain().as_number() else {
         return Err(crate::stdlib::util::expecting("Number", value.plain()));
     };
-    let Some(i) = n.to_i64() else {
-        return Err(RuntimeError::arithmetic(format!(
-            "`{name}` expects a whole number, got {}",
-            n.to_canonical_string()
-        )));
-    };
-    Ok(if i <= 0 { 0 } else { i as usize })
+    Ok(crate::stdlib::util::clamp_usize(
+        crate::stdlib::util::whole_number(n, name)?,
+    ))
+}
+
+enum Keep {
+    First,
+    Last,
+    Both,
 }
 
 fn mask_first(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let first = arg_at(args, 0).plain();
-    if first.is_null() {
-        return Ok(Value::Null);
-    }
-    let s = strict_text(first)?;
-    let keep = non_neg_count(arg_at(args, 1), "maskFirst")?;
-    let ch = mask_char_arg(args, 2)?;
-    let chars: Vec<char> = s.chars().collect();
-    let kept = keep.min(chars.len());
-    let masked_count = chars.len().saturating_sub(kept);
-    let mut out = String::new();
-    for &c in chars.iter().take(kept) {
-        out.push(c);
-    }
-    for _ in 0..masked_count {
-        out.push_str(&ch);
-    }
-    let val = Value::string(out);
-    interp.check_size(&val)?;
-    Ok(val)
+    mask_text(interp, args, Keep::First)
 }
 
 fn mask_last(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let first = arg_at(args, 0).plain();
-    if first.is_null() {
-        return Ok(Value::Null);
-    }
-    let s = strict_text(first)?;
-    let keep = non_neg_count(arg_at(args, 1), "maskLast")?;
-    let ch = mask_char_arg(args, 2)?;
-    let chars: Vec<char> = s.chars().collect();
-    let kept = keep.min(chars.len());
-    let masked_count = chars.len().saturating_sub(kept);
-    let mut out = String::new();
-    for _ in 0..masked_count {
-        out.push_str(&ch);
-    }
-    for &c in chars.iter().skip(masked_count) {
-        out.push(c);
-    }
-    let val = Value::string(out);
-    interp.check_size(&val)?;
-    Ok(val)
+    mask_text(interp, args, Keep::Last)
 }
 
 fn mask_middle(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let first = arg_at(args, 0).plain();
-    if first.is_null() {
+    mask_text(interp, args, Keep::Both)
+}
+
+fn mask_text(interp: &mut Interp<'_>, args: &[Value], keep: Keep) -> Result<Value> {
+    let value = arg_at(args, 0).plain();
+    if value.is_null() {
         return Ok(Value::Null);
     }
-    let s = strict_text(first)?;
-    let keep_start = non_neg_count(arg_at(args, 1), "maskMiddle")?;
-    let keep_end = non_neg_count(arg_at(args, 2), "maskMiddle")?;
-    let ch = mask_char_arg(args, 3)?;
-    let chars: Vec<char> = s.chars().collect();
-    if keep_start.saturating_add(keep_end) >= chars.len() {
-        return Ok(Value::string(s.to_owned()));
+    let text = strict_text(value)?;
+    let (start, end, mask_index) = match keep {
+        Keep::First => (non_neg_count(arg_at(args, 1), "keepStart")?, 0, 2),
+        Keep::Last => (0, non_neg_count(arg_at(args, 1), "keepEnd")?, 2),
+        Keep::Both => (
+            non_neg_count(arg_at(args, 1), "keepStart")?,
+            non_neg_count(arg_at(args, 2), "keepEnd")?,
+            3,
+        ),
+    };
+    let mask = mask_char_arg(args, mask_index)?;
+    interp.work(text.len())?;
+    let count = text.chars().count();
+    let hidden = count.saturating_sub(start.saturating_add(end));
+    if hidden == 0 {
+        return Ok(value.clone());
     }
-    let tail_start = chars.len().saturating_sub(keep_end);
-    let masked_count = tail_start.saturating_sub(keep_start);
-    let mut out = String::new();
-    for &c in chars.iter().take(keep_start) {
-        out.push(c);
+    let left = text
+        .char_indices()
+        .nth(start)
+        .map_or(text.len(), |(i, _)| i);
+    let right = text
+        .char_indices()
+        .nth_back(end.saturating_sub(1))
+        .filter(|_| end > 0)
+        .map_or(text.len(), |(i, _)| i);
+    let kept = text.len().saturating_sub(right.saturating_sub(left));
+    let bytes = kept.saturating_add(hidden.saturating_mul(mask.len()));
+    interp.check_string_len(bytes)?;
+    let mut out = crate::grow::Text::new(interp);
+    out.push_str(text.get(..left).unwrap_or_default())?;
+    if !mask.is_empty() {
+        for _ in 0..hidden {
+            interp.work(mask.len())?;
+            out.push_str(&mask)?;
+        }
     }
-    for _ in 0..masked_count {
-        out.push_str(&ch);
-    }
-    for &c in chars.iter().skip(tail_start) {
-        out.push(c);
-    }
-    let val = Value::string(out);
-    interp.check_size(&val)?;
-    Ok(val)
+    out.push_str(text.get(right..).unwrap_or_default())?;
+    Ok(Value::string(out.into_string()))
 }
 
 fn mask_fields(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
@@ -696,6 +680,7 @@ fn mask_fields(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Va
     };
     let mut targets = std::collections::HashSet::with_capacity(field_arr.len());
     for item in field_arr {
+        interp.tick(1)?;
         targets.insert(strict_text(item)?.to_owned());
     }
     let replacement = args.get(2).cloned().unwrap_or_else(|| Value::string("***"));
@@ -715,6 +700,7 @@ fn mask_fields_rec(
         Value::Object(obj) => {
             let mut entries = Vec::with_capacity(obj.len());
             for (k, v) in obj.entries() {
+                interp.tick(1)?;
                 let next = if targets.contains(&*k.name) {
                     if let Value::Function(func) = replacement.plain() {
                         interp.call_function(func, std::slice::from_ref(v), true, span)?
@@ -740,6 +726,7 @@ fn mask_fields_rec(
         Value::Array(items) => {
             let mut out = Vec::with_capacity(items.len());
             for item in items.iter() {
+                interp.tick(1)?;
                 out.push(with_stack(|| {
                     mask_fields_rec(
                         interp,

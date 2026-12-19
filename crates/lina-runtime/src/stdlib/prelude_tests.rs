@@ -480,3 +480,128 @@ import * from lina::util::Validate
         r#"{"emailOk": true, "emailBad": false, "uuidOk": true, "urlOk": true, "urlBad": false, "ipOk": true, "ipBad": false, "phoneOk": true, "luhnOk": true, "luhnBad": false, "jsonOk": true, "jsonBad": false, "missing": ["email", "total"]}"#
     );
 }
+
+#[test]
+fn dotted_paths_preserve_object_keys_and_index_only_arrays() {
+    assert_eq!(
+        lina(r#"getPath({"001":"right","1":"wrong"},"001")"#),
+        r#""right""#
+    );
+    assert_eq!(lina(r#"hasPath({"1":true},"01")"#), "false");
+    assert_eq!(lina(r#"getPath({"0":[1,2]}, "0.-1")"#), "2");
+    assert_eq!(
+        lina(r#"flattenObject({"":{"id":1},"id":2})"#),
+        r#"{".id": 1, "id": 2}"#
+    );
+}
+
+#[test]
+fn business_days_respect_endpoints_and_reject_out_of_range_spans() {
+    assert_eq!(lina("businessDaysBetween(|2026-06-08|, |2026-06-07|)"), "0");
+    assert_eq!(
+        lina("businessDaysBetween(|2026-06-07|, |2026-06-05|)"),
+        "-1"
+    );
+    assert_eq!(
+        lina("businessDaysBetween(|2026-06-08|, |2026-05-30|)"),
+        "-5"
+    );
+    for days in ["99999999", "-99999999", "9223372036854775807"] {
+        let source = format!("---\naddBusinessDays(|2026-02-01|, {days})");
+        assert!(
+            eval(lina_lower::parse(&source))
+                .unwrap_err()
+                .contains("out of range")
+        );
+    }
+}
+
+#[test]
+fn array_helpers_use_lina_equality_and_honor_limits() {
+    assert_eq!(
+        lina(r#"union([{a: 1}, "1"], [{a: 1.0}, "1", 1])"#),
+        r#"[{"a": 1}, "1", 1]"#
+    );
+    assert_eq!(lina("intersection([3,3,1,1,2],[1,3])"), "[3, 1]");
+    assert_eq!(lina("difference([3,2,2,3,1],[3])"), "[2, 1]");
+    assert!(eval(lina_lower::parse("---\nfrequencies([{},null])")).is_err());
+    let limited = |body: &str, steps: u64, depth: usize| {
+        let parsed = lina_lower::parse(&format!("---\n{body}"));
+        let program = compile(&parsed.module, &NoModules, &CompileOptions::default()).unwrap();
+        let mut options = RunOptions::default();
+        options.limits.max_steps = steps;
+        options.limits.max_call_depth = depth;
+        let error = run(&program, &HashMap::new(), &options).unwrap_err();
+        assert_eq!(error.code(), "LR010", "{body}: {error:?}");
+    };
+    for name in ["union", "intersection", "difference"] {
+        limited(
+            &format!("{name}([1,2,3,4,5,6,7,8,9,10,11,12], [2])"),
+            10,
+            100,
+        );
+    }
+    for name in ["compact", "flattenDeep", "frequencies", "median"] {
+        limited(&format!("{name}([1,2,3,4,5,6,7,8,9,10,11,12])"), 10, 100);
+    }
+    limited("flattenDeep([[[[[1]]]]])", 100, 3);
+    limited("removeNulls([[[[[1]]]]], true)", 100, 3);
+}
+
+#[test]
+fn masking_uses_characters_and_checks_the_final_byte_length() {
+    let header = "%lina 0.1\nimport * from lina::util::Values\n---\n";
+    assert_eq!(
+        eval(lina_lower::parse(&format!(
+            "{}{}",
+            header, r#"maskMiddle("ä🎂03Ω", 1, 1, "•")"#
+        )))
+        .unwrap(),
+        r#""ä•••Ω""#
+    );
+    let parsed = lina_lower::parse(&format!("{}{}", header, r#"maskLast("123456789", 1, "•")"#));
+    let program = compile(&parsed.module, &NoModules, &CompileOptions::default()).unwrap();
+    let mut options = RunOptions::default();
+    options.limits.max_string_bytes = 24;
+    let error = run(&program, &HashMap::new(), &options).unwrap_err();
+    assert_eq!(error.code(), "LR010");
+}
+
+#[test]
+fn json_validation_accepts_one_complete_document_and_large_numbers() {
+    let header = "%lina 0.1\nimport isJson from lina::util::Validate\n---\n";
+    for (input, valid) in [
+        ("1e9999", true),
+        ("[1,]", false),
+        (r#"{"a":1} []"#, false),
+        ("0001", false),
+        (r#""\u00ZZ""#, false),
+        (r#"{"quoted": "\""}"#, true),
+    ] {
+        let quoted = serde_json::to_string(input).unwrap();
+        let body = format!("{header}isJson({quoted})");
+        assert_eq!(
+            eval(lina_lower::parse(&body)).unwrap(),
+            valid.to_string(),
+            "{input}"
+        );
+    }
+}
+
+#[test]
+fn query_helpers_observe_collection_and_string_limits() {
+    for body in [
+        r#"toQueryString({longKey: [1,2,3]})"#,
+        r#"parseQueryString("a=1&b=2&c=3&d=4")"#,
+    ] {
+        let parsed = lina_lower::parse(&format!(
+            "%lina 0.1\nimport * from lina::core::URL\n---\n{body}"
+        ));
+        let program = compile(&parsed.module, &NoModules, &CompileOptions::default()).unwrap();
+        let mut options = RunOptions::default();
+        options.limits.max_string_bytes = 16;
+        options.limits.max_collection_len = 3;
+        let error = run(&program, &HashMap::new(), &options).unwrap_err();
+        assert_eq!(error.code(), "LR010", "{body}");
+    }
+}

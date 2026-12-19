@@ -16,7 +16,7 @@
 // positions found in the same entry list.
 #![allow(clippy::arithmetic_side_effects, clippy::indexing_slicing)]
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use lina_tree::{BinaryOp, Span};
@@ -26,8 +26,11 @@ use lina_value::{Date, Key, Number, Object, Period, RoundingMode, Value, Zoned};
 use crate::coerce;
 use crate::error::{Result, RuntimeError};
 use crate::eval::Interp;
+use crate::grow::Items;
+use crate::ops::Equal;
 use crate::registry::{BuiltinId, CORE, RegistryBuilder, registry};
-use crate::stdlib::util::arg_at;
+use crate::stdlib::tree::{enter, rebuild};
+use crate::stdlib::util::{arg_at, with_stack};
 use crate::stdlib::util::{coerced_text, expecting, function, index_value, key_value, no_overload};
 
 pub(crate) const MODULE: &str = "lina::Prelude";
@@ -1417,7 +1420,7 @@ fn strict_text_val(value: &Value) -> Result<&str> {
     }
 }
 
-fn rename_keys(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+fn rename_keys(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let first = arg_at(args, 0).plain();
     if first.is_null() {
         return Ok(Value::Null);
@@ -1430,21 +1433,27 @@ fn rename_keys(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<
     };
     let mut renames = HashMap::with_capacity(map_obj.len());
     for (k, v) in map_obj.entries() {
+        interp.tick(1)?;
         let target = strict_text_val(v)?;
         renames.insert(k.name.to_string(), target.to_owned());
     }
-    let entries: Vec<(Key, Value)> = obj
-        .entries()
-        .iter()
-        .map(|(k, v)| {
-            let next_key = match renames.get(&*k.name) {
-                Some(new_name) => Key::from(new_name.as_str()),
-                None => k.clone(),
-            };
-            (next_key, v.clone())
-        })
-        .collect();
-    Ok(Value::Object(Object::from_entries(entries)))
+    let mut entries = Items::with_capacity(interp, obj.len());
+    for (key, value) in obj.entries() {
+        interp.tick(1)?;
+        let renamed = match renames.get(&*key.name) {
+            Some(name) => renamed_key(key, name),
+            None => key.clone(),
+        };
+        entries.push((renamed, value.clone()))?;
+    }
+    Ok(rebuild(
+        arg_at(args, 0),
+        Value::Object(Object::from_entries(entries.into_vec())),
+    ))
+}
+
+fn renamed_key(key: &Key, name: &str) -> Key {
+    Key::from_parts(name.into(), key.namespace.clone(), key.attributes.clone())
 }
 
 fn map_keys_deep(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
@@ -1462,28 +1471,29 @@ fn map_keys_deep_rec(
     span: Span,
     depth: usize,
 ) -> Result<Value> {
-    if depth > 512 {
-        return Err(RuntimeError::limit("maximum nesting depth exceeded"));
-    }
+    enter(interp, depth)?;
+    interp.tick(1)?;
     match value.plain() {
         Value::Object(obj) => {
             let mut entries = Vec::with_capacity(obj.len());
             for (k, v) in obj.entries() {
                 let key_val = key_value(k);
                 let mapped_key_val = interp.call_function(mapper, &[key_val], true, span)?;
-                let mapped_name = strict_text_val(&mapped_key_val)?.to_owned();
-                let mapped_key = Key::from(mapped_name.as_str());
-                let mapped_val = map_keys_deep_rec(interp, v, mapper, span, depth + 1)?;
+                let mapped_key = renamed_key(k, strict_text_val(&mapped_key_val)?);
+                let mapped_val =
+                    with_stack(|| map_keys_deep_rec(interp, v, mapper, span, depth + 1))?;
                 entries.push((mapped_key, mapped_val));
             }
-            Ok(Value::Object(Object::from_entries(entries)))
+            Ok(rebuild(value, Value::Object(Object::from_entries(entries))))
         }
         Value::Array(items) => {
             let mut out = Vec::with_capacity(items.len());
             for item in items.iter() {
-                out.push(map_keys_deep_rec(interp, item, mapper, span, depth + 1)?);
+                out.push(with_stack(|| {
+                    map_keys_deep_rec(interp, item, mapper, span, depth + 1)
+                })?);
             }
-            Ok(Value::array(out))
+            Ok(rebuild(value, Value::array(out)))
         }
         _ => Ok(value.clone()),
     }
@@ -1497,14 +1507,14 @@ fn bool_opt(args: &[Value], index: usize, _name: &str) -> Result<bool> {
     }
 }
 
-fn remove_nulls(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+fn remove_nulls(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let deep = bool_opt(args, 1, "removeNulls")?;
-    prune_value(arg_at(args, 0), false, deep, 0)
+    prune_value(interp, arg_at(args, 0), false, deep, 0)
 }
 
-fn remove_empty(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+fn remove_empty(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let deep = bool_opt(args, 1, "removeEmpty")?;
-    prune_value(arg_at(args, 0), true, deep, 0)
+    prune_value(interp, arg_at(args, 0), true, deep, 0)
 }
 
 fn is_empty_value(v: &Value) -> bool {
@@ -1517,16 +1527,21 @@ fn is_empty_value(v: &Value) -> bool {
     }
 }
 
-fn prune_value(value: &Value, drop_empty: bool, deep: bool, depth: usize) -> Result<Value> {
-    if depth > 512 {
-        return Err(RuntimeError::limit("maximum nesting depth exceeded"));
-    }
+fn prune_value(
+    interp: &mut Interp<'_>,
+    value: &Value,
+    drop_empty: bool,
+    deep: bool,
+    depth: usize,
+) -> Result<Value> {
+    enter(interp, depth)?;
     match value.plain() {
         Value::Object(obj) => {
             let mut entries = Vec::with_capacity(obj.len());
             for (k, v) in obj.entries() {
+                interp.tick(1)?;
                 let next = if deep {
-                    prune_value(v, drop_empty, true, depth.saturating_add(1))?
+                    with_stack(|| prune_value(interp, v, drop_empty, true, depth + 1))?
                 } else {
                     v.clone()
                 };
@@ -1539,13 +1554,14 @@ fn prune_value(value: &Value, drop_empty: bool, deep: bool, depth: usize) -> Res
                     entries.push((k.clone(), next));
                 }
             }
-            Ok(Value::Object(Object::from_entries(entries)))
+            Ok(rebuild(value, Value::Object(Object::from_entries(entries))))
         }
         Value::Array(items) => {
             let mut out = Vec::with_capacity(items.len());
             for item in items.iter() {
+                interp.tick(1)?;
                 let next = if deep {
-                    prune_value(item, drop_empty, true, depth.saturating_add(1))?
+                    with_stack(|| prune_value(interp, item, drop_empty, true, depth + 1))?
                 } else {
                     item.clone()
                 };
@@ -1558,7 +1574,7 @@ fn prune_value(value: &Value, drop_empty: bool, deep: bool, depth: usize) -> Res
                     out.push(next);
                 }
             }
-            Ok(Value::array(out))
+            Ok(rebuild(value, Value::array(out)))
         }
         _ => Ok(value.clone()),
     }
@@ -1576,68 +1592,87 @@ fn flatten_object(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resul
         None | Some(Value::Null) => ".".to_owned(),
         Some(other) => strict_text_val(other)?.to_owned(),
     };
-    let mut entries = Vec::new();
-    flatten_object_rec(obj, "", &sep, &mut entries, 0)?;
-    let out = Value::Object(Object::from_entries(entries));
-    interp.check_size(&out)?;
-    Ok(out)
+    let mut entries = Items::new(interp);
+    flatten_object_rec(interp, obj, "", &sep, &mut entries, 0)?;
+    Ok(Value::Object(Object::from_entries(entries.into_vec())))
 }
 
 fn flatten_object_rec(
+    interp: &mut Interp<'_>,
     obj: &Object,
     prefix: &str,
     sep: &str,
-    out: &mut Vec<(Key, Value)>,
+    out: &mut Items<(Key, Value)>,
     depth: usize,
 ) -> Result<()> {
-    if depth > 512 {
-        return Err(RuntimeError::limit("maximum nesting depth exceeded"));
-    }
+    enter(interp, depth)?;
     for (k, v) in obj.entries() {
-        let key = if prefix.is_empty() {
+        interp.tick(1)?;
+        let key = if depth == 0 {
             k.name.to_string()
         } else {
+            interp.check_string_len(
+                prefix
+                    .len()
+                    .saturating_add(sep.len())
+                    .saturating_add(k.name.len()),
+            )?;
             format!("{prefix}{sep}{}", &*k.name)
         };
         match v.plain() {
             Value::Object(nested) if !nested.is_empty() => {
-                flatten_object_rec(nested, &key, sep, out, depth.saturating_add(1))?;
+                with_stack(|| flatten_object_rec(interp, nested, &key, sep, out, depth + 1))?;
             }
-            _ => {
-                out.push((Key::from(key.as_str()), v.clone()));
-            }
+            _ => out.push((Key::from(key.as_str()), v.clone()))?,
         }
     }
     Ok(())
 }
 
-enum PathStep {
-    Field(String),
-    Index(i64),
+fn path_index(items: &[Value], idx: i64) -> Option<&Value> {
+    let offset = usize::try_from(idx.unsigned_abs()).ok()?;
+    items.get(if idx < 0 {
+        items.len().checked_sub(offset)?
+    } else {
+        offset
+    })
 }
 
-fn parse_path_steps(value: &Value, name: &str) -> Result<Vec<PathStep>> {
-    match value.plain() {
+// A dotted segment is parsed as a number only when indexing an array.
+// Borrow each step so a long path never needs a second list of strings.
+fn walk_path<'a>(
+    interp: &mut Interp<'_>,
+    args: &'a [Value],
+    name: &str,
+) -> Result<Option<&'a Value>> {
+    let mut current = Some(arg_at(args, 0));
+    match arg_at(args, 1).plain() {
         Value::String(s) => {
             if s.is_empty() {
-                return Ok(Vec::new());
+                return Ok(current);
             }
-            let mut steps = Vec::new();
             for part in s.split('.') {
-                if let Ok(idx) = part.parse::<i64>() {
-                    steps.push(PathStep::Index(idx));
-                } else {
-                    steps.push(PathStep::Field(part.to_owned()));
-                }
+                interp.tick(1)?;
+                current = match current.map(Value::plain) {
+                    Some(Value::Object(obj)) => obj.get(part),
+                    Some(Value::Array(items)) => {
+                        part.parse().ok().and_then(|idx| path_index(items, idx))
+                    }
+                    _ => return Ok(None),
+                };
             }
-            Ok(steps)
         }
-        Value::Array(items) => {
-            let mut steps = Vec::with_capacity(items.len());
-            for item in items.iter() {
-                match item.plain() {
-                    Value::String(s) => steps.push(PathStep::Field(s.to_string())),
-                    Value::Key(k) => steps.push(PathStep::Field(k.name.to_string())),
+        Value::Array(steps) => {
+            for step in steps.iter() {
+                interp.tick(1)?;
+                let here = current.map(Value::plain);
+                let field = |key: &str| match here {
+                    Some(Value::Object(obj)) => obj.get(key),
+                    _ => None,
+                };
+                current = match step.plain() {
+                    Value::String(s) => field(s),
+                    Value::Key(k) => field(&k.name),
                     Value::Number(n) => {
                         let idx = n.to_i64().ok_or_else(|| {
                             RuntimeError::arithmetic(format!(
@@ -1645,58 +1680,31 @@ fn parse_path_steps(value: &Value, name: &str) -> Result<Vec<PathStep>> {
                                 n.to_canonical_string()
                             ))
                         })?;
-                        steps.push(PathStep::Index(idx));
+                        match here {
+                            Some(Value::Array(items)) => path_index(items, idx),
+                            _ => field(&idx.to_string()),
+                        }
                     }
                     other => return Err(expecting("String or Number", other)),
-                }
-            }
-            Ok(steps)
-        }
-        other => Err(expecting("String or Array", other)),
-    }
-}
-
-fn walk_path<'a>(root: &'a Value, steps: &[PathStep]) -> Option<&'a Value> {
-    let mut cur = root;
-    for step in steps {
-        match (cur.plain(), step) {
-            (Value::Object(obj), PathStep::Field(name)) => {
-                cur = obj.get(name.as_str())?;
-            }
-            (Value::Object(obj), PathStep::Index(idx)) => {
-                let key = idx.to_string();
-                cur = obj.get(key.as_str())?;
-            }
-            (Value::Array(items), PathStep::Index(idx)) => {
-                let pos = if *idx < 0 {
-                    items.len().checked_sub(idx.unsigned_abs() as usize)?
-                } else {
-                    usize::try_from(*idx).ok()?
                 };
-                cur = items.get(pos)?;
             }
-            _ => return None,
         }
+        other => return Err(expecting("String or Array", other)),
     }
-    Some(cur)
+    Ok(current)
 }
 
-fn get_path(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let root = arg_at(args, 0);
-    if root.plain().is_null() {
+fn get_path(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    if arg_at(args, 0).plain().is_null() {
         return Ok(Value::Null);
     }
-    let steps = parse_path_steps(arg_at(args, 1), "getPath")?;
-    Ok(walk_path(root, &steps).cloned().unwrap_or(Value::Null))
+    Ok(walk_path(interp, args, "getPath")?
+        .cloned()
+        .unwrap_or(Value::Null))
 }
 
-fn has_path(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let root = arg_at(args, 0);
-    let steps = parse_path_steps(arg_at(args, 1), "hasPath")?;
-    if root.plain().is_null() {
-        return Ok(Value::Bool(steps.is_empty()));
-    }
-    Ok(Value::Bool(walk_path(root, &steps).is_some()))
+fn has_path(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    Ok(Value::Bool(walk_path(interp, args, "hasPath")?.is_some()))
 }
 
 fn scalar_key_text(v: &Value) -> Option<String> {
@@ -1709,7 +1717,7 @@ fn scalar_key_text(v: &Value) -> Option<String> {
     }
 }
 
-fn invert_object(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+fn invert_object(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let first = arg_at(args, 0).plain();
     if first.is_null() {
         return Ok(Value::Null);
@@ -1719,6 +1727,7 @@ fn invert_object(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resul
     };
     let mut entries = Vec::with_capacity(obj.len());
     for (k, v) in obj.entries() {
+        interp.tick(1)?;
         let new_key = scalar_key_text(v).ok_or_else(|| expecting("String", v.plain()))?;
         entries.push((Key::from(new_key.as_str()), Value::string(&*k.name)));
     }
@@ -1734,7 +1743,7 @@ fn ensure_array(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result
     }
 }
 
-fn compact(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+fn compact(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let first = arg_at(args, 0).plain();
     if first.is_null() {
         return Ok(Value::Null);
@@ -1742,13 +1751,14 @@ fn compact(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Valu
     let Some(items) = first.as_array() else {
         return Err(expecting("Array", first));
     };
-    Ok(Value::array(
-        items
-            .iter()
-            .filter(|item| !item.plain().is_null())
-            .cloned()
-            .collect(),
-    ))
+    let mut out = Items::new(interp);
+    for item in items {
+        interp.tick(1)?;
+        if !item.plain().is_null() {
+            out.push(item.clone())?;
+        }
+    }
+    Ok(Value::array(out.into_vec()))
 }
 
 fn flatten_deep(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
@@ -1759,22 +1769,24 @@ fn flatten_deep(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<
     let Some(items) = first.as_array() else {
         return Err(expecting("Array", first));
     };
-    let mut out = Vec::new();
-    flatten_deep_rec(items, &mut out, 0)?;
-    let val = Value::array(out);
-    interp.check_size(&val)?;
-    Ok(val)
+    let mut out = Items::new(interp);
+    flatten_deep_rec(interp, items, &mut out, 0)?;
+    Ok(Value::array(out.into_vec()))
 }
 
-fn flatten_deep_rec(items: &[Value], out: &mut Vec<Value>, depth: usize) -> Result<()> {
-    if depth > 512 {
-        return Err(RuntimeError::limit("maximum nesting depth exceeded"));
-    }
+fn flatten_deep_rec(
+    interp: &mut Interp<'_>,
+    items: &[Value],
+    out: &mut Items<Value>,
+    depth: usize,
+) -> Result<()> {
+    enter(interp, depth)?;
     for item in items {
+        interp.tick(1)?;
         if let Value::Array(nested) = item.plain() {
-            flatten_deep_rec(nested, out, depth + 1)?;
+            with_stack(|| flatten_deep_rec(interp, nested, out, depth + 1))?;
         } else {
-            out.push(item.clone());
+            out.push(item.clone())?;
         }
     }
     Ok(())
@@ -1791,10 +1803,16 @@ fn frequencies(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<V
     let mut order: Vec<String> = Vec::new();
     let mut counts: HashMap<String, i64> = HashMap::new();
     for item in items {
-        let key = scalar_key_text(item).unwrap_or_else(|| "null".to_owned());
+        interp.tick(1)?;
+        let key = if item.plain().is_null() {
+            "null".to_owned()
+        } else {
+            scalar_key_text(item).ok_or_else(|| expecting("a scalar value", item.plain()))?
+        };
         if let Some(c) = counts.get_mut(&key) {
             *c += 1;
         } else {
+            interp.check_len(order.len().saturating_add(1))?;
             order.push(key.clone());
             counts.insert(key, 1);
         }
@@ -1811,89 +1829,64 @@ fn frequencies(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<V
     Ok(val)
 }
 
-fn value_contains(haystack: &[Value], needle: &Value) -> bool {
-    haystack.iter().any(|item| crate::ops::equals(item, needle))
+fn set_items(value: &Value) -> Result<&[Value]> {
+    match value.plain() {
+        Value::Null => Ok(&[]),
+        other => other.as_array().ok_or_else(|| expecting("Array", other)),
+    }
+}
+
+// Insert for difference, remove for intersection. Both discard repeats in
+// the left input and use the same equality and hashing as distinctBy.
+fn filter_set(interp: &mut Interp<'_>, args: &[Value], common: bool) -> Result<Value> {
+    if arg_at(args, 0).is_null() {
+        return Ok(Value::Null);
+    }
+    let left = set_items(arg_at(args, 0))?;
+    let right = set_items(arg_at(args, 1))?;
+    #[allow(clippy::mutable_key_type)]
+    let mut keys = HashSet::new();
+    for item in right {
+        interp.tick(1)?;
+        keys.insert(Equal(item.clone()));
+    }
+    let mut out = Items::new(interp);
+    for item in left {
+        interp.tick(1)?;
+        let key = Equal(item.clone());
+        let keep = if common {
+            keys.remove(&key)
+        } else {
+            keys.insert(key)
+        };
+        if keep {
+            out.push(item.clone())?;
+        }
+    }
+    Ok(Value::array(out.into_vec()))
 }
 
 fn difference(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let first = arg_at(args, 0).plain();
-    if first.is_null() {
-        return Ok(Value::Null);
-    }
-    let Some(left) = first.as_array() else {
-        return Err(expecting("Array", first));
-    };
-    let right_val = arg_at(args, 1).plain();
-    let right: &[Value] = if right_val.is_null() {
-        &[]
-    } else if let Some(arr) = right_val.as_array() {
-        arr
-    } else {
-        return Err(expecting("Array", right_val));
-    };
-    let mut out = Vec::new();
-    for item in left {
-        if !value_contains(right, item) && !value_contains(&out, item) {
-            out.push(item.clone());
-        }
-    }
-    let val = Value::array(out);
-    interp.check_size(&val)?;
-    Ok(val)
+    filter_set(interp, args, false)
 }
 
 fn intersection(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let first = arg_at(args, 0).plain();
-    if first.is_null() {
-        return Ok(Value::Null);
-    }
-    let Some(left) = first.as_array() else {
-        return Err(expecting("Array", first));
-    };
-    let right_val = arg_at(args, 1).plain();
-    if right_val.is_null() {
-        return Ok(Value::array(Vec::new()));
-    }
-    let Some(right) = right_val.as_array() else {
-        return Err(expecting("Array", right_val));
-    };
-    let mut out = Vec::new();
-    for item in left {
-        if value_contains(right, item) && !value_contains(&out, item) {
-            out.push(item.clone());
-        }
-    }
-    let val = Value::array(out);
-    interp.check_size(&val)?;
-    Ok(val)
+    filter_set(interp, args, true)
 }
 
 fn union(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let left_val = arg_at(args, 0).plain();
-    let right_val = arg_at(args, 1).plain();
-    let left: &[Value] = if left_val.is_null() {
-        &[]
-    } else if let Some(arr) = left_val.as_array() {
-        arr
-    } else {
-        return Err(expecting("Array", left_val));
-    };
-    let right: &[Value] = if right_val.is_null() {
-        &[]
-    } else if let Some(arr) = right_val.as_array() {
-        arr
-    } else {
-        return Err(expecting("Array", right_val));
-    };
-    let mut out = Vec::new();
-    for item in left.iter().chain(right.iter()) {
-        if !value_contains(&out, item) {
-            out.push(item.clone());
+    let left = set_items(arg_at(args, 0))?;
+    let right = set_items(arg_at(args, 1))?;
+    #[allow(clippy::mutable_key_type)]
+    let mut seen = HashSet::new();
+    let mut out = Items::new(interp);
+    for item in left.iter().chain(right) {
+        interp.tick(1)?;
+        if seen.insert(Equal(item.clone())) {
+            out.push(item.clone())?;
         }
     }
-    let val = Value::array(out);
-    interp.check_size(&val)?;
-    Ok(val)
+    Ok(Value::array(out.into_vec()))
 }
 
 fn zip_to_object(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
@@ -1914,6 +1907,7 @@ fn zip_to_object(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result
     let len = keys.len().min(vals.len());
     let mut entries = Vec::with_capacity(len);
     for (k, v) in keys.iter().zip(vals.iter()) {
+        interp.tick(1)?;
         let key_name = strict_text_val(k)?;
         entries.push((Key::from(key_name), v.clone()));
     }
@@ -2056,7 +2050,11 @@ fn step_business_days(mut date: Date, days: i64) -> Result<Date> {
             .and_then(|d| d.checked_mul(step))
             .ok_or_else(out_of_range)?;
         date = date
-            .checked_add(jiff::Span::new().days(skip))
+            .checked_add(
+                jiff::Span::new()
+                    .try_days(skip)
+                    .map_err(|_| out_of_range())?,
+            )
             .map_err(|_| out_of_range())?;
         remaining %= 5;
     }
@@ -2111,22 +2109,15 @@ fn business_days_between(_interp: &mut Interp<'_>, args: &[Value], _span: Span) 
     if start == end {
         return Ok(Value::from(0i64));
     }
-    let (lo, hi, sign) = if start < end {
-        (start, end, 1i64)
-    } else {
-        (end, start, -1i64)
-    };
-    let total_days = lo.until(hi).map_err(|_| out_of_range())?.get_days();
-    let total = i64::from(total_days);
-    let full_weeks = total / 7;
-    let rem = total % 7;
-    let mut count = full_weeks * 5;
-    let mut cur = lo
-        .checked_add(jiff::Span::new().days(full_weeks * 7))
-        .map_err(|_| out_of_range())?;
-    for _ in 0..rem {
+    let sign = if start < end { 1i64 } else { -1i64 };
+    let total = i64::from(start.until(end).map_err(|_| out_of_range())?.get_days()).abs();
+    let mut count = total / 7 * 5;
+    // Whole weeks do not change the weekday. Count the remaining days
+    // towards the end date, excluding the starting date in both directions.
+    let mut cur = start;
+    for _ in 0..total % 7 {
         cur = cur
-            .checked_add(jiff::Span::new().days(1))
+            .checked_add(jiff::Span::new().days(sign))
             .map_err(|_| out_of_range())?;
         if !is_weekend_date(cur) {
             count += 1;

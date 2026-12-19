@@ -1443,8 +1443,14 @@ fn normalize_whitespace(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -
         return Ok(Value::Null);
     }
     let s = text_at(args, 0, "normalizeWhitespace")?;
-    let collapsed: Vec<&str> = s.split_whitespace().collect();
-    Ok(Value::string(collapsed.join(" ")))
+    let mut out = String::with_capacity(s.len());
+    for word in s.split_whitespace() {
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        out.push_str(word);
+    }
+    Ok(Value::string(out))
 }
 
 fn fold_latin_char(c: char) -> &'static str {
@@ -1517,7 +1523,7 @@ fn truncate(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Valu
     if max_len <= 0 {
         return Ok(Value::string(""));
     }
-    let limit = max_len as usize;
+    let limit = crate::stdlib::util::clamp_usize(max_len);
     let units = chars(&s);
     if units.len() <= limit {
         return Ok(Value::string(s));
