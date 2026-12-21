@@ -74,7 +74,7 @@ test("the staged site limits inline scripts to build hashes and allows WebAssemb
 
 test("shared links identify the page and use the site image",()=>{
   assert.ok(files.has("og.png"));
-  for (const path of ["","benchmarks/","reference/changelog/"]) {
+  for (const path of ["","benchmarks/","benchmarks/cli/","benchmarks/flows/","reference/changelog/"]) {
     const html = read(path+"index.html");
     assert.ok(html.includes(`property="og:url" content="${at(path).href}"`),path);
     assert.ok(html.includes(`property="og:image" content="${at("og.png").href}"`),path);
@@ -197,16 +197,26 @@ for (const {version, path, bench, load} of reports) {
     assert.equal(load.smoke,false);
     assert.deepEqual(load.orders,{small:25,batch:50000,stream:250000});
     assert.equal(load.results.length,8);
-    const html = read(path.slice(1)+"index.html");
-    const payload = html.match(/<script[^>]+id="bench-data"[^>]*>(.*?)<\/script>/s);
-    assert.deepEqual(JSON.parse(payload[1]),bench);
-    assert.ok(!html.includes('id="bench-version"'));
-    assert.ok(html.includes('id="benchmark-archive"'));
-    assert.equal(html.includes('id="archive-filter"'), reports.length > 6);
-    assert.equal(html.includes('class="archive-banner"'), version !== reports[0].version);
-    const snapshot = read("benchmarks/"+version+"/index.html");
-    assert.deepEqual(JSON.parse(snapshot.match(/<script[^>]+id="bench-data"[^>]*>(.*?)<\/script>/s)[1]),bench);
-    for (const report of reports) assert.ok(html.includes(`data-version="${report.version}"`));
+    const html = read(path.slice(1)+"flows/index.html");
+    const cliPage = read(path.slice(1)+"cli/index.html");
+    for (const root of new Set([path.slice(1),"benchmarks/"+version+"/"])) {
+      const overview = read(root+"index.html");
+      assert.ok(!overview.includes('id="bench-data"'));
+      for (const view of ["cli","flows"]) {
+        const page = read(root+view+"/index.html");
+        assert.ok(overview.includes(root+view+'/"'));
+        assert.equal(page.includes('id="archive-filter"'), reports.length > 6);
+        assert.equal(page.includes('class="archive-banner"'), version !== reports[0].version);
+        for (const report of reports) assert.ok(page.includes(report.permalink+view+'/"'));
+        const payload = JSON.parse(page.match(/<script[^>]+id="bench-data"[^>]*>(.*?)<\/script>/s)[1]);
+        const engines = bench.engines.filter(e=>Boolean(e.sharedJvm)===(view==="flows"));
+        const select = entries => Object.fromEntries(engines.filter(e=>e.id in entries).map(e=>[e.id, entries[e.id]]));
+        assert.deepEqual(payload.engines, engines);
+        assert.deepEqual(payload.workloads, bench.workloads.filter(w=>view==="cli" || w.id!=="startup")
+          .map(w=>({...w,results:select(w.results),scripts:select(w.scripts)})));
+        assert.deepEqual(payload.scaling, bench.scaling.map(p=>({...p,results:select(p.results)})));
+      }
+    }
     const flows = bench.engines.filter(e=>e.sharedJvm);
     const lina = flows.find(e=>e.id.endsWith("lina")).id;
     const peer = flows.find(e=>e.id!==lina).id;
@@ -216,7 +226,7 @@ for (const {version, path, bench, load} of reports) {
     const warm = html.match(/<section[^>]*id="warm-flows"[^>]*>(.*?)<\/section>/s)[1];
     assert.ok(warm.includes(`<strong>${ratio.toFixed(1)}×</strong>`));
     const stream = bench.workloads.find(w=>w.id==="json-stream").results.lina;
-    const cli = html.match(/<div class="stream-card baseline">(.*?)<div class="stream-bar-wrap">/s)[1];
+    const cli = cliPage.match(/<div class="stream-card baseline">(.*?)<div class="stream-bar-wrap">/s)[1];
     assert.ok(cli.includes(`<strong>${stream.medianMs.toFixed(1)} ms</strong>`));
     assert.ok(cli.includes(`<strong>${stream.rssMib} MiB</strong>`));
     assert.equal((html.match(/data-load-case=/g) ?? []).length,10);
@@ -303,7 +313,7 @@ test("small requests without a baseline retain the paired measurements",()=>{
 
 test("every small request point has four paired rounds and a downloadable source",()=>{
   for (const { version, requests, load, path } of reports) {
-    const page = read(path.slice(1)+"index.html");
+    const page = read(path.slice(1)+"flows/index.html");
     assert.equal(page.includes('id="small-requests"'), Boolean(requests));
     if (!requests) continue;
     assert.deepEqual(JSON.parse(read("benchmarks/"+version+"/small-requests.json")),requests);

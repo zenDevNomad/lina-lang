@@ -1,0 +1,116 @@
+---
+import Icon from "./Icon.astro";
+import type { reports } from "../benchmarks.mjs";
+import { benchmarkSummary, fmtMs, stats } from "../lib/benchmark-summary";
+
+interface Props {
+  summary: ReturnType<typeof benchmarkSummary>;
+  cli: (typeof reports)[number]["bench"]["engines"];
+  count: number;
+}
+const {summary, cli, count} = Astro.props;
+const {streamCase, streamOrders, streamLina} = summary;
+const cliStream = [
+  { id: "lina", name: "Lina", mode: "--stream" },
+  { id: "jaq", name: "jaq", mode: "Full array" },
+  { id: "jq", name: "jq", mode: "Full array" },
+  { id: "miller", name: "Miller (mlr)", mode: "JSON array input" },
+  { id: "dataweave", name: "DataWeave", mode: "Input streaming=true" },
+].map(card => ({ ...card, result: stats(streamCase.results, card.id) }));
+const streamMaxRss = Math.max(...cliStream.map(c => c.result.rssMib ?? 0));
+const streamMaxTime = Math.max(...cliStream.map(c => c.result.medianMs));
+---
+<section class="bench-section" id="streaming" aria-labelledby="streaming-heading">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow"><Icon name="waves" weight="duotone" size={18}/> Streaming JSON</span>
+      <h2 id="streaming-heading">{streamOrders} orders ({streamCase.inputMib} MiB JSON)</h2>
+      <p>
+        All five commands filter the same JSON array and write a new array. Peak RSS covers the whole process.
+        Lina uses <code>--stream</code>. DataWeave uses <code>streaming=true</code> on the input with its default JSON writer.
+        Both write records before the input ends.
+      </p>
+      <details class="stream-check">
+        <summary>How to verify streaming</summary>
+        <p>Run <code>python3 website/scripts/check-streaming.py</code> from the repository root.
+          It pauses the input after 8 MB and checks the records both commands have already written.
+          It then sends the rest and verifies every result. The timed runs read a regular file without pauses.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="stream-grid">
+    {cliStream.map(card => {
+      const st = card.result;
+      const eng = cli.find(e => e.id === card.id)!;
+      const rss = st.rssMib ?? 0;
+      const linaRss = streamLina.rssMib ?? 1;
+      return (
+        <div class:list={["stream-card", { baseline: card.id === "lina" }]}>
+          <div class="stream-card-head">
+            <h3>{card.name}</h3>
+            <span class="stream-mode">{card.mode}</span>
+          </div>
+          <div class="stream-metrics">
+            <div class="stream-metric">
+              <span>Wall time</span>
+              <strong>{fmtMs(st.medianMs)}</strong>
+            </div>
+            <div class="stream-metric">
+              <span>Peak RSS</span>
+              <strong>{rss} MiB</strong>
+            </div>
+          </div>
+          <div class="stream-bar-wrap">
+            <div class="stream-bar-label">
+              <span>Time</span>
+              <span>{(st.medianMs / streamLina.medianMs).toFixed(1)}×</span>
+            </div>
+            <div class="stream-bar-track">
+              <div class="stream-bar-fill" style={`width:${((st.medianMs / streamMaxTime) * 100).toFixed(1)}%;background:${eng.color}`}></div>
+            </div>
+          </div>
+          <div class="stream-bar-wrap">
+            <div class="stream-bar-label">
+              <span>Memory</span>
+              <span>{(rss / linaRss).toFixed(1)}×</span>
+            </div>
+            <div class="stream-bar-track">
+              <div class="stream-bar-fill" style={`width:${Math.max(2, (rss / streamMaxRss) * 100).toFixed(1)}%;background:${eng.color}`}></div>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<section class="bench-section" id="all-results" aria-labelledby="matrix-heading">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow"><Icon name="table" weight="duotone" size={18}/> Command line</span>
+      <h2 id="matrix-heading">{cli.length} tools across {count} workloads</h2>
+      <p>Green marks the lowest value in each row. Ratios are relative to Lina.</p>
+    </div>
+    <div class="segmented" role="group" aria-label="Matrix metric">
+      <button type="button" data-matrix-metric="time" aria-pressed="true">Median time</button>
+      <button type="button" data-matrix-metric="rss" aria-pressed="false">Peak RAM</button>
+    </div>
+  </div>
+
+  <div class="table-shell" data-scroll-shell>
+    <div class="table-frame">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="CLI benchmark results">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th scope="col">Workload</th>
+              {cli.map(eng => <th scope="col" title={eng.name}>{eng.name.split(" (")[0]}</th>)}
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

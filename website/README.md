@@ -40,9 +40,16 @@ Keep results together by Lina version. Before replacing the current results, cop
 `benchmarks.json`, `load-benchmarks.json` and, when available, `small-requests.json`
 from `src/generated/` to `src/generated/benchmarks/<version>/`. Import that set
 in `src/benchmarks.mjs` and add it after the current report. The first entry
-serves `/benchmarks/`. Every report also has a `/benchmarks/<version>/`
-permalink in the archive under Method. Set `inlinePlans` to match the measured
+serves the overview at /benchmarks/ and separate reports at /benchmarks/cli/
+and /benchmarks/flows/. Each archive keeps the same structure under
+`/benchmarks/<version>/`. Switching reports preserves the selected release. Set `inlinePlans` to match the measured
 connector’s execution model.
+
+To check streaming independently, run `python3 website/scripts/check-streaming.py`
+from the repository root on macOS or Linux with Node.js and the two streaming
+CLIs on PATH. It pauses a named pipe after 8 MB, verifies the complete rows
+already written and checks the final array against the input. This check uses
+the latest snapshot’s scripts and does not update the recorded measurements.
 
 Follow the setup and commands at the top of
 [`run-benchmarks.mjs`](scripts/run-benchmarks.mjs) to measure both reports on

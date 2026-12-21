@@ -1,0 +1,70 @@
+---
+import Icon from "./Icon.astro";
+import { benchmarkSummary, fmtMs, stats } from "../lib/benchmark-summary";
+import { withBase } from "../site.mjs";
+
+interface Props { summary: ReturnType<typeof benchmarkSummary>; inlinePlans: boolean }
+const {summary, inlinePlans} = Astro.props;
+const {flowRows, flowRatio, runtime, streamCase, streamOrders} = summary;
+---
+<section class="bench-section" id="warm-flows" aria-labelledby="mule-heading">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow"><Icon name="plugs-connected" weight="duotone" size={18}/> Warm Mule flows · Serial requests</span>
+      <h2 id="mule-heading">Transform Message vs the Lina connector</h2>
+      <p>
+        Each flow runs one request at a time in the same Mule instance. Timing ends at the last output byte and excludes HTTP.
+        Each row compares median times. A ratio above 1 means Lina took less time.
+        The median ratio across these {flowRows.length} workloads was <strong>{flowRatio.toFixed(1)}×</strong>.
+      </p>
+    </div>
+    <a class="inline-link" href={withBase("/embedding/mulesoft/")}>Explore the MuleSoft connector <Icon name="arrow-right" size={16}/></a>
+  </div>
+
+  <div class="table-shell" data-scroll-shell>
+    <div class="table-frame">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Mule 4 runtime benchmark comparison">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th scope="col">Workload</th>
+              <th scope="col">DataWeave {runtime.dataWeaveVersion}</th>
+              <th scope="col">Lina connector</th>
+              <th scope="col">DW time / Lina time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {flowRows.map(({ id, name, inputLabel, peer: dw, lina }) => (
+              <tr data-flow-case={id}>
+                <td><strong>{id === "api-small" ? "Small JSON request" : name}</strong><span class="row-sub">{inputLabel}{id === "api-small" && " · fixed input, 31 runs"}</span></td>
+                <td class:list={["num", { best: dw.medianMs <= lina.medianMs }]}>{fmtMs(dw.medianMs)}</td>
+                <td class:list={["num", { best: lina.medianMs <= dw.medianMs }]}>{fmtMs(lina.medianMs)}</td>
+                <td class="num">{(dw.medianMs / lina.medianMs).toFixed(2)}×</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="backend-grid">
+    <div class="backend-card">
+      <h3><span class="engine-dot" style="background:#c93822"></span> Where Lina runs</h3>
+      <p>
+        {inlinePlans && "For eligible small JSON requests, the connector executes a worker-compiled plan inline in bounded, pure Java 17. "}
+        {inlinePlans ? "General scripts, large payloads and streams" : "Transformations"} run in separate native
+        <code>lina serve</code> worker processes over pipes. No native Lina code runs inside the Mule JVM.
+      </p>
+    </div>
+    <div class="backend-card">
+      <h3><span class="engine-dot" style="background:#005a87"></span> Streaming in Mule</h3>
+      <p>
+        For {streamOrders} orders, the connector took <strong>{fmtMs(stats(streamCase.results, "mule-lina").medianMs)}</strong>
+        and Transform Message took <strong>{fmtMs(stats(streamCase.results, "mule-dw").medianMs)}</strong>.
+        Both flows read a file stream with <code>streaming=true</code>. DataWeave sets <code>deferred=true</code>
+        on the JSON writer. The timer includes collecting the entire output in memory.
+      </p>
+    </div>
+  </div>
+</section>

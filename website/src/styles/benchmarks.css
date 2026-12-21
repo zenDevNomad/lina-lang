@@ -12,16 +12,78 @@
   align-items: center;
   gap: 8px 20px;
 }
-.bench-contexts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; width:100%; }
-.bench-contexts a { display:grid; align-content:start; gap:5px; background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:16px 21px; text-decoration:none; }
-.bench-contexts a:hover { border-color:var(--link); }
-.bench-contexts strong { display:flex; align-items:center; justify-content:space-between; font-size:1.04rem; }
-.bench-contexts span { color:var(--body); font-size:.94rem; }
-@media (max-width:42rem) {
-  .bench-contexts { grid-template-columns:minmax(0,1fr); gap:8px; }
-  .bench-contexts a { padding:12px 15px; }
-  .bench-contexts span { font-size:.875rem; }
+.bench-contexts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
 }
+.runtime-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--soft);
+  padding: 0 clamp(18px, 2.4vw, 32px);
+}
+.runtime-card:has(a:hover), .runtime-card:focus-within { border-color: var(--link); }
+.runtime-link {
+  display: grid;
+  align-content: start;
+  flex: 1;
+  gap: 12px;
+  padding-block: 26px;
+  text-decoration: none;
+}
+.runtime-link strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+.runtime-link span { color: var(--body); max-width: 46ch; }
+.topic-links {
+  display: flex;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.topic-links a { padding-block: 4px; }
+.runtime-switch {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: clamp(16px, 3vw, 42px);
+  margin-top: 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.runtime-switch a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  font-weight: 650;
+  color: var(--body);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.runtime-switch a:hover, .runtime-switch [aria-current] { color: var(--link); border-color: currentColor; }
+@media (max-width: 42rem) {
+  .bench-contexts { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 22px; }
+  .runtime-link { gap: 8px; padding-block: 18px; font-size: .94rem; }
+  .topic-links { padding-block: 10px; }
+  .runtime-switch { justify-content: space-between; gap: 4px; font-size: clamp(.74rem, 3.65vw, .94rem); }
+  .runtime-switch svg { display: none; }
+}
+.stream-check { margin-top: 12px; overflow-wrap: anywhere; }
+.stream-check summary { font-weight: 600; color: var(--link); }
 .bench-hero > p { max-width: 76ch; font-size: 1.06rem; }
 .bench-hero h1 {
   font-size: clamp(2.4rem, 4vw, 3.75rem);
@@ -45,7 +107,7 @@
   font-size: .92rem;
 }
 .bench-index a:hover, .bench-index a:focus-visible { color: var(--link); text-decoration: underline; }
-.benchmarks section[id] { scroll-margin-top: 6px; }
+.benchmarks section[id], .bench-archive, .benchmarks :focus-visible { scroll-margin-top: 68px; }
 .bench-context { margin: 0 0 20px; font-size: .94rem; color: var(--dim); }
 .bench-context strong { color: var(--ink); }
 .bench-meta-strip span {
@@ -79,7 +141,7 @@
   border-top: 1px solid var(--line);
   margin-top: 48px;
 }
-.bench-hero + .bench-section { margin-top: 0; border-top: 0; }
+.bench-index + .bench-section { margin-top: 0; border-top: 0; }
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -768,7 +830,7 @@
   .bench-hero h1 { font-size: clamp(1.7rem, 7.7vw, 2.35rem); }
   .bench-meta-strip { font-size: .74rem; }
   .bench-meta-strip { gap: 5px 12px; }
-  .bench-index { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 6px; }
+  .bench-index { gap: 0 16px; }
   .bench-index a { padding-block: 6px; font-size: clamp(.72rem, 3.45vw, .89rem); }
   .bench-section { margin-top: 32px; padding-top: 32px; }
   .workload-grid { grid-template-columns: 1fr; }
@@ -787,5 +849,5 @@
 }
 @media (max-width: 22rem) {
   .bench-hero h1 { font-size: 1.55rem; }
-  .bench-index { grid-template-columns: repeat(3, auto); }
+
 }

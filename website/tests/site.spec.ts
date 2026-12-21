@@ -210,8 +210,11 @@ test("the benchmark archive switches the explorer and load report together",asyn
   await page.setViewportSize({width:360,height:800});
   await page.goto(url("benchmarks/"));
   const choices = page.getByRole("navigation",{name:"Choose a runtime"});
-  await expect(choices.getByRole("link",{name:/Command-line tools/})).toHaveAttribute("href","#explorer");
-  await expect(choices.getByRole("link",{name:/flows/i})).toHaveAttribute("href","#small-requests");
+  await expect(choices.getByRole("link",{name:/Command-line tools/})).toHaveAttribute("href",/\/benchmarks\/cli\/$/);
+  await expect(page.locator("section#explorer, section#load-benchmarks")).toHaveCount(0);
+  await noOverflow(page);
+  await choices.locator('a[href$="/flows/"]').click();
+  await expect(page).toHaveURL(url("benchmarks/flows/"));
   const archive = page.locator("#benchmark-archive");
   const banner = page.locator(".archive-banner");
   await expect(page.locator("#bench-version")).toHaveCount(0);
@@ -232,10 +235,10 @@ test("the benchmark archive switches the explorer and load report together",asyn
       await expect(banner.getByRole("link")).toContainText(reports[0].version);
       await expect(archive).toHaveJSProperty("open",true);
     }
-    await expect(page).toHaveURL(url(report.path.slice(1)));
+    await expect(page).toHaveURL(url(report.path.slice(1)+"flows/"));
     await expect(page.locator("#small-requests")).toHaveCount(report.requests ? 1 : 0);
     await expect(archive.locator('[aria-current="page"]')).toContainText(report.version);
-    await expect(page.locator("#code-lina-label")).toContainText(report.version);
+    await expect(page.locator(".bench-meta-strip")).toContainText(report.version);
     const rate = report.load.results.find(r=>r.profile==="mixed" && r.engine==="lina")!.phases[0].perSecond;
     await expect(page.locator('[data-load-case="mixed"] td').nth(2)).toHaveText(rate.toLocaleString("en-US",{maximumFractionDigits:2}));
     await noOverflow(page);
@@ -246,10 +249,28 @@ test("the benchmark archive switches the explorer and load report together",asyn
   await noOverflow(page);
 });
 
+test("benchmark section links keep the release and clear the sticky navigation",async({page})=>{
+  await page.setViewportSize({width:320,height:780});
+  const root = reports.at(-1)!.permalink.slice(1);
+  await page.goto(url(root));
+  await page.getByRole("link",{name:"Streaming", exact:true}).click();
+  await expect(page).toHaveURL(url(root+"cli/#streaming"));
+  const nav = page.getByRole("navigation",{name:"Benchmark pages"});
+  const section = page.locator("section#streaming");
+  await expect(section).toBeInViewport();
+  await expect.poll(async()=> (await section.boundingBox())!.y - (await nav.boundingBox())!.height).toBeGreaterThanOrEqual(0);
+  await section.locator("summary").click();
+  await noOverflow(page);
+  await nav.getByRole("link",{name:/flows/i}).click();
+  await expect(page).toHaveURL(url(root+"flows/"));
+  await nav.getByRole("link",{name:"Overview"}).click();
+  await expect(page).toHaveURL(url(root));
+});
+
 test("small request benchmarks follow the measured sizes, clients and metrics",async({page})=>{
   const report = reports.find(r=>r.requests?.workers.earlier)!;
   const data = report.requests!;
-  await page.goto(url(report.path.slice(1)+"#small-requests"));
+  await page.goto(url(report.path.slice(1)+"flows/#small-requests"));
   const study = page.locator("#small-requests");
   const slider = study.getByRole("slider");
   const input = study.getByRole("combobox");
@@ -344,44 +365,50 @@ test("small request benchmarks follow the measured sizes, clients and metrics",a
   const old = reports.find(r=>!r.requests)!;
   await page.locator("#benchmark-archive summary").click();
   await page.locator(`#benchmark-archive [data-version="${old.version}"] a`).click();
-  await expect(page).toHaveURL(url(old.path.slice(1)));
+  await expect(page).toHaveURL(url(old.path.slice(1)+"flows/"));
   await expect(study).toHaveCount(0);
   await expect(page.locator('a[href="#small-requests"]')).toHaveCount(0);
 });
 
 test("benchmark controls keep warm flows separate from CLI timings",async({page})=>{
-  await page.goto(url("benchmarks/"));
-  await expect(page.getByRole("heading",{level:1})).toHaveText("Benchmarks");
+  await page.goto(url("benchmarks/cli/"));
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Command-line benchmarks");
   const bars = page.locator("#exp-bars .bar-row");
   const filter = bench.workloads.find(w=>w.id==="json-filter")!;
   const cli = bench.engines.filter(e=>!e.sharedJvm);
   const transform = bench.engines.find(e=>e.sharedJvm && !e.id.endsWith("lina"))!;
-  const scope = (id:string)=>page.locator(`[data-scope="${id}"]`);
+  const nav = page.getByRole("navigation",{name:"Benchmark pages"});
   const metric = (id:string)=>page.locator(`[data-metric="${id}"]`);
   await expect(bars).toHaveCount(cli.filter(e=>e.id in filter.results).length);
   await expect(page.locator("#code-lina")).toContainText("%lina 0.1");
   await expect(page.locator("#code-other")).not.toBeEmpty();
 
-  await scope("all").click();
-  await expect(bars).toHaveCount(Object.keys(filter.results).length);
-  await page.locator(`#compare-tabs [data-engine="${transform.id}"]`).click();
+  await expect(page.locator("#warm-flows, #load-benchmarks, #small-requests")).toHaveCount(0);
+  await page.locator('[data-workload="json-stream"]').click();
+  await expect(page.locator("#code-other")).toContainText("streaming=true");
+  await page.setViewportSize({width:320,height:780});
+  await page.locator("#methodology").scrollIntoViewIfNeeded();
+  await expect(nav.locator('[aria-current="page"]')).toBeInViewport();
+  await expect(nav.locator('[aria-current="page"]')).toHaveText("Command-line tools");
+  await noOverflow(page);
+  await nav.getByRole("link",{name:/flows/i}).click();
+  await expect(page).toHaveURL(url("benchmarks/flows/"));
   await expect(page.locator("#code-lina")).toContainText("<lina:transform");
   await expect(page.locator("#code-other")).toContainText("<ee:transform>");
-  await metric("rss").click();
-  await expect(bars).toHaveCount(cli.filter(e=>e.id in filter.results).length);
-  await scope("warm").click();
-  await expect(metric("rss")).toBeDisabled();
+  await expect(metric("rss")).toHaveCount(0);
   await expect(metric("time")).toHaveAttribute("aria-pressed","true");
   await expect(bars).toHaveCount(2);
-  await expect(page.locator("#compare-tabs button")).toHaveCount(1);
-  await expect(page.locator('[data-workload="startup"]')).toBeHidden();
+  await expect(page.locator('[data-workload="startup"], #matrix-body, #streaming, [data-scaling-metric]')).toHaveCount(0);
+  await expect(page.locator("#scaling-svg path.series-line")).toHaveCount(2);
+  await expect(nav.locator('[aria-current="page"]')).toHaveText(/flows/i);
   await page.locator('[data-workload="json-join"]').click();
   await expect(page.locator("#code-lina")).toContainText("vars.customers");
   await expect(page.locator("#code-other")).toContainText("vars.customers");
   await expect(page.locator("[data-flow-case]")).toHaveCount(bench.workloads.filter(w=>transform.id in w.results).length+1);
   await expect(page.locator('[data-flow-case="api-small"]')).toContainText("25 orders");
 
-  await scope("cli").click();
+  await nav.getByRole("link",{name:"Command-line tools"}).click();
+  await expect(page).toHaveURL(url("benchmarks/cli/"));
   await expect(page.locator("#code-lina")).not.toContainText("<lina:transform");
   await metric("rss").click();
   await expect(page.locator("#exp-bars")).toContainText("MiB");
@@ -392,14 +419,13 @@ test("benchmark controls keep warm flows separate from CLI timings",async({page}
   await expect(bars).toHaveCount(cli.filter(e=>e.id in xml.results).length);
   await expect(page.locator("#exp-bars")).toContainText("XSLT");
   await page.locator('[data-category="Startup"]').click();
-  await scope("warm").click();
-  await expect(page.locator('[data-category="All"]')).toHaveAttribute("aria-pressed","true");
-  await expect(bars).toHaveCount(2);
+  await expect(page.locator('[data-workload="startup"]')).toHaveAttribute("aria-pressed","true");
+  await expect(metric("throughput")).toBeDisabled();
   await noOverflow(page);
 });
 
 test("Concurrent benchmark results show both engines and the complete five-minute interval",async({page})=>{
-  await page.goto(url("benchmarks/#load-benchmarks"));
+  await page.goto(url("benchmarks/flows/#load-benchmarks"));
   const section = page.locator("#load-benchmarks");
   const mixed = section.locator('[data-load-case="mixed"]');
   const engines = load.results.filter(r=>r.profile==="mixed").map(r=>r.engine);
@@ -423,20 +449,16 @@ test("Concurrent benchmark results show both engines and the complete five-minut
 });
 
 test("scaling and matrix benchmarks separate CLI tools from warm flows",async({page})=>{
-  await page.goto(url("benchmarks/"));
+  await page.goto(url("benchmarks/cli/"));
   const lines=page.locator("#scaling-svg path.series-line");
-  const series=bench.engines.filter(e=>bench.scaling.every(p=>e.id in p.results));
-  const baseline=series.find(e=>e.sharedJvm && e.id.endsWith("lina"))!;
+  const series=bench.engines.filter(e=>!e.sharedJvm && bench.scaling.every(p=>e.id in p.results));
   await expect(lines).toHaveCount(series.length-1);
   await page.locator('[data-series="yq"]').click();
   await expect(lines).toHaveCount(series.length);
   await page.locator('[data-scaling-metric="rss"]').click();
-  await expect(lines).toHaveCount(series.filter(e=>!e.sharedJvm).length);
-  await expect(page.locator(`[data-series="${baseline.id}"]`)).toBeDisabled();
+  await expect(lines).toHaveCount(series.length);
   await page.locator('[data-scaling-metric="time"]').click();
-  for (const engine of series.filter(e=>!e.sharedJvm)) await page.locator(`[data-series="${engine.id}"]`).click();
-  await expect(lines).toHaveCount(2);
-  await page.locator('[data-scaling-metric="rss"]').click();
+  for (const engine of series.slice(1)) await page.locator('[data-series="'+engine.id+'"]').click();
   await expect(lines).toHaveCount(1);
   await expect(page.locator('[data-series="lina"]')).toBeDisabled();
 
@@ -447,7 +469,7 @@ test("scaling and matrix benchmarks separate CLI tools from warm flows",async({p
   await expect(page.locator("#all-results thead th")).toHaveText(["Workload",...cli.map(e=>e.name.split(" (")[0])]);
   await expect(filter.locator(".best")).toHaveCount(1);
   await expect(filter.locator("td").first()).toContainText("1.00×");
-  await expect(page.locator("#all-results a")).toHaveAttribute("href","#warm-flows");
+  await expect(page.locator("#warm-flows")).toHaveCount(0);
   await page.locator('[data-matrix-metric="rss"]').click();
   await expect(filter.locator("td")).toHaveCount(cli.length);
   await expect(filter).toContainText("MiB");

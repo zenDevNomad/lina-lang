@@ -1179,7 +1179,7 @@
       "outputFormat": "XML",
       "inputMib": 3.74,
       "inputLabel": "25k orders (3.74 MiB)",
-      "description": "Filter paid XML orders and reshape attributes and child elements into a compact XML summary. Direct 1-to-1 with XSLT.",
+      "description": "Filter paid XML orders and reshape attributes and child elements into a compact XML summary.",
       "scripts": {
         "lina": "%lina 0.1\noutput application/xml indent=false\n---\n{\n  summary: {\n    ((payload.orders.*order filter (o) -> o.@status == \"paid\")\n      map (o) -> {\n        order @(id: o.@id, region: o.@region): {\n          total: o.total,\n          itemCount: sizeOf(o.items.*item)\n        }\n      })\n  }\n}",
         "dataweave": "%dw 2.0\noutput application/xml indent=false\n---\nsummary: {\n  ((payload.orders.*order filter (o) -> o.@status == \"paid\")\n    map (o) -> {\n      order @(id: o.@id, region: o.@region): {\n        total: o.total,\n        itemCount: sizeOf(o.items.*item)\n      }\n    })\n}",
@@ -1277,13 +1277,13 @@
     },
     {
       "id": "json-stream",
-      "name": "Large JSON streaming",
+      "name": "Large JSON array",
       "category": "Streaming",
       "inputFormat": "JSON",
       "outputFormat": "JSON",
       "inputMib": 42.37,
       "inputLabel": "250k orders (42.37 MiB)",
-      "description": "Filter and reshape a ~42 MiB JSON array. Lina, DataWeave, and Miller stream records; jaq and jq materialize the full array.",
+      "description": "Filter a JSON array of 250,000 orders and return the ID, region and total for each paid order with a total of at least 100.",
       "scripts": {
         "lina": "%lina 0.1\ninput payload application/json streaming=true\noutput application/json indent=false\n---\n(payload filter (o) -> o.status == \"paid\" && o.total >= 100)\n  map (o) -> { id: o.id, region: o.region, total: o.total }",
         "dataweave": "%dw 2.0\ninput payload application/json streaming=true\noutput application/json indent=false\n---\n(payload filter (o) -> o.status == \"paid\" and o.total >= 100)\n  map (o) -> { id: o.id, region: o.region, total: o.total }",

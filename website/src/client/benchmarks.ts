@@ -15,7 +15,6 @@ interface Engine {
   runtime: string;
   formats: string[];
   streaming: boolean;
-  sharedJvm?: boolean;
   color: string;
   darkColor: string;
 }
@@ -61,8 +60,8 @@ if (payloadEl?.textContent) {
   const data: BenchData = JSON.parse(payloadEl.textContent);
   const engineMap = new Map(data.engines.map(e => [e.id, e]));
 
+  const baselineId = data.engines.find(e => e.id === "lina" || e.id === "mule-lina")!.id;
   let activeCategory = "All";
-  let activeScope: "all" | "cli" | "warm" = "cli";
   let activeWorkloadId = "json-filter";
   let activeMetric: "time" | "rss" | "throughput" = "time";
   let activeScale: "linear" | "log" = "linear";
@@ -73,7 +72,6 @@ if (payloadEl?.textContent) {
 
   const isDark = () => document.documentElement.dataset.theme === "dark";
   const engineColor = (engine: Engine) => (isDark() ? engine.darkColor : engine.color);
-  const isMuleEngine = (engine: Engine) => Boolean(engine.sharedJvm);
 
   const fmtMs = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms.toFixed(ms < 2 ? 2 : 1)} ms`);
   const fmtRss = (mib: number | null) =>
@@ -83,7 +81,6 @@ if (payloadEl?.textContent) {
 
   // Elements
   const catButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-category]")];
-  const scopeButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-scope]")];
   const workloadTabs = [...document.querySelectorAll<HTMLButtonElement>("[data-workload]")];
   const metricButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-metric]")];
   const scaleButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-scale]")];
@@ -111,28 +108,13 @@ if (payloadEl?.textContent) {
     return data.workloads.find(w => w.id === activeWorkloadId) ?? data.workloads[0];
   }
 
-  function matchesScope(engine: Engine): boolean {
-    if (activeScope === "cli") return !isMuleEngine(engine);
-    if (activeScope === "warm") return isMuleEngine(engine);
-    return true;
-  }
-
   function renderCategoryFilter() {
-    if (activeScope === "warm" && activeCategory === "Startup") activeCategory = "All";
     catButtons.forEach(btn => {
-      const disabled = activeScope === "warm" && btn.dataset.category === "Startup";
-      btn.disabled = disabled;
       btn.setAttribute("aria-pressed", String(btn.dataset.category === activeCategory));
-    });
-    scopeButtons.forEach(btn => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.scope === activeScope));
     });
     let activeVisible = false;
     workloadTabs.forEach(tab => {
-      const isStartup = tab.dataset.workload === "startup";
-      const visible =
-        (activeCategory === "All" || tab.dataset.workloadCategory === activeCategory) &&
-        !(activeScope === "warm" && isStartup);
+      const visible = activeCategory === "All" || tab.dataset.workloadCategory === activeCategory;
       tab.hidden = !visible;
       if (visible && tab.dataset.workload === activeWorkloadId) activeVisible = true;
     });
@@ -147,36 +129,25 @@ if (payloadEl?.textContent) {
 
   function renderExplorer() {
     const w = activeWorkload();
-    document.getElementById("cli-ratios")!.hidden = activeScope === "warm" || activeMetric !== "time" || w.id === "startup";
     titleEl.textContent = w.name;
     descEl.textContent = w.description;
     formatPill.textContent = `${w.inputFormat} → ${w.outputFormat}`;
     sizePill.textContent = w.inputLabel;
 
-    // Disable throughput for startup (0 MiB), and Peak RAM for Mule-only scope (shared JVM)
     const tpBtn = metricButtons.find(b => b.dataset.metric === "throughput");
     if (tpBtn) {
       tpBtn.disabled = w.inputMib <= 0;
       if (w.inputMib <= 0 && activeMetric === "throughput") activeMetric = "time";
     }
-    const rssBtn = metricButtons.find(b => b.dataset.metric === "rss");
-    if (rssBtn) {
-      rssBtn.disabled = activeScope === "warm";
-      if (activeScope === "warm" && activeMetric === "rss") activeMetric = "time";
-    }
+    const ratios = document.getElementById("cli-ratios");
+    if (ratios) ratios.hidden = activeMetric !== "time" || w.id === "startup";
     metricButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.metric === activeMetric)));
     scaleButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scale === activeScale)));
 
     const entries = Object.entries(w.results)
-      .map(([id, stats]) => ({ id, engine: engineMap.get(id)!, stats }))
-      .filter(({ engine, stats }) => {
-        if (!engine || !matchesScope(engine)) return false;
-        if (activeMetric === "rss" && stats.rssMib === null) return false;
-        return true;
-      })
-      .map(({ id, engine, stats }) => ({
+      .map(([id, stats]) => ({
         id,
-        engine,
+        engine: engineMap.get(id)!,
         stats,
         val:
           activeMetric === "time"
@@ -186,10 +157,7 @@ if (payloadEl?.textContent) {
               : w.inputMib / (stats.medianMs / 1000),
       }));
 
-    entries.sort((a, b) => {
-      const byRuntime = Number(isMuleEngine(a.engine)) - Number(isMuleEngine(b.engine));
-      return byRuntime || (activeMetric === "throughput" ? b.val - a.val : a.val - b.val);
-    });
+    entries.sort((a, b) => activeMetric === "throughput" ? b.val - a.val : a.val - b.val);
 
     const maxVal = Math.max(...entries.map(e => e.val), 1);
     const minVal = Math.min(...entries.map(e => e.val));
@@ -218,12 +186,11 @@ if (payloadEl?.textContent) {
             ? "warm JVM"
             : fmtRss(item.stats.rssMib);
 
-      const baselineId = isMuleEngine(item.engine) ? "mule-lina" : "lina";
       const baseline = entries.find(e => e.id === baselineId)!;
       const ratio = item.val / baseline.val;
       const detail = item.id === baselineId ? "Baseline" : `${ratio.toFixed(ratio < 2 ? 2 : 1)}×`;
       const relHtml = `${detail} · ${secondaryDetail}`;
-      const isHighlight = item.id === "lina" || item.id === "mule-lina";
+      const isHighlight = item.id === baselineId;
       const row = document.createElement("div");
       row.className = `bar-row${isHighlight ? " is-lina" : ""}`;
       const col = engineColor(item.engine);
@@ -244,13 +211,7 @@ if (payloadEl?.textContent) {
     }
 
     // Unsupported / omitted engines note
-    const scopedEngines = data.engines.filter(matchesScope);
-    const missing = scopedEngines.filter(e => {
-      const st = w.results[e.id];
-      if (!st) return true;
-      if (activeMetric === "rss" && st.rssMib === null) return true;
-      return false;
-    });
+    const missing = data.engines.filter(e => !w.results[e.id]);
     if (missing.length) {
       unsupportedEl.hidden = false;
       unsupportedEl.innerHTML = `<span>No measurement for this selection</span>${missing.map(e => `<span class="unsupported-chip">${e.name}</span>`).join("")}`;
@@ -258,9 +219,9 @@ if (payloadEl?.textContent) {
       unsupportedEl.hidden = true;
     }
 
-    const others = scopedEngines
+    const others = data.engines
       .map(e => e.id)
-      .filter(id => id !== "lina" && id !== "mule-lina" && w.scripts[id]);
+      .filter(id => id !== baselineId && w.scripts[id]);
     if (!others.includes(compareEngineId)) compareEngineId = others[0];
     compareTabsEl.innerHTML = "";
     for (const id of others) {
@@ -285,7 +246,7 @@ if (payloadEl?.textContent) {
       btn.setAttribute("aria-pressed", String(btn.dataset.engine === compareEngineId));
     });
     const other = engineMap.get(compareEngineId)!;
-    const lina = engineMap.get(isMuleEngine(other) ? "mule-lina" : "lina")!;
+    const lina = engineMap.get(baselineId)!;
     linaLabelEl.textContent = `${lina.name} · ${lina.version}`;
     linaCodeEl.textContent = w.scripts[lina.id];
     otherLabelEl.textContent = `${other.name} · ${other.version}`;
@@ -296,12 +257,10 @@ if (payloadEl?.textContent) {
     scalingMetricButtons.forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.scalingMetric === scalingMetric))
     );
-    const eligible = legendButtons.filter(b => scalingMetric === "time" || !engineMap.get(b.dataset.series!)?.sharedJvm);
-    if (eligible.every(b => hiddenSeries.has(b.dataset.series!))) hiddenSeries.delete("lina");
-    const seriesIds = eligible.map(b => b.dataset.series!).filter(id => !hiddenSeries.has(id));
+    const seriesIds = legendButtons.map(b => b.dataset.series!).filter(id => !hiddenSeries.has(id));
     legendButtons.forEach(b => {
       const visible = seriesIds.includes(b.dataset.series!);
-      b.disabled = !eligible.includes(b) || (visible && seriesIds.length === 1);
+      b.disabled = visible && seriesIds.length === 1;
       b.setAttribute("aria-pressed", String(visible));
     });
     const W = 760;
@@ -360,8 +319,7 @@ if (payloadEl?.textContent) {
         .filter((p): p is NonNullable<typeof p> => p !== null);
       if (!pts.length) continue;
       const d = pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-      const dash = eng.sharedJvm ? ` stroke-dasharray="6 4"` : "";
-      svg += `<path class="series-line" d="${d}" stroke="${col}"${dash}/>`;
+      svg += `<path class="series-line" d="${d}" stroke="${col}"/>`;
       for (const p of pts) {
         const valText = scalingMetric === "time" ? fmtMs(p.v) : fmtRss(p.v);
         const memNote = p.st.rssMib === null ? "warm Mule 4 JVM" : fmtRss(p.st.rssMib);
@@ -386,7 +344,7 @@ if (payloadEl?.textContent) {
     matrixMetricButtons.forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.matrixMetric === matrixMetric))
     );
-    const cli = data.engines.filter(engine => !isMuleEngine(engine));
+    const cli = data.engines;
     matrixBody.innerHTML = "";
     for (const w of data.workloads) {
       const tr = document.createElement("tr");
@@ -417,13 +375,6 @@ if (payloadEl?.textContent) {
   catButtons.forEach(btn =>
     btn.addEventListener("click", () => {
       activeCategory = btn.dataset.category!;
-      renderCategoryFilter();
-      renderExplorer();
-    })
-  );
-  scopeButtons.forEach(btn =>
-    btn.addEventListener("click", () => {
-      activeScope = btn.dataset.scope as "all" | "cli" | "warm";
       renderCategoryFilter();
       renderExplorer();
     })
@@ -493,7 +444,7 @@ if (payloadEl?.textContent) {
   renderCategoryFilter();
   renderExplorer();
   renderScaling();
-  renderMatrix();
+  if (matrixBody) renderMatrix();
 
   // Edge fade shadows for horizontally scrollable tables
   const shells = [...document.querySelectorAll<HTMLElement>("[data-scroll-shell]")];

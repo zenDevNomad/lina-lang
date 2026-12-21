@@ -923,7 +923,7 @@ summary: {
       outputFormat: "XML",
       inputMib: xmlMib,
       inputLabel: `25k orders (${xmlMib} MiB)`,
-      description: "Filter paid XML orders and reshape attributes and child elements into a compact XML summary. Direct 1-to-1 with XSLT.",
+      description: "Filter paid XML orders and reshape attributes and child elements into a compact XML summary.",
       scripts,
       results,
     });
@@ -933,7 +933,7 @@ summary: {
   // 9. Large JSON Streaming (250k orders ~42 MiB) — 5-way Time & Peak RSS!
   // ---------------------------------------------------------------------------
   {
-    console.log(`\n[9/9] Large JSON streaming (250,000 orders, ${streamJsonMib} MiB)`);
+    console.log(`\n[9/9] Large JSON array (250,000 orders, ${streamJsonMib} MiB)`);
     const scripts = {
       lina: `%lina 0.1
 input payload application/json streaming=true
@@ -968,13 +968,13 @@ output application/json indent=false
 
     workloads.push({
       id: "json-stream",
-      name: "Large JSON streaming",
+      name: "Large JSON array",
       category: "Streaming",
       inputFormat: "JSON",
       outputFormat: "JSON",
       inputMib: streamJsonMib,
       inputLabel: `250k orders (${streamJsonMib} MiB)`,
-      description: "Filter and reshape a ~42 MiB JSON array. Lina, DataWeave, and Miller stream records; jaq and jq materialize the full array.",
+      description: "Filter a JSON array of 250,000 orders and return the ID, region and total for each paid order with a total of at least 100.",
       scripts,
       results,
     });

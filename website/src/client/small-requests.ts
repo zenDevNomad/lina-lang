@@ -1,6 +1,6 @@
 import { metrics, type ChartData, type Metric, type Point, type Series } from "../lib/small-requests";
 
-const study = document.getElementById("small-requests");
+const study = document.querySelector<HTMLElement>("section#small-requests");
 if (study) setup(study);
 
 function setup(root: HTMLElement) {

@@ -1,0 +1,157 @@
+---
+import Icon from "./Icon.astro";
+import Tool from "./Tool.astro";
+import type { reports } from "../benchmarks.mjs";
+import {median, stats} from "../lib/benchmark-summary";
+
+type Report = (typeof reports)[number];
+interface Props { report: Report; mule: boolean; engines: Report["bench"]["engines"] }
+const {report, mule, engines} = Astro.props;
+const {bench} = report;
+const transforms = bench.workloads.filter(w => w.id !== "startup");
+const categories = ["All", "JSON", "Multi-format", "Streaming", ...(mule ? [] : ["Startup"])];
+const ids = new Set(engines.map(e => e.id));
+const select = (values: object) => Object.fromEntries(Object.entries(values).filter(([id]) => ids.has(id)));
+const workloads = (mule ? transforms : bench.workloads).map(w => ({
+  ...w,
+  results: select(w.results),
+  scripts: select(w.scripts),
+}));
+const scaling = bench.scaling.map(p => ({...p, results: select(p.results)}));
+const scalingEngines = engines.filter(e => scaling.every(p => e.id in p.results));
+const cliRatio = (engine: string) => {
+  const pairs = transforms.filter(w => engine in w.results);
+  return {
+    median: median(pairs.map(w => stats(w.results, engine).medianMs / w.results.lina.medianMs)),
+    count: pairs.length,
+  };
+};
+const ratios = mule ? null : { dw: cliRatio("dataweave"), jaq: cliRatio("jaq") };
+---
+<section class="bench-section" id="explorer" aria-labelledby="explorer-heading">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow"><Icon name="chart-bar" weight="duotone" size={18}/> {mule ? "Mule flows" : "Command-line tools"}</span>
+      <h2 id="explorer-heading">{mule ? "Compare flow components" : "Compare tools by workload"}</h2>
+      <p>Choose an input and inspect the scripts that produce the same result.</p>
+    </div>
+    <div class="control-bar">
+      <div class="segmented" role="group" aria-label="Metric">
+        <button type="button" data-metric="time" aria-pressed="true">Wall time</button>
+        {!mule && <button type="button" data-metric="rss" aria-pressed="false">Peak RAM</button>}
+        <button type="button" data-metric="throughput" aria-pressed="false">MiB/s</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Chart scale">
+        <button type="button" data-scale="linear" aria-pressed="true">Linear</button>
+        <button type="button" data-scale="log" aria-pressed="false">Log</button>
+      </div>
+    </div>
+  </div>
+  {ratios && (
+    <p class="bench-context" id="cli-ratios">
+      Across {ratios.dw.count} shared transforms, DataWeave CLI took <strong>{ratios.dw.median.toFixed(1)}×</strong> as long as Lina CLI
+      at the median. For jaq, the median was <strong>{ratios.jaq.median.toFixed(1)}×</strong> across {ratios.jaq.count} transforms.
+      Both comparisons exclude the startup-only test.
+    </p>
+  )}
+  <div class="category-pills" role="group" aria-label="Filter workloads by category">
+    {categories.map((cat, idx) => (
+      <button type="button" data-category={cat} aria-pressed={idx === 0 ? "true" : "false"}>{cat}</button>
+    ))}
+  </div>
+
+  <div class="workload-grid" role="group" aria-label="Select a benchmark workload">
+    {workloads.map(w => (
+      <button
+        type="button"
+        class="workload-tab"
+        data-workload={w.id}
+        data-workload-category={w.category}
+        aria-pressed={w.id === "json-filter" ? "true" : "false"}
+      >
+        <span class="workload-tab-top">
+          <span class="workload-tab-name">{w.name}</span>
+          <span class="workload-tab-badge">{w.inputFormat}</span>
+        </span>
+        <span class="workload-tab-meta">{w.inputLabel}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="explorer-card">
+    <div class="explorer-header">
+      <div>
+        <h3 id="exp-title">JSON filter &amp; reshape</h3>
+        <p id="exp-desc"></p>
+      </div>
+      <div class="explorer-pills">
+        <span class="meta-pill" id="exp-format"></span>
+        <span class="meta-pill" id="exp-size"></span>
+      </div>
+    </div>
+
+    <div class="bars" id="exp-bars"></div>
+    <p class="outlier-callout" id="exp-outlier" hidden></p>
+    <div class="unsupported-note" id="exp-unsupported" hidden></div>
+
+    <div class="code-compare">
+      <div class="code-compare-bar">
+        <h4>{mule ? "Flow components" : "Scripts"}</h4>
+        <div class="segmented" id="compare-tabs" hidden={mule} role="group" aria-label="Engine script to compare with Lina"></div>
+      </div>
+      <div class="code-panels">
+        <div class="code-box">
+          <div class="code-box-head">
+            <span id="code-lina-label">{engines[0].name} · {engines[0].version}</span>
+            <Tool id="copy-lina" class="copy-bench" icon="copy" label="Copy Lina script"/>
+          </div>
+          <pre tabindex="0"><code id="code-lina"></code></pre>
+        </div>
+        <div class="code-box">
+          <div class="code-box-head">
+            <span id="code-other-label">DataWeave</span>
+            <Tool id="copy-other" class="copy-bench" icon="copy" label="Copy comparison script"/>
+          </div>
+          <pre tabindex="0"><code id="code-other"></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bench-section" id="scaling" aria-labelledby="scaling-heading">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow"><Icon name="trend-up" weight="duotone" size={18}/> Input size</span>
+      <h2 id="scaling-heading">{mule ? "How flow time scales with input size" : "How time and memory scale with input size"}</h2>
+      <p>Filter and reshape 5,000 to 100,000 orders. Select engines to show or hide them.</p>
+    </div>
+    {!mule && <div class="segmented" role="group" aria-label="Scaling chart metric">
+      <button type="button" data-scaling-metric="time" aria-pressed="true">Wall time (ms)</button>
+      <button type="button" data-scaling-metric="rss" aria-pressed="false">Peak RAM</button>
+    </div>}
+  </div>
+
+  <div class="scaling-card">
+    <div class="scaling-legend" role="group" aria-label="Toggle engines in scaling chart">
+      {scalingEngines.map(eng => (
+        <button
+          type="button"
+          class="legend-toggle"
+          data-series={eng.id}
+          aria-pressed={eng.id === "yq" ? "false" : "true"}
+        >
+          <span class="engine-dot" style={`background:${eng.color}`}></span>
+          {eng.name}
+        </button>
+      ))}
+    </div>
+    <div class="scaling-svg-wrap">
+      <svg id="scaling-svg" class="scaling-svg" role="img" aria-label="Scaling chart from 5,000 to 100,000 JSON orders"></svg>
+    </div>
+    <div class="scaling-readout" id="scaling-readout" aria-live="polite">
+      Hover or focus a point to inspect the measurement.
+    </div>
+  </div>
+</section>
+<script id="bench-data" type="application/json" set:html={JSON.stringify({engines, workloads, scaling}).replaceAll("<", "\\u003c")}/>

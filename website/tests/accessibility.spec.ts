@@ -1,7 +1,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { test, expect, url, done, noOverflow } from "./site";
 
-for (const path of ["","playground/","tutorial/","reference/","benchmarks/","download/","docs/","licenses/"]) {
+for (const path of ["","playground/","tutorial/","reference/","benchmarks/","benchmarks/cli/","benchmarks/flows/","download/","docs/","licenses/"]) {
   test(`WCAG checks on /${path}`,async({page})=>{
     await page.goto(url(path));
     if (path === "playground/") await done(page);
