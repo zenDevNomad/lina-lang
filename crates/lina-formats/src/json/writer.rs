@@ -8,7 +8,7 @@
 use std::borrow::Cow;
 use std::fmt::Write as _;
 
-use lina_value::{Key, Object, Str, Value};
+use lina_value::{Key, Object, Value};
 
 use crate::error::{FormatError, Result};
 use crate::props::Properties;
@@ -89,6 +89,54 @@ pub(crate) struct Writer<'o> {
 /// How much text a streaming writer collects before passing it on.
 const CHUNK: usize = 64 * 1024;
 
+/// The same compact object as `Writer::value`, directly from plain keys
+/// and projected JSON scalars. Keep the same per-member watch points.
+pub(super) fn append_fields(
+    options: &Options,
+    out: &mut String,
+    comma: bool,
+    fields: &[(&Key, lina_value::FieldRef<'_>)],
+) -> Result<()> {
+    use lina_value::FieldRef;
+    let start = out.len();
+    let result = (|| {
+        if comma {
+            out.push(',');
+        }
+        out.push('{');
+        for (i, (key, field)) in fields.iter().enumerate() {
+            if i > 0 {
+                out.push(',');
+            }
+            write_string(out, &key.name);
+            out.push(':');
+            match field {
+                FieldRef::Null => out.push_str("null"),
+                FieldRef::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
+                FieldRef::Text(text) => write_string(out, text),
+                FieldRef::Decimal { unscaled, scale } => {
+                    if *scale == 0 {
+                        out.push_str(itoa::Buffer::new().format(*unscaled));
+                    } else {
+                        let number = lina_value::Number::from_scaled_i64(*unscaled, *scale);
+                        let _ = write!(out, "{number}");
+                    }
+                }
+                FieldRef::Count(n) => {
+                    out.push_str(itoa::Buffer::new().format(*n));
+                }
+            }
+            options.growth.check(out.len())?;
+        }
+        out.push('}');
+        options.growth.check(out.len())
+    })();
+    if result.is_err() {
+        out.truncate(start);
+    }
+    result
+}
+
 impl<'o> Writer<'o> {
     pub(crate) fn new(options: &'o Options) -> Writer<'o> {
         Writer {
@@ -101,10 +149,22 @@ impl<'o> Writer<'o> {
 
     /// A writer that passes its text to `sink` in chunks instead of
     /// collecting all of it; call [`Writer::finish`] at the end.
-    pub(crate) fn streaming(options: &'o Options, sink: &'o mut dyn std::io::Write) -> Writer<'o> {
+    pub(crate) fn streaming(
+        options: &'o Options,
+        sink: &'o mut dyn std::io::Write,
+        value: &Value,
+    ) -> Writer<'o> {
+        // A fold or a filter can leave just a scalar or an empty container.
+        // Reserve a full chunk only when there are members to traverse.
+        let capacity = match value.plain() {
+            Value::Array(a) if !a.is_empty() => CHUNK + 1024,
+            Value::Object(o) if !o.is_empty() => CHUNK + 1024,
+            Value::Range(_) => CHUNK + 1024,
+            _ => 32,
+        };
         Writer {
             options,
-            out: String::with_capacity(CHUNK + 1024),
+            out: String::with_capacity(capacity),
             sink: Some(sink),
             passed: 0,
         }
@@ -141,25 +201,45 @@ impl<'o> Writer<'o> {
         }
     }
 
+    /// Append directly to a record encoder's reusable buffer. If writing
+    /// fails, leave the previous records (including separators) intact.
+    pub(crate) fn append(
+        options: &Options,
+        out: &mut String,
+        prefix: &str,
+        value: &Value,
+        level: usize,
+    ) -> Result<()> {
+        let start = out.len();
+        let mut writer = Writer::new(options);
+        writer.out = std::mem::take(out);
+        writer.out.push_str(prefix);
+        let result = writer.value(value, level);
+        *out = writer.out;
+        if result.is_err() {
+            out.truncate(start);
+        }
+        result
+    }
+
     /// Writes `value` with its first line at the current position and
     /// later lines indented for nesting level `level`. The walk is
     /// iterative, so nesting depth costs heap, not stack.
     pub(crate) fn value(&mut self, value: &Value, level: usize) -> Result<()> {
-        let mut stack: Vec<Frame> = Vec::new();
-        if let Some(frame) = self.open(Item::Plain(value.clone()), level)? {
-            stack.push(frame);
-        }
-        while let Some(frame) = stack.last_mut() {
+        // A flat record never needs to allocate a stack.
+        let Some(mut frame) = self.open(Item::Plain(value), level)? else {
+            return self.options.growth.check(self.passed + self.out.len());
+        };
+        let mut parents = smallvec::SmallVec::<[Frame; 1]>::new();
+        loop {
             let Some(member) = frame.members.next() else {
-                let frame = match stack.pop() {
-                    Some(frame) => frame,
-                    None => break,
-                };
                 // An empty array or object closes on its own line: `[]`.
                 if frame.written > 0 {
                     self.newline(frame.item_level - 1);
                 }
                 self.out.push(frame.close);
+                let Some(parent) = parents.pop() else { break };
+                frame = parent;
                 continue;
             };
             if frame.written > 0 {
@@ -175,19 +255,21 @@ impl<'o> Writer<'o> {
             }
             frame.label = member.label;
             match self.open(member.item, item_level) {
-                Ok(Some(child)) => stack.push(child),
+                Ok(Some(child)) => parents.push(std::mem::replace(&mut frame, child)),
                 Ok(None) => {}
-                Err(error) => return Err(error.with_data_path(|| frame_path(&stack))),
+                Err(error) => {
+                    return Err(error.with_data_path(|| frame_path(parents.iter().chain([&frame]))));
+                }
             }
             self.options.growth.check(self.passed + self.out.len())?;
             self.flush_full()?;
         }
-        Ok(())
+        self.options.growth.check(self.passed + self.out.len())
     }
 
     /// Writes a scalar item, or writes the opening bracket of a container
     /// item and returns the frame of its members.
-    fn open(&mut self, item: Item, level: usize) -> Result<Option<Frame>> {
+    fn open<'a>(&mut self, item: Item<'a>, level: usize) -> Result<Option<Frame<'a>>> {
         if level > crate::MAX_DEPTH {
             return Err(crate::depth_error());
         }
@@ -199,6 +281,10 @@ impl<'o> Writer<'o> {
         }
         let skip = self.options.skip_null;
         let (open, close, members): (char, char, Members) = match item {
+            Item::Integer(n) => {
+                self.out.push_str(itoa::Buffer::new().format(n));
+                return Ok(None);
+            }
             // Each value keeps its own key's attributes.
             Item::Grouped(entries) => ('[', ']', Members::Grouped(entries.into_iter())),
             Item::Keyed(key, value) => {
@@ -211,8 +297,8 @@ impl<'o> Writer<'o> {
                                 continue;
                             }
                             members.push(Member {
-                                label: Some(Str::from(format!("@{}", name.name))),
-                                item: Item::Plain(attribute.clone()),
+                                label: Some(Cow::Owned(format!("@{}", name.name))),
+                                item: Item::Plain(attribute),
                             });
                         }
                         let members = match value.plain() {
@@ -226,8 +312,8 @@ impl<'o> Writer<'o> {
                             other => {
                                 if !(skip.objects && other.is_null()) {
                                     members.push(Member {
-                                        label: Some(Str::from("__text")),
-                                        item: Item::Plain(other.clone()),
+                                        label: Some(Cow::Borrowed("__text")),
+                                        item: Item::Plain(other),
                                     });
                                 }
                                 Members::Listed(members.into_iter())
@@ -245,9 +331,12 @@ impl<'o> Writer<'o> {
                 Value::Number(number) => {
                     match number.source_text() {
                         Some(text) => self.out.push_str(text),
-                        None => {
-                            let _ = write!(self.out, "{number}");
-                        }
+                        None => match number.small_integer() {
+                            Some(n) => self.out.push_str(itoa::Buffer::new().format(n)),
+                            None => {
+                                let _ = write!(self.out, "{number}");
+                            }
+                        },
                     }
                     return Ok(None);
                 }
@@ -255,8 +344,7 @@ impl<'o> Writer<'o> {
                     '[',
                     ']',
                     Members::Items {
-                        items: items.clone(),
-                        next: 0,
+                        items: items.iter(),
                         skip_nulls: skip.arrays,
                     },
                 ),
@@ -273,7 +361,7 @@ impl<'o> Writer<'o> {
                     return Err(FormatError::new("cannot write a Function as JSON"));
                 }
                 Value::Binary(_) => {
-                    self.scalar(&value)?;
+                    self.scalar(value)?;
                     return Ok(None);
                 }
                 other => {
@@ -292,7 +380,7 @@ impl<'o> Writer<'o> {
         }))
     }
 
-    fn text(&mut self, text: &str) -> Result<Option<Frame>> {
+    fn text<'a>(&mut self, text: &str) -> Result<Option<Frame<'a>>> {
         self.out.push_str(text);
         Ok(None)
     }
@@ -319,12 +407,11 @@ impl<'o> Writer<'o> {
     /// The members of an object: its entries, without null values under
     /// `skipNullOn`, and with repeated names grouped into one array under
     /// `duplicateKeyAsArray` (at the position of the first).
-    fn object_members(&self, object: &Object) -> Members {
+    fn object_members<'a>(&self, object: &'a Object) -> Members<'a> {
         let skip_nulls = self.options.skip_null.objects;
         if !self.options.duplicate_key_as_array {
             return Members::Entries {
-                object: object.clone(),
-                next: 0,
+                entries: object.entries().iter(),
                 skip_nulls,
             };
         }
@@ -356,15 +443,10 @@ impl<'o> Writer<'o> {
             .into_iter()
             .filter_map(|group| match group.as_slice() {
                 [] => None,
-                [(key, value)] => Some(Member::keyed(key, (*value).clone())),
+                [(key, value)] => Some(Member::keyed(key, value)),
                 [(key, _), ..] => Some(Member {
-                    label: Some(key.name.clone()),
-                    item: Item::Grouped(
-                        group
-                            .iter()
-                            .map(|(key, value)| ((*key).clone(), (*value).clone()))
-                            .collect(),
-                    ),
+                    label: Some(Cow::Borrowed(&key.name)),
+                    item: Item::Grouped(group),
                 }),
             })
             .collect::<Vec<_>>();
@@ -374,31 +456,32 @@ impl<'o> Writer<'o> {
 
 /// Something to write: a value, an entry value whose key may carry
 /// attributes, or the entries of a repeated key under `duplicateKeyAsArray`.
-enum Item {
-    Plain(Value),
-    Keyed(Key, Value),
-    Grouped(Vec<(Key, Value)>),
+enum Item<'a> {
+    Plain(&'a Value),
+    Keyed(&'a Key, &'a Value),
+    Grouped(Vec<(&'a Key, &'a Value)>),
+    /// A range produces integers by value, without materializing an array.
+    Integer(i64),
 }
 
-struct Member {
-    /// The member's name; shared with the key it comes from.
-    label: Option<Str>,
-    item: Item,
+struct Member<'a> {
+    label: Option<Cow<'a, str>>,
+    item: Item<'a>,
 }
 
-impl Member {
-    fn plain(value: Value) -> Member {
+impl<'a> Member<'a> {
+    fn plain(value: &'a Value) -> Self {
         Member {
             label: None,
             item: Item::Plain(value),
         }
     }
 
-    fn keyed(key: &Key, value: Value) -> Member {
+    fn keyed(key: &'a Key, value: &'a Value) -> Self {
         Member {
-            label: Some(key.name.clone()),
+            label: Some(Cow::Borrowed(&key.name)),
             item: if key.attributes().is_some() {
-                Item::Keyed(key.clone(), value)
+                Item::Keyed(key, value)
             } else {
                 Item::Plain(value)
             },
@@ -409,21 +492,19 @@ impl Member {
 /// Visit one member at a time so the output limit and the watch can
 /// stop a large object, array or range before copying all its members.
 /// Only `duplicateKeyAsArray` needs to group fields before writing.
-enum Members {
-    Listed(std::vec::IntoIter<Member>),
-    Grouped(std::vec::IntoIter<(Key, Value)>),
+enum Members<'a> {
+    Listed(std::vec::IntoIter<Member<'a>>),
+    Grouped(std::vec::IntoIter<(&'a Key, &'a Value)>),
     WithAttributes {
-        attributes: std::vec::IntoIter<Member>,
-        fields: Box<Members>,
+        attributes: std::vec::IntoIter<Member<'a>>,
+        fields: Box<Members<'a>>,
     },
     Entries {
-        object: Object,
-        next: usize,
+        entries: std::slice::Iter<'a, (Key, Value)>,
         skip_nulls: bool,
     },
     Items {
-        items: std::sync::Arc<[Value]>,
-        next: usize,
+        items: std::slice::Iter<'a, Value>,
         skip_nulls: bool,
     },
     Range {
@@ -432,10 +513,10 @@ enum Members {
     },
 }
 
-impl Iterator for Members {
-    type Item = Member;
+impl<'a> Iterator for Members<'a> {
+    type Item = Member<'a>;
 
-    fn next(&mut self) -> Option<Member> {
+    fn next(&mut self) -> Option<Self::Item> {
         match self {
             Members::Listed(members) => members.next(),
             Members::Grouped(entries) => entries.next().map(|(key, value)| Member {
@@ -446,49 +527,39 @@ impl Iterator for Members {
                 attributes.next().or_else(|| fields.next())
             }
             Members::Entries {
-                object,
-                next,
+                entries,
                 skip_nulls,
-            } => loop {
-                let (key, value) = object.entries().get(*next)?;
-                *next += 1;
-                if !(*skip_nulls && value.is_null()) {
-                    return Some(Member::keyed(key, value.clone()));
-                }
-            },
-            Members::Items {
-                items,
-                next,
-                skip_nulls,
-            } => loop {
-                let item = items.get(*next)?;
-                *next += 1;
-                if !(*skip_nulls && item.is_null()) {
-                    return Some(Member::plain(item.clone()));
-                }
-            },
+            } => entries
+                .find(|(_, value)| !(*skip_nulls && value.is_null()))
+                .map(|(key, value)| Member::keyed(key, value)),
+            Members::Items { items, skip_nulls } => items
+                .find(|item| !(*skip_nulls && item.is_null()))
+                .map(Member::plain),
             Members::Range { range, next } => {
                 let number = range.get(*next)?;
                 *next += 1;
-                Some(Member::plain(Value::from(number)))
+                Some(Member {
+                    label: None,
+                    item: Item::Integer(number),
+                })
             }
         }
     }
 }
 
 /// An open array or object.
-struct Frame {
-    members: Members,
+struct Frame<'a> {
+    members: Members<'a>,
     written: usize,
     /// The key of the member being written, for an object's members.
-    label: Option<Str>,
+    label: Option<Cow<'a, str>>,
     /// The level of the members' lines.
     item_level: usize,
     close: char,
 }
 
 /// The data path of the member being written inside the open frames.
-fn frame_path(stack: &[Frame]) -> String {
+fn frame_path<'a, 'v: 'a>(stack: impl Iterator<Item = &'a Frame<'v>>) -> String {
     let mut path = String::new();
     for frame in stack {
         match &frame.label {
@@ -506,6 +577,14 @@ fn frame_path(stack: &[Frame]) -> String {
 /// U+FFF0–U+FFFF. Everything else, including `/`, is written as is.
 fn write_string(out: &mut String, text: &str) {
     out.push('"');
+    if text
+        .bytes()
+        .all(|byte| matches!(byte, b' '..=b'~') && !matches!(byte, b'"' | b'\\'))
+    {
+        out.push_str(text);
+        out.push('"');
+        return;
+    }
     let mut start = 0;
     for (index, ch) in text.char_indices() {
         let escape: Option<&str> = match ch {
@@ -582,7 +661,7 @@ mod tests {
             let mut whole = Writer::new(&options);
             whole.value(&value, 0).unwrap();
             let mut streamed = Vec::new();
-            let mut writer = Writer::streaming(&options, &mut streamed);
+            let mut writer = Writer::streaming(&options, &mut streamed, &value);
             writer.value(&value, 0).unwrap();
             writer.finish().unwrap();
             assert!(streamed.len() > 4 * CHUNK);

@@ -6,7 +6,7 @@
 
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-java</artifactId>
-  <version>0.1.0-rc2-SNAPSHOT</version>
+  <version>0.1.0-rc3-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>Lina for Java</name>

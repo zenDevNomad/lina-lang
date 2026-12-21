@@ -3,6 +3,8 @@
 //! ignoring case, every field must be in its range (`HH` 0 to 23, `kk` 1
 //! to 24, a day that the month has), and `yy` reads as 2000 to 2099.
 
+use std::fmt::Write as _;
+
 use jiff::Timestamp;
 use jiff::civil::{Date, Time as LocalTime};
 use jiff::tz::{Offset, TimeZone};
@@ -17,6 +19,8 @@ enum Item {
     Field {
         letter: char,
         count: usize,
+        /// Minimum digits needed by the following adjacent numeric fields.
+        reserved: usize,
     },
     OptionalStart,
     OptionalEnd,
@@ -25,6 +29,46 @@ enum Item {
 }
 
 const LETTERS: &str = "GuyDMLdQqYwWEecFaKkhHmsSAnNVvzOXxZ";
+
+/// A reusable date or time pattern. Parsing keeps all per-value state
+/// separate from the pattern so concurrent runs can share it.
+#[derive(Debug)]
+pub struct DatePattern {
+    items: Vec<Item>,
+    capacity: usize,
+}
+
+impl DatePattern {
+    pub fn new(pattern: &str) -> Result<Self, String> {
+        Ok(Self {
+            items: compile(pattern)?,
+            capacity: pattern.len().min(128),
+        })
+    }
+
+    pub fn format(&self, fields: &Fields<'_>, locale: &Locale) -> Result<String, String> {
+        let mut out = String::with_capacity(self.capacity);
+        format_items(&self.items, fields, locale, &mut out)?;
+        Ok(out)
+    }
+
+    pub fn parse(&self, text: &str, locale: &Locale) -> Result<Parsed, ParseError> {
+        let mut state = ParseState {
+            text,
+            pos: 0,
+            digit_run: 0..0,
+            parsed: Parsed::default(),
+            locale,
+        };
+        state
+            .parse_items(&self.items)
+            .map_err(|pos| ParseError::At(text[..pos].chars().count()))?;
+        if state.pos < text.len() {
+            return Err(ParseError::Unparsed(text[..state.pos].chars().count()));
+        }
+        Ok(state.parsed)
+    }
+}
 
 /// Checks a pattern without using it; an error names what is wrong.
 pub fn check(pattern: &str) -> Result<(), String> {
@@ -88,7 +132,11 @@ fn compile(pattern: &str) -> Result<Vec<Item>, String> {
                 return Err(format!("`{ch}` is not a date pattern letter"));
             }
             check_count(ch, count)?;
-            items.push(Item::Field { letter: ch, count });
+            items.push(Item::Field {
+                letter: ch,
+                count,
+                reserved: 0,
+            });
         } else if ch == '[' {
             depth += 1;
             items.push(Item::OptionalStart);
@@ -105,12 +153,36 @@ fn compile(pattern: &str) -> Result<Vec<Item>, String> {
                 "`{ch}` is reserved in date patterns; quote it as `'{ch}'` to use it as text"
             ));
         } else {
-            push_literal(&mut items, &ch.to_string());
+            push_literal(&mut items, ch.encode_utf8(&mut [0; 4]));
             index += 1;
         }
     }
     for _ in 0..depth {
         items.push(Item::OptionalEnd);
+    }
+    // A long compact date pattern must not scan the remaining fields
+    // again at every digit. Compute each suffix width in one backward pass.
+    let mut width = 0;
+    for item in items.iter_mut().rev() {
+        let Item::Field {
+            letter,
+            count,
+            reserved,
+        } = item
+        else {
+            width = 0;
+            continue;
+        };
+        *reserved = width;
+        if is_numeric(*letter, *count) {
+            width += match (*letter, *count) {
+                ('S', n) => n,
+                ('u' | 'y' | 'Y', 2) => 2,
+                (ch, n) => numeric_width(ch, n).0,
+            };
+        } else {
+            width = 0;
+        }
     }
     Ok(items)
 }
@@ -191,57 +263,49 @@ fn field_name(letter: char) -> &'static str {
 /// Formats with a pattern. Errors name the first field the value lacks
 /// (`the value has no hour of the day`) or the pattern problem.
 pub fn format(pattern: &str, fields: &Fields<'_>, locale: &Locale) -> Result<String, String> {
-    let items = compile(pattern)?;
-    let mut out = String::new();
-    let mut index = 0;
-    format_items(&items, &mut index, fields, locale, &mut out, false)?;
-    Ok(out)
+    DatePattern::new(pattern)?.format(fields, locale)
 }
 
 fn format_items(
     items: &[Item],
-    index: &mut usize,
     fields: &Fields<'_>,
     locale: &Locale,
     out: &mut String,
-    optional: bool,
 ) -> Result<(), String> {
-    let mut pad: Option<usize> = None;
-    while *index < items.len() {
-        let item = &items[*index];
-        *index += 1;
+    let mut pad = None;
+    let mut sections = Vec::new();
+    let mut index = 0;
+    while let Some(item) = items.get(index) {
+        index += 1;
         match item {
             Item::Literal(text) => out.push_str(text),
             Item::Pad(width) => pad = Some(*width),
-            Item::OptionalStart => {
-                let mut section = String::new();
-                let start = *index;
-                match format_items(items, index, fields, locale, &mut section, true) {
-                    Ok(()) => out.push_str(&section),
-                    Err(_) => {
-                        // Skip the section: find its end.
-                        *index = start;
-                        skip_section(items, index);
+            Item::OptionalStart => sections.push((out.len(), pad.take())),
+            Item::OptionalEnd => pad = sections.pop().and_then(|(_, pad)| pad),
+            Item::Field { letter, count, .. } => {
+                let start = out.len();
+                let result = format_field(out, *letter, *count, fields, locale).and_then(|()| {
+                    if let Some(width) = pad.take() {
+                        let length = out[start..].chars().count();
+                        if length > width {
+                            return Err(format!(
+                                "the field has {length} characters, more than its pad width {width}"
+                            ));
+                        }
+                        if length < width {
+                            out.insert_str(start, &" ".repeat(width - length));
+                        }
                     }
+                    Ok(())
+                });
+                if let Err(error) = result {
+                    let Some((before, outer_pad)) = sections.pop() else {
+                        return Err(error);
+                    };
+                    out.truncate(before);
+                    pad = outer_pad;
+                    skip_section(items, &mut index);
                 }
-            }
-            Item::OptionalEnd => {
-                if optional {
-                    return Ok(());
-                }
-            }
-            Item::Field { letter, count } => {
-                let text = format_field(*letter, *count, fields, locale)?;
-                if let Some(width) = pad.take() {
-                    let length = text.chars().count();
-                    if length > width {
-                        return Err(format!(
-                            "the field has {length} characters, more than its pad width {width}"
-                        ));
-                    }
-                    out.extend(std::iter::repeat_n(' ', width - length));
-                }
-                out.push_str(&text);
             }
         }
     }
@@ -260,28 +324,23 @@ fn skip_section(items: &[Item], index: &mut usize) {
     }
 }
 
-fn pad_number(value: i64, width: usize) -> String {
+fn pad_number(out: &mut String, value: i64, width: usize) {
     if value < 0 {
-        format!("-{:0width$}", value.unsigned_abs(), width = width)
-    } else {
-        format!("{value:0width$}")
+        out.push('-');
     }
+    let _ = write!(out, "{:0width$}", value.unsigned_abs());
 }
 
-/// A year as a pattern prints it: two digits for a count of 2, otherwise padded
-/// to the count, with `+` when a count of 4 or more is exceeded.
-fn format_year(value: i64, count: usize) -> String {
-    match count {
-        2 => format!("{:02}", value.rem_euclid(100)),
-        1..=3 => pad_number(value, count),
-        _ => {
-            let digits = value.unsigned_abs().to_string();
-            if value >= 0 && digits.len() > count {
-                format!("+{digits}")
-            } else {
-                pad_number(value, count)
-            }
+/// Two year digits for a count of 2. At a count of 4 or more, a longer
+/// positive year carries an explicit sign.
+fn format_year(out: &mut String, value: i64, count: usize) {
+    if count == 2 {
+        pad_number(out, value.rem_euclid(100), 2);
+    } else {
+        if count >= 4 && value > 0 && value.ilog10() as usize >= count {
+            out.push('+');
         }
+        pad_number(out, value, count);
     }
 }
 
@@ -430,99 +489,102 @@ fn zone_text(fields: &Fields<'_>, locale: &Locale, full: bool, generic: bool) ->
 }
 
 fn format_field(
+    out: &mut String,
     letter: char,
     count: usize,
     fields: &Fields<'_>,
     locale: &Locale,
-) -> Result<String, String> {
+) -> Result<(), String> {
     let unsupported = || format!("the value has no {}", field_name(letter));
     let date = || fields.date.ok_or_else(unsupported);
     let time = || fields.time.ok_or_else(unsupported);
     let names = locale.names;
-    Ok(match letter {
+    match letter {
         'G' => {
             let index = usize::from(date()?.year() > 0);
             match count {
-                1..=3 => names.eras_short[index].to_owned(),
-                4 => names.eras_full[index].to_owned(),
-                _ => names.eras_narrow[index].to_owned(),
+                1..=3 => out.push_str(names.eras_short[index]),
+                4 => out.push_str(names.eras_full[index]),
+                _ => out.push_str(names.eras_narrow[index]),
             }
         }
-        'u' => format_year(i64::from(date()?.year()), count),
+        'u' => format_year(out, i64::from(date()?.year()), count),
         'y' => {
             let year = i64::from(date()?.year());
-            format_year(if year <= 0 { 1 - year } else { year }, count)
+            format_year(out, if year <= 0 { 1 - year } else { year }, count)
         }
         'Y' => {
             let (year, _) = week_of_year(date()?, locale).ok_or_else(unsupported)?;
-            format_year(year, count)
+            format_year(out, year, count)
         }
         'w' => {
             let (_, week) = week_of_year(date()?, locale).ok_or_else(unsupported)?;
-            pad_number(week, count)
+            pad_number(out, week, count)
         }
-        'W' => pad_number(week_of_month(date()?, locale), count),
-        'F' => pad_number((i64::from(date()?.day()) - 1) / 7 + 1, count),
-        'D' => pad_number(i64::from(date()?.day_of_year()), count),
-        'd' => pad_number(i64::from(date()?.day()), count),
+        'W' => pad_number(out, week_of_month(date()?, locale), count),
+        'F' => pad_number(out, (i64::from(date()?.day()) - 1) / 7 + 1, count),
+        'D' => pad_number(out, i64::from(date()?.day_of_year()), count),
+        'd' => pad_number(out, i64::from(date()?.day()), count),
         'M' | 'L' => {
             let month = date()?.month();
             let index = (month - 1) as usize;
             match (count, letter) {
-                (1 | 2, _) => pad_number(i64::from(month), count),
-                (3, 'M') => names.months_short[index].to_owned(),
-                (3, _) => names.standalone_months_short[index].to_owned(),
-                (4, 'M') => names.months[index].to_owned(),
-                (4, _) => names.standalone_months[index].to_owned(),
-                _ => names.months_narrow[index].to_owned(),
+                (1 | 2, _) => pad_number(out, i64::from(month), count),
+                (3, 'M') => out.push_str(names.months_short[index]),
+                (3, _) => out.push_str(names.standalone_months_short[index]),
+                (4, 'M') => out.push_str(names.months[index]),
+                (4, _) => out.push_str(names.standalone_months[index]),
+                _ => out.push_str(names.months_narrow[index]),
             }
         }
         'Q' | 'q' => {
             let quarter = (date()?.month() - 1) / 3 + 1;
             let index = (quarter - 1) as usize;
             match count {
-                1 | 2 => pad_number(i64::from(quarter), count),
-                3 => names.quarters_short[index].to_owned(),
-                4 => names.quarters_full[index].to_owned(),
-                _ => quarter.to_string(),
+                1 | 2 => pad_number(out, i64::from(quarter), count),
+                3 => out.push_str(names.quarters_short[index]),
+                4 => out.push_str(names.quarters_full[index]),
+                _ => pad_number(out, i64::from(quarter), 1),
             }
         }
         'E' | 'e' | 'c' => {
             let date = date()?;
             let index = date.weekday().to_monday_zero_offset() as usize;
             match count {
-                1 | 2 if letter != 'E' => pad_number(localized_day_of_week(date, locale), count),
-                1..=3 if letter == 'c' => names.standalone_days_short[index].to_owned(),
-                1..=3 => names.days_short[index].to_owned(),
-                4 => names.days[index].to_owned(),
-                _ => names.days_narrow[index].to_owned(),
+                1 | 2 if letter != 'E' => {
+                    pad_number(out, localized_day_of_week(date, locale), count)
+                }
+                1..=3 if letter == 'c' => out.push_str(names.standalone_days_short[index]),
+                1..=3 => out.push_str(names.days_short[index]),
+                4 => out.push_str(names.days[index]),
+                _ => out.push_str(names.days_narrow[index]),
             }
         }
-        'a' => names.am_pm[usize::from(time()?.hour() >= 12)].to_owned(),
-        'H' => pad_number(i64::from(time()?.hour()), count),
+        'a' => out.push_str(names.am_pm[usize::from(time()?.hour() >= 12)]),
+        'H' => pad_number(out, i64::from(time()?.hour()), count),
         'k' => {
             let hour = time()?.hour();
-            pad_number(if hour == 0 { 24 } else { i64::from(hour) }, count)
+            pad_number(out, if hour == 0 { 24 } else { i64::from(hour) }, count)
         }
-        'K' => pad_number(i64::from(time()?.hour() % 12), count),
+        'K' => pad_number(out, i64::from(time()?.hour() % 12), count),
         'h' => {
             let hour = time()?.hour() % 12;
-            pad_number(if hour == 0 { 12 } else { i64::from(hour) }, count)
+            pad_number(out, if hour == 0 { 12 } else { i64::from(hour) }, count)
         }
-        'm' => pad_number(i64::from(time()?.minute()), count),
-        's' => pad_number(i64::from(time()?.second()), count),
+        'm' => pad_number(out, i64::from(time()?.minute()), count),
+        's' => pad_number(out, i64::from(time()?.second()), count),
         'S' => {
-            let nanos = format!("{:09}", time()?.subsec_nanosecond());
-            nanos.chars().take(count).collect()
+            let nanos = i64::from(time()?.subsec_nanosecond());
+            pad_number(out, nanos / 10_i64.pow(9 - count as u32), count)
         }
-        'n' => pad_number(i64::from(time()?.subsec_nanosecond()), count),
+        'n' => pad_number(out, i64::from(time()?.subsec_nanosecond()), count),
         'A' => {
             let time = time()?;
             let millis = i64::from(time.hour()) * 3_600_000
                 + i64::from(time.minute()) * 60_000
                 + i64::from(time.second()) * 1000
                 + i64::from(time.subsec_nanosecond()) / 1_000_000;
-            pad_number(millis, count)
+            pad_number(out, millis, count)
         }
         'N' => {
             let time = time()?;
@@ -531,18 +593,22 @@ fn format_field(
                 + i64::from(time.second()))
                 * 1_000_000_000
                 + i64::from(time.subsec_nanosecond());
-            pad_number(nanos, count)
+            pad_number(out, nanos, count)
         }
-        'V' => zone_id(fields).ok_or_else(|| "the value has no time zone".to_owned())?,
-        'z' => zone_text(fields, locale, count == 4, false)
-            .ok_or_else(|| "the value has no time zone".to_owned())?,
-        'v' => zone_text(fields, locale, count == 4, true)
-            .ok_or_else(|| "the value has no time zone".to_owned())?,
+        'V' | 'z' | 'v' => {
+            let zone = if letter == 'V' {
+                zone_id(fields)
+            } else {
+                zone_text(fields, locale, count == 4, letter == 'v')
+            };
+            out.push_str(&zone.ok_or_else(|| "the value has no time zone".to_owned())?);
+        }
         _ => {
             let offset = fields.offset.ok_or_else(unsupported)?;
-            format_offset_field(letter, count, offset, locale)
+            out.push_str(&format_offset_field(letter, count, offset, locale))
         }
-    })
+    }
+    Ok(())
 }
 
 /// Fields read by [`parse`], before resolution.
@@ -620,10 +686,15 @@ fn range(name: &str, value: i64, low: i64, high: i64) -> Result<i64, String> {
 /// Fails when a field the text gives disagrees with the value resolved
 /// from the other fields: `"2024-03-15"` read with `yyyy-MM-DD` gives day
 /// 15 of the year, which is not in March.
-fn agrees(name: &str, given: Option<i64>, actual: i64, resolved: &str) -> Result<(), String> {
+fn agrees(
+    name: &str,
+    given: Option<i64>,
+    actual: i64,
+    resolved: impl FnOnce() -> String,
+) -> Result<(), String> {
     match given {
         Some(given) if given != actual => {
-            Err(format!("the {name} {given} does not match {resolved}"))
+            Err(format!("the {name} {given} does not match {}", resolved()))
         }
         _ => Ok(()),
     }
@@ -761,57 +832,58 @@ impl Parsed {
                 ));
             }
         }
-        let resolved = format!("the date {}", super::format_date(date));
+        let resolved = || format!("the date {}", super::format_date(date));
         let year = i64::from(date.year());
-        agrees("year", self.year, year, &resolved)?;
+        agrees("year", self.year, year, resolved)?;
         let year_of_era = match self.era {
             Some(_) if year <= 0 => 1 - year,
             _ => year,
         };
-        agrees("year of era", self.year_of_era, year_of_era, &resolved)?;
-        agrees("era", self.era, i64::from(year > 0), &resolved)?;
-        agrees("month", self.month, i64::from(date.month()), &resolved)?;
-        agrees("day of month", self.day, i64::from(date.day()), &resolved)?;
-        agrees(
-            "day of year",
-            self.day_of_year,
-            i64::from(date.day_of_year()),
-            &resolved,
-        )?;
+        agrees("year of era", self.year_of_era, year_of_era, resolved)?;
+        agrees("era", self.era, i64::from(year > 0), resolved)?;
+        agrees("month", self.month, i64::from(date.month()), resolved)?;
+        agrees("day of month", self.day, i64::from(date.day()), resolved)?;
+        if self.day_of_year.is_some() {
+            agrees(
+                "day of year",
+                self.day_of_year,
+                i64::from(date.day_of_year()),
+                resolved,
+            )?;
+        }
         agrees(
             "quarter",
             self.quarter,
             i64::from((date.month() - 1) / 3 + 1),
-            &resolved,
+            resolved,
         )?;
         if self.week_based_year.is_some() || self.week.is_some() {
             let (week_year, week) = week_of_year(date, locale)
                 .ok_or_else(|| "the week-based year is out of range".to_owned())?;
-            agrees(
-                "week-based year",
-                self.week_based_year,
-                week_year,
-                &resolved,
-            )?;
-            agrees("week of the year", self.week, week, &resolved)?;
+            agrees("week-based year", self.week_based_year, week_year, resolved)?;
+            agrees("week of the year", self.week, week, resolved)?;
         }
-        agrees(
-            "day of the week",
-            self.local_day_of_week,
-            localized_day_of_week(date, locale),
-            &resolved,
-        )?;
-        agrees(
-            "week of the month",
-            self.week_of_month,
-            week_of_month(date, locale),
-            &resolved,
-        )?;
+        if self.local_day_of_week.is_some() {
+            agrees(
+                "day of the week",
+                self.local_day_of_week,
+                localized_day_of_week(date, locale),
+                resolved,
+            )?;
+        }
+        if self.week_of_month.is_some() {
+            agrees(
+                "week of the month",
+                self.week_of_month,
+                week_of_month(date, locale),
+                resolved,
+            )?;
+        }
         agrees(
             "aligned week of the month",
             self.aligned_week_of_month,
             (i64::from(date.day()) - 1) / 7 + 1,
-            &resolved,
+            resolved,
         )?;
         Ok(Some(date))
     }
@@ -823,31 +895,36 @@ impl Parsed {
         if let Some(conflict) = &self.conflict {
             return Err(conflict.clone());
         }
-        let mut hours = Vec::new();
-        if let Some(hour) = self.hour_of_day {
-            hours.push(range("hour of the day", hour, 0, 23)?);
-        }
-        if let Some(hour) = self.clock_hour_of_day {
-            hours.push(range("clock hour of the day", hour, 1, 24)? % 24);
-        }
-        let mut halves = Vec::new();
-        if let Some(hour) = self.clock_hour_of_am_pm {
-            halves.push(range("clock hour of AM/PM", hour, 1, 12)? % 12);
-        }
-        if let Some(hour) = self.hour_of_am_pm {
-            halves.push(range("hour of AM/PM", hour, 0, 11)?);
-        }
-        if let Some(am_pm) = self.am_pm {
-            for half in &halves {
-                hours.push(half + am_pm * 12);
-            }
-        }
-        let Some(&hour) = hours.first() else {
+        let day = self
+            .hour_of_day
+            .map(|hour| range("hour of the day", hour, 0, 23))
+            .transpose()?;
+        let clock = self
+            .clock_hour_of_day
+            .map(|hour| range("clock hour of the day", hour, 1, 24))
+            .transpose()?
+            .map(|h| h % 24);
+        let half_clock = self
+            .clock_hour_of_am_pm
+            .map(|hour| range("clock hour of AM/PM", hour, 1, 12))
+            .transpose()?
+            .map(|h| h % 12);
+        let half = self
+            .hour_of_am_pm
+            .map(|hour| range("hour of AM/PM", hour, 0, 11))
+            .transpose()?;
+        let mut halves = [half_clock, half].into_iter().flatten();
+        let mut hours = [day, clock].into_iter().flatten().chain(
+            halves
+                .clone()
+                .filter_map(|half| self.am_pm.map(|ampm| half + ampm * 12)),
+        );
+        let Some(hour) = hours.next() else {
             return Ok(None);
         };
         let mismatch = || "the hour fields of the text do not agree".to_owned();
-        if hours.iter().any(|other| *other != hour)
-            || halves.iter().any(|half| *half != hour % 12)
+        if hours.any(|other| other != hour)
+            || halves.any(|half| half != hour % 12)
             || self.am_pm.is_some_and(|am_pm| am_pm != hour / 12)
         {
             return Err(mismatch());
@@ -862,19 +939,22 @@ impl Parsed {
         )?;
         let time = LocalTime::new(hour as i8, minute as i8, second as i8, nano as i32)
             .map_err(|error| error.to_string())?;
+        if self.milli_of_day.is_none() && self.nano_of_day.is_none() {
+            return Ok(Some(time));
+        }
         let nanos = time.duration_since(LocalTime::midnight()).as_nanos();
-        let resolved = format!("the time {}", time);
+        let resolved = || format!("the time {}", time);
         agrees(
             "millisecond of the day",
             self.milli_of_day,
             (nanos / 1_000_000) as i64,
-            &resolved,
+            resolved,
         )?;
         agrees(
             "nanosecond of the day",
             self.nano_of_day,
             nanos as i64,
-            &resolved,
+            resolved,
         )?;
         Ok(Some(time))
     }
@@ -890,26 +970,16 @@ pub enum ParseError {
 
 /// Parses text with a pattern into unresolved fields.
 pub fn parse(text: &str, pattern: &str, locale: &Locale) -> Result<Parsed, ParseError> {
-    let items = compile(pattern).map_err(ParseError::Pattern)?;
-    let mut state = ParseState {
-        text,
-        pos: 0,
-        parsed: Parsed::default(),
-        locale,
-    };
-    let mut index = 0;
-    state
-        .parse_items(&items, &mut index, false)
-        .map_err(|pos| ParseError::At(text[..pos].chars().count()))?;
-    if state.pos < text.len() {
-        return Err(ParseError::Unparsed(text[..state.pos].chars().count()));
-    }
-    Ok(state.parsed)
+    DatePattern::new(pattern)
+        .map_err(ParseError::Pattern)?
+        .parse(text, locale)
 }
 
 struct ParseState<'t, 'l> {
     text: &'t str,
     pos: usize,
+    // Adjacent numeric fields consume the same run of ASCII digits.
+    digit_run: std::ops::Range<usize>,
     parsed: Parsed,
     locale: &'l Locale,
 }
@@ -919,53 +989,51 @@ impl ParseState<'_, '_> {
         &self.text[self.pos..]
     }
 
-    /// Parses items until the end or the end of the current optional
-    /// section; returns the failing byte position.
-    fn parse_items(
-        &mut self,
-        items: &[Item],
-        index: &mut usize,
-        optional: bool,
-    ) -> Result<(), usize> {
-        while *index < items.len() {
-            let item = items[*index].clone();
-            *index += 1;
-            match item {
+    /// Optional sections restore both the text position and any fields
+    /// already read if a later item in that section fails.
+    fn parse_items(&mut self, items: &[Item]) -> Result<(), usize> {
+        let mut saved = Vec::new();
+        let mut index = 0;
+        while let Some(item) = items.get(index) {
+            index += 1;
+            let result = match item {
                 Item::Literal(literal) => {
                     let rest = self.rest();
-                    if rest.len() >= literal.len()
-                        && rest.is_char_boundary(literal.len())
-                        && rest[..literal.len()].eq_ignore_ascii_case(&literal)
+                    if rest
+                        .get(..literal.len())
+                        .is_some_and(|head| head.eq_ignore_ascii_case(literal))
                     {
                         self.pos += literal.len();
+                        Ok(())
                     } else {
-                        return Err(self.pos);
+                        Err(self.pos)
                     }
                 }
                 Item::Pad(_) => {
-                    let skipped = self.rest().len() - self.rest().trim_start_matches(' ').len();
-                    self.pos += skipped;
+                    self.pos += self.rest().len() - self.rest().trim_start_matches(' ').len();
+                    Ok(())
                 }
                 Item::OptionalStart => {
-                    let saved_pos = self.pos;
-                    let saved = self.parsed.clone();
-                    let start = *index;
-                    if self.parse_items(items, index, true).is_err() {
-                        self.pos = saved_pos;
-                        self.parsed = saved;
-                        *index = start;
-                        skip_section(items, index);
-                    }
+                    saved.push((self.pos, self.parsed.clone()));
+                    continue;
                 }
                 Item::OptionalEnd => {
-                    if optional {
-                        return Ok(());
-                    }
+                    saved.pop();
+                    continue;
                 }
-                Item::Field { letter, count } => {
-                    let reserved = reserved_width(&items[*index..]);
-                    self.parse_field(letter, count, reserved)?;
-                }
+                Item::Field {
+                    letter,
+                    count,
+                    reserved,
+                } => self.parse_field(*letter, *count, *reserved),
+            };
+            if let Err(pos) = result {
+                let Some((before, fields)) = saved.pop() else {
+                    return Err(pos);
+                };
+                self.pos = before;
+                self.parsed = fields;
+                skip_section(items, &mut index);
             }
         }
         Ok(())
@@ -974,7 +1042,11 @@ impl ParseState<'_, '_> {
     /// Reads up to `max` digits (at least `min`), leaving `reserved` digits
     /// for adjacent fields.
     fn digits(&mut self, min: usize, max: usize, reserved: usize) -> Result<i64, usize> {
-        let available = self.rest().bytes().take_while(u8::is_ascii_digit).count();
+        if !self.digit_run.contains(&self.pos) {
+            let digits = self.rest().bytes().take_while(u8::is_ascii_digit).count();
+            self.digit_run = self.pos..self.pos + digits;
+        }
+        let available = self.digit_run.end - self.pos;
         let take = available.saturating_sub(reserved).min(max);
         if take < min || take == 0 {
             return Err(self.pos);
@@ -1301,27 +1373,6 @@ fn numeric_width(letter: char, count: usize) -> (usize, usize) {
     }
 }
 
-/// Digits that following adjacent numeric fields need at least.
-fn reserved_width(items: &[Item]) -> usize {
-    let mut reserved = 0;
-    for item in items {
-        match item {
-            Item::Field { letter, count } if is_numeric(*letter, *count) => {
-                let (min, _) = if *letter == 'S' {
-                    (*count, *count)
-                } else if matches!(letter, 'u' | 'y' | 'Y') && *count == 2 {
-                    (2, 2)
-                } else {
-                    numeric_width(*letter, *count)
-                };
-                reserved += min;
-            }
-            _ => break,
-        }
-    }
-    reserved
-}
-
 fn is_numeric(letter: char, count: usize) -> bool {
     match letter {
         'M' | 'L' | 'Q' | 'q' | 'e' | 'c' => count <= 2,
@@ -1343,6 +1394,41 @@ mod tests {
             date: Some(date),
             ..Fields::default()
         }
+    }
+
+    #[test]
+    fn optional_sections_nest_without_using_the_call_stack() {
+        let fields = date_fields(Date::new(2024, 9, 5).unwrap());
+        let pattern = format!(
+            "{}yyyy-MM-dd[ HH:mm]{}",
+            "[".repeat(15_000),
+            "]".repeat(15_000)
+        );
+        let text = format(&pattern, &fields, &en()).unwrap();
+        assert_eq!(text, "2024-09-05");
+        assert_eq!(
+            parse(&text, &pattern, &en()).unwrap().date(&en()).unwrap(),
+            fields.date
+        );
+        // Failing after a nested section committed must discard that
+        // section too, including a date read before the failure.
+        let mask = "[[yyyy]'-'MM'-'dd'!']yyyyMMdd";
+        assert_eq!(
+            parse("20240509", mask, &en()).unwrap().date(&en()).unwrap(),
+            Some(Date::new(2024, 5, 9).unwrap())
+        );
+        assert_eq!(format("[[MM] h]dd", &fields, &en()).unwrap(), "05");
+    }
+
+    #[test]
+    fn adjacent_numeric_fields_reserve_each_following_width() {
+        let fields = date_fields(Date::new(2024, 9, 5).unwrap());
+        let pattern = format!("yyyy{}", "MMdd".repeat(4_000));
+        let text = format(&pattern, &fields, &en()).unwrap();
+        assert_eq!(
+            parse(&text, &pattern, &en()).unwrap().date(&en()).unwrap(),
+            fields.date
+        );
     }
 
     #[test]

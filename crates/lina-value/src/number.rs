@@ -54,6 +54,27 @@ enum Repr {
 const SMALL_SCALE: u8 = 18;
 
 impl Repr {
+    fn compact(&self) -> Option<(i64, u8)> {
+        match self {
+            Repr::Int(value) => Some((*value, 0)),
+            Repr::Small { unscaled, scale } => Some((*unscaled, *scale)),
+            Repr::Decimal(_) => None,
+        }
+    }
+
+    /// Compact values are at most 18 places apart. Scaling an i64 by
+    /// 10^18 and adding a second i64 both fit in i128.
+    fn aligned(&self, other: &Self) -> Option<(i128, i128, u8)> {
+        let (a, sa) = self.compact()?;
+        let (b, sb) = other.compact()?;
+        let (a, b) = (i128::from(a), i128::from(b));
+        Some(match sa.cmp(&sb) {
+            Ordering::Equal => (a, b, sa),
+            Ordering::Less => (a * 10_i128.pow(u32::from(sb - sa)), b, sb),
+            Ordering::Greater => (a, b * 10_i128.pow(u32::from(sa - sb)), sa),
+        })
+    }
+
     /// The value as a big decimal, for the operations that need one.
     fn big(&self) -> std::borrow::Cow<'_, BigDecimal> {
         match self {
@@ -140,8 +161,32 @@ impl Number {
         }
     }
 
+    /// The stored integer, without rescaling a decimal or inspecting
+    /// arbitrary-precision digits. A decimal such as 1.0 retains its scale.
+    #[inline]
+    pub fn small_integer(&self) -> Option<i64> {
+        match self.repr() {
+            Repr::Int(n) => Some(*n),
+            _ => None,
+        }
+    }
+
     pub fn from_i64(value: i64) -> Number {
         Number::plain(Repr::Int(value))
+    }
+
+    /// The exact value `unscaled × 10^-scale`, retaining fractional zeros.
+    pub fn from_scaled_i64(unscaled: i64, scale: u8) -> Number {
+        if scale == 0 {
+            Number::from_i64(unscaled)
+        } else if scale <= SMALL_SCALE && unscaled != i64::MIN {
+            Number::plain(Repr::Small { unscaled, scale })
+        } else {
+            Number::plain(Repr::Decimal(Arc::new(BigDecimal::new(
+                BigInt::from(unscaled),
+                i64::from(scale),
+            ))))
+        }
     }
 
     pub fn from_u64(value: u64) -> Number {
@@ -165,19 +210,12 @@ impl Number {
     }
 
     pub fn from_decimal(value: BigDecimal) -> Number {
-        let (digits, scale) = value.as_bigint_and_exponent();
-        if let Some(int) = digits.to_i64() {
-            if scale == 0 {
-                return Number::plain(Repr::Int(int));
-            }
-            if let Ok(scale) = u8::try_from(scale)
-                && scale <= SMALL_SCALE
-            {
-                return Number::plain(Repr::Small {
-                    unscaled: int,
-                    scale,
-                });
-            }
+        let (digits, scale) = value.as_bigint_and_scale();
+        if let Some(int) = digits.to_i64()
+            && let Ok(scale @ 0..=SMALL_SCALE) = u8::try_from(scale)
+            && (scale == 0 || int != i64::MIN)
+        {
+            return Number::from_scaled_i64(int, scale);
         }
         Number::plain(Repr::Decimal(Arc::new(value)))
     }
@@ -199,7 +237,7 @@ impl Number {
         } else {
             magnitude
         };
-        Some(Number::plain(Repr::Small { unscaled, scale }))
+        Some(Number::from_scaled_i64(unscaled, scale))
     }
 
     pub fn from_bigint(value: BigInt) -> Number {
@@ -332,7 +370,10 @@ impl Number {
     pub fn to_i64(&self) -> Option<i64> {
         match self.repr() {
             Repr::Int(value) => Some(*value),
-            Repr::Small { .. } if !self.is_integer() => None,
+            Repr::Small { unscaled, scale } => {
+                let unit = 10_i64.pow(u32::from(*scale));
+                (unscaled % unit == 0).then(|| unscaled / unit)
+            }
             repr => {
                 let big = repr.big();
                 let value = &*big;
@@ -428,7 +469,7 @@ impl Number {
         match self.repr() {
             Repr::Int(_) => 0,
             Repr::Small { scale, .. } => i64::from(*scale),
-            Repr::Decimal(value) => value.as_bigint_and_exponent().1,
+            Repr::Decimal(value) => value.as_bigint_and_scale().1,
         }
     }
 
@@ -438,7 +479,7 @@ impl Number {
                 Some(value) => Number::plain(Repr::Int(value)),
                 None => Number::from_decimal(-BigDecimal::from(*value)),
             },
-            // `unscaled` is above `i64::MIN`: it has at most 18 digits.
+            // The compact representation excludes i64::MIN.
             Repr::Small { unscaled, scale } => Number::plain(Repr::Small {
                 unscaled: -unscaled,
                 scale: *scale,
@@ -462,6 +503,11 @@ impl Number {
                 None => Number::from_bigint(BigInt::from(a) + BigInt::from(b)),
             });
         }
+        if let Some((a, b, scale)) = self.repr().aligned(other.repr())
+            && let Ok(sum) = i64::try_from(a + b)
+        {
+            return Ok(Number::from_scaled_i64(sum, scale));
+        }
         // Aligning a huge and a tiny value would need an enormous scale.
         if self.magnitude_span(other) > MAX_DIGITS {
             return Err(ArithmeticError::Overflow);
@@ -479,6 +525,11 @@ impl Number {
                 Some(product) => Number::plain(Repr::Int(product)),
                 None => Number::from_bigint(BigInt::from(a) * BigInt::from(b)),
             });
+        }
+        if let (Some((a, sa)), Some((b, sb))) = (self.repr().compact(), other.repr().compact())
+            && let Some(product) = a.checked_mul(b)
+        {
+            return Ok(Number::from_scaled_i64(product, sa + sb));
         }
         // A product has at least one digit fewer than its operands together.
         let digits = self.digit_count() + other.digit_count();
@@ -507,18 +558,64 @@ impl Number {
                 .filter(|value| i32::try_from(*value).is_ok())
         };
         if let (Some(a), Some(b)) = (small(self), small(other)) {
-            if a % b == 0 {
-                return Ok(Number::plain(Repr::Int(a / b)));
-            }
-            return Ok(Number::from_decimal(divide_decimal(
-                &BigDecimal::from(a),
-                &BigDecimal::from(b),
-            )));
+            return Ok(Self::compact_quotient(a, b, 0));
+        }
+        if let (Some((a, sa)), Some((b, sb))) = (self.repr().compact(), other.repr().compact()) {
+            return Ok(Self::compact_quotient(a, b, i64::from(sa) - i64::from(sb)));
         }
         if (self.scale() - other.scale()).abs() > MAX_SCALE {
             return Err(ArithmeticError::Overflow);
         }
         Number::from_decimal(divide_decimal(&self.to_decimal(), &other.to_decimal())).bounded()
+    }
+
+    /// Compute the same 34 significant digits as divide_decimal. The
+    /// coefficient fits in u128. Each remainder is below 2^63, so we
+    /// can bring down up to 19 decimal digits in a single division.
+    fn compact_quotient(a: i64, b: i64, preferred: i64) -> Number {
+        let (num, mut den) = (a.unsigned_abs(), b.unsigned_abs());
+        let mut scale = preferred;
+        // Powers of ten change the scale without needing long division.
+        while den.is_multiple_of(10) {
+            den /= 10;
+            scale += 1;
+        }
+        let mut quotient = u128::from(num / den);
+        let mut remainder = u128::from(num % den);
+        let den = u128::from(den);
+        while remainder != 0 {
+            let digits = quotient.checked_ilog10().map_or(0, |n| n + 1);
+            let places = (DIVISION_PRECISION as u32 - digits).min(19);
+            if places == 0 {
+                // Round half to even, including a carry into a new digit.
+                if 2 * remainder > den || (2 * remainder == den && quotient % 2 == 1) {
+                    quotient += 1;
+                }
+                break;
+            }
+            let factor = 10_u128.pow(places);
+            remainder *= factor;
+            quotient = quotient * factor + remainder / den;
+            remainder %= den;
+            scale += i64::from(places);
+        }
+        while scale > preferred && quotient.is_multiple_of(10) {
+            quotient /= 10;
+            scale -= 1;
+        }
+        let digits = if (a < 0) != (b < 0) {
+            -(quotient as i128)
+        } else {
+            quotient as i128
+        };
+        if let (Ok(value), Ok(scale)) = (i64::try_from(digits), u8::try_from(scale)) {
+            Number::from_scaled_i64(value, scale)
+        } else {
+            Number::plain(Repr::Decimal(Arc::new(BigDecimal::new(
+                digits.into(),
+                scale,
+            ))))
+        }
     }
 
     /// The remainder with the sign of the dividend, as `mod` computes it.
@@ -531,6 +628,11 @@ impl Number {
                 Some(rem) => Number::plain(Repr::Int(rem)),
                 None => Number::ZERO,
             });
+        }
+        if let Some((a, b, scale)) = self.repr().aligned(other.repr())
+            && let Ok(remainder) = i64::try_from(a % b)
+        {
+            return Ok(Number::from_scaled_i64(remainder, scale));
         }
         if self.magnitude_span(other) > MAX_DIGITS {
             return Err(ArithmeticError::Overflow);
@@ -648,6 +750,27 @@ impl Number {
 
     /// Rounds to `scale` decimal places with the given mode.
     pub fn round_to_scale(&self, scale: i64, mode: RoundingMode) -> Number {
+        if let Some((digits, current)) = self.repr().compact()
+            && let Ok(target @ 0..=SMALL_SCALE) = u8::try_from(scale)
+        {
+            if target == current {
+                return self.canonical();
+            }
+            if target < current {
+                let unit = 10_i64.pow(u32::from(current - target));
+                let kept = digits / unit;
+                let discarded = (digits % unit).abs();
+                let last = (kept.abs() % 10) as u8;
+                let next = (discarded / (unit / 10)) as u8;
+                let sign = if digits < 0 { Sign::Minus } else { Sign::Plus };
+                let rounded = mode.round_pair(sign, (last, next), discarded % (unit / 10) == 0);
+                let carry = i64::from(rounded - last) * digits.signum();
+                return Number::from_scaled_i64(kept + carry, target);
+            }
+            if let Some(extended) = digits.checked_mul(10_i64.pow(u32::from(target - current))) {
+                return Number::from_scaled_i64(extended, target);
+            }
+        }
         Number::from_decimal(self.to_decimal().with_scale_round(scale, mode))
     }
 
@@ -655,6 +778,14 @@ impl Number {
     pub fn strip_fraction_zeros(&self) -> Number {
         match self.repr() {
             Repr::Int(_) => self.canonical(),
+            Repr::Small { unscaled, scale } => {
+                let (mut value, mut places) = (*unscaled, *scale);
+                while places > 0 && value % 10 == 0 {
+                    value /= 10;
+                    places -= 1;
+                }
+                Number::from_scaled_i64(value, places)
+            }
             repr => Number::from_decimal(strip_fraction_zeros(&repr.big())),
         }
     }
@@ -663,17 +794,10 @@ impl Number {
     pub fn cmp_value(&self, other: &Number) -> Ordering {
         match (self.repr(), other.repr()) {
             (Repr::Int(a), Repr::Int(b)) => a.cmp(b),
-            (
-                Repr::Small {
-                    unscaled: a,
-                    scale: a_scale,
-                },
-                Repr::Small {
-                    unscaled: b,
-                    scale: b_scale,
-                },
-            ) if a_scale == b_scale => a.cmp(b),
-            _ => self.to_decimal().cmp(&other.to_decimal()),
+            (a, b) => match a.aligned(b) {
+                Some((left, right, _)) => left.cmp(&right),
+                None => a.big().cmp(&b.big()),
+            },
         }
     }
 
@@ -685,9 +809,8 @@ impl Number {
     pub fn to_canonical_string(&self) -> String {
         match self.repr() {
             Repr::Int(value) => value.to_string(),
+            Repr::Small { .. } => self.to_string(),
             // Zero prints as `0` whatever its scale (`0E+20`, `0.00`).
-            Repr::Small { unscaled, scale } => small_to_canonical_string(*unscaled, *scale)
-                .unwrap_or_else(|| scientific_string(&strip_fraction_zeros(&self.repr().big()))),
             Repr::Decimal(value) if value.is_zero() => "0".to_owned(),
             Repr::Decimal(value) => scientific_string(&strip_fraction_zeros(value)),
         }
@@ -697,7 +820,27 @@ impl Number {
     pub fn to_plain_string(&self) -> String {
         match self.repr() {
             Repr::Int(value) => value.to_string(),
-            _ => plain_string(&strip_fraction_zeros(&self.to_decimal())),
+            Repr::Small { .. } => self.strip_fraction_zeros().to_scaled_plain_string(),
+            Repr::Decimal(value) => plain_string(&strip_fraction_zeros(value)),
+        }
+    }
+
+    /// Plain notation retaining fractional zeros, as for `formatNumber`.
+    pub fn to_scaled_plain_string(&self) -> String {
+        match self.repr() {
+            Repr::Int(value) => value.to_string(),
+            Repr::Small { unscaled, scale } => {
+                let digits = unscaled.unsigned_abs();
+                let sign = if *unscaled < 0 { "-" } else { "" };
+                let unit = 10_u64.pow(u32::from(*scale));
+                format!(
+                    "{sign}{}.{:0width$}",
+                    digits / unit,
+                    digits % unit,
+                    width = usize::from(*scale)
+                )
+            }
+            Repr::Decimal(value) => value.to_plain_string(),
         }
     }
 
@@ -759,14 +902,26 @@ impl Ord for Number {
 impl std::hash::Hash for Number {
     /// Equal numbers hash equally, whatever their scale.
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        match self.to_i64() {
-            Some(int) => int.hash(state),
-            None => {
-                let normalized = self.to_decimal().normalized();
-                let (digits, scale) = normalized.as_bigint_and_exponent();
-                digits.hash(state);
-                scale.hash(state);
+        if let Some(value) = self.to_i64() {
+            return value.hash(state);
+        }
+        // Fractional values can cross representations, e.g. 1.5 and
+        // 1.50000000000000000000. Hash the same normalized pair for both.
+        if let Some((mut digits, mut scale)) = self.repr().compact() {
+            while digits % 10 == 0 {
+                digits /= 10;
+                scale -= 1;
             }
+            digits.hash(state);
+            i64::from(scale).hash(state);
+        } else {
+            let (digits, scale) = self.repr().big().normalized().into_bigint_and_exponent();
+            if let Some(small) = digits.to_i64() {
+                small.hash(state);
+            } else {
+                digits.hash(state);
+            }
+            scale.hash(state);
         }
     }
 }
@@ -781,7 +936,38 @@ impl fmt::Display for Number {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self.repr() {
             Repr::Int(value) => write!(f, "{value}"),
-            _ => f.write_str(&self.to_canonical_string()),
+            Repr::Small { unscaled, scale } => {
+                let mut digits = unscaled.unsigned_abs();
+                let mut width = *scale;
+                if digits == 0 {
+                    return f.write_str("0");
+                }
+                // Values below 1E-6 print in scientific notation.
+                if width > 6 && digits < 10_u64.pow(u32::from(width - 6)) {
+                    return f.write_str(&scientific_string(&strip_fraction_zeros(
+                        &self.repr().big(),
+                    )));
+                }
+                while width > 0 && digits.is_multiple_of(10) {
+                    digits /= 10;
+                    width -= 1;
+                }
+                if *unscaled < 0 {
+                    f.write_str("-")?;
+                }
+                if width == 0 {
+                    return write!(f, "{digits}");
+                }
+                let unit = 10_u64.pow(u32::from(width));
+                write!(
+                    f,
+                    "{}.{:0width$}",
+                    digits / unit,
+                    digits % unit,
+                    width = usize::from(width)
+                )
+            }
+            Repr::Decimal(_) => f.write_str(&self.to_canonical_string()),
         }
     }
 }
@@ -928,28 +1114,6 @@ fn decimal_digits(value: &BigInt) -> u64 {
     } else {
         estimate
     }
-}
-
-/// `to_canonical_string` of a small decimal, when it prints in plain notation.
-fn small_to_canonical_string(mut unscaled: i64, mut scale: u8) -> Option<String> {
-    if unscaled == 0 {
-        return Some("0".to_owned());
-    }
-    while scale > 0 && unscaled % 10 == 0 {
-        unscaled /= 10;
-        scale -= 1;
-    }
-    let digits = unscaled.unsigned_abs().to_string();
-    // Values below 1E-6 print in scientific notation.
-    if digits.len() as i64 - 1 - i64::from(scale) < -6 {
-        return None;
-    }
-    let mut out = String::with_capacity(digits.len() + 3);
-    if unscaled < 0 {
-        out.push('-');
-    }
-    out.push_str(&plain_digits(&digits, i64::from(scale)));
-    Some(out)
 }
 
 /// Removes trailing zeros from the fraction without making the scale negative.
@@ -1153,6 +1317,105 @@ mod tests {
     }
 
     #[test]
+    fn compact_numbers_match_arbitrary_precision_at_scale_boundaries() {
+        let mut values = Vec::new();
+        for digits in [i64::MIN, i64::MIN + 1, -1200, -1, 0, 1, 10, 12345, i64::MAX] {
+            for scale in [0, 1, 2, 6, 7, 18, 19] {
+                let value = Number::from_scaled_i64(digits, scale);
+                let reference = BigDecimal::new(BigInt::from(digits), i64::from(scale));
+                assert_eq!(value.scale(), i64::from(scale));
+                assert_eq!(value.to_decimal(), reference);
+                assert_eq!(value.neg().to_decimal(), -reference.clone());
+                let big = Number::plain(Repr::Decimal(Arc::new(reference.clone())));
+                assert_eq!(value.to_string(), big.to_canonical_string());
+                values.push((value, reference));
+            }
+        }
+        for (left, a) in &values {
+            for (right, b) in &values {
+                assert_eq!(left.cmp_value(right), a.cmp(b), "{left} vs {right}");
+            }
+        }
+    }
+
+    #[test]
+    fn compact_operations_keep_big_decimal_values_and_scales() {
+        use std::hash::{DefaultHasher, Hash, Hasher};
+        let hash = |v: &Number| {
+            let mut h = DefaultHasher::new();
+            v.hash(&mut h);
+            h.finish()
+        };
+        let decimal = |v: &Number| Number::plain(Repr::Decimal(Arc::new(v.to_decimal())));
+        let same = |v: Number, expected: Number| {
+            assert_eq!(v, expected);
+            assert_eq!(v.scale(), expected.scale(), "{v} and {expected}");
+            assert!(v.source_text().is_none());
+        };
+        let values = [
+            i64::MIN,
+            i64::MIN + 1,
+            -9995,
+            -250,
+            -7,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            5,
+            15,
+            25,
+            99,
+            100,
+            1000,
+            i64::MAX,
+        ]
+        .into_iter()
+        .flat_map(|v| [0, 1, 2, 6, 18].map(|s| Number::from_scaled_i64(v, s)))
+        .collect::<Vec<_>>();
+        for a in &values {
+            let aa = decimal(a);
+            assert_eq!(hash(a), hash(&aa));
+            assert_eq!(a.to_i64(), aa.to_i64());
+            same(a.strip_fraction_zeros(), aa.strip_fraction_zeros());
+            for scale in [-1, 0, 1, 2, 5, 18, 19] {
+                for mode in [
+                    RoundingMode::Up,
+                    RoundingMode::Down,
+                    RoundingMode::Floor,
+                    RoundingMode::Ceiling,
+                    RoundingMode::HalfUp,
+                    RoundingMode::HalfDown,
+                    RoundingMode::HalfEven,
+                ] {
+                    same(
+                        a.round_to_scale(scale, mode),
+                        aa.round_to_scale(scale, mode),
+                    );
+                }
+            }
+            for b in &values {
+                let bb = decimal(b);
+                same(a.add(b).unwrap(), aa.add(&bb).unwrap());
+                same(a.sub(b).unwrap(), aa.sub(&bb).unwrap());
+                same(a.mul(b).unwrap(), aa.mul(&bb).unwrap());
+                if !b.is_zero() {
+                    same(a.rem(b).unwrap(), aa.rem(&bb).unwrap());
+                    let small = |n: &Number| n.to_i64().and_then(|v| i32::try_from(v).ok());
+                    let expected = if let (Some(x), Some(y)) = (small(a), small(b)) {
+                        divide_decimal(&x.into(), &y.into())
+                    } else {
+                        divide_decimal(&a.to_decimal(), &b.to_decimal())
+                    };
+                    same(a.div(b).unwrap(), Number::from_decimal(expected));
+                }
+            }
+        }
+        assert_eq!(hash(&n("1.50")), hash(&n("1.50000000000000000000")));
+    }
+
+    #[test]
     fn small_decimals_behave_like_big_ones() {
         let texts = [
             "12.50",
@@ -1176,6 +1439,11 @@ mod tests {
                 "{text}"
             );
             assert_eq!(small.to_plain_string(), big.to_plain_string(), "{text}");
+            assert_eq!(
+                small.to_scaled_plain_string(),
+                big.to_decimal().to_plain_string(),
+                "{text}"
+            );
             assert_eq!(small.scale(), big.scale(), "{text}");
             assert_eq!(small.is_integer(), big.is_integer(), "{text}");
             assert_eq!(small.is_zero(), big.is_zero(), "{text}");

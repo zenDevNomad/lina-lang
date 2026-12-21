@@ -6,6 +6,7 @@
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 use std::ops::Deref;
+use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::{Arc, OnceLock};
 
 use triomphe::ThinArc;
@@ -318,33 +319,61 @@ impl Interner {
     }
 }
 
-/// Objects with more entries than this get a name index on first lookup.
+/// A short record is cheaper to scan. Even for a wide record, a filter
+/// or projection often reads only a few keys before dropping the row.
 const INDEX_THRESHOLD: usize = 16;
+const SCANS_BEFORE_INDEX: u8 = 8;
 
-/// An immutable, cheaply cloned object: one pointer to a single
-/// allocation that holds the entries after a small header.
+/// An immutable, cheaply cloned object. Its entries follow a small header
+/// in a single allocation.
 #[derive(Clone)]
 pub struct Object(ThinArc<ObjectHeader, (Key, Value)>);
 
-#[derive(Default)]
 struct ObjectHeader {
-    // Boxed: most objects are small and never indexed, and an empty
-    // `OnceLock<HashMap>` would make every object 40 bytes larger.
-    #[allow(clippy::box_collection)]
-    index: OnceLock<Box<HashMap<Str, Vec<u32>>>>,
+    lookup: OnceLock<Box<Lookup>>,
+}
+
+#[derive(Default)]
+struct Lookup {
+    scans: AtomicU8,
+    names: OnceLock<HashMap<Str, Positions, foldhash::fast::RandomState>>,
+}
+
+/// Only a repeated key needs its own allocation.
+enum Positions {
+    One(usize),
+    Many(Vec<usize>),
+}
+
+impl Positions {
+    fn push(&mut self, next: usize) {
+        match self {
+            Self::One(first) => *self = Self::Many(vec![*first, next]),
+            Self::Many(positions) => positions.push(next),
+        }
+    }
+
+    fn as_slice(&self) -> &[usize] {
+        match self {
+            Self::One(first) => std::slice::from_ref(first),
+            Self::Many(positions) => positions,
+        }
+    }
 }
 
 impl Default for Object {
     /// The empty object, shared.
     fn default() -> Object {
-        static EMPTY: OnceLock<Object> = OnceLock::new();
-        EMPTY
-            .get_or_init(|| Object::from_exact(std::iter::empty()))
-            .clone()
+        Object::empty().clone()
     }
 }
 
 impl Object {
+    pub(crate) fn empty() -> &'static Object {
+        static EMPTY: OnceLock<Object> = OnceLock::new();
+        EMPTY.get_or_init(|| Object::from_exact(std::iter::empty()))
+    }
+
     pub fn new() -> Object {
         Object::default()
     }
@@ -359,7 +388,10 @@ impl Object {
     /// An object of the entries `iter` yields, in one allocation of
     /// exactly their size.
     pub fn from_exact(iter: impl ExactSizeIterator<Item = (Key, Value)>) -> Object {
-        Object(ThinArc::from_header_and_iter(ObjectHeader::default(), iter))
+        let header = ObjectHeader {
+            lookup: OnceLock::new(),
+        };
+        Object(ThinArc::from_header_and_iter(header, iter))
     }
 
     pub fn len(&self) -> usize {
@@ -386,41 +418,60 @@ impl Object {
         self.0.slice.iter().map(|(_, value)| value)
     }
 
-    /// The entries named `name`, in order, without allocating.
-    fn named<'o, 'n>(
+    /// Matching entries and their original positions in document order.
+    /// Validation and selectors can walk duplicates without collecting them.
+    pub fn matching<'o, 'n>(
         &'o self,
         name: &'n str,
-    ) -> impl Iterator<Item = &'o (Key, Value)> + use<'o, 'n> {
+        namespace: Option<&'n str>,
+    ) -> impl Iterator<Item = (usize, &'o (Key, Value))> + use<'o, 'n> {
         let entries = &self.0.slice;
-        let (scan, indexed) = if self.len() <= INDEX_THRESHOLD {
-            (Some(entries.iter()), None)
-        } else {
-            let positions = self.index().get(name).map(Vec::as_slice).unwrap_or(&[]);
-            (None, Some(positions.iter()))
+        let (scan, indexed) = match self.positions(name) {
+            Some(positions) => (None, Some(positions.iter())),
+            None => (Some(entries.iter().enumerate()), None),
         };
         scan.into_iter()
             .flatten()
-            .filter(move |(key, _)| &*key.name == name)
+            .filter(move |(_, (key, _))| &*key.name == name)
             .chain(
                 indexed
                     .into_iter()
                     .flatten()
-                    .map(move |position| &entries[*position as usize]),
+                    .map(move |&i| (i, &entries[i])),
             )
+            .filter(move |(_, (key, _))| key.in_namespace(namespace))
     }
 
-    /// The positions of every name, built on first use.
-    fn index(&self) -> &HashMap<Str, Vec<u32>> {
-        self.0.header.header.index.get_or_init(|| {
-            let mut index: HashMap<Str, Vec<u32>> = HashMap::new();
-            for (position, (key, _)) in self.0.slice.iter().enumerate() {
-                index
-                    .entry(key.name.clone())
-                    .or_default()
-                    .push(position as u32);
+    /// None means scan the entries. An empty slice means an indexed miss.
+    fn positions(&self, name: &str) -> Option<&[usize]> {
+        if self.len() <= INDEX_THRESHOLD {
+            return None;
+        }
+        let lookup = self.0.header.header.lookup.get_or_init(Box::default);
+        let names = match lookup.names.get() {
+            Some(names) => names,
+            None => {
+                // A race can at most cause an extra scan. OnceLock publishes
+                // the complete index, including all duplicates in order.
+                if lookup.scans.fetch_add(1, Ordering::Relaxed) < SCANS_BEFORE_INDEX {
+                    return None;
+                }
+                lookup.names.get_or_init(|| {
+                    let mut names = HashMap::with_capacity_and_hasher(
+                        self.len().min(1024),
+                        foldhash::fast::RandomState::default(),
+                    );
+                    for (i, (key, _)) in self.iter().enumerate() {
+                        names
+                            .entry(key.name.clone())
+                            .and_modify(|p: &mut Positions| p.push(i))
+                            .or_insert(Positions::One(i));
+                    }
+                    names
+                })
             }
-            Box::new(index)
-        })
+        };
+        Some(names.get(name).map(Positions::as_slice).unwrap_or_default())
     }
 
     /// The value of the first entry named `name`, in any namespace.
@@ -430,27 +481,25 @@ impl Object {
 
     /// The first entry named `name`, optionally in the namespace `uri`.
     pub fn get_entry(&self, name: &str, namespace_uri: Option<&str>) -> Option<&(Key, Value)> {
-        if self.len() <= INDEX_THRESHOLD {
-            return self
+        if let Some(positions) = self.positions(name) {
+            return positions
                 .iter()
-                .find(|(key, _)| key.matches(name, namespace_uri));
+                .map(|pos| &self.0.slice[*pos])
+                .find(|(key, _)| key.in_namespace(namespace_uri));
         }
-        let positions = self.index().get(name)?;
-        positions
-            .iter()
-            .map(|pos| &self.0.slice[*pos as usize])
-            .find(|(key, _)| key.in_namespace(namespace_uri))
+        self.iter()
+            .find(|(key, _)| key.matches(name, namespace_uri))
     }
 
     /// All entries named `name`, optionally in the namespace `uri`.
     pub fn get_all(&self, name: &str, namespace_uri: Option<&str>) -> Vec<&(Key, Value)> {
-        self.named(name)
-            .filter(|(key, _)| key.in_namespace(namespace_uri))
+        self.matching(name, namespace_uri)
+            .map(|(_, entry)| entry)
             .collect()
     }
 
     pub fn contains_key(&self, name: &str) -> bool {
-        self.named(name).next().is_some()
+        self.get(name).is_some()
     }
 
     /// The entries, for building a modified copy.
@@ -510,6 +559,17 @@ impl PartialEq for Object {
                     .all(|((a_key, a_value), (b_key, b_value))| {
                         a_key.same_name(b_key) && a_value == b_value
                     }))
+    }
+}
+
+impl Eq for Object {}
+
+impl std::hash::Hash for Object {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        self.len().hash(state);
+        for (key, value) in self.iter() {
+            (&key.name, key.namespace_uri(), value).hash(state);
+        }
     }
 }
 
@@ -578,6 +638,35 @@ mod tests {
             .collect();
         assert_eq!(object.get("k42"), Some(&Value::from(42i64)));
         assert_eq!(object.get("missing"), None);
+    }
+
+    #[test]
+    fn indexed_and_scanned_lookups_agree_on_duplicates_and_namespaces() {
+        let ns = Arc::new(Namespace::new("x", "urn:one"));
+        let mut builder = ObjectBuilder::new();
+        builder.push("tag", Value::from(1i64));
+        for n in 0..32 {
+            builder.push(Key::new(format!("field{n}")), Value::from(n as i64));
+        }
+        let named = Key::new("tag").with_namespace(Some(ns));
+        builder.push(named.clone(), Value::from(2i64));
+        builder.push(named, Value::from(3i64));
+        let object = builder.build();
+        for _ in 0..=SCANS_BEFORE_INDEX {
+            assert!(object.contains_key("field31"));
+            assert!(!object.contains_key("missing"));
+            assert_eq!(object.get("tag"), Some(&Value::from(1i64)));
+            assert_eq!(
+                object.get_entry("tag", Some("urn:one")).unwrap().1,
+                Value::from(2i64)
+            );
+            assert!(object.get_entry("tag", Some("urn:two")).is_none());
+            assert_eq!(object.get_all("tag", None).len(), 3);
+            assert_eq!(
+                object.get_all("tag", Some("urn:one")),
+                [&object.entries()[33], &object.entries()[34]]
+            );
+        }
     }
 
     #[test]

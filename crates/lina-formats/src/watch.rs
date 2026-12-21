@@ -66,6 +66,26 @@ impl Progress {
         }
     }
 
+    /// Advance over validated values only if no watch call can fall in
+    /// the batch. The caller can replay the normal checks on failure.
+    pub(crate) fn try_batch<T>(
+        &self,
+        len: usize,
+        count: u32,
+        accept: impl FnOnce() -> Option<T>,
+    ) -> Option<T> {
+        if self.watch.is_none() {
+            return accept();
+        }
+        let values = self.values.get().saturating_add(count);
+        if values >= CHECK_VALUES || len >= self.next.get() {
+            return None;
+        }
+        let result = accept()?;
+        self.values.set(values);
+        Some(result)
+    }
+
     /// Counts one value written, with `len` bytes of output so far.
     #[inline]
     pub(crate) fn check(&self, len: usize) -> Result<()> {
@@ -91,7 +111,6 @@ impl Progress {
 
     /// Grow as data arrive, never on the strength of a length in the
     /// file. A projected allocation is checked before reserving it.
-    #[cfg(any(feature = "avro", feature = "xlsx"))]
     pub(crate) fn reserve(&self, out: &mut Vec<u8>, additional: usize) -> Result<()> {
         if additional <= out.capacity() - out.len() {
             return Ok(());
@@ -108,7 +127,6 @@ impl Progress {
     /// Collect bytes from a decoder or a length-limited reader. In
     /// particular, `Read::read_to_end` on an archive entry can reserve its
     /// entire declared size before the first byte is decoded.
-    #[cfg(any(feature = "avro", feature = "xlsx"))]
     pub(crate) fn read_into(
         &self,
         mut input: impl std::io::Read,
@@ -342,6 +360,32 @@ mod tests {
                 0 => Ok(()),
                 _ => Err(FormatError::new("stopped")),
             }
+        }
+    }
+
+    #[test]
+    fn streaming_checks_progress_even_when_no_record_matches() {
+        let path = ["r".to_owned(), "p".to_owned()];
+        let xml = format!("<r>{}</r>", "<a/>".repeat(9000));
+        for (mime, doc, fields) in [
+            ("application/x-ndjson", "\n".repeat(9000), &[][..]),
+            ("application/xml", xml, &path[..]),
+        ] {
+            let mut props = crate::Properties::new();
+            props.set_watch(Arc::new(Second(std::sync::atomic::AtomicUsize::new(0))));
+            let result = crate::read_records_at(mime, doc.as_bytes(), &props, fields)
+                .and_then(|records| records.collect::<crate::Result<Vec<_>>>());
+            assert_eq!(result.unwrap_err().message, "stopped", "{mime}");
+        }
+    }
+
+    #[test]
+    fn watches_the_root_json_value_even_without_children() {
+        let mut props = crate::Properties::new();
+        props.set_watch(Arc::new(Max(1, Mutex::new(Vec::new()))));
+        for value in [crate::Value::from("large"), crate::Value::array(Vec::new())] {
+            let error = crate::write(&value, "application/json", &props).unwrap_err();
+            assert_eq!(error.message, "too long");
         }
     }
 

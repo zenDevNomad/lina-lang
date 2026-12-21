@@ -729,16 +729,7 @@ impl LanguageServer for Backend {
             .request(
                 &params.text_document.uri,
                 "selectionRange",
-                move |snapshot| {
-                    Some(
-                        positions
-                            .into_iter()
-                            .map(|position| {
-                                analysis::selection_range_chain(snapshot.text(), position)
-                            })
-                            .collect(),
-                    )
-                },
+                move |snapshot| Some(analysis::selection_ranges(snapshot.text(), &positions)),
             )
             .await)
     }

@@ -5,5 +5,5 @@
   "cannot interpolate Object `{}` into a string",
   null,
   "unknown location",
-  "\n14|   e(() -> \"$(any([]))\").location\n              ^^^^^^^^^^^^"
+  "\n14|   e(() -> \"$(any([]))\").location\n                 ^^^^^^^"
 ]

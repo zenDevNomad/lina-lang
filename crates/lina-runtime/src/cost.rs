@@ -234,7 +234,7 @@ impl Estimator<'_> {
         let Some(group) = group else {
             return constant();
         };
-        let Some(template) = group.templates.get(index as usize).cloned() else {
+        let Some(template) = group.templates().get(index as usize).cloned() else {
             return constant();
         };
         self.template(&template, Some(group))
@@ -425,7 +425,7 @@ impl Estimator<'_> {
             Node::As { value, options, .. } => {
                 let options = options
                     .as_deref()
-                    .map_or_else(constant, |options| self.node(options));
+                    .map_or_else(constant, |options| self.node(&options.expr));
                 worse(self.node(value), options)
             }
             Node::Metadata {

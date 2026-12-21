@@ -412,16 +412,20 @@ impl<'a> Watched<'a> {
         let bytes = self.text.as_bytes();
         let start = self.offset();
         let through = bytes.get(start..=start + window.len())?;
-        if memchr::memchr3(b' ', b'\n', b'\t', through).is_some()
-            || memchr::memchr2(b'\r', 0, through).is_some()
-            || (flow_level_gt_0
-                && through
-                    .iter()
-                    .any(|byte| matches!(byte, b',' | b'[' | b']' | b'{' | b'}')))
-        {
-            return None;
-        }
-        Some(window)
+        // Compact flow sequences usually hit a comma within a few bytes.
+        // Look for either kind of terminator in the same pass.
+        let interrupted = if flow_level_gt_0 {
+            through.iter().any(|byte| {
+                matches!(
+                    byte,
+                    b',' | b'[' | b']' | b'{' | b'}' | b' ' | b'\n' | b'\t' | b'\r' | 0
+                )
+            })
+        } else {
+            memchr::memchr3(b' ', b'\n', b'\t', through).is_some()
+                || memchr::memchr2(b'\r', 0, through).is_some()
+        };
+        (!interrupted).then_some(window)
     }
 }
 

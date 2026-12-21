@@ -8,7 +8,7 @@
 #![deny(clippy::unwrap_used, clippy::expect_used)]
 #![cfg_attr(test, allow(clippy::unwrap_used, clippy::expect_used))]
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use lina_ast as ast;
 /// The help text that names the Lina spelling of a word Lina does not use.
@@ -24,7 +24,8 @@ pub fn parse(source: &str) -> tree::Parsed {
 }
 
 fn parse_on_stack(source: &str) -> tree::Parsed {
-    let parsed = lina_parser::parse(source);
+    let mut interpolations = lina_parser::Interpolations::default();
+    let parsed = lina_parser::parse_indexed(source, &mut interpolations);
     if let Some(error) = too_deep_for_this_stack(&parsed.module) {
         return tree::Parsed {
             module: tree::Module {
@@ -56,6 +57,7 @@ fn parse_on_stack(source: &str) -> tree::Parsed {
         .collect();
     // The module's own declarations win over its imports.
     let mut lowerer = Lowerer {
+        interpolations,
         imports: parsed
             .module
             .imports
@@ -66,7 +68,7 @@ fn parse_on_stack(source: &str) -> tree::Parsed {
         locals: Vec::new(),
         errors: Vec::new(),
         dollars: 0,
-        funs: module_funs(&parsed.module.imports, &parsed.module.vars),
+        scopes: vec![declarations(&parsed.module.imports, &parsed.module.vars)],
         depth: 0,
     };
     let mut module = lowerer.module(&parsed.module, source.len());
@@ -152,6 +154,7 @@ fn span(span: lina_diagnostics::Span) -> Span {
 }
 
 struct Lowerer {
+    interpolations: lina_parser::Interpolations,
     /// Import aliases; `util.label` on one becomes `util::label`.
     imports: HashSet<String>,
     /// The local bindings in scope, innermost last: parameters, pattern
@@ -165,7 +168,7 @@ struct Lowerer {
     /// Functions declared or imported under another name, with the arity
     /// of the implicit lambda an infix call of them builds (`None` for
     /// none), innermost last. Other names use the standard library's.
-    funs: Vec<(String, Option<u8>)>,
+    scopes: Vec<HashMap<String, Declaration>>,
     /// The depth of the expression being lowered in the whole tree,
     /// interpolations included: the snippet of an interpolation is parsed
     /// with the depth around it, so nested interpolations count against
@@ -173,27 +176,22 @@ struct Lowerer {
     depth: u32,
 }
 
-/// The functions a module declares and the names it imports under an
-/// alias, as the implicit lambdas of infix calls need them.
-fn module_funs(imports: &[ast::ImportDecl], vars: &[ast::VarDecl]) -> Vec<(String, Option<u8>)> {
-    let mut funs = Vec::new();
-    for import in imports {
-        for name in &import.names {
-            if let Some(alias) = &name.alias {
-                funs.push((alias.clone(), tree::implicit::stdlib_arity(&name.name)));
-            }
-        }
-    }
-    register_vars(&mut funs, vars);
-    funs
+/// Facts shared by all declarations of a name in one scope.
+struct Declaration {
+    /// A callback type on the second parameter gives the implicit lambda
+    /// its arity. Overloads that disagree wrap nothing.
+    arity: Option<u8>,
+    multiple: bool,
+    all_lambdas: bool,
 }
 
-/// `var f = (xs, fn: (Item) -> Out) -> …` wraps the right operand of
-/// `xs f $.name` in a lambda of one parameter; any other `var` shadows a
-/// standard library function of its name. Overloads that disagree wrap
-/// nothing.
-fn register_vars(funs: &mut Vec<(String, Option<u8>)>, vars: &[ast::VarDecl]) {
-    let mut seen: Vec<(String, Option<u8>)> = Vec::new();
+/// Index each scope once. Lowering still visits the original declarations
+/// in source order, including duplicates the compiler must diagnose.
+fn declarations(
+    imports: &[ast::ImportDecl],
+    vars: &[ast::VarDecl],
+) -> HashMap<String, Declaration> {
+    let mut names = HashMap::with_capacity(vars.len());
     for var in vars {
         let arity = match &var.value.kind {
             ast::ExprKind::Lambda(lambda) => lambda.params.get(1).and_then(|param| {
@@ -206,13 +204,33 @@ fn register_vars(funs: &mut Vec<(String, Option<u8>)>, vars: &[ast::VarDecl]) {
             }),
             _ => None,
         };
-        match seen.iter_mut().find(|(name, _)| *name == var.name) {
-            Some(existing) if existing.1 != arity => existing.1 = None,
-            Some(_) => {}
-            None => seen.push((var.name.clone(), arity)),
+        let lambda = var.annotation.is_none() && matches!(var.value.kind, ast::ExprKind::Lambda(_));
+        names
+            .entry(var.name.clone())
+            .and_modify(|previous: &mut Declaration| {
+                previous.multiple = true;
+                previous.all_lambdas &= lambda;
+                if previous.arity != arity {
+                    previous.arity = None;
+                }
+            })
+            .or_insert(Declaration {
+                arity,
+                multiple: false,
+                all_lambdas: lambda,
+            });
+    }
+    // A local name wins over imports, then the innermost alias wins.
+    for name in imports.iter().flat_map(|import| &import.names).rev() {
+        if let Some(alias) = &name.alias {
+            names.entry(alias.clone()).or_insert_with(|| Declaration {
+                arity: tree::implicit::stdlib_arity(&name.name),
+                multiple: false,
+                all_lambdas: false,
+            });
         }
     }
-    funs.extend(seen);
+    names
 }
 
 impl Lowerer {
@@ -302,7 +320,9 @@ impl Lowerer {
         }
         for var in &module.vars {
             // Several lambdas bound to one name form an overload set.
-            if overloaded(&module.vars, &var.name)
+            if self.scopes[0]
+                .get(&var.name)
+                .is_some_and(|decl| decl.multiple && decl.all_lambdas)
                 && let Some(fun) = self.lambda_fun(var)
             {
                 directives.push(fun);
@@ -329,8 +349,8 @@ impl Lowerer {
 
     /// The arity of the implicit lambda an infix call of `name` builds: the function's parameter there takes a function.
     fn implicit_arity(&self, name: &str) -> Option<u8> {
-        match self.funs.iter().rev().find(|(fun, _)| fun == name) {
-            Some((_, arity)) => *arity,
+        match self.scopes.iter().rev().find_map(|scope| scope.get(name)) {
+            Some(decl) => decl.arity,
             None => tree::implicit::stdlib_arity(name),
         }
     }
@@ -907,11 +927,11 @@ impl Lowerer {
     /// functions, as a `var` in the header can.
     fn do_block(&mut self, block: &ast::DoBlock) -> tree::ExprKind {
         let saved_imports = (!block.imports.is_empty()).then(|| self.imports.clone());
-        let saved_funs = self.funs.len();
+        let nested = self.scopes.len();
         let scope = self.locals.len();
         self.locals
             .extend(block.vars.iter().map(|var| var.name.clone()));
-        self.funs.extend(module_funs(&block.imports, &block.vars));
+        self.scopes.push(declarations(&block.imports, &block.vars));
         let mut directives = Vec::new();
         for namespace in &block.namespaces {
             directives.push(tree::Directive::Namespace {
@@ -942,13 +962,9 @@ impl Lowerer {
             // A name declared more than once must name only lambdas (an
             // overload set); otherwise the declarations stay `var`s, which
             // the compiler reports as duplicates.
-            let duplicated = block
-                .vars
-                .iter()
-                .filter(|other| other.name == var.name)
-                .count()
-                > 1;
-            if (!duplicated || overloaded(&block.vars, &var.name))
+            if self.scopes[nested]
+                .get(&var.name)
+                .is_some_and(|decl| decl.all_lambdas)
                 && let Some(fun) = self.lambda_fun(var)
             {
                 directives.push(fun);
@@ -965,7 +981,7 @@ impl Lowerer {
             }));
         }
         let body = self.boxed(&block.body);
-        self.funs.truncate(saved_funs);
+        self.scopes.pop();
         self.locals.truncate(scope);
         if let Some(imports) = saved_imports {
             self.imports = imports;
@@ -1055,9 +1071,11 @@ impl Lowerer {
     /// its own.
     fn string(&mut self, literal: &ast::StringLiteral, at: Span) -> tree::ExprKind {
         if !literal.interpolates() {
-            return tree::ExprKind::String(vec![tree::StringPart::Text(literal.value.clone())]);
+            return tree::ExprKind::String(vec![tree::StringPart::Text(
+                lina_parser::unescape_string(literal.raw()),
+            )]);
         }
-        let raw = literal.raw.as_str();
+        let raw = literal.raw();
         let quote = raw.chars().next().unwrap_or('"');
         let body = raw[quote.len_utf8()..]
             .strip_suffix(quote)
@@ -1083,11 +1101,9 @@ impl Lowerer {
             }
             let next = bytes.get(cursor + 1).copied();
             if (backtick && next == Some(b'{')) || next == Some(b'(') {
-                let end = if next == Some(b'{') {
-                    template_expr_end(body, cursor + 2)
-                } else {
-                    paren_expr_end(body, cursor + 2)
-                };
+                let end = self
+                    .interpolations
+                    .end(body, literal.span.start + 1, cursor + 2);
                 let Some(end) = end else {
                     self.errors.push(tree::SyntaxError::new(
                         "unterminated string interpolation",
@@ -1095,7 +1111,7 @@ impl Lowerer {
                     ));
                     return tree::ExprKind::Error;
                 };
-                let Some(expr) = self.interpolation(&body[cursor + 2..end], at) else {
+                let Some(expr) = self.interpolation(literal, cursor + 3..end + 1) else {
                     return tree::ExprKind::Error;
                 };
                 parts.push(tree::StringPart::Interpolation(expr));
@@ -1110,6 +1126,7 @@ impl Lowerer {
                 {
                     end += 1;
                 }
+                let at = Span::new(literal.span.start + 1 + start, literal.span.start + 1 + end);
                 let name = Ident::new(&body[start..end], at);
                 parts.push(tree::StringPart::Interpolation(tree::Expr::new(
                     tree::ExprKind::Name(name),
@@ -1132,6 +1149,10 @@ impl Lowerer {
                     );
                 }
                 self.dollars += 1;
+                let at = Span::new(
+                    literal.span.start + 1 + cursor,
+                    literal.span.start + 1 + end,
+                );
                 parts.push(tree::StringPart::Interpolation(tree::Expr::new(
                     tree::ExprKind::Name(Ident::new(&body[cursor..end], at)),
                     at,
@@ -1150,29 +1171,23 @@ impl Lowerer {
 
     /// The expression of a `$(…)` or `${…}` interpolation, parsed on its
     /// own and lowered with this module's imports.
-    fn interpolation(&mut self, snippet: &str, at: Span) -> Option<tree::Expr> {
-        let parsed = lina_parser::parse_nested(snippet, self.depth);
+    fn interpolation(
+        &mut self,
+        literal: &ast::StringLiteral,
+        range: std::ops::Range<usize>,
+    ) -> Option<tree::Expr> {
+        let parsed =
+            lina_parser::parse_nested(literal, range, self.depth, &mut self.interpolations);
         if let Some(diagnostic) = parsed.diagnostics.first() {
             self.errors.push(tree::SyntaxError::new(
                 format!("invalid string interpolation: {}", diagnostic.message),
-                at,
+                span(diagnostic.span),
             ));
             return None;
         }
-        let mut inner = Lowerer {
-            imports: self.imports.clone(),
-            locals: self.locals.clone(),
-            errors: Vec::new(),
-            dollars: 0,
-            funs: self.funs.clone(),
-            depth: self.depth,
-        };
-        let body = parsed.module.body.as_ref()?;
-        let mut expr = inner.expr(body);
-        self.errors.append(&mut inner.errors);
-        self.dollars += inner.dollars;
-        relocate(&mut expr, at);
-        Some(expr)
+        // A snippet shares the surrounding scope. Nested bindings are
+        // popped by expr just as they are outside of a string.
+        Some(self.expr(parsed.module.body.as_ref()?))
     }
 
     /// An arm's pattern with its guard: `x if c` binds `x` for `c`.
@@ -1626,16 +1641,6 @@ fn literal_type(kind: tree::ExprKind, at: Span) -> tree::TypeExpr {
     }
 }
 
-/// Whether `name` is declared more than once, each time as a lambda without
-/// a declared type: an overload set.
-fn overloaded(vars: &[ast::VarDecl], name: &str) -> bool {
-    let mut declarations = vars.iter().filter(|var| var.name == name);
-    declarations.clone().count() > 1
-        && declarations.all(|var| {
-            var.annotation.is_none() && matches!(var.value.kind, ast::ExprKind::Lambda(_))
-        })
-}
-
 /// `import M from "m"` binds the alias `M`; `import * from "m"` binds every
 /// name the module exports; `import { a, b as c } from "m"` binds the names
 /// listed.
@@ -1834,75 +1839,6 @@ fn format_parts(format: &str) -> Vec<String> {
     parts
 }
 
-/// The end of a `${…}` interpolation starting at `start`: the offset of
-/// its closing `}`, skipping nested braces, strings and templates.
-fn template_expr_end(template: &str, start: usize) -> Option<usize> {
-    let bytes = template.as_bytes();
-    let mut depth = 0usize;
-    let mut cursor = start;
-    while cursor < bytes.len() {
-        match bytes[cursor] {
-            b'{' => depth += 1,
-            b'}' if depth == 0 => return Some(cursor),
-            b'}' => depth -= 1,
-            quote @ (b'"' | b'\'' | b'`') => {
-                cursor = quoted_end(template, cursor, quote)?;
-            }
-            _ => {}
-        }
-        cursor += 1;
-    }
-    None
-}
-
-/// The end of a `$(…)` interpolation starting at `start`: the offset of
-/// its closing `)`, skipping nested parentheses and strings.
-fn paren_expr_end(text: &str, start: usize) -> Option<usize> {
-    let bytes = text.as_bytes();
-    let mut depth = 0usize;
-    let mut cursor = start;
-    while cursor < bytes.len() {
-        match bytes[cursor] {
-            b'(' => depth += 1,
-            b')' if depth == 0 => return Some(cursor),
-            b')' => depth -= 1,
-            quote @ (b'"' | b'\'' | b'`') => {
-                cursor = quoted_end(text, cursor, quote)?;
-            }
-            _ => {}
-        }
-        cursor += 1;
-    }
-    None
-}
-
-/// The offset of the quote that closes the string opened at `start`.
-fn quoted_end(template: &str, start: usize, quote: u8) -> Option<usize> {
-    let bytes = template.as_bytes();
-    let mut cursor = start + 1;
-    while cursor < bytes.len() {
-        match bytes[cursor] {
-            b'\\' => cursor += 1,
-            b'$' if quote == b'`' && bytes.get(cursor + 1) == Some(&b'{') => {
-                cursor = template_expr_end(template, cursor + 2)?;
-            }
-            b'$' if bytes.get(cursor + 1) == Some(&b'(') => {
-                cursor = paren_expr_end(template, cursor + 2)?;
-            }
-            byte if byte == quote => return Some(cursor),
-            _ => {}
-        }
-        cursor += 1;
-    }
-    None
-}
-
-/// Interpolation snippets are parsed on their own; point their spans at
-/// the template so errors land somewhere sensible.
-fn relocate(expr: &mut tree::Expr, at: Span) {
-    expr.span = at;
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1953,6 +1889,54 @@ mod tests {
         };
         assert_eq!(properties.len(), 2);
         assert_eq!(properties[0].name.name, "separator");
+    }
+
+    #[test]
+    fn only_a_real_delimiter_can_close_an_interpolation() {
+        for source in [
+            r#""$(1 /* ) " */ + 2)""#,
+            r#""$(1 // " )
+                + 2)""#,
+            r#""$("x)" matches /x[)]/)""#,
+            r#""$("}" matches /["}]/)""#,
+            r#"`${"}" matches /[}]/}`"#,
+            r#""$(1 / 2 / 3)""#,
+            r#""$(("$(1)" as Number) / 2)""#,
+            r#""$(|2023-10-12T03:04:05Z|.year / 2)""#,
+        ] {
+            let parsed = parse(source);
+            assert!(parsed.errors.is_empty(), "{source}: {:?}", parsed.errors);
+        }
+    }
+
+    #[test]
+    fn every_interpolation_keeps_its_absolute_utf8_source_range() {
+        let source = r#"--- "💚 $name + $(x + 1) = $("nested: $(y as String)")""#;
+        let parsed = parse(source);
+        assert!(parsed.errors.is_empty(), "{:?}", parsed.errors);
+        let body = parsed.module.body.unwrap();
+        let tree::ExprKind::String(parts) = &body.kind else {
+            panic!()
+        };
+        let text = |e: &tree::Expr| &source[e.span.start as usize..e.span.end as usize];
+        let interpolated = parts
+            .iter()
+            .filter_map(|part| match part {
+                tree::StringPart::Interpolation(expr) => Some(expr),
+                _ => None,
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(
+            interpolated.iter().map(|e| text(e)).collect::<Vec<_>>(),
+            ["name", "x + 1", r#""nested: $(y as String)""#]
+        );
+        let tree::ExprKind::String(inner) = &interpolated[2].kind else {
+            panic!()
+        };
+        let tree::StringPart::Interpolation(expr) = &inner[1] else {
+            panic!()
+        };
+        assert_eq!(text(expr), "y as String");
     }
 
     #[test]

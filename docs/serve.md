@@ -68,6 +68,13 @@ Compiles a script and keeps it until it is released.
 
 `requests_streaming` is true when the payload declares `streaming=true` or the output declares `deferred=true`. The `streamed` result of `run_stream` tells the host whether this run actually processed records incrementally.
 
+`compile` and `load` may return an optional `projection_plan`. Protocol 2 clients can ignore it. Plan version 2 contains `version`, `input`, `indent`, `output_mime`, `fields`, `filters` and `output`. Each field has a `name` and a `size_only` flag. Its position in `fields` is its zero-based slot. The output is a `Scalar` read or an `Object` list of `key` and `read` pairs.
+
+- `Rows` takes an array of objects. A filter is an `And` or `Or` pair or a `Compare` with a field `slot`, an `op` and a string, boolean or exact decimal `value` (`unscaled` × 10 to the power of −`scale`). A read selects a `Field` or its `Size` by slot, or the `Index` after filtering.
+- `Object` and `Number` take a single JSON value and have no filters. A flat object can select scalar fields, count array items with `sizeOf`, or calculate a value. Each calculation has an `op` (`+`, `-` or `*`) and two operands, `left` and `right`. Each operand is the numeric `Payload`, a `Field` slot or an `Integer` constant. Both operands must be signed 32-bit integers. The result is exact in 64 bits.
+
+Use the plan only for a UTF-8 `application/json` payload. Check the request media type when the script leaves it undeclared. If the plan is missing or unfamiliar, or local execution cannot guarantee the same bytes and enforce the worker's limits, send the original request to the worker before writing any output.
+
 ### `run`
 
 Runs a compiled script.
@@ -129,6 +136,8 @@ Send the payload in binary frames of at most `max_chunk_bytes` each, followed by
 {"jsonrpc":"2.0","id":3,"result":{"mime":"application/xml","streamed":false,"logs":[]}}
 ```
 
+For a small payload already in memory, a client can set `params.inline` to `true` when the worker advertises `max_inline_bytes` and the payload fits. The framing stays the same. The worker reads through the zero-length input frame before writing any output, so the client can send the entire request synchronously before reading. An inline payload above the advertised total returns an invalid-params error after draining the input. Keep reading concurrently for all other payloads.
+
 Treat the output as provisional until the final response succeeds. A bad record can fail after earlier records were written. A script error still consumes the input through its zero-length frame. A notification consumes the input and sends no frames. An oversized or truncated binary frame ends the connection.
 
 A plan that can read the input record by record returns `streamed: true`. Other plans read the whole input before transforming it. `max_output_bytes` limits the entire output across all frames. The frame limit applies to each chunk and to the final JSON response separately.
@@ -174,10 +183,10 @@ The checksum of a program detects accidental damage, not tampering: a program mo
 ```
 
 ```json
-{"jsonrpc": "2.0", "id": 4, "result": {"lina": "0.1.0", "protocol": 2, "max_chunk_bytes": 65536}}
+{"jsonrpc": "2.0", "id": 4, "result": {"lina": "0.1.0", "protocol": 2, "max_chunk_bytes": 65536, "max_inline_bytes": 8192}}
 ```
 
-The Java client requires protocol 2. `max_chunk_bytes` is the smaller of 65,536 bytes and `--max-message-bytes`.
+The Java client requires protocol 2. `max_chunk_bytes` is the smaller of 65,536 bytes and `--max-message-bytes`. The optional `max_inline_bytes` is the smaller of 8,192 bytes and `max_chunk_bytes`.
 
 ### `shutdown`
 
@@ -284,14 +293,18 @@ try (LinaServePool pool = LinaServePool.builder()
 | --- | --- |
 | `LinaServeClient` | One worker started with `ProcessBuilder` (`<binary> serve <args>`). `compile`, `run(script, inputs, options)`, `run(source, inputs, options)` (compile, run, release), `linaVersion()`, `isAlive()`, `close()`. Calls from several threads are serialized. |
 | `LinaServePool` | `size` workers shared by any number of threads: `compile`, `run(script, …)` and `run(source, …)`, which caches compiled scripts by source (`scriptCacheSize`, default 256). `restarts()` counts replaced workers. |
-| `ServeScript` | A compiled script: `source()`, `name()`, `inputs()`, `requestsStreaming()`, `outputMediaType()`; `close()` releases it on every worker. |
+| `ServeScript` | A compiled script: `source()`, `name()`, `inputs()`, `requestsStreaming()`, `outputMediaType()`, `projectionPlan()`; `close()` releases it on every worker. |
 | `ServeResult` | `bytes()`, `mediaType()`, `text()`, `logs()` (`ServeLog`: level, prefix, text). |
 | `ServeStreamResult` | `runStream(script, otherInputs, payload, payloadMediaType, output, options)` on either the client or pool returns `mediaType()`, `streamed()` and `logs()`. The caller owns both streams. |
 | `ServeRunOptions` | The `options` of `run`: `timeout`, `maxSteps`, `maxCallDepth`, `maxStringBytes`, `maxCollectionLen`, `maxOutputBytes`, `maxMemoryBytes`, `maxJsonDepth`, `timeZone`, `fixedClock`, `randomSeed`, `property`. |
 | `LinaServeException` | The worker answered with an error. A `LinaException`: `code()` is `data.code` (`LP…`, `LR…`, `LI092`, …), or `LI090` for a protocol error without one; `rpcCode()` is the JSON-RPC code; `logs()` holds what a failed run logged. The worker stays usable. |
 | `LinaServeWorkerException` | The worker could not answer: it could not start, exited, broke its pipes, sent a malformed response, or ran over the request timeout and was killed (`timedOut()`). |
 
-Both builders take `binary`, `args`, `env`, `directory`, `stderr` (inherited by default), `requestTimeout` (default 30 s; zero waits forever) and `maxResponseBytes`. The pool's builder adds `size` (default: the processor count, at most 4), `borrowTimeout` (default 30 s), `restartBackoff(initial, max)` (default 100 ms and 10 s), `retries` (default 1) and `closeTimeout` (default 10 s).
+`JsonProjectionExecutor.execute(plan, input, offset, length, limits)` returns a complete byte array or `null` to request worker execution. On success, `plan.outputMime()` and `plan.streamed()` give the corresponding worker metadata. `Rows` sets the streamed flag. Single values clear it. `JsonProjectionExecutor.Limits.defaults()` allows 8,192 bytes each for input and output and 1,000 levels of JSON nesting. Supply the effective limits if the worker or request overrides them.
+
+For a finite timeout, the executor requires at least 50 ms and checks a monotonic deadline. A finite memory budget must be at least 8 MiB and restricts both input and output to 8 KiB each. For arrays the executor checks conservative bounds for steps, collection length and string size. For single values it defers to the worker when any of those three limits is set. If any check fails, send the original input to the worker with the same limits.
+
+Both builders take `binary`, `args`, `env`, `directory`, `stderr` (inherited by default), `requestTimeout` (default 30 s; zero waits forever) and `maxResponseBytes` (default 256 MiB). The pool's builder adds `size` (default: the processor count, at most 4), `borrowTimeout` (default 30 s), `restartBackoff(initial, max)` (default 100 ms and 10 s), `retries` (default 1) and `closeTimeout` (default 10 s).
 
 How the pool behaves:
 

@@ -105,6 +105,7 @@ pub struct Properties {
     /// The deepest nesting the JSON reader accepts, when the host sets
     /// one (see [`Properties::set_max_depth`]).
     max_depth: Option<usize>,
+    pub(crate) projection: Option<Arc<[(String, bool)]>>,
     /// An input contract will distinguish empty text from an explicit nil.
     pub(crate) preserve_empty_xml: bool,
     /// What stops a reader or writer as it works, when the host sets it
@@ -132,6 +133,14 @@ impl PartialEq for Properties {
 impl Properties {
     pub fn new() -> Properties {
         Properties::default()
+    }
+
+    /// Sorted record fields the stream plan observes. True marks an array
+    /// used only for its length. Kept private to calls from the runtime.
+    #[doc(hidden)]
+    pub fn project_json_fields(&mut self, fields: Arc<[(String, bool)]>) {
+        debug_assert!(fields.is_sorted());
+        self.projection = Some(fields);
     }
 
     /// Sets the loader for the resources the properties name.

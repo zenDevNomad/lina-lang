@@ -614,7 +614,7 @@ fn as_expression_string(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -
     for element in path_arg(arg_at(args, 0))? {
         // An array index is a Number, written in its canonical form.
         let selector = match element.selector.plain() {
-            number @ Value::Number(_) => crate::coerce::to_string(number, None)?,
+            number @ Value::Number(_) => crate::coerce::to_string(number, None)?.into(),
             other => coerced_text(other).unwrap_or_default(),
         };
         // A namespace is written as its prefix, `ns#name`, so the

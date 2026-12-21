@@ -504,26 +504,22 @@ pub fn build_token_cst(tokens: &[Token]) -> SyntaxNode {
     let mut builder = GreenNodeBuilder::new();
     builder.start_node(LinaLanguage::kind_to_raw(SyntaxKind::Root));
     for token in tokens {
-        builder.token(LinaLanguage::kind_to_raw(token.kind.into()), &token.text);
+        builder.token(LinaLanguage::kind_to_raw(token.kind.into()), token.text);
     }
     builder.finish_node();
     SyntaxNode::new_root(builder.finish())
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Token {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Token<'a> {
     pub kind: TokenKind,
-    pub text: String,
+    pub text: &'a str,
     pub span: Span,
 }
 
-impl Token {
-    pub fn new(kind: TokenKind, text: impl Into<String>, span: Span) -> Self {
-        Self {
-            kind,
-            text: text.into(),
-            span,
-        }
+impl<'a> Token<'a> {
+    pub fn new(kind: TokenKind, text: &'a str, span: Span) -> Self {
+        Self { kind, text, span }
     }
 }
 

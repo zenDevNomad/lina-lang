@@ -112,7 +112,7 @@ fn keep_references(ty: &Type, run: &mut Run, depth: usize) {
             }
         }
         Type::Object(object) => {
-            for field in &object.fields {
+            for field in object.fields.iter() {
                 walk(&field.value, run);
                 for attribute in &field.attributes {
                     walk(&attribute.value, run);

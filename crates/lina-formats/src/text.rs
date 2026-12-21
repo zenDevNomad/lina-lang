@@ -122,6 +122,16 @@ mod tests {
     }
 
     #[test]
+    fn one_leading_byte_order_mark_is_consumed_per_read() {
+        let props = Properties::new();
+        let value = read(b"\xff\xfe\xff\xfeh\0i\0", &props).unwrap();
+        assert_eq!(value.as_str(), Some("\u{feff}hi"));
+        let bytes = write(&value, &props).unwrap();
+        assert_eq!(bytes, b"\xef\xbb\xbfhi");
+        assert_eq!(read(&bytes, &props).unwrap().as_str(), Some("hi"));
+    }
+
+    #[test]
     fn writes_scalars_and_rejects_containers() {
         let props = Properties::new();
         assert_eq!(write(&lina_value::NULL, &props).unwrap(), b"");

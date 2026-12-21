@@ -152,6 +152,20 @@ enum Last {
     End,
 }
 
+/// Most element names can be written directly from the key. A prefix
+/// may change in a nested scope, so retain the chosen name until close.
+struct OpenElement {
+    local: Str,
+    qualified: Option<String>,
+    mark: usize,
+}
+
+impl OpenElement {
+    fn name(&self) -> &str {
+        self.qualified.as_deref().unwrap_or(&self.local)
+    }
+}
+
 pub(crate) struct XmlWriter {
     options: WriterOptions,
     pub out: String,
@@ -159,17 +173,13 @@ pub(crate) struct XmlWriter {
     scope: Vec<(Str, Str)>,
     /// The URIs bound to each prefix, innermost last.
     bound: HashMap<Str, Vec<Str>>,
-    /// For each open element: its qualified name and the scope length
-    /// before its declarations.
-    open: Vec<(String, usize)>,
-    /// The key names of the open elements, for the data path of errors.
-    names: Vec<Str>,
+    open: Vec<OpenElement>,
     /// The nesting level of the outermost open element with mixed content
     /// (text next to child elements). Nothing inside it is indented, as
     /// indentation would add text to it.
     mixed: Option<usize>,
     /// Qualified names of the attributes of the open start tag.
-    attributes: HashSet<String>,
+    attributes: HashSet<Str>,
     start_open: bool,
     last: Last,
     root_written: bool,
@@ -229,7 +239,6 @@ impl XmlWriter {
             scope: Vec::new(),
             bound: HashMap::new(),
             open: Vec::new(),
-            names: Vec::new(),
             mixed: None,
             attributes: HashSet::new(),
             start_open: false,
@@ -591,14 +600,11 @@ impl XmlWriter {
             .map(|(prefix, _)| prefix.clone())
     }
 
-    fn add_attribute_name(&mut self, name: &str) -> Result<()> {
-        if !self.attributes.insert(name.to_owned()) {
+    fn add_attribute_name(&mut self, name: &Str) -> Result<()> {
+        if !self.attributes.insert(name.clone()) {
             return Err(FormatError::new(format!(
                 "duplicate attribute `{name}` in the element `<{}>`",
-                self.open
-                    .last()
-                    .map(|(open, _)| open.as_str())
-                    .unwrap_or_default()
+                self.open.last().map(OpenElement::name).unwrap_or_default()
             )));
         }
         Ok(())
@@ -606,17 +612,15 @@ impl XmlWriter {
 
     fn declare(&mut self, prefix: &str, uri: &str) -> Result<()> {
         let name = if prefix.is_empty() {
-            "xmlns".to_owned()
+            Str::from("xmlns")
         } else {
-            format!("xmlns:{prefix}")
+            Str::from(format!("xmlns:{prefix}"))
         };
         self.add_attribute_name(&name)?;
         self.out.push(' ');
         self.out.push_str(&name);
         self.out.push_str("=\"");
-        let mut escaped = String::new();
-        self.escape_attribute(uri, &mut escaped)?;
-        self.out.push_str(&escaped);
+        self.escape(uri, true)?;
         self.out.push('"');
         // An `xmlns=""` undeclaration is not remembered:
         // descendants without namespace repeat it, and descendants in the
@@ -732,7 +736,7 @@ impl XmlWriter {
         }
         // Work out the prefix and the declaration the element needs.
         let mut declaration: Option<(Str, Str)> = None;
-        let prefix: Str = match namespace {
+        let prefix = match namespace {
             Some(namespace) if !namespace.prefix.is_empty() => {
                 if !is_ncname(&namespace.prefix) {
                     return Err(FormatError::new(format!(
@@ -743,10 +747,10 @@ impl XmlWriter {
                 // The most recent prefix bound to the URI wins over the
                 // key's own; only the default namespace does not count.
                 match self.prefix_for(&namespace.uri, false) {
-                    Some(prefix) => prefix,
+                    Some(prefix) => Some(prefix),
                     None => {
                         declaration = Some((namespace.prefix.clone(), namespace.uri.clone()));
-                        namespace.prefix.clone()
+                        Some(namespace.prefix.clone())
                     }
                 }
             }
@@ -757,40 +761,41 @@ impl XmlWriter {
                     if level == 0 && !default.is_empty() && default != &*namespace.uri =>
                 {
                     match self.prefix_for(&namespace.uri, false) {
-                        Some(prefix) => prefix,
+                        Some(prefix) => Some(prefix),
                         None => {
                             declaration = Some((Str::from("oldDNS"), namespace.uri.clone()));
-                            Str::from("oldDNS")
+                            Some(Str::from("oldDNS"))
                         }
                     }
                 }
                 _ => self.prefix_or_default(&namespace.uri, &mut declaration),
             },
-            None => match self.options.default_namespace.clone() {
-                Some(uri) if !uri.is_empty() => self.prefix_or_default(&uri, &mut declaration),
+            None => match self.options.default_namespace.as_deref() {
+                Some(uri) if !uri.is_empty() => self.prefix_or_default(uri, &mut declaration),
                 _ => {
                     // The `__text` element written for empty text
                     // never undeclares the default namespace.
                     if &*key.name != "__text" && self.bound("").is_some_and(|uri| !uri.is_empty()) {
                         declaration = Some((Str::from(""), Str::from("")));
                     }
-                    Str::from("")
+                    None
                 }
             },
         };
-        let qname = if prefix.is_empty() {
-            key.name.to_string()
-        } else {
-            format!("{prefix}:{}", key.name)
+        let open = OpenElement {
+            local: key.name.clone(),
+            qualified: prefix
+                .filter(|prefix| !prefix.is_empty())
+                .map(|prefix| format!("{prefix}:{}", key.name)),
+            mark,
         };
         self.close_start();
         if level > 0 {
             self.newline(level);
         }
         self.out.push('<');
-        self.out.push_str(&qname);
-        self.open.push((qname, mark));
-        self.names.push(key.name.clone());
+        self.out.push_str(open.name());
+        self.open.push(open);
         self.start_open = true;
         self.attributes.clear();
         self.last = Last::Start;
@@ -808,14 +813,12 @@ impl XmlWriter {
         Ok(())
     }
 
-    fn prefix_or_default(&self, uri: &str, declaration: &mut Option<(Str, Str)>) -> Str {
-        match self.prefix_for(uri, true) {
-            Some(prefix) => prefix,
-            None => {
-                *declaration = Some((Str::from(""), Str::from(uri)));
-                Str::from("")
-            }
+    fn prefix_or_default(&self, uri: &str, declaration: &mut Option<(Str, Str)>) -> Option<Str> {
+        let prefix = self.prefix_for(uri, true);
+        if prefix.is_none() {
+            *declaration = Some((Str::from(""), Str::from(uri)));
         }
+        prefix
     }
 
     fn attribute(&mut self, name: &QName, value: &Value) -> Result<()> {
@@ -830,8 +833,7 @@ impl XmlWriter {
             && is_ncname(prefix)
             && self.bound(prefix) != Some(&**uri)
         {
-            let (prefix, uri) = (prefix.to_string(), uri.to_string());
-            self.declare(&prefix, &uri)?;
+            self.declare(prefix, uri)?;
         }
         let namespace = name
             .namespace
@@ -859,8 +861,8 @@ impl XmlWriter {
                     }
                 };
                 match prefix {
-                    Some(prefix) => format!("{prefix}:{}", name.name),
-                    None => name.name.to_string(),
+                    Some(prefix) => Str::from(format!("{prefix}:{}", name.name)),
+                    None => name.name.clone(),
                 }
             }
             None => {
@@ -885,8 +887,8 @@ impl XmlWriter {
                     _ => None,
                 };
                 match prefix {
-                    Some(prefix) => format!("{prefix}:{}", name.name),
-                    None => name.name.to_string(),
+                    Some(prefix) => Str::from(format!("{prefix}:{}", name.name)),
+                    None => name.name.clone(),
                 }
             }
         };
@@ -902,12 +904,10 @@ impl XmlWriter {
             other => scalar_text(other).ok_or_else(|| coerce_error(other))?,
         };
         self.add_attribute_name(&qname)?;
-        let mut escaped = String::with_capacity(text.len());
-        self.escape_attribute(&text, &mut escaped)?;
         self.out.push(' ');
         self.out.push_str(&qname);
         self.out.push_str("=\"");
-        self.out.push_str(&escaped);
+        self.escape(&text, true)?;
         self.out.push('"');
         Ok(())
     }
@@ -937,7 +937,7 @@ impl XmlWriter {
     fn nil_attribute(&mut self) -> Result<()> {
         self.require_start()?;
         let prefix = self.xsi_prefix()?;
-        let name = format!("{prefix}:nil");
+        let name = Str::from(format!("{prefix}:nil"));
         self.add_attribute_name(&name)?;
         self.out.push_str(&format!(" {name}=\"true\""));
         Ok(())
@@ -947,7 +947,7 @@ impl XmlWriter {
         self.require_start()?;
         self.declare("xsd", XSD_NS)?;
         let prefix = self.xsi_prefix()?;
-        let name = format!("{prefix}:type");
+        let name = Str::from(format!("{prefix}:type"));
         self.add_attribute_name(&name)?;
         self.out.push_str(&format!(" {name}=\"xsd:base64Binary\""));
         let encoded = base64::engine::general_purpose::STANDARD.encode(bytes);
@@ -986,9 +986,9 @@ impl XmlWriter {
     /// The data path of the open element, followed by `last`.
     fn data_path(&self, last: &str) -> String {
         let mut path: String = self
-            .names
+            .open
             .iter()
-            .map(|name| crate::key_segment(name))
+            .map(|open| crate::key_segment(&open.local))
             .collect();
         path.push_str(last);
         path
@@ -1004,10 +1004,10 @@ impl XmlWriter {
     }
 
     fn end_element(&mut self) {
-        let Some((name, mark)) = self.open.pop() else {
+        let Some(open) = self.open.pop() else {
             return;
         };
-        self.names.pop();
+        let name = open.name();
         if self.start_open {
             self.start_open = false;
             self.attributes.clear();
@@ -1015,7 +1015,7 @@ impl XmlWriter {
                 self.out.push_str("/>");
             } else {
                 self.out.push_str("></");
-                self.out.push_str(&name);
+                self.out.push_str(name);
                 self.out.push('>');
             }
         } else {
@@ -1023,10 +1023,10 @@ impl XmlWriter {
                 self.newline(self.open.len());
             }
             self.out.push_str("</");
-            self.out.push_str(&name);
+            self.out.push_str(name);
             self.out.push('>');
         }
-        self.unbind_to(mark);
+        self.unbind_to(open.mark);
         self.last = Last::End;
         if self.mixed.is_some_and(|level| self.open.len() < level) {
             self.mixed = None;
@@ -1057,17 +1057,9 @@ impl XmlWriter {
             ));
         }
         self.close_start();
-        let escaped = self.escape_text(text)?;
-        self.out.push_str(&escaped);
+        self.escape(text, false)?;
         self.last = Last::Text;
         Ok(())
-    }
-
-    /// Escapes text content; see [`Self::escape`].
-    fn escape_text(&self, text: &str) -> Result<String> {
-        let mut escaped = String::with_capacity(text.len());
-        self.escape(text, false, &mut escaped)?;
-        Ok(escaped)
     }
 
     /// The one escaping rule of text and attribute values, whatever the
@@ -1082,7 +1074,16 @@ impl XmlWriter {
     ///   character references;
     /// - characters XML does not allow are dropped from text with
     ///   `onInvalidChar="ignore"`, and otherwise an error.
-    fn escape(&self, text: &str, attribute: bool, out: &mut String) -> Result<()> {
+    fn escape(&mut self, text: &str, attribute: bool) -> Result<()> {
+        let out = &mut self.out;
+        if self.options.charset == Charset::Utf8
+            && text
+                .bytes()
+                .all(|b| matches!(b, b' '..=b'~') && !matches!(b, b'&' | b'<' | b'>' | b'"'))
+        {
+            out.push_str(text);
+            return Ok(());
+        }
         let mut previous: Option<char> = None;
         for ch in text.chars() {
             match ch {
@@ -1104,7 +1105,7 @@ impl XmlWriter {
                     _ => return Err(invalid_char_error(ch)),
                 },
                 '\u{7F}'..='\u{9F}' => push_char_ref(out, ch),
-                _ if !self.can_encode(ch) => push_char_ref(out, ch),
+                _ if !self.options.charset.can_encode(ch) => push_char_ref(out, ch),
                 _ => out.push(ch),
             }
             previous = Some(ch);
@@ -1145,10 +1146,6 @@ impl XmlWriter {
         self.out.push_str("]]>");
         self.last = Last::Text;
         Ok(())
-    }
-
-    fn escape_attribute(&self, text: &str, out: &mut String) -> Result<()> {
-        self.escape(text, true, out)
     }
 
     /// Opens a plain element (for record streaming).

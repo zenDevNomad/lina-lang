@@ -20,6 +20,7 @@ pub(crate) struct Converter<'a> {
     base_dir: PathBuf,
     limits: Limits,
     documents: Documents,
+    shared: &'a mut Documents,
     /// Each referenced schema, by file and pointer, and the name of its
     /// definition.
     symbols: HashMap<(PathBuf, String), String>,
@@ -44,6 +45,7 @@ impl<'a> Converter<'a> {
         name: &str,
         base_dir: &Path,
         read: Reader<'a>,
+        shared: &'a mut Documents,
         limits: Limits,
     ) -> Converter<'a> {
         Converter {
@@ -52,6 +54,7 @@ impl<'a> Converter<'a> {
             base_dir: base_dir.to_path_buf(),
             limits,
             documents: HashMap::new(),
+            shared,
             symbols: HashMap::new(),
             names: HashSet::new(),
             definitions: Vec::new(),
@@ -82,9 +85,17 @@ impl<'a> Converter<'a> {
                 self.limits.max_documents
             )));
         }
-        let shown = self.shown(path);
-        let text = crate::read_text(self.read, path, &shown)?;
-        let document = Arc::new(crate::parse_document(path, &shown, &text)?);
+        // Count a referenced file even if another declaration already
+        // read it. XSD roots are private to the selected element.
+        let document = if let Some(known) = self.shared.get(path) {
+            known.clone()
+        } else {
+            let shown = self.shown(path);
+            let text = crate::decode_text((self.read)(path), &shown)?;
+            let document = Arc::new(crate::parse_document(path, &shown, &text)?);
+            self.shared.insert(path.to_path_buf(), document.clone());
+            document
+        };
         self.documents.insert(path.to_path_buf(), document.clone());
         Ok(document)
     }

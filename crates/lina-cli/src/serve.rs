@@ -25,7 +25,7 @@ use std::time::Duration;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use lina::{Engine, Inputs, LogLevel, LogSink, RunOptions, StandardHost, TimeZone};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value as Json, json};
 
 use crate::cli::ServeArgs;
@@ -120,6 +120,11 @@ pub fn read_frame(reader: &mut impl Read, limit: usize) -> Result<Option<Vec<u8>
 
 /// Writes one frame and flushes it.
 pub fn write_frame(writer: &mut impl Write, body: &[u8]) -> io::Result<()> {
+    append_frame(writer, body)?;
+    writer.flush()
+}
+
+fn append_frame(writer: &mut impl Write, body: &[u8]) -> io::Result<()> {
     let length = u32::try_from(body.len()).map_err(|_| {
         io::Error::new(
             io::ErrorKind::InvalidData,
@@ -127,15 +132,15 @@ pub fn write_frame(writer: &mut impl Write, body: &[u8]) -> io::Result<()> {
         )
     })?;
     writer.write_all(&length.to_be_bytes())?;
-    writer.write_all(body)?;
-    writer.flush()
+    writer.write_all(body)
 }
 
 /// A JSON-RPC error.
-#[derive(Debug)]
+#[derive(Debug, Serialize)]
 pub struct RpcError {
     pub code: i64,
     pub message: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub data: Option<Json>,
 }
 
@@ -156,26 +161,48 @@ impl RpcError {
     fn invalid_params(message: impl Into<String>) -> RpcError {
         RpcError::new(rpc::INVALID_PARAMS, message)
     }
+}
 
-    fn to_json(&self) -> Json {
-        let mut error = json!({"code": self.code, "message": self.message});
-        if let Some(data) = &self.data {
-            error["data"] = data.clone();
-        }
-        error
+/// Serialize the envelope and stream metadata directly. Only the methods
+/// with dynamic result shapes need a JSON value tree.
+#[derive(Serialize)]
+struct Response {
+    jsonrpc: &'static str,
+    id: Json,
+    #[serde(flatten)]
+    body: ResponseBody,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "lowercase")]
+enum ResponseBody {
+    Error(RpcError),
+    Result(Json),
+    #[serde(rename = "result")]
+    Stream(StreamResult),
+}
+
+#[derive(Serialize)]
+struct StreamResult {
+    mime: String,
+    streamed: bool,
+    logs: Vec<Json>,
+}
+
+fn error_response(id: Json, error: RpcError) -> Response {
+    Response {
+        jsonrpc: "2.0",
+        id,
+        body: ResponseBody::Error(error),
     }
 }
 
-fn error_response(id: Json, error: &RpcError) -> Json {
-    json!({"jsonrpc": "2.0", "id": id, "error": error.to_json()})
-}
-
 /// What handling one frame produced.
-pub struct Reply {
+struct Reply {
     /// The response to send; `None` for notifications (requests without `id`).
-    pub response: Option<Json>,
+    response: Option<Response>,
     /// Whether the worker should stop after sending the response.
-    pub shutdown: bool,
+    shutdown: bool,
 }
 
 /// Settings every run starts from; a request's options override them.
@@ -238,6 +265,9 @@ struct LoadParams {
     program: String,
 }
 
+// Keep the pre-read bounded independently of the configured frame limit.
+const INLINE_BYTES: usize = 8192;
+
 /// Chunk size used when streaming binary payloads in `run_stream`.
 const STREAM_CHUNK_BYTES: usize = 64 * 1024;
 
@@ -251,9 +281,48 @@ struct RunParams {
     options: Option<RunOptionParams>,
 }
 
+/// Keep the last validated stream header per connection. Only the numeric
+/// request id can vary. Each call still looks up its handle, applies limits
+/// and consumes a fresh payload. Never retain extra inputs or properties.
+struct StreamHeader {
+    suffix: Vec<u8>,
+    params: RunStreamParams,
+}
+
+impl StreamHeader {
+    fn split(body: &[u8]) -> Option<(u64, &[u8])> {
+        let rest = body.strip_prefix(br#"{"jsonrpc":"2.0","id":"#)?;
+        let end = rest.iter().position(|b| !b.is_ascii_digit())?;
+        let id = serde_json::from_slice(&rest[..end]).ok()?;
+        Some((id, &rest[end..]))
+    }
+}
+
+/// The common case can be decoded straight into its typed parameters.
+/// Keep the general JSON-RPC parser for other methods, notifications,
+/// non-integer ids and diagnostics (including recovery of stream framing).
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct StreamCall<'a> {
+    jsonrpc: &'a str,
+    id: u64,
+    method: &'a str,
+    params: RunStreamParams,
+}
+
+// Only one request lives on the stack at a time. Boxing the common
+// variant would require a heap allocation on every streamed call.
+#[allow(clippy::large_enum_variant)]
+enum Call {
+    Stream(Result<RunStreamParams, RpcError>),
+    Other(String, Json),
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct RunStreamParams {
+    #[serde(default)]
+    inline: bool,
     handle: String,
     payload_mime: Option<String>,
     #[serde(default)]
@@ -262,7 +331,7 @@ struct RunStreamParams {
     options: Option<RunOptionParams>,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct InputParam {
     name: String,
@@ -270,7 +339,7 @@ struct InputParam {
     mime: Option<String>,
 }
 
-#[derive(Default, Deserialize)]
+#[derive(Default, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RunOptionParams {
     timeout_ms: Option<u64>,
@@ -366,7 +435,42 @@ impl Server {
         }
     }
 
-    fn parse_request(body: &[u8]) -> Result<(Option<Json>, String, Json), Reply> {
+    fn parse_request(
+        body: &[u8],
+        last: &mut Option<StreamHeader>,
+    ) -> Result<(Option<Json>, Call), Reply> {
+        // Serde also accepts positional arrays for structs. Only try an
+        // object here, and bound the extra work on large compile requests.
+        if body.len() <= 1024 && body.first() == Some(&b'{') {
+            let split = StreamHeader::split(body);
+            if let Some((id, suffix)) = split
+                && let Some(previous) = last
+                && previous.suffix == suffix
+            {
+                return Ok((Some(id.into()), Call::Stream(Ok(previous.params.clone()))));
+            }
+            if let Ok(StreamCall {
+                jsonrpc: "2.0",
+                id,
+                method: "run_stream",
+                params,
+            }) = serde_json::from_slice(body)
+            {
+                if let Some((_, suffix)) = split
+                    && params.inputs.is_empty()
+                    && params
+                        .options
+                        .as_ref()
+                        .is_none_or(|o| o.properties.is_none())
+                {
+                    *last = Some(StreamHeader {
+                        suffix: suffix.to_vec(),
+                        params: params.clone(),
+                    });
+                }
+                return Ok((Some(id.into()), Call::Stream(Ok(params))));
+            }
+        }
         let reply = |response| {
             Err(Reply {
                 response: Some(response),
@@ -378,14 +482,14 @@ impl Server {
             Err(error) => {
                 return reply(error_response(
                     Json::Null,
-                    &RpcError::new(rpc::PARSE_ERROR, format!("invalid JSON: {error}")),
+                    RpcError::new(rpc::PARSE_ERROR, format!("invalid JSON: {error}")),
                 ));
             }
         };
         let Json::Object(mut request) = request else {
             return reply(error_response(
                 Json::Null,
-                &RpcError::new(
+                RpcError::new(
                     rpc::INVALID_REQUEST,
                     "a request must be a JSON object (batches are not supported)",
                 ),
@@ -397,7 +501,7 @@ impl Server {
         {
             return reply(error_response(
                 Json::Null,
-                &RpcError::new(rpc::INVALID_REQUEST, "`id` must be a string or a number"),
+                RpcError::new(rpc::INVALID_REQUEST, "`id` must be a string or a number"),
             ));
         }
         let response_id = id.clone().unwrap_or(Json::Null);
@@ -407,23 +511,34 @@ impl Server {
         {
             return reply(error_response(
                 response_id,
-                &RpcError::new(rpc::INVALID_REQUEST, "`jsonrpc` must be \"2.0\""),
+                RpcError::new(rpc::INVALID_REQUEST, "`jsonrpc` must be \"2.0\""),
             ));
         }
         let Some(Json::String(method)) = request.remove("method") else {
             return reply(error_response(
                 response_id,
-                &RpcError::new(rpc::INVALID_REQUEST, "`method` must be a string"),
+                RpcError::new(rpc::INVALID_REQUEST, "`method` must be a string"),
             ));
         };
         let params = request.remove("params").unwrap_or(Json::Null);
-        Ok((id, method, params))
+        let call = if method == "run_stream" {
+            Call::Stream(self::params(params))
+        } else {
+            Call::Other(method, params)
+        };
+        Ok((id, call))
     }
 
     #[cfg(test)]
     fn handle(&self, body: &[u8]) -> Reply {
-        self.handle_io(body, &mut io::empty(), &mut io::sink())
-            .unwrap()
+        self.handle_io(
+            body,
+            &mut io::empty(),
+            &mut io::sink(),
+            &mut [0; INLINE_BYTES + 1],
+            &mut None,
+        )
+        .unwrap()
     }
 
     fn chunk_limit(&self) -> usize {
@@ -435,57 +550,88 @@ impl Server {
         body: &[u8],
         reader: &mut impl Read,
         writer: &mut impl Write,
+        inline: &mut [u8; INLINE_BYTES + 1],
+        last: &mut Option<StreamHeader>,
     ) -> io::Result<Reply> {
-        let (id, method, params) = match Self::parse_request(body) {
+        let (id, call) = match Self::parse_request(body, last) {
             Ok(request) => request,
             Err(reply) => return Ok(reply),
         };
-        let response_id = id.clone().unwrap_or(Json::Null);
-        let outcome = if method == "run_stream" {
-            let mut input = ChunkedReader::new(reader, self.chunk_limit());
-            let mut output = ChunkedWriter::new(id.is_some().then_some(writer), self.chunk_limit());
-            let result = catch_unwind(AssertUnwindSafe(|| {
-                self.run_stream(self::params(params)?, &mut input, &mut output)
-            }));
-            // Even an unknown handle or invalid params must consume exactly
-            // this payload before the next request can be read.
-            io::copy(&mut input, &mut io::sink())?;
-            output.finish()?;
-            result
-        } else {
-            catch_unwind(AssertUnwindSafe(|| {
+        let respond = id.is_some();
+        let response_id = id.unwrap_or(Json::Null);
+        let shutdown = matches!(&call, Call::Other(method, _) if method == "shutdown");
+        let outcome = match call {
+            Call::Stream(params) => {
+                let mut input = ChunkedReader::new(reader, self.chunk_limit());
+                let mut output = ChunkedWriter::new(respond.then_some(writer), self.chunk_limit());
+                let result = catch_unwind(AssertUnwindSafe(|| {
+                    let params = params?;
+                    if params.inline {
+                        // The client may write synchronously. Read through the zero
+                        // frame before producing even the first byte of output.
+                        let limit = INLINE_BYTES.min(self.chunk_limit());
+                        let mut len = 0;
+                        loop {
+                            let n = input
+                                .read(&mut inline[len..])
+                                .map_err(|e| RpcError::invalid_params(e.to_string()))?;
+                            if n == 0 {
+                                break;
+                            }
+                            len += n;
+                            if len > limit {
+                                return Err(RpcError::invalid_params(
+                                    "inline payload exceeds max_inline_bytes",
+                                ));
+                            }
+                        }
+                        // One final flush sends small data, EOF and response together.
+                        output.defer_flush = true;
+                        self.run_stream(params, &mut &inline[..len], &mut output)
+                    } else {
+                        self.run_stream(params, &mut input, &mut output)
+                    }
+                }));
+                // Even an unknown handle or invalid params must consume exactly
+                // this payload before the next request can be read.
+                // Reuse the connection scratch space for the drain. A
+                // complete inline request has already consumed EOF.
+                while input.read(inline)? != 0 {}
+                output.finish()?;
+                result
+            }
+            Call::Other(method, params) => catch_unwind(AssertUnwindSafe(|| {
                 if !matches!(params, Json::Null | Json::Object(_)) {
                     return Err(RpcError::invalid_params("`params` must be an object"));
                 }
-                self.dispatch(&method, params)
-            }))
+                self.dispatch(&method, params).map(ResponseBody::Result)
+            })),
         }
         .unwrap_or_else(|payload| {
             let message = format!("Lina panicked: {}", panic_message(payload.as_ref()));
             Err(RpcError::new(rpc::INTERNAL_ERROR, message.clone())
                 .with_data(json!({"code": CODE_PANIC, "kind": "internal", "message": message})))
         });
-        let response = match outcome {
-            Ok(result) => {
-                let mut reply = json!({"jsonrpc": "2.0", "id": response_id});
-                reply["result"] = result;
-                reply
-            }
-            Err(error) => error_response(response_id, &error),
+        let response = Response {
+            jsonrpc: "2.0",
+            id: response_id,
+            body: outcome.unwrap_or_else(ResponseBody::Error),
         };
-        if id.is_none() {
+        if !respond {
             self.discard_handle(&response);
         }
         Ok(Reply {
-            response: id.is_some().then_some(response),
-            shutdown: method == "shutdown",
+            response: respond.then_some(response),
+            shutdown,
         })
     }
 
     // Only compile and load create handles. If the caller never gets
     // the reply there is nobody to call `release`.
-    fn discard_handle(&self, response: &Json) {
-        if let Some(handle) = response["result"]["handle"].as_str() {
+    fn discard_handle(&self, response: &Response) {
+        if let ResponseBody::Result(result) = &response.body
+            && let Some(handle) = result["handle"].as_str()
+        {
             self.programs
                 .lock()
                 .unwrap_or_else(|poisoned| poisoned.into_inner())
@@ -504,6 +650,7 @@ impl Server {
                 "lina": env!("CARGO_PKG_VERSION"),
                 "protocol": PROTOCOL_VERSION,
                 "max_chunk_bytes": self.chunk_limit(),
+                "max_inline_bytes": INLINE_BYTES.min(self.chunk_limit()),
             })),
             "shutdown" => Ok(Json::Null),
             other => Err(RpcError::new(
@@ -561,12 +708,17 @@ impl Server {
             .collect();
         let output = script.output().map(|output| json!({"mime": output.mime}));
         let requests_streaming = script.requests_streaming();
+        let projection = script.projection_plan();
         let handle = format!("h{}", self.next_handle.fetch_add(1, Ordering::Relaxed));
         self.programs
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner())
             .insert(handle.clone(), script);
-        json!({"handle": handle, "inputs": inputs, "output": output, "requests_streaming": requests_streaming})
+        let mut result = json!({"handle": handle, "inputs": inputs, "output": output, "requests_streaming": requests_streaming});
+        if let Some(plan) = projection {
+            result["projection_plan"] = json!(plan);
+        }
+        result
     }
 
     fn script(&self, handle: &str) -> Result<lina::Script, RpcError> {
@@ -641,7 +793,7 @@ impl Server {
         params: RunStreamParams,
         payload_reader: &mut R,
         output_writer: &mut W,
-    ) -> Result<Json, RpcError> {
+    ) -> Result<ResponseBody, RpcError> {
         let script = self.script(&params.handle)?;
         let inputs = Self::inputs(params.inputs, true)?.reader(
             "payload",
@@ -655,10 +807,10 @@ impl Server {
         drop(options);
         let logs = collect_logs(&logs);
         match result {
-            Ok(info) => Ok(json!({
-                "mime": info.mime,
-                "streamed": info.streamed,
-                "logs": logs,
+            Ok(info) => Ok(ResponseBody::Stream(StreamResult {
+                mime: info.mime,
+                streamed: info.streamed,
+                logs,
             })),
             Err(error) => {
                 let mut error = script_error(&error, Some(script.source()));
@@ -796,6 +948,22 @@ struct ResponseFrame {
     limit: usize,
 }
 
+impl ResponseFrame {
+    fn encode(&mut self, response: &mut Response) -> serde_json::Result<()> {
+        self.bytes.clear();
+        let result = serde_json::to_writer(&mut *self, &response);
+        // The optional compile/load hint must never cost the caller its handle.
+        if result.is_err()
+            && let ResponseBody::Result(Json::Object(fields)) = &mut response.body
+            && fields.remove("projection_plan").is_some()
+        {
+            self.bytes.clear();
+            return serde_json::to_writer(self, &response);
+        }
+        result
+    }
+}
+
 impl Write for ResponseFrame {
     fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
         if buf.len() > self.limit - self.bytes.len() {
@@ -886,6 +1054,7 @@ struct ChunkedWriter<'a, W: Write> {
     limit: usize,
     buf: Vec<u8>,
     failed: bool,
+    defer_flush: bool,
 }
 
 impl<'a, W: Write> ChunkedWriter<'a, W> {
@@ -893,15 +1062,22 @@ impl<'a, W: Write> ChunkedWriter<'a, W> {
         Self {
             inner,
             limit,
-            buf: Vec::with_capacity(limit),
+            // Small replies need only a fraction of a full 64 KiB chunk.
+            // Grow on demand without changing the negotiated frame size.
+            buf: Vec::with_capacity(limit.min(1024)),
             failed: false,
+            defer_flush: false,
         }
     }
 
     fn finish(mut self) -> io::Result<()> {
         self.flush()?;
         if let Some(writer) = self.inner {
-            write_frame(writer, &[])?;
+            if self.defer_flush {
+                append_frame(writer, &[])?;
+            } else {
+                write_frame(writer, &[])?;
+            }
         }
         Ok(())
     }
@@ -928,7 +1104,10 @@ impl<W: Write> Write for ChunkedWriter<'_, W> {
             && !self.buf.is_empty()
         {
             self.failed = true;
-            write_frame(*writer, &self.buf)?;
+            append_frame(*writer, &self.buf)?;
+            if !self.defer_flush {
+                writer.flush()?;
+            }
             self.failed = false;
             self.buf.clear();
         }
@@ -939,6 +1118,14 @@ impl<W: Write> Write for ChunkedWriter<'_, W> {
 /// Serves requests from `reader` until it ends, in order.
 pub fn serve_stream(server: &Server, reader: &mut impl Read, writer: &mut impl Write) -> Ending {
     let limit = server.defaults.max_message_bytes;
+    // Process requests serially and expose only the bytes read this time.
+    // The extra byte detects oversized inline payloads before execution.
+    let mut inline = [0; INLINE_BYTES + 1];
+    let mut last = None;
+    let mut frame = ResponseFrame {
+        bytes: Vec::new(),
+        limit,
+    };
     loop {
         let body = match read_frame(reader, limit) {
             Ok(Some(body)) => body,
@@ -949,36 +1136,36 @@ pub fn serve_stream(server: &Server, reader: &mut impl Read, writer: &mut impl W
                     FrameError::TooLarge { .. } => rpc::INVALID_REQUEST,
                     _ => rpc::PARSE_ERROR,
                 };
-                let response = error_response(Json::Null, &RpcError::new(code, error.to_string()));
-                let _ = write_frame(writer, response.to_string().as_bytes());
+                let response = error_response(Json::Null, RpcError::new(code, error.to_string()));
+                let _ = write_frame(writer, json!(response).to_string().as_bytes());
                 return Ending::Broken;
             }
         };
-        let reply = match server.handle_io(&body, reader, writer) {
+        let reply = match server.handle_io(&body, reader, writer, &mut inline, &mut last) {
             Ok(reply) => reply,
             Err(error) => {
                 eprintln!("lina serve: broken stream: {error}");
                 return Ending::Broken;
             }
         };
-        if let Some(response) = reply.response {
-            let mut frame = ResponseFrame {
-                bytes: Vec::new(),
-                limit,
-            };
-            if serde_json::to_writer(&mut frame, &response).is_err() {
+        if let Some(mut response) = reply.response {
+            if frame.encode(&mut response).is_err() {
                 server.discard_handle(&response);
                 let error = RpcError::new(
                     rpc::INTERNAL_ERROR,
                     format!("the response exceeds {limit} bytes"),
                 );
-                let error = error_response(response["id"].clone(), &error);
-                frame.bytes = error.to_string().into_bytes();
+                let error = error_response(response.id.clone(), error);
+                frame.bytes = json!(error).to_string().into_bytes();
             }
             if let Err(error) = write_frame(writer, &frame.bytes) {
                 server.discard_handle(&response);
                 eprintln!("lina serve: cannot write a response: {error}");
                 return Ending::Broken;
+            }
+            // Do not retain large results on long-lived connections.
+            if frame.bytes.capacity() > STREAM_CHUNK_BYTES {
+                frame.bytes = Vec::new();
             }
         }
         if reply.shutdown {
@@ -1164,10 +1351,129 @@ mod tests {
     }
 
     fn call(server: &Server, request: Json) -> Json {
-        server
-            .handle(request.to_string().as_bytes())
-            .response
-            .unwrap()
+        json!(
+            server
+                .handle(request.to_string().as_bytes())
+                .response
+                .unwrap()
+        )
+    }
+
+    #[test]
+    fn compile_and_load_share_the_resolved_projection() {
+        let server = Server::new(Vec::new(), Defaults::default());
+        let source = "%lina 0.1\ninput payload application/json streaming=true\noutput application/json indent=false\n---\n(payload filter ($.z >= 1.25 && $.ok == true)) map {n: sizeOf($.items), i: $$}";
+        let compiled = call(
+            &server,
+            json!({"id":1, "method":"compile", "params":{"source":source}}),
+        );
+        let result = &compiled["result"];
+        let plan = &result["projection_plan"];
+        assert_eq!(plan["version"], 2, "{compiled}");
+        assert_eq!(plan["input"], "Rows");
+        assert_eq!(plan["indent"], false);
+        assert_eq!(plan["fields"][0], json!({"name":"items", "size_only":true}));
+        assert_eq!(
+            plan["filters"][0]["And"][0]["Compare"],
+            json!({
+                "slot":2, "op":">=", "value":{"unscaled":125, "scale":2}
+            })
+        );
+        assert_eq!(plan["output"]["Object"][1]["read"], "Index");
+        let saved = call(
+            &server,
+            json!({"id":2, "method":"serialize", "params":{"handle":result["handle"]}}),
+        );
+        let loaded = call(
+            &server,
+            json!({"id":3, "method":"load", "params":saved["result"]}),
+        );
+        assert_eq!(loaded["result"]["projection_plan"], *plan);
+    }
+
+    #[test]
+    fn document_projections_use_resolved_names_and_exact_integer_operands() {
+        let server = Server::new(Vec::new(), Defaults::default());
+        for (expression, input, output) in [
+            (
+                "payload + 7",
+                "Number",
+                json!({"Scalar":{"left":"Payload","op":"+","right":{"Integer":7}}}),
+            ),
+            (
+                "{id:payload.id, cost:payload.qty * payload.price, count:sizeOf(payload.lines)}",
+                "Object",
+                json!({"Object":[
+                    {"key":"id","read":{"Field":0}},
+                    {"key":"cost","read":{"left":{"Field":1},"op":"*","right":{"Field":2}}},
+                    {"key":"count","read":{"Size":3}}
+                ]}),
+            ),
+        ] {
+            let source =
+                format!("%lina 0.1\noutput application/json indent=false\n---\n{expression}");
+            let reply = call(
+                &server,
+                json!({"id":1,"method":"compile","params":{"source":source}}),
+            );
+            let result = &reply["result"];
+            let plan = &result["projection_plan"];
+            assert_eq!(plan["input"], input, "{reply}");
+            assert_eq!(plan["version"], 2);
+            assert_eq!(plan["output"], output);
+            assert_eq!(plan["filters"], json!([]));
+            let saved = call(
+                &server,
+                json!({"id":2,"method":"serialize","params":{"handle":result["handle"]}}),
+            );
+            let loaded = call(
+                &server,
+                json!({"id":3,"method":"load","params":saved["result"]}),
+            );
+            assert_eq!(loaded["result"]["projection_plan"], *plan);
+        }
+    }
+
+    #[test]
+    fn omits_unsafe_projections() {
+        let server = Server::new(Vec::new(), Defaults::default());
+        for body in [
+            "output application/json skipNullOn=\"everywhere\"\n---\npayload map $.id",
+            "output application/json writeAttributes=true\n---\npayload map $.id",
+            "output application/json duplicateKeyAsArray=true\n---\npayload map $.id",
+            "output application/json encoding=\"UTF-16\"\n---\npayload map $.id",
+            "output application/csv\n---\npayload map {id: $.id}",
+            "input payload application/csv\n---\npayload map $.id",
+            "input payload: Array<Object>\n---\npayload map $.id",
+            "input other application/json\n---\npayload map $.id",
+            "---\npayload.items map $.id",
+            "---\npayload map log($.id)",
+            "---\npayload map $.id.^raw",
+            "---\npayload map ($.id + other)",
+            "input payload: Number\n---\npayload + 1",
+            "input payload application/json streaming=true\n---\n{v:payload.v}",
+            "output application/json skipNullOn=\"everywhere\"\n---\n{v:payload.v}",
+            "output application/xml\n---\n{v:payload.v}",
+            "var sizeOf = (a) -> 17\n---\n{n:sizeOf(payload.lines)}",
+            "---\nsizeOf(payload.lines)",
+            "---\n{v:log(payload.x)}",
+            "---\n{x:payload.a.b}",
+            "---\n{n:sizeOf(payload.a), v:payload.a}",
+            "---\npayload + other",
+            "---\npayload / 2",
+            "---\npayload + 0.25",
+            "---\npayload + 2147483648",
+            "---\npayload.a * (payload.b + 1)",
+            "---\npayload + payload.a",
+        ] {
+            let source = format!("%lina 0.1\n{body}");
+            let reply = call(
+                &server,
+                json!({"id":1, "method":"compile", "params":{"source":source}}),
+            );
+            assert!(reply["result"]["handle"].is_string(), "{body}: {reply}");
+            assert!(reply["result"].get("projection_plan").is_none(), "{body}");
+        }
     }
 
     #[test]
@@ -1200,6 +1506,69 @@ mod tests {
             json!({"id": 4, "method": "release", "params": {"handle": handle}}),
         );
         assert_eq!(again["error"]["data"]["code"], CODE_UNKNOWN_HANDLE);
+    }
+
+    const FIVE_COLUMNS: &str = "payload map {a: $.a,b:$.b,c:$.c,d:$.d,e:$.e}";
+
+    fn small_server() -> Server {
+        Server::new(
+            Vec::new(),
+            Defaults {
+                max_message_bytes: 512,
+                ..Defaults::default()
+            },
+        )
+    }
+
+    fn assert_compact_handle(server: &Server, bytes: &[u8]) {
+        let reply = serde_json::from_slice::<Json>(bytes).unwrap();
+        let result = &reply["result"];
+        assert!(result.get("projection_plan").is_none());
+        let handle = result["handle"].as_str().expect("expected a handle");
+        assert!(server.script(handle).unwrap().projection_plan().is_some());
+    }
+
+    #[test]
+    fn compile_omits_oversized_projection() {
+        let server = small_server();
+        let request = json!({"id":1,"method":"compile","params":{"source":FIVE_COLUMNS}});
+        let wire = frame(request.to_string().as_bytes());
+        let mut out = Vec::new();
+        assert_eq!(
+            serve_stream(&server, &mut wire.as_slice(), &mut out),
+            Ending::Eof
+        );
+        assert_compact_handle(
+            &server,
+            &read_frame(&mut out.as_slice(), 512).unwrap().unwrap(),
+        );
+    }
+
+    #[test]
+    fn load_omits_oversized_projection() {
+        let server = small_server();
+        let compiled = call(
+            &server,
+            json!({"id":1,"method":"compile","params":{"source":FIVE_COLUMNS}}),
+        );
+        let saved = call(
+            &server,
+            json!({"id":2,"method":"serialize","params":{"handle":compiled["result"]["handle"]}}),
+        );
+        // The base64 program itself exceeds 512 bytes. Dispatch directly to
+        // exercise the same bounded response writer without relaxing read_frame.
+        let request = json!({"id":3,"method":"load","params":saved["result"]});
+        let mut response = server
+            .handle(request.to_string().as_bytes())
+            .response
+            .unwrap();
+        assert!(json!(&response)["result"]["projection_plan"].is_object());
+        let mut frame = ResponseFrame {
+            bytes: Vec::new(),
+            limit: server.defaults.max_message_bytes,
+        };
+        frame.encode(&mut response).unwrap();
+        assert_compact_handle(&server, &frame.bytes);
     }
 
     #[test]
@@ -1235,7 +1604,7 @@ mod tests {
     #[test]
     fn reports_protocol_errors() {
         let server = Server::new(Vec::new(), Defaults::default());
-        let parse = server.handle(b"{nope").response.unwrap();
+        let parse = json!(server.handle(b"{nope").response.unwrap());
         assert_eq!(parse["error"]["code"], rpc::PARSE_ERROR);
         assert_eq!(parse["id"], Json::Null);
         let batch = call(&server, json!([]));
@@ -1259,6 +1628,91 @@ mod tests {
         assert_eq!(twice["error"]["code"], rpc::INVALID_PARAMS, "{twice}");
         let notification = server.handle(br#"{"method": "version"}"#);
         assert!(notification.response.is_none());
+    }
+
+    #[test]
+    fn repeated_stream_headers_validate_the_id_and_all_options() {
+        let mut last = None;
+        let request = |id: &str, extra: &str| {
+            format!(
+                r#"{{"jsonrpc":"2.0","id":{id},"method":"run_stream","params":{{"handle":"h1"{extra}}}}}"#
+            )
+        };
+        for (id, steps) in [(9, 3), (10, 3), (u64::MAX, 4), (0, 3)] {
+            let text = request(
+                &id.to_string(),
+                &format!(r#","options":{{"max_steps":{steps}}}"#),
+            );
+            let Ok((Some(actual), Call::Stream(Ok(params)))) =
+                Server::parse_request(text.as_bytes(), &mut last)
+            else {
+                panic!("expected a stream request");
+            };
+            assert_eq!(actual, id);
+            assert_eq!(params.options.unwrap().max_steps, Some(steps));
+        }
+        let options = r#","options":{"max_steps":3}"#;
+        for invalid in ["01", "123x", ""] {
+            let text = request(invalid, options);
+            assert!(Server::parse_request(text.as_bytes(), &mut last).is_err());
+        }
+        for extra in [
+            r#","inputs":[{"name":"user","data":"eA=="}]"#,
+            r#","options":{"properties":{"user":"private"}}"#,
+        ] {
+            let mut empty = None;
+            let text = request("1", extra);
+            assert!(Server::parse_request(text.as_bytes(), &mut empty).is_ok());
+            assert!(empty.is_none());
+        }
+    }
+
+    #[test]
+    fn stream_headers_keep_json_rpc_ids_and_recover_after_invalid_params() {
+        let server = Server::new(Vec::new(), Defaults::default());
+        let compiled = call(
+            &server,
+            json!({"method":"compile", "id":1,
+                "params":{"source":"%lina 0.1\noutput text/plain\n---\npayload"}}),
+        );
+        let params = json!({"handle":compiled["result"]["handle"],"payload_mime":"text/plain","inline":true});
+        let mut wire = Vec::new();
+        for request in [
+            json!({"jsonrpc":"2.0","method":"run_stream","params":params}),
+            json!({"jsonrpc":"2.0","method":"run_stream","id":9,"params":{"handle":"h","bogus":1}}),
+            json!({"jsonrpc":"2.0","method":"run_stream","id":u64::MAX,"params":params}),
+            json!({"jsonrpc":"2.0","method":"run_stream","id":"abc","params":params}),
+            json!({"method":"run_stream","id":null,"params":params}),
+        ] {
+            wire.extend(frame(request.to_string().as_bytes()));
+            wire.extend(frame(b"abc"));
+            wire.extend(frame(b""));
+        }
+        wire.extend(frame(br#"{"jsonrpc":"2.0","method":"version","id":42}"#));
+        let mut out = Vec::new();
+        assert_eq!(
+            serve_stream(&server, &mut wire.as_slice(), &mut out),
+            Ending::Eof
+        );
+        let mut reader = out.as_slice();
+        let mut next = || read_frame(&mut reader, 65536).unwrap().unwrap();
+        // The notification produces no frames. The invalid request has an
+        // empty payload and an error, then normal inline calls resume.
+        assert!(next().is_empty());
+        let error: Json = serde_json::from_slice(&next()).unwrap();
+        assert_eq!(error["id"], 9);
+        assert_eq!(error["error"]["code"], rpc::INVALID_PARAMS);
+        for id in [json!(u64::MAX), json!("abc"), Json::Null] {
+            assert_eq!(next(), b"abc");
+            assert!(next().is_empty());
+            let reply: Json = serde_json::from_slice(&next()).unwrap();
+            assert_eq!(reply["id"], id);
+            assert!(reply.get("result").is_some());
+        }
+        let version: Json = serde_json::from_slice(&next()).unwrap();
+        assert_eq!(version["id"], 42);
+        assert!(version.get("result").is_some());
+        assert!(reader.is_empty());
     }
 
     #[test]
@@ -1419,6 +1873,59 @@ mod tests {
         );
         let result: Json = serde_json::from_slice(&next()).unwrap();
         assert_eq!(result["id"], 3);
+        assert!(reader.is_empty());
+    }
+
+    #[test]
+    fn inline_stream_bounds_apply_across_frames_and_preserve_the_next_request() {
+        let server = Server::new(Vec::new(), Defaults::default());
+        let compiled = call(
+            &server,
+            json!({"method":"compile", "id":1,
+            "params":{"source":"%lina 0.1\noutput text/plain\n---\npayload"}}),
+        );
+        let params = json!({"handle":compiled["result"]["handle"],"payload_mime":"text/plain","inline":true});
+        let mut wire = Vec::new();
+        for len in [0, INLINE_BYTES, INLINE_BYTES + 1, 3] {
+            write_frame(
+                &mut wire,
+                format!(
+                    r#"{{"jsonrpc":"2.0","id":{len},"method":"run_stream","params":{params}}}"#
+                )
+                .as_bytes(),
+            )
+            .unwrap();
+            for chunk in vec![b'x'; len].chunks(1000) {
+                write_frame(&mut wire, chunk).unwrap();
+            }
+            write_frame(&mut wire, &[]).unwrap();
+        }
+        let mut out = Vec::new();
+        assert_eq!(
+            serve_stream(&server, &mut wire.as_slice(), &mut out),
+            Ending::Eof
+        );
+        let mut reader = out.as_slice();
+        let mut next = || read_frame(&mut reader, 65536).unwrap().unwrap();
+        for len in [0, INLINE_BYTES, INLINE_BYTES + 1, 3] {
+            let mut payload = Vec::new();
+            loop {
+                let part = next();
+                if part.is_empty() {
+                    break;
+                }
+                payload.extend(part);
+            }
+            let response: Json = serde_json::from_slice(&next()).unwrap();
+            assert_eq!(response["id"], len);
+            if len > INLINE_BYTES {
+                assert!(payload.is_empty());
+                assert_eq!(response["error"]["code"], rpc::INVALID_PARAMS);
+            } else {
+                assert!(response.get("result").is_some(), "{response}");
+                assert_eq!(payload, vec![b'x'; len]);
+            }
+        }
         assert!(reader.is_empty());
     }
 

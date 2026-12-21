@@ -1,7 +1,7 @@
 #![no_main]
 
-//! Reads arbitrary bytes as JSON, NDJSON or CSV both as a whole and record
-//! by record, and writes what was read both ways too. The two ways must
+//! Reads JSON, NDJSON, CSV and XML both as a whole and record
+//! by record. For the first three it also writes both ways. The two ways must
 //! agree: the streamed records are the items of the whole document (a JSON
 //! document that is not an array is its only record), an input one way
 //! rejects the other rejects too, the JSON reader of a stream gives the
@@ -15,13 +15,16 @@
 use std::io::Read;
 
 use libfuzzer_sys::fuzz_target;
-use lina_formats::{Properties, RecordWriter, read_input, read_input_from, read_records, write};
+use lina_formats::{
+    Properties, RecordWriter, read_input, read_input_from, read_records, read_records_at, write,
+};
 use lina_value::Value;
 
 const MIMES: &[&str] = &[
     "application/json",
     "application/x-ndjson",
     "application/csv",
+    "application/xml",
 ];
 
 /// Returns at most `chunk` bytes per read.
@@ -50,6 +53,34 @@ fn reader_properties(mime: &str) -> Properties {
     }
 }
 
+/// Selecting the root as a single record must preserve the entire tree.
+/// Only the outer document holds metadata about the XML declaration or DTD.
+fn check_xml(bytes: &[u8], chunk: usize, support_dtd: bool) {
+    let mime = "application/xml";
+    let props = Properties::new()
+        .with("supportDtd", support_dtd)
+        .with("maxEntityCount", 1000)
+        .with("maxEntitySize", 1 << 20);
+    let whole = read_input(mime, bytes, &props);
+    let root = whole
+        .as_ref()
+        .ok()
+        .and_then(Value::as_object)
+        .and_then(|object| object.keys().next())
+        .map_or_else(|| "root".to_owned(), |key| key.name.to_string());
+    let streamed = read_records_at(mime, Chunked { bytes, chunk }, &props, &[root])
+        .and_then(|records| records.collect::<Result<Vec<_>, _>>());
+    match (&whole, &streamed) {
+        (Ok(doc), Ok(items)) => assert_eq!(
+            items.as_slice(),
+            std::slice::from_ref(doc.plain()),
+            "XML read in {chunk}-byte pieces"
+        ),
+        (Err(_), Err(_)) => {}
+        _ => panic!("XML read in {chunk}-byte pieces: whole {whole:?}, streamed {streamed:?}"),
+    }
+}
+
 fuzz_target!(|data: &[u8]| {
     let Some((selector, bytes)) = data.split_first() else {
         return;
@@ -59,6 +90,10 @@ fuzz_target!(|data: &[u8]| {
     // Small reads find boundary bugs in small inputs; on large ones they
     // only take time.
     if chunk < 64 && bytes.len() > 1 << 16 {
+        return;
+    }
+    if mime == "application/xml" {
+        check_xml(bytes, chunk, selector & 128 != 0);
         return;
     }
     let reading = reader_properties(mime);

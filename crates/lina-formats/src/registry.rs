@@ -253,24 +253,32 @@ pub fn formats() -> &'static [FormatInfo] {
 /// JSON. `text/csv` is CSV, `application/octet-stream` and `binary` are
 /// binary, `multipart/*` is multipart.
 pub fn resolve_mime(name_or_id: &str) -> Option<&'static FormatInfo> {
-    let base = name_or_id.split(';').next().unwrap_or(name_or_id).trim();
-    let lower = base.to_ascii_lowercase();
-    if !lower.contains('/') {
-        return FORMATS.iter().find(|info| info.id == lower);
-    }
-    if let Some(info) = FORMATS
-        .iter()
-        .find(|info| info.mime == lower || info.aliases.contains(&lower.as_str()))
-    {
+    let base = name_or_id
+        .split_once(';')
+        .map_or(name_or_id, |(name, _)| name)
+        .trim();
+    let Some((kind, subtype)) = base.split_once('/') else {
+        return FORMATS
+            .iter()
+            .find(|info| info.id.eq_ignore_ascii_case(base));
+    };
+    if let Some(info) = FORMATS.iter().find(|info| {
+        info.mime.eq_ignore_ascii_case(base)
+            || info
+                .aliases
+                .iter()
+                .any(|alias| alias.eq_ignore_ascii_case(base))
+    }) {
         return Some(info);
     }
-    let (kind, subtype) = lower.split_once('/')?;
     if kind.is_empty() || subtype.is_empty() {
         return None;
     }
-    if kind == "multipart" {
+    if kind.eq_ignore_ascii_case("multipart") {
         return FORMATS.iter().find(|info| info.format == Format::Multipart);
     }
+    let lower = subtype.to_ascii_lowercase();
+    let subtype = lower.as_str();
     if let Some(info) = FORMATS.iter().find(|info| {
         info.any_type && info.mime.split_once('/').map(|(_, own)| own) == Some(subtype)
     }) {
@@ -289,6 +297,10 @@ mod tests {
     fn resolves_names_aliases_and_suffixes() {
         let format = |name| resolve_mime(name).map(|info| info.format);
         assert_eq!(format("json"), Some(Format::Json));
+        assert_eq!(format(" JsOn ; charset=utf-8"), Some(Format::Json));
+        assert_eq!(format("TEXT/JSON"), Some(Format::Json));
+        assert_eq!(format("Foo/HAL+JsOn"), Some(Format::Json));
+        assert_eq!(format("MULTIPART/form-data"), Some(Format::Multipart));
         assert_eq!(format("application/JSON"), Some(Format::Json));
         assert_eq!(
             format("application/json; charset=UTF-8"),

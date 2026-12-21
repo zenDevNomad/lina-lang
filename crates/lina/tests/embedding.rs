@@ -31,6 +31,30 @@ fn functions_do_not_access_slots_from_an_independent_run() {
 }
 
 #[test]
+fn distinct_captureless_closures_still_use_call_depth() {
+    // Both closures have the same body and no captures. Only a tail call
+    // to the very same closure may reuse the current call frame.
+    let script = Engine::new()
+        .compile(
+            "var make = () -> (next, again) -> if (again) next(next, false) else 42
+             var first = make()
+             var second = make()
+             ---
+             first(if (payload) first else second, true)",
+        )
+        .unwrap();
+    let run = |same, depth| {
+        let inputs = HashMap::from([("payload".to_owned(), Value::Bool(same))]);
+        let mut options = RunOptions::default();
+        options.limits.max_call_depth = depth;
+        script.evaluate(&inputs, &options)
+    };
+    assert_eq!(run(true, 2).unwrap(), Value::from(42_i64));
+    assert_eq!(run(false, 2).unwrap_err().code, "LR010");
+    assert_eq!(run(false, 3).unwrap(), Value::from(42_i64));
+}
+
+#[test]
 fn syntax_errors_fail_compilation() {
     let error = Engine::new()
         .compile("%lina 0.1\nvar x =\n--- x")
@@ -429,6 +453,69 @@ fn evaluate_with(script: &str, limits: lina::Limits) -> Result<Value, lina::Erro
     script.evaluate(&HashMap::new(), &options)
 }
 
+/// Range sums use an arithmetic series. They can beat a short deadline,
+/// but must still account for each item and respect an expired deadline.
+#[test]
+fn range_sums_finish_without_iteration_and_charge_the_full_range() {
+    let source = "sum(to(1, 100000000))";
+    let limits = |timeout, max_steps| lina::Limits {
+        timeout: Some(timeout),
+        max_steps,
+        ..lina::Limits::default()
+    };
+    let deadline = std::time::Duration::from_millis(50);
+    let sum = evaluate_with(source, limits(deadline, u64::MAX)).unwrap();
+    assert_eq!(sum, Value::from(5_000_000_050_000_000_i64));
+    let limited = evaluate_with(source, limits(deadline, 99_999_999)).unwrap_err();
+    assert!(matches!(
+        limited.kind,
+        ErrorClass::Runtime(lina::ErrorKind::Limit)
+    ));
+    let expired = evaluate_with(source, limits(std::time::Duration::ZERO, u64::MAX)).unwrap_err();
+    assert!(matches!(
+        expired.kind,
+        ErrorClass::Runtime(lina::ErrorKind::Cancelled)
+    ));
+}
+
+#[test]
+fn range_slices_and_extrema_skip_unneeded_items() {
+    let limits = || lina::Limits {
+        timeout: Some(std::time::Duration::from_millis(100)),
+        ..lina::Limits::default()
+    };
+    for (script, expected) in [
+        ("to(1, 100000000) take 3", "[1, 2, 3]"),
+        ("to(100000000, 1) drop 99999997", "[3, 2, 1]"),
+        (
+            "slice(to(-99999999, 0), 99999997, 100000000)",
+            "[-2, -1, 0]",
+        ),
+        ("takeWhile(to(1, 100000000), (x) -> x < 3)", "[1, 2]"),
+        ("dropWhile(to(1, 3), (x) -> x < 3)", "[3]"),
+        ("slice(to(1, 100000000), 3, 0)", "[]"),
+        ("min(to(100000000, 1))", "1"),
+        ("max(to(1, 100000000))", "100000000"),
+    ] {
+        let value = evaluate_with(script, limits()).unwrap();
+        assert_eq!(format!("{value:?}"), expected, "{script}");
+    }
+    for script in ["min(to(10, 1))", "max(to(1, 10))"] {
+        let error = evaluate_with(
+            script,
+            lina::Limits {
+                max_steps: 9,
+                ..limits()
+            },
+        )
+        .unwrap_err();
+        assert!(matches!(
+            error.kind,
+            ErrorClass::Runtime(lina::ErrorKind::Limit)
+        ));
+    }
+}
+
 /// Builtins iterate ranges without building them, and stop at the time
 /// limit while they build one.
 #[test]
@@ -439,14 +526,13 @@ fn ranges_stop_at_the_time_limit() {
         "to(1, 100000000) reduce ($$ + $)",
         "sizeOf(to(1, 100000000) map $)",
         "sizeOf(to(1, 100000000) filter (n) -> true)",
-        "sum(to(1, 100000000))",
-        "max(to(1, 100000000))",
+        "maxBy(to(1, 100000000), (x) -> x)",
         "sizeOf(to(1, 99999990) ++ to(1, 10))",
         "sizeOf(to(1, 100000000) as Array)",
         "sizeOf(to(1, 100000000)[0 to -1])",
         "sizeOf(flatten([to(1, 100000000)]))",
         "sizeOf(to(1, 100000000) + 1)",
-        "sizeOf(to(1, 100000000) take 5)",
+        "sizeOf(to(1, 100000000) take 99999999)",
         "sizeOf(to(1, -9223372036854775808) orderBy ((x, i) -> 1))",
     ] {
         let started = std::time::Instant::now();

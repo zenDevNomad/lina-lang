@@ -25,10 +25,46 @@ pub use number::{ArithmeticError, DIVISION_PRECISION, MAX_DIGITS, Number};
 pub use object::{Attributes, Interner, Key, KeyData, Namespace, Object, ObjectBuilder, QName};
 pub use pattern::{Captures, MatchLimit, Pattern, PatternError};
 pub use temporal::{Date, LocalDateTime, LocalTime, Offset, OffsetTime, Period, TimeZone, Zoned};
-pub use types::{FieldType, FunctionType, ObjectType, ParamType, Type, TypeReference};
+pub use types::{
+    FieldType, Fields, FunctionType, ObjectType, ParamType, ResolvedType, Type, TypeReference,
+};
 pub use walk::{Cancellation, DropScope, WalkBudget, drop_later, stopping, take_stopped_walk};
 
 pub use bigdecimal::{BigDecimal, RoundingMode};
+
+/// A field borrowed from one input record. A projected array can only
+/// be observed through its length. The reader owns all borrowed text.
+#[doc(hidden)]
+#[derive(Clone, Copy)]
+pub enum FieldRef<'a> {
+    Null,
+    Bool(bool),
+    Text(&'a str),
+    Decimal { unscaled: i64, scale: u8 },
+    Count(usize),
+}
+
+impl FieldRef<'_> {
+    pub fn to_value(self) -> Value {
+        match self {
+            Self::Null => Value::Null,
+            Self::Bool(b) => Value::Bool(b),
+            Self::Text(text) => Value::from(text),
+            Self::Decimal { unscaled, scale } => {
+                Value::Number(Number::from_scaled_i64(unscaled, scale))
+            }
+            Self::Count(n) => Value::from(n),
+        }
+    }
+
+    pub fn object(fields: &[(&Key, FieldRef<'_>)]) -> Value {
+        Value::Object(Object::from_exact(
+            fields
+                .iter()
+                .map(|(key, value)| ((*key).clone(), value.to_value())),
+        ))
+    }
+}
 
 /// Shared, immutable string.
 pub type Str = Arc<str>;
@@ -107,6 +143,24 @@ impl Range {
 
     pub fn is_empty(&self) -> bool {
         false
+    }
+
+    /// The sum of the same integers as ItemsIter yields. The last item
+    /// can precede end on targets where the full count exceeds usize.
+    /// Even the sum of all positive i64s fits in i128.
+    pub fn sum(&self) -> Number {
+        let n = self.len() as i128;
+        let first = i128::from(self.start);
+        let last = if self.start <= self.end {
+            first + (n - 1)
+        } else {
+            first - (n - 1)
+        };
+        let sum = (first + last) * n / 2;
+        match i64::try_from(sum) {
+            Ok(value) => Number::from_i64(value),
+            Err(_) => Number::from_bigint(sum.into()),
+        }
     }
 
     pub fn get(&self, index: usize) -> Option<i64> {
@@ -306,6 +360,12 @@ pub trait Callable: Send + Sync + fmt::Debug {
     fn same(&self, _other: &dyn Callable) -> bool {
         false
     }
+
+    /// The identity used by sets and joins. Implementations overriding
+    /// `same` must hash the same identity even across separate reads.
+    fn hash_identity(&self, state: &mut dyn std::hash::Hasher) {
+        state.write_usize(std::ptr::from_ref(self).cast::<()>() as usize);
+    }
 }
 
 #[derive(Clone)]
@@ -433,11 +493,13 @@ impl Value {
     }
 
     /// The value without its metadata.
+    #[inline]
     pub fn plain(&self) -> &Value {
-        match self {
-            Value::Annotated(annotated) => annotated.value.plain(),
-            other => other,
+        let mut value = self;
+        while let Value::Annotated(annotated) = value {
+            value = &annotated.value;
         }
+        value
     }
 
     pub fn into_plain(self) -> Value {
@@ -873,7 +935,8 @@ impl Value {
             Value::Uri(text) => (19u8, &**text).hash(state),
             Value::Type(_) => 16u8.hash(state),
             Value::Function(function) => {
-                (17u8, Arc::as_ptr(&function.0) as *const () as usize).hash(state)
+                17u8.hash(state);
+                function.0.hash_identity(state);
             }
             // Arrays and objects are hashed by the walk.
             Value::Array(_) | Value::Object(_) | Value::Annotated(_) => 18u8.hash(state),

@@ -13,17 +13,59 @@
 #![allow(clippy::arithmetic_side_effects, clippy::indexing_slicing)]
 
 use std::str::FromStr;
+use std::sync::OnceLock;
 
 use lina_value::temporal::locale::{Locale, NumberSymbols};
-use lina_value::temporal::{self};
+use lina_value::temporal::{self, format::DatePattern};
 use lina_value::{BigDecimal, Number, RoundingMode, Type, Value};
 
 use crate::coerce::FormatOptions;
 use crate::error::{Result, RuntimeError};
 
+/// A literal mask may be used for numbers and dates by the same
+/// expression. Compile only the form actually requested by each value.
+#[derive(Debug)]
+pub(crate) struct Compiled {
+    locale: Locale,
+    decimal: OnceLock<Result<DecimalPattern, String>>,
+    date: OnceLock<Result<DatePattern, String>>,
+}
+
+impl Compiled {
+    pub fn new(locale: Option<&str>) -> Option<Self> {
+        Some(Self {
+            locale: Locale::from_tag(locale).ok()?,
+            decimal: OnceLock::new(),
+            date: OnceLock::new(),
+        })
+    }
+
+    fn date(&self, pattern: &str) -> Result<&DatePattern, String> {
+        self.date
+            .get_or_init(|| DatePattern::new(pattern))
+            .as_ref()
+            .map_err(Clone::clone)
+    }
+
+    fn decimal(&self, pattern: &str) -> Result<&DecimalPattern, String> {
+        self.decimal
+            .get_or_init(|| compile_decimal(pattern, &self.locale))
+            .as_ref()
+            .map_err(Clone::clone)
+    }
+}
+
 /// Formats a value with `options.format`; `None` when there is no pattern
 /// or the value has no pattern-based form (a String keeps its text).
 pub fn format_value(value: &Value, options: &FormatOptions) -> Result<Option<String>> {
+    format_prepared(value, options, None)
+}
+
+pub(crate) fn format_prepared(
+    value: &Value,
+    options: &FormatOptions,
+    prepared: Option<&Compiled>,
+) -> Result<Option<String>> {
     let Some(pattern) = options.format.as_deref() else {
         return Ok(None);
     };
@@ -32,14 +74,29 @@ pub fn format_value(value: &Value, options: &FormatOptions) -> Result<Option<Str
     match value.plain() {
         Value::Number(number) => {
             let mode = rounding_mode(options.mode.as_deref())?;
-            format_number_in(number, pattern, mode, locale)
-                .map(Some)
-                .map_err(failed)
+            match prepared {
+                Some(mask) => mask
+                    .decimal(pattern)
+                    .and_then(|parsed| format_decimal(number, parsed, mode, &mask.locale)),
+                None => format_number_in(number, pattern, mode, locale),
+            }
+            .map(Some)
+            .map_err(failed)
         }
-        other => match temporal::format_with_pattern(other, pattern, locale) {
-            Some(result) => result.map(Some).map_err(failed),
-            None => Ok(None),
-        },
+        other => {
+            let Some(fields) = temporal::pattern_fields(other) else {
+                return Ok(None);
+            };
+            match prepared {
+                Some(mask) => mask
+                    .date(pattern)
+                    .and_then(|date| date.format(&fields, &mask.locale)),
+                None => Locale::from_tag(locale)
+                    .and_then(|locale| temporal::format::format(pattern, &fields, &locale)),
+            }
+            .map(Some)
+            .map_err(failed)
+        }
     }
 }
 
@@ -328,24 +385,19 @@ fn compile_decimal(pattern: &str, locale: &Locale) -> Result<DecimalPattern, Str
         .map(|negative| split_subpattern(negative, locale))
         .transpose()?;
     let (mantissa, exponent_digits) = match positive.body.split_once('E') {
-        Some((mantissa, exponent)) => (mantissa.to_owned(), Some(exponent.len().max(1))),
-        None => (positive.body.clone(), None),
+        Some((mantissa, exponent)) => (mantissa, Some(exponent.len().max(1))),
+        None => (positive.body.as_str(), None),
     };
     if mantissa.matches('.').count() > 1 {
         return Err("the number pattern has more than one `.`".to_owned());
     }
-    let (integer, fraction) = match mantissa.split_once('.') {
-        Some((integer, fraction)) => (integer.to_owned(), Some(fraction.to_owned())),
-        None => (mantissa.clone(), None),
-    };
+    let (integer, fraction) = mantissa.split_once('.').unwrap_or((mantissa, ""));
     let grouping = integer
         .rfind(',')
         .map(|position| integer.len() - position - 1)
         .filter(|size| *size > 0);
-    let integer_digits: String = integer.chars().filter(|ch| *ch != ',').collect();
-    let fraction = fraction.unwrap_or_default();
-    let mut min_integer = integer_digits.chars().filter(|ch| *ch == '0').count();
-    let max_integer = integer_digits.len();
+    let mut min_integer = integer.bytes().filter(|ch| *ch == b'0').count();
+    let max_integer = integer.bytes().filter(|ch| *ch != b',').count();
     // `#.##` behaves as `0.##`: one integer digit is always shown.
     if min_integer == 0 && max_integer > 0 && mantissa.contains('.') {
         min_integer = 1;
@@ -418,15 +470,27 @@ pub fn format_number_in(
 ) -> std::result::Result<String, String> {
     let locale = Locale::from_tag(locale)?;
     let parsed = compile_decimal(pattern, &locale)?;
-    let (grouping_symbol, decimal_symbol) = symbols(&parsed, &locale);
-    let (digits, scale) = number.to_decimal().as_bigint_and_exponent();
+    format_decimal(number, &parsed, mode, &locale)
+}
+
+fn format_decimal(
+    number: &Number,
+    parsed: &DecimalPattern,
+    mode: RoundingMode,
+    locale: &Locale,
+) -> Result<String, String> {
+    let (grouping_symbol, decimal_symbol) = symbols(parsed, locale);
     // Guard absurd values: plain printing of 1E+100000000 is not useful.
-    if scale.unsigned_abs() > 1_000_000 {
+    if number.scale().unsigned_abs() > 1_000_000 {
         return Err("the number is too large to format with a pattern".to_owned());
     }
-    let value = BigDecimal::new(digits, scale - parsed.scale_exponent);
     let negative = number.is_negative();
-    let magnitude = value.abs();
+    let magnitude = if parsed.scale_exponent == 0 {
+        number.abs()
+    } else {
+        let (digits, scale) = number.to_decimal().as_bigint_and_exponent();
+        Number::from_decimal(BigDecimal::new(digits, scale - parsed.scale_exponent).abs())
+    };
     // The digits are rounded as a magnitude, so directed modes flip sides.
     let mode = match (negative, mode) {
         (true, RoundingMode::Ceiling) => RoundingMode::Floor,
@@ -434,10 +498,14 @@ pub fn format_number_in(
         _ => mode,
     };
     let body = match parsed.exponent_digits {
-        Some(exponent_digits) => {
-            scientific(&magnitude, &parsed, exponent_digits, mode, decimal_symbol)
-        }
-        None => plain(&magnitude, &parsed, mode, grouping_symbol, decimal_symbol),
+        Some(exponent_digits) => scientific(
+            &magnitude.to_decimal(),
+            parsed,
+            exponent_digits,
+            mode,
+            decimal_symbol,
+        ),
+        None => plain(&magnitude, parsed, mode, grouping_symbol, decimal_symbol),
     };
     // A negative value the pattern rounds to zero prints no sign, as `-0`
     // and `formatNumber` print none.
@@ -447,58 +515,58 @@ pub fn format_number_in(
     } else {
         (&parsed.positive_prefix, &parsed.positive_suffix)
     };
+    if prefix.is_empty() && suffix.is_empty() {
+        return Ok(body);
+    }
     Ok(format!("{prefix}{body}{suffix}"))
 }
 
 fn plain(
-    magnitude: &BigDecimal,
+    magnitude: &Number,
     pattern: &DecimalPattern,
     mode: RoundingMode,
     grouping_symbol: char,
     decimal_symbol: char,
 ) -> String {
-    let rounded = magnitude.with_scale_round(pattern.max_fraction as i64, mode);
-    let text = Number::from_decimal(rounded).to_plain_string();
-    let (integer, fraction) = text.split_once('.').unwrap_or((&text, ""));
-    let mut fraction = fraction.to_owned();
-    while fraction.len() > pattern.min_fraction && fraction.ends_with('0') {
-        fraction.pop();
-    }
-    while fraction.len() < pattern.min_fraction {
-        fraction.push('0');
-    }
-    let mut integer = if integer == "0" && pattern.min_integer == 0 {
-        String::new()
+    // Extra optional places need no rounding or expansion of the
+    // coefficient. Pad only the places actually required by the mask.
+    let scale = pattern.max_fraction as i64;
+    let text = if magnitude.scale() > scale {
+        magnitude.round_to_scale(scale, mode).to_plain_string()
     } else {
-        integer.to_owned()
+        magnitude.to_plain_string()
     };
-    if integer.len() < pattern.min_integer {
-        integer = format!("{integer:0>width$}", width = pattern.min_integer);
-    }
+    let (integer, fraction) = text.split_once('.').unwrap_or((&text, ""));
+    let fraction = fraction.trim_end_matches('0');
+    let fraction_len = fraction.len().max(pattern.min_fraction);
+    let integer = if integer == "0" && pattern.min_integer == 0 {
+        ""
+    } else {
+        integer
+    };
+    let integer_len = integer.len().max(pattern.min_integer);
+    let mut out = String::with_capacity(integer_len + fraction_len + 4);
     if let Some(size) = pattern.grouping {
-        integer = group(&integer, size, grouping_symbol);
+        let padding = std::iter::repeat_n(b'0', integer_len - integer.len());
+        for (index, digit) in padding.chain(integer.bytes()).enumerate() {
+            if index > 0 && (integer_len - index).is_multiple_of(size) {
+                out.push(grouping_symbol);
+            }
+            out.push(char::from(digit));
+        }
+    } else {
+        out.extend(std::iter::repeat_n('0', integer_len - integer.len()));
+        out.push_str(integer);
     }
-    if integer.is_empty() && fraction.is_empty() {
-        integer.push('0');
+    if integer_len == 0 && fraction_len == 0 {
+        out.push('0');
     }
-    let mut out = integer;
-    if !fraction.is_empty() || pattern.decimal_always_shown {
+    if fraction_len > 0 || pattern.decimal_always_shown {
         out.push(decimal_symbol);
-        out.push_str(&fraction);
+        out.push_str(fraction);
+        out.extend(std::iter::repeat_n('0', fraction_len - fraction.len()));
     }
     out
-}
-
-fn group(digits: &str, size: usize, symbol: char) -> String {
-    let chars: Vec<char> = digits.chars().collect();
-    let mut grouped = String::new();
-    for (index, digit) in chars.iter().enumerate() {
-        if index > 0 && (chars.len() - index).is_multiple_of(size) {
-            grouped.push(symbol);
-        }
-        grouped.push(*digit);
-    }
-    grouped
 }
 
 fn scientific(
@@ -590,7 +658,19 @@ fn scientific(
 /// fit `#,##0.00`. `"12abc"` and `"1.5.5"` give `None` rather than the
 /// part that fits.
 pub fn parse_number(text: &str, options: &FormatOptions) -> Option<Number> {
-    parse_number_in(text, options.format.as_deref()?, options.locale.as_deref())
+    parse_number_prepared(text, options, None)
+}
+
+pub(crate) fn parse_number_prepared(
+    text: &str,
+    options: &FormatOptions,
+    prepared: Option<&Compiled>,
+) -> Option<Number> {
+    let pattern = options.format.as_deref()?;
+    match prepared {
+        Some(mask) => parse_decimal(text, mask.decimal(pattern).ok()?, &mask.locale),
+        None => parse_number_in(text, pattern, options.locale.as_deref()),
+    }
 }
 
 /// Checks a number pattern without using it; an error names what is
@@ -615,7 +695,11 @@ pub fn check_locale(locale: Option<&str>) -> Result<()> {
 pub fn parse_number_in(text: &str, pattern: &str, locale: Option<&str>) -> Option<Number> {
     let locale = Locale::from_tag(locale).ok()?;
     let parsed = compile_decimal(pattern, &locale).ok()?;
-    let (grouping_symbol, decimal_symbol) = symbols(&parsed, &locale);
+    parse_decimal(text, &parsed, &locale)
+}
+
+fn parse_decimal(text: &str, parsed: &DecimalPattern, locale: &Locale) -> Option<Number> {
+    let (grouping_symbol, decimal_symbol) = symbols(parsed, locale);
     // A minus sign or other marker can be a suffix. Strip both ends
     // before scanning the number, including any quoted digits. Where
     // both pairs match, prefer the more specific pair.
@@ -638,7 +722,7 @@ pub fn parse_number_in(text: &str, pattern: &str, locale: Option<&str>) -> Optio
         }
         None => (number, None),
     };
-    let mut digits = String::new();
+    let mut digits = String::with_capacity(number.len());
     let mut integer = 0usize;
     let mut fraction = 0usize;
     let mut decimal = false;
@@ -693,22 +777,19 @@ pub fn parse_number_in(text: &str, pattern: &str, locale: Option<&str>) -> Optio
         digits.push('E');
         digits.push_str(exponent);
     }
-    let number = digits.as_str();
-    // Parsing takes time quadratic in the digits: more than a number may
-    // have are refused unparsed.
-    if Number::literal_digits(number) > lina_value::MAX_DIGITS {
+    let number = Number::parse(&digits)?;
+    if number.scale().unsigned_abs() > 1_000_000 {
         return None;
     }
-    let decimal = BigDecimal::from_str(number).ok()?;
-    let (unscaled, scale) = decimal.as_bigint_and_exponent();
-    if scale.unsigned_abs() > 1_000_000 {
-        return None;
+    let signed = if is_negative { number.neg() } else { number };
+    if parsed.scale_exponent == 0 {
+        return Some(signed);
     }
-    let value = BigDecimal::new(
-        if is_negative { -unscaled } else { unscaled },
+    let (digits, scale) = signed.to_decimal().as_bigint_and_exponent();
+    Some(Number::from_decimal(BigDecimal::new(
+        digits,
         scale + parsed.scale_exponent,
-    );
-    Some(Number::from_decimal(value))
+    )))
 }
 
 /// Parses text in a date pattern into the requested temporal type, with
@@ -718,8 +799,20 @@ pub fn parse_temporal_with(
     ty: &Type,
     options: &FormatOptions,
 ) -> std::result::Result<Value, String> {
+    parse_date_prepared(text, ty, options, None)
+}
+
+pub(crate) fn parse_date_prepared(
+    text: &str,
+    ty: &Type,
+    options: &FormatOptions,
+    prepared: Option<&Compiled>,
+) -> Result<Value, String> {
     let pattern = options.format.as_deref().unwrap_or_default();
-    temporal::parse_with_pattern(text, ty, pattern, options.locale.as_deref())
+    match prepared {
+        Some(mask) => mask.date(pattern)?.parse_value(text, ty, &mask.locale),
+        None => temporal::parse_with_pattern(text, ty, pattern, options.locale.as_deref()),
+    }
 }
 
 /// Parses text in a date pattern into the requested temporal type.

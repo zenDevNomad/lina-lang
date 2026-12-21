@@ -97,6 +97,105 @@ impl StageKind {
     }
 }
 
+mod projection;
+#[doc(hidden)]
+pub use projection::{Mapped, Projection, ProjectionPlan};
+
+/// Avoid evaluating user globals while probing the standard pipeline functions.
+/// A portable projection must be self-contained, including after loading.
+pub fn standalone(program: &Program) -> bool {
+    matches!(program.modules.as_slice(), [module] if module.globals.iter()
+        .all(|global| matches!(global.kind, crate::compile::GlobalKind::Input(_))))
+}
+
+/// The fields a stream pipeline reads before it replaces its input with
+/// the first map result. A true flag means the only use is core `sizeOf`.
+/// Inspect the resolved callbacks so a user function named `sizeOf` cannot
+/// be mistaken for the builtin. An unknown use needs the whole record.
+#[doc(hidden)]
+pub fn projected_fields(
+    program: &Program,
+    stages: &[(StageKind, Span)],
+) -> Option<Vec<(String, bool)>> {
+    use crate::node::{ArrayNode, KeyNameNode, MemberNode, Node};
+    use std::collections::BTreeMap;
+
+    use projection::field;
+    fn reads<'a>(node: &'a Node, fields: &mut BTreeMap<&'a str, bool>, depth: u8) -> Option<()> {
+        // Keep this analysis and the borrowed predicates on a bounded stack.
+        let next = depth.checked_sub(1)?;
+        match node {
+            Node::Const(_) | Node::Local(1) | Node::Capture(_) => {}
+            Node::Binary { left, right, .. }
+            | Node::And(left, right, _)
+            | Node::Or(left, right, _) => {
+                reads(left, fields, next)?;
+                reads(right, fields, next)?;
+            }
+            Node::Object(members) => {
+                for member in members {
+                    let MemberNode::Field {
+                        key,
+                        value,
+                        condition: None,
+                    } = member
+                    else {
+                        return None;
+                    };
+                    if !matches!(key.name, KeyNameNode::Static(_)) || !key.attributes.is_empty() {
+                        return None;
+                    }
+                    reads(value, fields, next)?;
+                }
+            }
+            Node::Select { .. } => {
+                fields.insert(field(node)?, false);
+            }
+            Node::CallBuiltin { id, args, .. }
+                if registry().lookup(crate::registry::CORE, "sizeOf") == Some(*id) =>
+            {
+                let [arg] = args.as_slice() else { return None };
+                fields.entry(field(arg)?).or_insert(true);
+            }
+            _ => return None,
+        }
+        Some(())
+    }
+
+    let main = program.modules.get(program.main as usize)?.main.as_ref()?;
+    let Node::Array(callbacks) = &main.body else {
+        return None;
+    };
+    let mut fields = BTreeMap::new();
+    for ((kind, _), callback) in stages.iter().zip(callbacks) {
+        let ArrayNode::Value(Node::Lambda { template, .. }) = callback else {
+            return None;
+        };
+        if template.params.is_empty()
+            || template
+                .params
+                .iter()
+                .any(|p| p.ty.is_some() || p.default.is_some())
+        {
+            return None;
+        }
+        reads(&template.body, &mut fields, 32)?;
+        match kind {
+            StageKind::Filter => {}
+            StageKind::Map => {
+                return Some(
+                    fields
+                        .into_iter()
+                        .map(|(name, count)| (name.to_owned(), count))
+                        .collect(),
+                );
+            }
+            StageKind::FlatMap => return None,
+        }
+    }
+    None
+}
+
 /// One stage: the function and the index of the next item it sees.
 pub struct Stage {
     kind: StageKind,
@@ -137,8 +236,10 @@ impl Stage {
         match self.kind {
             StageKind::Map => out.push(interp.call(&self.function, &[item, index], self.span)?),
             StageKind::Filter => {
-                let keep = interp.call(&self.function, &[item.clone(), index], self.span)?;
+                let args = [item, index];
+                let keep = interp.call(&self.function, &args, self.span)?;
                 if filter_truthy(&keep)? {
+                    let [item, _] = args;
                     out.push(item);
                 }
             }
@@ -289,7 +390,7 @@ enum FoldState {
     },
     Found(Option<Value>),
     Flag(bool),
-    Accumulator(Option<Value>),
+    Accumulator(Option<crate::accumulate::Acc>),
     Text(Option<String>),
     Indexes(Vec<Value>),
 }
@@ -372,9 +473,11 @@ impl Fold {
             FoldKind::IsEmpty => FoldState::Flag(true),
             FoldKind::Contains => FoldState::Flag(false),
             FoldKind::JoinBy => {
-                separator = coerced_text(&arg).ok_or_else(|| {
-                    crate::eval::expected("joinBy", 1, "String", Some(&arg)).at(span)
-                })?;
+                separator = coerced_text(&arg)
+                    .ok_or_else(|| {
+                        crate::eval::expected("joinBy", 1, "String", Some(&arg)).at(span)
+                    })?
+                    .to_string();
                 FoldState::Text(None)
             }
             FoldKind::Find => FoldState::Indexes(Vec::new()),
@@ -488,19 +591,13 @@ impl Fold {
                 }
             }
             (FoldState::Accumulator(accumulator), _) => {
-                let has_default = crate::eval::param_has_default(&self.arg, 1);
-                *accumulator = Some(match accumulator.take() {
-                    // Without a default, the first item is the accumulator.
-                    None if !has_default => item,
-                    None => {
-                        interp.tick(1)?;
-                        interp.call(&self.arg, std::slice::from_ref(&item), span)?
-                    }
-                    Some(accumulator) => {
-                        interp.tick(1)?;
-                        interp.call(&self.arg, &[item, accumulator], span)?
-                    }
-                });
+                *accumulator = Some(crate::accumulate::feed(
+                    interp,
+                    &self.arg,
+                    accumulator.take(),
+                    item,
+                    span,
+                )?);
             }
             (FoldState::Text(text), _) => {
                 let part = match item.plain() {
@@ -515,8 +612,13 @@ impl Fold {
                         crate::stdlib::core::collections::join_item_error(&item).at(span)
                     })?,
                 };
+                let length = text
+                    .as_ref()
+                    .map_or(0, |prev| prev.len().saturating_add(self.separator.len()))
+                    .saturating_add(part.len());
+                interp.check_string_len(length).map_err(|e| e.at(span))?;
                 match text {
-                    None => *text = Some(part),
+                    None => *text = Some(part.to_string()),
                     Some(text) => {
                         text.push_str(&self.separator);
                         text.push_str(&part);
@@ -525,6 +627,9 @@ impl Fold {
             }
             (FoldState::Indexes(indexes), _) => {
                 if crate::ops::equals(&item, &self.arg) {
+                    interp
+                        .check_len(indexes.len().saturating_add(1))
+                        .map_err(|e| e.at(span))?;
                     indexes.push(Value::from(index));
                 }
             }
@@ -558,7 +663,7 @@ impl Fold {
             }
             FoldState::Found(found) => found.unwrap_or(Value::Null),
             FoldState::Flag(flag) => Value::Bool(flag),
-            FoldState::Accumulator(Some(value)) => value,
+            FoldState::Accumulator(Some(value)) => value.into_value(),
             FoldState::Accumulator(None) => session
                 .interp()
                 .param_default(&self.arg, 1, self.span)?

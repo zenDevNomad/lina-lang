@@ -28,7 +28,7 @@ const ACC: u32 = 1;
 pub(crate) enum Plan<'n> {
     /// Returns `acc` with each part appended in turn (`acc ++ a + b`), or
     /// `acc` itself when there are no parts.
-    Append(Vec<Part<'n>>),
+    Append(smallvec::SmallVec<[Part<'n>; 1]>),
     If {
         condition: &'n Node,
         then: Box<Plan<'n>>,
@@ -52,6 +52,7 @@ pub(crate) struct Part<'n> {
 #[derive(Clone, Copy)]
 enum AppendOp {
     Concat(BuiltinId),
+    Push(BuiltinId),
     Add,
 }
 
@@ -100,7 +101,7 @@ fn body_plan(node: &Node, concat: BuiltinId) -> Option<Plan<'_>> {
             })
         }
         node => {
-            let mut parts = Vec::new();
+            let mut parts = smallvec::SmallVec::new();
             chain(node, concat, &mut parts)?;
             Some(Plan::Append(parts))
         }
@@ -108,20 +109,33 @@ fn body_plan(node: &Node, concat: BuiltinId) -> Option<Plan<'_>> {
 }
 
 /// Collects the parts of `acc ++ a ++ b + c`, which nests to the left.
-fn chain<'n>(node: &'n Node, concat: BuiltinId, parts: &mut Vec<Part<'n>>) -> Option<()> {
+fn chain<'n>(
+    node: &'n Node,
+    concat: BuiltinId,
+    parts: &mut smallvec::SmallVec<[Part<'n>; 1]>,
+) -> Option<()> {
     let (left, part) = match node {
         Node::Local(ACC) => return Some(()),
-        Node::CallBuiltin { id, args, span } if *id == concat => match args.as_slice() {
-            [left, part] => (
-                left,
-                Part {
-                    op: AppendOp::Concat(*id),
-                    node: part,
-                    span: *span,
-                },
-            ),
-            _ => return None,
-        },
+        Node::CallBuiltin { id, args, span }
+            if *id == concat
+                || (registry().get(*id).module == CORE && registry().get(*id).name == "<<") =>
+        {
+            match args.as_slice() {
+                [left, part] => (
+                    left,
+                    Part {
+                        op: if *id == concat {
+                            AppendOp::Concat(*id)
+                        } else {
+                            AppendOp::Push(*id)
+                        },
+                        node: part,
+                        span: *span,
+                    },
+                ),
+                _ => return None,
+            }
+        }
         Node::Binary {
             op: BinaryOp::Add,
             left,
@@ -189,7 +203,7 @@ impl Plan<'_> {
 }
 
 /// An accumulator that can grow in place.
-enum Acc {
+pub(crate) enum Acc {
     Array(Vec<Value>),
     Object(Vec<(Key, Value)>),
     String(String),
@@ -206,13 +220,49 @@ impl Acc {
         }
     }
 
-    fn into_value(self) -> Value {
+    pub(crate) fn into_value(self) -> Value {
         match self {
             Acc::Array(items) => Value::array(items),
             Acc::Object(entries) => Value::Object(Object::from_entries(entries)),
             Acc::String(text) => Value::string(text),
             Acc::Other(value) => value,
         }
+    }
+}
+
+/// Keep the same growing accumulator across calls from the record reader.
+/// The first item still binds defaults with an ordinary call.
+pub(crate) fn feed(
+    interp: &mut Interp<'_>,
+    reducer: &Value,
+    prev: Option<Acc>,
+    item: Value,
+    span: Span,
+) -> Result<Acc> {
+    let Some(prev) = prev else {
+        return if crate::eval::param_has_default(reducer, 1) {
+            interp.tick(1)?;
+            interp.call(reducer, &[item], span).map(Acc::Other)
+        } else {
+            Ok(Acc::Other(item))
+        };
+    };
+    interp.tick(1)?;
+    if let Some((closure, plan)) = plan(reducer)
+        && std::sync::Arc::ptr_eq(&interp.origin, &closure.origin)
+    {
+        let mut acc = match prev {
+            Acc::Other(value) => Acc::new(value),
+            other => other,
+        };
+        interp.in_closure_frame(closure, &[item, Value::Null], span, |frame| {
+            plan.run(frame, &mut acc)
+        })?;
+        Ok(acc)
+    } else {
+        interp
+            .call(reducer, &[item, prev.into_value()], span)
+            .map(Acc::Other)
     }
 }
 
@@ -247,30 +297,43 @@ fn append(interp: &mut Interp<'_>, acc: Acc, op: AppendOp, part: Value, span: Sp
         ) => {
             interp.tick(1)?;
             if let Some(more) = more.items() {
-                interp.check_len(items.len().saturating_add(more.len()))?;
+                interp
+                    .check_len(items.len().saturating_add(more.len()))
+                    .map_err(|error| error.at(span))?;
                 items.extend(more);
             }
             Ok(Acc::Array(items))
         }
         (Acc::Object(mut entries), AppendOp::Concat(_), Value::Object(more)) => {
             interp.tick(1)?;
-            interp.check_len(entries.len().saturating_add(more.len()))?;
+            interp
+                .check_len(entries.len().saturating_add(more.len()))
+                .map_err(|error| error.at(span))?;
             entries.extend(more.iter().cloned());
             Ok(Acc::Object(entries))
         }
         (Acc::String(mut text), AppendOp::Concat(_), Value::String(more)) => {
             interp.tick(1)?;
-            interp.check_string_len(text.len().saturating_add(more.len()))?;
+            interp
+                .check_string_len(text.len().saturating_add(more.len()))
+                .map_err(|error| error.at(span))?;
             text.push_str(more);
             Ok(Acc::String(text))
         }
         // `array + item` appends the item.
-        (Acc::Array(mut items), AppendOp::Add, item) => {
-            interp.check_len(items.len().saturating_add(1))?;
-            items.push(item.clone());
+        (Acc::Array(mut items), AppendOp::Add | AppendOp::Push(_), _) => {
+            if matches!(op, AppendOp::Push(_)) {
+                interp.tick(1)?;
+                interp.work(items.len())?;
+                interp.count_work(std::slice::from_ref(&part))?;
+            }
+            interp
+                .check_len(items.len().saturating_add(1))
+                .map_err(|error| error.at(span))?;
+            items.push(part);
             Ok(Acc::Array(items))
         }
-        (acc, AppendOp::Concat(id), _) => {
+        (acc, AppendOp::Concat(id) | AppendOp::Push(id), _) => {
             let result = interp.call_builtin(id, &[acc.into_value(), part], span)?;
             Ok(Acc::new(result))
         }
@@ -362,7 +425,10 @@ fn reads(node: &Node, slot: u32) -> bool {
                 })
         }
         Node::As { value, options, .. } => {
-            reads(value, slot) || options.as_ref().is_some_and(|options| reads(options, slot))
+            reads(value, slot)
+                || options
+                    .as_ref()
+                    .is_some_and(|options| reads(&options.expr, slot))
         }
         Node::Is { value, .. } => reads(value, slot),
         Node::Metadata {
@@ -454,6 +520,17 @@ mod tests {
         ));
         assert_eq!(fast, ordinary, "for {reducer}");
         assert_eq!(fast, expected, "for {reducer}");
+    }
+
+    #[test]
+    fn append_keeps_each_items_metadata() {
+        for op in ["+", "<<"] {
+            let script = format!(
+                "([1, 2, 3] reduce ((x, acc = []) -> acc {op} (x <~ {{source: x}}))) map $.^source"
+            );
+            assert_eq!(eval(&script), "[1, 2, 3]");
+        }
+        same_as_ordinary("[1,2,3]", "((x, acc = []) -> acc << x)", "[1, 2, 3]");
     }
 
     #[test]

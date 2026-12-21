@@ -1,32 +1,31 @@
 //! Lossless concrete syntax trees for editor tooling.
 
-use std::borrow::Cow;
-
 use lina_ast::{
     DoBlock, Expr, ExprKind, ImportDecl, InputDecl, Lambda, MatchArm, Module, ObjectField,
     ObjectPatternField, ObjectTypeField, ObjectTypeKey, Param, Pattern, PatternKind, SchemaDecl,
     TypeAliasDecl, TypeExpr, TypeExprKind, UpdateField, UpdateStep, VarDecl,
 };
 use lina_diagnostics::Span;
-use lina_lexer::lex;
 use lina_syntax::{LinaLanguage, SyntaxKind, SyntaxNode, Token, TokenKind};
 use rowan::{GreenNodeBuilder, Language};
 
-use crate::{Parser, with_stack};
+use crate::{parse_with_tokens, with_stack};
 
 /// Build the syntax tree with comments, whitespace and original token boundaries.
 pub fn parse_cst(input: &str) -> SyntaxNode {
     with_stack(|| {
-        let lexed = lex(input);
-        // Keep the lexer's tokens for the lossless tree. Parsing only needs
-        // a private copy when it splits a `>=` after a type parameter.
-        let mut parser = Parser::new(Cow::Borrowed(&lexed.tokens), &lexed.diagnostics);
-        let module = parser.parse_module();
-        build_lossless_cst(&module, &lexed.tokens)
+        let (parsed, tokens) = parse_with_tokens(input);
+        build(&parsed.module, &tokens)
     })
 }
 
-fn build_lossless_cst(module: &Module, tokens: &[Token]) -> SyntaxNode {
+/// Build a lossless tree from a module and its original tokens returned
+/// by [`parse_with_tokens`], without lexing and parsing a second time.
+pub fn build_lossless_cst(module: &Module, tokens: &[Token]) -> SyntaxNode {
+    with_stack(|| build(module, tokens))
+}
+
+fn build(module: &Module, tokens: &[Token]) -> SyntaxNode {
     let mut builder = LosslessCstBuilder::new(tokens);
     let source_end = tokens
         .iter()
@@ -49,12 +48,12 @@ fn build_lossless_cst(module: &Module, tokens: &[Token]) -> SyntaxNode {
 
 struct LosslessCstBuilder<'a> {
     builder: GreenNodeBuilder<'static>,
-    tokens: &'a [Token],
+    tokens: &'a [Token<'a>],
     cursor: usize,
 }
 
 impl<'a> LosslessCstBuilder<'a> {
-    fn new(tokens: &'a [Token]) -> Self {
+    fn new(tokens: &'a [Token<'a>]) -> Self {
         Self {
             builder: GreenNodeBuilder::new(),
             tokens,
@@ -76,7 +75,7 @@ impl<'a> LosslessCstBuilder<'a> {
 
     fn emit_raw_token(&mut self, token: &Token) {
         self.builder
-            .token(LinaLanguage::kind_to_raw(token.kind.into()), &token.text);
+            .token(LinaLanguage::kind_to_raw(token.kind.into()), token.text);
     }
 
     fn emit_until(&mut self, end: usize) {

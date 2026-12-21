@@ -30,7 +30,7 @@ exclude = ["bindings/python", "bindings/node", "tree-sitter-lina"]
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 authors = ["Maximilian Ralser"]
 repository = "https://github.com/zenDevNomad/lina-lang"
 publish = false
@@ -51,6 +51,7 @@ md2 = "0.10"
 sha1 = "0.10"
 sha2 = "0.10"
 sha3 = "0.10"
+itoa = "1"
 jiff = "0.2"
 libc = "0.2"
 libm = "0.2"
@@ -68,6 +69,7 @@ fancy-regex = "0.21"
 foldhash = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1.0.157", features = ["preserve_order"] }
+smallvec = "1.15"
 stacker = "0.1"
 strsim = "0.11"
 serde-saphyr = { version = "2", default-features = false, features = ["deserialize", "serialize"] }

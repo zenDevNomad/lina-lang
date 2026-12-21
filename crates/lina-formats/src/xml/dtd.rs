@@ -42,7 +42,7 @@ pub(crate) struct DocType {
 #[derive(Clone, Debug)]
 pub(crate) enum Entity {
     /// The replacement text, with character references already expanded.
-    Internal(Arc<str>),
+    Internal(Arc<String>),
     External,
     Unparsed,
 }
@@ -506,7 +506,7 @@ struct DeclarationParser<'d> {
     dtd: &'d mut Dtd,
     /// Parameter entities: the replacement text of internal ones, `None`
     /// for external ones.
-    params: HashMap<String, Option<Arc<str>>>,
+    params: HashMap<String, Option<Arc<String>>>,
     /// The DTD is applied (`supportDtd=true`).
     apply: bool,
     /// The DTD has parts that are not read (an external subset or external
@@ -522,8 +522,8 @@ impl DeclarationParser<'_> {
     fn run(&mut self, subset: &str, start: usize) -> PResult<()> {
         // Each frame is a text, a position in it and the parameter entity
         // it expands (none for the subset itself).
-        let main: Arc<str> = Arc::from(subset);
-        let mut frames: Vec<(Arc<str>, usize, Option<String>)> = vec![(main, 0, None)];
+        let main: Arc<String> = Arc::new(subset.to_owned());
+        let mut frames: Vec<(Arc<String>, usize, Option<String>)> = vec![(main, 0, None)];
         while let Some((text, pos, _)) = frames.last() {
             let text = text.clone();
             // Errors inside parameter entities point into the subset text
@@ -619,7 +619,7 @@ impl DeclarationParser<'_> {
         let name = cursor.ncname("entity name")?.to_owned();
         cursor.require_space(" in the ENTITY declaration, expected a space")?;
         let entity = match cursor.peek() {
-            Some('"' | '\'') => Entity::Internal(Arc::from(entity_value(cursor)?)),
+            Some('"' | '\'') => Entity::Internal(Arc::new(entity_value(cursor)?)),
             _ => {
                 external_id(
                     cursor,
@@ -1092,8 +1092,8 @@ pub(crate) fn expand_in_attribute(
     out: &mut String,
     expansions: &mut Expansions,
 ) -> Result<(), String> {
-    let mut stack: Vec<(Arc<str>, usize, String)> = Vec::new();
-    let push = |stack: &mut Vec<(Arc<str>, usize, String)>,
+    let mut stack: Vec<(Arc<String>, usize, String)> = Vec::new();
+    let push = |stack: &mut Vec<(Arc<String>, usize, String)>,
                 name: &str,
                 expansions: &mut Expansions| match dtd.entities.get(name) {
         None => Err(undeclared(dtd, name)),

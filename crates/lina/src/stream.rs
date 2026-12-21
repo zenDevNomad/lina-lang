@@ -109,12 +109,14 @@ pub(crate) struct PlanCore {
     functions: Script,
     /// The payload's declared media type and reader properties.
     input_mime: Option<String>,
-    input_properties: Vec<(String, Value)>,
+    input_properties: Properties,
     output_mime: String,
-    output_properties: Vec<(String, Value)>,
+    output_properties: Properties,
     /// The declared type of each record, from the payload's declared
     /// type (see [`record_contract`]).
     record_contract: Option<RecordContract>,
+    projection: Option<Arc<[(String, bool)]>>,
+    direct: Option<lina_runtime::stream::Projection>,
 }
 
 impl std::fmt::Debug for StreamPlan {
@@ -214,20 +216,22 @@ impl StreamPlan {
     ) -> Result<Route, Error> {
         let mime = self
             .input_mime(mime)
-            .ok_or_else(|| Error::format("the input `payload` has no media type"))?
-            .to_owned();
+            .ok_or_else(|| Error::format("the input `payload` has no media type"))?;
         let tee = Tee::new(reader);
         let whole = |tee: Tee<_>| tee.into_bytes(&self.full, watch);
-        if !self.accepts(Some(&mime)) {
-            self.materialize(&mime, whole(tee)?, inputs, out, options, watch)?;
+        if !self.accepts(Some(mime)) {
+            self.materialize(mime, whole(tee)?, inputs, out, options, watch)?;
             return Ok(Route::Materialized);
         }
-        let mut props = self
-            .full
-            .with_resources(properties(&self.core.input_properties));
+        let mut props = self.core.input_properties.clone();
         props.set_max_depth(options.limits.max_json_depth);
         if self.core.record_contract.is_some() {
             props.preserve_empty_xml();
+        } else if options.probe.is_none()
+            && !self.core.multi
+            && let Some(fields) = &self.core.projection
+        {
+            props.project_json_fields(fields.clone());
         }
         // The record reader stops at the deadline and on cancellation as it
         // reads, also within a large record.
@@ -238,34 +242,30 @@ impl StreamPlan {
                 .stopped()
                 .map(|error| self.full.runtime_error(error))
         };
-        let mut records =
-            match lina_formats::read_records_at(&mime, tee.clone(), &props, &self.core.path) {
-                Ok(records) => records,
-                Err(_) => {
-                    if let Some(error) = stopped() {
-                        return Err(error);
-                    }
-                    self.materialize(&mime, whole(tee)?, inputs, out, options, watch)?;
-                    return Ok(Route::Materialized);
-                }
+        // A projected row can stay in the reader until the stages are
+        // ready. Otherwise carry the first decoded record into the loop.
+        let start = || {
+            let mut records =
+                lina_formats::read_records_at(mime, tee.clone(), &props, &self.core.path).ok()?;
+            let first = if self.core.direct.is_some() && records.first_buffered().ok()? {
+                None
+            } else {
+                Some(records.next()?.ok()?)
             };
-        let first = match records.next() {
-            Some(Ok(first)) => first,
-            // No record: run the script on the whole document, which gives
-            // its result or the reader's error.
-            _ => {
-                drop(records);
-                if let Some(error) = stopped() {
-                    return Err(error);
-                }
-                self.materialize(&mime, whole(tee)?, inputs, out, options, watch)?;
-                return Ok(Route::Materialized);
+            Some((first, records))
+        };
+        let Some(records) = start() else {
+            // No complete record: the original bytes give the whole
+            // document's result or diagnostic, unless the watch stopped us.
+            if let Some(error) = stopped() {
+                return Err(error);
             }
+            self.materialize(mime, whole(tee)?, inputs, out, options, watch)?;
+            return Ok(Route::Materialized);
         };
         tee.release();
-        let records = std::iter::once(Ok(first)).chain(records);
         let bounds = out.bounds().clone();
-        self.stream(&mime, records, &reading, inputs, &mut out, options, bounds)?;
+        self.stream(mime, records, &reading, inputs, &mut out, options, bounds)?;
         Ok(Route::Streamed)
     }
 
@@ -275,7 +275,7 @@ impl StreamPlan {
     fn stream(
         &self,
         mime: &str,
-        records: impl Iterator<Item = lina_formats::Result<Value>>,
+        records: (Option<Value>, lina_formats::Records<'_>),
         reading: &Bounds,
         inputs: &dyn InputSource,
         out: &mut dyn Write,
@@ -334,62 +334,112 @@ impl StreamPlan {
         };
         drop(stages_value);
 
-        let output_props = self
-            .full
-            .with_resources(properties(&self.core.output_properties));
+        let mut output_props = self.core.output_properties.clone();
         // Each record's writer stops at the output's bounds as it grows.
-        let mut record_props = output_props.clone();
-        record_props.set_watch(bounds);
+        output_props.set_watch(bounds);
         let mut writer = None;
         let mut current = Vec::new();
         let mut next = Vec::new();
-        for (index, record) in records.enumerate() {
-            // A record can take long to run through the stages and the
-            // writer while counting few steps, values or bytes towards
-            // their checks.
-            if index % CHECK_RECORDS == 0 {
-                watch.check().map_err(runtime)?;
+        let mut checker = lina_runtime::contract::Checker::new(Some(crate::formats::input_source));
+        let (mut first, mut records) = records;
+        let can_project =
+            self.core.record_contract.is_none() && !self.core.multi && options.probe.is_none();
+        let direct = self.core.direct.as_ref().filter(|_| can_project);
+        let count_only = can_project
+            && stages.is_empty()
+            && matches!(self.core.terminal, Terminal::Fold(FoldKind::Size));
+        let mut validate_only = false;
+        use lina_runtime::stream::Mapped;
+        let mut emit = |session: &mut Session<'_>,
+                        fold: &mut Option<Fold>,
+                        item: Mapped<'_>|
+         -> Result<(), Error> {
+            if let Some(fold) = fold {
+                return fold.feed(session, item.into_value()).map_err(runtime);
             }
-            let record = record.map_err(|error| format(index, error))?;
-            // Each record is read as its declared type, as the whole
-            // document is when it is not streamed.
-            let record = match &self.core.record_contract {
-                Some(contract) => contract
-                    .conform(record, source, index)
-                    .map_err(|violation| crate::contract_error("payload", &violation))?,
-                None => record,
-            };
-            let record = if self.core.multi {
-                unwrap_entry(record)
-            } else {
-                record
-            };
-            current.clear();
-            current.push(record);
-            for stage in &mut stages {
-                for item in current.drain(..) {
-                    stage.feed(&mut session, item, &mut next).map_err(runtime)?;
+            let writer = match &mut writer {
+                Some(writer) => writer,
+                None => {
+                    writer.insert(self.record_writer(&output_props, out.take().ok_or_else(taken)?)?)
                 }
-                std::mem::swap(&mut current, &mut next);
+            };
+            match item {
+                Mapped::Value(value) => writer.write(&value),
+                Mapped::Fields(fields) => writer.write_fields(&fields),
             }
-            for item in current.drain(..) {
-                match &mut fold {
-                    Some(fold) => fold.feed(&mut session, item).map_err(runtime)?,
-                    None => {
-                        let writer = match &mut writer {
-                            Some(writer) => writer,
-                            None => writer.insert(
-                                self.record_writer(&record_props, out.take().ok_or_else(taken)?)?,
-                            ),
-                        };
-                        writer
-                            .write(&item)
-                            .map_err(|error| Error::output(error.to_string(), &error))?;
+            .map_err(|error| Error::output(error.to_string(), &error))
+        };
+        for index in 0usize.. {
+            current.clear();
+            if !validate_only
+                && first.is_none()
+                && let Some(plan) = direct
+                && let Some(result) = records.project(|row| {
+                    if index.is_multiple_of(CHECK_RECORDS)
+                        && let Err(error) = watch.check()
+                    {
+                        return Some(Err(runtime(error)));
                     }
+                    let output = plan.apply(&mut session, &mut stages, row)?;
+                    Some(output.map_or(Ok(()), |item| emit(&mut session, &mut fold, item)))
+                })
+            {
+                result?;
+            } else {
+                let record = if let Some(record) = first.take() {
+                    Some(Ok(record))
+                } else if (count_only || (validate_only && can_project))
+                    && records.discard_buffered()
+                {
+                    // The count fold observes presence only.
+                    Some(Ok(Value::Null))
+                } else {
+                    records.next()
+                };
+                let Some(record) = record else {
+                    break;
+                };
+                // A record can take long to run through the stages and the
+                // writer while counting few steps, values or bytes towards
+                // their checks.
+                if index % CHECK_RECORDS == 0 {
+                    watch.check().map_err(runtime)?;
+                }
+                let record = record.map_err(|error| format(index, error))?;
+                // Each record is read as its declared type, as the whole
+                // document is when it is not streamed.
+                let record = match &self.core.record_contract {
+                    Some(contract) => contract
+                        .conform(&mut checker, record, source, index)
+                        .map_err(|violation| crate::contract_error("payload", &violation))?,
+                    None => record,
+                };
+                if validate_only {
+                    continue;
+                }
+                let record = if self.core.multi {
+                    unwrap_entry(record)
+                } else {
+                    record
+                };
+                current.push(record);
+                for stage in &mut stages {
+                    for item in current.drain(..) {
+                        stage.feed(&mut session, item, &mut next).map_err(runtime)?;
+                    }
+                    std::mem::swap(&mut current, &mut next);
+                }
+                for item in current.drain(..) {
+                    emit(&mut session, &mut fold, Mapped::Value(item))?;
                 }
             }
             if fold.as_ref().is_some_and(Fold::done) {
-                break;
+                // Stop invoking callbacks, but finish parsing a single JSON
+                // document and checking its declared record types.
+                if !records.is_json_document() {
+                    break;
+                }
+                validate_only = true;
             }
         }
         let result = match fold {
@@ -462,8 +512,7 @@ impl StreamPlan {
         self.full.write_bounded(
             &result,
             &self.core.output_mime,
-            self.full
-                .with_resources(properties(&self.core.output_properties)),
+            self.core.output_properties.clone(),
             options,
             watch,
             &mut *out,
@@ -569,6 +618,66 @@ impl Script {
             core,
             full: self.clone(),
         })
+    }
+
+    /// A portable projection for a top-level UTF-8 JSON payload. Hosts must
+    /// check the request media type when the script leaves it unspecified.
+    pub fn projection_plan(&self) -> Option<crate::ProjectionPlan> {
+        use lina_formats::encoding::Charset;
+        let program = &self.inner.program;
+        let [input] = program.inputs() else {
+            return None;
+        };
+        if input.name != "payload"
+            || input.ty.is_some()
+            || input.mime.as_deref().is_some_and(|m| m != DEFAULT_OUTPUT)
+            || program.reads_metadata()
+            || !lina_runtime::stream::standalone(program)
+            || program.output().is_some_and(|o| o.mime != DEFAULT_OUTPUT)
+        {
+            return None;
+        }
+        let Ok(stream) = self.stream_plan() else {
+            // A materialized document has no stream plan to validate its
+            // properties. Only the default JSON codec and indent are supported.
+            if !input.properties.is_empty() {
+                return None;
+            }
+            let indent = match program.output().map(|o| o.properties.as_slice()) {
+                None | Some([]) => true,
+                Some([(name, Value::Bool(indent))]) if name == "indent" => *indent,
+                _ => return None,
+            };
+            return crate::ProjectionPlan::document(program, DEFAULT_OUTPUT, indent);
+        };
+        let core = stream.core;
+        let props = &core.output_properties;
+        let json = lina_formats::resolve_mime(DEFAULT_OUTPUT)?;
+        core.input_properties
+            .validate(json.reader_properties, "reader", DEFAULT_OUTPUT)
+            .ok()?;
+        props
+            .validate(json.writer_properties, "writer", DEFAULT_OUTPUT)
+            .ok()?;
+        if !core.path.is_empty()
+            || core.multi
+            || core.terminal != Terminal::Records
+            || core.record_contract.is_some()
+            || props.get("skipNullOn").is_some()
+            || props.bool_or("writeAttributes", false).ok()?
+            || props.bool_or("duplicateKeyAsArray", false).ok()?
+            || props
+                .string("encoding")
+                .ok()?
+                .is_some_and(|name| Charset::lookup(name) != Some(Charset::Utf8))
+        {
+            return None;
+        }
+        core.direct.as_ref()?.export(
+            core.projection.as_deref()?,
+            &core.output_mime,
+            props.bool_or("indent", true).ok()?,
+        )
     }
 
     /// Whether the script asks for streaming: its `payload` input has the
@@ -729,26 +838,34 @@ fn plan(script: &Script) -> Result<PlanCore, String> {
         return Err("the script uses `payload` outside the pipeline".to_owned());
     }
     let record_contract = record_contract(inner, &path, multi)?;
+    let stages: Vec<_> = calls
+        .iter()
+        .map(|call| {
+            (
+                StageKind::from_name(call.name).unwrap_or(StageKind::Map),
+                call.span,
+            )
+        })
+        .collect();
+    let projection: Option<Arc<[(String, bool)]>> =
+        lina_runtime::stream::projected_fields(&functions.inner.program, &stages).map(Arc::from);
+    let direct = projection.as_deref().and_then(|fields| {
+        lina_runtime::stream::Projection::compile(&functions.inner.program, &stages, fields)
+    });
     Ok(PlanCore {
         path,
         multi,
         stage_names: calls.iter().map(|call| call.name).collect(),
-        stages: calls
-            .iter()
-            .map(|call| {
-                (
-                    StageKind::from_name(call.name).unwrap_or(StageKind::Map),
-                    call.span,
-                )
-            })
-            .collect(),
+        stages,
+        projection,
+        direct,
         terminal_span: terminal_call.as_ref().map_or(body.span, |call| call.span),
         terminal,
         functions,
         input_mime,
-        input_properties,
+        input_properties: script.with_resources(properties(&input_properties)),
         output_mime,
-        output_properties,
+        output_properties: script.with_resources(properties(&output_properties)),
         record_contract,
     })
 }
@@ -845,31 +962,28 @@ impl RecordContract {
     /// The record at `index` read as its declared type.
     fn conform(
         &self,
+        checker: &mut lina_runtime::contract::Checker,
         record: Value,
         source: lina_runtime::contract::Source,
         index: usize,
     ) -> Result<Value, lina_runtime::contract::Violation> {
-        lina_runtime::contract::conform(
-            &record,
-            &self.ty,
-            source,
-            Some(crate::formats::input_source),
-        )
-        .map_err(|mut violation| {
-            let rest = match &self.entry {
-                Some(entry) => violation
-                    .path
-                    .strip_prefix(entry.as_str())
-                    .unwrap_or(&violation.path),
-                None => &violation.path,
-            };
-            violation.path = format!(
-                "{}{}{rest}",
-                self.prefix,
-                lina_formats::index_segment(index)
-            );
-            violation
-        })
+        checker
+            .conform(&record, &self.ty, source)
+            .map_err(|mut violation| {
+                let rest = match &self.entry {
+                    Some(entry) => violation
+                        .path
+                        .strip_prefix(entry.as_str())
+                        .unwrap_or(&violation.path),
+                    None => &violation.path,
+                };
+                violation.path = format!(
+                    "{}{}{rest}",
+                    self.prefix,
+                    lina_formats::index_segment(index)
+                );
+                violation
+            })
     }
 }
 
@@ -927,7 +1041,7 @@ fn record_contract(
             _ => return Err(more()),
         };
         let mut field = None;
-        for candidate in &object.fields {
+        for candidate in object.fields.iter() {
             match candidate.name.as_deref() {
                 Some(own) if own == name.as_str() => field = Some(candidate.clone()),
                 // A streamed run reads only the records, so another field
@@ -976,7 +1090,8 @@ fn record_contract(
             value: item,
             namespace: None,
             attributes: field.attributes.clone(),
-        }],
+        }]
+        .into(),
         closed: false,
         ordered: false,
     });
@@ -1229,6 +1344,314 @@ mod tests {
     }
 
     #[test]
+    fn only_arrays_used_exclusively_for_size_can_discard_elements() {
+        let source = "%lina 0.1\noutput application/json indent=false\n---\n(payload filter (o) -> o.ok && o.id > 0) map (o) -> { id:o.id, count:sizeOf(o.a) }";
+        let plan = plan_of(source).unwrap();
+        assert_eq!(
+            plan.core.projection.as_deref().unwrap(),
+            [
+                ("a".to_owned(), true),
+                ("id".to_owned(), false),
+                ("ok".to_owned(), false)
+            ]
+        );
+        let payload = r#"[{"ok":true,"id":1,"a":[{"x":"α"},null,["x"]],"a":[]},{"ok":true,"id":2,"a":"abc"},{"ok":true,"id":3,"a":{"x":1}},{"ok":true,"id":4,"a":[]},{"ok":true,"id":5}]"#;
+        assert_eq!(both(source, "application/json", payload).1, Route::Streamed);
+        for source in [
+            "payload map ((o) -> {n:sizeOf(o.a),full:o.a})",
+            "payload map ((o) -> {full:o.a,n:sizeOf(o.a)})",
+            "payload map ((o) -> {n:sizeOf(o.a),row:o})",
+            "(payload filter (o) -> sizeOf(o.a) > 0) map ((o) -> o.a)",
+            "payload filter ((o) -> sizeOf(o.a) > 0)",
+            r#"payload map ((o) -> {n:sizeOf(o.a),v:o["a"]})"#,
+        ] {
+            let plan = plan_of(&format!("%lina 0.1\n---\n{source}")).unwrap();
+            assert!(
+                plan.core
+                    .projection
+                    .as_deref()
+                    .is_none_or(|fields| fields.iter().all(|(_, count)| !*count)),
+                "{source}"
+            );
+        }
+    }
+
+    #[test]
+    fn counting_preserves_nested_errors_and_non_array_fields() {
+        let src = "%lina 0.1\noutput application/json indent=false\n---\npayload map ((o) -> {n:sizeOf(o.a), other:o.b})";
+        let reference = "%lina 0.1\noutput application/json indent=false\n---\npayload map ((o) -> {n:sizeOf(o.a default null), other:o.b})";
+        assert!(plan_of(reference).unwrap().core.projection.is_none());
+        for tail in [
+            r#"{"a":[{"text":"bad\q"}]}"#,
+            r#"{"a":[[[0,]]]}"#,
+            r#"{"a":[{"x":01}]}"#,
+            r#"{"a":{"obj":["ok"]},"b":[{"keep":true}]}"#,
+            r#"{"a":[[{"x":1}],["y"]],"b":["visible"]}"#,
+        ] {
+            let input = format!(r#"[{{"a":[]}},{}]"#, tail);
+            let run = |source| {
+                let plan = plan_of(source).unwrap();
+                let mut out = Vec::new();
+                let result = plan
+                    .run(
+                        Some("application/json"),
+                        input.as_bytes(),
+                        &HashMap::new(),
+                        &mut out,
+                        &RunOptions::default(),
+                    )
+                    .map_err(|e| (e.code, e.message, e.data_path));
+                (out, result)
+            };
+            assert_eq!(run(src), run(reference), "{tail}");
+        }
+    }
+
+    /// Small reads force the ordinary parser and evaluator at every row.
+    /// Compare partial output too, including which record raised an error.
+    fn compare_projection(plan: &StreamPlan, bytes: &[u8], options: &RunOptions) {
+        assert!(plan.core.direct.is_some());
+        let run = |reader: &mut dyn Read| {
+            let mut out = Vec::new();
+            let result = plan
+                .run(
+                    Some("application/json"),
+                    reader,
+                    &HashMap::new(),
+                    &mut out,
+                    options,
+                )
+                .map_err(|error| (error.code, error.message, error.span, error.data_path));
+            (out, result)
+        };
+        assert_eq!(run(&mut &bytes[..]), run(&mut Trickle { bytes, step: 0 }));
+    }
+
+    #[test]
+    fn borrowed_rows_match_regular_evaluation_at_limits_and_unsupported_fields() {
+        let plan = plan_of(
+            r#"%lina 0.1
+output application/json indent=false
+---
+((payload filter (o) -> o.ok == "yes" && o.id >= 2)
+  filter (o) -> o.id != 7 || o.flag == true)
+  map ((o, i) -> { index:i, id:o.id, label:o.name, n:sizeOf(o.a), again:sizeOf(o.a) })"#,
+        )
+        .unwrap();
+        let data = br#"[{"id":0,"ok":"no"},{"ok":"yes","id":2,"id":1,"a":[0,{"a":["x"]}],"name":"first"},{"id":7,"ok":"yes","flag":false},{"ok":"no","id":{}},{"id":3,"name":"\u03b1","ok":"yes","a":"hello"},{"id":4,"ok":"yes","a":[]},{"ok":"yes","name":null,"id":7,"flag":true,"a":null},{"id":6.0,"ok":"yes","a":{"k":5}},{"ok":"yes","id":8.21,"name":true}]"#;
+        let mut options = RunOptions::default();
+        compare_projection(&plan, data, &options);
+        for steps in 0..=70 {
+            options.limits.max_steps = steps;
+            compare_projection(&plan, data, &options);
+        }
+        for limit in 0..=8 {
+            let mut options = RunOptions::default();
+            options.limits.max_json_depth = limit;
+            compare_projection(&plan, data, &options);
+            let mut options = RunOptions::default();
+            options.limits.max_string_bytes = limit;
+            compare_projection(&plan, data, &options);
+            let mut options = RunOptions::default();
+            options.limits.max_collection_len = limit;
+            compare_projection(&plan, data, &options);
+        }
+        for size in [0, 1, 32, 100, 150, 300] {
+            let mut options = RunOptions::default();
+            options.limits.max_output_bytes = size;
+            compare_projection(&plan, data, &options);
+        }
+    }
+
+    #[test]
+    fn projection_starts_only_after_a_complete_first_record() {
+        let plan = plan_of(
+            "%lina 0.1\noutput application/json indent=false\n---\npayload.data.rows map ((o, i) -> { i:i, name:o.name, n:sizeOf(o.a) })"
+        ).unwrap();
+        let options = RunOptions::default();
+        for first in [
+            r#"{"name":"🌱","name":1,"a":[1,2],"a":[]}"#,
+            r#"{"name":"a\\b","a":[[[]]]}"#,
+            r#"{"name":1.00,"a":[true,null,{}]}"#,
+            r#"{"name":{},"a":"abc"}"#,
+            r#"{"name":"ok","extra":{"x":[,]}}"#,
+            r#"{"name":"ok","a":[1,]}"#,
+            r#"{"name":"ok","extra":"\ud800"}"#,
+            r#"{"name":"ok","extra":01}"#,
+            r#"{"a":[truefalse],"name":"ok"}"#,
+            "null",
+            "",
+        ] {
+            for rest in ["", ",", ",?", r#",{"a":[],"name":"later"}"#] {
+                let text = format!(
+                    "\u{feff} {{\"data\": {{\"rows\": [\n{first}{rest}] }}, \"unused\": 0}}"
+                );
+                compare_projection(&plan, text.as_bytes(), &options);
+            }
+        }
+        let row = br#"{"data":{"rows":[{"name":"ok","a":[{"x":3}]}]}}"#;
+        for depth in 0..=7 {
+            let mut options = RunOptions::default();
+            options.limits.max_json_depth = depth;
+            compare_projection(&plan, row, &options);
+        }
+    }
+
+    #[test]
+    fn projected_records_validate_every_skipped_value() {
+        let plan = plan_of(
+            "%lina 0.1\noutput application/json indent=false\n---\npayload map ((o) -> { x:o.x, n:sizeOf(o.a) })",
+        )
+        .unwrap();
+        let mut options = RunOptions::default();
+        for tail in [
+            r#"{"x":1,"unused":{"x":[,]}}"#,
+            r#"{"x":1,"unused":"\ud800"}"#,
+            r#"{"x":1,"unused":01}"#,
+            r#"{"x":1,"unused":[truefalse]}"#,
+            r#"{"x":3,"x":1,"a":[-0,1.00,1e-8]}"#,
+            r#"{"x":3,"a":[{"t":"abc"},NaN]}"#,
+            r#"{"unused":{},"x":2,"a":[3],"a":[,]}"#,
+            r#"{"x":[1,2],"a":"abc"}"#,
+            r#"{"x":"x","a":[2]} trailing"#,
+        ] {
+            let input = format!(r#"[{{"x":0}},{{"x":1,"a":[null,false]}},{tail}]"#);
+            compare_projection(&plan, input.as_bytes(), &options);
+        }
+        let formatted = concat!(
+            "[ {\"x\":0},\r\n",
+            "  { \"x\" : \"München\", \"a\": [ 1.00, -0, {\"n\":\"花🌱\"} ] },",
+            "  { \"ignored\": \"🌍\", \"x\": 1.50, \"a\": [ ] } ]"
+        );
+        compare_projection(&plan, formatted.as_bytes(), &options);
+        for invalid in *b"\x0c\x80\xff" {
+            let mut input = formatted.as_bytes().to_vec();
+            let i = input.iter().position(|&b| b == b'M').unwrap();
+            input[i] = invalid;
+            compare_projection(&plan, &input, &options);
+        }
+        let input = format!(
+            "[{}]",
+            vec![r#"{"a":[1,2],"x":"hello","ignored":[{},false]}"#; 5000].join(",")
+        );
+        compare_projection(&plan, input.as_bytes(), &options);
+        options.limits.max_steps = 8193;
+        compare_projection(&plan, input.as_bytes(), &options);
+    }
+
+    #[test]
+    fn projected_slots_keep_the_first_match_and_advance_only_on_emission() {
+        let script = Engine::new()
+            .compile(
+                r#"%lina 0.1
+output application/json indent=false
+---
+(payload filter (o) -> o.keep == true)
+  map ((o, i) -> {i:i, x:o.x, n:sizeOf(o.a)})"#,
+            )
+            .unwrap();
+        let plan = script.stream_plan().unwrap();
+        assert!(plan.core.direct.is_some());
+        let options = RunOptions::default();
+        let mime = "application/json";
+        for n in 0..=8 {
+            for mask in 0..(1 << n) {
+                let mut rows = Vec::new();
+                let mut expected = Vec::new();
+                for i in 0..n {
+                    let keep = mask & (1 << i) != 0;
+                    let x = if i % 2 == 0 { "null" } else { "3" };
+                    rows.push(format!(
+                        r#"{{"keep":{keep},"keep":{},"x":{x},"x":9,"a":[0,1],"a":[]}}"#,
+                        !keep
+                    ));
+                    if keep {
+                        expected.push(format!(r#"{{"i":{},"x":{x},"n":2}}"#, expected.len()));
+                    }
+                }
+                let payload = format!("[{}]", rows.join(","));
+                let mut out = Vec::new();
+                plan.run(
+                    Some(mime),
+                    payload.as_bytes(),
+                    &HashMap::new(),
+                    &mut out,
+                    &options,
+                )
+                .unwrap();
+                let full = script
+                    .run(
+                        Inputs::new().payload_bytes(payload.as_bytes(), mime),
+                        &options,
+                    )
+                    .unwrap();
+                assert_eq!(
+                    out,
+                    format!("[{}]", expected.join(",")).as_bytes(),
+                    "{payload}"
+                );
+                assert_eq!(out, full.bytes, "{payload}");
+            }
+        }
+    }
+
+    #[test]
+    fn counting_and_early_results_validate_the_whole_json_document() {
+        for (expr, expected) in [
+            ("isEmpty(payload)", "false"),
+            ("payload[0]", "1"),
+            ("sizeOf(payload)", "6"),
+        ] {
+            let plan = plan_of(&format!(
+                "%lina 0.1\noutput application/json indent=false\n---\n{expr}"
+            ))
+            .unwrap();
+            let run = |reader: &mut dyn Read| {
+                let mut out = Vec::new();
+                plan.run(
+                    Some("application/json"),
+                    reader,
+                    &HashMap::new(),
+                    &mut out,
+                    &RunOptions::default(),
+                )
+                .map(|_| out)
+                .map_err(|error| (error.code, error.message, error.data_path))
+            };
+            let data = br#"[1,0.12,{"x":[1,2]},null,true,"text"]"#;
+            assert_eq!(run(&mut &data[..]).unwrap(), expected.as_bytes());
+            for bytes in [
+                &b"[1,"[..],
+                b"[1,2,]",
+                b"[1] trailing",
+                br#"[1,{"n":[0,]}]"#,
+                br#"[1,{"x":"\ud800"}]"#,
+                b"[1,2,truex]",
+                b"[1,2,01]",
+            ] {
+                let error = run(&mut &bytes[..]).unwrap_err();
+                let other = run(&mut Trickle { bytes, step: 0 }).unwrap_err();
+                assert_eq!(error, other, "{expr} {bytes:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn early_results_still_validate_later_record_contracts() {
+        let plan = plan_of("%lina 0.1\ninput payload: Array<{n: Number}>\noutput application/json\n---\npayload[0]").unwrap();
+        let error = plan
+            .run(
+                Some("application/json"),
+                &br#"[{"n":1},{"n":"wrong"}]"#[..],
+                &HashMap::new(),
+                Vec::new(),
+                &RunOptions::default(),
+            )
+            .unwrap_err();
+        assert_eq!(error.data_path.as_deref(), Some("payload[1].n"));
+    }
+
+    #[test]
     fn refuses_what_cannot_stream() {
         for source in [
             "%lina 0.1\n---\npayload orderBy $.a",
@@ -1238,6 +1661,53 @@ mod tests {
             "%lina 0.1\n---\npayload..a map $",
         ] {
             assert!(plan_of(source).is_err(), "{source}");
+        }
+    }
+
+    // Exercise every keep/drop pattern through eight rows. The independent
+    // counters are the property modeled in tests/proofs/src/FilterMap.antt.
+    #[test]
+    fn indexed_filter_map_matches_materialized_and_reference() {
+        let script = Engine::new()
+            .compile("%lina 0.1\noutput application/json indent=false\n---\n(payload filter ((x, i) -> x == i)) map ((x, j) -> [x, j])")
+            .unwrap();
+        let plan = script.stream_plan().unwrap();
+        let options = RunOptions::default();
+        let mime = "application/json";
+        for n in 0..=8 {
+            for mask in 0..(1 << n) {
+                let mut input = Vec::new();
+                let mut expected = Vec::new();
+                for i in 0..n {
+                    if mask & (1 << i) == 0 {
+                        input.push("-1".to_owned());
+                    } else {
+                        input.push(i.to_string());
+                        expected.push(format!("[{i},{}]", expected.len()));
+                    }
+                }
+                let payload = format!("[{}]", input.join(","));
+                let reference = format!("[{}]", expected.join(","));
+                let mut bytes = Vec::new();
+                let reader = Trickle {
+                    bytes: payload.as_bytes(),
+                    step: 0,
+                };
+                let route = plan
+                    .run(Some(mime), reader, &HashMap::new(), &mut bytes, &options)
+                    .unwrap();
+                if n != 0 {
+                    assert_eq!(route, Route::Streamed);
+                }
+                let full = script
+                    .run(
+                        Inputs::new().payload_bytes(payload.as_bytes(), mime),
+                        &options,
+                    )
+                    .unwrap();
+                assert_eq!(bytes, reference.as_bytes(), "{payload}");
+                assert_eq!(bytes, full.bytes, "{payload}");
+            }
         }
     }
 

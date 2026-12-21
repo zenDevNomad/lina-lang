@@ -221,9 +221,9 @@ fn days_between(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result
     Ok(Value::from(i64::from(days)))
 }
 
-fn mime_and_properties(args: &[Value], name: &str) -> Result<(String, Object)> {
+fn mime_and_properties(args: &[Value], name: &str) -> Result<(lina_value::Str, Object)> {
     let mime = match args.get(1) {
-        None => "application/lina".to_owned(),
+        None => "application/lina".into(),
         Some(value) => coerced_text(value).ok_or_else(|| no_overload(name, args))?,
     };
     let properties = match args.get(2).map(Value::plain) {

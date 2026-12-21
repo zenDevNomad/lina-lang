@@ -4,7 +4,7 @@
 
 use std::io::{Read, Write};
 
-use lina_value::Value;
+use lina_value::{FieldRef, Key, Value};
 
 use crate::encoding::{Charset, StreamEncoder};
 use crate::error::{FormatError, Result};
@@ -14,15 +14,74 @@ use crate::registry::Format;
 /// The records of a streamed input, in order. Iteration stops after the
 /// first error.
 pub struct Records<'a> {
-    inner: Box<dyn Iterator<Item = Result<Value>> + 'a>,
+    inner: RecordSource<'a>,
     failed: bool,
+}
+
+type JsonRecords<'a> = crate::json::RecordIter<crate::json::ReadSource<Box<dyn Read + 'a>>>;
+
+enum RecordSource<'a> {
+    General(Box<dyn Iterator<Item = Result<Value>> + 'a>),
+    Json(Box<JsonRecords<'a>>),
 }
 
 impl<'a> Records<'a> {
     pub(crate) fn new(inner: impl Iterator<Item = Result<Value>> + 'a) -> Records<'a> {
         Records {
-            inner: Box::new(inner),
+            inner: RecordSource::General(Box::new(inner)),
             failed: false,
+        }
+    }
+
+    pub(crate) fn json(inner: JsonRecords<'a>) -> Self {
+        Self {
+            inner: RecordSource::Json(Box::new(inner)),
+            failed: false,
+        }
+    }
+
+    /// A JSON array is a single document. Its closing delimiters and
+    /// trailing input need validation even after a fold has its answer.
+    #[doc(hidden)]
+    pub fn is_json_document(&self) -> bool {
+        matches!(self.inner, RecordSource::Json(_))
+    }
+
+    /// Check for a complete first object without constructing it. If
+    /// present, it can still be consumed by either project() or next().
+    #[doc(hidden)]
+    pub fn first_buffered(&mut self) -> Result<bool> {
+        match &mut self.inner {
+            RecordSource::Json(records) if !self.failed => {
+                let ready = records.first_buffered();
+                self.failed = ready.is_err();
+                ready
+            }
+            _ => Ok(false),
+        }
+    }
+
+    /// Validate and consume an unobserved record already in the buffer.
+    /// If this returns false, the record must still be read with `next`.
+    #[doc(hidden)]
+    pub fn discard_buffered(&mut self) -> bool {
+        match &mut self.inner {
+            RecordSource::Json(records) if !self.failed => records.discard_buffered(),
+            _ => false,
+        }
+    }
+
+    /// Try a whole record without copying its input fields. If the reader
+    /// or the consumer declines, the next call to `next` reads that record
+    /// in full. No consumer may retain a reference to the reader's buffer.
+    #[doc(hidden)]
+    pub fn project<T>(
+        &mut self,
+        consume: impl FnOnce(&[lina_value::FieldRef<'_>]) -> Option<T>,
+    ) -> Option<T> {
+        match &mut self.inner {
+            RecordSource::Json(records) if !self.failed => records.project(consume),
+            _ => None,
         }
     }
 }
@@ -34,7 +93,10 @@ impl Iterator for Records<'_> {
         if self.failed {
             return None;
         }
-        let item = self.inner.next();
+        let item = match &mut self.inner {
+            RecordSource::Json(iter) => iter.next(),
+            RecordSource::General(iter) => iter.next(),
+        };
         if matches!(item, Some(Err(_))) {
             self.failed = true;
         }
@@ -110,6 +172,15 @@ pub(crate) trait RecordEncoder {
     fn begin(&mut self, out: &mut String) -> Result<()>;
     /// Text for one record; `index` counts from 0.
     fn record(&mut self, index: usize, value: &Value, out: &mut String) -> Result<()>;
+    /// Encoders may write a borrowed flat object directly.
+    fn fields(
+        &mut self,
+        index: usize,
+        fields: &[(&Key, FieldRef<'_>)],
+        out: &mut String,
+    ) -> Result<()> {
+        self.record(index, &FieldRef::object(fields), out)
+    }
     /// Text after the last record; `count` is the number of records.
     fn finish(&mut self, count: usize, out: &mut String) -> Result<()>;
     /// Whether characters the output charset lacks may be written as
@@ -203,25 +274,40 @@ impl<W: Write> RecordWriter<W> {
         if self.text.is_empty() {
             return Ok(());
         }
-        self.bytes.clear();
-        let text = if self.encoder.escapes_unencodable() {
-            crate::encoding::escape_unencodable(&self.text, self.charset.charset())
+        let bytes = if self.charset.charset() == Charset::Utf8 {
+            self.text.as_bytes()
         } else {
-            std::borrow::Cow::Borrowed(self.text.as_str())
+            self.bytes.clear();
+            let text = if self.encoder.escapes_unencodable() {
+                crate::encoding::escape_unencodable(&self.text, self.charset.charset())
+            } else {
+                std::borrow::Cow::Borrowed(self.text.as_str())
+            };
+            self.charset.encode(&text, &mut self.bytes)?;
+            &self.bytes
         };
-        self.charset.encode(&text, &mut self.bytes)?;
+        let result = self.out.write_all(bytes);
         self.text.clear();
-        self.out
-            .write_all(&self.bytes)
-            .map_err(|error| FormatError::io(&error))
+        result.map_err(|error| FormatError::io(&error))
     }
 
     /// Writes one record.
     pub fn write(&mut self, value: &Value) -> Result<()> {
+        self.append(|encoder, index, text| encoder.record(index, value, text))
+    }
+
+    #[doc(hidden)]
+    pub fn write_fields(&mut self, fields: &[(&Key, FieldRef<'_>)]) -> Result<()> {
+        self.append(|encoder, index, text| encoder.fields(index, fields, text))
+    }
+
+    fn append(
+        &mut self,
+        encode: impl FnOnce(&mut dyn RecordEncoder, usize, &mut String) -> Result<()>,
+    ) -> Result<()> {
         self.start()?;
         let index = self.count;
-        self.encoder
-            .record(index, value, &mut self.text)
+        encode(&mut *self.encoder, index, &mut self.text)
             .map_err(|error| error.under(|| crate::index_segment(index)))?;
         self.count += 1;
         self.flush_text()

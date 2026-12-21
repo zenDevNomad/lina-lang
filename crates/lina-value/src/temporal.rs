@@ -8,7 +8,7 @@
 pub mod format;
 pub mod locale;
 
-use std::fmt;
+use std::fmt::{self, Write as _};
 
 pub use jiff::Zoned;
 pub use jiff::civil::{Date, DateTime as LocalDateTime, Time as LocalTime};
@@ -330,8 +330,7 @@ fn parse_time_part(mut time: &str) -> Result<i128, PeriodError> {
             if length > 9 {
                 return Err(error);
             }
-            let digits = format!("{:0<9}", &stripped[..length]);
-            fraction = digits.parse::<i128>().map_err(|_| error)?;
+            fraction = i128::from(fraction_nanos(&stripped[..length]));
             after = &stripped[length..];
             if !after.starts_with(['S', 's']) {
                 return Err(error);
@@ -450,84 +449,112 @@ impl fmt::Display for Period {
         }
     }
 }
+/// At most nine ASCII digits, starting at tenths of a second.
+fn fraction_nanos(digits: &str) -> i32 {
+    debug_assert!(digits.len() <= 9 && digits.bytes().all(|ch| ch.is_ascii_digit()));
+    let value = digits
+        .bytes()
+        .fold(0, |value, ch| value * 10 + i32::from(ch - b'0'));
+    value * 10_i32.pow(9 - digits.len() as u32)
+}
+
 /// Always the seconds, and only the fraction digits up to the last
 /// non-zero one.
 pub fn format_local_time(time: LocalTime) -> String {
-    let mut out = format!(
+    let mut out = String::with_capacity(18);
+    push_time(&mut out, time);
+    out
+}
+
+fn push_time(out: &mut String, time: LocalTime) {
+    let _ = write!(
+        out,
         "{:02}:{:02}:{:02}",
         time.hour(),
         time.minute(),
         time.second()
     );
-    push_fraction(&mut out, time.subsec_nanosecond());
-    out
-}
-
-fn push_fraction(out: &mut String, nanos: i32) {
+    let mut nanos = time.subsec_nanosecond();
     if nanos != 0 {
-        let digits = format!("{nanos:09}");
-        out.push('.');
-        out.push_str(digits.trim_end_matches('0'));
+        let mut width = 9;
+        while nanos % 10 == 0 {
+            nanos /= 10;
+            width -= 1;
+        }
+        let _ = write!(out, ".{nanos:0width$}");
     }
 }
 
 /// `Z` for UTC, otherwise `+HH:MM` (with seconds when present).
 pub fn format_offset(offset: Offset) -> String {
+    let mut out = String::with_capacity(9);
+    push_offset(&mut out, offset);
+    out
+}
+
+fn push_offset(out: &mut String, offset: Offset) {
     let seconds = offset.seconds();
     if seconds == 0 {
-        return "Z".to_owned();
+        out.push('Z');
+        return;
     }
     let sign = if seconds < 0 { '-' } else { '+' };
     let abs = seconds.unsigned_abs();
     let (hours, minutes, secs) = (abs / 3600, (abs % 3600) / 60, abs % 60);
-    if secs == 0 {
-        format!("{sign}{hours:02}:{minutes:02}")
-    } else {
-        format!("{sign}{hours:02}:{minutes:02}:{secs:02}")
+    let _ = write!(out, "{sign}{hours:02}:{minutes:02}");
+    if secs != 0 {
+        let _ = write!(out, ":{secs:02}");
     }
 }
 
 pub fn format_date(date: Date) -> String {
+    let mut out = String::with_capacity(11);
+    push_date(&mut out, date);
+    out
+}
+
+fn push_date(out: &mut String, date: Date) {
     let year = date.year();
-    if (0..=9999).contains(&year) {
-        format!("{year:04}-{:02}-{:02}", date.month(), date.day())
-    } else if year < 0 {
-        format!(
-            "-{:04}-{:02}-{:02}",
-            -i32::from(year),
-            date.month(),
-            date.day()
-        )
-    } else {
-        format!("+{year}-{:02}-{:02}", date.month(), date.day())
+    if year < 0 {
+        out.push('-');
+    } else if year > 9999 {
+        out.push('+');
     }
+    let _ = write!(
+        out,
+        "{:04}-{:02}-{:02}",
+        year.unsigned_abs(),
+        date.month(),
+        date.day()
+    );
 }
 
 pub fn format_local_date_time(value: LocalDateTime) -> String {
-    format!(
-        "{}T{}",
-        format_date(value.date()),
-        format_local_time(value.time())
-    )
+    let mut out = String::with_capacity(30);
+    push_date(&mut out, value.date());
+    out.push('T');
+    push_time(&mut out, value.time());
+    out
 }
 
 pub fn format_offset_time(value: OffsetTime) -> String {
-    format!(
-        "{}{}",
-        format_local_time(value.time),
-        format_offset(value.offset)
-    )
+    let mut out = String::with_capacity(27);
+    push_time(&mut out, value.time);
+    push_offset(&mut out, value.offset);
+    out
 }
 
 /// ISO date-time with offset, as date-times are written in every
 /// format and in `as String`: a named zone is never printed, only the
 /// offset it has at that instant (`2020-07-01T10:00:00-04:00`).
 pub fn format_zoned(value: &Zoned) -> String {
-    format!(
-        "{}{}",
-        format_local_date_time(value.datetime()),
-        format_offset(value.offset())
-    )
+    let mut out = String::with_capacity(39);
+    let dt = value.datetime();
+    push_date(&mut out, dt.date());
+    out.push('T');
+    push_time(&mut out, dt.time());
+    push_offset(&mut out, value.offset());
+    out
 }
 
 /// The region id of a zone (`Europe/Berlin`, `UTC`), or `None` for a fixed
@@ -542,18 +569,21 @@ pub fn region_name(zone: &TimeZone) -> Option<&str> {
 
 /// The region `UTC`, as `"UTC" as TimeZone` gives it.
 pub fn utc_region() -> TimeZone {
-    // jiff's database answers `UTC` with its fixed UTC zone, which is
-    // indistinguishable from the offset `Z`; a one-rule TZif keeps the name.
-    const HEADER: &[u8] = b"TZif";
-    let mut data = Vec::with_capacity(54);
-    data.extend_from_slice(HEADER);
-    data.extend_from_slice(&[0; 16]);
-    for count in [0u32, 0, 0, 0, 1, 4] {
-        data.extend_from_slice(&count.to_be_bytes());
-    }
-    data.extend_from_slice(&[0, 0, 0, 0, 0, 0]);
-    data.extend_from_slice(b"UTC\0");
-    TimeZone::tzif("UTC", &data).unwrap_or(TimeZone::UTC)
+    static UTC: std::sync::LazyLock<TimeZone> = std::sync::LazyLock::new(|| {
+        // jiff's database answers `UTC` with its fixed UTC zone, which is
+        // indistinguishable from the offset `Z`; a one-rule TZif keeps the name.
+        const HEADER: &[u8] = b"TZif";
+        let mut data = Vec::with_capacity(54);
+        data.extend_from_slice(HEADER);
+        data.extend_from_slice(&[0; 16]);
+        for count in [0u32, 0, 0, 0, 1, 4] {
+            data.extend_from_slice(&count.to_be_bytes());
+        }
+        data.extend_from_slice(&[0, 0, 0, 0, 0, 0]);
+        data.extend_from_slice(b"UTC\0");
+        TimeZone::tzif("UTC", &data).unwrap_or(TimeZone::UTC)
+    });
+    UTC.clone()
 }
 
 pub fn format_time_zone(zone: &TimeZone) -> String {
@@ -625,7 +655,7 @@ fn iso_time(text: &str) -> Option<(LocalTime, &str)> {
             if length == 0 || length > 9 {
                 return None;
             }
-            nanos = format!("{:0<9}", &after[..length]).parse().ok()?;
+            nanos = fraction_nanos(&after[..length]);
             rest = &after[length..];
         }
     }
@@ -864,7 +894,7 @@ pub fn parse_time_zone(text: &str) -> Option<TimeZone> {
 }
 
 /// The fields a temporal value offers to a pattern.
-fn pattern_fields(value: &Value) -> Option<format::Fields<'_>> {
+pub fn pattern_fields(value: &Value) -> Option<format::Fields<'_>> {
     Some(match value.plain() {
         Value::Date(date) => format::Fields {
             date: Some(*date),
@@ -916,66 +946,73 @@ pub fn parse_with_pattern(
     locale: Option<&str>,
 ) -> Result<Value, String> {
     let locale = Locale::from_tag(locale)?;
-    let parsed = format::parse(text, pattern, &locale).map_err(|error| match error {
-        format::ParseError::At(index) => {
-            format!("the text does not match the pattern at position {index}")
-        }
-        format::ParseError::Unparsed(index) => {
-            format!("unexpected text at position {index}, after the end of the pattern")
-        }
-        format::ParseError::Pattern(message) => message,
-    })?;
-    let date = parsed.date(&locale)?;
-    let time = parsed.time()?;
-    let obtain = |what: &str| format!("the pattern gives no {what}");
-    Ok(match ty {
-        Type::Date => match date {
-            Some(date) => Value::Date(date),
-            None => return Err(obtain("date")),
-        },
-        Type::LocalDateTime => match (date, time) {
-            (Some(date), Some(time)) => Value::LocalDateTime(date.to_datetime(time)),
-            (None, _) => return Err(obtain("date")),
-            _ => return Err(obtain("time of day")),
-        },
-        Type::LocalTime => match time {
-            Some(time) => Value::LocalTime(time),
-            None => return Err(obtain("time of day")),
-        },
-        Type::Time => match (time, parsed.offset) {
-            (Some(time), Some(offset)) => Value::Time(OffsetTime { time, offset }),
-            (None, _) => return Err(obtain("time of day")),
-            _ => return Err(obtain("offset")),
-        },
-        Type::DateTime => {
-            let (Some(date), Some(time)) = (date, time) else {
-                return Err(obtain(if date.is_none() {
-                    "date"
-                } else {
-                    "time of day"
-                }));
-            };
-            let local = date.to_datetime(time);
-            let zoned = match (&parsed.zone, parsed.offset) {
-                // The offset fixes the instant, as in ISO text
-                // (`…+05:00[Europe/Berlin]`); the zone is how it reads.
-                (Some(zone), Some(offset)) => offset
-                    .to_timestamp(local)
-                    .map_err(|error| error.to_string())?
-                    .to_zoned(zone.clone()),
-                (Some(zone), None) => {
-                    zoned_from_local(local, zone, None).map_err(|error| error.to_string())?
-                }
-                (None, Some(offset)) => offset
-                    .to_timestamp(local)
-                    .map_err(|error| error.to_string())?
-                    .to_zoned(TimeZone::fixed(offset)),
-                (None, None) => return Err(obtain("time zone or offset")),
-            };
-            Value::datetime(zoned)
-        }
-        _ => return Err(format!("cannot parse a {} with a pattern", ty.name())),
-    })
+    format::DatePattern::new(pattern)?.parse_value(text, ty, &locale)
+}
+
+impl format::DatePattern {
+    /// Resolve the parsed fields into a value of the requested type.
+    pub fn parse_value(&self, text: &str, ty: &Type, locale: &Locale) -> Result<Value, String> {
+        let parsed = self.parse(text, locale).map_err(|error| match error {
+            format::ParseError::At(index) => {
+                format!("the text does not match the pattern at position {index}")
+            }
+            format::ParseError::Unparsed(index) => {
+                format!("unexpected text at position {index}, after the end of the pattern")
+            }
+            format::ParseError::Pattern(message) => message,
+        })?;
+        let date = parsed.date(locale)?;
+        let time = parsed.time()?;
+        let obtain = |what: &str| format!("the pattern gives no {what}");
+        Ok(match ty {
+            Type::Date => match date {
+                Some(date) => Value::Date(date),
+                None => return Err(obtain("date")),
+            },
+            Type::LocalDateTime => match (date, time) {
+                (Some(date), Some(time)) => Value::LocalDateTime(date.to_datetime(time)),
+                (None, _) => return Err(obtain("date")),
+                _ => return Err(obtain("time of day")),
+            },
+            Type::LocalTime => match time {
+                Some(time) => Value::LocalTime(time),
+                None => return Err(obtain("time of day")),
+            },
+            Type::Time => match (time, parsed.offset) {
+                (Some(time), Some(offset)) => Value::Time(OffsetTime { time, offset }),
+                (None, _) => return Err(obtain("time of day")),
+                _ => return Err(obtain("offset")),
+            },
+            Type::DateTime => {
+                let (Some(date), Some(time)) = (date, time) else {
+                    return Err(obtain(if date.is_none() {
+                        "date"
+                    } else {
+                        "time of day"
+                    }));
+                };
+                let local = date.to_datetime(time);
+                let zoned = match (&parsed.zone, parsed.offset) {
+                    // The offset fixes the instant, as in ISO text
+                    // (`…+05:00[Europe/Berlin]`); the zone is how it reads.
+                    (Some(zone), Some(offset)) => offset
+                        .to_timestamp(local)
+                        .map_err(|error| error.to_string())?
+                        .to_zoned(zone.clone()),
+                    (Some(zone), None) => {
+                        zoned_from_local(local, zone, None).map_err(|error| error.to_string())?
+                    }
+                    (None, Some(offset)) => offset
+                        .to_timestamp(local)
+                        .map_err(|error| error.to_string())?
+                        .to_zoned(TimeZone::fixed(offset)),
+                    (None, None) => return Err(obtain("time zone or offset")),
+                };
+                Value::datetime(zoned)
+            }
+            _ => return Err(format!("cannot parse a {} with a pattern", ty.name())),
+        })
+    }
 }
 
 #[cfg(test)]

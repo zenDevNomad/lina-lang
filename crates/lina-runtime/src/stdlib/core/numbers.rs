@@ -3,7 +3,7 @@
 use std::cmp::Ordering;
 
 use lina_tree::Span;
-use lina_value::{Number, RoundingMode, Value};
+use lina_value::{Items, Number, RoundingMode, Value};
 
 use crate::error::{Result, RuntimeError};
 use crate::eval::Interp;
@@ -321,60 +321,71 @@ fn modulo(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value
     Ok(Value::Number(dividend.rem(&divisor)?))
 }
 
-fn numbers(interp: &mut Interp<'_>, args: &[Value], name: &str) -> Result<Option<Vec<Number>>> {
-    if arg_at(args, 0).is_null() {
-        return Ok(None);
-    }
+/// Sum starts with the first value, avg with zero. Keep that distinction
+/// for decimals whose scale affects the result of division.
+fn total(
+    interp: &mut Interp<'_>,
+    args: &[Value],
+    name: &str,
+    initial: Option<Number>,
+) -> Result<(Number, usize)> {
     let items = arg_at(args, 0)
         .items()
         .ok_or_else(|| no_overload(name, args))?;
-    interp.check_len(items.len())?;
-    let mut out = Vec::with_capacity(items.len().min(1 << 16));
-    for item in items.iter() {
-        interp.tick(1)?;
-        // `sum` and `avg` do not coerce their items: `sum(["1"])` fails.
-        match item.as_number() {
-            Some(number) => out.push(number.clone()),
-            None => {
-                return Err(crate::message::mismatch("Number", &item));
+    let count = items.len();
+    interp.check_len(count)?;
+    match items {
+        Items::Range(range) => {
+            interp.tick_range(count)?;
+            Ok((range.sum(), count))
+        }
+        Items::Array(values) => {
+            // Validate first so a bad item or a limit takes precedence
+            // over expensive arithmetic. A checked integer sum can be
+            // accumulated during this pass. If any operand needs
+            // decimals or a wider sum, retain the original addition order.
+            let mut integer = initial.as_ref().map_or(Some(0i64), Number::small_integer);
+            for item in values {
+                interp.tick(1)?;
+                let Some(number) = item.as_number() else {
+                    return Err(crate::message::mismatch("Number", item));
+                };
+                if let Some(sum) = integer {
+                    integer = number.small_integer().and_then(|n| sum.checked_add(n));
+                }
             }
+            if let Some(sum) = integer {
+                return Ok((Number::from_i64(sum), count));
+            }
+            let mut numbers = values.iter().filter_map(Value::as_number);
+            let mut sum =
+                initial.unwrap_or_else(|| numbers.next().map_or(Number::ZERO, Number::canonical));
+            for value in numbers {
+                let work = sum.heap_bytes().saturating_add(value.heap_bytes());
+                if work != 0 {
+                    interp.work(work)?;
+                }
+                sum = sum.add(value)?;
+            }
+            Ok((sum, count))
         }
     }
-    Ok(Some(out))
 }
 
 fn sum(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let Some(values) = numbers(interp, args, "sum")? else {
-        return Err(no_overload("sum", args));
-    };
-    let mut values = values.into_iter();
-    let Some(first) = values.next() else {
-        return Ok(Value::from(0i64));
-    };
-    let mut total = first;
-    for value in values {
-        total = total.add(&value)?;
-    }
-    // A sum is a computation, so it has no source text even of one item.
-    Ok(Value::Number(total.canonical()))
+    let (sum, _) = total(interp, args, "sum", None)?;
+    Ok(Value::Number(sum))
 }
 
 fn avg(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let Some(values) = numbers(interp, args, "avg")? else {
-        return Err(no_overload("avg", args));
-    };
-    if values.is_empty() {
+    let (sum, count) = total(interp, args, "avg", Some(Number::ZERO))?;
+    if count == 0 {
         return Err(
             RuntimeError::arithmetic("cannot take the average of an empty array")
                 .with_kind_label(crate::error::kind::DIVISION_BY_ZERO),
         );
     }
-    let count = Number::from_usize(values.len());
-    let mut total = Number::ZERO;
-    for value in &values {
-        total = total.add(value)?;
-    }
-    Ok(Value::Number(total.div(&count)?))
+    Ok(Value::Number(sum.div(&Number::from_usize(count))?))
 }
 
 /// Whether the item measured by `key` replaces the best so far, for
@@ -394,6 +405,19 @@ fn extreme(interp: &mut Interp<'_>, args: &[Value], name: &str, want: Ordering) 
     let items = arg_at(args, 0)
         .items()
         .ok_or_else(|| no_overload(name, args))?;
+    if let Items::Range(range) = items {
+        interp.tick_range(range.len())?;
+        // Ranges are inclusive and nonempty. Use the iterator's last
+        // representable index even when its count exceeds usize.
+        let index = if range.start.cmp(&range.end) == want {
+            0
+        } else {
+            range.len().saturating_sub(1)
+        };
+        return items
+            .get(index)
+            .ok_or_else(|| RuntimeError::internal("missing range endpoint"));
+    }
     let mut best: Option<Value> = None;
     for item in items.iter() {
         interp.tick(1)?;

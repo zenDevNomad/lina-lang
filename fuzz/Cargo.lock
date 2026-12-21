@@ -431,39 +431,40 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "lina-ast"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 dependencies = [
  "lina-diagnostics",
 ]
 
 [[package]]
 name = "lina-diagnostics"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 
 [[package]]
 name = "lina-formats"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 dependencies = [
  "base64",
  "encoding_rs",
  "flate2",
  "foldhash 0.1.5",
  "granit-parser",
+ "itoa",
  "jiff",
  "lina-value",
  "memchr",
  "simdutf8",
+ "smallvec",
  "stacker",
  "zip",
 ]
 
 [[package]]
 name = "lina-formatter"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 dependencies = [
  "lina-ast",
  "lina-diagnostics",
- "lina-lexer",
  "lina-parser",
  "lina-syntax",
  "thiserror",
@@ -484,7 +485,7 @@ dependencies = [
 
 [[package]]
 name = "lina-lexer"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 dependencies = [
  "lina-diagnostics",
  "lina-syntax",
@@ -492,7 +493,7 @@ dependencies = [
 
 [[package]]
 name = "lina-lower"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 dependencies = [
  "lina-ast",
  "lina-diagnostics",
@@ -502,7 +503,7 @@ dependencies = [
 
 [[package]]
 name = "lina-parser"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 dependencies = [
  "lina-ast",
  "lina-diagnostics",
@@ -514,7 +515,7 @@ dependencies = [
 
 [[package]]
 name = "lina-runtime"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 dependencies = [
  "digest",
  "encoding_rs",
@@ -534,13 +535,14 @@ dependencies = [
  "sha1",
  "sha2",
  "sha3",
+ "smallvec",
  "stacker",
  "strsim",
 ]
 
 [[package]]
 name = "lina-syntax"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 dependencies = [
  "lina-diagnostics",
  "rowan",
@@ -548,11 +550,11 @@ dependencies = [
 
 [[package]]
 name = "lina-tree"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 
 [[package]]
 name = "lina-value"
-version = "0.1.0-rc2"
+version = "0.1.0-rc3"
 dependencies = [
  "bigdecimal",
  "fancy-regex",

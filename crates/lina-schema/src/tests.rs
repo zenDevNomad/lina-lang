@@ -200,3 +200,48 @@ fn messages_name_files_relative_to_the_script() {
         "."
     );
 }
+
+#[test]
+fn shared_documents_keep_per_declaration_limits_and_loader_scope() {
+    let reads = std::cell::Cell::new(0);
+    let read = |path: &Path| {
+        if path.starts_with("blocked") {
+            return Err(Unread::Outside);
+        }
+        reads.set(reads.get() + 1);
+        match path.to_str().unwrap() {
+            "ok/model.json" => {
+                Ok(br##"{"a":{"$ref":"field.json"},"b":{"$ref":"field.json"}}"##.to_vec())
+            }
+            "ok/field.json" => Ok(br#"{"type":"string"}"#.to_vec()),
+            _ => Err(Unread::Missing),
+        }
+    };
+    let bases = [PathBuf::from("blocked"), PathBuf::from("ok")];
+    let mut loader = Loader::new(&read);
+    for (name, source) in [("A", "model.json#/a"), ("B", "./model.json#/b")] {
+        loader
+            .load(name, source, &bases, Limits::default())
+            .unwrap();
+    }
+    assert_eq!(reads.get(), 2);
+    for max_documents in [0, 1] {
+        assert!(
+            loader
+                .load(
+                    "C",
+                    "model.json#/b",
+                    &bases,
+                    Limits {
+                        max_documents,
+                        ..Limits::default()
+                    }
+                )
+                .is_err()
+        );
+    }
+    Loader::new(&read)
+        .load("D", "model.json#/a", &bases, Limits::default())
+        .unwrap();
+    assert_eq!(reads.get(), 4);
+}

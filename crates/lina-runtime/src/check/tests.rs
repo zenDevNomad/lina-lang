@@ -56,6 +56,50 @@ fn lina_reports_typed_code_as_errors_and_the_rest_as_warnings() {
 }
 
 #[test]
+fn logical_guards_propagate_only_facts_that_must_hold() {
+    let head = "input p: { x?: Number, y?: Number }\n---\n";
+    for body in [
+        "if (!(p.x == null || p.y == null)) p.x + p.y else 0",
+        "if (!(p.x is Number)) 0 else p.x + 1",
+        "if (p.x != null && p.y != null) p.x + p.y else 0",
+        "if (null == p.x || p.y == null) 0 else p.x + p.y",
+        "if (p.x is Number && p.x > 0) p.x + 1 else 0",
+        "if (p.x == null || p.x > 0) 0 else p.x + 1",
+    ] {
+        accepted(lina(&format!("{head}{body}")));
+    }
+    for body in [
+        "if (p.x != null || p.y != null) p.x + 1 else 0",
+        "if (p.x == null && p.y == null) 0 else p.x + 1",
+        "if (p.x != null && true) do { var p: {x?: Number} = {} --- p.x + 1 } else 0",
+    ] {
+        assert!(first_error(lina(&format!("{head}{body}"))).contains("Number | Null"));
+    }
+    // A long chain still establishes the first guard in the body of the if.
+    let chain = " && true".repeat(240);
+    accepted(lina(&format!(
+        "{head}if (p.x != null{chain}) p.x + 1 else 0"
+    )));
+}
+
+#[test]
+fn unions_of_many_literals_keep_first_occurrence_and_alias_order() {
+    use lina_value::{Type, Value};
+    let literals = (0_i64..40).map(|n| Type::Literal(Value::from(n)));
+    let distinct = literals.clone().collect::<Vec<_>>();
+    let repeated = Type::Union(distinct.clone());
+    assert_eq!(
+        super::types::union([repeated.clone(), repeated.clone()]),
+        repeated
+    );
+    assert_eq!(
+        super::types::union([repeated.clone(), Type::Number]),
+        Type::Number
+    );
+    assert_eq!(super::types::union([repeated, Type::Any]), Type::Any);
+}
+
+#[test]
 fn the_type_of_a_lambda_result_reaches_its_callers() {
     for source in [
         "var f = (): String -> 'text'\n---\nf() * 2",
@@ -182,4 +226,71 @@ fn negating_number_literals_is_no_warning() {
     assert!(program.warnings().is_empty(), "{:?}", program.warnings());
     let program = accepted(lina("%lina 0.1\n---\n-\"a\""));
     assert_eq!(program.warnings()[0].code, "LC017");
+}
+
+#[test]
+fn recursive_fits_check_every_distinct_field_and_array_selection_terminates() {
+    let source = "type Node = { left?: Node, right?: Node, key: Number }\ninput payload: Node\n";
+    for body in [
+        "var f = (x: Node) -> true\n---\nf(payload)",
+        "var n: Node = payload\n---\nn",
+    ] {
+        accepted(lina(&format!("{source}{body}")));
+    }
+    let incompatible = format!(
+        "{source}type Other = {{ left?: Other, right?: Other, key: String }}\nvar f = (x: Other) -> true\n---\nf(payload)"
+    );
+    assert!(first_error(lina(&incompatible)).contains("Other"));
+    for selector in [".name", ".*name"] {
+        accepted(lina(&format!(
+            "type Nest = Array<Nest> | {{ name: String }}\ninput payload: Nest\n---\npayload{selector}"
+        )));
+        accepted(lina(&format!(
+            "type A = Array<B>\ntype B = Array<A> | {{ name: Number }}\ninput payload: A\n---\npayload{selector}"
+        )));
+        let bad = format!(
+            "type Tree = Array<Tree> | Number\ninput payload: Tree\n---\npayload{selector}"
+        );
+        assert!(first_error(lina(&bad)).starts_with("LC019:"));
+    }
+}
+
+#[test]
+fn narrowing_distinguishes_quoted_keys_from_nested_paths() {
+    let header = "input p: { \"a.b\"?: Number, a: { b?: Number } }\n---\n";
+    for (a, b) in [("p.\"a.b\"", "p.a.b"), ("p.a.b", "p.\"a.b\"")] {
+        accepted(lina(&format!("{header}if ({a} != null) {a} + 1 else 0")));
+        for body in [
+            format!("if ({a} != null && true) {b} + 1 else 0"),
+            format!("if ({a} == null || false) 0 else {b} + 1"),
+        ] {
+            assert!(first_error(lina(&format!("{header}{body}"))).contains("Number | Null"));
+        }
+    }
+}
+
+#[test]
+fn unrelated_union_argument_does_not_take_the_blame() {
+    let source = "input x: Number | String\nvar f = (a: Any, b: Number) -> b\n---\nf(x, \"wrong\")";
+    let Err(errors) = lina(source) else {
+        panic!("missing diagnostic")
+    };
+    assert_eq!(errors[0].message, "expected `Number`, got `\"wrong\"`");
+    assert_eq!(
+        errors[0].span.start as usize,
+        source.find("\"wrong\"").unwrap()
+    );
+}
+
+#[test]
+fn interpolations_have_distinct_type_and_expression_spans() {
+    for values in [
+        r#"["$((1 as Number) * 2)", "$((1 as String))"]"#,
+        r#"["$((1 as String))", "$((1 as Number) * 2)"]"#,
+        r#""✨ $((1 as Number) * 2) - $((1 as String))""#,
+        r#""🧮 $("inner $((1 as Number) * 2)") $("extra $((1 as String))")""#,
+    ] {
+        let program = accepted(lina(&format!("%lina 0.1\n---\n{values}")));
+        assert!(program.warnings().is_empty(), "{:?}", program.warnings());
+    }
 }

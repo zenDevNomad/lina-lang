@@ -440,7 +440,7 @@ impl Writer {
             return Ok(());
         }
         self.u32(NEW);
-        self.list(&group.templates, Writer::template)?;
+        self.list(group.templates(), Writer::template)?;
         let index = self.counts[1];
         self.counts[1] = self.counts[1].saturating_add(1);
         self.groups.insert(Arc::as_ptr(group), index);
@@ -695,7 +695,7 @@ impl Writer {
                 self.u8(28);
                 self.node(value)?;
                 self.shared_type(ty)?;
-                self.opt(options.as_deref(), Writer::node)?;
+                self.opt(options.as_deref().map(|opt| &opt.expr), Writer::node)?;
                 self.span(*span);
             }
             Node::Is { value, ty } => {
@@ -1837,7 +1837,7 @@ impl<'a> Reader<'a> {
             28 => Node::As {
                 value: self.boxed()?,
                 ty: self.shared_type()?,
-                options: self.opt(Reader::boxed)?,
+                options: self.opt(Reader::node)?.map(AsOptions::new),
                 span: self.span()?,
             },
             29 => Node::Is {
@@ -2186,7 +2186,7 @@ impl<'a> Reader<'a> {
             17 => Type::Namespace,
             18 => Type::Uri,
             19 => Type::Object(ObjectType {
-                fields: self.list(Reader::field_type)?,
+                fields: self.list(Reader::field_type)?.into(),
                 closed: self.bool()?,
                 ordered: self.bool()?,
             }),

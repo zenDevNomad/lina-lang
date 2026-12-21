@@ -98,6 +98,38 @@ fn limits_end_runaway_recursion() {
 }
 
 #[test]
+fn call_frames_keep_arguments_locals_and_closure_captures_independent() {
+    let source = r#"
+var add = (n, v = 2) -> do { var x = n + v --- (a) -> x + a }
+var wide = (a,b,c,d,e) -> [e,d,c,b,a]
+---
+[1,2] map (i) -> do {
+  var plus = add(i)
+  var extra = add(i, 10)
+  ---
+  wide(plus(1), extra(2), ((v) -> v+i)(3), i, plus(5))
+}"#;
+    let actual = eval(source);
+    let expected = eval("[[8,1,4,13,4],[9,2,5,14,5]]");
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn tail_calls_keep_default_argument_order_and_the_call_depth_limit() {
+    for source in [
+        "var f = (a=1, n) -> if (n == 0) a else f(a + n, n-1)\n---\nf(2000)",
+        "var f = (n, a=1) -> if (n == 0) a else f(n-1, a + n)\n---\nf(2000)",
+        "var f = (n, a, b, c) -> if (n == 0) a else f(n-1, a+n, c, b)\n---\nf(2000,1,2,3)",
+    ] {
+        let options = limited(Limits {
+            max_call_depth: 2,
+            ..Limits::default()
+        });
+        assert_eq!(show(&eval_with(source, None, &options).unwrap()), "2001001");
+    }
+}
+
+#[test]
 fn deep_recursion_does_not_overflow_the_stack() {
     let source = "var count = (n) -> if (n == 0) 0 else 1 + count(n - 1)\n---\ncount(5000)";
     assert_eq!(show(&eval(source)), "5000");
@@ -437,6 +469,78 @@ fn compound_coercions_hold_for_the_whole_target() {
 }
 
 #[test]
+fn aggregate_range_steps_preserve_the_first_failure() {
+    let parsed = lina_lower::parse("---\n1");
+    let program = compile(&parsed.module, &NoModules, &CompileOptions::default()).unwrap();
+    let inputs = HashMap::new();
+    for max_steps in [100, 4095, 4096, 50_000, u64::MAX] {
+        for cancelled in [false, true] {
+            let options = RunOptions {
+                cancel: Some(std::sync::Arc::new(std::sync::atomic::AtomicBool::new(
+                    cancelled,
+                ))),
+                limits: Limits {
+                    max_steps,
+                    ..Limits::default()
+                },
+                ..RunOptions::default()
+            };
+            let mut each = crate::eval::Interp::new(&program, &options, &inputs);
+            let mut bulk = crate::eval::Interp::new(&program, &options, &inputs);
+            each.tick(10).unwrap();
+            bulk.tick(10).unwrap();
+            let expected = (0..100_000).try_for_each(|_| each.tick(1));
+            let actual = bulk.tick_range(100_000);
+            assert_eq!(actual.err().map(|e| e.kind), expected.err().map(|e| e.kind));
+            assert_eq!(bulk.stats(), each.stats());
+        }
+    }
+}
+
+#[test]
+fn numeric_aggregates_preserve_order_errors_and_limits() {
+    for (range, list) in [
+        ("1 to 5", "[1,2,3,4,5]"),
+        ("3 to -2", "[3,2,1,0,-1,-2]"),
+        ("-1 to -1", "[-1]"),
+        (
+            "9223372036854775806 to 9223372036854775807",
+            "[9223372036854775806,9223372036854775807]",
+        ),
+    ] {
+        for name in ["sum", "avg"] {
+            assert_eq!(
+                eval(&format!("{name}({range})")),
+                eval(&format!("{name}({list})"))
+            );
+        }
+    }
+    assert_eq!(eval("sum([])"), Value::from(0));
+    for name in ["sum", "avg"] {
+        let options = limited(Limits {
+            max_steps: 40,
+            ..Limits::default()
+        });
+        let err = eval_with(&format!("{name}(1 to 50)"), None, &options).unwrap_err();
+        assert_eq!(err.kind, crate::ErrorKind::Limit);
+        let options = limited(Limits {
+            max_collection_len: 4,
+            ..Limits::default()
+        });
+        let err = eval_with(&format!("{name}(5 to 1)"), None, &options).unwrap_err();
+        assert_eq!(err.kind, crate::ErrorKind::Limit);
+        assert!(err.message.contains("4 items"));
+        let err = eval_with(
+            &format!("{name}([1.2, 1, \"1\"])"),
+            None,
+            &RunOptions::default(),
+        )
+        .unwrap_err();
+        assert!(err.message.contains("Number"));
+    }
+}
+
+#[test]
 fn range_coercions_share_the_run_limits_inside_compound_types() {
     let options = limited(Limits {
         max_collection_len: 4,
@@ -757,4 +861,35 @@ fn walks_stop_at_the_deadline_of_a_bare_run() {
     let error = run(&program, &HashMap::new(), &options).unwrap_err();
     assert_eq!(error.kind, crate::ErrorKind::Cancelled, "{}", error.message);
     assert!(started.elapsed() < std::time::Duration::from_secs(10));
+}
+
+#[test]
+fn dynamic_regex_reuse_preserves_identity_and_pattern_changes() {
+    let source = r#"
+        import Coercions from "lina::util::Coercions"
+        var pattern = "a+"
+        var first = pattern as Regex
+        ---
+        [
+          first == first,
+          first == (pattern as Regex),
+          first == Coercions.toRegex(pattern),
+          ["a+", "a+", "b+", "a+"] map ((p) -> "aa" matches (p as Regex))
+        ]
+    "#;
+    assert_eq!(
+        show(&eval(source)),
+        "[true, false, false, [true, true, false, true]]"
+    );
+}
+
+#[test]
+fn key_selection_keeps_source_order_duplicates_and_nulls() {
+    let source = r#"
+        var row = { x: null, y: 1, x: 2, z: 3 }
+        var names = ["z", "x", "z"]
+        ---
+        [valuesOf(pick(row, names)), valuesOf(omit(row, names)), valuesOf(row.&x)]
+    "#;
+    assert_eq!(show(&eval(source)), "[[null, 2, 3], [1], [null, 2]]");
 }

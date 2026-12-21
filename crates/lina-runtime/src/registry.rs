@@ -523,6 +523,10 @@ impl Callable for BuiltinValue {
         self
     }
 
+    fn hash_identity(&self, state: &mut dyn std::hash::Hasher) {
+        state.write_u32(self.id.0);
+    }
+
     fn same(&self, other: &dyn Callable) -> bool {
         other
             .as_any()

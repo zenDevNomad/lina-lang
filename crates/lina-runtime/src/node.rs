@@ -114,7 +114,7 @@ pub(crate) enum Node {
     As {
         value: Box<Node>,
         ty: Arc<Type>,
-        options: Option<Box<Node>>,
+        options: Option<Box<AsOptions>>,
         span: Span,
     },
     Is {
@@ -143,6 +143,21 @@ pub(crate) enum Node {
 pub(crate) enum ArrayNode {
     Value(Node),
     Conditional { value: Node, condition: Node },
+}
+
+/// Keep the expression for probes and serialization. Only literal
+/// options can be shared by every evaluation of this particular `as`.
+#[derive(Debug)]
+pub(crate) struct AsOptions {
+    pub expr: Node,
+    pub literal: Option<Box<crate::coerce::LiteralOptions>>,
+}
+
+impl AsOptions {
+    pub fn new(expr: Node) -> Box<Self> {
+        let literal = crate::coerce::LiteralOptions::new(&expr);
+        Box::new(Self { expr, literal })
+    }
 }
 
 #[derive(Debug)]
@@ -326,38 +341,70 @@ impl Template {
 /// cycle.
 #[derive(Debug)]
 pub(crate) struct GroupDef {
-    pub templates: Vec<Arc<Template>>,
-    /// For each template whose name several templates share (an
-    /// overloaded `fun`), the indexes of those templates in declaration
-    /// order; calls of the name dispatch over them.
-    pub overloads: Vec<Option<Arc<[u32]>>>,
+    functions: Arc<GroupFunctions>,
+    visible: usize,
+}
+
+/// Every group step of a block sees a prefix of the same declarations.
+/// Only the prefix length and the captured values vary between steps.
+#[derive(Debug)]
+struct GroupFunctions {
+    templates: Vec<Arc<Template>>,
+    overloads: Vec<Option<Arc<[u32]>>>,
 }
 
 impl GroupDef {
     pub(crate) fn new(templates: Vec<Arc<Template>>) -> GroupDef {
-        let overloads = templates
-            .iter()
-            .map(|template| {
-                let same: Vec<u32> = templates
-                    .iter()
-                    .enumerate()
-                    .filter(|(_, other)| other.name == template.name)
-                    .map(|(index, _)| index as u32)
-                    .collect();
-                (same.len() > 1).then(|| Arc::from(same))
-            })
-            .collect();
+        use smallvec::SmallVec;
+        let mut by_name =
+            std::collections::HashMap::<_, SmallVec<[u32; 1]>>::with_capacity(templates.len());
+        for (index, template) in templates.iter().enumerate() {
+            by_name
+                .entry(template.name.as_deref())
+                .or_default()
+                .push(index as u32);
+        }
+        let mut overloads = vec![None; templates.len()];
+        for same in by_name.into_values().filter(|same| same.len() > 1) {
+            let set: Arc<[u32]> = Arc::from(same.as_slice());
+            for &index in &same {
+                if let Some(slot) = overloads.get_mut(index as usize) {
+                    *slot = Some(set.clone());
+                }
+            }
+        }
         GroupDef {
-            templates,
-            overloads,
+            visible: templates.len(),
+            functions: Arc::new(GroupFunctions {
+                templates,
+                overloads,
+            }),
         }
     }
 
-    /// The overloads of the function at `index`, when it has several.
+    pub(crate) fn prefix(&self, visible: usize) -> Self {
+        debug_assert!(visible <= self.visible);
+        Self {
+            functions: self.functions.clone(),
+            visible,
+        }
+    }
+
+    pub(crate) fn templates(&self) -> &[Arc<Template>] {
+        self.functions.templates.split_at(self.visible).0
+    }
+
+    /// The overloads in declaration order, restricted to those in scope
+    /// when this group was captured.
     pub(crate) fn overloads_of(&self, index: u32) -> Option<Vec<Arc<Template>>> {
-        let set = self.overloads.get(index as usize)?.as_ref()?;
+        let set = self.functions.overloads.get(index as usize)?.as_ref()?;
+        let visible = set.partition_point(|&i| (i as usize) < self.visible);
+        if visible <= 1 || index as usize >= self.visible {
+            return None;
+        }
         set.iter()
-            .map(|index| self.templates.get(*index as usize).cloned())
+            .take(visible)
+            .map(|&i| self.templates().get(i as usize).cloned())
             .collect()
     }
 }

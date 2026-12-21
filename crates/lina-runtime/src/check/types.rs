@@ -89,27 +89,46 @@ fn collect_members(ty: &Type, out: &mut Vec<Type>, depth: usize) {
 /// absorbs the rest. Members keep their aliases for messages.
 pub fn union(types: impl IntoIterator<Item = Type>) -> Type {
     let mut flat: Vec<Type> = Vec::new();
+    let mut scratch = Vec::new();
+    // Values in a large array can have thousands of distinct literal
+    // or record types. Index structural equality without changing the
+    // order of members or following the targets of named references.
+    #[allow(clippy::mutable_key_type)]
+    let mut seen = std::collections::HashSet::new();
     for ty in types {
-        for member in members(&ty) {
+        collect_members(&ty, &mut scratch, 0);
+        for member in scratch.drain(..) {
             match &*member.resolved() {
                 Type::Any => return Type::Any,
                 Type::Nothing => continue,
                 _ => {}
             }
-            if !flat.contains(&member) {
+            let new = if flat.len() < 12 {
+                !flat.contains(&member)
+            } else {
+                if seen.is_empty() {
+                    seen.extend(flat.iter().cloned());
+                }
+                seen.insert(member.clone())
+            };
+            if new {
                 flat.push(member);
             }
         }
     }
     // A literal is part of its kind: `Number | 2` is `Number`.
-    if flat.len() > 1 {
-        let kinds: Vec<Type> = flat
-            .iter()
-            .filter(|member| !matches!(member, Type::Literal(_)))
-            .cloned()
-            .collect();
+    if flat.len() > 1 && flat.iter().any(|ty| !matches!(ty, Type::Literal(_))) {
+        let kinds: Vec<_> = if seen.is_empty() {
+            flat.iter()
+                .filter(|ty| !matches!(ty, Type::Literal(_)))
+                .cloned()
+                .collect()
+        } else {
+            Vec::new()
+        };
         flat.retain(|member| match member {
-            Type::Literal(value) => !kinds.contains(&kind_of_value(value)),
+            Type::Literal(value) if seen.is_empty() => !kinds.contains(&kind_of_value(value)),
+            Type::Literal(value) => !seen.contains(&kind_of_value(value)),
             _ => true,
         });
     }
@@ -262,15 +281,75 @@ fn kind(ty: &Type) -> Option<Kind> {
     })
 }
 
-/// Whether `sub` fits `sup`.
-pub fn fits(sub: &Type, sup: &Type, mode: Mode) -> Fit {
-    fits_within(sub, sup, mode, 0)
+/// Keep the current path of resolved type pairs. References with the
+/// same name can denote different declarations, so compare addresses
+/// while the reference guards in the caller keep both targets alive.
+struct Comparison<'a> {
+    sub: &'a Type,
+    sup: &'a Type,
+    mode: Mode,
+    depth: usize,
+    parent: Option<&'a Comparison<'a>>,
 }
 
-fn fits_within(sub: &Type, sup: &Type, mode: Mode, depth: usize) -> Fit {
-    if depth > 24 || crate::compile::compile_stops() {
-        return Fit::Maybe;
+impl<'a> Comparison<'a> {
+    fn enter(sub: &'a Type, sup: &'a Type, mode: Mode, parent: Option<&'a Self>) -> Option<Self> {
+        let depth = parent.map_or(0, |p| p.depth + 1);
+        if depth > 24 || crate::compile::compile_stops() {
+            return None;
+        }
+        let mut ancestor = parent;
+        while let Some(previous) = ancestor {
+            if mode == previous.mode
+                && std::ptr::eq(sub, previous.sub)
+                && std::ptr::eq(sup, previous.sup)
+            {
+                return None;
+            }
+            ancestor = previous.parent;
+        }
+        Some(Self {
+            sub,
+            sup,
+            mode,
+            depth,
+            parent,
+        })
     }
+}
+
+/// A growing array of different literal values commonly flows straight
+/// into a generic callback. Literal matching in every mode is Lina value
+/// equality, so membership replaces a cross-product of comparisons.
+#[allow(clippy::mutable_key_type)]
+fn literal_targets<'a>(
+    sub: &[Type],
+    sup: &'a Type,
+) -> Option<std::collections::HashSet<&'a Value>> {
+    let Type::Union(expected) = sup else {
+        return None;
+    };
+    if sub.len() < 12
+        || expected.len() < 12
+        || !sub.iter().all(|member| matches!(member, Type::Literal(_)))
+    {
+        return None;
+    }
+    expected
+        .iter()
+        .map(|member| match member {
+            Type::Literal(value) => Some(value),
+            _ => None,
+        })
+        .collect()
+}
+
+/// Whether `sub` fits `sup`.
+pub fn fits(sub: &Type, sup: &Type, mode: Mode) -> Fit {
+    fits_within(sub, sup, mode, None)
+}
+
+fn fits_within(sub: &Type, sup: &Type, mode: Mode, parent: Option<&Comparison<'_>>) -> Fit {
     // A range is an array of numbers, but not a tree path.
     if matches!(sup, Type::Named { name, .. } if &**name == "Path")
         && matches!(&*sub.resolved(), Type::Range)
@@ -280,27 +359,57 @@ fn fits_within(sub: &Type, sup: &Type, mode: Mode, depth: usize) -> Fit {
     let sub_resolved = sub.resolved();
     let sup_resolved = sup.resolved();
     let (sub, sup) = (&*sub_resolved, &*sup_resolved);
+    let Some(pair) = Comparison::enter(sub, sup, mode, parent) else {
+        return Fit::Maybe;
+    };
     let coercing = matches!(mode, Mode::Coerce | Mode::Argument);
     match (sub, sup) {
         (_, Type::Any | Type::Parameter(_)) | (Type::Nothing, _) => return Fit::Yes,
         (Type::Any | Type::Parameter(_), _) => return Fit::Maybe,
         (Type::Union(members), _) => {
-            return members
-                .iter()
-                .map(|member| fits_within(member, sup, mode, depth + 1))
-                .fold(Fit::Yes, Fit::and);
+            if pair.depth <= 22
+                && let Some(targets) = literal_targets(members, sup)
+            {
+                for member in members {
+                    if crate::compile::compile_stops() {
+                        return Fit::Maybe;
+                    }
+                    if let Type::Literal(value) = member
+                        && !targets.contains(value)
+                    {
+                        return Fit::No;
+                    }
+                }
+                return Fit::Yes;
+            }
+            let mut fit = Fit::Yes;
+            for member in members {
+                fit = fit.and(fits_within(member, sup, mode, Some(&pair)));
+                if fit == Fit::No {
+                    break;
+                }
+            }
+            return fit;
         }
         (_, Type::Union(members)) => {
-            return members
-                .iter()
-                .map(|member| fits_within(sub, member, mode, depth + 1))
-                .fold(Fit::No, Fit::or);
+            let mut fit = Fit::No;
+            for member in members {
+                fit = fit.or(fits_within(sub, member, mode, Some(&pair)));
+                if fit == Fit::Yes {
+                    break;
+                }
+            }
+            return fit;
         }
         (_, Type::Intersection(members)) => {
-            return members
-                .iter()
-                .map(|member| fits_within(sub, member, mode, depth + 1))
-                .fold(Fit::Yes, Fit::and);
+            let mut fit = Fit::Yes;
+            for member in members {
+                fit = fit.and(fits_within(sub, member, mode, Some(&pair)));
+                if fit == Fit::No {
+                    break;
+                }
+            }
+            return fit;
         }
         (Type::Intersection(_), _) => return Fit::Maybe,
         // The checker lets text through where a type is expected
@@ -347,13 +456,13 @@ fn fits_within(sub: &Type, sup: &Type, mode: Mode, depth: usize) -> Fit {
         // them at run time; declared types check items with their own paths.
         (Kind::Array, Kind::Array) => match (sub, sup) {
             (Type::Array(item), Type::Array(expected)) if is_bounded(expected) => {
-                match fits_within(item, expected, mode, depth + 1) {
+                match fits_within(item, expected, mode, Some(&pair)) {
                     Fit::No => Fit::No,
                     _ => Fit::Yes,
                 }
             }
             (Type::Array(item), Type::Array(expected)) if mode != Mode::Coerce => {
-                fits_within(item, expected, Mode::Exact, depth + 1)
+                fits_within(item, expected, Mode::Exact, Some(&pair))
             }
             _ => Fit::Yes,
         },
@@ -372,13 +481,13 @@ fn fits_within(sub: &Type, sup: &Type, mode: Mode, depth: usize) -> Fit {
             // The caller supplies the wanted arguments and receives the
             // given result. Parameters therefore fit in the other direction.
             given.params.iter().zip(&wanted.params).fold(
-                fits_within(result, expected, Mode::Exact, depth + 1),
+                fits_within(result, expected, Mode::Exact, Some(&pair)),
                 |fit, (accepts, sends)| {
                     fit.and(fits_within(
                         &sends.value,
                         &accepts.value,
                         Mode::Exact,
-                        depth + 1,
+                        Some(&pair),
                     ))
                 },
             )
@@ -387,7 +496,7 @@ fn fits_within(sub: &Type, sup: &Type, mode: Mode, depth: usize) -> Fit {
             let (Type::Object(sub), Type::Object(sup)) = (sub, sup) else {
                 return Fit::Maybe;
             };
-            object_fits(sub, sup, depth)
+            object_fits(sub, sup, &pair)
         }
         (Kind::Scalar, Kind::Scalar) => {
             if sub == sup || matches!((sub, sup), (Type::String, Type::Key)) {
@@ -454,15 +563,16 @@ fn same_scalar(a: &Type, b: &Type) -> bool {
 /// Objects fit when every declared field of `sup` fits. A field that `sub`
 /// does not declare is missing only when `sub` is exactly known (an
 /// object literal); declared object types are open.
-fn object_fits(sub: &ObjectType, sup: &ObjectType, depth: usize) -> Fit {
+fn object_fits(sub: &ObjectType, sup: &ObjectType, pair: &Comparison<'_>) -> Fit {
     let mut fit = Fit::Yes;
     if !sub.closed && sub.fields.is_empty() && !sup.fields.is_empty() {
         return Fit::Maybe;
     }
+    let distinct = sup.fields.uniquely_named();
     for (position, expected) in sup.fields.iter().enumerate() {
         let Some(name) = &expected.name else {
             let applies = crate::typecheck::wildcard(sup, expected);
-            for field in &sub.fields {
+            for field in sub.fields.iter() {
                 if field.name.as_deref().is_some_and(|key| !applies(key)) {
                     continue;
                 }
@@ -470,7 +580,7 @@ fn object_fits(sub: &ObjectType, sup: &ObjectType, depth: usize) -> Fit {
                     &field.value,
                     &expected.value,
                     Mode::Exact,
-                    depth + 1,
+                    Some(pair),
                 ));
             }
             if !sub.closed {
@@ -479,26 +589,26 @@ fn object_fits(sub: &ObjectType, sup: &ObjectType, depth: usize) -> Fit {
             continue;
         };
         // A repeated key (`{b: 1, b: ""}`) meets the same occurrence.
-        let occurrence = sup.fields[..position]
-            .iter()
-            .filter(|field| field.name.as_deref() == Some(&**name))
-            .count();
-        match sub
-            .fields
-            .iter()
-            .filter(|field| field.name.as_deref() == Some(&**name))
-            .nth(occurrence)
-            .or_else(|| {
-                sub.fields
-                    .iter()
-                    .find(|field| field.name.as_deref() == Some(&**name))
-            }) {
+        let actual = if distinct {
+            sub.fields.named(name)
+        } else {
+            let occurrence = sup.fields[..position]
+                .iter()
+                .filter(|f| f.name == expected.name)
+                .count();
+            sub.fields
+                .iter()
+                .filter(|f| f.name == expected.name)
+                .nth(occurrence)
+                .or_else(|| sub.fields.named(name))
+        };
+        match actual {
             Some(field) => {
                 fit = fit.and(fits_within(
                     &field.value,
                     &expected.value,
                     Mode::Exact,
-                    depth + 1,
+                    Some(pair),
                 ));
                 if field.optional && !expected.optional {
                     fit = fit.and(Fit::Maybe);
@@ -509,16 +619,16 @@ fn object_fits(sub: &ObjectType, sup: &ObjectType, depth: usize) -> Fit {
             None => fit = fit.and(Fit::Maybe),
         }
     }
-    if sup.closed {
-        for field in &sub.fields {
-            let declared = sup
-                .fields
-                .iter()
-                .any(|expected| expected.name.is_none() || expected.name == field.name);
-            if !declared {
-                return if sub.closed { Fit::No } else { Fit::Maybe };
-            }
-        }
+    if sup.closed
+        && !sup.fields.iter().any(|field| field.name.is_none())
+        && sub.fields.iter().any(|field| {
+            field
+                .name
+                .as_deref()
+                .is_none_or(|name| sup.fields.named(name).is_none())
+        })
+    {
+        return if sub.closed { Fit::No } else { Fit::Maybe };
     }
     fit
 }
@@ -541,28 +651,51 @@ pub struct Misfit {
 /// or result type. Parts whose type is unknown never break it.
 pub fn declared_misfits(sub: &Type, sup: &Type) -> Vec<Misfit> {
     let mut out = Vec::new();
-    misfits_at(sub, sup, &mut Vec::new(), &mut out, 0);
+    misfits_at(sub, sup, &mut Vec::new(), &mut out, None);
     out
 }
 
-fn misfits_at(sub: &Type, sup: &Type, path: &mut Vec<String>, out: &mut Vec<Misfit>, depth: usize) {
-    if depth > 24 {
-        return;
-    }
+fn misfits_at(
+    sub: &Type,
+    sup: &Type,
+    path: &mut Vec<String>,
+    out: &mut Vec<Misfit>,
+    parent: Option<&Comparison<'_>>,
+) {
     let sub_resolved = sub.resolved();
     let sup_resolved = sup.resolved();
+    let Some(pair) = Comparison::enter(&sub_resolved, &sup_resolved, Mode::Exact, parent) else {
+        return;
+    };
     match (&*sub_resolved, &*sup_resolved) {
         (_, Type::Any | Type::Parameter(_))
         | (Type::Any | Type::Parameter(_) | Type::Nothing, _) => {}
         (Type::Union(members), _) => {
+            if pair.depth <= 22
+                && let Some(targets) = literal_targets(members, &sup_resolved)
+            {
+                for member in members {
+                    if let Type::Literal(value) = member
+                        && !targets.contains(value)
+                    {
+                        out.push(Misfit {
+                            path: path.join("."),
+                            expected: sup.clone(),
+                            got: member.clone(),
+                            missing: None,
+                        });
+                    }
+                }
+                return;
+            }
             for member in members {
-                misfits_at(member, sup, path, out, depth + 1);
+                misfits_at(member, sup, path, out, Some(&pair));
             }
         }
         (_, Type::Union(expected)) => {
             let fits_one = expected.iter().any(|candidate| {
                 let mut found = Vec::new();
-                misfits_at(sub, candidate, path, &mut found, depth + 1);
+                misfits_at(sub, candidate, path, &mut found, Some(&pair));
                 found.is_empty()
             });
             if !fits_one {
@@ -576,19 +709,16 @@ fn misfits_at(sub: &Type, sup: &Type, path: &mut Vec<String>, out: &mut Vec<Misf
         }
         (Type::Array(item), Type::Array(expected)) => {
             path.push("[*]".to_owned());
-            misfits_at(item, expected, path, out, depth + 1);
+            misfits_at(item, expected, path, out, Some(&pair));
             path.pop();
         }
         (Type::Object(object), Type::Object(expected)) => {
-            for field in &expected.fields {
+            for field in expected.fields.iter() {
                 let Some(name) = &field.name else { continue };
-                let found = object
-                    .fields
-                    .iter()
-                    .find(|candidate| candidate.name.as_deref() == Some(&**name));
+                let found = object.fields.named(name);
                 if let Some(found) = found.filter(|found| !found.optional) {
                     path.push(name.to_string());
-                    misfits_at(&found.value, &field.value, path, out, depth + 1);
+                    misfits_at(&found.value, &field.value, path, out, Some(&pair));
                     path.pop();
                 } else if !field.optional && found.is_none() && object.closed {
                     out.push(Misfit {
@@ -616,7 +746,14 @@ fn misfits_at(sub: &Type, sup: &Type, path: &mut Vec<String>, out: &mut Vec<Misf
 
 /// The members of `sub` that do not fit `sup`.
 pub fn misfits(sub: &Type, sup: &Type, mode: Mode) -> Vec<Type> {
-    members(sub)
+    let items = members(sub);
+    if let Some(targets) = literal_targets(&items, &sup.resolved()) {
+        return items
+            .into_iter()
+            .filter(|item| matches!(item,Type::Literal(value) if !targets.contains(value)))
+            .collect();
+    }
+    items
         .into_iter()
         .filter(|member| fits(member, sup, mode) == Fit::No)
         .collect()
@@ -695,7 +832,7 @@ fn bind_member(param: &Type, arg: &Type, bindings: &mut Bindings, depth: usize) 
             bind_within(inner, arg_inner, bindings, depth + 1)
         }
         (Type::Object(object), Type::Object(arg_object)) => {
-            for field in &object.fields {
+            for field in object.fields.iter() {
                 match &field.name {
                     None => {
                         let values = union(arg_object.fields.iter().map(|f| f.value.clone()));
@@ -705,8 +842,7 @@ fn bind_member(param: &Type, arg: &Type, bindings: &mut Bindings, depth: usize) 
                     Some(name) => {
                         let value = arg_object
                             .fields
-                            .iter()
-                            .find(|candidate| candidate.name.as_deref() == Some(&**name))
+                            .named(name)
                             .map(|candidate| candidate.value.clone())
                             .unwrap_or(Type::Any);
                         bind_within(&field.value, &value, bindings, depth + 1);
@@ -715,7 +851,7 @@ fn bind_member(param: &Type, arg: &Type, bindings: &mut Bindings, depth: usize) 
             }
         }
         (Type::Object(object), Type::Any) => {
-            for field in &object.fields {
+            for field in object.fields.iter() {
                 bind_within(&field.value, &Type::Any, bindings, depth + 1);
             }
         }
@@ -888,6 +1024,7 @@ fn replace_params(
             }
             object
                 .fields
+                .make_mut()
                 .iter_mut()
                 .try_for_each(|field| apply(field, &mut replace))?;
         }
@@ -1027,6 +1164,89 @@ mod tests {
 
     fn literal(text: &str) -> Type {
         Type::Literal(Value::string(text))
+    }
+
+    #[test]
+    fn union_fits_agrees_with_exhaustive_member_checks() {
+        let numbers = (0_i64..24)
+            .map(|i| Type::Literal(Value::from(i)))
+            .collect::<Vec<_>>();
+        let mut reordered = numbers.clone();
+        reordered.reverse();
+        reordered[4] = Type::Literal(Value::Number(Number::parse("19.00").unwrap()));
+        let mut partial = numbers.clone();
+        partial[23] = literal("last");
+        let mut variants = vec![
+            numbers.clone(),
+            reordered,
+            partial,
+            numbers[..11].to_vec(),
+            vec![],
+        ];
+        for extra in [
+            Type::Any,
+            Type::Nothing,
+            Type::Null,
+            Type::String,
+            Type::Number,
+            Type::Named {
+                name: "Alias".into(),
+                target: Box::new(numbers[23].clone()),
+            },
+            Type::Parameter("T".into()),
+            Type::Intersection(vec![Type::Number, Type::String]),
+        ] {
+            let mut list = numbers.clone();
+            list[23] = extra;
+            variants.push(list);
+        }
+        for left in &variants {
+            for right in &variants {
+                for mode in [Mode::Coerce, Mode::Argument, Mode::Exact] {
+                    let expected = left
+                        .iter()
+                        .map(|member| {
+                            // Only scalar literal pairs take the indexed branch.
+                            // Ask the original single-member relation for mixed types.
+                            if !matches!(member, Type::Literal(_)) {
+                                return fits(member, &Type::Union(right.clone()), mode);
+                            }
+                            right
+                                .iter()
+                                .map(|target| fits(member, target, mode))
+                                .fold(Fit::No, Fit::or)
+                        })
+                        .fold(Fit::Yes, Fit::and);
+                    let sub = Type::Union(left.clone());
+                    let sup = Type::Union(right.clone());
+                    assert_eq!(
+                        fits(&sub, &sup, mode),
+                        expected,
+                        "{left:?} vs {right:?} in {mode:?}"
+                    );
+                    let missed: Vec<_> = left
+                        .iter()
+                        .filter(|member| fits(member, &sup, mode) == Fit::No)
+                        .cloned()
+                        .collect();
+                    assert_eq!(misfits(&sub, &sup, mode), missed);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn equal_reference_names_can_refer_to_incompatible_types() {
+        let left = Arc::new(TypeReference::new("T"));
+        let right = Arc::new(TypeReference::new("T"));
+        let number = Arc::new(Type::Number);
+        let string = Arc::new(Type::String);
+        left.set(&number);
+        right.set(&string);
+        assert_eq!(
+            fits(&Type::Reference(left), &Type::Reference(right), Mode::Exact),
+            Fit::No
+        );
     }
 
     #[test]

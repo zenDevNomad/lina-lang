@@ -7,8 +7,8 @@ use lina_diagnostics::{Diagnostic, Span};
 use lina_syntax::{Token, TokenKind};
 
 #[derive(Debug, Default)]
-pub struct Lexed {
-    pub tokens: Vec<Token>,
+pub struct Lexed<'a> {
+    pub tokens: Vec<Token<'a>>,
     pub diagnostics: Vec<Diagnostic>,
 }
 
@@ -110,16 +110,133 @@ struct Open {
     declarations: bool,
 }
 
-pub fn lex(input: &str) -> Lexed {
-    let mut lexer = Lexer::new(input);
-    lexer.lex();
-    lexer.finish()
+pub fn lex(input: &str) -> Lexed<'_> {
+    Interpolations::default().lex(input, 0)
+}
+
+/// Closing delimiters by the absolute byte offset immediately after the
+/// opening `$(` or `${`. A nested parse reuses the outer scan, including
+/// the boundaries of strings further down in the expression.
+#[derive(Default)]
+pub struct Interpolations {
+    ends: std::collections::HashMap<usize, usize>,
+}
+
+impl Interpolations {
+    /// Token and diagnostic spans are byte ranges in the entire source,
+    /// even when the input is a slice inside a string interpolation.
+    pub fn lex<'a>(&mut self, input: &'a str, base: usize) -> Lexed<'a> {
+        if base == 0 {
+            self.ends.clear();
+        }
+        let mut lexer = Lexer::new(input, base);
+        lexer.lex_until(input.len(), &mut |start| self.end(input, base, start));
+        lexer.finish()
+    }
+
+    /// The closing delimiter relative to this slice of the source.
+    pub fn end(&mut self, input: &str, base: usize, start: usize) -> Option<usize> {
+        if !input.is_char_boundary(start) {
+            return None;
+        }
+        let bytes = input.as_bytes();
+        let open = *bytes.get(start.checked_sub(1)?)?;
+        if !matches!(open, b'(' | b'{') {
+            return None;
+        }
+        let limit = base.checked_add(input.len())?;
+        if let Some(&end) = self.ends.get(&(base + start)) {
+            return (end < limit).then(|| end - base);
+        }
+        // Scan iteratively. Even an invalid string can nest much deeper
+        // than the parser's expression limit.
+        enum Frame<'a> {
+            Expr {
+                start: usize,
+                open: u8,
+                depth: usize,
+                tokens: Option<Box<Lexer<'a>>>,
+            },
+            Quote(u8),
+        }
+        let mut frame = Frame::Expr {
+            start,
+            open,
+            depth: 0,
+            tokens: None,
+        };
+        let mut stack = Vec::new();
+        let mut i = start;
+        while let Some(&byte) = bytes.get(i) {
+            match &mut frame {
+                Frame::Expr {
+                    start,
+                    open,
+                    depth,
+                    tokens,
+                } => match byte {
+                    // Let the lexer decide whether this opens a comment,
+                    // regex or temporal literal. Resume from the last such
+                    // token. All nested strings before it were already
+                    // scanned, so this lookup cannot recurse.
+                    b'/' | b'|' => {
+                        let offset = base + *start;
+                        let lexer = tokens
+                            .get_or_insert_with(|| Box::new(Lexer::new(&input[*start..], offset)));
+                        lexer.lex_until(i + 1 - *start, &mut |at| {
+                            self.ends.get(&(offset + at)).map(|&end| end - offset)
+                        });
+                        i = *start + lexer.offset;
+                        continue;
+                    }
+                    b'"' | b'\'' | b'`' => {
+                        stack.push(frame);
+                        frame = Frame::Quote(byte);
+                    }
+                    c if c == *open => *depth += 1,
+                    c if c == (if *open == b'(' { b')' } else { b'}' }) => {
+                        if *depth == 0 {
+                            self.ends.insert(base + *start, base + i);
+                            let Some(parent) = stack.pop() else {
+                                return Some(i);
+                            };
+                            frame = parent;
+                        } else {
+                            *depth -= 1;
+                        }
+                    }
+                    _ => {}
+                },
+                Frame::Quote(quote) => match byte {
+                    b'\\' => i += 1,
+                    c if c == *quote => frame = stack.pop()?,
+                    b'\r' | b'\n' if *quote != b'`' => frame = stack.pop()?,
+                    b'$' if bytes.get(i + 1) == Some(&b'(')
+                        || (*quote == b'`' && bytes.get(i + 1) == Some(&b'{')) =>
+                    {
+                        i += 1;
+                        stack.push(frame);
+                        frame = Frame::Expr {
+                            start: i + 1,
+                            open: bytes[i],
+                            depth: 0,
+                            tokens: None,
+                        };
+                    }
+                    _ => {}
+                },
+            }
+            i += 1;
+        }
+        None
+    }
 }
 
 struct Lexer<'a> {
     input: &'a str,
+    base: usize,
     offset: usize,
-    tokens: Vec<Token>,
+    tokens: Vec<Token<'a>>,
     /// The tokens so far that are not trivia, for telling a regex literal
     /// from a division.
     significant: Vec<Significant>,
@@ -138,9 +255,10 @@ struct Lexer<'a> {
 }
 
 impl<'a> Lexer<'a> {
-    fn new(input: &'a str) -> Self {
+    fn new(input: &'a str, base: usize) -> Self {
         Self {
             input,
+            base,
             offset: 0,
             tokens: Vec::new(),
             significant: Vec::new(),
@@ -157,8 +275,15 @@ impl<'a> Lexer<'a> {
         }
     }
 
-    fn finish(mut self) -> Lexed {
-        let eof = Span::new(self.offset, self.offset);
+    fn span(&self, start: usize, end: usize) -> Span {
+        Span::new(
+            self.base.saturating_add(start),
+            self.base.saturating_add(end),
+        )
+    }
+
+    fn finish(mut self) -> Lexed<'a> {
+        let eof = self.span(self.offset, self.offset);
         self.tokens.push(Token::new(TokenKind::Eof, "", eof));
         Lexed {
             tokens: self.tokens,
@@ -166,13 +291,15 @@ impl<'a> Lexer<'a> {
         }
     }
 
-    fn lex(&mut self) {
+    fn lex_until(&mut self, end: usize, interpolation: &mut dyn FnMut(usize) -> Option<usize>) {
         // A byte order mark at the start of the file is whitespace.
-        if self.input.starts_with('\u{feff}') {
+        if self.offset == 0 && self.input.starts_with('\u{feff}') {
             self.bump_char();
             self.push(TokenKind::Whitespace, 0, self.offset);
         }
-        while let Some(ch) = self.peek_char() {
+        while self.offset < end
+            && let Some(ch) = self.peek_char()
+        {
             match ch {
                 ' ' | '\t' => {
                     self.lex_whitespace();
@@ -193,7 +320,7 @@ impl<'a> Lexer<'a> {
                 '/' if self.peek_next_char() == Some('/') => self.lex_line_comment(),
                 '/' if self.peek_next_char() == Some('*') => self.lex_block_comment(),
                 '/' if self.operand_expected() => self.lex_regex(),
-                '\'' | '"' | '`' => self.lex_string(ch),
+                '\'' | '"' | '`' => self.lex_string(ch, interpolation),
                 '0'..='9' => self.lex_number(),
                 'a'..='z' | 'A'..='Z' | '_' => self.lex_ident_or_keyword(),
                 '%' if self.remaining().starts_with("%lina") => {
@@ -322,7 +449,7 @@ impl<'a> Lexer<'a> {
                 _ => {
                     let start = self.offset;
                     self.bump_char();
-                    let span = Span::new(start, self.offset);
+                    let span = self.span(start, self.offset);
                     self.diagnostics.push(Diagnostic::new(
                         format!(
                             "unexpected character {}",
@@ -366,13 +493,13 @@ impl<'a> Lexer<'a> {
         } else {
             self.diagnostics.push(Diagnostic::new(
                 "unterminated block comment",
-                Span::new(start, self.offset),
+                self.span(start, self.offset),
             ));
         }
         self.push(TokenKind::Comment, start, self.offset);
     }
 
-    fn lex_string(&mut self, quote: char) {
+    fn lex_string(&mut self, quote: char, interpolation: &mut dyn FnMut(usize) -> Option<usize>) {
         let start = self.offset;
         self.bump_char();
 
@@ -401,7 +528,7 @@ impl<'a> Lexer<'a> {
                             self.diagnostics.push(
                                 Diagnostic::new(
                                     "invalid unicode escape",
-                                    Span::new(escape_start, self.offset),
+                                    self.span(escape_start, self.offset),
                                 )
                                 .with_code("LP001")
                                 .with_help("write `\\u` followed by exactly four hex digits, for example `\\u00e9`"),
@@ -413,7 +540,7 @@ impl<'a> Lexer<'a> {
                         self.diagnostics.push(
                             Diagnostic::new(
                                 format!("unknown escape `\\{other}`"),
-                                Span::new(escape_start, self.offset),
+                                self.span(escape_start, self.offset),
                             )
                             .with_code("LP001")
                             .with_help(
@@ -427,7 +554,7 @@ impl<'a> Lexer<'a> {
                         self.diagnostics.push(
                             Diagnostic::new(
                                 "a backslash before a line break is no escape",
-                                Span::new(escape_start, self.offset),
+                                self.span(escape_start, self.offset),
                             )
                             .with_code("LP001")
                             .with_help("remove the backslash, or write `\\\\` for a backslash"),
@@ -439,19 +566,11 @@ impl<'a> Lexer<'a> {
                 continue;
             }
 
-            // A template interpolation may hold strings and templates of
-            // its own; the lowering parses it.
-            if quote == '`' && self.remaining().starts_with("${") {
-                self.offset += 2;
-                self.skip_interpolation();
-                continue;
-            }
-
-            // `$(…)`: an interpolation, which may hold strings of its own;
-            // the lowering parses it.
-            if self.remaining().starts_with("$(") {
-                self.offset += 2;
-                self.skip_paren_interpolation();
+            if (quote == '`' && self.remaining().starts_with("${"))
+                || self.remaining().starts_with("$(")
+            {
+                self.offset =
+                    interpolation(self.offset + 2).map_or(self.input.len(), |end| end + 1);
                 continue;
             }
 
@@ -464,51 +583,9 @@ impl<'a> Lexer<'a> {
 
         self.diagnostics.push(Diagnostic::new(
             "unterminated string literal",
-            Span::new(start, self.offset),
+            self.span(start, self.offset),
         ));
         self.push(TokenKind::String, start, self.offset);
-    }
-
-    /// Skips the rest of a `${…}` interpolation, through its closing `}`.
-    fn skip_interpolation(&mut self) {
-        let mut depth = 0usize;
-        while let Some(ch) = self.peek_char() {
-            match ch {
-                '{' => depth += 1,
-                '}' if depth == 0 => {
-                    self.bump_char();
-                    return;
-                }
-                '}' => depth -= 1,
-                '"' | '\'' | '`' => {
-                    self.skip_quoted(ch);
-                    continue;
-                }
-                _ => {}
-            }
-            self.bump_char();
-        }
-    }
-
-    /// Skips the rest of a `$(…)` interpolation, through its closing `)`.
-    fn skip_paren_interpolation(&mut self) {
-        let mut depth = 0usize;
-        while let Some(ch) = self.peek_char() {
-            match ch {
-                '(' => depth += 1,
-                ')' if depth == 0 => {
-                    self.bump_char();
-                    return;
-                }
-                ')' => depth -= 1,
-                '"' | '\'' | '`' => {
-                    self.skip_quoted(ch);
-                    continue;
-                }
-                _ => {}
-            }
-            self.bump_char();
-        }
     }
 
     /// Whether a `|` here opens a temporal literal: an operand is
@@ -538,34 +615,6 @@ impl<'a> Lexer<'a> {
             }
         }
         self.push(TokenKind::Temporal, start, self.offset);
-    }
-
-    /// Skips a string inside an interpolation, including its own
-    /// interpolations.
-    fn skip_quoted(&mut self, quote: char) {
-        self.bump_char();
-        while let Some(ch) = self.peek_char() {
-            if ch == quote {
-                self.bump_char();
-                return;
-            }
-            if ch == '\\' {
-                self.bump_char();
-                self.bump_char();
-                continue;
-            }
-            if quote == '`' && self.remaining().starts_with("${") {
-                self.offset += 2;
-                self.skip_interpolation();
-                continue;
-            }
-            if self.remaining().starts_with("$(") {
-                self.offset += 2;
-                self.skip_paren_interpolation();
-                continue;
-            }
-            self.bump_char();
-        }
     }
 
     fn lex_number(&mut self) {
@@ -699,7 +748,7 @@ impl<'a> Lexer<'a> {
         }
         self.diagnostics.push(Diagnostic::new(
             "unterminated regex literal",
-            Span::new(start, self.offset),
+            self.span(start, self.offset),
         ));
         self.push(TokenKind::Regex, start, self.offset);
     }
@@ -865,10 +914,9 @@ impl<'a> Lexer<'a> {
             _ => {}
         }
         if !kind.is_trivia() {
-            let joined = self
-                .tokens
-                .last()
-                .is_some_and(|before| !before.kind.is_trivia() && before.span.end == start);
+            let joined = self.tokens.last().is_some_and(|before| {
+                !before.kind.is_trivia() && before.span.end == self.base.saturating_add(start)
+            });
             self.significant.push(Significant {
                 kind,
                 closes_if,
@@ -877,8 +925,8 @@ impl<'a> Lexer<'a> {
         }
         self.tokens.push(Token::new(
             kind,
-            self.input[start..end].to_owned(),
-            Span::new(start, end),
+            &self.input[start..end],
+            self.span(start, end),
         ));
     }
 
@@ -907,6 +955,45 @@ impl<'a> Lexer<'a> {
 mod comment_tests {
     use super::lex;
     use lina_syntax::TokenKind;
+
+    #[test]
+    fn interpolation_ranges_are_bounded_by_the_current_source() {
+        let mut index = super::Interpolations::default();
+        for start in [0, 1, 3, 10, usize::MAX] {
+            assert_eq!(index.end("$(1)", 0, start), None);
+        }
+        assert_eq!(index.end("$(1)", usize::MAX, 2), None);
+        index.lex("\"$(1)\"", 0);
+        let other = "\"$(123)\"";
+        assert!(index.lex(other, 0).diagnostics.is_empty());
+        assert_eq!(index.end(other, 0, 3), Some(6));
+    }
+
+    #[test]
+    fn nested_strings_use_file_offsets_and_an_iterative_scan() {
+        let n = 30_000;
+        let input = format!("{}1{}", "\"$(".repeat(n), ")\"".repeat(n));
+        let mut index = super::Interpolations::default();
+        let lexed = index.lex(&input, 0);
+        assert!(lexed.diagnostics.is_empty());
+        assert_eq!(lexed.tokens[0].text, input);
+        assert_eq!(index.ends.len(), n);
+        let inner = &input[3..input.len() - 2];
+        assert_eq!(index.end(inner, 3, 3), Some(inner.len() - 2));
+        let broken = &input[..n * 3];
+        assert!(!lex(broken).diagnostics.is_empty());
+    }
+
+    #[test]
+    fn deep_interpolation_with_slashes_does_not_recurse_or_rescan_children() {
+        let n = 6000;
+        let input = format!("{}1{}", "\"$(".repeat(n), " / 1)\"".repeat(n));
+        let mut index = super::Interpolations::default();
+        let lexed = index.lex(&input, 0);
+        assert!(lexed.diagnostics.is_empty(), "{:?}", lexed.diagnostics);
+        assert_eq!(lexed.tokens[0].text, input);
+        assert_eq!(index.ends.len(), n);
+    }
 
     #[test]
     fn lexes_comment_tokens() {

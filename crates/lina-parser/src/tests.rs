@@ -276,7 +276,7 @@ fn parses_long_else_if_chains_without_nesting() {
         expr = else_branch;
     }
     assert_eq!(branches, 1_000);
-    assert!(matches!(&expr.kind, ExprKind::String(literal) if literal.value == "none"));
+    assert!(matches!(&expr.kind, ExprKind::String(literal) if literal.raw() == r#""none""#));
 }
 
 #[test]

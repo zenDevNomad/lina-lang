@@ -11,11 +11,13 @@ publish.workspace = true
 base64.workspace = true
 encoding_rs.workspace = true
 granit-parser.workspace = true
+itoa.workspace = true
 jiff.workspace = true
 foldhash.workspace = true
 lina-value = { path = "../lina-value" }
 memchr.workspace = true
 simdutf8.workspace = true
+smallvec.workspace = true
 stacker.workspace = true
 flate2 = { workspace = true, optional = true }
 zip = { workspace = true, optional = true }

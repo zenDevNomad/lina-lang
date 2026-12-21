@@ -37,6 +37,7 @@ pub(crate) fn resolve(
             Denied::Unreadable(error) => lina_schema::Unread::Failed(error.to_string()),
         })
     };
+    let mut loader = lina_schema::Loader::new(&reader);
     let mut definitions = Vec::new();
     for directive in &mut module.directives {
         let Directive::Type(decl) = directive else {
@@ -45,30 +46,17 @@ pub(crate) fn resolve(
         let Some(source) = decl.source.take() else {
             continue;
         };
-        let file = source.split('#').next().unwrap_or_default();
-        let base_dir = bases
-            .iter()
-            // Through the sandbox, never the file system directly: a base is
-            // skipped when the file is missing there or outside what may be read.
-            .find(|base| {
-                !matches!(
-                    read(&base.join(file)),
-                    Err(Denied::Missing | Denied::Outside)
-                )
-            })
-            .or(bases.first())
-            .map_or(Path::new(""), PathBuf::as_path);
-        let schema = lina_schema::load(
-            &decl.name.name,
-            &source,
-            base_dir,
-            &reader,
-            lina_schema::Limits::default(),
-        )
-        .map_err(|error| SchemaFailure {
-            message: format!("cannot read the schema `{}`: {error}", decl.name.name),
-            span: decl.span,
-        })?;
+        let schema = loader
+            .load(
+                &decl.name.name,
+                &source,
+                bases,
+                lina_schema::Limits::default(),
+            )
+            .map_err(|error| SchemaFailure {
+                message: format!("cannot read the schema `{}`: {error}", decl.name.name),
+                span: decl.span,
+            })?;
         decl.ty = schema.root;
         for definition in schema.definitions {
             definitions.push(Directive::Type(TypeDecl {

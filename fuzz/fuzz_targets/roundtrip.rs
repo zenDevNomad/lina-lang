@@ -5,13 +5,29 @@
 //! a writer writes, its reader must read, and the second round must give
 //! the bytes of the first: a writer's output is already in the form it
 //! writes, so any change in the second round is data the pair loses or
-//! alters. Inputs a reader rejects, and values a writer cannot write in
+//! alters. Plain text follows the explicit single-BOM rule below.
+//! Inputs a reader rejects, and values a writer cannot write in
 //! its format, are skipped. The first byte selects the format and a set of
 //! properties for it (the defaults, separators, quoting, indentation and
 //! XML's encodings), the same for the reader and the writer.
 
 use libfuzzer_sys::fuzz_target;
-use lina_formats::{Properties, read, write};
+use lina_formats::{FormatError, ProgressWatch, Properties, read, write};
+use std::sync::Arc;
+
+/// A CSV header can have just one column while the first data record
+/// sets the writer's width to thousands. Enforce the round-trip budget
+/// while padding subsequent rows, before allocating the entire output.
+struct OutputLimit(usize);
+
+impl ProgressWatch for OutputLimit {
+    fn check(&self, len: usize) -> lina_formats::Result<()> {
+        if len > self.0 {
+            return Err(FormatError::new("round-trip output budget exceeded"));
+        }
+        Ok(())
+    }
+}
 
 // The order of the `formats` target, so that both share their seeds.
 const MIMES: &[&str] = &[
@@ -84,17 +100,21 @@ fuzz_target!(|data: &[u8]| {
         return;
     };
     let mime = MIMES[*selector as usize % MIMES.len()];
-    let (reading, properties) = properties(mime, *selector as usize / MIMES.len());
+    let (reading, mut properties) = properties(mime, *selector as usize / MIMES.len());
     let Ok(value) = read(mime, bytes, &reading) else {
         return;
     };
+    let limit = 16 * bytes.len() + (1 << 20);
+    if mime == "application/csv" {
+        properties.set_watch(Arc::new(OutputLimit(limit)));
+    }
     let Ok(first) = write(&value, mime, &properties) else {
         return;
     };
     // CSV fills every record out to the columns of the first, so a short
     // input can write megabytes; reading and writing them once more only
     // runs the fuzzer into its timeout.
-    if first.len() > 16 * bytes.len() + (1 << 20) {
+    if first.len() > limit {
         return;
     }
     let again = match read(mime, &first, &reading) {
@@ -111,6 +131,17 @@ fuzz_target!(|data: &[u8]| {
             String::from_utf8_lossy(&first)
         ),
     };
+    if mime == "text/plain" {
+        // Formats 5.1.6 and 5.6: no writer-added UTF-8 BOM, and exactly
+        // one leading BOM consumed per read. An actual initial U+FEFF in
+        // the string therefore becomes the next read's byte order mark.
+        let text = value.as_str().unwrap();
+        let reread = text.strip_prefix('\u{feff}').unwrap_or(text);
+        assert_eq!(first, text.as_bytes());
+        assert_eq!(again.as_str(), Some(reread));
+        assert_eq!(second, reread.as_bytes());
+        return;
+    }
     assert!(
         first == second,
         "{mime}: the second round changed the output\nread: {value:?}\nfirst: {:?}\nread back: {again:?}\nsecond: {:?}",

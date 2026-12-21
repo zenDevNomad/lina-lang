@@ -387,7 +387,17 @@ fn equals_shallow<'a>(left: &'a Value, right: &'a Value) -> Shallow<'a> {
                         .is_none_or(|attributes| attributes.is_empty()),
             )
         }
-        (Value::Key(a), Value::Key(b)) => Shallow::Done(keys_equal(a, b)),
+        (Value::Key(a), Value::Key(b)) => {
+            if !key_names_equal(a, b) {
+                return Shallow::Done(false);
+            }
+            match (a.attributes(), b.attributes()) {
+                (Some(a), Some(b)) => {
+                    Shallow::Children(Pairs::Attributes(a.entries().iter(), b.entries().iter()))
+                }
+                _ => Shallow::Done(true),
+            }
+        }
         // A regex equals only itself: `/a+/ == /a+/` is false.
         (Value::Regex(a), Value::Regex(b)) => Shallow::Done(std::sync::Arc::ptr_eq(a, b)),
         (Value::Array(a), Value::Array(b)) => {
@@ -412,8 +422,8 @@ fn equals_shallow<'a>(left: &'a Value, right: &'a Value) -> Shallow<'a> {
     }
 }
 
-/// A value that compares with `==` ([`equals`]) and hashes as
-/// [`Value`] does, so that a hash set of them keeps exactly the items `==`
+/// A value that compares with `==` ([`equals`]) and includes XML
+/// qualifiers when hashing, so that a hash set keeps exactly the items `==`
 /// tells apart: `distinct`, `distinctBy` and the joins use it. Values that
 /// `==` calls equal hash alike (a Key like a String of its name, a number
 /// by value, a DateTime by instant).
@@ -430,13 +440,38 @@ impl Eq for Equal {}
 impl std::hash::Hash for Equal {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
         self.0.hash(state);
+        // Structural hashing ignores XML attributes. Runtime equality includes
+        // them, but plain keys must still hash exactly like strings.
+        fn hash_qualifiers<H: std::hash::Hasher>(key: &Key, state: &mut H) {
+            if !key.namespace_uri().is_empty() {
+                key.namespace_uri().hash(state);
+            }
+            if let Some(attrs) = key.attributes() {
+                for (name, value) in attrs.entries() {
+                    name.name.hash(state);
+                    name.namespace.as_ref().map(|ns| &ns.uri).hash(state);
+                    value.hash(state);
+                }
+            }
+        }
+        match self.0.plain() {
+            Value::Key(key) => hash_qualifiers(key, state),
+            Value::Object(object) => {
+                for (key, _) in object.iter() {
+                    hash_qualifiers(key, state);
+                }
+            }
+            _ => {}
+        }
     }
 }
 
 /// Two keys with their attributes, as `==` compares keys.
 pub(crate) fn keys_equal(a: &Key, b: &Key) -> bool {
     let entries = |key: &Key| Object::from_entries(vec![(key.clone(), Value::Null)]);
-    key_names_equal(a, b) && equals(&Value::Object(entries(a)), &Value::Object(entries(b)))
+    key_names_equal(a, b)
+        && (a.attributes().is_none_or(|attrs| attrs.is_empty())
+            || equals(&Value::Object(entries(a)), &Value::Object(entries(b))))
 }
 
 /// The names of two keys, and the names of their attributes, are equal:
@@ -590,13 +625,12 @@ pub(crate) fn compare(left: &Value, right: &Value) -> Result<Ordering> {
         if matches!(
             a.kind(),
             Kind::Null | Kind::Array | Kind::Object | Kind::Period
-        ) || a.op_compare(b).is_none()
-        {
+        ) {
             return Err(unordered(left, right, a.type_name()));
         }
         return a
             .op_compare(b)
-            .ok_or_else(|| RuntimeError::internal("ordered kinds compare"));
+            .ok_or_else(|| unordered(left, right, a.type_name()));
     }
     if let (Some(x), Some(y)) = (instant(a), instant(b)) {
         return Ok(x.cmp(&y));
@@ -690,6 +724,43 @@ fn time_of_day(value: &Value) -> Option<i128> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hashing_xml_keys_agrees_with_runtime_equality() {
+        use lina_value::{Attributes, Namespace, QName};
+        use std::collections::hash_map::DefaultHasher;
+        use std::hash::{Hash, Hasher};
+        use std::sync::Arc;
+        let hash = |value: &Value| {
+            let mut hasher = DefaultHasher::new();
+            Equal(value.clone()).hash(&mut hasher);
+            hasher.finish()
+        };
+        let key = |prefix: &str, id: &str| {
+            let ns = Arc::new(Namespace::new(prefix, "urn:test"));
+            Key::new("item")
+                .with_namespace(Some(ns.clone()))
+                .with_attributes(Attributes::from_entries(vec![(
+                    QName::namespaced("id", ns),
+                    Value::string(id),
+                )]))
+        };
+        let a = key("one", "1");
+        let b = key("two", "1");
+        let c = key("two", "2");
+        for wrap in [
+            |k| Value::Key(Arc::new(k)),
+            |k| Value::Object(Object::from_entries(vec![(k, Value::Null)])),
+        ] {
+            let (a, b, c) = (wrap(a.clone()), wrap(b.clone()), wrap(c.clone()));
+            assert!(equals(&a, &b));
+            assert_eq!(hash(&a), hash(&b));
+            assert!(!equals(&a, &c));
+            assert_ne!(hash(&a), hash(&c));
+        }
+        let plain = Value::Key(Arc::new(Key::new("x").with_attributes(Attributes::new())));
+        assert_eq!(hash(&plain), hash(&Value::string("x")));
+    }
 
     #[test]
     fn keys_equal_strings_of_their_name() {

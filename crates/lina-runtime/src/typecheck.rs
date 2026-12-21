@@ -5,6 +5,33 @@ use lina_value::{FieldType, Key, Type, Value, WalkBudget};
 
 use crate::stdlib::util::with_stack;
 
+/// For a one-to-one match, validate the entries directly without
+/// constructing an index on each incoming record. A duplicate declaration
+/// must follow the ordinary repeated-key rules even if the order matches.
+pub(crate) fn aligned(object: &lina_value::Object, ty: &lina_value::ObjectType) -> bool {
+    object.len() == ty.fields.len()
+        && ty.fields.uniquely_named()
+        && object.keys().zip(ty.fields.iter()).all(|(key, field)| {
+            field
+                .name
+                .as_ref()
+                .is_some_and(|name| key.matches(name, field.namespace.as_ref().map(|ns| &*ns.uri)))
+        })
+}
+
+/// The first key outside a closed declaration.
+pub(crate) fn unexpected_key<'a>(
+    object: &'a lina_value::Object,
+    ty: &lina_value::ObjectType,
+) -> Option<&'a Key> {
+    if !ty.closed || ty.fields.iter().any(|f| f.name.is_none()) {
+        return None;
+    }
+    object
+        .keys()
+        .find(|key| ty.fields.named(&key.name).is_none())
+}
+
 /// A Lina wildcard checks every key. An imported schema can constrain
 /// only the keys it did not declare, using `additionalProperties`.
 pub(crate) fn wildcard<'a>(
@@ -15,7 +42,7 @@ pub(crate) fn wildcard<'a>(
         field.value.metadata().get("additionalProperties"),
         Some(Value::Bool(true))
     );
-    move |key| !extra || !object.fields.iter().any(|f| f.name.as_deref() == Some(key))
+    move |key| !extra || object.fields.named(key).is_none()
 }
 
 /// True when the attributes of `key` meet those a field declares with
@@ -131,25 +158,38 @@ fn conforms_within<const DECLARED: bool>(
                 if object_type.fields.is_empty() {
                     return !object_type.closed || object.is_empty();
                 }
-                for field in &object_type.fields {
+                if aligned(object, object_type) {
+                    return object.iter().zip(object_type.fields.iter()).all(
+                        |((key, value), field)| {
+                            conforms_within::<DECLARED>(value, &field.value, budget)
+                                && attributes_conform::<DECLARED>(key, &field.attributes, budget)
+                        },
+                    );
+                }
+                for field in object_type.fields.iter() {
                     match &field.name {
                         Some(name) => {
                             // `ns#a: T` takes only a key in that namespace.
                             let namespace = field.namespace.as_ref().map(|ns| &*ns.uri);
-                            let found = object.get_all(name, namespace);
-                            if found.is_empty() {
-                                if !field.optional {
-                                    return false;
+                            let mut found = object.matching(name, namespace).peekable();
+                            let Some((_, first)) = found.next() else {
+                                if field.optional {
+                                    continue;
                                 }
-                            } else if (!field.repeated && found.len() > 1)
-                                || !found.iter().all(|(key, value)| {
-                                    conforms_within::<DECLARED>(value, &field.value, budget)
-                                        && attributes_conform::<DECLARED>(
-                                            key,
-                                            &field.attributes,
-                                            budget,
-                                        )
-                                })
+                                return false;
+                            };
+                            // Reject duplicates before checking the first value.
+                            if (!field.repeated && found.peek().is_some())
+                                || !std::iter::once(first)
+                                    .chain(found.map(|(_, entry)| entry))
+                                    .all(|(key, value)| {
+                                        conforms_within::<DECLARED>(value, &field.value, budget)
+                                            && attributes_conform::<DECLARED>(
+                                                key,
+                                                &field.attributes,
+                                                budget,
+                                            )
+                                    })
                             {
                                 return false;
                             }
@@ -165,18 +205,7 @@ fn conforms_within<const DECLARED: bool>(
                         }
                     }
                 }
-                if object_type.closed {
-                    let declared = |key: &str| {
-                        object_type
-                            .fields
-                            .iter()
-                            .any(|field| field.name.as_deref().is_none_or(|name| name == key))
-                    };
-                    if !object.keys().all(|key| declared(&key.name)) {
-                        return false;
-                    }
-                }
-                true
+                unexpected_key(object, object_type).is_none()
             }),
             _ => false,
         },

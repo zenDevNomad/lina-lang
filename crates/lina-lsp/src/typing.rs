@@ -299,7 +299,7 @@ fn widened(ty: &Type, depth: usize) -> Type {
         Type::Union(items) => union(items.iter().map(|item| widened(item, depth + 1))),
         Type::Object(object) => {
             let mut object = object.clone();
-            for field in &mut object.fields {
+            for field in object.fields.make_mut() {
                 field.value = widened(&field.value, depth + 1);
             }
             Type::Object(object)
@@ -331,7 +331,7 @@ fn collect_members(ty: &Type, found: &mut Vec<Member>, depth: usize) {
     for member in members(ty) {
         match &*member.resolved() {
             Type::Object(object) => {
-                for field in &object.fields {
+                for field in object.fields.iter() {
                     let Some(name) = &field.name else {
                         continue;
                     };

@@ -47,6 +47,107 @@ fn evaluate(program: &Program, payload: Value) -> String {
 }
 
 #[test]
+fn literal_formats_are_local_to_the_expression_and_obey_each_runs_limits() {
+    let source = r#"%lina 0.1
+---
+payload as String {format: "0.00", locale: "de-DE"}"#;
+    let original = program(source);
+    let bytes = original.to_bytes(&[]).unwrap();
+    let (loaded, _) = Program::from_bytes(&bytes).unwrap();
+    for script in [&original, &loaded] {
+        let with = |value, options: &RunOptions| {
+            run(
+                script,
+                &HashMap::from([("payload".to_string(), value)]),
+                options,
+            )
+        };
+        // One call site can use the same literal as a number pattern, a
+        // date pattern, or metadata on text that needs no pattern at all.
+        std::thread::scope(|scope| {
+            for (input, expected) in [
+                (Value::from(12), "12,00"),
+                (
+                    Value::Date(lina_value::temporal::parse_date("2024-02-29").unwrap()),
+                    "0.00",
+                ),
+                (Value::string("plain"), "plain"),
+                (Value::from(-7), "-7,00"),
+            ] {
+                scope.spawn(move || {
+                    let result = with(input, &RunOptions::default()).unwrap();
+                    assert_eq!(result.as_str(), Some(expected));
+                    assert_eq!(
+                        result
+                            .metadata()
+                            .unwrap()
+                            .get("locale")
+                            .and_then(Value::as_str),
+                        Some("de-DE")
+                    );
+                });
+            }
+        });
+        for limits in [
+            crate::Limits {
+                max_string_bytes: 3,
+                ..Default::default()
+            },
+            crate::Limits {
+                max_collection_len: 1,
+                ..Default::default()
+            },
+        ] {
+            let error = with(
+                Value::from(2),
+                &RunOptions {
+                    limits,
+                    ..Default::default()
+                },
+            )
+            .unwrap_err();
+            assert_eq!(error.kind, crate::ErrorKind::Limit);
+        }
+        assert_eq!(script.to_bytes(&[]).unwrap(), bytes);
+    }
+}
+
+#[test]
+fn computed_conversion_options_are_evaluated_for_every_input() {
+    let script = program(
+        r#"%lina 0.1
+---
+payload.n as String {format: payload.mask, locale: payload.language}"#,
+    );
+    for (mask, language, expected) in [
+        ("00.000", "en-US", "03.000"),
+        ("0.0", "de-DE", "3,0"),
+        ("0", "en-US", "3"),
+    ] {
+        let value = Value::object(Object::from_entries(vec![
+            (Key::new("n"), Value::from(3)),
+            (Key::new("mask"), Value::string(mask)),
+            (Key::new("language"), Value::string(language)),
+        ]));
+        let result = run(
+            &script,
+            &HashMap::from([("payload".to_owned(), value)]),
+            &RunOptions::default(),
+        )
+        .unwrap();
+        assert_eq!(result.as_str(), Some(expected));
+        assert_eq!(
+            result
+                .metadata()
+                .unwrap()
+                .get("format")
+                .and_then(Value::as_str),
+            Some(mask)
+        );
+    }
+}
+
+#[test]
 fn values_round_trip() {
     let ns = Arc::new(Namespace::new("x", "urn:x"));
     let key = Key::new("item")
@@ -182,7 +283,8 @@ fn types_round_trip() {
                     namespace: None,
                     attributes: Vec::new(),
                 }],
-            }],
+            }]
+            .into(),
             closed: true,
             ordered: false,
         }),
@@ -216,7 +318,8 @@ fn types_round_trip() {
             value: Type::Array(Box::new(Type::Reference(reference.clone()))),
             namespace: None,
             attributes: Vec::new(),
-        }],
+        }]
+        .into(),
         closed: false,
         ordered: false,
     });
@@ -454,4 +557,78 @@ fn shared_templates_stay_shared() {
     // `f` refers to itself by index; each overload is one template.
     assert_eq!(function.overloads.len(), 2);
     assert_eq!(evaluate(&loaded, Value::Null), "0");
+}
+
+#[test]
+fn local_function_groups_capture_only_their_visible_prefix() {
+    let source = r#"%lina 0.1
+---
+do {
+    var base = 41
+    var f = (x: Number) -> base + x
+    var first = f(1)
+    var suffix = "!"
+    var f = (x: String) -> x ++ suffix
+    var second = f("hello")
+    var both = (n) -> [f(n), f("again")]
+    ---
+    [first, second, both(2)]
+}"#;
+    let original = program(source);
+    let bytes = original.to_bytes(&[]).unwrap();
+    let (loaded, _) = Program::from_bytes(&bytes).unwrap();
+    let expected = Value::array(vec![
+        Value::from(42_i64),
+        Value::string("hello!"),
+        Value::array(vec![Value::from(43_i64), Value::string("again!")]),
+    ]);
+    for script in [&original, &loaded] {
+        assert_eq!(
+            run(script, &HashMap::new(), &RunOptions::default()).unwrap(),
+            expected
+        );
+        assert_eq!(script.to_bytes(&[]).unwrap(), bytes);
+    }
+    let forward = program(
+        "%lina 0.1\n---\ndo { var early = () -> late()\nvar now = early()\nvar late = () -> 1\n--- now }",
+    );
+    let (loaded, _) = Program::from_bytes(&forward.to_bytes(&[]).unwrap()).unwrap();
+    for script in [&forward, &loaded] {
+        let diagnostic = evaluate(script, Value::Null);
+        assert!(
+            diagnostic.contains("before its declaration"),
+            "{diagnostic}"
+        );
+    }
+}
+
+#[test]
+fn separate_reads_of_the_same_function_hash_equally() {
+    use std::hash::{BuildHasher, RandomState};
+    let hasher = RandomState::new();
+    let script = program(
+        r#"%lina 0.1
+var mainFn = (x) -> x
+---
+do {
+    var local = (x) -> x
+    var choose = (x: String) -> x
+    var choose = (x: Number) -> x
+    ---
+    [[upper, upper], [mainFn, mainFn], [local, local], [choose, choose]]
+}"#,
+    );
+    let Value::Array(ref pairs) = run(&script, &HashMap::new(), &RunOptions::default()).unwrap()
+    else {
+        panic!()
+    };
+    for pair in pairs.iter() {
+        let Value::Array(pair) = pair else { panic!() };
+        assert_eq!(pair[0], pair[1]);
+        assert_eq!(hasher.hash_one(&pair[0]), hasher.hash_one(&pair[1]));
+        assert_eq!(
+            hasher.hash_one(crate::ops::Equal(pair[0].clone())),
+            hasher.hash_one(crate::ops::Equal(pair[1].clone()))
+        );
+    }
 }

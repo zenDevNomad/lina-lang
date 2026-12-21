@@ -18,7 +18,7 @@ use crate::grow;
 use crate::registry::Streaming;
 use crate::registry::{CORE, NativeClosure, RegistryBuilder};
 use crate::stdlib::util::arg_at;
-use crate::stdlib::util::{char_index, char_index_checked, coerced_text, no_overload};
+use crate::stdlib::util::{char_index_checked, coerced_text as text, no_overload};
 use crate::stream::FoldKind;
 
 pub(crate) fn register(r: &mut RegistryBuilder) {
@@ -108,34 +108,11 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
     r.func(CORE, "find", 2, 2, "find(text: String, matcher: String | Regex): Array<Number | Array<Number>>\nfind(items: Array, item: Any): Array<Number>\nfind(value: Null, item: Any): Array<Nothing>", "Indexes of every occurrence.", find).example(r#""banana bread" find "an""#, r#"[1, 3]"#).streams(Streaming::Fold(FoldKind::Find));
 }
 
-/// The text of an argument that coerces to String.
-/// The text of a value that stands for text, shared with it rather than
-/// copied: a long text is not copied once more for each builtin call.
-fn text(value: &Value) -> Option<lina_value::Str> {
-    match value.plain() {
-        Value::String(text) => Some(text.clone()),
-        other => coerced_text(other).map(lina_value::Str::from),
-    }
-}
-
 fn regex_of(value: &Value) -> Option<&Arc<RegexValue>> {
     match value.plain() {
         Value::Regex(regex) => Some(regex),
         _ => None,
     }
-}
-
-/// Removes trailing empty strings from the parts of a split.
-fn drop_trailing_empty(parts: Vec<String>) -> Vec<String> {
-    // The input is kept when nothing matched; otherwise every
-    // trailing empty part: `",," splitBy ","` is `[]`.
-    let mut parts = parts;
-    if parts.len() > 1 {
-        while parts.last().is_some_and(String::is_empty) {
-            parts.pop();
-        }
-    }
-    parts
 }
 
 /// Checks the run's deadline and cancellation before a search of a
@@ -188,20 +165,24 @@ pub(crate) fn for_each_match<'p>(
 /// Splits `source` at the matches of `regex`, before trailing empty
 /// parts are dropped: a
 /// zero-width match at the start does not produce a leading empty part.
-fn regex_split(interp: &mut Interp<'_>, regex: &RegexValue, source: &str) -> Result<Vec<String>> {
+fn regex_split(
+    interp: &mut Interp<'_>,
+    regex: &RegexValue,
+    source: &lina_value::Str,
+) -> Result<Vec<Value>> {
     let mut parts = grow::Items::new(interp);
     let mut index = 0;
     for_each_match(interp, regex, source, false, |_, found| {
         if !(index == 0 && found.start() == 0 && found.end() == 0) {
-            parts.push(source[index..found.start()].to_owned())?;
+            parts.push(Value::string(&source[index..found.start()]))?;
             index = found.end();
         }
         Ok(())
     })?;
     if index == 0 {
-        return Ok(vec![source.to_owned()]);
+        return Ok(vec![Value::String(source.clone())]);
     }
-    parts.push(source[index..].to_owned())?;
+    parts.push(Value::string(&source[index..]))?;
     Ok(parts.into_vec())
 }
 
@@ -213,44 +194,62 @@ fn split_by(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Valu
         return Err(no_overload("splitBy", args));
     };
     if source.is_empty() {
-        return Ok(Value::array(vec![Value::string("")]));
+        return Ok(Value::array(vec![Value::String(source)]));
     }
-    let parts: Vec<String> = match regex_of(arg_at(args, 1)) {
+    let mut parts = match regex_of(arg_at(args, 1)) {
         Some(regex) => regex_split(interp, regex, &source)?,
         None => {
             let Some(separator) = text(arg_at(args, 1)) else {
                 return Err(no_overload("splitBy", args));
             };
-            // Counted first, so that the parts are not moved as they grow.
-            let count = if separator.is_empty() {
-                0
-            } else {
-                crate::stdlib::util::count_matches_checked(interp, &source, &separator)? + 1
+            // Count before allocating a large result. A byte separator
+            // can be counted in blocks with no UTF-8 boundary handling.
+            let count = match separator.as_bytes() {
+                [] => char_index_checked(interp, &source, source.len())?,
+                [byte] => {
+                    let mut count = 1;
+                    for piece in source.as_bytes().chunks(64 * 1024) {
+                        count += memchr::memchr_iter(*byte, piece).count();
+                        interp.work(piece.len())?;
+                    }
+                    count
+                }
+                _ => crate::stdlib::util::count_matches_checked(interp, &source, &separator)? + 1,
             };
             interp.check_len(count)?;
+            if count == 1 {
+                return Ok(Value::array(vec![Value::String(source)]));
+            }
             let mut parts = grow::Items::with_capacity(interp, count);
             if separator.is_empty() {
-                for ch in source.chars() {
+                for (offset, ch) in source.char_indices() {
                     interp.work(MATCH_WORK)?;
-                    parts.push(ch.to_string())?;
+                    parts.push(Value::string(&source[offset..offset + ch.len_utf8()]))?;
                 }
+            } else if let [byte] = separator.as_bytes() {
+                let mut start = 0;
+                for end in memchr::memchr_iter(*byte, source.as_bytes()) {
+                    interp.work(end - start + MATCH_WORK)?;
+                    parts.push(Value::string(&source[start..end]))?;
+                    start = end + 1;
+                }
+                parts.push(Value::string(&source[start..]))?;
             } else {
                 for part in source.split(&*separator) {
                     interp.work(part.len() + MATCH_WORK)?;
-                    parts.push(part.to_owned())?;
+                    parts.push(Value::string(part))?;
                 }
             }
             parts.into_vec()
         }
     };
-    let mut parts = grow::Items::from_vec(interp, drop_trailing_empty(parts));
-    let mut values = grow::Items::with_capacity(interp, parts.len());
-    for index in 0..parts.len() {
-        let part = parts.get_mut(index).map(std::mem::take).unwrap_or_default();
-        interp.work(part.len() + MATCH_WORK)?;
-        values.push(Value::string(part))?;
+    // Keep an unmatched source, but discard all trailing empty parts.
+    if parts.len() > 1 {
+        while parts.last().is_some_and(|part| part.as_str() == Some("")) {
+            parts.pop();
+        }
     }
-    Ok(Value::array(values.into_vec()))
+    Ok(Value::array(parts))
 }
 
 fn contains(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
@@ -469,15 +468,33 @@ fn apply_replace(
             index = index.saturating_add(1);
             Ok(())
         };
+    let literal_groups = |piece: &str| {
+        if literal.is_none() {
+            vec![Value::string(piece)]
+        } else {
+            Vec::new()
+        }
+    };
     match regex_of(arg_at(captured, 1)) {
         Some(regex) => {
-            for_each_match(interp, regex, &source, true, |interp, captures| {
-                matched = true;
-                out.push_str(&source[last..captures.start()])?;
-                push_match(interp, &mut out, match_groups(&captures, &source))?;
-                last = captures.end();
-                Ok(())
-            })?;
+            for_each_match(
+                interp,
+                regex,
+                &source,
+                literal.is_none(),
+                |interp, captures| {
+                    matched = true;
+                    out.push_str(&source[last..captures.start()])?;
+                    let groups = if literal.is_none() {
+                        match_groups(&captures, &source)
+                    } else {
+                        Vec::new()
+                    };
+                    push_match(interp, &mut out, groups)?;
+                    last = captures.end();
+                    Ok(())
+                },
+            )?;
         }
         None => {
             let Some(needle) = text(arg_at(captured, 1)) else {
@@ -485,20 +502,19 @@ fn apply_replace(
             };
             if needle.is_empty() {
                 // An empty needle matches at every position between characters.
-                for (offset, ch) in source.char_indices() {
-                    let _ = offset;
+                for ch in source.chars() {
                     interp.work(MATCH_WORK)?;
-                    push_match(interp, &mut out, vec![Value::string("")])?;
+                    push_match(interp, &mut out, literal_groups(""))?;
                     out.push_str(ch.encode_utf8(&mut [0; 4]))?;
                 }
-                push_match(interp, &mut out, vec![Value::string("")])?;
+                push_match(interp, &mut out, literal_groups(""))?;
                 return Ok(Value::string(out.into_string()));
             }
             for (start, found) in source.match_indices(&*needle) {
                 matched = true;
                 interp.work(start - last + MATCH_WORK)?;
                 out.push_str(&source[last..start])?;
-                push_match(interp, &mut out, vec![Value::string(found)])?;
+                push_match(interp, &mut out, literal_groups(found))?;
                 last = start + found.len();
             }
         }
@@ -629,20 +645,30 @@ fn find(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
             };
             match regex_of(arg_at(args, 1)) {
                 Some(regex) => {
-                    let mut found = Vec::new();
-                    for_each_match(interp, regex, &source, true, |_, captures| {
-                        found.push(Value::array(
-                            captures
-                                .iter()
-                                .map(|group| match group {
-                                    Some((start, _)) => Value::from(char_index(&source, start)),
-                                    None => Value::Number(Number::from_i64(-1)),
-                                })
-                                .collect(),
-                        ));
-                        Ok(())
+                    let mut found = grow::Items::new(interp);
+                    // Match positions are byte offsets. Count scalars only
+                    // between consecutive positions. A capture can precede
+                    // the last one (lookbehind or a repeated group).
+                    let (mut byte, mut chars) = (0, 0usize);
+                    for_each_match(interp, regex, &source, true, |interp, captures| {
+                        let mut positions = Vec::with_capacity(captures.len());
+                        for group in captures.iter() {
+                            if let Some((at, _)) = group {
+                                if at > byte {
+                                    chars +=
+                                        char_index_checked(interp, &source[byte..], at - byte)?;
+                                } else if at < byte {
+                                    chars -= char_index_checked(interp, &source[at..], byte - at)?;
+                                }
+                                byte = at;
+                                positions.push(Value::from(chars));
+                            } else {
+                                positions.push(Value::from(-1));
+                            }
+                        }
+                        found.push(Value::array(positions))
                     })?;
-                    Ok(Value::array(found))
+                    Ok(Value::array(found.into_vec()))
                 }
                 None => {
                     let Some(needle) = text(arg_at(args, 1)) else {
@@ -669,6 +695,84 @@ mod tests {
             &RunOptions::default(),
         )
         .unwrap_or_else(|error| panic!("{name}: {}", error.message))
+    }
+
+    #[test]
+    fn regex_positions_match_counting_scalars_from_the_start() {
+        for pattern in [
+            "()",
+            "(a)?(b)",
+            "(a|(💚))+",
+            "(?<=(a))b",
+            "(?=(..))",
+            "(b)?(💚)?ȝ",
+        ] {
+            let regex = std::sync::Arc::new(lina_value::RegexValue::new(pattern).unwrap());
+            for source in [
+                "",
+                "ab",
+                "ab💚ab",
+                "ȝa💚aabba💚ȝ",
+                "💚e\u{301}👩‍💻ab\r\n💚💚a",
+            ] {
+                let expected = regex
+                    .regex
+                    .matches(source)
+                    .map(|captures| {
+                        let captures = captures.unwrap();
+                        Value::array(
+                            captures
+                                .iter()
+                                .map(|pos| {
+                                    pos.map_or(Value::from(-1), |(start, _)| {
+                                        Value::from(source[..start].chars().count())
+                                    })
+                                })
+                                .collect(),
+                        )
+                    })
+                    .collect();
+                let actual = call_builtin(
+                    super::CORE,
+                    "find",
+                    &[Value::string(source), Value::Regex(regex.clone())],
+                    &RunOptions::default(),
+                )
+                .unwrap();
+                assert_eq!(actual, Value::array(expected), "{pattern} in {source:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn literal_splits_follow_unicode_and_trailing_empty_rules() {
+        for text in ["", "a", "💚", ",", "x,,💚,", "🇦🇹𐐷𐐷𐐷", "aaaa", "a💚b💚💚"]
+        {
+            for sep in ["", ",", "a", "aa", "💚", "𐐷𐐷", "a💚"] {
+                let mut expected = if text.is_empty() {
+                    vec![Value::string("")]
+                } else if sep.is_empty() {
+                    text.chars()
+                        .map(|ch| Value::string(ch.to_string()))
+                        .collect()
+                } else {
+                    text.split(sep).map(Value::string).collect()
+                };
+                if expected.len() > 1 {
+                    while expected.last().and_then(Value::as_str) == Some("") {
+                        expected.pop();
+                    }
+                }
+                let actual = call_builtin(
+                    super::CORE,
+                    "splitBy",
+                    &[Value::string(text), Value::string(sep)],
+                    &RunOptions::default(),
+                )
+                .unwrap();
+                assert_eq!(actual, Value::array(expected), "{text:?} split at {sep:?}");
+            }
+        }
     }
 
     #[test]

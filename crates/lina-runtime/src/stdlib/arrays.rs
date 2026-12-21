@@ -10,14 +10,14 @@
 // after the registry checked the arity.
 #![allow(clippy::arithmetic_side_effects, clippy::indexing_slicing)]
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use lina_tree::{BinaryOp, Span};
 use lina_value::{Items, Key, Number, Object, Value};
 
 use crate::coerce;
-use crate::error::Result;
+use crate::error::{Result, RuntimeError};
 use crate::eval::Interp;
 use crate::registry::RegistryBuilder;
 use crate::registry::Streaming;
@@ -322,20 +322,55 @@ fn clamp_count(count: i64, len: usize) -> usize {
     usize::try_from(count.max(0)).map_or(len, |count| count.min(len))
 }
 
+/// Preserve the original range-size check before validating the bounds or
+/// invoking a predicate, even if the selected result is empty.
+fn slice_source<'a>(interp: &Interp<'_>, args: &'a [Value]) -> Result<Option<Items<'a>>> {
+    let source = lazy_items(args, 0, "Array<T>")?;
+    if let Some(Items::Range(range)) = source {
+        interp.check_len(range.len())?;
+    }
+    Ok(source)
+}
+
+/// Both bounds are clamped to the source length. A range can start at
+/// the first selected index without walking or allocating its prefix.
+fn slice_result(interp: &Interp<'_>, items: Items<'_>, start: usize, end: usize) -> Result<Value> {
+    if start >= end {
+        return Ok(Value::array(Vec::new()));
+    }
+    match items {
+        Items::Array(values) => Ok(Value::array(values[start..end].to_vec())),
+        Items::Range(range) => {
+            let mut out = Vec::with_capacity((end - start).min(1 << 16));
+            let endpoint = |index| {
+                range
+                    .get(index)
+                    .ok_or_else(|| RuntimeError::internal("missing range slice endpoint"))
+            };
+            let selected = lina_value::Range {
+                start: endpoint(start)?,
+                end: endpoint(end - 1)?,
+            };
+            interp.extend_checked(&mut out, Items::Range(selected))?;
+            Ok(Value::array(out))
+        }
+    }
+}
+
 fn take(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let n = number_like(args, 1)?;
-    let Some(items) = items(interp, args, 0, "Array<T>")? else {
+    let Some(items) = slice_source(interp, args)? else {
         return Ok(Value::Null);
     };
-    Ok(Value::array(items[..item_count(&n, items.len())?].to_vec()))
+    slice_result(interp, items, 0, item_count(&n, items.len())?)
 }
 
 fn drop(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let n = number_like(args, 1)?;
-    let Some(items) = items(interp, args, 0, "Array<T>")? else {
+    let Some(items) = slice_source(interp, args)? else {
         return Ok(Value::Null);
     };
-    Ok(Value::array(items[item_count(&n, items.len())?..].to_vec()))
+    slice_result(interp, items, item_count(&n, items.len())?, items.len())
 }
 
 fn split_at(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
@@ -361,33 +396,30 @@ fn pair(first: &str, left: Value, second: &str, right: Value) -> Value {
 fn slice(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
     let from = crate::stdlib::util::whole_number(&number_like(args, 1)?, "start index")?;
     let until = crate::stdlib::util::whole_number(&number_like(args, 2)?, "end index")?;
-    let Some(items) = items(interp, args, 0, "Array<T>")? else {
+    let Some(items) = slice_source(interp, args)? else {
         return Ok(Value::Null);
     };
     let start = clamp_count(from, items.len());
     let end = clamp_count(until, items.len());
-    if start >= end {
-        return Ok(Value::array(Vec::new()));
-    }
-    Ok(Value::array(items[start..end].to_vec()))
+    slice_result(interp, items, start, end)
 }
 
 fn drop_while(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
     let criteria = callback("dropWhile", args, 1, 1)?;
-    let Some(items) = items(interp, args, 0, "Array<T>")? else {
+    let Some(items) = slice_source(interp, args)? else {
         return Ok(Value::Null);
     };
-    let start = scan(interp, Items::Array(&items), criteria, false, span)?.unwrap_or(items.len());
-    Ok(Value::array(items[start..].to_vec()))
+    let start = scan(interp, items, criteria, false, span)?.unwrap_or(items.len());
+    slice_result(interp, items, start, items.len())
 }
 
 fn take_while(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
     let criteria = callback("takeWhile", args, 1, 1)?;
-    let Some(items) = items(interp, args, 0, "Array<T>")? else {
+    let Some(items) = slice_source(interp, args)? else {
         return Ok(Value::Null);
     };
-    let end = scan(interp, Items::Array(&items), criteria, false, span)?.unwrap_or(items.len());
-    Ok(Value::array(items[..end].to_vec()))
+    let end = scan(interp, items, criteria, false, span)?.unwrap_or(items.len());
+    slice_result(interp, items, 0, end)
 }
 
 fn every(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
@@ -554,7 +586,7 @@ fn check_join_key(key: &Value) -> Result<()> {
         Value::Null | Value::Array(_) | Value::Range(_) | Value::Object(_) | Value::Function(_) => {
             Err(crate::message::mismatch(SCALAR, key))
         }
-        Value::Number(_) | Value::Key(_) => Ok(()),
+        Value::Number(_) | Value::Key(_) | Value::String(_) | Value::Bool(_) => Ok(()),
         other => coerce::to_string(other, None)
             .map(|_| ())
             .map_err(|_| crate::message::mismatch(SCALAR, key)),
@@ -589,31 +621,38 @@ fn join_with(
     let left_keys = join_keys(interp, &left, left_criteria, span)?;
     let right_keys = join_keys(interp, &right, right_criteria, span)?;
 
-    // Keys hash by content; the lazy object index does not affect it.
+    // Build the index backwards, linking repeated keys in input order.
+    // A single table of links replaces one allocation per distinct key.
     #[allow(clippy::mutable_key_type)]
-    let mut buckets: HashMap<&crate::ops::Equal, Vec<usize>> = HashMap::new();
-    for (index, key) in right_keys.iter().enumerate() {
-        buckets.entry(key).or_default().push(index);
+    let mut first = HashMap::with_capacity(right.len().min(1 << 16));
+    let mut next = vec![None; right.len()];
+    for (index, key) in right_keys.iter().enumerate().rev() {
+        next[index] = first.insert(key, index);
     }
-    let mut matched_right: HashSet<usize> = HashSet::new();
+    let mut matched = (kind == JoinKind::Outer).then(|| vec![false; right.len()]);
+    let (l, r) = (Key::new("l"), Key::new("r"));
     let mut rows = Vec::new();
     for (item, key) in left.iter().zip(&left_keys) {
-        let mut found = false;
-        for &index in buckets.get(key).into_iter().flatten() {
-            found = true;
-            matched_right.insert(index);
+        let mut current = first.get(key).copied();
+        if current.is_none() && kind != JoinKind::Inner {
+            rows.push(single(&l, item));
+        }
+        while let Some(index) = current {
+            if let Some(matched) = &mut matched {
+                matched[index] = true;
+            }
             interp.tick(1)?;
             interp.check_len(rows.len() + 1)?;
-            rows.push(pair("l", item.clone(), "r", right[index].clone()));
-        }
-        if !found && kind != JoinKind::Inner {
-            rows.push(single("l", item.clone()));
+            rows.push(Value::Object(Object::from_exact(
+                [(l.clone(), item.clone()), (r.clone(), right[index].clone())].into_iter(),
+            )));
+            current = next[index];
         }
     }
-    if kind == JoinKind::Outer {
-        for (index, item) in right.iter().enumerate() {
-            if !matched_right.contains(&index) {
-                rows.push(single("r", item.clone()));
+    if let Some(matched) = matched {
+        for (item, found) in right.iter().zip(matched) {
+            if !found {
+                rows.push(single(&r, item));
             }
         }
     }
@@ -621,6 +660,9 @@ fn join_with(
     Ok(Value::array(rows))
 }
 
-fn single(name: &str, value: Value) -> Value {
-    Value::Object(Object::from_entries(vec![(Key::new(name), value)]))
+fn single(key: &Key, value: &Value) -> Value {
+    Value::Object(Object::from_exact(std::iter::once((
+        key.clone(),
+        value.clone(),
+    ))))
 }

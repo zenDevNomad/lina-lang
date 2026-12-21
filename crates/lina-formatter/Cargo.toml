@@ -9,12 +9,12 @@ publish.workspace = true
 [dependencies]
 lina-ast = { path = "../lina-ast" }
 lina-diagnostics = { path = "../lina-diagnostics" }
-lina-lexer = { path = "../lina-lexer" }
 lina-parser = { path = "../lina-parser" }
 lina-syntax = { path = "../lina-syntax" }
 thiserror.workspace = true
 
 [dev-dependencies]
+lina-lexer = { path = "../lina-lexer" }
 lina-lower = { path = "../lina-lower" }
 lina-runtime = { path = "../lina-runtime" }
 lina-value = { path = "../lina-value" }

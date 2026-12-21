@@ -659,7 +659,7 @@ fn seed_fuzz_corpora() -> Result<()> {
     seed_formats_corpus(&corpus_root.join("roundtrip"), &FORMATS_EXTENSIONS, 4)?;
     seed_formats_corpus(
         &corpus_root.join("streaming"),
-        &["json", "ndjson", "csv"],
+        &["json", "ndjson", "csv", "xml"],
         1,
     )?;
     seed_binary_formats_corpus(&corpus_root.join("binary_formats"))?;

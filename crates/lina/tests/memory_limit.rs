@@ -304,6 +304,25 @@ fn avro_checks_memory_before_collecting_an_entire_block() {
 }
 
 #[test]
+fn streaming_small_json_projections_reuses_scratch_space() {
+    let count = 10_000;
+    let payload = format!("[{}]", vec![r#"{"id":42}"#; count].join(","));
+    let script = compile("payload map { id: $.id, index: $$, copy: $.id, missing: $.other }");
+    let start = lina::CountingAllocator::current().allocations;
+    let info = script
+        .run_to(
+            Inputs::new().reader("payload", payload.as_bytes(), Some("application/json")),
+            &mut std::io::sink(),
+            &RunOptions::default(),
+        )
+        .unwrap();
+    let allocations = lina::CountingAllocator::current().allocations - start;
+    assert!(info.streamed);
+    // One input and one output object per row, plus setup and buffer growth.
+    assert!(allocations < 3 * count as u64, "{allocations} allocations");
+}
+
+#[test]
 fn streamed_runs_hold_one_record_at_a_time() {
     let payload = records(400_000);
     let script = compile("payload map { id: $.id, name: upper($.name) }");

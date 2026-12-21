@@ -115,7 +115,7 @@ pub(crate) enum Event {
 }
 
 struct Frame {
-    text: Arc<str>,
+    text: Arc<String>,
     pos: usize,
     /// The entity this frame expands; `None` for the document.
     entity: Option<Arc<str>>,
@@ -199,10 +199,12 @@ pub(crate) struct Lexer {
     chunk_open: bool,
     expansions: dtd::Expansions,
     pending_end: bool,
+    /// An xsi:nil element before its first child cannot contain text.
+    nil_before_child: bool,
     doctype: Option<DocType>,
     /// Whether the document text arrives in pieces, and whether the last
     /// piece has arrived.
-    streaming: bool,
+    boundary: Boundary,
     input_done: bool,
     /// The line and column where the current text of the document begins:
     /// text before it was dropped once read.
@@ -216,53 +218,119 @@ pub(crate) struct Lexer {
     /// them, and short attribute values.
     names: Interner,
     values: Interner,
-    /// The host's watch, called as a long text is read.
+    /// Bytes received from a stream. In a whole document the current
+    /// position is already relative to the beginning of the input.
+    received: usize,
+    /// The host's watch, called during long texts and between events.
     pub(crate) progress: crate::watch::Progress,
 }
 
-/// Whether the markup or text at the start of `rest` is complete, so the
-/// lexer can read it without the input that follows.
-fn unit_complete(rest: &[u8]) -> bool {
-    let find = |from: usize, needle: &[u8]| {
-        rest.get(from..)
-            .is_some_and(|tail| memchr::memmem::find(tail, needle).is_some())
-    };
-    match rest.first() {
-        None => false,
-        Some(b'<') => {
-            if rest.len() < 9 {
+/// Byte offsets are relative to the unfinished unit. After a refill we
+/// inspect only new bytes and the possible prefix of a closing delimiter.
+/// Parsing and validation still belong to the lexer and the DTD parser.
+#[derive(Default)]
+struct Boundary {
+    scanned: usize,
+    quote: Option<u8>,
+    subset: bool,
+    until: Option<&'static [u8]>,
+}
+
+impl Boundary {
+    fn find(&mut self, rest: &[u8], from: usize, end: &[u8]) -> bool {
+        let start = self.scanned.max(from);
+        if let Some(i) = memchr::memmem::find(&rest[start..], end) {
+            self.scanned = start + i + end.len();
+            return true;
+        }
+        self.scanned = start.max(rest.len().saturating_sub(end.len() - 1));
+        false
+    }
+
+    fn complete(&mut self, rest: &[u8]) -> bool {
+        match rest.first() {
+            None => false,
+            // A complete short tag can end the current record. Wait
+            // only while more bytes could change the kind of markup.
+            Some(b'<')
+                if rest.len() < 9
+                    && (rest == b"<"
+                        || b"<!--".starts_with(rest)
+                        || b"<![CDATA[".starts_with(rest)
+                        || b"<!DOCTYPE".starts_with(rest)) =>
+            {
                 false
-            } else if rest.starts_with(b"<?") {
-                find(2, b"?>")
-            } else if rest.starts_with(b"<!--") {
-                find(4, b"-->")
-            } else if rest.starts_with(b"<![CDATA[") {
-                find(9, b"]]>")
-            } else if rest.starts_with(b"<!") {
-                // A document type declaration is read with all input.
-                false
+            }
+            Some(b'<') if rest.starts_with(b"<?") => self.find(rest, 2, b"?>"),
+            Some(b'<') if rest.starts_with(b"<!--") => self.find(rest, 4, b"-->"),
+            Some(b'<') if rest.starts_with(b"<![CDATA[") => self.find(rest, 9, b"]]>"),
+            Some(b'<') if rest.starts_with(b"<!DOCTYPE") => self.doctype(rest),
+            Some(b'<') => self.tag(rest),
+            Some(b'&') => self.find(rest, 1, b";"),
+            Some(_) => memchr::memchr2(b'<', b'&', rest).is_some(),
+        }
+    }
+
+    fn tag(&mut self, rest: &[u8]) -> bool {
+        loop {
+            let tail = &rest[self.scanned..];
+            if let Some(quote) = self.quote {
+                let Some(i) = memchr::memchr(quote, tail) else {
+                    self.scanned = rest.len();
+                    return false;
+                };
+                self.quote = None;
+                self.scanned += i + 1;
             } else {
-                // A `>` outside quoted attribute values ends the tag.
-                let mut from = 1;
-                loop {
-                    let tail = rest.get(from..).unwrap_or_default();
-                    let Some(found) = memchr::memchr3(b'>', b'"', b'\'', tail) else {
-                        return false;
-                    };
-                    let quote = tail[found];
-                    if quote == b'>' {
-                        return true;
-                    }
-                    let value = tail.get(found + 1..).unwrap_or_default();
-                    let Some(close) = memchr::memchr(quote, value) else {
-                        return false;
-                    };
-                    from += found + 1 + close + 1;
+                let Some(i) = memchr::memchr3(b'>', b'"', b'\'', tail) else {
+                    self.scanned = rest.len();
+                    return false;
+                };
+                if tail[i] == b'>' {
+                    return true;
                 }
+                self.quote = Some(tail[i]);
+                self.scanned += i + 1;
             }
         }
-        Some(b'&') => memchr::memchr(b';', rest).is_some(),
-        Some(_) => memchr::memchr2(b'<', b'&', rest).is_some(),
+    }
+
+    /// The closing '>' must be outside the internal subset. Quoted
+    /// literals, comments and processing instructions can contain both
+    /// ']' and '>' without closing anything.
+    fn doctype(&mut self, rest: &[u8]) -> bool {
+        self.scanned = self.scanned.max(b"<!DOCTYPE".len());
+        while self.scanned < rest.len() {
+            if let Some(end) = self.until {
+                if !self.find(rest, self.scanned, end) {
+                    return false;
+                }
+                self.until = None;
+                continue;
+            }
+            let tail = &rest[self.scanned..];
+            match tail[0] {
+                b'"' => self.until = Some(b"\""),
+                b'\'' => self.until = Some(b"'"),
+                b'[' => self.subset = true,
+                b']' => self.subset = false,
+                b'>' if !self.subset => return true,
+                b'<' if tail.starts_with(b"<!--") => {
+                    self.until = Some(b"-->");
+                    self.scanned += 4;
+                    continue;
+                }
+                b'<' if tail.starts_with(b"<?") => {
+                    self.until = Some(b"?>");
+                    self.scanned += 2;
+                    continue;
+                }
+                b'<' if b"<!--".starts_with(tail) => return false,
+                _ => {}
+            }
+            self.scanned += 1;
+        }
+        false
     }
 }
 
@@ -341,7 +409,7 @@ fn split_qname(name: &str) -> Option<(Option<&str>, &str)> {
 }
 
 impl Lexer {
-    pub(crate) fn new(text: Arc<str>, options: ReaderOptions) -> Result<Lexer> {
+    pub(crate) fn new(text: Arc<String>, options: ReaderOptions) -> Result<Lexer> {
         let expansions = dtd::Expansions::new(options.max_entity_count, options.max_entity_size);
         let mut lexer = Lexer {
             frames: vec![Frame {
@@ -371,9 +439,11 @@ impl Lexer {
             chunk_open: false,
             expansions,
             pending_end: false,
+            nil_before_child: false,
             doctype: None,
-            streaming: false,
+            boundary: Boundary::default(),
             input_done: true,
+            received: 0,
             base_line: 1,
             base_column: 1,
             progress: crate::watch::Progress::default(),
@@ -387,8 +457,9 @@ impl Lexer {
     /// one. [`Lexer::next_event`] returns [`Event::NeedInput`] until the
     /// next piece is given to [`Lexer::feed_text`].
     pub(crate) fn streaming(text: String, options: ReaderOptions, done: bool) -> Result<Lexer> {
-        let mut lexer = Lexer::new(Arc::from(text), options)?;
-        lexer.streaming = true;
+        let received = text.len();
+        let mut lexer = Lexer::new(Arc::new(text), options)?;
+        lexer.received = received;
         lexer.input_done = done;
         Ok(lexer)
     }
@@ -397,23 +468,24 @@ impl Lexer {
     /// the last. The text already read is dropped.
     pub(crate) fn feed_text(&mut self, more: &str, done: bool) {
         self.input_done = done;
+        self.received += more.len();
         let Some(frame) = self.frames.first_mut() else {
             return;
         };
-        let consumed = frame.text.get(..frame.pos).unwrap_or_default();
-        for ch in consumed.chars() {
-            if ch == '\n' {
-                self.base_line += 1;
-                self.base_column = 1;
-            } else {
-                self.base_column += 1;
-            }
+        let text = Arc::make_mut(&mut frame.text);
+        let consumed = &text[..frame.pos];
+        if let Some(last) = memchr::memrchr(b'\n', consumed.as_bytes()) {
+            self.base_line += memchr::memchr_iter(b'\n', consumed.as_bytes()).count() as u64;
+            self.base_column = 1 + consumed[last + 1..].chars().count() as u64;
+        } else {
+            self.base_column += consumed.chars().count() as u64;
         }
-        let rest = frame.text.get(frame.pos..).unwrap_or_default();
-        let mut text = String::with_capacity(rest.len() + more.len());
-        text.push_str(rest);
+        // Keep the incomplete suffix and grow geometrically, even when
+        // an opening tag or a CDATA section spans many input pieces.
+        if frame.pos > 0 {
+            text.drain(..frame.pos);
+        }
         text.push_str(more);
-        frame.text = Arc::from(text);
         frame.pos = 0;
     }
 
@@ -421,11 +493,11 @@ impl Lexer {
         self.doctype.as_ref()
     }
 
-    fn main_text(&self) -> Arc<str> {
+    fn main_text(&self) -> Arc<String> {
         self.frames
             .first()
             .map(|frame| frame.text.clone())
-            .unwrap_or_else(|| Arc::from(""))
+            .unwrap_or_default()
     }
 
     /// An error at byte `offset` of the document.
@@ -641,8 +713,35 @@ impl Lexer {
         }
     }
 
-    /// The next event.
-    pub(crate) fn next_event(&mut self) -> Result<Event> {
+    /// Bytes of input, including discarded pieces. An entity's own
+    /// position is relative to its replacement text, not the document.
+    fn check_progress(&self, pos: usize) -> Result<()> {
+        let at = if self.frames.len() == 1 {
+            pos
+        } else {
+            self.frames.first().map_or(0, |frame| frame.pos)
+        };
+        self.progress.check(self.received.max(at))
+    }
+
+    /// Check content before a streaming selector can skip the element.
+    /// On closing a child the parent is no longer before its first child.
+    fn next_event(&mut self) -> Result<Event> {
+        let event = self.read_event()?;
+        match &event {
+            Event::Start(tag) => self.nil_before_child = tag.nil,
+            Event::End => self.nil_before_child = false,
+            Event::Chars | Event::CData(_) | Event::Comment if self.nil_before_child => {
+                return Err(self.error(
+                    "an element with `xsi:nil=\"true\"` cannot have text before its first child element",
+                ));
+            }
+            _ => {}
+        }
+        Ok(event)
+    }
+
+    fn read_event(&mut self) -> Result<Event> {
         if self.pending_end {
             self.pending_end = false;
             self.pop_element();
@@ -654,12 +753,26 @@ impl Lexer {
             };
             let text = frame.text.clone();
             let pos = frame.pos;
-            if self.streaming
-                && !self.input_done
-                && self.frames.len() == 1
-                && !unit_complete(text.as_bytes().get(pos..).unwrap_or_default())
-            {
-                return Ok(Event::NeedInput);
+            self.check_progress(pos)?;
+            if !self.input_done && self.frames.len() == 1 {
+                let rest = &text.as_bytes()[pos..];
+                if !self.boundary.complete(rest) {
+                    if !matches!(rest.first(), None | Some(b'<' | b'&')) {
+                        // Text can be consumed in pieces. Keep just enough
+                        // for CRLF normalization and a split forbidden ]]>
+                        // sequence. A character is never split by feed_text.
+                        let keep = if rest.ends_with(b"]]") {
+                            2
+                        } else {
+                            usize::from(rest.ends_with(b"]") || rest.ends_with(b"\r"))
+                        };
+                        if rest.len() > keep {
+                            self.text(&text[..text.len() - keep], pos)?;
+                        }
+                    }
+                    return Ok(Event::NeedInput);
+                }
+                self.boundary = Boundary::default();
             }
             let Some(&byte) = text.as_bytes().get(pos) else {
                 if self.frames.len() == 1 {
@@ -775,7 +888,7 @@ impl Lexer {
             // A long text calls the watch as it is read.
             if index - watched >= TEXT_CHUNK {
                 watched = index;
-                self.progress.check(index)?;
+                self.check_progress(index)?;
             }
             match byte {
                 b'<' | b'&' => break,
@@ -921,7 +1034,7 @@ impl Lexer {
                 // Each expansion counts as a value for the watch: the
                 // texts of many short expansions grow without a long text
                 // between two checks.
-                self.progress.check(self.chunk.len())?;
+                self.check_progress(pos)?;
                 let name: Arc<str> = Arc::from(name);
                 self.set_pos(end);
                 self.frames.push(Frame {
@@ -1809,15 +1922,9 @@ impl Builder {
         }
     }
 
-    fn nil_content_error(lexer: &Lexer) -> FormatError {
-        lexer.error(
-            "an element with `xsi:nil=\"true\"` cannot have text before its first child element",
-        )
-    }
-
     /// Feeds one event; returns the finished element when an element of
     /// the outermost level ends.
-    fn feed(&mut self, event: Event, lexer: &mut Lexer) -> Result<Option<(Key, Value)>> {
+    fn feed(&mut self, event: Event, lexer: &mut Lexer) -> Option<(Key, Value)> {
         match event {
             Event::Start(tag) => {
                 if let Some(parent) = self.stack.last_mut() {
@@ -1832,37 +1939,26 @@ impl Builder {
             }
             Event::Chars => {
                 if let Some(top) = self.stack.last_mut() {
-                    if top.nil {
-                        return Err(Builder::nil_content_error(lexer));
-                    }
                     top.run.chars(lexer.chunk_text(), top.mode);
                 }
             }
             Event::CData(chunk) => {
                 if let Some(top) = self.stack.last_mut() {
-                    if top.nil {
-                        return Err(Builder::nil_content_error(lexer));
-                    }
                     top.run.cdata(&chunk);
                 }
             }
-            Event::Comment => {
-                if self.stack.last().is_some_and(|top| top.nil) {
-                    return Err(Builder::nil_content_error(lexer));
-                }
-            }
-            Event::Pi | Event::Eof | Event::NeedInput => {}
+            Event::Comment | Event::Pi | Event::Eof | Event::NeedInput => {}
             Event::End => {
                 if let Some(open) = self.stack.pop() {
                     let (key, value) = open.finish(&mut self.values, &mut self.spare);
                     match self.stack.last_mut() {
                         Some(parent) => parent.entries.push((key, value)),
-                        None => return Ok(Some((key, value))),
+                        None => return Some((key, value)),
                     }
                 }
             }
         }
-        Ok(None)
+        None
     }
 }
 
@@ -1887,11 +1983,10 @@ fn doctype_metadata(doctype: &DocType) -> Object {
     )])
 }
 
-/// Reads a whole document.
 /// Reads a document, calling the host's watch through `progress` as it
 /// goes.
 pub(crate) fn read_document(
-    text: Arc<str>,
+    text: Arc<String>,
     options: ReaderOptions,
     progress: &crate::watch::Progress,
 ) -> Result<Value> {
@@ -1900,12 +1995,11 @@ pub(crate) fn read_document(
     let mut builder = Builder::new();
     let mut root = None;
     loop {
-        progress.check(0)?;
         let event = lexer.next_event()?;
         if matches!(event, Event::Eof) {
             break;
         }
-        if let Some(entry) = builder.feed(event, &mut lexer)? {
+        if let Some(entry) = builder.feed(event, &mut lexer) {
             root = Some(entry);
         }
     }
@@ -1933,65 +2027,99 @@ const PIECE: usize = 64 * 1024;
 pub(crate) struct StreamingCollection<'a> {
     reader: CollectionReader,
     input: Box<dyn std::io::Read + 'a>,
-    /// The bytes of a character split between two pieces.
-    tail: Vec<u8>,
-    /// The bytes decoded so far, for error offsets.
-    offset: usize,
+    /// One reusable read buffer, with up to three bytes of an unfinished
+    /// UTF-8 character at the start.
+    bytes: Vec<u8>,
+    pending: usize,
     done: bool,
 }
 
-/// Reads up to `PIECE` more bytes after `bytes`; false at the end.
-fn read_piece(input: &mut dyn std::io::Read, bytes: &mut Vec<u8>) -> Result<bool> {
-    let start = bytes.len();
-    bytes.resize(start + PIECE, 0);
-    let read = loop {
-        match input.read(&mut bytes[start..]) {
-            Ok(read) => break read,
+fn read_piece(input: &mut dyn std::io::Read, bytes: &mut [u8]) -> Result<usize> {
+    loop {
+        match input.read(bytes) {
+            Ok(read) => return Ok(read),
             Err(error) if error.kind() == std::io::ErrorKind::Interrupted => {}
-            Err(error) => {
-                bytes.truncate(start);
-                return Err(FormatError::io(&error));
-            }
+            Err(error) => return Err(FormatError::io(&error)),
         }
-    };
-    bytes.truncate(start + read);
-    Ok(read > 0)
+    }
 }
 
-/// Splits `bytes` into the longest valid UTF-8 prefix and the bytes of an
-/// incomplete last character; invalid UTF-8 is an error.
-fn utf8_prefix(mut bytes: Vec<u8>, offset: usize, done: bool) -> Result<(String, Vec<u8>)> {
-    match crate::encoding::utf8(&bytes) {
-        Ok(text) => Ok((text.to_owned(), Vec::new())),
+/// The longest valid UTF-8 prefix. Only an incomplete last character
+/// before the end of the stream may be left for the next piece.
+fn utf8_prefix(bytes: &[u8], offset: usize, done: bool) -> Result<&str> {
+    match crate::encoding::utf8(bytes) {
+        Ok(text) => return Ok(text),
         Err(error) if error.error_len().is_none() && !done => {
-            let tail = bytes.split_off(error.valid_up_to());
-            Ok((String::from_utf8(bytes).unwrap_or_default(), tail))
+            std::str::from_utf8(&bytes[..error.valid_up_to()])
         }
-        Err(error) => Err(FormatError::new(format!(
+        Err(error) => Err(error),
+    }
+    .map_err(|error| {
+        FormatError::new(format!(
             "the input is not valid UTF-8 at byte offset {}",
             offset + error.valid_up_to()
-        ))),
-    }
+        ))
+    })
+}
+
+/// Read just enough to recognize the encoding and finish a leading XML
+/// declaration. A short read can already contain a complete record.
+pub(super) fn initial_piece(
+    input: &mut dyn std::io::Read,
+    progress: &crate::watch::Progress,
+) -> Result<(Vec<u8>, bool)> {
+    let mut first = vec![0; PIECE];
+    let mut len = 0;
+    let done = loop {
+        if len == first.len() {
+            first.resize(len + PIECE, 0);
+        }
+        let count = read_piece(input, &mut first[len..])?;
+        if count == 0 {
+            break true;
+        }
+        let start = len.saturating_sub(1);
+        len += count;
+        progress.check(len)?;
+        // A byte order mark can have up to four bytes.
+        if len < 4 {
+            continue;
+        }
+        let doc = first[..len]
+            .strip_prefix(b"\xef\xbb\xbf")
+            .unwrap_or(&first[..len]);
+        if !b"<?xml".starts_with(doc)
+            && (!doc.starts_with(b"<?xml")
+                || memchr::memmem::find(&first[start..len], b"?>").is_some())
+        {
+            break false;
+        }
+    };
+    first.truncate(len);
+    Ok((first, done))
 }
 
 impl<'a> StreamingCollection<'a> {
     /// Starts reading; `first` holds the first bytes of the input (without
-    /// a UTF-8 byte order mark) and `done` tells whether that is all.
+    /// a UTF-8 byte order mark) through the end of any declaration.
+    /// `done` tells whether that is all.
     pub(crate) fn new(
-        mut input: Box<dyn std::io::Read + 'a>,
+        input: Box<dyn std::io::Read + 'a>,
         mut first: Vec<u8>,
-        mut done: bool,
+        done: bool,
         options: ReaderOptions,
         path: Vec<String>,
         progress: crate::watch::Progress,
     ) -> Result<StreamingCollection<'a>> {
-        // The XML declaration must be in the first piece.
-        while !done && first.starts_with(b"<?xml") && !first.windows(2).any(|pair| pair == b"?>") {
-            done = !read_piece(input.as_mut(), &mut first)?;
+        let text = utf8_prefix(&first, 0, done)?.to_owned();
+        let offset = text.len();
+        let pending = first.len() - offset;
+        if done {
+            first = Vec::new();
+        } else {
+            first.copy_within(offset.., 0);
+            first.resize(PIECE, 0);
         }
-        let length = first.len();
-        let (text, tail) = utf8_prefix(first, 0, done)?;
-        let offset = length - tail.len();
         let levels = path.len();
         let mut lexer = Lexer::streaming(text, options, done)?;
         // A long text calls the watch as it is read.
@@ -2009,8 +2137,8 @@ impl<'a> StreamingCollection<'a> {
         Ok(StreamingCollection {
             reader,
             input,
-            tail,
-            offset,
+            bytes: first,
+            pending,
             done: false,
         })
     }
@@ -2021,13 +2149,15 @@ impl<'a> StreamingCollection<'a> {
                 Pulled::Item(value) => return Ok(Some(value)),
                 Pulled::End => return Ok(None),
                 Pulled::NeedInput => {
-                    let mut bytes = std::mem::take(&mut self.tail);
-                    let more = read_piece(self.input.as_mut(), &mut bytes)?;
-                    let length = bytes.len();
-                    let (text, tail) = utf8_prefix(bytes, self.offset, !more)?;
-                    self.offset += length - tail.len();
-                    self.tail = tail;
-                    self.reader.lexer.feed_text(&text, !more);
+                    let count = read_piece(self.input.as_mut(), &mut self.bytes[self.pending..])?;
+                    let length = self.pending + count;
+                    let done = count == 0;
+                    let text =
+                        utf8_prefix(&self.bytes[..length], self.reader.lexer.received, done)?;
+                    let valid = text.len();
+                    self.reader.lexer.feed_text(text, done);
+                    self.pending = length - valid;
+                    self.bytes.copy_within(valid..length, 0);
                 }
             }
         }
@@ -2077,7 +2207,7 @@ pub(crate) struct CollectionReader {
 
 impl CollectionReader {
     pub(crate) fn new(
-        text: Arc<str>,
+        text: Arc<String>,
         options: ReaderOptions,
         path: Vec<String>,
         progress: crate::watch::Progress,
@@ -2119,7 +2249,7 @@ impl CollectionReader {
                 return Ok(Pulled::NeedInput);
             }
             if !self.builder.stack.is_empty() {
-                if let Some((key, value)) = self.builder.feed(event, &mut self.lexer)? {
+                if let Some((key, value)) = self.builder.feed(event, &mut self.lexer) {
                     if self.entries {
                         return Ok(Pulled::Item(Value::Object(Object::from_exact(
                             std::iter::once((key, value)),
@@ -2146,7 +2276,7 @@ impl CollectionReader {
                         self.entered[depth] = true;
                     }
                     if on && last {
-                        self.builder.feed(Event::Start(tag), &mut self.lexer)?;
+                        self.builder.feed(Event::Start(tag), &mut self.lexer);
                     } else {
                         self.on_path.push(on);
                     }
@@ -2177,6 +2307,86 @@ impl Iterator for CollectionReader {
                 self.done = true;
                 Some(Err(error))
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod stream_tests {
+    use super::*;
+    use std::io::{self, Read};
+
+    struct Short<'a>(&'a [u8], usize);
+
+    impl Read for Short<'_> {
+        fn read(&mut self, out: &mut [u8]) -> io::Result<usize> {
+            let count = self.1.min(out.len());
+            self.0.read(&mut out[..count])
+        }
+    }
+
+    fn path() -> Vec<String> {
+        vec!["r".to_owned(), "p".to_owned()]
+    }
+
+    #[test]
+    fn split_markup_and_text_match_the_whole_document() {
+        let options = ReaderOptions {
+            support_dtd: true,
+            ..ReaderOptions::default()
+        };
+        for doc in [
+            "<?xml version='1.0'?><r><p>ok</p></r>",
+            "<!DOCTYPE r [<!-- ]> --><?pi ]> ?><!ENTITY x 'a]>b'>]><r><p>&x;</p></r>",
+            "<r><p a='x>y' b=\"q𐐷\">ä]𐐷]]\r\nhi\r &amp; !</p><p><![CDATA[<a>]]></p></r>",
+            "<r><!-- 𝕒 --><?pi text?><p/> <p>𝕒\nxyz</p></r>",
+            "<r>\n<p>𝕒]]>x</p></r>",
+            "<r>\n<p>𝕒\n\r\nend</q></r>",
+            "<r><p>ç &bad;</p></r>",
+            "<r><p><![CDATA[not closed</p></r>",
+            "<!DOCTYPE r [<!ENTITY x 'abc'> <!]><r/>",
+        ] {
+            let expected = CollectionReader::new(
+                Arc::new(doc.to_owned()),
+                options.clone(),
+                path(),
+                Default::default(),
+            )
+            .unwrap()
+            .selecting()
+            .collect::<Result<Vec<_>>>();
+            for size in 1..=12 {
+                let mut input = Short(doc.as_bytes(), size);
+                let (first, done) = initial_piece(&mut input, &Default::default()).unwrap();
+                let actual = StreamingCollection::new(
+                    Box::new(input),
+                    first,
+                    done,
+                    options.clone(),
+                    path(),
+                    Default::default(),
+                )
+                .unwrap()
+                .collect::<Result<Vec<_>>>();
+                assert_eq!(actual, expected, "piece size {size} in {doc}");
+            }
+        }
+    }
+
+    #[test]
+    fn split_invalid_utf8_reports_the_original_byte_offset() {
+        for bytes in [b"<r><p>\xf0\x9f".as_slice(), b"<r><p>\xf0\x9f!</p></r>"] {
+            let rows = StreamingCollection::new(
+                Box::new(Short(&bytes[7..], 1)),
+                bytes[..7].to_vec(),
+                false,
+                ReaderOptions::default(),
+                path(),
+                Default::default(),
+            )
+            .unwrap();
+            let error = rows.collect::<Result<Vec<_>>>().unwrap_err();
+            assert!(error.message.ends_with("byte offset 6"), "{error}");
         }
     }
 }

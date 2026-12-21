@@ -1,0 +1,126 @@
+-- Indexed filter followed by indexed map. The two stages have independent
+-- counters, including when a record is discarded. All callbacks are total.
+pub data Decision : Type 0 where
+  drop : Decision
+  keep : Decision
+
+pub data Rows (A : Type 0) : Type 0 where
+  end : Rows A
+  row : A → Rows A → Rows A
+
+infix 4 ◌≡◌
+abbrev ◌≡◌ : {A : Type 0} → A → A → Type 0
+◌≡◌ {A = A} x y = (t : 𝕀) → A [ t = 0 ↦ x | t = 1 ↦ y ]
+
+mod _ {A B I : Type 0} (next : I → I) (test : A → I → Decision) (emit : A → I → B) where
+  -- Materialized reference. Finish filtering before mapping.
+  abbrev select : Decision → A → Rows A → Rows A
+  select drop x xs = xs
+  select keep x xs = row x xs
+
+  pub filterRows : Rows A → I → Rows A
+  filterRows end i = end
+  filterRows (row x xs) i = select (test x i) x (filterRows xs (next i))
+
+  pub mapRows : Rows A → I → Rows B
+  mapRows end j = end
+  mapRows (row x xs) j = row (emit x j) (mapRows xs (next j))
+
+  -- Streaming. Only advance the map counter when the filter emits.
+  abbrev step : Decision → A → I → (I → Rows B) → Rows B
+  step drop x j rest = rest j
+  step keep x j rest = row (emit x j) (rest (next j))
+
+  pub stream : Rows A → I → I → Rows B
+  stream end i j = end
+  stream (row x xs) i j = step (test x i) x j (stream xs (next i))
+
+  oneRow : (d : Decision) (x : A) (ys : Rows A) (rest : I → Rows B)
+         → ((k : I) → rest k ≡ mapRows ys k)
+         → (j : I) → step d x j rest ≡ mapRows (select d x ys) j
+  unfolding mapRows
+  oneRow drop x ys rest ih j = ih j
+  oneRow keep x ys rest ih j = λ t. row (emit x j) (ih (next j) t)
+
+  pub equivalent : (xs : Rows A) (i j : I)
+                 → stream xs i j ≡ mapRows (filterRows xs i) j
+  unfolding stream filterRows mapRows
+  equivalent end i j = λ _. end
+  equivalent (row x xs) i j =
+    oneRow (test x i) x (filterRows xs (next i)) (stream xs (next i))
+      (equivalent xs (next i)) j
+
+-- JSON projection. Replacing each element of a counted array by any
+-- placeholder preserves the answer for all element types and lengths.
+pub data Size : Type 0 where
+  zero : Size
+  inc : Size → Size
+
+pub size : {A : Type 0} → Rows A → Size
+size end = zero
+size (row x xs) = inc (size xs)
+
+mod _ {A B : Type 0} (replace : A → B) where
+  pub project : Rows A → Rows B
+  project end = end
+  project (row x xs) = row (replace x) (project xs)
+
+  pub countPreserved : (xs : Rows A) → size (project xs) ≡ size xs
+  unfolding size project
+  countPreserved end = λ _. zero
+  countPreserved (row x xs) = λ t. inc (countPreserved xs t)
+
+-- A row has arbitrary other fields C and one array. Observe the rest of
+-- the row and this array's length. The representation of V is unrestricted.
+mod _ {C A B V : Type 0} (replace : A → B) (observe : C → Size → V) where
+  abbrev views : {X : Type 0} → Rows (C × Rows X) → Rows V
+  views = project (λ r. observe r.0 (size r.1))
+
+  abbrev erase : Rows (C × Rows A) → Rows (C × Rows B)
+  erase = project (λ r. (r.0 , project replace r.1))
+
+  preserved : (xs : Rows (C × Rows A)) → views (erase xs) ≡ views xs
+  unfolding project
+  preserved end = λ _. end
+  preserved (row r xs) = λ t.
+    row (observe r.0 (countPreserved replace r.1 t)) (preserved xs t)
+
+  -- Apply the streaming theorem along the path between the two views.
+  pub projectedPipeline : {I O : Type 0} (next : I → I)
+                        → (test : V → I → Decision) (emit : V → I → O)
+                        → (xs : Rows (C × Rows A)) (i j : I)
+                        → stream next test emit (views (erase xs)) i j
+                        ≡ mapRows next test emit (filterRows next test emit (views xs) i) j
+  projectedPipeline next test emit xs i j =
+    λ t. equivalent next test emit (preserved xs t) i j t
+
+-- One slot in the borrowed JSON row. For each entry, keep means its
+-- name matches this slot. A present null counts as a value of A.
+pub data Slot (A : Type 0) : Type 0 where
+  vacant : Slot A
+  found : A → Slot A
+
+mod _ {A : Type 0} where
+  -- The ordinary selector stops as soon as the name matches.
+  pub lookup : Rows (Decision × A) → Slot A
+  lookup end = vacant
+  lookup (row (drop , x) xs) = lookup xs
+  lookup (row (keep , x) xs) = found x
+
+  -- The streaming reader consumes all entries, including duplicates.
+  pub gather : Rows (Decision × A) → Slot A → Slot A
+  gather end s = s
+  gather (row pair xs) (found y) = gather xs (found y)
+  gather (row (drop , x) xs) vacant = gather xs vacant
+  gather (row (keep , x) xs) vacant = gather xs (found x)
+
+  staysFound : (xs : Rows (Decision × A)) (x : A) → gather xs (found x) ≡ found x
+  unfolding gather
+  staysFound end x = λ _. found x
+  staysFound (row pair xs) x = staysFound xs x
+
+  pub firstMatch : (xs : Rows (Decision × A)) → gather xs vacant ≡ lookup xs
+  unfolding gather lookup
+  firstMatch end = λ _. vacant
+  firstMatch (row (drop , x) xs) = firstMatch xs
+  firstMatch (row (keep , x) xs) = staysFound xs x

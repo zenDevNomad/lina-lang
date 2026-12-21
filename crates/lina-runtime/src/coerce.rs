@@ -22,8 +22,16 @@ use crate::typecheck;
 /// Text for a value, as string interpolation, `joinBy` and `as String` write
 /// it. Objects, arrays and functions have no text form.
 pub fn to_string(value: &Value, format: Option<&FormatOptions>) -> Result<String> {
+    to_string_with(value, format, None)
+}
+
+fn to_string_with(
+    value: &Value,
+    format: Option<&FormatOptions>,
+    prepared: Option<&patterns::Compiled>,
+) -> Result<String> {
     if let Some(options) = format
-        && let Some(text) = patterns::format_value(value, options)?
+        && let Some(text) = patterns::format_prepared(value, options, prepared)?
     {
         return Ok(text);
     }
@@ -212,7 +220,7 @@ impl FormatOptions {
             match object.get(name) {
                 None | Some(Value::Null) => Ok(None),
                 Some(value) => crate::stdlib::util::coerced_text(value)
-                    .map(Some)
+                    .map(|s| Some(s.to_string()))
                     .ok_or_else(|| {
                         RuntimeError::type_error(format!(
                             "the option `{name}` of `as` must be a String, got {}",
@@ -237,16 +245,76 @@ impl FormatOptions {
     }
 }
 
+/// A format mask belongs to the compiled expression. Captures, computed
+/// keys and values, type metadata and invalid options use the ordinary
+/// evaluation path so the chosen options and diagnostics stay local.
+#[derive(Debug)]
+pub(crate) struct LiteralOptions {
+    value: Value,
+    format: FormatOptions,
+    patterns: patterns::Compiled,
+}
+
+impl LiteralOptions {
+    pub(crate) fn new(expr: &crate::node::Node) -> Option<Box<Self>> {
+        use crate::node::{KeyNameNode, MemberNode, Node};
+        let Node::Object(members) = expr else {
+            return None;
+        };
+        let mut entries = Vec::with_capacity(members.len());
+        for member in members {
+            let MemberNode::Field {
+                key,
+                value: Node::Const(value),
+                condition: None,
+            } = member
+            else {
+                return None;
+            };
+            let KeyNameNode::Static(name) = &key.name else {
+                return None;
+            };
+            if !matches!(value, Value::String(_) | Value::Null)
+                || key.namespace.is_some()
+                || !key.attributes.is_empty()
+            {
+                return None;
+            }
+            entries.push((name.clone(), value.clone()));
+        }
+        let value = Value::object(Object::from_entries(entries));
+        let format = FormatOptions::from_value(Some(&value)).ok()??;
+        let patterns = patterns::Compiled::new(format.locale.as_deref())?;
+        Some(Box::new(Self {
+            value,
+            format,
+            patterns,
+        }))
+    }
+
+    /// The script can be run with different limits on each call.
+    pub(crate) fn checked(&self, interp: &Interp<'_>) -> Result<&Value> {
+        if let Value::Object(object) = &self.value {
+            for value in object.values() {
+                interp.check_size(value)?;
+            }
+            interp.check_len(object.len())?;
+        }
+        Ok(&self.value)
+    }
+}
+
 /// `value as Type { options }`.
 pub fn coerce(
     interp: &mut Interp<'_>,
     value: &Value,
     ty: &Type,
     options: Option<&Value>,
+    prepared: Option<&LiteralOptions>,
 ) -> Result<Value> {
     // The metadata of the type (`type Day = Date {format: "dd.MM.yyyy"}`)
     // are options too; options written with `as` come first.
-    let type_metadata = ty.metadata();
+    let type_metadata = ty.metadata_view();
     let merged;
     let options = if type_metadata.is_empty() {
         options
@@ -263,8 +331,14 @@ pub fn coerce(
         merged = Value::object(Object::from_entries(entries));
         Some(&merged)
     };
-    let format = FormatOptions::from_value(options)?;
-    let result = coerce_to(Some(interp), value, &ty.resolved(), format.as_ref())?;
+    let dynamic;
+    let (format, patterns) = if let Some(literal) = prepared.filter(|_| type_metadata.is_empty()) {
+        (Some(&literal.format), Some(&literal.patterns))
+    } else {
+        dynamic = FormatOptions::from_value(options)?;
+        (dynamic.as_ref(), None)
+    };
+    let result = coerce_to(Some(interp), value, &ty.resolved(), format, patterns)?;
     // `as CData` marks a String for the XML writer, as the reader marks
     // CDATA sections.
     if matches!(ty, Type::Named { name, .. } if &**name == "CData") {
@@ -314,17 +388,45 @@ pub(crate) fn convert_declared(value: &Value, ty: &Type) -> Result<Value> {
         .cloned()
         .collect();
     if options.is_empty() {
-        return coerce_to(None, value, &ty.resolved(), None);
+        return coerce_to(None, value, &ty.resolved(), None, None);
     }
     let options = Object::from_entries(options);
     let format = FormatOptions::from_value(Some(&Value::object(options.clone())))?;
-    let result = coerce_to(None, value, &ty.resolved(), format.as_ref())?;
+    let result = coerce_to(None, value, &ty.resolved(), format.as_ref(), None)?;
     Ok(result.with_metadata(options))
 }
 
 /// `value as ty` without options or metadata.
 pub(crate) fn convert(value: &Value, ty: &Type) -> Result<Value> {
-    coerce_to(None, value, &ty.resolved(), None)
+    coerce_to(None, value, &ty.resolved(), None, None)
+}
+
+// Only share the compiled pattern. Each conversion has a fresh identity for ==.
+pub(crate) fn dynamic_regex(
+    interp: Option<&Interp<'_>>,
+    text: &str,
+) -> std::result::Result<Value, lina_value::PatternError> {
+    if let Some(interp) = interp
+        && let Some(previous) = interp.last_regex.borrow().as_ref()
+        && &*previous.source == text
+    {
+        return Ok(Value::Regex(Arc::new(lina_value::RegexValue {
+            source: previous.source.clone(),
+            regex: previous.regex.clone(),
+        })));
+    }
+    let regex = lina_value::Pattern::new(&translate_regex(text))?;
+    let source = Str::from(text);
+    if let Some(interp) = interp {
+        interp.last_regex.replace(Some(lina_value::RegexValue {
+            source: source.clone(),
+            regex: regex.clone(),
+        }));
+    }
+    Ok(Value::Regex(Arc::new(lina_value::RegexValue {
+        source,
+        regex,
+    })))
 }
 
 /// Only an explicit `as` has an interpreter and may build an array
@@ -334,20 +436,26 @@ fn coerce_to(
     value: &Value,
     ty: &Type,
     options: Option<&FormatOptions>,
+    prepared: Option<&patterns::Compiled>,
 ) -> Result<Value> {
     // A Key becomes a Number or Boolean as its name would (`$$ as Number`
     // in `pluck`); other targets do not take keys.
     if let Value::Key(key) = value.plain()
         && matches!(ty, Type::Number | Type::Boolean)
     {
-        return coerce_to(interp, &Value::String(key.name.clone()), ty, options).map_err(|error| {
-            match error.kind {
-                ErrorKind::Coercion => RuntimeError {
-                    message: coercion_message(value, ty, options),
-                    ..error
-                },
-                _ => error,
-            }
+        return coerce_to(
+            interp,
+            &Value::String(key.name.clone()),
+            ty,
+            options,
+            prepared,
+        )
+        .map_err(|error| match error.kind {
+            ErrorKind::Coercion => RuntimeError {
+                message: coercion_message(value, ty, options),
+                ..error
+            },
+            _ => error,
         });
     }
     // A literal type used as a value stands for its literal:
@@ -356,7 +464,7 @@ fn coerce_to(
         && let Type::Literal(literal) = &*own.resolved()
         && !matches!(ty, Type::Type(_))
     {
-        return coerce_to(interp, literal, ty, options);
+        return coerce_to(interp, literal, ty, options, prepared);
     }
     let plain = value.plain();
     // The message, ``cannot convert Object `{a: 1}` to Number``, shows the
@@ -373,7 +481,7 @@ fn coerce_to(
     };
     match ty {
         Type::Any => Ok(value.clone()),
-        Type::String => to_string(plain, options)
+        Type::String => to_string_with(plain, options, prepared)
             .map(Value::string)
             .map_err(|error| match error.kind {
                 // A pattern that cannot format the value says why.
@@ -400,15 +508,17 @@ fn coerce_to(
                 coercion_message(value, ty, options)
             ))),
             Value::String(text) => match options {
-                Some(options) if options.format.is_some() => patterns::parse_number(text, options)
-                    .map(Value::Number)
-                    .ok_or_else(|| {
-                        RuntimeError::coercion(format!(
-                            "`{text}` does not match the number format `{}`",
-                            options.format.as_deref().unwrap_or_default()
-                        ))
-                        .with_kind_label(kind::INVALID_NUMBER)
-                    }),
+                Some(options) if options.format.is_some() => {
+                    patterns::parse_number_prepared(text, options, prepared)
+                        .map(Value::Number)
+                        .ok_or_else(|| {
+                            RuntimeError::coercion(format!(
+                                "`{text}` does not match the number format `{}`",
+                                options.format.as_deref().unwrap_or_default()
+                            ))
+                            .with_kind_label(kind::INVALID_NUMBER)
+                        })
+                }
                 _ => match parse_number(text) {
                     Some(number) => Ok(Value::Number(number?)),
                     None => Err(fail()),
@@ -433,8 +543,10 @@ fn coerce_to(
             if let (Value::String(text), Some(options)) = (plain, options)
                 && options.format.is_some()
             {
-                return match patterns::parse_temporal_with(text, ty, options) {
-                    Ok(parsed) => Ok(with_format_metadata(parsed, options)),
+                // Both explicit and declared conversions attach the full
+                // option object to the result once the type is resolved.
+                return match patterns::parse_date_prepared(text, ty, options, prepared) {
+                    Ok(parsed) => Ok(parsed),
                     Err(reason) => {
                         let error = fail();
                         Err(RuntimeError {
@@ -483,15 +595,14 @@ fn coerce_to(
         },
         Type::Regex => match plain {
             Value::Regex(_) => Ok(plain.clone()),
-            Value::Key(key) => coerce_to(interp, &Value::String(key.name.clone()), ty, options),
-            Value::String(text) => lina_value::RegexValue::new(&translate_regex(text))
-                .map(|regex| {
-                    Value::Regex(Arc::new(lina_value::RegexValue {
-                        source: Str::from(&**text),
-                        regex: regex.regex,
-                    }))
-                })
-                .map_err(|_| fail()),
+            Value::Key(key) => coerce_to(
+                interp,
+                &Value::String(key.name.clone()),
+                ty,
+                options,
+                prepared,
+            ),
+            Value::String(text) => dynamic_regex(interp, text).map_err(|_| fail()),
             _ => Err(fail()),
         },
         Type::Binary => match plain {
@@ -538,7 +649,7 @@ fn coerce_to(
             Value::Range(_) => {
                 let interp = interp.ok_or_else(fail)?;
                 let array = Value::Array(interp.items(value)?.ok_or_else(fail)?);
-                coerce_to(Some(interp), &array, ty, options)
+                coerce_to(Some(interp), &array, ty, options, prepared)
             }
             // Strings and objects do not become arrays (`toArray` splits
             // strings); the message quotes the text.
@@ -566,7 +677,7 @@ fn coerce_to(
             else {
                 return Ok(value.clone());
             };
-            let result = coerce_to(interp, value, &member.resolved(), options)?;
+            let result = coerce_to(interp, value, &member.resolved(), options, prepared)?;
             if typecheck::conforms(&result, ty) {
                 Ok(result)
             } else {
@@ -589,10 +700,10 @@ fn coerce_to(
                 .iter()
                 .find(|member| typecheck::conforms(value, member))
             {
-                return coerce_to(interp, value, &member.resolved(), options);
+                return coerce_to(interp, value, &member.resolved(), options, prepared);
             }
             for member in members {
-                match coerce_to(interp, value, &member.resolved(), options) {
+                match coerce_to(interp, value, &member.resolved(), options, prepared) {
                     Ok(result) => return Ok(result),
                     Err(error) if !error.is_catchable() => return Err(error),
                     Err(_) => {}
@@ -607,8 +718,8 @@ fn coerce_to(
                 Err(fail())
             }
         }
-        Type::Named { target, .. } => coerce_to(interp, value, target, options),
-        Type::Reference(_) => coerce_to(interp, value, &ty.resolved(), options),
+        Type::Named { target, .. } => coerce_to(interp, value, target, options, prepared),
+        Type::Reference(_) => coerce_to(interp, value, &ty.resolved(), options, prepared),
         other => {
             if typecheck::conforms(value, other) {
                 Ok(value.clone())
@@ -660,12 +771,6 @@ pub(crate) fn parse_number(text: &str) -> Option<Result<Number, lina_value::Arit
 }
 
 fn coerce_temporal(value: &Value, ty: &Type, options: Option<&FormatOptions>) -> Option<Value> {
-    if let (Value::String(text), Some(options)) = (value, options)
-        && options.format.is_some()
-    {
-        let parsed = patterns::parse_temporal_with(text, ty, options).ok()?;
-        return Some(with_format_metadata(parsed, options));
-    }
     let unit = options.and_then(|options| options.unit.as_deref());
     let parsed = match value {
         Value::String(text) => parse_temporal_text(text, ty)?,

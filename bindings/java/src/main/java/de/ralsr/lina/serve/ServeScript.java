@@ -31,6 +31,7 @@ public final class ServeScript implements AutoCloseable {
     private final List<Input> inputs;
     private final String outputMediaType;
     private final boolean requestsStreaming;
+    private final ProjectionPlan projectionPlan;
     private final Owner owner;
     private volatile boolean closed;
 
@@ -43,6 +44,7 @@ public final class ServeScript implements AutoCloseable {
                 .toList();
         this.outputMediaType = Json.string(Json.object(described.get("output")), "mime");
         this.requestsStreaming = Boolean.TRUE.equals(described.get("requests_streaming"));
+        this.projectionPlan = ProjectionPlan.parse(described.get("projection_plan"));
         this.owner = owner;
     }
 
@@ -69,6 +71,11 @@ public final class ServeScript implements AutoCloseable {
     /** True when the script asks to stream its payload or defer its output. */
     public boolean requestsStreaming() {
         return requestsStreaming;
+    }
+
+    /** The optional JSON projection, or null for unsupported scripts or worker versions. */
+    public ProjectionPlan projectionPlan() {
+        return projectionPlan;
     }
 
     public boolean isClosed() {

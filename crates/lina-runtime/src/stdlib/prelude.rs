@@ -978,7 +978,7 @@ fn index_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value
     };
     let criteria = function(args, 1, "indexBy")?;
     let mut entries: Vec<(Key, Value)> = Vec::new();
-    let mut positions: HashMap<String, usize> = HashMap::new();
+    let mut positions: HashMap<Arc<str>, usize> = HashMap::new();
     for (index, item) in items.iter().enumerate() {
         interp.tick(1)?;
         let key = interp.call(criteria, &[item.clone(), index_value(index)], span)?;
@@ -995,15 +995,15 @@ fn index_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value
 }
 
 /// The key names of a `keys` argument.
-fn key_names(args: &[Value], name: &str) -> Result<Vec<Arc<str>>> {
+fn key_names<'a>(args: &'a [Value], name: &str) -> Result<HashSet<&'a str>> {
     let Value::Array(items) = arg_at(args, 1).plain() else {
         return Err(no_overload(name, args));
     };
     items
         .iter()
         .map(|item| match item.plain() {
-            Value::String(text) => Ok(Arc::from(&**text)),
-            Value::Key(key) => Ok(Arc::from(&*key.name)),
+            Value::String(text) => Ok(&**text),
+            Value::Key(key) => Ok(&*key.name),
             _ => Err(expecting("String", item)),
         })
         .collect()
@@ -1019,7 +1019,7 @@ fn select_keys(args: &[Value], name: &str, keep: bool) -> Result<Value> {
     let names = key_names(args, name)?;
     let entries = object
         .iter()
-        .filter(|(key, _)| names.iter().any(|name| **name == *key.name) == keep)
+        .filter(|(key, _)| names.contains(&*key.name) == keep)
         .cloned()
         .collect();
     Ok(Value::Object(Object::from_entries(entries)))
@@ -1063,7 +1063,7 @@ fn rounding_mode(args: &[Value], name: &str) -> Result<RoundingMode> {
 
 /// The rounded number of `withScale` and `formatNumber` with its scale and
 /// rounding mode, or `None` for a null value.
-fn rescale(args: &[Value], name: &str) -> Result<Option<(Number, i64, RoundingMode)>> {
+fn rescale(args: &[Value], name: &str) -> Result<Option<Number>> {
     let value = match arg_at(args, 0).plain() {
         Value::Null => return Ok(None),
         Value::Number(number) => number.clone(),
@@ -1081,7 +1081,7 @@ fn rescale(args: &[Value], name: &str) -> Result<Option<(Number, i64, RoundingMo
             ))
         })?;
     let mode = rounding_mode(args, name)?;
-    Ok(Some((value.round_to_scale(scale, mode), scale, mode)))
+    Ok(Some(value.round_to_scale(scale, mode)))
 }
 
 fn scale_of(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
@@ -1093,19 +1093,13 @@ fn scale_of(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Val
 }
 
 fn with_scale(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    Ok(rescale(args, "withScale")?.map_or(Value::Null, |(number, _, _)| Value::Number(number)))
+    Ok(rescale(args, "withScale")?.map_or(Value::Null, Value::Number))
 }
 
 fn format_number(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    // The rounded number prints without trailing zeros; keep `scale` digits.
     Ok(
-        rescale(args, "formatNumber")?.map_or(Value::Null, |(number, scale, mode)| {
-            Value::string(
-                number
-                    .to_decimal()
-                    .with_scale_round(scale, mode)
-                    .to_plain_string(),
-            )
+        rescale(args, "formatNumber")?.map_or(Value::Null, |number| {
+            Value::string(number.to_scaled_plain_string())
         }),
     )
 }

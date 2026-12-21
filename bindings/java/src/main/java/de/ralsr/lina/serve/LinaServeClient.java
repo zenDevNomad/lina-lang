@@ -478,7 +478,7 @@ public final class LinaServeClient implements AutoCloseable {
             }
             // Protocol 2 drains the complete input before replying, even on
             // script errors, so no payload writer can overlap the next call.
-            frame = readFrame();
+            frame = readFrame(in, settings.maxResponseBytes());
         } catch (IOException | RuntimeException e) {
             failure = inputError.get() != null ? inputError.get() : e;
         } catch (Error e) {
@@ -524,14 +524,18 @@ public final class LinaServeClient implements AutoCloseable {
         return response.get("result");
     }
 
-    private byte[] readFrame() throws IOException {
+    static byte[] readFrame(DataInputStream in, int limit) throws IOException {
         int length = in.readInt();
-        if (length < 0 || length > settings.maxResponseBytes()) {
+        if (length < 0 || length > limit) {
             throw new IOException("a response frame of " + Integer.toUnsignedLong(length)
-                    + " bytes exceeds the limit of " + settings.maxResponseBytes() + " bytes");
+                    + " bytes exceeds the limit of " + limit + " bytes");
         }
-        byte[] frame = new byte[length];
-        in.readFully(frame);
+        // InputStream.readNBytes grows in chunks as bytes arrive. A truncated
+        // response must never allocate the advertised frame size up front.
+        byte[] frame = in.readNBytes(length);
+        if (frame.length != length) {
+            throw new EOFException("truncated response frame");
+        }
         return frame;
     }
 
@@ -562,7 +566,7 @@ public final class LinaServeClient implements AutoCloseable {
         private Path directory;
         private ProcessBuilder.Redirect stderr = ProcessBuilder.Redirect.INHERIT;
         private Duration requestTimeout = Duration.ofSeconds(30);
-        private int maxResponseBytes = Integer.MAX_VALUE - 16;
+        private int maxResponseBytes = 256 * 1024 * 1024;
 
         Builder() {
             binary = System.getProperty("lina.serve.binary");
@@ -620,7 +624,7 @@ public final class LinaServeClient implements AutoCloseable {
             return this;
         }
 
-        /** The largest response frame accepted; larger ones break the worker. */
+        /** The largest response frame accepted (default 256 MiB). Larger frames break the worker. */
         public Builder maxResponseBytes(int bytes) {
             if (bytes < 0) {
                 throw new IllegalArgumentException("the limit must not be negative");

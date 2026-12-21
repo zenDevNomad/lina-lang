@@ -3,11 +3,12 @@
 
 use std::borrow::Cow;
 use std::fmt;
+use std::hash::{Hash, Hasher};
 use std::sync::{Arc, OnceLock, Weak};
 
 use crate::Value;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum Type {
     Any,
     Nothing,
@@ -95,16 +96,131 @@ impl PartialEq for TypeReference {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Default)]
+impl Eq for TypeReference {}
+
+// A reference's identity for structural type equality is its declared
+// name. Following its weak target could also walk a recursive type.
+impl Hash for TypeReference {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.name.hash(state);
+    }
+}
+
+/// A declaration's fields in source order. The first occurrence of
+/// each name is indexed lazily and shared by every use of the type.
+#[derive(Clone, Default)]
+pub struct Fields(Arc<FieldList>);
+
+type FieldIndex = std::collections::HashMap<Arc<str>, usize, foldhash::fast::RandomState>;
+
+#[derive(Default)]
+struct FieldList {
+    entries: Vec<FieldType>,
+    names: OnceLock<FieldIndex>,
+}
+
+impl Clone for FieldList {
+    fn clone(&self) -> Self {
+        Self {
+            entries: self.entries.clone(),
+            names: OnceLock::new(),
+        }
+    }
+}
+
+impl From<Vec<FieldType>> for Fields {
+    fn from(entries: Vec<FieldType>) -> Self {
+        Self(Arc::new(FieldList {
+            entries,
+            names: OnceLock::new(),
+        }))
+    }
+}
+
+impl FromIterator<FieldType> for Fields {
+    fn from_iter<I: IntoIterator<Item = FieldType>>(iter: I) -> Self {
+        Self::from(iter.into_iter().collect::<Vec<_>>())
+    }
+}
+
+impl std::ops::Deref for Fields {
+    type Target = [FieldType];
+    fn deref(&self) -> &[FieldType] {
+        &self.0.entries
+    }
+}
+
+impl fmt::Debug for Fields {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.0.entries.fmt(out)
+    }
+}
+
+impl PartialEq for Fields {
+    fn eq(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.0, &other.0) || self.0.entries == other.0.entries
+    }
+}
+
+impl Eq for Fields {}
+
+impl Hash for Fields {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.0.entries.hash(state);
+    }
+}
+
+impl Fields {
+    fn index(&self) -> &FieldIndex {
+        self.0.names.get_or_init(|| {
+            let mut first = FieldIndex::with_capacity_and_hasher(self.len(), Default::default());
+            for (i, field) in self.iter().enumerate() {
+                if let Some(name) = &field.name {
+                    first.entry(name.clone()).or_insert(i);
+                }
+            }
+            first
+        })
+    }
+
+    /// The first field of this name, independent of namespace.
+    pub fn named(&self, name: &str) -> Option<&FieldType> {
+        if self.len() <= 16 {
+            return self
+                .iter()
+                .find(|field| field.name.as_deref() == Some(name));
+        }
+        self.get(*self.index().get(name)?)
+    }
+
+    /// True if every position has a different name, with no wildcards.
+    pub fn uniquely_named(&self) -> bool {
+        match &**self {
+            [] => true,
+            [field] => field.name.is_some(),
+            _ => self.index().len() == self.len(),
+        }
+    }
+
+    /// Type substitution can change a declaration. Never leave an index
+    /// describing the original list attached to the modified copy.
+    pub fn make_mut(&mut self) -> &mut [FieldType] {
+        let data = Arc::make_mut(&mut self.0);
+        data.names.take();
+        &mut data.entries
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Default)]
 pub struct ObjectType {
-    pub fields: Vec<FieldType>,
+    pub fields: Fields,
     /// `{| … |}` objects reject fields that are not declared.
     pub closed: bool,
     /// `{- … -}` objects require the declared field order.
     pub ordered: bool,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct FieldType {
     /// `None` matches any key name, as in `{ _: String }`.
     pub name: Option<Arc<str>>,
@@ -118,7 +234,7 @@ pub struct FieldType {
     pub attributes: Vec<FieldType>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct FunctionType {
     pub params: Vec<ParamType>,
     /// The declared result type; `None` for a function written without one
@@ -126,7 +242,7 @@ pub struct FunctionType {
     pub result: Option<Box<Type>>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct ParamType {
     pub name: Option<Arc<str>>,
     pub value: Type,
@@ -184,9 +300,43 @@ impl Type {
     /// `type Amount = Number { unit: "EUR" }` has `{precision: 12, unit:
     /// "EUR"}`.
     pub fn metadata(&self) -> crate::Object {
-        let mut entries: Vec<(crate::Key, Value)> = Vec::new();
-        self.collect_metadata(&mut entries, 0);
-        crate::Object::from_entries(entries)
+        self.metadata_view().into_owned()
+    }
+
+    /// Borrow the common single layer of unique keys. Inherited or
+    /// duplicate metadata need merging in outermost-first order.
+    pub fn metadata_view(&self) -> Cow<'_, crate::Object> {
+        self.metadata_within(0)
+    }
+
+    fn metadata_within(&self, depth: usize) -> Cow<'_, crate::Object> {
+        match self {
+            Type::Named { target, .. } => return target.metadata_within(depth),
+            Type::WithMetadata { ty, metadata } => {
+                if !matches!(
+                    **ty,
+                    Type::WithMetadata { .. } | Type::Named { .. } | Type::Reference(_)
+                ) && metadata
+                    .keys()
+                    .enumerate()
+                    .all(|(i, key)| !metadata.keys().take(i).any(|other| other.name == key.name))
+                {
+                    return Cow::Borrowed(metadata);
+                }
+            }
+            Type::Reference(reference) => {
+                if depth < MAX_REFERENCE_DEPTH
+                    && let Some(target) = reference.target()
+                {
+                    return Cow::Owned(target.metadata_within(depth + 1).into_owned());
+                }
+                return Cow::Borrowed(crate::Object::empty());
+            }
+            _ => return Cow::Borrowed(crate::Object::empty()),
+        }
+        let mut entries = Vec::new();
+        self.collect_metadata(&mut entries, depth);
+        Cow::Owned(crate::Object::from_entries(entries))
     }
 
     fn collect_metadata(&self, entries: &mut Vec<(crate::Key, Value)>, depth: usize) {
@@ -213,26 +363,51 @@ impl Type {
         }
     }
 
-    /// Follows named aliases and references to the underlying type. Only
-    /// a reference makes a copy; a reference that is not set (or whose
-    /// program is gone) is `Any`.
-    pub fn resolved(&self) -> Cow<'_, Type> {
-        self.resolved_within(0)
-    }
-
-    fn resolved_within(&self, depth: usize) -> Cow<'_, Type> {
-        match self {
-            Type::Named { target, .. } => target.resolved_within(depth),
-            Type::WithMetadata { ty, .. } => ty.resolved_within(depth),
-            Type::Reference(reference) => match reference.target() {
-                // `type A = B` and `type B = A` refer to nothing.
-                Some(target) if depth < MAX_REFERENCE_DEPTH => {
-                    Cow::Owned(target.resolved_within(depth + 1).into_owned())
-                }
-                _ => Cow::Owned(Type::Any),
-            },
-            other => Cow::Borrowed(other),
+    /// Follows aliases and references without copying their targets.
+    /// A missing target or a cycle of aliases stands for `Any`.
+    pub fn resolved(&self) -> ResolvedType<'_> {
+        let mut result = ResolvedType::Borrowed(self);
+        for depth in 0..=MAX_REFERENCE_DEPTH {
+            let Type::Reference(reference) = &*result else {
+                return result;
+            };
+            if depth == MAX_REFERENCE_DEPTH {
+                break;
+            }
+            let Some(target) = reference.target() else {
+                break;
+            };
+            result = ResolvedType::Shared(target);
         }
+        ResolvedType::Borrowed(&Type::Any)
+    }
+}
+
+/// A view of a type with the leading wrappers removed. A weak reference
+/// needs a strong owner for as long as its target is in use.
+pub enum ResolvedType<'a> {
+    Borrowed(&'a Type),
+    Shared(Arc<Type>),
+}
+
+impl std::ops::Deref for ResolvedType<'_> {
+    type Target = Type;
+
+    fn deref(&self) -> &Type {
+        let mut current = match self {
+            Self::Borrowed(ty) => *ty,
+            Self::Shared(ty) => ty.as_ref(),
+        };
+        while let Type::Named { target, .. } | Type::WithMetadata { ty: target, .. } = current {
+            current = target;
+        }
+        current
+    }
+}
+
+impl ResolvedType<'_> {
+    pub fn into_owned(self) -> Type {
+        (*self).clone()
     }
 }
 
@@ -243,5 +418,94 @@ const MAX_REFERENCE_DEPTH: usize = 64;
 impl fmt::Display for Type {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.name())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Key, Object};
+
+    #[test]
+    fn mutating_fields_rebuilds_the_name_index_only_on_the_modified_copy() {
+        let mut fields: Fields = (0..24)
+            .map(|i| FieldType {
+                name: Some(format!("f{i}").into()),
+                optional: i > 0,
+                repeated: false,
+                namespace: None,
+                attributes: vec![],
+                value: Type::String,
+            })
+            .collect();
+        assert!(fields.uniquely_named());
+        let original = fields.clone();
+        fields.make_mut()[0].name = Some("f7".into());
+        assert!(!fields.uniquely_named());
+        assert!(!fields.named("f7").unwrap().optional);
+        assert!(fields.named("f0").is_none());
+        assert!(original.uniquely_named());
+        assert!(original.named("f7").unwrap().optional);
+        assert!(original.named("f0").is_some());
+
+        // The modified copy now owns its entries outright.
+        fields.make_mut()[0].name = None;
+        assert!(!fields.uniquely_named());
+        assert!(fields.named("f7").unwrap().optional);
+        fields.make_mut()[0].name = Some("fresh".into());
+        assert!(fields.uniquely_named());
+        assert!(fields.named("fresh").is_some());
+        assert!(original.named("fresh").is_none());
+    }
+
+    #[test]
+    fn resolved_reference_keeps_its_target_alive_only_for_the_view() {
+        let reference = Arc::new(TypeReference::new("Rows"));
+        let ty = Type::Reference(reference.clone());
+        assert_eq!(*ty.resolved(), Type::Any);
+        let target = Arc::new(Type::Named {
+            name: "Rows".into(),
+            target: Box::new(Type::Array(Box::new(Type::String))),
+        });
+        reference.set(&target);
+        let resolved = ty.resolved();
+        drop(target);
+        assert!(reference.target().is_some());
+        assert_eq!(*resolved, Type::Array(Box::new(Type::String)));
+        drop(resolved);
+        assert_eq!(*ty.resolved(), Type::Any);
+    }
+
+    #[test]
+    fn metadata_keeps_the_first_value_of_each_name_outermost_first() {
+        let reference = Arc::new(TypeReference::new("Price"));
+        let target = Arc::new(Type::WithMetadata {
+            ty: Box::new(Type::Number),
+            metadata: Object::from_entries(vec![
+                (Key::new("unit"), Value::from("EUR")),
+                (Key::new("max"), Value::from(2)),
+            ]),
+        });
+        reference.set(&target);
+        let ty = Type::WithMetadata {
+            ty: Box::new(Type::Reference(reference)),
+            metadata: Object::from_entries(vec![
+                (Key::new("max"), Value::from(1)),
+                (Key::new("max"), Value::from(3)),
+            ]),
+        };
+        assert_eq!(
+            ty.metadata().entries(),
+            &[
+                (Key::new("max"), Value::from(1)),
+                (Key::new("unit"), Value::from("EUR"))
+            ]
+        );
+        assert_eq!(*ty.resolved(), Type::Number);
+        let cyclic = Arc::new(TypeReference::new("Loop"));
+        let ty = Arc::new(Type::Reference(cyclic.clone()));
+        cyclic.set(&ty);
+        assert_eq!(*ty.resolved(), Type::Any);
+        assert!(ty.metadata_view().is_empty());
     }
 }

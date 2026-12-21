@@ -5,11 +5,9 @@
 //! the first one that parses wins and its options stay as metadata. A
 //! formatter parses only text that fits its pattern as a whole.
 
-use std::sync::Arc;
-
 use lina_tree::Span;
 use lina_value::temporal;
-use lina_value::{Key, Object, Period, Str, Type, Value};
+use lina_value::{Key, Object, Period, Type, Value};
 
 use crate::coerce::{self, FormatOptions};
 use crate::error::{Result, RuntimeError};
@@ -300,7 +298,7 @@ fn text(args: &[Value], index: usize) -> Result<std::borrow::Cow<'_, str>> {
     match value.plain() {
         Value::String(text) => Ok(std::borrow::Cow::Borrowed(&**text)),
         other => crate::stdlib::util::coerced_text(other)
-            .map(std::borrow::Cow::Owned)
+            .map(|text| std::borrow::Cow::Owned(text.to_string()))
             .ok_or_else(|| expecting("String", value)),
     }
 }
@@ -613,16 +611,9 @@ fn to_period(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Va
         })
 }
 
-fn to_regex(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
-    let input = text(args, 0)?;
-    let input = &*input;
-    let regex = lina_value::RegexValue::new(&coerce::translate_regex(input)).map_err(|error| {
-        RuntimeError::type_error(format!("invalid regular expression: {error}"))
-    })?;
-    Ok(Value::Regex(Arc::new(lina_value::RegexValue {
-        source: Str::from(input),
-        regex: regex.regex,
-    })))
+fn to_regex(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {
+    coerce::dynamic_regex(Some(interp), &text(args, 0)?)
+        .map_err(|error| RuntimeError::type_error(format!("invalid regular expression: {error}")))
 }
 
 fn to_time_zone(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> {

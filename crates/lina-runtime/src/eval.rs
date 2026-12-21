@@ -4,7 +4,6 @@
 // for the frame, and counters are bounded by the run's limits.
 #![allow(clippy::arithmetic_side_effects, clippy::indexing_slicing)]
 
-use std::borrow::Cow;
 use std::sync::Arc;
 use std::time::Instant;
 
@@ -99,6 +98,15 @@ impl Callable for Closure {
 
     fn as_any(&self) -> &dyn std::any::Any {
         self
+    }
+
+    fn hash_identity(&self, state: &mut dyn std::hash::Hasher) {
+        if let Some(group) = &self.group {
+            state.write_usize(Arc::as_ptr(group) as usize);
+            state.write_usize(Arc::as_ptr(&self.template) as usize);
+        } else {
+            state.write_usize(std::ptr::from_ref(self) as usize);
+        }
     }
 
     /// A `do`-block function is read as a new closure each time; the reads
@@ -228,6 +236,15 @@ impl Callable for ModuleFunction {
         self
     }
 
+    fn hash_identity(&self, state: &mut dyn std::hash::Hasher) {
+        state.write_usize(Arc::as_ptr(&self.origin) as usize);
+        state.write_u32(self.module);
+        state.write_u32(self.index);
+        if let Some(group) = &self.group {
+            state.write_usize(Arc::as_ptr(group) as usize);
+        }
+    }
+
     /// A module or `do`-block function is a new value each time its name is
     /// read; reads of one function (of one block instance) are the same.
     fn same(&self, other: &dyn Callable) -> bool {
@@ -280,14 +297,45 @@ pub struct Interp<'p> {
     /// The fixed `now()` of the run; `None` without a clock and a time the
     /// host passed.
     now: Option<Zoned>,
-    random: Random,
+    /// Initialized only by a script that asks for randomness.
+    random: Option<Random>,
+    /// Reuse the last dynamic pattern across rows, without retaining every distinct input.
+    pub(crate) last_regex: std::cell::RefCell<Option<lina_value::RegexValue>>,
     trace: Vec<TraceFrame>,
+}
+
+/// Only defaults and locals require a private, writable frame.
+enum Slots<'a> {
+    Borrowed(&'a [Value]),
+    Owned(Arguments),
+}
+
+impl std::ops::Deref for Slots<'_> {
+    type Target = [Value];
+    fn deref(&self) -> &[Value] {
+        match self {
+            Self::Borrowed(args) => args,
+            Self::Owned(slots) => slots,
+        }
+    }
+}
+
+impl std::ops::DerefMut for Slots<'_> {
+    fn deref_mut(&mut self) -> &mut [Value] {
+        if let Self::Borrowed(args) = self {
+            *self = Self::Owned(args.iter().cloned().collect());
+        }
+        let Self::Owned(slots) = self else {
+            unreachable!()
+        };
+        slots
+    }
 }
 
 pub(crate) struct Frame<'f> {
     // With no defaults to fill or locals to bind the arguments are the
     // entire frame. Borrow them for the duration of this call.
-    slots: Cow<'f, [Value]>,
+    slots: Slots<'f>,
     /// Function groups of `do` blocks, by the slot the compiler assigned.
     groups: Vec<(u32, Arc<GroupInstance>)>,
     captures: &'f [Value],
@@ -349,11 +397,15 @@ pub(crate) fn not_boolean(what: &str, value: &Value) -> RuntimeError {
     }
 }
 
+/// Most calls pass only a value, a pair, or an indexed value and context.
+/// Keep these inline, including across jumps in a tail-recursive function.
+type Arguments = smallvec::SmallVec<[Value; 3]>;
+
 /// The outcome of evaluating a node in tail position.
 enum Flow {
     Value(Value),
     /// A call of the current function in tail position, with its arguments.
-    TailCall(Vec<Value>),
+    TailCall(Arguments),
 }
 
 const STACK_RED_ZONE: usize = 256 * 1024;
@@ -388,31 +440,11 @@ impl<'p> Interp<'p> {
                     .collect()
             })
             .collect();
-        let clock = lina_value::clock::now().and_then(|now| jiff::Timestamp::try_from(now).ok());
         let now = options.now.clone().or_else(|| {
-            clock
-                .as_ref()
+            lina_value::clock::now()
+                .and_then(|now| jiff::Timestamp::try_from(now).ok())
                 .map(|now| now.to_zoned(options.time_zone.clone()))
         });
-        let random = match options.random_seed {
-            Some(seed) => Random::new(&seed.to_le_bytes()),
-            None => {
-                // RandomState is keyed from the OS (also on WASI, unlike
-                // process ids): two hashes of it give its 128 key bits.
-                use std::hash::{BuildHasher, Hasher};
-                let state = std::collections::hash_map::RandomState::new();
-                let mut material = Vec::with_capacity(32);
-                for part in 0u8..2 {
-                    let mut hasher = state.build_hasher();
-                    hasher.write_u8(part);
-                    material.extend_from_slice(&hasher.finish().to_le_bytes());
-                }
-                if let Some(now) = clock {
-                    material.extend_from_slice(&now.as_nanosecond().to_le_bytes());
-                }
-                Random::new(&material)
-            }
-        };
         Interp {
             origin: Arc::new(ScriptOrigin::Root),
             scope: ScriptScope {
@@ -432,7 +464,8 @@ impl<'p> Interp<'p> {
             work: 0,
             watch: Watch::new(options).until(inputs.deadline()),
             now,
-            random,
+            random: None,
+            last_regex: Default::default(),
             trace: Vec::new(),
         }
     }
@@ -457,13 +490,15 @@ impl<'p> Interp<'p> {
     /// A pseudo-random number in `[0, 1)`, from the run's seed.
     pub fn random(&mut self) -> f64 {
         let mut bytes = [0u8; 8];
-        self.random.fill(&mut bytes);
+        self.random_bytes(&mut bytes);
         (u64::from_le_bytes(bytes) >> 11) as f64 / (1u64 << 53) as f64
     }
 
     /// Pseudo-random bytes, from the run's seed: every bit of them.
     pub fn random_bytes(&mut self, out: &mut [u8]) {
-        self.random.fill(out);
+        self.random
+            .get_or_insert_with(|| Random::for_run(self.options.random_seed))
+            .fill(out);
     }
 
     /// The interpreter of a script that `eval` or `run` starts, counting
@@ -551,6 +586,7 @@ impl<'p> Interp<'p> {
             watch: self.watch.clone(),
             now: self.now.clone(),
             random: self.random.clone(),
+            last_regex: Default::default(),
             trace: Vec::new(),
             ..*self
         };
@@ -587,6 +623,29 @@ impl<'p> Interp<'p> {
         }
     }
 
+    const STEP_INTERVAL: u64 = 4096;
+
+    /// One stage step and one closure entry per callback, plus each
+    /// builtin. If a check falls inside the row, leave all counters alone
+    /// so the interpreter can perform it at the exact original operation.
+    pub(crate) fn charge_projection(&mut self, calls: u64, builtins: u64, work: u64) -> bool {
+        let steps = self.steps.saturating_add(2 * calls + builtins);
+        let work = self.work.saturating_add(work);
+        if self.options.probe.is_some()
+            || self.depth >= self.options.limits.max_call_depth
+            || steps > self.options.limits.max_steps
+            || self.steps / Self::STEP_INTERVAL != steps / Self::STEP_INTERVAL
+            || self.work >> 16 != work >> 16
+        {
+            return false;
+        }
+        self.steps = steps;
+        self.work = work;
+        self.calls += calls;
+        self.peak_depth = self.peak_depth.max(self.depth + 1);
+        true
+    }
+
     /// Counts work done by a builtin, and checks the step limit, the
     /// deadline and cancellation.
     pub fn tick(&mut self, steps: u64) -> Result<()> {
@@ -598,10 +657,25 @@ impl<'p> Interp<'p> {
                 self.options.limits.max_steps
             )));
         }
-        if before >> 12 != self.steps >> 12 {
+        if before / Self::STEP_INTERVAL != self.steps / Self::STEP_INTERVAL {
             self.check_interrupt()?;
         }
         Ok(())
+    }
+
+    /// Charge the logical iterations of a constant-time range operation.
+    /// Reach the first interruption checkpoint before a later step limit,
+    /// and never charge past the first step the limit would have rejected.
+    pub(crate) fn tick_range(&mut self, count: usize) -> Result<()> {
+        let left = self.options.limits.max_steps.saturating_sub(self.steps);
+        let steps = (count as u64).min(left.saturating_add(1));
+        let next = Self::STEP_INTERVAL - self.steps % Self::STEP_INTERVAL;
+        if steps > next {
+            self.tick(next)?;
+            self.tick(steps - next)
+        } else {
+            self.tick(steps)
+        }
     }
 
     /// Counts the size of a builtin's arguments (bytes of text and binary,
@@ -609,7 +683,7 @@ impl<'p> Interp<'p> {
     /// cancellation once per 65,536 of them. A builtin counts one step
     /// however large its arguments: without this, `upper` of a long string
     /// called in a loop runs thousands of times between two checks.
-    fn count_work(&mut self, args: &[Value]) -> Result<()> {
+    pub(crate) fn count_work(&mut self, args: &[Value]) -> Result<()> {
         let size = args
             .iter()
             .map(|arg| match arg.plain() {
@@ -1207,6 +1281,18 @@ impl<'p> Interp<'p> {
         span: Span,
     ) -> Result<Frame<'f>> {
         let given = args.len();
+        if given == template.params.len()
+            && given == template.frame_size as usize
+            && template.params.iter().all(|param| param.ty.is_none())
+        {
+            return Ok(Frame {
+                slots: Slots::Borrowed(args),
+                groups: Vec::new(),
+                captures,
+                group,
+                template,
+            });
+        }
         let Some(positions) = argument_positions(template, given) else {
             return Err(RuntimeError::type_error(format!(
                 "{} takes {}, but was called with {}",
@@ -1221,9 +1307,9 @@ impl<'p> Interp<'p> {
         let direct = given == size && given == template.params.len();
         let mut frame = Frame {
             slots: if direct {
-                Cow::Borrowed(args)
+                Slots::Borrowed(args)
             } else {
-                Cow::Owned(vec![Value::Null; size])
+                Slots::Owned(Arguments::from_elem(Value::Null, size))
             },
             groups: Vec::new(),
             captures,
@@ -1239,7 +1325,7 @@ impl<'p> Interp<'p> {
                 } else {
                     return Err(RuntimeError::internal("a parameter has no source"));
                 };
-                frame.slots.to_mut()[index] = value;
+                frame.slots[index] = value;
             }
             let value = &frame.slots[index];
             // An argument must have the parameter's type: `"3"` is not a
@@ -1331,7 +1417,7 @@ impl<'p> Interp<'p> {
     fn group_template(group: &GroupInstance, index: u32) -> Result<Arc<Template>> {
         group
             .def
-            .templates
+            .templates()
             .get(index as usize)
             .cloned()
             .ok_or_else(|| {
@@ -1404,6 +1490,7 @@ impl<'p> Interp<'p> {
 
     // ---- evaluation ----
 
+    #[inline]
     fn eval_tail(&mut self, mut node: &Node, frame: &mut Frame<'_>) -> Result<Flow> {
         // `if`, blocks and `match` pass the tail position on in a loop, so
         // a long `else if` chain takes no stack.
@@ -1489,6 +1576,11 @@ impl<'p> Interp<'p> {
             // f(n - 1)`): the same closure, so the same
             // captures, run again in this frame.
             Node::Call { callee, args, span } if frame.template.tail_calls_closures() => {
+                if let Node::Lambda { template, captures } = &**callee {
+                    return self
+                        .call_literal(template, captures, args, frame, *span)
+                        .map(Flow::Value);
+                }
                 let callee = self.eval(callee, frame)?;
                 let args = self.eval_args(args, frame)?;
                 if let Value::Function(function) = callee.plain()
@@ -1510,8 +1602,28 @@ impl<'p> Interp<'p> {
         }
     }
 
-    fn eval_args(&mut self, args: &[Node], frame: &mut Frame<'_>) -> Result<Vec<Value>> {
-        args.iter().map(|arg| self.eval(arg, frame)).collect()
+    /// Calling a lambda literal needs no allocated function object. Like
+    /// the ordinary call, evaluate the captures before the arguments.
+    /// The lambda has no probe span of its own.
+    fn call_literal(
+        &mut self,
+        template: &Arc<Template>,
+        captures: &[Node],
+        args: &[Node],
+        frame: &mut Frame<'_>,
+        span: Span,
+    ) -> Result<Value> {
+        let captures = self.eval_args(captures, frame)?;
+        let args = self.eval_args(args, frame)?;
+        self.call_template(template, &captures, None, &args, span)
+    }
+
+    fn eval_args(&mut self, args: &[Node], frame: &mut Frame<'_>) -> Result<Arguments> {
+        let mut values = Arguments::with_capacity(args.len());
+        for arg in args {
+            values.push(self.eval(arg, frame)?);
+        }
+        Ok(values)
     }
 
     /// The condition of a filter selector (`[?(…)]`): a Boolean. Null
@@ -1576,6 +1688,17 @@ impl<'p> Interp<'p> {
     }
 
     fn eval(&mut self, node: &Node, frame: &mut Frame<'_>) -> Result<Value> {
+        // A leaf never recurses or has a probe span. Check the size of
+        // folded constants just as for values built during evaluation.
+        match node {
+            Node::Local(slot) => return Ok(frame.slots[*slot as usize].clone()),
+            Node::Capture(index) => return Ok(frame.captures[*index as usize].clone()),
+            Node::Const(value) => {
+                self.check_size(value)?;
+                return Ok(value.clone());
+            }
+            _ => {}
+        }
         // A deep expression (a long chain of operators or selectors)
         // nests here without calls; grow the stack before it runs out.
         self.node_depth += 1;
@@ -1596,13 +1719,9 @@ impl<'p> Interp<'p> {
             self.notify(probe, span, frame);
         }
         match node {
-            Node::Const(value) => {
-                // Folded literals and concatenations count against the limits.
-                self.check_size(value)?;
-                Ok(value.clone())
+            Node::Const(_) | Node::Local(_) | Node::Capture(_) => {
+                unreachable!("leaves are evaluated directly")
             }
-            Node::Local(slot) => Ok(frame.slots[*slot as usize].clone()),
-            Node::Capture(index) => Ok(frame.captures[*index as usize].clone()),
             Node::Global { module, slot, span } => self.global(*module, *slot, *span),
             Node::ModuleFn { module, index } => Ok(self.module_fn_value(*module, *index)),
             Node::GroupFn(index) => match frame.group {
@@ -1668,8 +1787,11 @@ impl<'p> Interp<'p> {
             }
             Node::Object(members) => {
                 let entries = self.object_entries(members, frame)?;
-                self.check_len(entries.len())?;
-                Ok(Value::Object(Object::from_entries(entries)))
+                Ok(Value::Object(if entries.is_empty() {
+                    Object::default()
+                } else {
+                    Object::from_exact(entries.into_iter())
+                }))
             }
             Node::Not(operand, span) => Ok(Value::Bool(
                 !self.logical_operand(operand, frame, *span, true)?,
@@ -1730,6 +1852,9 @@ impl<'p> Interp<'p> {
                 Err(error) => Err(error),
             },
             Node::Call { callee, args, span } => {
+                if let Node::Lambda { template, captures } = &**callee {
+                    return self.call_literal(template, captures, args, frame, *span);
+                }
                 let callee = self.eval(callee, frame)?;
                 let args = self.eval_args(args, frame)?;
                 self.call_from_script(&callee, &args, *span)
@@ -1771,14 +1896,18 @@ impl<'p> Interp<'p> {
                 self.call_group_fn(&group, *index, &args, *span)
             }
             Node::Lambda { template, captures } => {
-                let captures = captures
-                    .iter()
-                    .map(|capture| self.eval(capture, frame))
-                    .collect::<Result<Vec<_>>>()?;
+                let captures = match captures.as_slice() {
+                    [a] => Arc::from([self.eval(a, frame)?]),
+                    [a, b] => Arc::from([self.eval(a, frame)?, self.eval(b, frame)?]),
+                    _ => captures
+                        .iter()
+                        .map(|capture| self.eval(capture, frame))
+                        .collect::<Result<Arc<[Value]>>>()?,
+                };
                 Ok(Value::Function(Function::new(Closure {
                     origin: self.origin.clone(),
                     template: template.clone(),
-                    captures: captures.into(),
+                    captures,
                     group: None,
                 })))
             }
@@ -1795,7 +1924,8 @@ impl<'p> Interp<'p> {
                 modifier,
                 span,
             } => {
-                let result = self.select(target, selector, frame, *span);
+                let value_only = matches!(modifier, lina_tree::SelectorModifier::None);
+                let result = self.select(target, selector, frame, *span, value_only);
                 select::apply_modifier(result, *modifier, *span)
             }
             Node::Update {
@@ -1815,11 +1945,19 @@ impl<'p> Interp<'p> {
             } => {
                 let value = self.eval(value, frame)?;
                 self.work(operand_work(&value))?;
-                let options = match options {
-                    Some(options) => Some(self.eval(options, frame)?),
-                    None => None,
+                let evaluated;
+                let (options, prepared) = match options.as_deref() {
+                    Some(AsOptions {
+                        literal: Some(options),
+                        ..
+                    }) => (Some(options.checked(self)?), Some(&**options)),
+                    Some(options) => {
+                        evaluated = self.eval(&options.expr, frame)?;
+                        (Some(&evaluated), None)
+                    }
+                    None => (None, None),
                 };
-                let result = coerce::coerce(self, &value, ty, options.as_ref());
+                let result = coerce::coerce(self, &value, ty, options, prepared);
                 if is_container(&value) {
                     self.check_walks().map_err(|error| error.at(*span))?;
                 }
@@ -1874,7 +2012,7 @@ impl<'p> Interp<'p> {
             match step {
                 Step::Set { slot, value } => {
                     let value = self.eval(value, frame)?;
-                    frame.slots.to_mut()[*slot as usize] = value;
+                    frame.slots[*slot as usize] = value;
                 }
                 Step::Group {
                     slot,
@@ -1901,8 +2039,8 @@ impl<'p> Interp<'p> {
         &mut self,
         members: &[MemberNode],
         frame: &mut Frame<'_>,
-    ) -> Result<Vec<(Key, Value)>> {
-        let mut entries = Vec::with_capacity(members.len());
+    ) -> Result<ObjectEntries> {
+        let mut entries = ObjectEntries::with_capacity(members.len());
         for member in members {
             match member {
                 MemberNode::Field {
@@ -1990,7 +2128,7 @@ impl<'p> Interp<'p> {
         Ok(match pattern {
             PatternNode::Wildcard => true,
             PatternNode::Bind(slot) => {
-                frame.slots.to_mut()[*slot as usize] = value.clone();
+                frame.slots[*slot as usize] = value.clone();
                 true
             }
             PatternNode::Literal {
@@ -2005,7 +2143,7 @@ impl<'p> Interp<'p> {
                     self.check_walks()?;
                 }
                 if matched && let Some(slot) = slot {
-                    frame.slots.to_mut()[*slot as usize] = value.clone();
+                    frame.slots[*slot as usize] = value.clone();
                 }
                 matched
             }
@@ -2015,7 +2153,7 @@ impl<'p> Interp<'p> {
                     self.check_walks()?;
                 }
                 if matched && let Some(slot) = slot {
-                    frame.slots.to_mut()[*slot as usize] = value.clone();
+                    frame.slots[*slot as usize] = value.clone();
                 }
                 matched
             }
@@ -2025,7 +2163,7 @@ impl<'p> Interp<'p> {
                 let Some(text) = crate::stdlib::util::coerced_text(value) else {
                     return Ok(false);
                 };
-                let text = text.as_str();
+                let text = text.as_ref();
                 let Value::Regex(regex) = regex.plain() else {
                     return Ok(false);
                 };
@@ -2033,7 +2171,7 @@ impl<'p> Interp<'p> {
                 match crate::stdlib::core::strings::whole_match(self, regex, text)? {
                     Some(groups) => {
                         if let Some(slot) = slot {
-                            frame.slots.to_mut()[*slot as usize] = Value::array(groups);
+                            frame.slots[*slot as usize] = Value::array(groups);
                         }
                         true
                     }
@@ -2046,8 +2184,8 @@ impl<'p> Interp<'p> {
             }
             PatternNode::ArrayHeadTail { head, tail } => match value.plain() {
                 Value::Range(range) => {
-                    frame.slots.to_mut()[*head as usize] = Value::from(range.start);
-                    frame.slots.to_mut()[*tail as usize] = match range.get(1) {
+                    frame.slots[*head as usize] = Value::from(range.start);
+                    frame.slots[*tail as usize] = match range.get(1) {
                         Some(start) => Value::Range(lina_value::Range {
                             start,
                             end: range.end,
@@ -2057,8 +2195,8 @@ impl<'p> Interp<'p> {
                     true
                 }
                 Value::Array(items) if !items.is_empty() => {
-                    frame.slots.to_mut()[*head as usize] = items[0].clone();
-                    frame.slots.to_mut()[*tail as usize] = Value::array(items[1..].to_vec());
+                    frame.slots[*head as usize] = items[0].clone();
+                    frame.slots[*tail as usize] = Value::array(items[1..].to_vec());
                     true
                 }
                 _ => false,
@@ -2070,9 +2208,9 @@ impl<'p> Interp<'p> {
             } => match value.as_object() {
                 Some(object) if !object.is_empty() => {
                     let (first_key, first_value) = &object.entries()[0];
-                    frame.slots.to_mut()[*key as usize] = Value::Key(Arc::new(first_key.clone()));
-                    frame.slots.to_mut()[*value_slot as usize] = first_value.clone();
-                    frame.slots.to_mut()[*tail as usize] =
+                    frame.slots[*key as usize] = Value::Key(Arc::new(first_key.clone()));
+                    frame.slots[*value_slot as usize] = first_value.clone();
+                    frame.slots[*tail as usize] =
                         Value::Object(Object::from_entries(object.entries()[1..].to_vec()));
                     true
                 }
@@ -2155,7 +2293,26 @@ impl<'p> Interp<'p> {
         selector: &SelectorNode,
         frame: &mut Frame<'_>,
         span: Span,
+        value_only: bool,
     ) -> Result<select::Selection> {
+        // A field read on a local or capture can borrow its target directly.
+        // These leaf nodes have neither side effects nor their own probe spans.
+        if let SelectorNode::Field(name) = selector {
+            let value = match target {
+                Node::Local(slot) => &frame.slots[*slot as usize],
+                Node::Capture(index) => &frame.captures[*index as usize],
+                other => &self.eval(other, frame)?,
+            };
+            // Modifiers and chained attribute reads need the original entry,
+            // including the distinction between a missing field and null.
+            if value_only && let Value::Object(object) = value.plain() {
+                let entry = object.get_entry(&name.name, name.namespace_uri.as_deref());
+                return Ok(entry.map_or(select::Selection::Missing, |(key, value)| {
+                    select::Selection::Value(select::carry_attributes(key, value.clone()))
+                }));
+            }
+            return select::field(value, name, true).map_err(|error| error.at(span));
+        }
         if let SelectorNode::Metadata(name) = selector
             && let Some(selection) = self.input_metadata(target, name.as_deref())
         {
@@ -2189,7 +2346,7 @@ impl<'p> Interp<'p> {
                     selector: inner,
                     modifier: lina_tree::SelectorModifier::None,
                     span: inner_span,
-                } => self.select(inner_target, inner, frame, *inner_span)?,
+                } => self.select(inner_target, inner, frame, *inner_span, false)?,
                 other => select::Selection::Value(self.eval(other, frame)?),
             }
         } else {
@@ -2257,8 +2414,8 @@ impl<'p> Interp<'p> {
             Value::Object(object) => {
                 let mut kept = Vec::new();
                 for (key, item) in object.iter() {
-                    frame.slots.to_mut()[slot as usize] = item.clone();
-                    frame.slots.to_mut()[slot as usize + 1] = Value::Key(Arc::new(key.clone()));
+                    frame.slots[slot as usize] = item.clone();
+                    frame.slots[slot as usize + 1] = Value::Key(Arc::new(key.clone()));
                     if self.filter_condition(condition, frame, span)? {
                         kept.push((key.clone(), item.clone()));
                     }
@@ -2275,8 +2432,8 @@ impl<'p> Interp<'p> {
                     let mut kept = Vec::new();
                     for (index, item) in items.iter().enumerate() {
                         self.tick(1)?;
-                        frame.slots.to_mut()[slot as usize] = item.clone();
-                        frame.slots.to_mut()[slot as usize + 1] = Value::from(index);
+                        frame.slots[slot as usize] = item.clone();
+                        frame.slots[slot as usize + 1] = Value::from(index);
                         if self.filter_condition(condition, frame, span)? {
                             kept.push(item.clone());
                         }
@@ -2358,9 +2515,9 @@ impl update::Env for CaseEnv<'_, '_, '_> {
         index: Option<Value>,
     ) -> Result<Option<Value>> {
         let case = &self.cases[case];
-        self.frame.slots.to_mut()[case.value_slot as usize] = current;
+        self.frame.slots[case.value_slot as usize] = current;
         if let Some(slot) = case.index_slot {
-            self.frame.slots.to_mut()[slot as usize] = index.unwrap_or(Value::Null);
+            self.frame.slots[slot as usize] = index.unwrap_or(Value::Null);
         }
         if let Some(condition) = &case.condition
             && !interp.condition(condition, self.frame, Span::default())?
@@ -2378,8 +2535,8 @@ impl update::Env for CaseEnv<'_, '_, '_> {
         item: &Value,
         key: Value,
     ) -> Result<bool> {
-        self.frame.slots.to_mut()[slot as usize] = item.clone();
-        self.frame.slots.to_mut()[slot as usize + 1] = key;
+        self.frame.slots[slot as usize] = item.clone();
+        self.frame.slots[slot as usize + 1] = key;
         interp.condition(condition, self.frame, Span::default())
     }
 }
@@ -2424,7 +2581,10 @@ impl Interp<'_> {
             return Ok(None);
         };
         let mut frame = Frame {
-            slots: Cow::Owned(vec![Value::Null; closure.template.frame_size as usize]),
+            slots: Slots::Owned(Arguments::from_elem(
+                Value::Null,
+                closure.template.frame_size as usize,
+            )),
             groups: Vec::new(),
             captures: &closure.captures,
             group: closure.group.as_ref(),
@@ -2436,8 +2596,11 @@ impl Interp<'_> {
     }
 }
 
+// Keep small projections inline until all fallible fields have succeeded.
+type ObjectEntries = smallvec::SmallVec<[(Key, Value); 4]>;
+
 /// Splices an object, or an array of objects, into object entries.
-pub(crate) fn spread_into(entries: &mut Vec<(Key, Value)>, value: &Value) -> Result<()> {
+fn spread_into(entries: &mut ObjectEntries, value: &Value) -> Result<()> {
     match value.plain() {
         Value::Null => Ok(()),
         Value::Object(object) => {
@@ -2576,6 +2739,30 @@ struct Random {
 }
 
 impl Random {
+    fn for_run(seed: Option<u64>) -> Self {
+        match seed {
+            Some(seed) => Random::new(&seed.to_le_bytes()),
+            None => {
+                // RandomState is keyed from the OS (also on WASI, unlike
+                // process ids): two hashes of it give its 128 key bits.
+                use std::hash::{BuildHasher, Hasher};
+                let state = std::collections::hash_map::RandomState::new();
+                let mut material = Vec::with_capacity(32);
+                for part in 0u8..2 {
+                    let mut hasher = state.build_hasher();
+                    hasher.write_u8(part);
+                    material.extend_from_slice(&hasher.finish().to_le_bytes());
+                }
+                if let Some(now) =
+                    lina_value::clock::now().and_then(|now| jiff::Timestamp::try_from(now).ok())
+                {
+                    material.extend_from_slice(&now.as_nanosecond().to_le_bytes());
+                }
+                Random::new(&material)
+            }
+        }
+    }
+
     fn new(material: &[u8]) -> Random {
         use sha2::Digest;
         let mut key = sha2::Sha256::new();

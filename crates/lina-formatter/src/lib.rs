@@ -9,7 +9,6 @@ use lina_ast::{
     Pattern, PatternKind, SchemaDecl, StringStyle, TransformOp, TypeAliasDecl, TypeExpr,
     TypeExprKind, TypeParam, UnaryOp, UpdateStep, VarDecl,
 };
-use lina_lexer::lex;
 use lina_syntax::{Token, TokenKind};
 
 /// Why a source could not be formatted.
@@ -28,8 +27,7 @@ pub fn format_source(source: &str) -> Result<String, FormatError> {
 }
 
 fn format_on_stack(source: &str) -> Result<String, FormatError> {
-    let lexed = lex(source);
-    let parsed = lina_parser::parse(source);
+    let (parsed, tokens) = lina_parser::parse_with_tokens(source);
     if !parsed.diagnostics.is_empty() {
         let rendered = parsed
             .diagnostics
@@ -41,7 +39,7 @@ fn format_on_stack(source: &str) -> Result<String, FormatError> {
             .join("\n");
         return Err(FormatError::Parse(rendered));
     }
-    let formatted = format_module_with_tokens(&parsed.module, &lexed.tokens);
+    let formatted = format_module_with_tokens(&parsed.module, tokens);
     // The parentheses the formatter adds can take a deeply nested source
     // past the parser's nesting limit; such a source is left as written.
     if let Some(diag) = lina_parser::parse(&formatted).diagnostics.first() {
@@ -51,11 +49,14 @@ fn format_on_stack(source: &str) -> Result<String, FormatError> {
 }
 
 pub fn format_module(module: &Module) -> String {
-    format_module_with_tokens(module, &[])
+    format_module_with_tokens(module, Vec::new())
 }
 
-fn format_module_with_tokens(module: &Module, tokens: &[Token]) -> String {
-    let mut formatter = Formatter::with_tokens(tokens);
+fn format_module_with_tokens(module: &Module, tokens: Vec<Token>) -> String {
+    let mut formatter = Formatter {
+        tokens,
+        ..Formatter::default()
+    };
     formatter.format_module(module);
     formatter.flush_pending();
     if !formatter.out.ends_with('\n') {
@@ -65,26 +66,16 @@ fn format_module_with_tokens(module: &Module, tokens: &[Token]) -> String {
 }
 
 #[derive(Default)]
-struct Formatter {
+struct Formatter<'a> {
     out: String,
     indent: usize,
-    tokens: Vec<Token>,
+    tokens: Vec<Token<'a>>,
     trivia_cursor: usize,
     /// Comments waiting for the end of the output line.
-    pending: Vec<String>,
+    pending: Vec<&'a str>,
 }
 
-impl Formatter {
-    fn with_tokens(tokens: &[Token]) -> Self {
-        Self {
-            out: String::new(),
-            indent: 0,
-            tokens: tokens.to_vec(),
-            trivia_cursor: 0,
-            pending: Vec::new(),
-        }
-    }
-
+impl<'a> Formatter<'a> {
     fn format_module(&mut self, module: &Module) {
         // A `//` in a namespace URI is no comment, also where the
         // declaration is written after the types that follow it here.
@@ -639,12 +630,15 @@ impl Formatter {
             ExprKind::Number(value) => self.write(render_number(value)),
             // A string that interpolates keeps its text: its interpolations
             // are code.
-            ExprKind::String(literal) if literal.interpolates() => self.write(&literal.raw),
+            ExprKind::String(literal) if literal.interpolates() => self.write(literal.raw()),
             ExprKind::Temporal(text) => self.write(&format!("|{text}|")),
             // Without braces the value ends before a transform or infix
             // call (`xs map d: a map f` is `(xs map d: a) map f`).
             ExprKind::BareField(field) => self.format_field(field, 2),
-            ExprKind::String(literal) => self.write(&render_string(&literal.value, literal.style)),
+            ExprKind::String(literal) => self.write(&render_string(
+                &lina_parser::unescape_string(literal.raw()),
+                literal.style,
+            )),
             // A line that starts with `ns` (or `schema`, `annotation`)
             // declares something, and the lexer reads its `/` as division:
             // a name of that spelling keeps a line of its own from
@@ -894,6 +888,15 @@ impl Formatter {
                     if self.out[right_start..].starts_with('-') {
                         // `x is - 1`: the sign apart from the number.
                         self.out.insert(right_start + 1, ' ');
+                    } else if let Some((name, field)) = self.out[right_start..].split_once('.')
+                        && is_identifier(name)
+                        && field.starts_with(|ch: char| ch.is_ascii_uppercase())
+                    {
+                        // Joining the selector to its target would turn an
+                        // infix call into the qualified type test "is m.T".
+                        let dot = right_start + name.len();
+                        self.out
+                            .insert_str(dot, &format!("\n{}", "  ".repeat(self.indent + 1)));
                     } else if let ExprKind::Lambda(lambda) = &right.kind
                         && let Some(param) = shorthand_param(lambda)
                     {
@@ -1113,7 +1116,7 @@ impl Formatter {
                 ExprKind::String(literal)
                     if literal.style == StringStyle::Backtick || literal.interpolates() =>
                 {
-                    self.write(&literal.raw)
+                    self.write(literal.raw())
                 }
                 _ => {
                     self.write("(");
@@ -1216,11 +1219,12 @@ impl Formatter {
                 None => self.write(render_number(value)),
             },
             TypeExprKind::StringLiteral(literal) if literal.interpolates() => {
-                self.write(&literal.raw)
+                self.write(literal.raw())
             }
-            TypeExprKind::StringLiteral(literal) => {
-                self.write(&render_string(&literal.value, StringStyle::DoubleQuoted))
-            }
+            TypeExprKind::StringLiteral(literal) => self.write(&render_string(
+                &lina_parser::unescape_string(literal.raw()),
+                StringStyle::DoubleQuoted,
+            )),
             TypeExprKind::Named(name) => self.write(name),
             TypeExprKind::Applied { name, args } => {
                 self.write(name);
@@ -1551,7 +1555,7 @@ impl Formatter {
         if let Some(token) = self.tokens.get(self.trivia_cursor)
             && token.kind == TokenKind::Comment
         {
-            self.pending.push(token.text.trim_end().to_owned());
+            self.pending.push(token.text.trim_end());
         }
         self.trivia_cursor += 1;
     }
@@ -1564,7 +1568,7 @@ impl Formatter {
             return;
         }
         let pending = std::mem::take(&mut self.pending);
-        let (blocks, lines): (Vec<String>, Vec<String>) = pending
+        let (blocks, lines): (Vec<&str>, Vec<&str>) = pending
             .into_iter()
             .partition(|comment| comment.starts_with("/*"));
         for (index, comment) in blocks.iter().chain(&lines).enumerate() {
@@ -1585,7 +1589,7 @@ impl Formatter {
 
     fn emit_comments_before(&mut self, end: usize) {
         let mut saw_newline = false;
-        while let Some(token) = self.tokens.get(self.trivia_cursor).cloned() {
+        while let Some(token) = self.tokens.get(self.trivia_cursor).copied() {
             if token.kind == TokenKind::Eof || token.span.start >= end {
                 break;
             }
@@ -1607,7 +1611,7 @@ impl Formatter {
                         self.out.push('\n');
                     } else {
                         // A comment after code on its line stays there.
-                        self.pending.push(token.text.trim_end().to_owned());
+                        self.pending.push(token.text.trim_end());
                     }
                     saw_newline = false;
                     self.trivia_cursor += 1;
@@ -1690,9 +1694,14 @@ impl Formatter {
     }
 
     fn has_comment_between(&self, start: usize, end: usize) -> bool {
-        self.tokens.iter().any(|token| {
-            token.kind == TokenKind::Comment && token.span.start >= start && token.span.start < end
-        })
+        // Each inline array or object asks about its own span.
+        let first = self
+            .tokens
+            .partition_point(|token| token.span.start < start);
+        self.tokens[first..]
+            .iter()
+            .take_while(|token| token.span.start < end)
+            .any(|token| token.kind == TokenKind::Comment)
     }
 
     fn line(&mut self, text: &str) {
@@ -2440,6 +2449,14 @@ var g = (a: Number, b) -> a + b
     }
 
     #[test]
+    fn keeps_language_level_spelling_and_deprecation_status() {
+        for level in ["0.1", r#""0.1""#, "'0.1'", "`0.1`", "`pc0`"] {
+            let source = format!("%lina {level}\n---\n1\n");
+            assert_eq!(format_source(&source).unwrap(), source);
+        }
+    }
+
+    #[test]
     fn keeps_dollars_temporal_literals_interpolations_and_unquoted_paths() {
         let source = r#"import camelize, capitalize as cap from lina::core::Strings
 import { pluralize } from lina::core::Strings
@@ -2828,6 +2845,16 @@ var id=<T>(x:T):T->x
         ] {
             assert!(formatted.contains(expected), "{expected}\n{formatted}");
         }
+    }
+
+    #[test]
+    fn infix_is_preserves_a_selector_that_looks_like_a_type() {
+        for input in ["1 is m\n.Field", "1 is m.\nField", r#"1 is m."Field""#] {
+            let formatted = format_source(input).unwrap();
+            assert_eq!(formatted, "1 is m\n  .Field\n");
+            assert_eq!(format_source(&formatted).unwrap(), formatted);
+        }
+        assert_eq!(format_source("1 is m.Field").unwrap(), "1 is m.Field\n");
     }
 
     #[test]

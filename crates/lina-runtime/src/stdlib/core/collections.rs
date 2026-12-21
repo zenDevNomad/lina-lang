@@ -323,7 +323,10 @@ fn filter(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> 
                 interp.tick(1)?;
                 let keep = interp.call(
                     criteria,
-                    &[Value::string(ch.to_string()), index_value(index)],
+                    &[
+                        Value::string(&*ch.encode_utf8(&mut [0; 4])),
+                        index_value(index),
+                    ],
                     span,
                 )?;
                 if truthy(&keep, "filter")? {
@@ -485,7 +488,7 @@ fn reduce(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> 
         Value::String(text) => {
             characters = text
                 .chars()
-                .map(|ch| Value::string(ch.to_string()))
+                .map(|ch| Value::string(&*ch.encode_utf8(&mut [0; 4])))
                 .collect();
             Items::Array(&characters).iter()
         }
@@ -546,28 +549,37 @@ fn reducer_has_default(function: &Value) -> bool {
     crate::eval::param_has_default(function, 1)
 }
 
-/// A grouping key: the criterion's result, which must be text, as every
-/// key is (`groupBy ($.year as String)`).
-fn group_key(value: &Value) -> Result<Key> {
-    match value.plain() {
-        Value::Key(key) => Ok((**key).clone()),
-        other => match coerced_text(other) {
-            Some(text) => Ok(Key::new(text)),
-            None => {
-                let error = RuntimeError::type_error(format!(
-                    "cannot group by {}: a group key must be a String",
-                    crate::message::described(other)
-                ));
-                let help = if crate::stdlib::util::as_text_help(other).is_some() {
-                    "return text from the criterion, such as `xs groupBy ($.year as String)` or `xs groupBy \"$($.year)\"`"
-                } else {
-                    "return a String from the criterion, such as `xs groupBy $.name`"
-                };
-                // A null key fails as an operation on null, which
-                // `default` catches.
-                Err(error.with_help(help).null_cause(&[value]))
-            }
-        },
+/// Groups are identified by name and retain the key (including any
+/// namespace or attributes) returned for the first item of the group.
+fn group_position(
+    value: &Value,
+    positions: &mut HashMap<Arc<str>, usize>,
+    add: impl FnOnce(Key) -> Result<()>,
+) -> Result<usize> {
+    let Some(name) = coerced_text(value) else {
+        let other = value.plain();
+        let error = RuntimeError::type_error(format!(
+            "cannot group by {}: a group key must be a String",
+            crate::message::described(other)
+        ));
+        let help = if crate::stdlib::util::as_text_help(other).is_some() {
+            "return text from the criterion, such as `xs groupBy ($.year as String)` or `xs groupBy \"$($.year)\"`"
+        } else {
+            "return a String from the criterion, such as `xs groupBy $.name`"
+        };
+        return Err(error.with_help(help).null_cause(&[value]));
+    };
+    let next = positions.len();
+    match positions.entry(name) {
+        std::collections::hash_map::Entry::Occupied(entry) => Ok(*entry.get()),
+        std::collections::hash_map::Entry::Vacant(entry) => {
+            add(match value.plain() {
+                Value::Key(key) => (**key).clone(),
+                _ => Key::new(entry.key().clone()),
+            })?;
+            entry.insert(next);
+            Ok(next)
+        }
     }
 }
 
@@ -593,7 +605,7 @@ fn group_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value
             let mut index_of: HashMap<Arc<str>, usize> = HashMap::new();
             for (index, (key, value)) in object.iter().enumerate() {
                 interp.tick(1)?;
-                let group = group_key(&interp.call(
+                let group = interp.call(
                     criteria,
                     &[
                         crate::select::carry_key(key, value.clone()),
@@ -601,11 +613,11 @@ fn group_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value
                         index_value(index),
                     ],
                     span,
-                )?)?;
-                let position = *index_of.entry(group.name.clone()).or_insert_with(|| {
-                    groups.push((group.clone(), Vec::new()));
-                    groups.len() - 1
-                });
+                )?;
+                let position = group_position(&group, &mut index_of, |key| {
+                    groups.push((key, Vec::new()));
+                    Ok(())
+                })?;
                 groups[position].1.push((key.clone(), value.clone()));
             }
             Ok(Value::Object(Object::from_entries(
@@ -618,26 +630,22 @@ fn group_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value
         // A string groups its characters and joins each
         // group: `"banana" groupBy $` is `{b: "b", a: "aaa", n: "nn"}`.
         Value::String(text) => {
-            let text = text.clone();
-            let mut groups: Vec<(Key, Vec<char>)> = Vec::new();
+            let mut groups: Vec<(Key, String)> = Vec::new();
             let mut index_of: HashMap<Arc<str>, usize> = HashMap::new();
             for (index, unit) in text.chars().enumerate() {
                 interp.tick(1)?;
-                let character = Value::string(unit.to_string());
-                let group =
-                    group_key(&interp.call(criteria, &[character, index_value(index)], span)?)?;
-                let position = *index_of.entry(group.name.clone()).or_insert_with(|| {
-                    groups.push((group.clone(), Vec::new()));
-                    groups.len() - 1
-                });
+                let character = Value::string(&*unit.encode_utf8(&mut [0; 4]));
+                let group = interp.call(criteria, &[character, index_value(index)], span)?;
+                let position = group_position(&group, &mut index_of, |key| {
+                    groups.push((key, String::new()));
+                    Ok(())
+                })?;
                 groups[position].1.push(unit);
             }
             Ok(Value::Object(Object::from_entries(
                 groups
                     .into_iter()
-                    .map(|(key, units)| {
-                        (key, Value::string(crate::stdlib::util::from_chars(&units)))
-                    })
+                    .map(|(key, units)| (key, Value::string(units)))
                     .collect(),
             )))
         }
@@ -649,19 +657,10 @@ fn group_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value
             let mut index_of: HashMap<Arc<str>, usize> = HashMap::new();
             for (index, item) in items.iter().enumerate() {
                 interp.tick(1)?;
-                let group = group_key(&interp.call(
-                    criteria,
-                    &[item.clone(), index_value(index)],
-                    span,
-                )?)?;
-                let position = match index_of.get(&group.name) {
-                    Some(position) => *position,
-                    None => {
-                        index_of.insert(group.name.clone(), groups.len());
-                        groups.push((group, grow::Items::new(interp)))?;
-                        groups.len() - 1
-                    }
-                };
+                let group = interp.call(criteria, &[item.clone(), index_value(index)], span)?;
+                let position = group_position(&group, &mut index_of, |key| {
+                    groups.push((key, grow::Items::new(interp)))
+                })?;
                 match groups.get_mut(position) {
                     Some((_, group)) => group.push(item)?,
                     None => return Err(RuntimeError::internal("a group has no items")),
@@ -730,8 +729,7 @@ fn order_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value
 /// The order in which the sort measures the items of a collection: the
 /// second before the first, then the rest.
 pub(crate) fn measure_order(len: usize) -> impl Iterator<Item = usize> {
-    let first = if len >= 2 { vec![1, 0] } else { vec![0; len] };
-    first.into_iter().chain(2..len)
+    (0..len.min(2)).rev().chain(2..len)
 }
 
 /// The items sorted at once, between two checks of the deadline.
@@ -982,7 +980,7 @@ fn concat(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value>
                 (Some(a), Some(b)) => {
                     // Checked before the text is copied.
                     interp.check_string_len(a.len().saturating_add(b.len()))?;
-                    Ok(Value::string(a + &b))
+                    Ok(Value::string(format!("{a}{b}")))
                 }
                 _ => Err(no_overload("++", args)),
             },
@@ -1244,9 +1242,14 @@ fn trim(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value> 
     match arg_at(args, 0).plain() {
         Value::Null => Ok(Value::Null),
         other => match coerced_text(other) {
-            Some(text) => Ok(Value::string(
-                text.trim_matches(crate::stdlib::strings::unicode::is_whitespace),
-            )),
+            Some(text) => {
+                let trimmed = text.trim_matches(crate::stdlib::strings::unicode::is_whitespace);
+                Ok(if trimmed.len() == text.len() {
+                    Value::String(text)
+                } else {
+                    Value::string(trimmed)
+                })
+            }
             None => Err(no_overload("trim", args)),
         },
     }
@@ -1294,7 +1297,7 @@ fn log_at(
 /// text (`null`, an Array) fails.
 fn log_prefix(prefix: &Value) -> Result<String> {
     if let Some(text) = coerced_text(prefix) {
-        return Ok(text);
+        return Ok(text.to_string());
     }
     let error = RuntimeError::type_error(format!(
         "the log prefix must be a String, got {}",

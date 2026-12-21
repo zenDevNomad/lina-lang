@@ -106,7 +106,7 @@ pub(crate) fn write_to(
             .write_all(&bytes)
             .map_err(|error| crate::FormatError::new(format!("cannot write the output: {error}")));
     }
-    let mut writer = Writer::streaming(&options, out);
+    let mut writer = Writer::streaming(&options, out, value);
     writer.value(value, 0)?;
     writer.finish()
 }
@@ -132,9 +132,10 @@ pub(crate) fn records_at<'a>(
     props: &Properties,
     path: &[String],
 ) -> Result<Records<'a>> {
-    Ok(Records::new(RecordIter::at_path(
+    Ok(Records::json(RecordIter::at_path(
         Parser::new(ReadSource::new(reader))
             .limited(props)
+            .projecting(props.projection.clone())
             .keeping_number_text(),
         path.to_vec(),
     )))
@@ -156,15 +157,31 @@ impl RecordEncoder for ArrayEncoder {
         if self.options.skip_null.arrays && value.is_null() {
             return Ok(());
         }
-        let mut writer = Writer::new(&self.options);
-        if self.written > 0 {
-            writer.out.push(',');
+        let prefix = match (self.written > 0, self.options.indent) {
+            (false, false) => "",
+            (true, false) => ",",
+            (false, true) => "\n  ",
+            (true, true) => ",\n  ",
+        };
+        Writer::append(&self.options, out, prefix, value, 1)?;
+        self.written += 1;
+        Ok(())
+    }
+
+    fn fields(
+        &mut self,
+        index: usize,
+        fields: &[(&lina_value::Key, lina_value::FieldRef<'_>)],
+        out: &mut String,
+    ) -> Result<()> {
+        if self.options.indent
+            || self.options.skip_null.objects
+            || self.options.duplicate_key_as_array
+            || self.options.write_attributes
+        {
+            return self.record(index, &lina_value::FieldRef::object(fields), out);
         }
-        if self.options.indent {
-            writer.out.push_str("\n  ");
-        }
-        writer.value(value, 1)?;
-        out.push_str(&writer.out);
+        writer::append_fields(&self.options, out, self.written != 0, fields)?;
         self.written += 1;
         Ok(())
     }

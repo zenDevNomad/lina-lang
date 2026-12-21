@@ -118,36 +118,94 @@ pub fn load(
     read: Reader<'_>,
     limits: Limits,
 ) -> Result<Schema> {
-    let (raw_path, fragment) = split_source(source);
-    let mut converter = json::Converter::new(name, base_dir, read, limits);
-    let path = normalize(&base_dir.join(raw_path));
-    let shown = converter.shown(&path);
-    let is_xsd = path.extension().and_then(|ext| ext.to_str()) == Some("xsd");
-    let (document, pointer) = if is_xsd {
-        let text = read_text(read, &path, &shown)?;
-        let document = xsd::to_json_schema(&text, fragment, &shown, limits)?;
-        (Arc::new(document), "#".to_owned())
-    } else {
-        let document = converter.document(&path)?;
-        let pointer = match fragment {
-            Some(fragment) => format!("#{fragment}"),
-            None if is_openapi(&document) => {
-                return Err(SchemaError::new(format!(
-                    "the OpenAPI document {shown} needs a JSON Pointer to a schema, such as `#/components/schemas/Customer`"
-                )));
-            }
-            None => "#".to_owned(),
+    Loader::new(read).load(name, source, &[base_dir.to_owned()], limits)
+}
+
+/// Documents shared by schema declarations of one module. The reader
+/// fixes the access boundary for the lifetime of the loader. Every
+/// declaration still has its own symbol table and expansion limits.
+pub struct Loader<'a> {
+    read: Reader<'a>,
+    documents: Documents,
+}
+
+impl<'a> Loader<'a> {
+    pub fn new(read: Reader<'a>) -> Self {
+        Self {
+            read,
+            documents: HashMap::new(),
+        }
+    }
+
+    /// Search the bases in order. As with module imports, a path missing
+    /// or outside an allowed base can still exist in a later one.
+    pub fn load(
+        &mut self,
+        name: &str,
+        source: &str,
+        bases: &[PathBuf],
+        limits: Limits,
+    ) -> Result<Schema> {
+        let (raw_path, fragment) = split_source(source);
+        let mut first_error = None;
+        let empty = PathBuf::new();
+        let bases = if bases.is_empty() {
+            std::slice::from_ref(&empty)
+        } else {
+            bases
         };
-        (document, pointer)
-    };
-    converter.add_document(&path, document.clone());
-    let node = json::pointer(&document, &pointer).ok_or_else(|| {
-        SchemaError::new(format!(
-            "the schema pointer `{pointer}` was not found in {shown}"
-        ))
-    })?;
-    let root = converter.convert(&path, &document, node, 0)?;
-    converter.finish(root)
+        for base in bases {
+            let path = normalize(&base.join(raw_path));
+            let is_xsd = path.extension().and_then(|ext| ext.to_str()) == Some("xsd");
+            if !is_xsd && limits.max_documents == 0 {
+                return Err(SchemaError::new(
+                    "the schema refers to more than 0 documents",
+                ));
+            }
+            let shown = relative_path(base, &path);
+            // Locating a schema already reads its bytes. Pass those same
+            // bytes to the parser, including for non-repeatable host reads.
+            let document = if let Some(known) = self.documents.get(&path).filter(|_| !is_xsd) {
+                known.clone()
+            } else {
+                let text = match (self.read)(&path) {
+                    Err(reason @ (Unread::Missing | Unread::Outside)) => {
+                        first_error.get_or_insert_with(|| read_error(reason, &shown));
+                        continue;
+                    }
+                    result => decode_text(result, &shown)?,
+                };
+                if is_xsd {
+                    Arc::new(xsd::to_json_schema(&text, fragment, &shown, limits)?)
+                } else {
+                    let document = Arc::new(parse_document(&path, &shown, &text)?);
+                    self.documents.insert(path.clone(), document.clone());
+                    document
+                }
+            };
+            let pointer = match fragment {
+                _ if is_xsd => "#".to_owned(),
+                Some(fragment) => format!("#{fragment}"),
+                None if is_openapi(&document) => {
+                    return Err(SchemaError::new(format!(
+                        "the OpenAPI document {shown} needs a JSON Pointer to a schema, such as `#/components/schemas/Customer`"
+                    )));
+                }
+                None => "#".to_owned(),
+            };
+            let node = json::pointer(&document, &pointer).ok_or_else(|| {
+                SchemaError::new(format!(
+                    "the schema pointer `{pointer}` was not found in {shown}"
+                ))
+            })?;
+            let mut converter =
+                json::Converter::new(name, base, self.read, &mut self.documents, limits);
+            converter.add_document(&path, document.clone());
+            let root = converter.convert(&path, &document, node, 0)?;
+            return converter.finish(root);
+        }
+        Err(first_error.unwrap_or_else(|| SchemaError::new("no schema search directory")))
+    }
 }
 
 /// `./file.json#/a/b` into the path and the fragment after `#`.
@@ -158,18 +216,18 @@ fn split_source(source: &str) -> (&str, Option<&str>) {
     }
 }
 
-/// The text of a schema file, read with `read`; messages name it as
-/// `shown`.
-fn read_text(read: Reader<'_>, path: &Path, shown: &str) -> Result<String> {
-    let bytes = read(path).map_err(|unread| {
-        SchemaError::new(match unread {
-            Unread::Outside => {
-                format!("the schema {shown} is outside the directories schemas may be read from")
-            }
-            Unread::Missing => format!("the schema {shown} does not exist"),
-            Unread::Failed(why) => format!("cannot read the schema {shown}: {why}"),
-        })
-    })?;
+fn read_error(unread: Unread, shown: &str) -> SchemaError {
+    SchemaError::new(match unread {
+        Unread::Outside => {
+            format!("the schema {shown} is outside the directories schemas may be read from")
+        }
+        Unread::Missing => format!("the schema {shown} does not exist"),
+        Unread::Failed(why) => format!("cannot read the schema {shown}: {why}"),
+    })
+}
+
+fn decode_text(bytes: std::result::Result<Vec<u8>, Unread>, shown: &str) -> Result<String> {
+    let bytes = bytes.map_err(|unread| read_error(unread, shown))?;
     String::from_utf8(bytes).map_err(|_| {
         SchemaError::new(format!(
             "cannot read the schema {shown}: it is not valid UTF-8"

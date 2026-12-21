@@ -33,7 +33,7 @@
 
 use std::collections::HashMap;
 
-use lina_value::{Object, Value};
+use lina_value::{Object, Str, Value};
 
 use super::Dialect;
 use crate::encoding::{Charset, encode};
@@ -122,10 +122,62 @@ pub(crate) fn write(value: &Value, props: &Properties) -> Result<Vec<u8>> {
 pub(crate) struct CsvEncoder {
     options: Options,
     /// The columns: the first record's key names.
-    columns: Vec<String>,
-    /// For each column, how many earlier columns have its name: the
-    /// n-th column of a name takes a record's n-th value of that key.
-    occurrences: Vec<usize>,
+    columns: Vec<Str>,
+    /// Needed only if a record differs from the first record's layout.
+    reorder: ColumnOrder,
+}
+
+#[derive(Default)]
+struct Occurrences {
+    columns: Vec<usize>,
+    used: usize,
+}
+
+/// Match the n-th occurrence of each key to its n-th column. Build the
+/// index once from the header and reuse the slot buffer across records.
+#[derive(Default)]
+struct ColumnOrder {
+    names: HashMap<Str, Occurrences, foldhash::fast::RandomState>,
+    slots: Vec<Option<usize>>,
+}
+
+impl ColumnOrder {
+    fn new(columns: &[Str]) -> Self {
+        let mut order = Self {
+            names: HashMap::default(),
+            slots: vec![None; columns.len()],
+        };
+        for (index, column) in columns.iter().enumerate() {
+            order
+                .names
+                .entry(column.clone())
+                .or_default()
+                .columns
+                .push(index);
+        }
+        order
+    }
+
+    /// The first extra key is reported after writing all known columns,
+    /// so field errors still take precedence.
+    fn arrange(&mut self, object: &Object) -> Option<usize> {
+        self.slots.fill(None);
+        for entry in self.names.values_mut() {
+            entry.used = 0;
+        }
+        let mut extra = None;
+        for (slot, key) in object.keys().enumerate() {
+            if let Some(entry) = self.names.get_mut(&key.name)
+                && let Some(&column) = entry.columns.get(entry.used)
+            {
+                self.slots[column] = Some(slot);
+                entry.used += 1;
+            } else if extra.is_none() {
+                extra = Some(slot);
+            }
+        }
+        extra
+    }
 }
 
 impl CsvEncoder {
@@ -134,7 +186,7 @@ impl CsvEncoder {
         Ok(CsvEncoder {
             options: Options::from_props(props)?,
             columns: Vec::new(),
-            occurrences: Vec::new(),
+            reorder: ColumnOrder::default(),
         })
     }
 
@@ -164,8 +216,10 @@ impl CsvEncoder {
             .filter(|escape| dialect.quote != Some(*escape));
         let special =
             |ch: char| ch == dialect.separator || ch == '\n' || ch == '\r' || dialect.is_quote(ch);
+        let special_text =
+            escape.is_none() && (!quote || dialect.quote.is_none()) && text.chars().any(special);
         match (dialect.quote, escape) {
-            (Some(mark), _) if quote || (escape.is_none() && text.chars().any(special)) => {
+            (Some(mark), _) if quote || special_text => {
                 out.push(mark);
                 for ch in text.chars() {
                     if ch == mark || Some(ch) == escape {
@@ -184,7 +238,7 @@ impl CsvEncoder {
                 }
             }
             (_, None) => {
-                if text.chars().any(special) {
+                if special_text {
                     return Err(FormatError::new(format!(
                         "cannot write `{}` as a CSV field: it holds the separator or a line break, and the writer has neither a `quote` nor an `escape` character",
                         text.escape_debug()
@@ -199,44 +253,74 @@ impl CsvEncoder {
     /// Writes a record's values in the columns, matched by key name; the
     /// n-th occurrence of a repeated key goes in the n-th column of that
     /// name.
-    fn row(&self, object: &Object, at_start: bool, out: &mut String) -> Result<()> {
-        let entries: Vec<(&str, &Value)> = object
-            .iter()
-            .map(|(key, value)| (&*key.name, value))
-            .collect();
-        // Most records have the columns' keys in their order; the others
-        // find their values by name, so a row takes time linear in its
-        // size, however many columns there are.
-        let in_order = entries.len() == self.columns.len()
-            && entries
-                .iter()
+    fn row(&mut self, object: &Object, at_start: bool, out: &mut String) -> Result<()> {
+        let entries = object.entries();
+        let in_order = entries.len() <= self.columns.len()
+            && object
+                .keys()
                 .zip(&self.columns)
-                .all(|((name, _), column)| name == column);
-        let slots = (!in_order).then(|| {
-            let mut slots: HashMap<&str, Vec<usize>, foldhash::fast::RandomState> =
-                HashMap::default();
-            for (slot, (name, _)) in entries.iter().enumerate() {
-                slots.entry(*name).or_default().push(slot);
+                .all(|(key, column)| &key.name == column);
+        if in_order {
+            for (index, (key, value)) in entries.iter().enumerate() {
+                if index > 0 {
+                    out.push(self.options.dialect.separator);
+                }
+                self.field(value, at_start && index == 0, out)
+                    .map_err(|error| error.under(|| crate::key_segment(&key.name)))?;
             }
-            slots
-        });
-        let mut used = vec![false; entries.len()];
+            if entries.len() < self.columns.len() {
+                self.pad(entries.len(), out)?;
+            }
+        } else {
+            self.reordered(object, at_start, out)?;
+        }
+        out.push_str(&self.options.line_separator);
+        Ok(())
+    }
+
+    /// The first data row may have thousands of columns beyond the header.
+    /// Short rows need the same suffix of empty fields, even if they have
+    /// only one key. Double the suffix in place instead of indexing each
+    /// absent column.
+    fn pad(&self, mut filled: usize, out: &mut String) -> Result<()> {
+        if filled == 0 {
+            if self.options.quote_values || self.is_blank_line("")? {
+                self.put("", true, out)?;
+            }
+            filled += 1;
+        }
+        let missing = self.columns.len() - filled;
+        if missing > 0 {
+            let start = out.len();
+            out.push(self.options.dialect.separator);
+            if self.options.quote_values {
+                self.put("", true, out)?;
+            }
+            let width = out.len() - start;
+            let mut written = 1;
+            while written < missing {
+                let more = written.min(missing - written);
+                out.extend_from_within(start..start + more * width);
+                written += more;
+            }
+        }
+        Ok(())
+    }
+
+    fn reordered(&mut self, object: &Object, at_start: bool, out: &mut String) -> Result<()> {
+        let entries = object.entries();
+        if self.reorder.slots.len() != self.columns.len() {
+            self.reorder = ColumnOrder::new(&self.columns);
+        }
+        let extra = self.reorder.arrange(object);
+        let slots = &self.reorder.slots;
         for (index, column) in self.columns.iter().enumerate() {
             if index > 0 {
                 out.push(self.options.dialect.separator);
             }
-            let found = match &slots {
-                None => Some(index),
-                Some(slots) => slots
-                    .get(column.as_str())
-                    .and_then(|slots| slots.get(self.occurrences[index]))
-                    .copied(),
-            };
-            match found {
+            match slots[index] {
                 Some(slot) => {
-                    let value = entries[slot].1;
-                    used[slot] = true;
-                    self.field(value, at_start && index == 0, out)
+                    self.field(&entries[slot].1, at_start && index == 0, out)
                         .map_err(|error| error.under(|| crate::key_segment(column)))?;
                 }
                 None if self.options.quote_values || self.is_blank_line("")? => {
@@ -245,8 +329,8 @@ impl CsvEncoder {
                 None => {}
             }
         }
-        if let Some(slot) = used.iter().position(|used| !used) {
-            let name = entries[slot].0;
+        if let Some(slot) = extra {
+            let name = &entries[slot].0.name;
             let header = self
                 .columns
                 .iter()
@@ -259,7 +343,6 @@ impl CsvEncoder {
             ))
             .with_data_path(|| crate::key_segment(name)));
         }
-        out.push_str(&self.options.line_separator);
         Ok(())
     }
 
@@ -379,17 +462,8 @@ impl RecordEncoder for CsvEncoder {
     fn record(&mut self, index: usize, value: &Value, out: &mut String) -> Result<()> {
         let object = require_object(value)?;
         if index == 0 {
-            self.columns = object.keys().map(|key| key.name.to_string()).collect();
-            let mut seen: HashMap<&str, usize, foldhash::fast::RandomState> = HashMap::default();
-            self.occurrences = self
-                .columns
-                .iter()
-                .map(|column| {
-                    let count = seen.entry(column.as_str()).or_default();
-                    *count += 1;
-                    *count - 1
-                })
-                .collect();
+            self.columns = object.keys().map(|key| key.name.clone()).collect();
+            self.reorder = ColumnOrder::default();
             if self.options.header {
                 self.header(object, out)?;
             }
@@ -515,6 +589,46 @@ mod tests {
             write(&reordered, &Properties::new()).unwrap(),
             b"id,x,id\n1,2,3\n5,4,6\n"
         );
+    }
+
+    #[test]
+    fn short_rows_match_explicit_empty_fields() {
+        let keys: Vec<String> = (0..119).map(|i| format!("column{i}")).collect();
+        let row = |len, nonempty| {
+            Value::object(Object::from_exact(keys[..len].iter().enumerate().map(
+                |(i, name)| {
+                    (
+                        Key::new(name.as_str()),
+                        Value::from(if i < nonempty { "x" } else { "" }),
+                    )
+                },
+            )))
+        };
+        for n in [1, 2, 7, 64, 119] {
+            let rows = |all| {
+                Value::array(
+                    (0..=n)
+                        .rev()
+                        .map(|len| row(if all { n } else { len }, len))
+                        .collect::<Vec<_>>(),
+                )
+            };
+            for props in [
+                Properties::new(),
+                Properties::new()
+                    .with("quoteValues", true)
+                    .with("separator", "→")
+                    .with("quote", "🍏"),
+                Properties::new()
+                    .with("quoteValues", true)
+                    .with("quote", ""),
+            ] {
+                assert_eq!(
+                    write(&rows(false), &props).unwrap(),
+                    write(&rows(true), &props).unwrap()
+                );
+            }
+        }
     }
 
     /// Found by the `formats` fuzzer: every column searched the record's

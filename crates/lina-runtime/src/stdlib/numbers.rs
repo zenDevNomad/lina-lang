@@ -128,7 +128,7 @@ fn number_param(value: &Value) -> Result<Number> {
 }
 
 /// A String argument; Numbers and other simple values are written as text.
-fn text_param(value: &Value) -> Result<String> {
+fn text_param(value: &Value) -> Result<lina_value::Str> {
     coerced_text(value).ok_or_else(|| expecting("String", value).for_argument())
 }
 

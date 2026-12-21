@@ -42,7 +42,8 @@ impl Engine {
             engine.loader = Arc::new(self.loader.with_base_dir(dir.to_path_buf()));
             engine.base_dir = Some(crate::loader::absolute_dir(dir));
         }
-        let at = |span: Span| Some(Location::of(source, span.start as usize));
+        let mut locations = crate::diagnostic::Locations::new(source);
+        let mut at = |span: Span| Some(locations.at(span.start as usize));
         let parsed = parse(source);
         if !parsed.errors.is_empty() {
             return parsed

@@ -582,21 +582,53 @@ pub struct DoBlock {
     pub body: Expr,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Eq)]
 pub struct StringLiteral {
-    pub value: String,
     pub style: StringStyle,
-    /// The literal as written, quotes and escapes included. Templates are
-    /// lowered and formatted from it, so `\${` stays literal text.
-    pub raw: String,
+    /// Original token span, including for a nested expression.
+    pub span: Span,
+    source: std::sync::Arc<str>,
+    start: usize,
+}
+
+// A nested literal can share a larger source. Neither its offset nor the
+// rest of that source participates in the literal's identity.
+impl PartialEq for StringLiteral {
+    fn eq(&self, other: &Self) -> bool {
+        self.style == other.style && self.raw() == other.raw()
+    }
 }
 
 impl StringLiteral {
+    pub fn new(style: StringStyle, raw: &str, offset: usize) -> Self {
+        Self {
+            style,
+            span: Span::new(offset, offset + raw.len()),
+            source: raw.into(),
+            start: 0,
+        }
+    }
+
+    /// Nested literals share their outermost string, including escapes.
+    pub fn nested(&self, style: StringStyle, start: usize, len: usize) -> Self {
+        let offset = self.span.start + start;
+        Self {
+            style,
+            span: Span::new(offset, offset + len),
+            source: self.source.clone(),
+            start: self.start + start,
+        }
+    }
+
+    pub fn raw(&self) -> &str {
+        &self.source[self.start..self.start + (self.span.end - self.span.start)]
+    }
+
     /// Whether the literal interpolates: an unescaped `$` anywhere starts
     /// `$(expr)`, `$name`, `$`, `$$` or `$$$`, and in a backtick template
     /// also `${expr}`.
     pub fn interpolates(&self) -> bool {
-        raw_interpolates(&self.raw)
+        raw_interpolates(self.raw())
     }
 }
 
@@ -1017,6 +1049,14 @@ pub fn split_selector_name(property: &str) -> SelectorName {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn literal_equality_depends_on_spelling_and_style() {
+        let outer = StringLiteral::new(StringStyle::Backtick, "`a $(\"b\")`", 20);
+        let b = StringLiteral::new(StringStyle::DoubleQuoted, "\"b\"", 0);
+        assert_eq!(outer.nested(StringStyle::DoubleQuoted, 5, 3), b);
+        assert_ne!(b, StringLiteral::new(StringStyle::DoubleQuoted, "\"c\"", 0));
+    }
 
     #[test]
     fn quoted_selector_names_round_trip() {

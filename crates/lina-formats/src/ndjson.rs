@@ -77,7 +77,7 @@ pub(crate) fn read(bytes: &[u8], props: &Properties) -> Result<Value> {
     let bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes);
     let mut items = Vec::new();
     let progress = props.progress();
-    let mut documents = json::Documents::watched(props.progress());
+    let mut documents = json::Documents::new(props);
     let mut start = 0;
     let mut number = 0;
     let read = (|| {
@@ -108,8 +108,14 @@ pub(crate) fn read(bytes: &[u8], props: &Properties) -> Result<Value> {
 
 /// Reads a line into `buffer`, its `\n` included, calling the watch as a
 /// long line is read. Gives the bytes read.
-fn read_line(lines: &mut impl BufRead, buffer: &mut Vec<u8>, progress: &Progress) -> Result<usize> {
+fn read_line(
+    lines: &mut impl BufRead,
+    buffer: &mut Vec<u8>,
+    progress: &Progress,
+    offset: usize,
+) -> Result<usize> {
     loop {
+        progress.check(offset.saturating_add(buffer.len()))?;
         let available = lines.fill_buf().map_err(|error| FormatError::io(&error))?;
         if available.is_empty() {
             return Ok(buffer.len());
@@ -122,7 +128,6 @@ fn read_line(lines: &mut impl BufRead, buffer: &mut Vec<u8>, progress: &Progress
         let read = available.len();
         buffer.extend_from_slice(available);
         lines.consume(read);
-        progress.check(buffer.len())?;
     }
 }
 
@@ -146,14 +151,23 @@ pub(crate) fn write(value: &Value, props: &Properties) -> Result<Vec<u8>> {
         options: options(props)?,
     };
     let mut text = String::new();
-    match value.items() {
-        Some(items) => {
+    match value.plain() {
+        Value::Array(items) => {
             for (index, item) in items.iter().enumerate() {
                 encoder.options.growth.check(text.len())?;
-                encoder.record(index, &item, &mut text)?;
+                encoder.record(index, item, &mut text)?;
             }
         }
-        None => encoder.record(0, value, &mut text)?,
+        Value::Range(range) => {
+            for (index, number) in range.iter().enumerate() {
+                encoder.options.growth.check(text.len())?;
+                encoder.record(index, &Value::from(number), &mut text)?;
+            }
+        }
+        _ => encoder.record(0, value, &mut text)?,
+    }
+    if charset == Charset::Utf8 {
+        return Ok(text.into_bytes());
     }
     encode(&escape_unencodable(&text, charset), charset)
 }
@@ -161,13 +175,14 @@ pub(crate) fn write(value: &Value, props: &Properties) -> Result<Vec<u8>> {
 pub(crate) fn records<'a>(reader: Box<dyn Read + 'a>, props: &Properties) -> Result<Records<'a>> {
     let mut lines = BufReader::new(reader);
     let mut number = 0u64;
+    let mut offset = 0usize;
     let mut buffer = Vec::new();
     let progress = props.progress();
-    let mut documents = json::Documents::watched(props.progress());
+    let mut documents = json::Documents::new(props);
     Ok(Records::new(std::iter::from_fn(move || {
         loop {
             buffer.clear();
-            match read_line(&mut lines, &mut buffer, &progress) {
+            match read_line(&mut lines, &mut buffer, &progress, offset) {
                 Ok(0) => return None,
                 Ok(_) => {}
                 Err(error) => return Some(Err(error)),
@@ -177,9 +192,10 @@ pub(crate) fn records<'a>(reader: Box<dyn Read + 'a>, props: &Properties) -> Res
             if number == 1 {
                 bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes);
             }
-            if let Err(error) = check_line(bytes, number, &progress, 0) {
+            if let Err(error) = check_line(bytes, number, &progress, offset) {
                 return Some(Err(error));
             }
+            offset = offset.saturating_add(buffer.len());
             match parse_line(&mut documents, bytes, number) {
                 Ok(Some(value)) => return Some(Ok(value)),
                 Ok(None) => {}
@@ -206,9 +222,7 @@ impl RecordEncoder for LineEncoder {
         if self.options.skip_null.arrays && value.is_null() {
             return Ok(());
         }
-        let mut writer = Writer::new(&self.options);
-        writer.value(value, 0)?;
-        out.push_str(&writer.out);
+        Writer::append(&self.options, out, "", value, 0)?;
         out.push('\n');
         Ok(())
     }
@@ -240,6 +254,65 @@ mod tests {
             error.location,
             Some(Location::Text { line: 2, .. })
         ));
+    }
+
+    #[test]
+    fn line_boundaries_reset_positions_but_keep_the_host_depth_limit() {
+        let mut props = Properties::new();
+        props.set_max_depth(1);
+        let bytes = b"{\"a\":1}\r\n\n{\"a\":[2]}\n";
+        let error = read(bytes, &props).unwrap_err();
+        assert!(matches!(
+            error.location,
+            Some(Location::Text { line: 3, column: 6 })
+        ));
+        let mut iter = records(Box::new(bytes.as_slice()), &props).unwrap();
+        assert!(iter.next().unwrap().is_ok());
+        let streaming_error = iter.next().unwrap().unwrap_err();
+        assert_eq!(streaming_error.message, error.message);
+        assert_eq!(streaming_error.location, error.location);
+        assert_eq!(streaming_error.data_path, error.data_path);
+    }
+
+    #[test]
+    fn parser_checks_progress_across_short_documents() {
+        use std::sync::Arc;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        struct Stop(AtomicUsize);
+        impl crate::ProgressWatch for Stop {
+            fn check(&self, len: usize) -> Result<()> {
+                self.0.fetch_add(1, Ordering::Relaxed);
+                if len > 64 * 1024 {
+                    return Err(FormatError::new("cancelled"));
+                }
+                Ok(())
+            }
+        }
+        let mut props = Properties::new();
+        let watch = Arc::new(Stop(AtomicUsize::new(0)));
+        props.set_watch(watch.clone());
+        let mut docs = json::Documents::new(&props);
+        for _ in 0..4096 {
+            docs.parse(br#""abcdefghijklmnop""#).unwrap();
+        }
+        assert_eq!(watch.0.load(Ordering::Relaxed), 1);
+        assert_eq!(
+            docs.parse(br#""abcdefghijklmnop""#).unwrap_err().message,
+            "cancelled"
+        );
+    }
+
+    #[test]
+    fn writing_arrays_and_ranges_skips_only_selected_nulls() {
+        let props = Properties::new().with("skipNullOn", "arrays");
+        let value = Value::array(vec![
+            Value::Null,
+            Value::from(7i64),
+            Value::array(vec![Value::Null]),
+        ]);
+        assert_eq!(write(&value, &props).unwrap(), b"7\n[]\n");
+        let range = Value::Range(lina_value::Range { start: 3, end: 1 });
+        assert_eq!(write(&range, &props).unwrap(), b"3\n2\n1\n");
     }
 
     #[test]

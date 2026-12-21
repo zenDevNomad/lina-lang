@@ -227,8 +227,8 @@ The fuzz targets live in the `fuzz/` workspace. Run `(cd fuzz && rustup toolchai
 | `check` | bytes as Lina source | compiling, which runs the static checker, never panics |
 | `runtime` | Lina scripts | compiling and running under step, depth, size and time limits |
 | `formats` | a selector byte and a document | every text reader, and writing back what it read |
-| `roundtrip` | a selector byte and a document | what a text writer writes reads back, and a second read and write gives the same bytes, with default properties or one of three other sets per format (CSV separators, quotes and quoting, no header; XML and JSON without indentation; XML in ISO-8859-1 and UTF-16) |
-| `streaming` | a selector byte and a document | reading JSON, NDJSON and CSV record by record, in reads of 1 to 4,096 bytes, gives the items of a whole read, and writing record by record the bytes of writing the array |
+| `roundtrip` | a selector byte and a document | what a text writer writes reads back, and a second read and write gives the same bytes (plain text checks the exact bytes after consuming one leading byte order mark per read), with default properties or one of three other sets per format (CSV separators, quotes and quoting, no header; XML and JSON without indentation; XML in ISO-8859-1 and UTF-16) |
+| `streaming` | a selector byte and a document | reading JSON, NDJSON and CSV record by record, in reads of 1 to 4,096 bytes, gives the items of a whole read, and writing record by record gives the bytes of writing the array. For XML, selecting the root in pieces gives the same tree as a whole read |
 | `flatfile` | a selector byte and a record, or a schema and data | the flat file reader and writer |
 | `binary_formats` | a selector byte and a document | the Excel, Avro and Protobuf readers |
 

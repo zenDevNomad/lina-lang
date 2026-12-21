@@ -39,7 +39,6 @@ pub(crate) mod dtd;
 pub(crate) mod reader;
 pub(crate) mod writer;
 
-use std::io::Read;
 use std::sync::Arc;
 
 use lina_value::{Key, Value};
@@ -116,7 +115,7 @@ pub(crate) fn read(bytes: &[u8], props: &Properties) -> Result<Value> {
     // Checked, then copied once, from the input or its decoding.
     let text = decode::decode_document(bytes, props.string("encoding")?)?;
     progress.check(0)?;
-    let text = Arc::from(text);
+    let text = Arc::new(text.into_owned());
     progress.check(0)?;
     reader::read_document(text, options, &progress)
 }
@@ -127,10 +126,10 @@ pub(crate) fn records<'a>(
 ) -> Result<Records<'a>> {
     let options = reader_options(props)?;
     let mut bytes = Vec::new();
-    reader
-        .read_to_end(&mut bytes)
-        .map_err(|error| FormatError::io(&error))?;
-    let text = Arc::from(decode::decode_document(&bytes, props.string("encoding")?)?);
+    props
+        .progress()
+        .read_into(&mut reader, &mut bytes, FormatError::io)?;
+    let text = Arc::new(decode::decode_document(&bytes, props.string("encoding")?)?.into_owned());
     let document = reader::read_document(text, options, &props.progress());
     Ok(Records::new(std::iter::once(document)))
 }
@@ -147,12 +146,8 @@ pub(crate) fn records_at<'a>(
 ) -> Result<Records<'a>> {
     let options = reader_options(props)?;
     // UTF-8 documents are read in pieces; others are decoded whole.
-    let mut first = Vec::new();
-    let done = (&mut reader)
-        .take(64 * 1024)
-        .read_to_end(&mut first)
-        .map_err(|error| FormatError::io(&error))?
-        < 64 * 1024;
+    let progress = props.progress();
+    let (mut first, done) = reader::initial_piece(&mut reader, &progress)?;
     if let Some(bom) = decode::streams_as_utf8(&first, props.string("encoding")?) {
         first.drain(..bom);
         return Ok(Records::new(StreamingCollection::new(
@@ -161,14 +156,14 @@ pub(crate) fn records_at<'a>(
             done,
             options,
             path.to_vec(),
-            props.progress(),
+            progress,
         )?));
     }
     let mut bytes = first;
-    reader
-        .read_to_end(&mut bytes)
-        .map_err(|error| FormatError::io(&error))?;
-    let text = Arc::from(decode::decode_document(&bytes, props.string("encoding")?)?);
+    props
+        .progress()
+        .read_into(&mut reader, &mut bytes, FormatError::io)?;
+    let text = Arc::new(decode::decode_document(&bytes, props.string("encoding")?)?.into_owned());
     drop(bytes);
     Ok(Records::new(
         CollectionReader::new(text, options, path.to_vec(), props.progress())?.selecting(),
@@ -487,6 +482,64 @@ mod tests {
         }
         let doc = "<!DOCTYPE d [<!ELEMENT d (#PCDATA)><!ATTLIST d a CDATA 'v'>]><d/>";
         assert_eq!(json(&read_str(doc, &ignored).unwrap()), r#"{"d":null}"#);
+    }
+
+    #[test]
+    fn skipped_elements_still_obey_nil_content_rules() {
+        let props = Properties::new();
+        let path = ["r".to_owned(), "item".to_owned()];
+        for body in [
+            "x",
+            "<![CDATA[x]]>",
+            "<!-- comment -->",
+            "<?pi x?>x",
+            "<child/>ok",
+        ] {
+            let input = format!(
+                r#"<r xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><skip i:nil="true">{body}</skip><item/></r>"#
+            );
+            let streamed =
+                crate::read_records_at("application/xml", input.as_bytes(), &props, &path)
+                    .unwrap()
+                    .collect::<Result<Vec<_>>>();
+            match read(input.as_bytes(), &props) {
+                Ok(_) => assert_eq!(streamed.unwrap().len(), 1),
+                Err(error) => assert_eq!(streamed.unwrap_err(), error),
+            }
+        }
+    }
+
+    #[test]
+    fn streams_a_complete_record_before_reading_the_next_piece() {
+        use std::io::Read;
+        struct Pause;
+        impl Read for Pause {
+            fn read(&mut self, _: &mut [u8]) -> std::io::Result<usize> {
+                Err(std::io::Error::other("read past the first record"))
+            }
+        }
+        let path = ["r".to_owned(), "p".to_owned()];
+        for prefix in [
+            "",
+            "\u{feff}",
+            "<?xml version='1.0'?>",
+            "<!DOCTYPE r [<!ENTITY x 'a]>b'>]>",
+        ] {
+            for item in ["<p>first</p>", "<p/>"] {
+                let part = format!("{prefix}<r>{item}");
+                let mut records = crate::read_records_at(
+                    "application/xml",
+                    part.as_bytes().chain(Pause),
+                    &Properties::new(),
+                    &path,
+                )
+                .unwrap();
+                let first = records.next().unwrap().unwrap();
+                let value = first.as_object().unwrap().get("p").unwrap();
+                assert_eq!(value.as_str(), (item != "<p/>").then_some("first"));
+                assert!(records.next().unwrap().is_err());
+            }
+        }
     }
 
     #[test]

@@ -401,7 +401,7 @@ impl Parser<'_> {
             }
         }
         Some(Type::Object(ObjectType {
-            fields,
+            fields: fields.into(),
             closed,
             ordered: false,
         }))
@@ -530,7 +530,7 @@ fn named_alias(name: &str, target: Type) -> Type {
 
 fn object(fields: Vec<FieldType>) -> Type {
     Type::Object(ObjectType {
-        fields,
+        fields: fields.into(),
         closed: false,
         ordered: false,
     })

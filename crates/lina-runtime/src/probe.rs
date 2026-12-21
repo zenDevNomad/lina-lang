@@ -175,10 +175,10 @@ impl Node {
                             group, captures, ..
                         } => {
                             captures.iter().for_each(|capture| capture.visit(f));
-                            group.templates[visited..]
+                            group.templates()[visited..]
                                 .iter()
                                 .for_each(|template| template.visit(f));
-                            visited = group.templates.len();
+                            visited = group.templates().len();
                         }
                     }
                 }
@@ -197,7 +197,7 @@ impl Node {
             Node::As { value, options, .. } => {
                 value.visit(f);
                 if let Some(options) = options {
-                    options.visit(f);
+                    options.expr.visit(f);
                 }
             }
             Node::Metadata {

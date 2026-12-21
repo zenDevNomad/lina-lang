@@ -5,12 +5,18 @@
 //! text. A character outside the Basic Multilingual Plane, such as an emoji,
 //! is one `char`, four bytes and two UTF-16 units.
 
-use tower_lsp::lsp_types::{Position, TextDocumentContentChangeEvent};
+use std::cell::Cell;
+
+use lina_diagnostics::Span;
+use tower_lsp::lsp_types::{Position, Range, TextDocumentContentChangeEvent};
 
 /// Line starts of a text, for repeated conversions on one document.
 pub(crate) struct LineIndex<'a> {
     text: &'a str,
     starts: Vec<usize>,
+    /// Successive spans (notably semantic tokens) usually move forward.
+    /// Do not recount the prefix of a long line for every endpoint.
+    last: Cell<(usize, usize)>,
 }
 
 impl<'a> LineIndex<'a> {
@@ -22,7 +28,11 @@ impl<'a> LineIndex<'a> {
                 .filter(|(_, byte)| *byte == b'\n')
                 .map(|(index, _)| index + 1),
         );
-        LineIndex { text, starts }
+        LineIndex {
+            text,
+            starts,
+            last: Cell::new((0, 0)),
+        }
     }
 
     /// The position of a byte offset. Offsets past the end clamp to the end;
@@ -31,8 +41,27 @@ impl<'a> LineIndex<'a> {
         let offset = floor_char_boundary(self.text, offset.min(self.text.len()));
         let line = self.starts.partition_point(|start| *start <= offset) - 1;
         let start = self.starts[line];
-        let character: usize = self.text[start..offset].chars().map(char::len_utf16).sum();
+        let (previous, column) = self.last.get();
+        let (from, units) = if (start..=offset).contains(&previous) {
+            (previous, column)
+        } else {
+            (start, 0)
+        };
+        let character = units
+            + self.text[from..offset]
+                .chars()
+                .map(char::len_utf16)
+                .sum::<usize>();
+        self.last.set((offset, character));
         Position::new(to_u32(line), to_u32(character))
+    }
+
+    pub(crate) fn range(&self, span: Span) -> Range {
+        Range::new(self.position(span.start), self.position(span.end))
+    }
+
+    pub(crate) fn line(&self, offset: usize) -> u32 {
+        to_u32(self.starts.partition_point(|start| *start <= offset) - 1)
     }
 
     /// The byte offset of a position. A character past the end of its line
@@ -112,6 +141,22 @@ fn to_u32(value: usize) -> u32 {
 mod tests {
     use super::*;
     use tower_lsp::lsp_types::Range;
+
+    #[test]
+    fn repeated_positions_can_jump_back_over_crlf_and_surrogate_pairs() {
+        let source = "a😀z\r\nα🧡\nb";
+        let index = LineIndex::new(source);
+        for offset in (0..=source.len() + 1).chain((0..=source.len()).rev()) {
+            let prefix = &source[..source.floor_char_boundary(offset.min(source.len()))];
+            let line = prefix.matches('\n').count();
+            let column = prefix.rsplit('\n').next().unwrap().encode_utf16().count();
+            assert_eq!(
+                index.position(offset),
+                Position::new(line as u32, column as u32)
+            );
+            assert_eq!(index.line(offset), line as u32);
+        }
+    }
 
     #[test]
     fn counts_utf16_units() {

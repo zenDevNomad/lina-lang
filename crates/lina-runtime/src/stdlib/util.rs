@@ -146,6 +146,13 @@ pub fn char_offset_checked(
     text: &str,
     index: usize,
 ) -> Result<usize> {
+    // A short prefix should not have to count a whole 64 KiB piece.
+    if index <= TEXT_PIECE / 4 {
+        return Ok(text
+            .char_indices()
+            .nth(index)
+            .map_or(text.len(), |(at, _)| at));
+    }
     let mut count = 0;
     let mut start = 0;
     while start < text.len() {
@@ -187,12 +194,12 @@ pub fn count_matches_checked(
 /// The text of a value that stands for text: a String, a Key (its name)
 /// or a literal String type. Nothing else is text, so `upper(3)` fails:
 /// `3 as String`, `"$(3)"` and `toString(3)` write a value as text.
-pub fn coerced_text(value: &Value) -> Option<String> {
+pub fn coerced_text(value: &Value) -> Option<lina_value::Str> {
     match value.plain() {
-        Value::String(text) => Some(text.to_string()),
-        Value::Key(key) => Some(key.name.to_string()),
+        Value::String(text) => Some(text.clone()),
+        Value::Key(key) => Some(key.name.clone()),
         Value::Type(ty) => match &*ty.resolved() {
-            Type::Literal(Value::String(text)) => Some(text.to_string()),
+            Type::Literal(Value::String(text)) => Some(text.clone()),
             _ => None,
         },
         _ => None,
@@ -413,9 +420,23 @@ pub fn from_chars(chars: &[char]) -> String {
     chars.iter().collect()
 }
 
-/// The character index of a byte offset.
-pub fn char_index(text: &str, byte_offset: usize) -> usize {
-    text[..byte_offset].chars().count()
+/// A Unicode scalar and its byte offset. Negative positions count from
+/// the end, including when a character takes multiple bytes.
+pub fn character_at(text: &str, position: i64) -> Option<(usize, char)> {
+    let index = if position < 0 {
+        position.unsigned_abs() - 1
+    } else {
+        position as u64
+    };
+    let n = usize::try_from(index).ok()?;
+    if n >= text.len() {
+        return None;
+    }
+    if position < 0 {
+        text.char_indices().nth_back(n)
+    } else {
+        text.char_indices().nth(n)
+    }
 }
 
 /// Runs a step of a recursive walk over a value, growing the stack when it
@@ -485,7 +506,9 @@ pub(crate) fn arg_at(args: &[Value], index: usize) -> &Value {
 /// A String argument (or a Key, as its name); other values fail.
 pub fn text_arg(args: &[Value], index: usize) -> Result<String> {
     let value = args.get(index).unwrap_or(&lina_value::NULL);
-    coerced_text(value).ok_or_else(|| expecting("String", value.plain()).for_argument())
+    coerced_text(value)
+        .map(|s| s.to_string())
+        .ok_or_else(|| expecting("String", value.plain()).for_argument())
 }
 
 /// A character encoding, by its standard name.
@@ -963,6 +986,25 @@ pub fn printed_param_names(module: &str, name: &str) -> Option<Vec<String>> {
 
 #[cfg(test)]
 mod clamp_tests {
+    #[test]
+    fn signed_character_offsets_agree_with_indexed_scalars() {
+        for text in ["", "ascii", "💚", "🇦🇹e\u{301}é\r\n𐐷"] {
+            let indices = text.char_indices().collect::<Vec<_>>();
+            for position in (-30i64..=30).chain([i64::MIN, i64::MAX]) {
+                let index = if position < 0 {
+                    indices.len() as i64 + position
+                } else {
+                    position
+                };
+                let expected = usize::try_from(index)
+                    .ok()
+                    .and_then(|i| indices.get(i))
+                    .copied();
+                assert_eq!(super::character_at(text, position), expected);
+            }
+        }
+    }
+
     #[test]
     fn counts_clamp_instead_of_wrapping() {
         assert_eq!(super::clamp_usize(-5), 0);

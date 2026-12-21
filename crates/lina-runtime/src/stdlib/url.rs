@@ -212,7 +212,7 @@ fn compose(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Value
         return Err(expecting("Array<String>", arg_at(args, 1).plain()));
     };
     // Only text is joined: `[42]` fails (write `["$(42)"]`).
-    let part = |value: &Value| -> Result<String> {
+    let part = |value: &Value| -> Result<lina_value::Str> {
         crate::stdlib::util::coerced_text(value).ok_or_else(|| expecting("String", value))
     };
     let text = part;

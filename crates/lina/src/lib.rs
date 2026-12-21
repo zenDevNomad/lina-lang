@@ -46,7 +46,7 @@ pub use io::{
 pub use lina_runtime::AllocationCount;
 pub use lina_runtime::cost;
 pub use lina_runtime::probe::{Probe, ProbePoint};
-pub use lina_runtime::stream::{FoldKind, StageKind};
+pub use lina_runtime::stream::{FoldKind, ProjectionPlan, StageKind};
 pub use lina_runtime::{
     ErrorKind, Host, InputSource, Limits, LogLevel, NoHost, Privilege, Result as RuntimeResult,
     RunOptions, RuntimeError,
@@ -813,6 +813,7 @@ impl Script {
 
     /// Type checker warnings: type errors in untyped Lina code.
     pub fn warnings(&self) -> Vec<Warning> {
+        let mut locations = diagnostic::Locations::new(&self.inner.source);
         self.inner
             .program
             .warnings()
@@ -823,8 +824,7 @@ impl Script {
                     code: warning.code,
                     message: warning.message.clone(),
                     span: warning.span,
-                    location: in_main
-                        .then(|| Location::of(&self.inner.source, warning.span.start as usize)),
+                    location: in_main.then(|| locations.at(warning.span.start as usize)),
                     module: if in_main {
                         self.inner.name.clone()
                     } else {

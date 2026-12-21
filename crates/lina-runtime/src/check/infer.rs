@@ -45,6 +45,10 @@ impl Ty {
     }
 }
 
+/// Segments from leaf to root. A quoted name can itself contain dots.
+type FieldPath = smallvec::SmallVec<[String; 2]>;
+type Facts = HashMap<FieldPath, Ty>;
+
 #[derive(Clone, Debug)]
 struct Local {
     ty: Ty,
@@ -74,8 +78,8 @@ pub(crate) struct Checker<'m, 'r> {
     import_blocks: Vec<Span>,
     /// Narrowed types of names and field paths (`payload.a` after `payload.a
     /// != null`), innermost last.
-    facts: Vec<HashMap<String, Ty>>,
-    vars: HashMap<String, Cached>,
+    facts: Vec<Facts>,
+    vars: HashMap<&'m str, (&'m tree::VarDecl, Option<Cached>)>,
     funs: HashMap<String, Vec<FunInfo<'m>>>,
     /// While positive, diagnostics are dropped (types computed twice).
     quiet: usize,
@@ -84,6 +88,7 @@ pub(crate) struct Checker<'m, 'r> {
     inferred_args: Vec<(Span, Ty)>,
     depth: usize,
     pub diagnostics: Vec<Diagnostic>,
+    reported: HashMap<Span, smallvec::SmallVec<[usize; 1]>>,
 }
 
 /// How deeply expressions nest before the checker stops looking (`Any`).
@@ -103,9 +108,12 @@ impl<'m, 'r> Checker<'m, 'r> {
             inferred_args: Vec::new(),
             depth: 0,
             diagnostics: Vec::new(),
+            reported: HashMap::new(),
         };
         for directive in &module.directives {
-            if let tree::Directive::Fun(fun) = directive {
+            if let tree::Directive::Var(var) = directive {
+                checker.vars.entry(&var.name.name).or_insert((var, None));
+            } else if let tree::Directive::Fun(fun) = directive {
                 let signature = checker.fun_signature(fun);
                 checker
                     .funs
@@ -148,15 +156,11 @@ impl<'m, 'r> Checker<'m, 'r> {
         if self.quiet > 0 {
             return;
         }
-        // A function type shows without backticks, and a long type cut
-        // in the middle.
-        if self
-            .diagnostics
-            .iter()
-            .any(|known| known.span == span && known.message == message)
-        {
+        let here = self.reported.entry(span).or_default();
+        if here.iter().any(|&i| self.diagnostics[i].message == message) {
             return;
         }
+        here.push(self.diagnostics.len());
         self.diagnostics.push(Diagnostic {
             code,
             message,
@@ -191,9 +195,9 @@ impl<'m, 'r> Checker<'m, 'r> {
         self.scopes.iter().rev().find_map(|scope| scope.get(name))
     }
 
-    fn fact(&self, path: &str) -> Option<Ty> {
+    fn fact(&self, path: &FieldPath) -> Option<Ty> {
         // `x != null` says nothing about an inner `x` that shadows it.
-        let root = path.split('.').next().unwrap_or(path);
+        let root = path.last()?;
         let bound = self.local(root).map_or(0, |local| local.facts);
         self.facts[bound.min(self.facts.len())..]
             .iter()
@@ -239,25 +243,18 @@ impl<'m, 'r> Checker<'m, 'r> {
     }
 
     fn global_var(&mut self, name: &str) -> Ty {
-        match self.vars.get(name) {
-            Some(Cached::Done(ty)) => return ty.clone(),
-            Some(Cached::Running) => return Ty::any(),
-            None => {}
-        }
-        let Some(var) = self
-            .module
-            .directives
-            .iter()
-            .find_map(|directive| match directive {
-                tree::Directive::Var(var) if var.name.name == name => Some(var),
-                _ => None,
-            })
-        else {
+        let Some((var, cached)) = self.vars.get_mut(name) else {
             return Ty::any();
         };
-        self.vars.insert(name.to_owned(), Cached::Running);
+        match cached {
+            Some(Cached::Done(ty)) => return ty.clone(),
+            Some(Cached::Running) => return Ty::any(),
+            None => *cached = Some(Cached::Running),
+        }
+        let var = *var;
         let ty = self.at_module_level(|checker| checker.var_value(var));
-        self.vars.insert(name.to_owned(), Cached::Done(ty.clone()));
+        self.vars
+            .insert(&var.name.name, (var, Some(Cached::Done(ty.clone()))));
         ty
     }
 
@@ -365,19 +362,24 @@ impl<'m, 'r> Checker<'m, 'r> {
     // ---- expressions ----
 
     pub(crate) fn infer(&mut self, expr: &tree::Expr) -> Ty {
+        self.infer_with(expr, None)
+    }
+
+    fn infer_with(&mut self, expr: &tree::Expr, branches: Option<&mut (Facts, Facts)>) -> Ty {
         if self.depth > MAX_DEPTH || crate::compile::compile_stops_now() {
             return Ty::any();
         }
         self.depth += 1;
-        let ty = stacker::maybe_grow(64 * 1024, 1024 * 1024, || self.infer_kind(expr));
+        let ty = stacker::maybe_grow(64 * 1024, 1024 * 1024, || self.infer_kind(expr, branches));
         self.depth -= 1;
         super::record::note(self.module, expr.span, &ty.ty, self.quiet > 0);
         ty
     }
 
-    fn infer_kind(&mut self, expr: &tree::Expr) -> Ty {
+    fn infer_kind(&mut self, expr: &tree::Expr, branches: Option<&mut (Facts, Facts)>) -> Ty {
         let span = expr.span;
-        if let Some(path) = path_of(expr)
+        if !self.facts.is_empty()
+            && let Some(path) = path_of(expr)
             && let Some(fact) = self.fact(&path)
         {
             // Still check the parts of the path (index expressions).
@@ -456,13 +458,20 @@ impl<'m, 'r> Checker<'m, 'r> {
             }
             tree::ExprKind::Object(members) => self.object(members),
             tree::ExprKind::Unary { op, operand } => {
-                let operand_ty = self.infer(operand);
                 match op {
                     tree::UnaryOp::Not => {
+                        let operand_ty = if let Some(out) = branches {
+                            let ty = self.infer_with(operand, Some(out));
+                            std::mem::swap(&mut out.0, &mut out.1);
+                            ty
+                        } else {
+                            self.infer(operand)
+                        };
                         self.check_boolean(&operand_ty, operand.span, "the operand of `!`");
                         Ty::new(Type::Boolean, operand_ty.typed)
                     }
                     tree::UnaryOp::Neg => {
+                        let operand_ty = self.infer(operand);
                         let ty = match &operand_ty.ty {
                             Type::Literal(value) => match &crate::ops::negate(value) {
                                 // A negated zero shows as written: `-0`.
@@ -528,7 +537,9 @@ impl<'m, 'r> Checker<'m, 'r> {
                     }
                 }
             }
-            tree::ExprKind::Binary { op, left, right } => self.binary(*op, left, right, span),
+            tree::ExprKind::Binary { op, left, right } => {
+                self.binary(*op, left, right, span, branches)
+            }
             tree::ExprKind::Call { callee, args, .. } => self.call(callee, args, span),
             tree::ExprKind::Lambda {
                 params, ret, body, ..
@@ -603,9 +614,16 @@ impl<'m, 'r> Checker<'m, 'r> {
                 let declared = self.declared(ty);
                 Ty::new(declared, true)
             }
-            tree::ExprKind::Is { value, .. } => {
-                let value = self.infer(value);
-                Ty::new(Type::Boolean, value.typed)
+            tree::ExprKind::Is { value, ty } => {
+                let current = self.infer(value);
+                if let Some((yes, no)) = branches
+                    && let Some(path) = path_of(value)
+                {
+                    let (inside, outside) = split_by(&current.ty, &self.declared(ty));
+                    yes.insert(path.clone(), Ty::new(inside, current.typed));
+                    no.insert(path, Ty::new(outside, current.typed));
+                }
+                Ty::new(Type::Boolean, current.typed)
             }
             tree::ExprKind::Metadata { value, metadata } => {
                 let value = self.infer(value);
@@ -743,7 +761,7 @@ impl<'m, 'r> Checker<'m, 'r> {
         }
         Ty::new(
             bounded(Type::Object(ObjectType {
-                fields,
+                fields: fields.into(),
                 closed,
                 ordered: false,
             })),
@@ -753,88 +771,82 @@ impl<'m, 'r> Checker<'m, 'r> {
 
     // ---- conditions and narrowing ----
 
-    /// The type of an expression without reporting anything, for
-    /// narrowing.
-    fn peek(&mut self, expr: &tree::Expr) -> Ty {
-        self.quiet += 1;
-        let ty = self.infer(expr);
-        self.quiet -= 1;
-        ty
+    /// Infer the condition and record what must be true in either branch.
+    fn condition(&mut self, expr: &tree::Expr) -> (Ty, (Facts, Facts)) {
+        let mut branches = Default::default();
+        let ty = self.infer_with(expr, Some(&mut branches));
+        (ty, branches)
     }
 
-    /// What a condition tells about names and paths when it holds and when
-    /// it does not.
-    fn narrowing(&mut self, condition: &tree::Expr) -> (HashMap<String, Ty>, HashMap<String, Ty>) {
-        let mut then = HashMap::new();
-        let mut otherwise = HashMap::new();
-        match &condition.kind {
-            tree::ExprKind::Binary { op, left, right }
-                if matches!(op, tree::BinaryOp::Eq | tree::BinaryOp::NotEq) =>
-            {
-                let (subject, other) = if matches!(right.kind, tree::ExprKind::Null) {
-                    (left, right)
-                } else {
-                    (right, left)
-                };
-                if matches!(other.kind, tree::ExprKind::Null)
-                    && let Some(path) = path_of(subject)
-                {
-                    let current = self.peek(subject);
-                    let present = Ty::new(non_null(&current.ty), current.typed);
-                    let absent = Ty::new(Type::Null, current.typed);
-                    if *op == tree::BinaryOp::NotEq {
-                        then.insert(path.clone(), present);
-                        otherwise.insert(path, absent);
-                    } else {
-                        then.insert(path.clone(), absent);
-                        otherwise.insert(path, present);
-                    }
-                }
-            }
-            tree::ExprKind::Is { value, ty } => {
-                if let Some(path) = path_of(value) {
-                    let current = self.peek(value);
-                    let tested = self.declared(ty);
-                    let (inside, outside) = split_by(&current.ty, &tested);
-                    then.insert(path.clone(), Ty::new(inside, current.typed));
-                    otherwise.insert(path, Ty::new(outside, current.typed));
-                }
-            }
-            tree::ExprKind::Binary {
-                op: tree::BinaryOp::And,
-                left,
-                right,
-            } => {
-                let (left_then, _) = self.narrowing(left);
-                self.facts.push(left_then.clone());
-                let (right_then, _) = self.narrowing(right);
-                self.facts.pop();
-                then = left_then;
-                then.extend(right_then);
-            }
-            tree::ExprKind::Binary {
-                op: tree::BinaryOp::Or,
-                left,
-                right,
-            } => {
-                let (_, left_else) = self.narrowing(left);
-                self.facts.push(left_else.clone());
-                let (_, right_else) = self.narrowing(right);
-                self.facts.pop();
-                otherwise = left_else;
-                otherwise.extend(right_else);
-            }
-            tree::ExprKind::Unary {
-                op: tree::UnaryOp::Not,
-                operand,
-            } => {
-                let (inner_then, inner_else) = self.narrowing(operand);
-                then = inner_else;
-                otherwise = inner_then;
-            }
-            _ => {}
+    /// The caller can reuse the guard when extending a chain. Empty
+    /// frames would force field paths to be built even without a guard.
+    fn under<T>(&mut self, facts: Facts, f: impl FnOnce(&mut Self) -> T) -> (T, Facts) {
+        if facts.is_empty() {
+            return (f(self), facts);
         }
-        (then, otherwise)
+        self.facts.push(facts);
+        let result = f(self);
+        (result, self.facts.pop().unwrap_or_default())
+    }
+
+    /// The parser associates logical operators to the left. Walk that
+    /// spine in source order so the first guard is still checked on long
+    /// chains. The nested operands keep the usual inference depth limit.
+    fn logical(
+        &mut self,
+        op: tree::BinaryOp,
+        mut left: &tree::Expr,
+        right: &tree::Expr,
+        branches: Option<&mut (Facts, Facts)>,
+    ) -> Ty {
+        use tree::BinaryOp::{And, Or};
+        let mut inner = Vec::new();
+        while let tree::ExprKind::Binary {
+            op: op @ (And | Or),
+            left: head,
+            right,
+        } = &left.kind
+        {
+            if crate::compile::compile_stops() {
+                return Ty::any();
+            }
+            inner.push((*op, &**right, Some(left.span)));
+            left = head;
+        }
+        let (first, mut facts) = self.condition(left);
+        self.check_boolean(&first, left.span, "an operand of `&&` or `||`");
+        let mut typed = first.typed;
+        for (op, operand, span) in inner.into_iter().rev().chain([(op, right, None)]) {
+            if crate::compile::compile_stops_now() {
+                return Ty::any();
+            }
+            let and = op == And;
+            let guard = if and { facts.0 } else { facts.1 };
+            let mut next = (Facts::new(), Facts::new());
+            let need_facts = span.is_some() || branches.is_some();
+            let (ty, mut known) = self.under(guard, |c| {
+                c.infer_with(operand, need_facts.then_some(&mut next))
+            });
+            self.check_boolean(&ty, operand.span, "an operand of `&&` or `||`");
+            typed |= ty.typed;
+            if let Some(span) = span {
+                super::record::note(self.module, span, &Type::Boolean, self.quiet > 0);
+            }
+            // Only the true branch of AND, or the false branch of OR,
+            // establishes both operands' facts. The right side refines
+            // earlier facts about the same path.
+            facts = if and {
+                known.extend(next.0);
+                (known, Facts::new())
+            } else {
+                known.extend(next.1);
+                (Facts::new(), known)
+            };
+        }
+        if let Some(out) = branches {
+            *out = facts;
+        }
+        Ty::new(Type::Boolean, typed)
     }
 
     fn conditional(
@@ -843,15 +855,10 @@ impl<'m, 'r> Checker<'m, 'r> {
         then: &tree::Expr,
         otherwise: &tree::Expr,
     ) -> Ty {
-        let condition_ty = self.infer(condition);
+        let (condition_ty, (then_facts, else_facts)) = self.condition(condition);
         self.check_boolean(&condition_ty, condition.span, "the condition");
-        let (then_facts, else_facts) = self.narrowing(condition);
-        self.facts.push(then_facts);
-        let then_ty = self.infer(then);
-        self.facts.pop();
-        self.facts.push(else_facts);
-        let else_ty = self.infer(otherwise);
-        self.facts.pop();
+        let (then_ty, _) = self.under(then_facts, |c| c.infer(then));
+        let (else_ty, _) = self.under(else_facts, |c| c.infer(otherwise));
         let typed = then_ty.typed || else_ty.typed || condition_ty.typed;
         // The branch a literal condition selects is the only one the
         // checker takes.
@@ -948,14 +955,14 @@ impl<'m, 'r> Checker<'m, 'r> {
             if let (Some(path), Some(narrowed)) = (&path, &narrowed) {
                 facts.insert(path.clone(), Ty::new(narrowed.clone(), scrutinee.typed));
             }
-            self.facts.push(facts);
-            if let Some(guard) = guard {
-                self.infer(guard);
-                catch_all = catches_before;
-                covered = None;
-            }
-            let body = self.infer(&case.body);
-            self.facts.pop();
+            let (body, _) = self.under(facts, |c| {
+                if let Some(guard) = guard {
+                    c.infer(guard);
+                    catch_all = catches_before;
+                    covered = None;
+                }
+                c.infer(&case.body)
+            });
             self.pop();
             typed |= body.typed;
             results.push(body.ty);
@@ -1023,7 +1030,11 @@ impl<'m, 'r> Checker<'m, 'r> {
             })
             .collect();
         // An overloaded local `fun` has no single signature.
-        let overloaded = |name: &str| funs.iter().filter(|fun| fun.name.name == name).count() > 1;
+        let mut counts = HashMap::with_capacity(funs.len());
+        for fun in &funs {
+            *counts.entry(fun.name.name.as_str()).or_insert(0usize) += 1;
+        }
+        let overloaded = |name: &str| counts.get(name).is_some_and(|&n| n > 1);
         for fun in &funs {
             let ty = if overloaded(&fun.name.name) {
                 Type::Any
@@ -1159,21 +1170,11 @@ impl<'m, 'r> Checker<'m, 'r> {
         left: &tree::Expr,
         right: &tree::Expr,
         span: Span,
+        branches: Option<&mut (Facts, Facts)>,
     ) -> Ty {
         match op {
             tree::BinaryOp::And | tree::BinaryOp::Or => {
-                let left_ty = self.infer(left);
-                self.check_boolean(&left_ty, left.span, "an operand of `&&` or `||`");
-                let (then, otherwise) = self.narrowing(left);
-                self.facts.push(if op == tree::BinaryOp::And {
-                    then
-                } else {
-                    otherwise
-                });
-                let right_ty = self.infer(right);
-                self.check_boolean(&right_ty, right.span, "an operand of `&&` or `||`");
-                self.facts.pop();
-                return Ty::new(Type::Boolean, left_ty.typed || right_ty.typed);
+                return self.logical(op, left, right, branches);
             }
             tree::BinaryOp::Default => {
                 let left_ty = self.infer(left);
@@ -1206,6 +1207,27 @@ impl<'m, 'r> Checker<'m, 'r> {
             | tree::BinaryOp::Gt
             | tree::BinaryOp::GtEq => {
                 self.comparison(op, &left_ty, &right_ty, span);
+                Ty::new(Type::Boolean, typed)
+            }
+            tree::BinaryOp::Eq | tree::BinaryOp::NotEq => {
+                if let Some((yes, no)) = branches {
+                    let (subject, current, other) = if matches!(right.kind, tree::ExprKind::Null) {
+                        (left, left_ty, right)
+                    } else {
+                        (right, right_ty, left)
+                    };
+                    if matches!(other.kind, tree::ExprKind::Null)
+                        && let Some(path) = path_of(subject)
+                    {
+                        let (present, absent) = if op == tree::BinaryOp::NotEq {
+                            (yes, no)
+                        } else {
+                            (no, yes)
+                        };
+                        present.insert(path.clone(), Ty::new(non_null(&current.ty), current.typed));
+                        absent.insert(path, Ty::new(Type::Null, current.typed));
+                    }
+                }
                 Ty::new(Type::Boolean, typed)
             }
             _ => Ty::new(Type::Boolean, typed),
@@ -1628,49 +1650,8 @@ impl<'m, 'r> Checker<'m, 'r> {
         {
             return Some(position);
         }
-        // A union argument fits when each of its members fits an overload.
-        let unions: Vec<usize> = types
-            .iter()
-            .enumerate()
-            .filter(|(_, ty)| members(ty).len() > 1)
-            .map(|(index, _)| index)
-            .collect();
-        if let [index] = unions[..] {
-            let mut failing = Vec::new();
-            let mut first = None;
-            for member in members(&types[index]) {
-                let mut split = types.clone();
-                split[index] = member.clone();
-                match candidates
-                    .iter()
-                    .position(|candidate| fit_of(candidate, &split) != Fit::No)
-                {
-                    Some(position) => {
-                        first.get_or_insert(position);
-                    }
-                    None => failing.push(member),
-                }
-            }
-            if failing.is_empty() {
-                return first;
-            }
-            if candidates.len() == 1 {
-                let expected = &candidates[0].params[index].value;
-                let typed = true;
-                self.report(
-                    "LC017",
-                    format!(
-                        "expected `{}`, got `{}`",
-                        display(expected),
-                        display(&union(failing))
-                    ),
-                    args[index].span,
-                    typed,
-                );
-                return None;
-            }
-        }
-        // Report the first argument that fits no overload on its own.
+        // With one signature, diagnose the first argument that actually fails.
+        // A failure elsewhere would reject every split of an unrelated union.
         if candidates.len() == 1 {
             for (index, (param, arg)) in candidates[0].params.iter().zip(&types).enumerate() {
                 if fits(arg, &param.value, Mode::Argument) == Fit::No {
@@ -1692,6 +1673,36 @@ impl<'m, 'r> Checker<'m, 'r> {
                     );
                     return None;
                 }
+            }
+        }
+        // A union argument fits when each of its members fits an overload.
+        let unions: Vec<usize> = types
+            .iter()
+            .enumerate()
+            .filter(|(_, ty)| members(ty).len() > 1)
+            .map(|(index, _)| index)
+            .collect();
+        if let [index] = unions[..] {
+            let mut failed = false;
+            let mut first = None;
+            let mut split = types.clone();
+            for member in members(&types[index]) {
+                split[index] = member;
+                match candidates
+                    .iter()
+                    .position(|candidate| fit_of(candidate, &split) != Fit::No)
+                {
+                    Some(position) => {
+                        first.get_or_insert(position);
+                    }
+                    None => {
+                        failed = true;
+                        break;
+                    }
+                }
+            }
+            if !failed {
+                return first;
             }
         }
         self.report(
@@ -2236,6 +2247,20 @@ impl<'m, 'r> Checker<'m, 'r> {
     }
 
     fn field_selection(&mut self, target: &Ty, name: &str, span: Span, multi: bool) -> Type {
+        self.select_fields(target, name, span, multi, &mut Vec::new())
+    }
+
+    fn select_fields(
+        &mut self,
+        target: &Ty,
+        name: &str,
+        span: Span,
+        multi: bool,
+        active: &mut Vec<*const Type>,
+    ) -> Type {
+        if active.len() > MAX_DEPTH || crate::compile::compile_stops() {
+            return Type::Any;
+        }
         let mut results = Vec::new();
         let target_members = members(&target.ty);
         let mut missing_in = 0;
@@ -2245,11 +2270,7 @@ impl<'m, 'r> Checker<'m, 'r> {
             match &*resolved {
                 Type::Object(object) => {
                     objects += 1;
-                    match object
-                        .fields
-                        .iter()
-                        .find(|field| field.name.as_deref() == Some(name))
-                    {
+                    match object.fields.named(name) {
                         Some(field) => {
                             let value = if field.optional {
                                 union([field.value.clone(), Type::Null])
@@ -2279,10 +2300,22 @@ impl<'m, 'r> Checker<'m, 'r> {
                 }
                 Type::Array(item) => {
                     // `.name` on an array selects from its objects.
+                    // Array aliases can recurse through unions. The guard keeps
+                    // the resolved declaration alive for the entire descent.
+                    let resolved = item.resolved();
+                    let id = std::ptr::from_ref(&*resolved);
+                    if active.contains(&id) {
+                        results.push(Type::Any);
+                        continue;
+                    }
+                    active.push(id);
                     let inner = Ty::new((**item).clone(), target.typed);
                     self.quiet += 1;
-                    let selected = self.field_selection(&inner, name, span, multi);
+                    let selected = stacker::maybe_grow(64 * 1024, 1024 * 1024, || {
+                        self.select_fields(&inner, name, span, multi, active)
+                    });
                     self.quiet -= 1;
+                    active.pop();
                     results.push(match selected {
                         Type::Any => Type::Any,
                         selected => Type::Array(Box::new(non_null(&selected))),
@@ -2380,16 +2413,25 @@ impl<'m, 'r> Checker<'m, 'r> {
 }
 
 /// The field path an expression reads: `payload`, `payload.a.b`.
-fn path_of(expr: &tree::Expr) -> Option<String> {
-    match &expr.kind {
-        tree::ExprKind::Name(ident) => Some(ident.name.clone()),
-        tree::ExprKind::Select {
-            target,
-            selector: tree::Selector::Field(name),
-            modifier: tree::SelectorModifier::None,
-        } if name.namespace.is_none() => Some(format!("{}.{}", path_of(target)?, name.name)),
-        _ => None,
+fn path_of(mut expr: &tree::Expr) -> Option<FieldPath> {
+    let mut path = FieldPath::new();
+    while let tree::ExprKind::Select {
+        target,
+        selector: tree::Selector::Field(name),
+        modifier: tree::SelectorModifier::None,
+    } = &expr.kind
+    {
+        if name.namespace.is_some() {
+            return None;
+        }
+        path.push(name.name.clone());
+        expr = target;
     }
+    let tree::ExprKind::Name(ident) = &expr.kind else {
+        return None;
+    };
+    path.push(ident.name.clone());
+    Some(path)
 }
 
 /// The members of `ty` that fit `tested` and those that may not.
@@ -2439,11 +2481,7 @@ fn item_type(ty: &Type) -> Type {
 
 fn field_type(ty: &Type, name: &str) -> Option<Type> {
     match &*ty.resolved() {
-        Type::Object(object) => object
-            .fields
-            .iter()
-            .find(|field| field.name.as_deref() == Some(name))
-            .map(|field| field.value.clone()),
+        Type::Object(object) => object.fields.named(name).map(|field| field.value.clone()),
         _ => None,
     }
 }
@@ -2725,7 +2763,7 @@ fn bounded(ty: Type) -> Type {
     }
     match ty {
         Type::Object(_) => Type::Object(ObjectType {
-            fields: Vec::new(),
+            fields: Default::default(),
             closed: false,
             ordered: false,
         }),

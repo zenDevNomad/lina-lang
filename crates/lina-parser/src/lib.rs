@@ -7,7 +7,7 @@ mod cst;
 
 use std::borrow::Cow;
 
-pub use cst::parse_cst;
+pub use cst::{build_lossless_cst, parse_cst};
 use lina_ast::{
     Annotation, AnnotationDecl, BinaryOp, DoBlock, Expr, ExprKind, FunctionTypeParam, ImportDecl,
     ImportName, InputDecl, Lambda, MatchArm, Module, NamespaceDecl, ObjectField,
@@ -16,6 +16,7 @@ use lina_ast::{
     UnaryOp, UpdateCase, UpdateField, UpdateStep, VarDecl, quote_selector_name,
 };
 use lina_diagnostics::{Diagnostic, Span};
+pub use lina_lexer::Interpolations;
 use lina_lexer::lex;
 use lina_syntax::{Token, TokenKind};
 
@@ -30,7 +31,15 @@ pub struct Parse {
 const MAX_DIAGNOSTICS: usize = 100;
 
 pub fn parse(input: &str) -> Parse {
-    with_stack(|| parse_at(input, 0, false))
+    parse_indexed(input, &mut Interpolations::default())
+}
+
+/// Keeps interpolation boundaries for lowering.
+pub fn parse_indexed(input: &str, index: &mut Interpolations) -> Parse {
+    with_stack(|| {
+        let lexed = index.lex(input, 0);
+        parse_tokens(Cow::Owned(lexed.tokens), lexed.diagnostics, 0, None)
+    })
 }
 
 /// The stack the passes over a syntax tree get: [`with_stack`] makes sure
@@ -81,20 +90,50 @@ pub fn remaining_stack() -> Option<usize> {
 /// expressions are syntax errors.
 pub const MAX_DEPTH: u32 = Parser::MAX_DEPTH;
 
-/// Parses `input` as the expression of a string interpolation whose
+/// Parses the expression inside a string interpolation whose
 /// string is `depth` levels deep in its expression tree: the snippet's tree
 /// counts on top of that against [`MAX_DEPTH`]. The snippet is one
 /// expression, the body of the module returned; declarations and `---`
 /// are syntax errors.
-pub fn parse_nested(input: &str, depth: u32) -> Parse {
-    with_stack(|| parse_at(input, depth, true))
+pub fn parse_nested(
+    parent: &StringLiteral,
+    range: std::ops::Range<usize>,
+    depth: u32,
+    index: &mut Interpolations,
+) -> Parse {
+    with_stack(|| {
+        let start = range.start;
+        let lexed = index.lex(&parent.raw()[range], parent.span.start + start);
+        parse_tokens(
+            Cow::Owned(lexed.tokens),
+            lexed.diagnostics,
+            depth,
+            Some(parent),
+        )
+    })
 }
 
-fn parse_at(input: &str, depth: u32, expression: bool) -> Parse {
-    let lexed = lex(input);
-    let mut parser = Parser::new(Cow::Owned(lexed.tokens), &lexed.diagnostics);
+/// Parses a module and keeps the original token stream for callers that
+/// need comments and whitespace. Splitting a type's closing `>=` must not
+/// change the original tokens.
+pub fn parse_with_tokens(input: &str) -> (Parse, Vec<Token<'_>>) {
+    with_stack(|| {
+        let lexed = lex(input);
+        let parsed = parse_tokens(Cow::Borrowed(&lexed.tokens), lexed.diagnostics, 0, None);
+        (parsed, lexed.tokens)
+    })
+}
+
+fn parse_tokens<'a>(
+    tokens: Cow<'a, [Token<'a>]>,
+    mut diagnostics: Vec<Diagnostic>,
+    depth: u32,
+    parent: Option<&'a StringLiteral>,
+) -> Parse {
+    let mut parser = Parser::new(tokens, &diagnostics);
     parser.depth_base = depth;
-    let module = if expression {
+    parser.parent = parent;
+    let module = if parent.is_some() {
         parser.parse_expression_module()
     } else {
         parser.parse_module()
@@ -102,7 +141,6 @@ fn parse_at(input: &str, depth: u32, expression: bool) -> Parse {
 
     // Both lists are in source order, and the parser stops recording after
     // `MAX_DIAGNOSTICS`, so the first entries of the merged list are complete.
-    let mut diagnostics = lexed.diagnostics;
     diagnostics.extend(parser.diagnostics);
     diagnostics.sort_by_key(|diagnostic| diagnostic.span.start);
     let mut hidden = parser.unrecorded;
@@ -127,8 +165,10 @@ fn parse_at(input: &str, depth: u32, expression: bool) -> Parse {
 }
 
 struct Parser<'a> {
-    tokens: Cow<'a, [Token]>,
+    parent: Option<&'a StringLiteral>,
+    tokens: Cow<'a, [Token<'a>]>,
     cursor: usize,
+    previous: Span,
     diagnostics: Vec<Diagnostic>,
     /// Diagnostics dropped after `MAX_DIAGNOSTICS` were recorded.
     unrecorded: usize,
@@ -191,7 +231,7 @@ impl<'a> Parser<'a> {
     /// [`Parser::too_deep`]).
     pub const MAX_DEPTH: u32 = 2000;
 
-    fn new(tokens: Cow<'a, [Token]>, lexer_diagnostics: &[Diagnostic]) -> Self {
+    fn new(tokens: Cow<'a, [Token<'a>]>, lexer_diagnostics: &[Diagnostic]) -> Self {
         let lexer_error_regions = lexer_diagnostics
             .iter()
             .map(|diagnostic| {
@@ -204,6 +244,8 @@ impl<'a> Parser<'a> {
             })
             .collect();
         Self {
+            parent: None,
+            previous: tokens[0].span,
             tokens,
             cursor: 0,
             diagnostics: Vec::new(),
@@ -269,7 +311,7 @@ impl<'a> Parser<'a> {
                     self.error_here("`export` is only valid before `type`, `schema`, or `var`");
                 }
                 self.bump();
-                let version_token = self.current().clone();
+                let version_token = *self.current();
                 if matches!(
                     version_token.kind,
                     TokenKind::Number | TokenKind::String | TokenKind::Ident
@@ -284,7 +326,8 @@ impl<'a> Parser<'a> {
                                 ),
                         );
                     }
-                    version = Some(version_token.text.trim_matches(['"', '\'', '`']).to_owned());
+                    // The runtime distinguishes quoted levels from bare numbers.
+                    version = Some(version_token.text.to_owned());
                     version_span = Some(span);
                     self.bump();
                 } else {
@@ -476,7 +519,7 @@ impl<'a> Parser<'a> {
     /// `annotation Info(text: String, level: Number = 1)`
     fn parse_annotation_decl(&mut self) -> AnnotationDecl {
         let start = self.bump().span;
-        let name = self.bump().text;
+        let name = self.bump().text.to_owned();
         let params = if self.at(TokenKind::LParen) {
             self.parse_param_list("expected `)` after the annotation parameters")
         } else {
@@ -508,7 +551,7 @@ impl<'a> Parser<'a> {
     #[inline(never)]
     fn parse_namespace_decl(&mut self) -> NamespaceDecl {
         let start = self.bump().span;
-        let prefix = self.bump().text;
+        let prefix = self.bump().text.to_owned();
         let mut line = String::new();
         let mut end = self.previous_span();
         while let Some(token) = self.tokens.get(self.cursor) {
@@ -518,7 +561,7 @@ impl<'a> Parser<'a> {
             ) {
                 break;
             }
-            line.push_str(&token.text);
+            line.push_str(token.text);
             end = token.span;
             self.cursor += 1;
         }
@@ -560,7 +603,7 @@ impl<'a> Parser<'a> {
     fn parse_var_decl(&mut self, exported: bool) -> VarDecl {
         let start = self.bump().span;
         let name = if self.at(TokenKind::Ident) {
-            self.bump().text
+            self.bump().text.to_owned()
         } else {
             self.error_here("expected variable name");
             "_error".to_owned()
@@ -594,7 +637,7 @@ impl<'a> Parser<'a> {
             let start = self.bump().span;
             let (name, name_span) = if self.at_word() {
                 let token = self.bump();
-                (token.text, token.span)
+                (token.text.to_owned(), token.span)
             } else {
                 self.error_here("expected an annotation name after `@`");
                 ("_error".to_owned(), self.current().span)
@@ -607,7 +650,7 @@ impl<'a> Parser<'a> {
                     let label = if self.at_word() && self.nth(1).kind == TokenKind::Assign {
                         let token = self.bump();
                         self.bump();
-                        Some((token.text, token.span))
+                        Some((token.text.to_owned(), token.span))
                     } else {
                         None
                     };
@@ -653,7 +696,7 @@ impl<'a> Parser<'a> {
                 if self.at(TokenKind::Ident) {
                     let alias = self.bump();
                     end = alias.span;
-                    alias.text
+                    alias.text.to_owned()
                 } else {
                     self.error_here("expected a module alias after `as`");
                     "_error".to_owned()
@@ -700,7 +743,7 @@ impl<'a> Parser<'a> {
                 String::new()
             }
         } else if self.at(TokenKind::Star) {
-            self.bump().text
+            self.bump().text.to_owned()
         } else if self.at(TokenKind::Ident) {
             // `import a, b as c from m`: a list of names, read as one when
             // the path turns out to be unquoted.
@@ -726,10 +769,10 @@ impl<'a> Parser<'a> {
         };
 
         self.expect(TokenKind::KwFrom, "expected `from` in import declaration");
-        let path_token = self.current().clone();
+        let path_token = *self.current();
         let (path, quoted, end) = if self.at(TokenKind::String) {
             self.bump();
-            (unescape_string(&path_token.text), true, path_token.span)
+            (unescape_string(path_token.text), true, path_token.span)
         } else if self.at(TokenKind::Ident) {
             let (path, span) = self.parse_module_path();
             (path, false, span)
@@ -779,7 +822,7 @@ impl<'a> Parser<'a> {
             if self.at(TokenKind::Ident) {
                 let alias = self.bump();
                 name_span = name_span.join(alias.span);
-                Some(alias.text)
+                Some(alias.text.to_owned())
             } else {
                 self.error_here("expected a local name after `as`");
                 None
@@ -788,7 +831,7 @@ impl<'a> Parser<'a> {
             None
         };
         ImportName {
-            name: token.text,
+            name: token.text.to_owned(),
             alias,
             span: name_span,
         }
@@ -797,7 +840,7 @@ impl<'a> Parser<'a> {
     /// `lina::core::Strings`: an unquoted module path, as written.
     fn parse_module_path(&mut self) -> (String, Span) {
         let first = self.bump();
-        let (mut path, mut span) = (first.text, first.span);
+        let (mut path, mut span) = (first.text.to_owned(), first.span);
         while self.at(TokenKind::ColonColon) {
             self.bump();
             if !self.at_word() {
@@ -806,7 +849,7 @@ impl<'a> Parser<'a> {
             }
             let segment = self.bump();
             path.push_str("::");
-            path.push_str(&segment.text);
+            path.push_str(segment.text);
             span = span.join(segment.span);
         }
         (path, span)
@@ -815,7 +858,7 @@ impl<'a> Parser<'a> {
     fn parse_input_decl(&mut self) -> InputDecl {
         let start = self.bump().span;
         let name = if self.at(TokenKind::Ident) {
-            self.bump().text
+            self.bump().text.to_owned()
         } else {
             self.error_here("expected input name");
             "_error".to_owned()
@@ -865,7 +908,7 @@ impl<'a> Parser<'a> {
     fn parse_schema_decl(&mut self, exported: bool) -> SchemaDecl {
         let start = self.bump().span;
         let name = if self.at(TokenKind::Ident) {
-            self.bump().text
+            self.bump().text.to_owned()
         } else {
             self.error_here("expected schema name");
             "_error".to_owned()
@@ -875,10 +918,10 @@ impl<'a> Parser<'a> {
             (self.parse_type_expr(), None)
         } else if self.at(TokenKind::KwFrom) {
             self.bump();
-            let path_token = self.current().clone();
+            let path_token = *self.current();
             let path = if self.at(TokenKind::String) {
                 self.bump();
-                unescape_string(&path_token.text)
+                unescape_string(path_token.text)
             } else {
                 self.error_here("expected quoted schema path");
                 String::new()
@@ -921,7 +964,7 @@ impl<'a> Parser<'a> {
                 text.push(' ');
             }
             previous_end = Some(token.span.end);
-            text.push_str(&token.text);
+            text.push_str(token.text);
         }
         text
     }
@@ -929,7 +972,7 @@ impl<'a> Parser<'a> {
     fn parse_type_alias_decl(&mut self, exported: bool) -> TypeAliasDecl {
         let start = self.bump().span;
         let name = if self.at(TokenKind::Ident) {
-            self.bump().text
+            self.bump().text.to_owned()
         } else {
             self.error_here("expected type name");
             "_error".to_owned()
@@ -1194,7 +1237,7 @@ impl<'a> Parser<'a> {
                 expr = Expr::new(
                     ExprKind::InfixCall {
                         left: Box::new(expr),
-                        function: word.text,
+                        function: word.text.to_owned(),
                         function_span: word.span,
                         right: Box::new(function),
                     },
@@ -1248,9 +1291,9 @@ impl<'a> Parser<'a> {
         } else {
             let token = self.bump();
             let key = if token.kind == TokenKind::String {
-                unescape_string(&token.text)
+                unescape_string(token.text)
             } else {
-                token.text
+                token.text.to_owned()
             };
             ObjectField::new(key, Expr::new(ExprKind::Error, key_start), key_start)
         };
@@ -1390,7 +1433,7 @@ impl<'a> Parser<'a> {
             if self.at(TokenKind::LParen) {
                 self.bump();
                 if self.at(TokenKind::Ident) {
-                    binding = Some(self.bump().text);
+                    binding = Some(self.bump().text.to_owned());
                 } else {
                     self.error_here("expected the value binding");
                 }
@@ -1399,14 +1442,14 @@ impl<'a> Parser<'a> {
                     "expected `,` between the value and index bindings",
                 );
                 if self.at(TokenKind::Ident) {
-                    index_binding = Some(self.bump().text);
+                    index_binding = Some(self.bump().text.to_owned());
                 } else {
                     self.error_here("expected the index binding");
                 }
                 self.expect(TokenKind::RParen, "expected `)` after the bindings");
                 self.bump_at();
             } else if self.at(TokenKind::Ident) {
-                binding = Some(self.bump().text);
+                binding = Some(self.bump().text.to_owned());
                 self.bump_at();
             }
             let path = self.parse_update_steps();
@@ -1634,7 +1677,7 @@ impl<'a> Parser<'a> {
         Expr::new(
             ExprKind::InfixCall {
                 left: Box::new(start),
-                function: function.text,
+                function: function.text.to_owned(),
                 function_span: function.span,
                 right: Box::new(end),
             },
@@ -1707,9 +1750,9 @@ impl<'a> Parser<'a> {
                 {
                     last += 2;
                 }
-                upper(&next.text)
-                    || (last > 0 && upper(&token(last).text))
-                    || (token(1).kind == TokenKind::Dot && upper(&token(2).text))
+                upper(next.text)
+                    || (last > 0 && upper(token(last).text))
+                    || (token(1).kind == TokenKind::Dot && upper(token(2).text))
             }
             // `x is null` is the type test, whose type reports that
             // `null` is not a type, not a call of a function `is`.
@@ -1797,7 +1840,7 @@ impl<'a> Parser<'a> {
         Expr::new(
             ExprKind::InfixCall {
                 left: Box::new(left),
-                function: function.text,
+                function: function.text.to_owned(),
                 function_span: function.span,
                 right: Box::new(right),
             },
@@ -2284,9 +2327,9 @@ impl<'a> Parser<'a> {
         let caret = self.bump();
         let adjacent = self.current().span.start == caret.span.end;
         let name = if adjacent && self.at_word() {
-            Some(self.bump().text)
+            Some(self.bump().text.to_owned())
         } else if adjacent && self.at(TokenKind::String) {
-            Some(unescape_string(&self.bump().text))
+            Some(unescape_string(self.bump().text))
         } else {
             None
         };
@@ -2351,7 +2394,7 @@ impl<'a> Parser<'a> {
 
     fn parse_selector_property(&mut self, error_message: &str, allow_star: bool) -> String {
         if allow_star && self.at(TokenKind::Star) {
-            return self.bump().text;
+            return self.bump().text.to_owned();
         }
         // A quoted name is taken literally: `."a#b"` and `."@id"` are
         // field names (see `quote_selector_name`).
@@ -2361,16 +2404,16 @@ impl<'a> Parser<'a> {
                 format!("#{}", self.bump().text)
             } else if self.at(TokenKind::String) {
                 let token = self.bump();
-                format!("#{}", quote_selector_name(&unescape_string(&token.text)))
+                format!("#{}", quote_selector_name(&unescape_string(token.text)))
             } else {
                 self.error_here("expected local name after default namespace selector `#`");
                 "#_error".to_owned()
             }
         } else if self.at_word() {
-            self.bump().text
+            self.bump().text.to_owned()
         } else if self.at(TokenKind::String) {
             let token = self.bump();
-            return quote_selector_name(&unescape_string(&token.text));
+            return quote_selector_name(&unescape_string(token.text));
         } else {
             self.error_here(error_message);
             return "_error".to_owned();
@@ -2383,7 +2426,7 @@ impl<'a> Parser<'a> {
                 let token = self.bump();
                 format!(
                     "{property}#{}",
-                    quote_selector_name(&unescape_string(&token.text))
+                    quote_selector_name(&unescape_string(token.text))
                 )
             } else {
                 self.error_here("expected local name after namespace selector `#`");
@@ -2391,6 +2434,18 @@ impl<'a> Parser<'a> {
             }
         } else {
             property
+        }
+    }
+
+    fn string_literal(&self, token: Token<'_>) -> StringLiteral {
+        let style = string_style(token.text);
+        match self.parent {
+            Some(parent) => parent.nested(
+                style,
+                token.span.start - parent.span.start,
+                token.text.len(),
+            ),
+            None => StringLiteral::new(style, token.text, token.span.start),
         }
     }
 
@@ -2419,7 +2474,7 @@ impl<'a> Parser<'a> {
             return self.parse_do_block();
         }
 
-        let token = self.current().clone();
+        let token = *self.current();
         match token.kind {
             TokenKind::KwNull => {
                 self.bump();
@@ -2435,25 +2490,18 @@ impl<'a> Parser<'a> {
             }
             TokenKind::Number => {
                 self.bump();
-                let value = self.number_literal(&token.text, token.span);
+                let value = self.number_literal(token.text, token.span);
                 Expr::new(ExprKind::Number(value), token.span)
             }
             TokenKind::String => {
                 self.bump();
-                Expr::new(
-                    ExprKind::String(StringLiteral {
-                        value: unescape_string(&token.text),
-                        style: string_style(&token.text),
-                        raw: token.text.clone(),
-                    }),
-                    token.span,
-                )
+                Expr::new(ExprKind::String(self.string_literal(token)), token.span)
             }
             // `Strings::camelize`, `lina::core::Strings::camelize`: a name of
             // a module, kept as written.
             TokenKind::Ident if self.nth(1).kind == TokenKind::ColonColon => {
                 self.bump();
-                let (mut name, mut span) = (token.text, token.span);
+                let (mut name, mut span) = (token.text.to_owned(), token.span);
                 while self.at(TokenKind::ColonColon) {
                     self.bump();
                     if !self.at_word() {
@@ -2462,14 +2510,14 @@ impl<'a> Parser<'a> {
                     }
                     let segment = self.bump();
                     name.push_str("::");
-                    name.push_str(&segment.text);
+                    name.push_str(segment.text);
                     span = span.join(segment.span);
                 }
                 Expr::new(ExprKind::Identifier(name), span)
             }
             TokenKind::Ident | TokenKind::Dollar => {
                 self.bump();
-                Expr::new(ExprKind::Identifier(token.text), token.span)
+                Expr::new(ExprKind::Identifier(token.text.to_owned()), token.span)
             }
             // `map(xs, f)`: a transform keyword before `(` is a prefix call
             // of the function of that name.
@@ -2481,13 +2529,13 @@ impl<'a> Parser<'a> {
                 if self.nth(1).kind == TokenKind::LParen =>
             {
                 self.bump();
-                Expr::new(ExprKind::Identifier(token.text), token.span)
+                Expr::new(ExprKind::Identifier(token.text.to_owned()), token.span)
             }
             // `|2024-01-15|`: the text between the bars, checked when
             // lowering.
             TokenKind::Temporal => {
                 self.bump();
-                let text = token.text.as_str();
+                let text = token.text;
                 let inner = text
                     .strip_prefix('|')
                     .and_then(|rest| rest.strip_suffix('|'))
@@ -2497,7 +2545,7 @@ impl<'a> Parser<'a> {
             // `/[0-9]+/`: the pattern, with `\/` read as `/`.
             TokenKind::Regex => {
                 self.bump();
-                let text = token.text.as_str();
+                let text = token.text;
                 let inner = text
                     .strip_prefix('/')
                     .and_then(|rest| rest.strip_suffix('/'))
@@ -2685,7 +2733,7 @@ impl<'a> Parser<'a> {
 
     fn parse_pattern_inner(&mut self) -> Pattern {
         self.skip_newlines();
-        let token = self.current().clone();
+        let token = *self.current();
         match token.kind {
             TokenKind::KwNull => {
                 self.bump();
@@ -2702,16 +2750,13 @@ impl<'a> Parser<'a> {
             TokenKind::Number => {
                 self.bump();
                 Pattern::new(
-                    PatternKind::Number(self.number_literal(&token.text, token.span)),
+                    PatternKind::Number(self.number_literal(token.text, token.span)),
                     token.span,
                 )
             }
             TokenKind::String => {
                 self.bump();
-                Pattern::new(
-                    PatternKind::String(unescape_string(&token.text)),
-                    token.span,
-                )
+                Pattern::new(PatternKind::String(unescape_string(token.text)), token.span)
             }
             TokenKind::Ident if token.text == "_" => {
                 self.bump();
@@ -2725,7 +2770,7 @@ impl<'a> Parser<'a> {
                 let span = token.span.join(pattern.span);
                 Pattern::new(
                     PatternKind::Bound {
-                        name: token.text,
+                        name: token.text.to_owned(),
                         pattern: Box::new(pattern),
                     },
                     span,
@@ -2738,7 +2783,7 @@ impl<'a> Parser<'a> {
             }
             TokenKind::Ident => {
                 self.bump();
-                Pattern::new(PatternKind::Binding(token.text), token.span)
+                Pattern::new(PatternKind::Binding(token.text.to_owned()), token.span)
             }
             TokenKind::LBracket => self.parse_array_pattern(),
             TokenKind::LBrace => self.parse_object_pattern(),
@@ -2760,7 +2805,7 @@ impl<'a> Parser<'a> {
         let TokenKind::Ident = self.current().kind else {
             return false;
         };
-        let text = self.current().text.as_str();
+        let text = self.current().text;
         matches!(
             text,
             "Any"
@@ -2848,7 +2893,7 @@ impl<'a> Parser<'a> {
     /// A name a head-tail pattern binds: an identifier, or `_`.
     fn parse_pattern_name(&mut self, message: &str) -> String {
         if self.at(TokenKind::Ident) {
-            return self.bump().text;
+            return self.bump().text.to_owned();
         }
         self.error_here(message);
         "_".to_owned()
@@ -2911,15 +2956,15 @@ impl<'a> Parser<'a> {
                 self.recover(Recovery::ListItem);
                 break;
             }
-            let field_token = self.current().clone();
+            let field_token = *self.current();
             let name = match field_token.kind {
                 kind if kind.is_word() => {
                     self.bump();
-                    field_token.text
+                    field_token.text.to_owned()
                 }
                 TokenKind::String => {
                     self.bump();
-                    unescape_string(&field_token.text)
+                    unescape_string(field_token.text)
                 }
                 _ => {
                     self.error_here("expected object pattern field name");
@@ -3110,21 +3155,14 @@ impl<'a> Parser<'a> {
         // `"a$(i)": v`, `` `k${i}`: v ``: a key that interpolates is
         // computed.
         let template =
-            self.at(TokenKind::String) && lina_ast::raw_interpolates(&self.current().text);
+            self.at(TokenKind::String) && lina_ast::raw_interpolates(self.current().text);
         if template {
             let token = self.bump();
             let attributes = self.parse_key_attributes();
             self.expect(TokenKind::Colon, "expected `:` after object key");
             let value = self.parse_expr();
             let span = token.span.join(value.span);
-            let key = Expr::new(
-                ExprKind::String(StringLiteral {
-                    value: unescape_string(&token.text),
-                    style: string_style(&token.text),
-                    raw: token.text.clone(),
-                }),
-                token.span,
-            );
+            let key = Expr::new(ExprKind::String(self.string_literal(token)), token.span);
             let mut field = ObjectField::new(String::new(), value, span);
             field.dynamic_key = Some(Box::new(key));
             field.attributes = attributes;
@@ -3137,13 +3175,13 @@ impl<'a> Parser<'a> {
         let mut namespace = None;
         if self.at(TokenKind::Hash) {
             self.bump();
-            let local = self.current().clone();
+            let local = *self.current();
             if local.kind.is_word() {
                 self.bump();
-                namespace = Some(std::mem::replace(&mut key, local.text));
+                namespace = Some(std::mem::replace(&mut key, local.text.to_owned()));
             } else if local.kind == TokenKind::String {
                 self.bump();
-                namespace = Some(std::mem::replace(&mut key, unescape_string(&local.text)));
+                namespace = Some(std::mem::replace(&mut key, unescape_string(local.text)));
             } else {
                 self.error_here("expected a local name after `#` in an object key");
             }
@@ -3220,16 +3258,16 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_object_key(&mut self) -> Option<(String, Span)> {
-        let key_token = self.current().clone();
+        let key_token = *self.current();
         match key_token.kind {
             kind if kind.is_word() => {
                 self.bump();
-                Some((key_token.text, key_token.span))
+                Some((key_token.text.to_owned(), key_token.span))
             }
             TokenKind::String => {
                 self.bump();
                 // Templates with `${` were taken as dynamic keys already.
-                Some((unescape_string(&key_token.text), key_token.span))
+                Some((unescape_string(key_token.text), key_token.span))
             }
             TokenKind::Number
                 if self.nth(1).kind == TokenKind::Ident && self.nth(2).kind == TokenKind::Colon =>
@@ -3306,16 +3344,16 @@ impl<'a> Parser<'a> {
         let mut span = self.current().span;
 
         loop {
-            let token = self.current().clone();
+            let token = *self.current();
             match token.kind {
                 kind if kind.is_word() => {
                     self.bump();
-                    path.push(token.text);
+                    path.push(token.text.to_owned());
                     span = span.join(token.span);
                 }
                 TokenKind::String => {
                     self.bump();
-                    path.push(unescape_string(&token.text));
+                    path.push(unescape_string(token.text));
                     span = span.join(token.span);
                 }
                 _ => {
@@ -3335,7 +3373,7 @@ impl<'a> Parser<'a> {
 
     fn parse_single_param_lambda(&mut self) -> Expr {
         let start = self.current().span;
-        let name = self.bump().text;
+        let name = self.bump().text.to_owned();
         self.expect(TokenKind::Arrow, "expected `->` in lambda");
         let body = self.parse_expr();
         let span = start.join(body.span);
@@ -3416,7 +3454,7 @@ impl<'a> Parser<'a> {
                     } else {
                         annotation_start
                     };
-                    let name = self.bump().text;
+                    let name = self.bump().text.to_owned();
                     let annotation = if self.at(TokenKind::Colon) {
                         self.bump();
                         Some(self.parse_type_expr())
@@ -3669,15 +3707,15 @@ impl<'a> Parser<'a> {
         loop {
             if self.at(TokenKind::Dot) {
                 self.bump();
-                let token = self.current().clone();
+                let token = *self.current();
                 let field = match token.kind {
                     kind if kind.is_word() => {
                         self.bump();
-                        token.text
+                        token.text.to_owned()
                     }
                     TokenKind::String => {
                         self.bump();
-                        unescape_string(&token.text)
+                        unescape_string(token.text)
                     }
                     _ => {
                         self.error_here("expected a field name after `.`");
@@ -3713,11 +3751,11 @@ impl<'a> Parser<'a> {
 
     fn parse_primary_type_expr(&mut self) -> TypeExpr {
         self.skip_newlines();
-        let token = self.current().clone();
+        let token = *self.current();
         match token.kind {
             TokenKind::Ident => {
                 self.bump();
-                match token.text.as_str() {
+                match token.text {
                     "Any" => TypeExpr::new(TypeExprKind::Any, token.span),
                     "Null" => TypeExpr::new(TypeExprKind::Null, token.span),
                     "Boolean" => TypeExpr::new(TypeExprKind::Boolean, token.span),
@@ -3744,7 +3782,7 @@ impl<'a> Parser<'a> {
             }
             TokenKind::Number => {
                 self.bump();
-                let value = self.number_literal(&token.text, token.span);
+                let value = self.number_literal(token.text, token.span);
                 TypeExpr::new(TypeExprKind::NumberLiteral(value), token.span)
             }
             // `-1`: a negative literal type.
@@ -3754,7 +3792,7 @@ impl<'a> Parser<'a> {
             {
                 self.bump();
                 let number = self.bump();
-                let value = self.number_literal(&number.text, number.span);
+                let value = self.number_literal(number.text, number.span);
                 TypeExpr::new(
                     TypeExprKind::NumberLiteral(format!("-{value}")),
                     token.span.join(number.span),
@@ -3763,11 +3801,7 @@ impl<'a> Parser<'a> {
             TokenKind::String => {
                 self.bump();
                 TypeExpr::new(
-                    TypeExprKind::StringLiteral(StringLiteral {
-                        value: unescape_string(&token.text),
-                        style: string_style(&token.text),
-                        raw: token.text.clone(),
-                    }),
+                    TypeExprKind::StringLiteral(self.string_literal(token)),
                     token.span,
                 )
             }
@@ -3797,7 +3831,7 @@ impl<'a> Parser<'a> {
                         || (self.nth(1).kind == TokenKind::Question
                             && self.nth(2).kind == TokenKind::Colon));
                 let (name, optional) = if named {
-                    let name = self.bump().text;
+                    let name = self.bump().text.to_owned();
                     let optional = self.at(TokenKind::Question);
                     if optional {
                         self.bump();
@@ -3992,7 +4026,7 @@ impl<'a> Parser<'a> {
     /// One field of an object type; an attribute is a field without
     /// attributes of its own.
     fn parse_object_type_field(&mut self, attributes_allowed: bool) -> ObjectTypeField {
-        let field_token = self.current().clone();
+        let field_token = *self.current();
         let mut span = field_token.span;
         let key = match field_token.kind {
             TokenKind::Ident if field_token.text == "_" => {
@@ -4003,15 +4037,15 @@ impl<'a> Parser<'a> {
                 self.bump();
                 if self.at(TokenKind::Hash) && self.current().span.start == field_token.span.end {
                     self.bump();
-                    let local = self.current().clone();
+                    let local = *self.current();
                     let name = match local.kind {
                         kind if kind.is_word() => {
                             self.bump();
-                            local.text
+                            local.text.to_owned()
                         }
                         TokenKind::String => {
                             self.bump();
-                            unescape_string(&local.text)
+                            unescape_string(local.text)
                         }
                         _ => {
                             self.error_here("expected a field name after `#`");
@@ -4019,16 +4053,16 @@ impl<'a> Parser<'a> {
                         }
                     };
                     ObjectTypeKey::Namespaced {
-                        prefix: field_token.text,
+                        prefix: field_token.text.to_owned(),
                         name,
                     }
                 } else {
-                    ObjectTypeKey::Name(field_token.text)
+                    ObjectTypeKey::Name(field_token.text.to_owned())
                 }
             }
             TokenKind::String => {
                 self.bump();
-                ObjectTypeKey::Name(unescape_string(&field_token.text))
+                ObjectTypeKey::Name(unescape_string(field_token.text))
             }
             // `(String): T`: any key of the type.
             TokenKind::LParen => {
@@ -4088,7 +4122,7 @@ impl<'a> Parser<'a> {
     /// arguments are read only when a well-formed list follows, so
     /// `x is Number < 3` still compares.
     fn parse_named_type_expr(&mut self, first: Token) -> TypeExpr {
-        let (mut name, mut span) = (first.text, first.span);
+        let (mut name, mut span) = (first.text.to_owned(), first.span);
         // `util.Customer`, `User.address`: words after dots. A quoted
         // field, `T."a b"`, is a selector read after the name.
         // `Strings::Pair`, `lina::core::Strings::Pair`: a type of a module.
@@ -4096,14 +4130,14 @@ impl<'a> Parser<'a> {
             self.bump();
             let token = self.bump();
             name.push_str("::");
-            name.push_str(&token.text);
+            name.push_str(token.text);
             span = span.join(token.span);
         }
         while self.at(TokenKind::Dot) && self.nth(1).kind.is_word() {
             self.bump();
             let token = self.bump();
             name.push('.');
-            name.push_str(&token.text);
+            name.push_str(token.text);
             span = span.join(token.span);
         }
         let lt = self.skip_trivia_tokens(self.cursor);
@@ -4120,8 +4154,7 @@ impl<'a> Parser<'a> {
             }
             self.bump();
         }
-        self.split_gt_eq();
-        let end = self.expect(TokenKind::Gt, "expected `>` after the type arguments");
+        let end = self.expect_type_close("expected `>` after the type arguments");
         let span = span.join(end);
         if name == "Array" {
             if args.len() != 1 {
@@ -4138,21 +4171,20 @@ impl<'a> Parser<'a> {
         TypeExpr::new(TypeExprKind::Applied { name, args }, span)
     }
 
-    /// `>=` at the cursor, as in `type Box<T>={…}`, becomes `>` and `=`.
-    fn split_gt_eq(&mut self) {
-        let index = self.skip_trivia_tokens(self.cursor);
-        let token = &self.tokens[index];
-        if token.kind != TokenKind::GtEq {
-            return;
+    /// Consume the `>` of `>=` in a declaration and leave the assignment
+    /// at the cursor. Inserting a token would move the entire file tail.
+    fn expect_type_close(&mut self, message: &str) -> Span {
+        if !self.at(TokenKind::GtEq) {
+            return self.expect(TokenKind::Gt, message);
         }
-        let span = token.span;
+        let index = self.skip_trivia_tokens(self.cursor);
+        let span = self.tokens[index].span;
         let middle = span.start + 1;
-        let tokens = self.tokens.to_mut();
-        tokens[index] = Token::new(TokenKind::Gt, ">", Span::new(span.start, middle));
-        tokens.insert(
-            index + 1,
-            Token::new(TokenKind::Assign, "=", Span::new(middle, span.end)),
-        );
+        self.tokens.to_mut()[index] =
+            Token::new(TokenKind::Assign, "=", Span::new(middle, span.end));
+        self.cursor = index;
+        self.previous = Span::new(span.start, middle);
+        self.previous
     }
 
     /// `<T, U <: Number>` after a type name or before a lambda.
@@ -4177,7 +4209,7 @@ impl<'a> Parser<'a> {
                 None
             };
             params.push(TypeParam {
-                name: token.text,
+                name: token.text.to_owned(),
                 bound,
                 span,
             });
@@ -4187,8 +4219,7 @@ impl<'a> Parser<'a> {
             }
             self.bump();
         }
-        self.split_gt_eq();
-        self.expect(TokenKind::Gt, "expected `>` after the type parameters");
+        self.expect_type_close("expected `>` after the type parameters");
         params
     }
 
@@ -4203,14 +4234,14 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_qualified_name_from(&mut self, first: Token, missing_message: &str) -> (String, Span) {
-        let mut name = first.text;
+        let mut name = first.text.to_owned();
         let mut span = first.span;
         while self.at(TokenKind::Dot) {
             self.bump();
             if self.at(TokenKind::Ident) {
                 let token = self.bump();
                 name.push('.');
-                name.push_str(&token.text);
+                name.push_str(token.text);
                 span = span.join(token.span);
             } else {
                 self.error_here(missing_message);
@@ -4779,12 +4810,12 @@ impl<'a> Parser<'a> {
         Some(index)
     }
 
-    fn current(&self) -> &Token {
+    fn current(&self) -> &Token<'a> {
         let index = self.skip_trivia_tokens(self.cursor);
         &self.tokens[index]
     }
 
-    fn nth(&self, offset: usize) -> &Token {
+    fn nth(&self, offset: usize) -> &Token<'a> {
         let mut index = self.skip_trivia_tokens(self.cursor);
         for _ in 0..offset {
             if index < self.tokens.len().saturating_sub(1) {
@@ -4796,13 +4827,14 @@ impl<'a> Parser<'a> {
         &self.tokens[index]
     }
 
-    fn bump(&mut self) -> Token {
+    fn bump(&mut self) -> Token<'a> {
         let index = self.skip_trivia_tokens(self.cursor);
-        let token = self.tokens[index].clone();
+        let token = self.tokens[index];
         self.cursor = index;
         if self.cursor < self.tokens.len() - 1 {
             self.cursor += 1;
         }
+        self.previous = self.tokens[self.cursor.saturating_sub(1)].span;
         match token.kind {
             TokenKind::LParen | TokenKind::LBracket | TokenKind::LBrace => self.bracket_depth += 1,
             TokenKind::RParen | TokenKind::RBracket | TokenKind::RBrace => {
@@ -4834,7 +4866,7 @@ impl<'a> Parser<'a> {
     }
 
     fn previous_span(&self) -> Span {
-        self.tokens[self.cursor.saturating_sub(1)].span
+        self.previous
     }
 
     /// A number literal keeps its text: numbers are exact decimals of any
@@ -4910,7 +4942,7 @@ impl<'a> Parser<'a> {
                     .find(|&previous| significant(previous))
                     .map(|previous| self.tokens[previous].kind);
                 let after_operand = previous.is_some_and(ends_operand);
-                let hint = match (token.kind, token.text.as_str()) {
+                let hint = match (token.kind, token.text) {
                     (TokenKind::Ident, "fun") if next == Some(TokenKind::Ident) => Some("fun"),
                     (TokenKind::Ident, word @ ("unless" | "using"))
                         if next == Some(TokenKind::LParen) =>
@@ -5029,12 +5061,21 @@ fn is_selection(expr: &Expr) -> bool {
 }
 
 pub fn unescape_template_text(raw: &str) -> String {
+    if !raw.as_bytes().contains(&b'\\') {
+        return raw.to_owned();
+    }
     unescape_string(&format!("`{raw}`"))
 }
 
-fn unescape_string(text: &str) -> String {
+pub fn unescape_string(text: &str) -> String {
     let mut chars = text.chars();
     let quote = chars.next();
+    if let Some(quote) = quote
+        && !text.as_bytes().contains(&b'\\')
+    {
+        let body = chars.as_str();
+        return body.strip_suffix(quote).unwrap_or(body).to_owned();
+    }
     let mut result = String::new();
 
     while let Some(ch) = chars.next() {

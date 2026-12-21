@@ -9,6 +9,7 @@ use lina_lexer::lex;
 use lina_syntax::{SyntaxKind, TokenKind};
 use tower_lsp::lsp_types::*;
 
+use crate::text::LineIndex;
 use crate::typing::{Workspace, member_completions, shown};
 
 /// Hover for the token at `offset`: keyword and builtin documentation,
@@ -40,7 +41,7 @@ pub(crate) fn hover(source: &str, offset: usize, workspace: &Workspace) -> Optio
     let declared = module_symbols(&parsed.module)
         .iter()
         .any(|symbol| symbol.name == token.text);
-    if !declared && let Some(builtin) = crate::assist::lina_builtin(&token.text) {
+    if !declared && let Some(builtin) = crate::assist::lina_builtin(token.text) {
         return Some(markdown(crate::assist::builtin_markdown(builtin, "lina")));
     }
     let typing = workspace.typing(source);
@@ -97,7 +98,7 @@ pub(crate) fn code_actions(
     workspace: &Workspace,
 ) -> Vec<CodeActionOrCommand> {
     let parsed = lina_parser::parse(source);
-    let index = crate::text::LineIndex::new(source);
+    let index = LineIndex::new(source);
     let mut candidates: Vec<String> = module_symbols(&parsed.module)
         .into_iter()
         .map(|symbol| symbol.name)
@@ -178,7 +179,7 @@ pub(crate) fn code_actions(
 /// The inferred types of top-level `var`s declared without one.
 pub(crate) fn inlay_hints(source: &str, range: Range, workspace: &Workspace) -> Vec<InlayHint> {
     let parsed = lina_parser::parse(source);
-    let index = crate::text::LineIndex::new(source);
+    let index = LineIndex::new(source);
     let start = index.offset(range.start).unwrap_or(0);
     let end = index.offset(range.end).unwrap_or(source.len());
     // The `var`s of the header and of `do` blocks that declare no type.
@@ -209,17 +210,21 @@ pub(crate) fn inlay_hints(source: &str, range: Range, workspace: &Workspace) -> 
 #[allow(deprecated)]
 pub(crate) fn document_symbols(source: &str) -> Vec<DocumentSymbol> {
     let parsed = lina_parser::parse(source);
+    let index = LineIndex::new(source);
     module_symbols(&parsed.module)
         .into_iter()
-        .map(|symbol| DocumentSymbol {
-            name: symbol.name,
-            detail: None,
-            kind: symbol.kind,
-            tags: None,
-            deprecated: None,
-            range: span_to_range(source, symbol.span),
-            selection_range: span_to_range(source, symbol.span),
-            children: None,
+        .map(|symbol| {
+            let range = index.range(symbol.span);
+            DocumentSymbol {
+                name: symbol.name,
+                detail: None,
+                kind: symbol.kind,
+                tags: None,
+                deprecated: None,
+                range,
+                selection_range: range,
+                children: None,
+            }
         })
         .collect()
 }
@@ -270,11 +275,13 @@ pub(crate) fn collect_workspace_diagnostics(
             .filter(|diagnostic| diagnostic.code == "LC003")
             .collect();
         found = engine.analyze(source, path.as_deref());
+        let mut seen: HashSet<_> = found
+            .iter()
+            .filter(|diagnostic| diagnostic.code == "LC003")
+            .map(|diagnostic| diagnostic.span)
+            .collect();
         for mut diagnostic in undefined {
-            if !found
-                .iter()
-                .any(|other| other.code == "LC003" && other.span == diagnostic.span)
-            {
+            if seen.insert(diagnostic.span) {
                 diagnostic.severity = lina::Severity::Warning;
                 diagnostic.help =
                     Some("it is read as an input of that name when the script runs".to_owned());
@@ -282,15 +289,16 @@ pub(crate) fn collect_workspace_diagnostics(
             }
         }
     }
+    let index = LineIndex::new(source);
     let diagnostics = found
         .into_iter()
-        .map(|diagnostic| analysis_diagnostic(source, diagnostic))
+        .map(|diagnostic| analysis_diagnostic(&index, diagnostic))
         .collect();
     vec![(target_uri.clone(), diagnostics)]
 }
 
 fn analysis_diagnostic(
-    source: &str,
+    index: &LineIndex,
     diagnostic: lina::Diagnostic,
 ) -> tower_lsp::lsp_types::Diagnostic {
     let span = diagnostic
@@ -303,7 +311,7 @@ fn analysis_diagnostic(
         message.push_str(help);
     }
     tower_lsp::lsp_types::Diagnostic {
-        range: span_to_range(source, span),
+        range: index.range(span),
         severity: Some(match diagnostic.severity {
             lina::Severity::Error => DiagnosticSeverity::ERROR,
             lina::Severity::Warning => DiagnosticSeverity::WARNING,
@@ -634,11 +642,17 @@ fn qualified_reference_qualifier_at(
     token_start: usize,
     token_end: usize,
 ) -> Option<QualifiedReference> {
+    Some(QualifiedReference {
+        qualifier: source.get(token_start..token_end)?.to_owned(),
+        member: member_after(source, token_end)?.to_owned(),
+    })
+}
+
+fn member_after(source: &str, token_end: usize) -> Option<&str> {
     let bytes = source.as_bytes();
     if token_end >= bytes.len() || bytes[token_end] != b'.' {
         return None;
     }
-    let qualifier = source[token_start..token_end].to_owned();
     let mut member_start = token_end + 1;
     while member_start < bytes.len() && bytes[member_start].is_ascii_whitespace() {
         member_start += 1;
@@ -647,13 +661,7 @@ fn qualified_reference_qualifier_at(
     while member_end < bytes.len() && is_ident_byte(bytes[member_end]) {
         member_end += 1;
     }
-    if member_start == member_end {
-        return None;
-    }
-    Some(QualifiedReference {
-        qualifier,
-        member: source[member_start..member_end].to_owned(),
-    })
+    (member_start < member_end).then(|| &source[member_start..member_end])
 }
 
 fn is_ident_byte(byte: u8) -> bool {
@@ -673,16 +681,7 @@ pub(crate) fn reference_locations(
     let Some(target) = resolve_symbol_target(uri, source, offset, documents) else {
         return Vec::new();
     };
-    let references = collect_symbol_references(&target, documents);
-    references
-        .into_iter()
-        .map(|reference| {
-            Location::new(
-                reference.uri,
-                span_to_range(&reference.source, reference.span),
-            )
-        })
-        .collect()
+    collect_symbol_references(&target, documents)
 }
 
 pub(crate) fn rename_workspace_edit(
@@ -699,7 +698,7 @@ pub(crate) fn rename_workspace_edit(
             HashMap::<Url, Vec<TextEdit>>::new(),
             |mut edits, reference| {
                 edits.entry(reference.uri).or_default().push(TextEdit {
-                    range: span_to_range(&reference.source, reference.span),
+                    range: reference.range,
                     new_text: new_name.to_owned(),
                 });
                 edits
@@ -878,44 +877,34 @@ fn resolve_symbol_target(
     })
 }
 
-#[derive(Clone)]
-struct SymbolReference {
-    uri: Url,
-    source: String,
-    span: Span,
+/// Convert spans while the source and its line index are available. An
+/// occurrence only needs the final location, not a copy of the document.
+fn locations(uri: &Url, source: &str, spans: impl IntoIterator<Item = Span>) -> Vec<Location> {
+    let index = LineIndex::new(source);
+    spans
+        .into_iter()
+        .map(|span| Location::new(uri.clone(), index.range(span)))
+        .collect()
 }
 
 fn collect_symbol_references(
     target: &SymbolTarget,
     documents: &HashMap<Url, String>,
-) -> Vec<SymbolReference> {
-    match target {
+) -> Vec<Location> {
+    let (path, name, mut references) = match target {
         SymbolTarget::LocalTopLevel {
             path,
             uri,
             name,
             declaration_span,
         } => {
-            let mut references = Vec::new();
-            if let Some(source) = source_for_path(documents, path) {
-                references.extend(local_symbol_occurrences(&source, name).into_iter().map(
-                    |span| SymbolReference {
-                        uri: uri.clone(),
-                        source: source.clone(),
-                        span,
-                    },
-                ));
+            let references = if let Some(source) = source_for_path(documents, path) {
+                locations(uri, source, local_symbol_occurrences(source, name))
             } else {
-                references.push(SymbolReference {
-                    uri: uri.clone(),
-                    source: crate::lina_imports::read_module_file(path).unwrap_or_default(),
-                    span: *declaration_span,
-                });
-            }
-            references.extend(imported_member_references_in_open_docs(
-                path, name, documents,
-            ));
-            dedup_references(references)
+                let source = crate::lina_imports::read_module_file(path).unwrap_or_default();
+                locations(uri, &source, [*declaration_span])
+            };
+            (path, name, references)
         }
         SymbolTarget::ImportAlias {
             uri,
@@ -923,18 +912,11 @@ fn collect_symbol_references(
             declaration_span,
             path,
         } => {
-            let source = source_for_path(documents, path)
-                .or_else(|| crate::lina_imports::read_module_file(path))
-                .unwrap_or_default();
-            import_alias_occurrences(&source, alias)
+            let source = module_source(documents, path);
+            let spans = import_alias_occurrences(&source, alias)
                 .into_iter()
-                .chain(std::iter::once(*declaration_span))
-                .map(|span| SymbolReference {
-                    uri: uri.clone(),
-                    source: source.clone(),
-                    span,
-                })
-                .collect::<Vec<_>>()
+                .chain([*declaration_span]);
+            return locations(uri, &source, spans);
         }
         SymbolTarget::ImportedMember {
             target_path,
@@ -942,79 +924,55 @@ fn collect_symbol_references(
             member,
             declaration_span,
         } => {
-            let target_source = source_for_path(documents, target_path)
-                .or_else(|| crate::lina_imports::read_module_file(target_path))
-                .unwrap_or_default();
-            let mut references = local_symbol_occurrences(&target_source, member)
+            let source = module_source(documents, target_path);
+            let spans = local_symbol_occurrences(&source, member)
                 .into_iter()
-                .map(|span| SymbolReference {
-                    uri: target_uri.clone(),
-                    source: target_source.clone(),
-                    span,
-                })
-                .collect::<Vec<_>>();
-            if !references
-                .iter()
-                .any(|reference| reference.span == *declaration_span)
-            {
-                references.push(SymbolReference {
-                    uri: target_uri.clone(),
-                    source: target_source,
-                    span: *declaration_span,
-                });
-            }
-            references.extend(imported_member_references_in_open_docs(
-                target_path,
-                member,
-                documents,
-            ));
-            dedup_references(references)
+                .chain([*declaration_span]);
+            (target_path, member, locations(target_uri, &source, spans))
         }
-    }
-}
-
-fn dedup_references(references: Vec<SymbolReference>) -> Vec<SymbolReference> {
-    let mut seen = BTreeMap::<(String, usize, usize), SymbolReference>::new();
-    for reference in references {
-        seen.entry((
-            reference.uri.to_string(),
-            reference.span.start,
-            reference.span.end,
-        ))
-        .or_insert(reference);
-    }
-    seen.into_values().collect()
-}
-
-fn source_for_path(documents: &HashMap<Url, String>, path: &std::path::Path) -> Option<String> {
-    documents.iter().find_map(|(uri, source)| {
-        (url_to_path(uri).as_deref() == Some(path)).then_some(source.clone())
-    })
-}
-
-fn imported_member_references_in_open_docs(
-    target_path: &std::path::Path,
-    member: &str,
-    documents: &HashMap<Url, String>,
-) -> Vec<SymbolReference> {
-    let mut references = Vec::new();
+    };
     for (uri, source) in documents {
         let Some(doc_path) = url_to_path(uri) else {
             continue;
         };
-        for alias in import_aliases_for_target(&doc_path, source, target_path) {
-            references.extend(
-                qualified_member_occurrences(source, &alias, member)
-                    .into_iter()
-                    .map(|span| SymbolReference {
-                        uri: uri.clone(),
-                        source: source.clone(),
-                        span,
-                    }),
-            );
+        let aliases = import_aliases_for_target(&doc_path, source, path);
+        if !aliases.is_empty() {
+            let spans = aliases
+                .iter()
+                .flat_map(|alias| qualified_member_occurrences(source, alias, name));
+            references.extend(locations(uri, source, spans));
         }
     }
+    references.sort_unstable_by(|a, b| {
+        a.uri
+            .as_str()
+            .cmp(b.uri.as_str())
+            .then_with(|| a.range.start.cmp(&b.range.start))
+            .then_with(|| a.range.end.cmp(&b.range.end))
+    });
+    references.dedup();
     references
+}
+
+fn source_for_path<'a>(
+    documents: &'a HashMap<Url, String>,
+    path: &std::path::Path,
+) -> Option<&'a str> {
+    documents.iter().find_map(|(uri, source)| {
+        (url_to_path(uri).as_deref() == Some(path)).then_some(source.as_str())
+    })
+}
+
+fn module_source<'a>(
+    documents: &'a HashMap<Url, String>,
+    path: &std::path::Path,
+) -> std::borrow::Cow<'a, str> {
+    match source_for_path(documents, path) {
+        Some(text) => std::borrow::Cow::Borrowed(text),
+        None => {
+            std::borrow::Cow::Owned(crate::lina_imports::read_module_file(path).unwrap_or_default())
+        }
+    }
 }
 
 fn import_aliases_for_target(
@@ -1050,16 +1008,14 @@ fn local_symbol_occurrences(source: &str, name: &str) -> Vec<Span> {
 }
 
 fn import_alias_occurrences(source: &str, alias: &str) -> Vec<Span> {
-    let parsed = lina_parser::parse(source);
+    let (parsed, tokens) = lina_parser::parse_with_tokens(source);
     let declaration = module_symbols(&parsed.module)
         .into_iter()
         .find(|symbol| symbol.kind == SymbolKind::MODULE && symbol.name == alias)
         .map(|symbol| symbol.span);
-    let lexed = lex(source);
     let mut spans = declaration.into_iter().collect::<Vec<_>>();
     spans.extend(
-        lexed
-            .tokens
+        tokens
             .iter()
             .filter(|token| token.kind == TokenKind::Ident && token.text == alias)
             .filter(|token| {
@@ -1152,6 +1108,7 @@ pub(crate) fn workspace_symbol_items(
 
     for (uri, source) in documents.iter() {
         let parsed = lina_parser::parse(source);
+        let index = LineIndex::new(source);
         for symbol in module_symbols(&parsed.module) {
             if !query.is_empty() && !symbol.name.to_lowercase().contains(&query) {
                 continue;
@@ -1161,7 +1118,7 @@ pub(crate) fn workspace_symbol_items(
                 kind: symbol.kind,
                 tags: None,
                 deprecated: None,
-                location: Location::new(uri.clone(), span_to_range(source, symbol.span)),
+                location: Location::new(uri.clone(), index.range(symbol.span)),
                 container_name: None,
             });
         }
@@ -1182,13 +1139,14 @@ pub(crate) fn workspace_symbol_items(
                 .iter()
                 .find_map(|(candidate_uri, source)| {
                     (url_to_path(candidate_uri).as_ref() == Some(&module.path))
-                        .then_some(source.clone())
+                        .then(|| source.clone())
                 })
                 .or_else(|| crate::lina_imports::read_module_file(&module.path));
             let Some(target_source) = target_source else {
                 continue;
             };
 
+            let target_index = LineIndex::new(&target_source);
             for (name, span) in module.values {
                 if !query.is_empty() && !name.to_lowercase().contains(&query) {
                     continue;
@@ -1198,10 +1156,7 @@ pub(crate) fn workspace_symbol_items(
                     kind: SymbolKind::VARIABLE,
                     tags: None,
                     deprecated: None,
-                    location: Location::new(
-                        target_uri.clone(),
-                        span_to_range(&target_source, span),
-                    ),
+                    location: Location::new(target_uri.clone(), target_index.range(span)),
                     container_name: Some(alias.clone()),
                 });
             }
@@ -1214,10 +1169,7 @@ pub(crate) fn workspace_symbol_items(
                     kind: SymbolKind::CLASS,
                     tags: None,
                     deprecated: None,
-                    location: Location::new(
-                        target_uri.clone(),
-                        span_to_range(&target_source, span),
-                    ),
+                    location: Location::new(target_uri.clone(), target_index.range(span)),
                     container_name: Some(alias.clone()),
                 });
             }
@@ -1230,10 +1182,7 @@ pub(crate) fn workspace_symbol_items(
                     kind: SymbolKind::INTERFACE,
                     tags: None,
                     deprecated: None,
-                    location: Location::new(
-                        target_uri.clone(),
-                        span_to_range(&target_source, span),
-                    ),
+                    location: Location::new(target_uri.clone(), target_index.range(span)),
                     container_name: Some(alias.clone()),
                 });
             }
@@ -1249,18 +1198,11 @@ pub(crate) fn url_to_path(uri: &Url) -> Option<std::path::PathBuf> {
 }
 
 pub(crate) fn span_to_range(source: &str, span: Span) -> Range {
-    Range::new(
-        offset_to_position(source, span.start),
-        offset_to_position(source, span.end),
-    )
+    LineIndex::new(source).range(span)
 }
 
 pub(crate) fn offset_to_position(source: &str, target: usize) -> Position {
     crate::text::offset_to_position(source, target)
-}
-
-pub(crate) fn position_to_offset(source: &str, position: Position) -> Option<usize> {
-    crate::text::position_to_offset(source, position)
 }
 
 fn full_document_range(source: &str) -> Range {
@@ -1272,27 +1214,29 @@ fn full_document_range(source: &str) -> Range {
 
 pub(crate) fn semantic_token_legend() -> SemanticTokensLegend {
     SemanticTokensLegend {
-        token_types: semantic_token_types(),
+        token_types: SEMANTIC_TYPES.to_vec(),
         token_modifiers: Vec::new(),
     }
 }
 
 pub(crate) fn folding_ranges(source: &str) -> Vec<FoldingRange> {
-    let parsed = lina_parser::parse(source);
+    let (parsed, tokens) = lina_parser::parse_with_tokens(source);
+    let index = LineIndex::new(source);
     let mut seen = BTreeMap::<(u32, u32), FoldingRange>::new();
-    let mut spans = delimiter_spans(source);
+    let mut spans = delimiter_spans(&tokens);
     collect_module_folding_spans(&parsed.module, &mut spans);
 
     for span in spans {
-        let range = span_to_range(source, span);
-        if range.start.line >= range.end.line {
+        let start_line = index.line(span.start);
+        let end_line = index.line(span.end);
+        if start_line >= end_line {
             continue;
         }
-        seen.entry((range.start.line, range.end.line))
+        seen.entry((start_line, end_line))
             .or_insert_with(|| FoldingRange {
-                start_line: range.start.line,
+                start_line,
                 start_character: None,
-                end_line: range.end.line,
+                end_line,
                 end_character: None,
                 kind: None,
                 collapsed_text: None,
@@ -1302,35 +1246,44 @@ pub(crate) fn folding_ranges(source: &str) -> Vec<FoldingRange> {
     seen.into_values().collect()
 }
 
-pub(crate) fn selection_range_chain(source: &str, position: Position) -> SelectionRange {
-    let Some(offset) = position_to_offset(source, position) else {
-        return SelectionRange {
-            range: full_document_range(source),
-            parent: None,
-        };
-    };
+pub(crate) fn selection_ranges(source: &str, positions: &[Position]) -> Vec<SelectionRange> {
+    let index = LineIndex::new(source);
+    let full = index.range(Span::new(0, source.len()));
+    let (parsed, tokens) = lina_parser::parse_with_tokens(source);
+    let delimiters = delimiter_spans(&tokens);
+    positions
+        .iter()
+        .map(|&position| {
+            let Some(offset) = index.offset(position) else {
+                return SelectionRange {
+                    range: full,
+                    parent: None,
+                };
+            };
 
-    let parsed = lina_parser::parse(source);
-    let mut ranges = Vec::new();
-    if let Some(token) = token_span_at_offset(source, offset) {
-        push_unique_range(&mut ranges, span_to_range(source, token));
-    }
-    let mut delimiter_ranges = delimiter_spans(source)
-        .into_iter()
-        .filter(|span| span_contains_offset(*span, offset))
-        .collect::<Vec<_>>();
-    delimiter_ranges.sort_by_key(|span| (span.end - span.start, span.start));
-    for span in delimiter_ranges {
-        push_unique_range(&mut ranges, span_to_range(source, span));
-    }
-    collect_module_selection_ranges(source, &parsed.module, offset, &mut ranges);
-    push_unique_range(&mut ranges, full_document_range(source));
-    let ranges = nested_ranges(ranges);
+            let mut ranges = Vec::new();
+            if let Some(token) = token_span_at_offset(&tokens, offset) {
+                push_unique_range(&mut ranges, index.range(token));
+            }
+            let mut delimiter_ranges = delimiters
+                .iter()
+                .copied()
+                .filter(|span| span_contains_offset(*span, offset))
+                .collect::<Vec<_>>();
+            delimiter_ranges.sort_by_key(|span| (span.end - span.start, span.start));
+            for span in delimiter_ranges {
+                push_unique_range(&mut ranges, index.range(span));
+            }
+            collect_module_selection_ranges(&index, &parsed.module, offset, &mut ranges);
+            push_unique_range(&mut ranges, full);
+            let ranges = nested_ranges(ranges);
 
-    build_selection_range_chain(&ranges).unwrap_or(SelectionRange {
-        range: full_document_range(source),
-        parent: None,
-    })
+            build_selection_range_chain(&ranges).unwrap_or(SelectionRange {
+                range: full,
+                parent: None,
+            })
+        })
+        .collect()
 }
 
 pub(crate) fn signature_help(source: &str, offset: usize) -> Option<SignatureHelp> {
@@ -1468,11 +1421,11 @@ fn span_contains_offset(span: Span, offset: usize) -> bool {
     span.start <= offset && offset < span.end
 }
 
-fn token_span_at_offset(source: &str, offset: usize) -> Option<Span> {
-    let lexed = lex(source);
-    lexed
-        .tokens
-        .into_iter()
+fn token_span_at_offset(tokens: &[lina_syntax::Token], offset: usize) -> Option<Span> {
+    let start = tokens.partition_point(|token| token.span.end < offset);
+    tokens[start..]
+        .iter()
+        .take_while(|token| token.span.start <= offset)
         .filter(|token| !token.kind.is_trivia() && token.kind != TokenKind::Eof)
         .find(|token| {
             token.span.start <= offset
@@ -1510,7 +1463,7 @@ fn builtin_call_context(source: &str, offset: usize) -> Option<BuiltinCallContex
             TokenKind::LParen => {
                 let callee = previous_significant
                     .as_ref()
-                    .and_then(|prev| (prev.kind == TokenKind::Ident).then(|| prev.text.clone()));
+                    .and_then(|prev| (prev.kind == TokenKind::Ident).then(|| prev.text.to_owned()));
                 frames.push(Frame {
                     callee,
                     argument_index: 0,
@@ -1545,12 +1498,11 @@ fn builtin_signature_information(name: &str) -> Option<SignatureInformation> {
         .next()
 }
 
-fn delimiter_spans(source: &str) -> Vec<Span> {
-    let lexed = lex(source);
+fn delimiter_spans(tokens: &[lina_syntax::Token]) -> Vec<Span> {
     let mut stack = Vec::<(TokenKind, Span)>::new();
     let mut spans = Vec::new();
 
-    for token in lexed.tokens {
+    for token in tokens {
         match token.kind {
             TokenKind::LBrace | TokenKind::LBracket | TokenKind::LParen => {
                 stack.push((token.kind, token.span));
@@ -1823,39 +1775,39 @@ fn collect_pattern_spans(pattern: &Pattern, spans: &mut Vec<Span>) {
 }
 
 fn collect_module_selection_ranges(
-    source: &str,
+    lines: &LineIndex,
     module: &Module,
     offset: usize,
     ranges: &mut Vec<Range>,
 ) {
     for decl in &module.types {
-        collect_type_selection_ranges(source, &decl.target, offset, ranges);
+        collect_type_selection_ranges(lines, &decl.target, offset, ranges);
     }
     for decl in &module.schemas {
-        collect_type_selection_ranges(source, &decl.target, offset, ranges);
+        collect_type_selection_ranges(lines, &decl.target, offset, ranges);
     }
     for decl in &module.inputs {
         if span_contains_offset(decl.span, offset) {
-            push_unique_range(ranges, span_to_range(source, decl.span));
+            push_unique_range(ranges, lines.range(decl.span));
         }
-        collect_type_selection_ranges(source, &decl.annotation, offset, ranges);
+        collect_type_selection_ranges(lines, &decl.annotation, offset, ranges);
     }
     for decl in &module.vars {
         if span_contains_offset(decl.span, offset) {
-            push_unique_range(ranges, span_to_range(source, decl.span));
+            push_unique_range(ranges, lines.range(decl.span));
         }
         if let Some(annotation) = &decl.annotation {
-            collect_type_selection_ranges(source, annotation, offset, ranges);
+            collect_type_selection_ranges(lines, annotation, offset, ranges);
         }
-        collect_expr_selection_ranges(source, &decl.value, offset, ranges);
+        collect_expr_selection_ranges(lines, &decl.value, offset, ranges);
     }
     if let Some(body) = &module.body {
-        collect_expr_selection_ranges(source, body, offset, ranges);
+        collect_expr_selection_ranges(lines, body, offset, ranges);
     }
 }
 
 fn collect_type_selection_ranges(
-    source: &str,
+    lines: &LineIndex,
     ty: &TypeExpr,
     offset: usize,
     ranges: &mut Vec<Range>,
@@ -1863,42 +1815,42 @@ fn collect_type_selection_ranges(
     if !span_contains_offset(ty.span, offset) {
         return;
     }
-    push_unique_range(ranges, span_to_range(source, ty.span));
+    push_unique_range(ranges, lines.range(ty.span));
     match &ty.kind {
-        TypeExprKind::Array(inner) => collect_type_selection_ranges(source, inner, offset, ranges),
+        TypeExprKind::Array(inner) => collect_type_selection_ranges(lines, inner, offset, ranges),
         TypeExprKind::Applied { args, .. } => {
             for arg in args {
-                collect_type_selection_ranges(source, arg, offset, ranges);
+                collect_type_selection_ranges(lines, arg, offset, ranges);
             }
         }
         TypeExprKind::Object { fields, .. } => {
             for field in fields {
                 if span_contains_offset(field.span, offset) {
-                    push_unique_range(ranges, span_to_range(source, field.span));
+                    push_unique_range(ranges, lines.range(field.span));
                 }
-                collect_type_selection_ranges(source, &field.ty, offset, ranges);
+                collect_type_selection_ranges(lines, &field.ty, offset, ranges);
             }
         }
         TypeExprKind::Function { params, result } => {
             for param in params {
-                collect_type_selection_ranges(source, &param.ty, offset, ranges);
+                collect_type_selection_ranges(lines, &param.ty, offset, ranges);
             }
-            collect_type_selection_ranges(source, result, offset, ranges);
+            collect_type_selection_ranges(lines, result, offset, ranges);
         }
         TypeExprKind::Union(members) | TypeExprKind::Intersection(members) => {
             for member in members {
-                collect_type_selection_ranges(source, member, offset, ranges);
+                collect_type_selection_ranges(lines, member, offset, ranges);
             }
         }
         TypeExprKind::Select { target: inner, .. } | TypeExprKind::Metadata { ty: inner, .. } => {
-            collect_type_selection_ranges(source, inner, offset, ranges);
+            collect_type_selection_ranges(lines, inner, offset, ranges);
         }
         _ => {}
     }
 }
 
 fn collect_expr_selection_ranges(
-    source: &str,
+    lines: &LineIndex,
     expr: &Expr,
     offset: usize,
     ranges: &mut Vec<Range>,
@@ -1906,31 +1858,31 @@ fn collect_expr_selection_ranges(
     if !span_contains_offset(expr.span, offset) {
         return;
     }
-    push_unique_range(ranges, span_to_range(source, expr.span));
+    push_unique_range(ranges, lines.range(expr.span));
     match &expr.kind {
         ExprKind::Array(items) => {
             for item in items {
-                collect_expr_selection_ranges(source, item, offset, ranges);
+                collect_expr_selection_ranges(lines, item, offset, ranges);
             }
         }
         ExprKind::Object(fields) => {
             for field in fields {
                 if span_contains_offset(field.span, offset) {
-                    push_unique_range(ranges, span_to_range(source, field.span));
+                    push_unique_range(ranges, lines.range(field.span));
                 }
                 if let Some(key) = &field.dynamic_key {
-                    collect_expr_selection_ranges(source, key, offset, ranges);
+                    collect_expr_selection_ranges(lines, key, offset, ranges);
                 }
-                collect_expr_selection_ranges(source, &field.value, offset, ranges);
+                collect_expr_selection_ranges(lines, &field.value, offset, ranges);
                 if let Some(condition) = &field.condition {
-                    collect_expr_selection_ranges(source, condition, offset, ranges);
+                    collect_expr_selection_ranges(lines, condition, offset, ranges);
                 }
             }
         }
-        ExprKind::Unary { expr, .. } => collect_expr_selection_ranges(source, expr, offset, ranges),
+        ExprKind::Unary { expr, .. } => collect_expr_selection_ranges(lines, expr, offset, ranges),
         ExprKind::Binary { left, right, .. } => {
-            collect_expr_selection_ranges(source, left, offset, ranges);
-            collect_expr_selection_ranges(source, right, offset, ranges);
+            collect_expr_selection_ranges(lines, left, offset, ranges);
+            collect_expr_selection_ranges(lines, right, offset, ranges);
         }
         ExprKind::Member { object, .. }
         | ExprKind::ImmediateSelect { object, .. }
@@ -1941,11 +1893,11 @@ fn collect_expr_selection_ranges(
         | ExprKind::Group(object)
         | ExprKind::Present { object }
         | ExprKind::AssertPresent { object } => {
-            collect_expr_selection_ranges(source, object, offset, ranges)
+            collect_expr_selection_ranges(lines, object, offset, ranges)
         }
         ExprKind::Metadata { value, metadata } => {
-            collect_expr_selection_ranges(source, value, offset, ranges);
-            collect_expr_selection_ranges(source, metadata, offset, ranges);
+            collect_expr_selection_ranges(lines, value, offset, ranges);
+            collect_expr_selection_ranges(lines, metadata, offset, ranges);
         }
         ExprKind::Index { object, index }
         | ExprKind::DynamicSelect {
@@ -1964,54 +1916,54 @@ fn collect_expr_selection_ranges(
             object,
             selector: index,
         } => {
-            collect_expr_selection_ranges(source, object, offset, ranges);
-            collect_expr_selection_ranges(source, index, offset, ranges);
+            collect_expr_selection_ranges(lines, object, offset, ranges);
+            collect_expr_selection_ranges(lines, index, offset, ranges);
         }
         ExprKind::FilterSelect { object, predicate } => {
-            collect_expr_selection_ranges(source, object, offset, ranges);
-            collect_expr_selection_ranges(source, predicate, offset, ranges);
+            collect_expr_selection_ranges(lines, object, offset, ranges);
+            collect_expr_selection_ranges(lines, predicate, offset, ranges);
         }
         ExprKind::RangeIndex { object, start, end } => {
-            collect_expr_selection_ranges(source, object, offset, ranges);
-            collect_expr_selection_ranges(source, start, offset, ranges);
-            collect_expr_selection_ranges(source, end, offset, ranges);
+            collect_expr_selection_ranges(lines, object, offset, ranges);
+            collect_expr_selection_ranges(lines, start, offset, ranges);
+            collect_expr_selection_ranges(lines, end, offset, ranges);
         }
         ExprKind::InfixCall { left, right, .. } => {
-            collect_expr_selection_ranges(source, left, offset, ranges);
-            collect_expr_selection_ranges(source, right, offset, ranges);
+            collect_expr_selection_ranges(lines, left, offset, ranges);
+            collect_expr_selection_ranges(lines, right, offset, ranges);
         }
         ExprKind::Call { callee, args } => {
-            collect_expr_selection_ranges(source, callee, offset, ranges);
+            collect_expr_selection_ranges(lines, callee, offset, ranges);
             for arg in args {
-                collect_expr_selection_ranges(source, arg, offset, ranges);
+                collect_expr_selection_ranges(lines, arg, offset, ranges);
             }
         }
         ExprKind::Lambda(lambda) => {
-            collect_expr_selection_ranges(source, &lambda.body, offset, ranges)
+            collect_expr_selection_ranges(lines, &lambda.body, offset, ranges)
         }
         ExprKind::Transform {
             input, function, ..
         } => {
-            collect_expr_selection_ranges(source, input, offset, ranges);
-            collect_expr_selection_ranges(source, function, offset, ranges);
+            collect_expr_selection_ranges(lines, input, offset, ranges);
+            collect_expr_selection_ranges(lines, function, offset, ranges);
         }
         ExprKind::Update { object, fields } => {
-            collect_expr_selection_ranges(source, object, offset, ranges);
+            collect_expr_selection_ranges(lines, object, offset, ranges);
             for field in fields {
                 if span_contains_offset(field.span, offset) {
-                    push_unique_range(ranges, span_to_range(source, field.span));
+                    push_unique_range(ranges, lines.range(field.span));
                 }
-                collect_expr_selection_ranges(source, &field.value, offset, ranges);
+                collect_expr_selection_ranges(lines, &field.value, offset, ranges);
             }
         }
         ExprKind::Match { value, arms } => {
-            collect_expr_selection_ranges(source, value, offset, ranges);
+            collect_expr_selection_ranges(lines, value, offset, ranges);
             for arm in arms {
                 if span_contains_offset(arm.span, offset) {
-                    push_unique_range(ranges, span_to_range(source, arm.span));
+                    push_unique_range(ranges, lines.range(arm.span));
                 }
-                collect_pattern_selection_ranges(source, &arm.pattern, offset, ranges);
-                collect_expr_selection_ranges(source, &arm.body, offset, ranges);
+                collect_pattern_selection_ranges(lines, &arm.pattern, offset, ranges);
+                collect_expr_selection_ranges(lines, &arm.body, offset, ranges);
             }
         }
         ExprKind::IfElse {
@@ -2019,30 +1971,30 @@ fn collect_expr_selection_ranges(
             then_branch,
             else_branch,
         } => {
-            collect_expr_selection_ranges(source, condition, offset, ranges);
-            collect_expr_selection_ranges(source, then_branch, offset, ranges);
-            collect_expr_selection_ranges(source, else_branch, offset, ranges);
+            collect_expr_selection_ranges(lines, condition, offset, ranges);
+            collect_expr_selection_ranges(lines, then_branch, offset, ranges);
+            collect_expr_selection_ranges(lines, else_branch, offset, ranges);
         }
         ExprKind::Do(block) => {
             for var in &block.vars {
                 if span_contains_offset(var.span, offset) {
-                    push_unique_range(ranges, span_to_range(source, var.span));
+                    push_unique_range(ranges, lines.range(var.span));
                 }
-                collect_expr_selection_ranges(source, &var.value, offset, ranges);
+                collect_expr_selection_ranges(lines, &var.value, offset, ranges);
             }
-            collect_expr_selection_ranges(source, &block.body, offset, ranges);
+            collect_expr_selection_ranges(lines, &block.body, offset, ranges);
         }
-        ExprKind::Is { expr, .. } => collect_expr_selection_ranges(source, expr, offset, ranges),
+        ExprKind::Is { expr, .. } => collect_expr_selection_ranges(lines, expr, offset, ranges),
         ExprKind::ConditionalItem { value, condition } => {
-            collect_expr_selection_ranges(source, value, offset, ranges);
-            collect_expr_selection_ranges(source, condition, offset, ranges);
+            collect_expr_selection_ranges(lines, value, offset, ranges);
+            collect_expr_selection_ranges(lines, condition, offset, ranges);
         }
         _ => {}
     }
 }
 
 fn collect_pattern_selection_ranges(
-    source: &str,
+    lines: &LineIndex,
     pattern: &Pattern,
     offset: usize,
     ranges: &mut Vec<Range>,
@@ -2050,43 +2002,41 @@ fn collect_pattern_selection_ranges(
     if !span_contains_offset(pattern.span, offset) {
         return;
     }
-    push_unique_range(ranges, span_to_range(source, pattern.span));
+    push_unique_range(ranges, lines.range(pattern.span));
     match &pattern.kind {
         PatternKind::Array(items) => {
             for item in items {
-                collect_pattern_selection_ranges(source, item, offset, ranges);
+                collect_pattern_selection_ranges(lines, item, offset, ranges);
             }
         }
         PatternKind::Object(fields) => {
             for field in fields {
                 if span_contains_offset(field.span, offset) {
-                    push_unique_range(ranges, span_to_range(source, field.span));
+                    push_unique_range(ranges, lines.range(field.span));
                 }
-                collect_pattern_selection_ranges(source, &field.pattern, offset, ranges);
+                collect_pattern_selection_ranges(lines, &field.pattern, offset, ranges);
             }
         }
         _ => {}
     }
 }
 
-fn semantic_token_types() -> Vec<SemanticTokenType> {
-    vec![
-        SemanticTokenType::KEYWORD,
-        SemanticTokenType::STRING,
-        SemanticTokenType::NUMBER,
-        SemanticTokenType::COMMENT,
-        SemanticTokenType::VARIABLE,
-        SemanticTokenType::FUNCTION,
-        SemanticTokenType::TYPE,
-        SemanticTokenType::NAMESPACE,
-        SemanticTokenType::OPERATOR,
-        SemanticTokenType::PROPERTY,
-        SemanticTokenType::REGEXP,
-    ]
-}
+const SEMANTIC_TYPES: &[SemanticTokenType] = &[
+    SemanticTokenType::KEYWORD,
+    SemanticTokenType::STRING,
+    SemanticTokenType::NUMBER,
+    SemanticTokenType::COMMENT,
+    SemanticTokenType::VARIABLE,
+    SemanticTokenType::FUNCTION,
+    SemanticTokenType::TYPE,
+    SemanticTokenType::NAMESPACE,
+    SemanticTokenType::OPERATOR,
+    SemanticTokenType::PROPERTY,
+    SemanticTokenType::REGEXP,
+];
 
 fn semantic_token_type_index(ty: SemanticTokenType) -> u32 {
-    semantic_token_types()
+    SEMANTIC_TYPES
         .iter()
         .position(|candidate| candidate == &ty)
         .expect("semantic token type must be in legend") as u32
@@ -2137,14 +2087,11 @@ fn declaration_name_span(
     decl_span: Span,
     name: &str,
 ) -> Option<Span> {
-    tokens
+    let first = tokens.partition_point(|token| token.span.start < decl_span.start);
+    tokens[first..]
         .iter()
-        .find(|token| {
-            token.kind == TokenKind::Ident
-                && token.text == name
-                && token.span.start >= decl_span.start
-                && token.span.end <= decl_span.end
-        })
+        .take_while(|token| token.span.end <= decl_span.end)
+        .find(|token| token.kind == TokenKind::Ident && token.text == name)
         .map(|token| token.span)
 }
 
@@ -2152,7 +2099,7 @@ fn declaration_name_span(
 /// keys, object type and pattern fields, and `with` update path segments. Any
 /// word, including a keyword, can stand there. Members of imported modules,
 /// such as `util.label`, are references rather than properties.
-fn property_name_offsets(source: &str, module: &Module) -> HashSet<usize> {
+fn property_name_offsets(tokens: &[lina_syntax::Token], module: &Module) -> HashSet<usize> {
     let is_import = |node: &lina_syntax::SyntaxNode| {
         node.kind() == SyntaxKind::IdentifierExpr
             && module
@@ -2161,7 +2108,7 @@ fn property_name_offsets(source: &str, module: &Module) -> HashSet<usize> {
                 .any(|import| node.text() == import.name.as_str())
     };
     let mut offsets = HashSet::new();
-    for node in lina_parser::parse_cst(source).descendants() {
+    for node in lina_parser::build_lossless_cst(module, tokens).descendants() {
         match node.kind() {
             SyntaxKind::MemberExpr
                 if node.first_child().is_some_and(|object| is_import(&object)) => {}
@@ -2190,15 +2137,15 @@ fn property_name_offsets(source: &str, module: &Module) -> HashSet<usize> {
 }
 
 pub(crate) fn semantic_tokens(source: &str) -> SemanticTokens {
-    let parsed = lina_parser::parse(source);
-    let lexed = lex(source);
-    let symbol_spans = semantic_symbol_spans(&parsed.module, &lexed.tokens);
-    let property_offsets = property_name_offsets(source, &parsed.module);
+    let (parsed, tokens) = lina_parser::parse_with_tokens(source);
+    let index = LineIndex::new(source);
+    let symbol_spans = semantic_symbol_spans(&parsed.module, &tokens);
+    let property_offsets = property_name_offsets(&tokens, &parsed.module);
     let mut data = Vec::<SemanticToken>::new();
     let mut previous_line = 0u32;
     let mut previous_start = 0u32;
 
-    for token in &lexed.tokens {
+    for token in &tokens {
         if matches!(token.kind, TokenKind::Whitespace | TokenKind::Newline)
             || token.kind == TokenKind::Eof
             || token.kind == TokenKind::Error
@@ -2211,8 +2158,8 @@ pub(crate) fn semantic_tokens(source: &str) -> SemanticTokens {
             continue;
         };
 
-        let start = offset_to_position(source, token.span.start);
-        let end = offset_to_position(source, token.span.end);
+        let start = index.position(token.span.start);
+        let end = index.position(token.span.end);
         if start.line != end.line {
             continue;
         }
@@ -2249,7 +2196,7 @@ fn classify_semantic_token(
     symbol_spans: &HashMap<(usize, usize), SemanticSymbolKind>,
     property_offsets: &HashSet<usize>,
 ) -> Option<u32> {
-    let (kind, text, span) = (token.kind, token.text.as_str(), token.span);
+    let (kind, text, span) = (token.kind, token.text, token.span);
     let ty = match kind {
         _ if kind.is_word() && property_offsets.contains(&span.start) => {
             SemanticTokenType::PROPERTY
@@ -2295,10 +2242,7 @@ fn classify_semantic_token(
                     SemanticSymbolKind::Type => SemanticTokenType::TYPE,
                     SemanticSymbolKind::Namespace => SemanticTokenType::NAMESPACE,
                 }
-            } else if qualified_reference_qualifier_at(source, span.start, span.end)
-                .as_ref()
-                .is_some_and(|reference| reference.qualifier == text)
-            {
+            } else if member_after(source, span.end).is_some() {
                 SemanticTokenType::NAMESPACE
             } else if crate::assist::lina_builtin(text).is_some() {
                 SemanticTokenType::FUNCTION
@@ -2859,7 +2803,7 @@ import util from "./util_explicit.lina"
     }
 
     fn decode_semantic_tokens(source: &str, tokens: &SemanticTokens) -> Vec<(String, String)> {
-        let legend = semantic_token_types();
+        let legend = SEMANTIC_TYPES;
         let mut line = 0u32;
         let mut character = 0u32;
         let mut decoded = Vec::new();
@@ -2871,9 +2815,13 @@ import util from "./util_explicit.lina"
             } else {
                 token.delta_start
             };
-            let start = position_to_offset(source, Position::new(line, character)).unwrap();
-            let end =
-                position_to_offset(source, Position::new(line, character + token.length)).unwrap();
+            let start =
+                crate::text::position_to_offset(source, Position::new(line, character)).unwrap();
+            let end = crate::text::position_to_offset(
+                source,
+                Position::new(line, character + token.length),
+            )
+            .unwrap();
             decoded.push((
                 source[start..end].to_owned(),
                 legend[token.token_type as usize].as_str().to_owned(),
@@ -2923,7 +2871,7 @@ util.label(payload)
         assert!(decoded.contains(&("map".to_owned(), "property".to_owned())));
         // The selection walks into both operands of `<~`.
         let offset = source.find("k: 1").unwrap();
-        let selection = selection_range_chain(source, offset_to_position(source, offset));
+        let selection = selection_ranges(source, &[offset_to_position(source, offset)]).remove(0);
         let ranges = flatten_selection_ranges(&selection);
         assert!(
             ranges.contains(&Range::new(Position::new(1, 17), Position::new(1, 25))),
@@ -3058,7 +3006,7 @@ result
 "#;
         let offset = source.find("payload.name").unwrap() + 2;
         let position = offset_to_position(source, offset);
-        let selection = selection_range_chain(source, position);
+        let selection = selection_ranges(source, &[position]).remove(0);
         let ranges = flatten_selection_ranges(&selection);
 
         assert!(ranges.len() >= 4, "{ranges:#?}");

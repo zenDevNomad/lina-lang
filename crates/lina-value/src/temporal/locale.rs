@@ -83,10 +83,10 @@ impl Locale {
         };
         let mut parts = tag.split('-');
         let language = parts.next().unwrap_or_default();
-        let subtags: Vec<&str> = parts.collect();
+        let region_tag = parts.clone().next();
         let well_formed = (2..=3).contains(&language.len())
             && language.bytes().all(|byte| byte.is_ascii_alphabetic())
-            && subtags.iter().all(|subtag| {
+            && parts.all(|subtag| {
                 (1..=8).contains(&subtag.len()) && subtag.bytes().all(|b| b.is_ascii_alphanumeric())
             });
         if !well_formed {
@@ -97,16 +97,20 @@ impl Locale {
                 _ => format!("`{tag}` is not a language tag such as `de` or `de-CH`"),
             });
         }
-        let language = match language.to_ascii_lowercase().as_str() {
-            "en" => Language::En,
-            "de" => Language::De,
-            "fr" => Language::Fr,
-            "es" => Language::Es,
-            "it" => Language::It,
-            "pt" => Language::Pt,
-            "nl" => Language::Nl,
-            "ja" => Language::Ja,
-            "ru" => Language::Ru,
+        let mut code = [0; 3];
+        let language_bytes = &mut code[..language.len()];
+        language_bytes.copy_from_slice(language.as_bytes());
+        language_bytes.make_ascii_lowercase();
+        let language = match &*language_bytes {
+            b"en" => Language::En,
+            b"de" => Language::De,
+            b"fr" => Language::Fr,
+            b"es" => Language::Es,
+            b"it" => Language::It,
+            b"pt" => Language::Pt,
+            b"nl" => Language::Nl,
+            b"ja" => Language::Ja,
+            b"ru" => Language::Ru,
             _ => {
                 return Err(format!(
                     "Lina has no locale data for `{tag}`: the languages are {SUPPORTED}"
@@ -125,7 +129,7 @@ impl Locale {
             Language::Ru => &RU,
         };
         // The region is a second subtag of two letters (`de-CH`).
-        let region = subtags.first().and_then(|subtag| {
+        let region = region_tag.and_then(|subtag| {
             let bytes = subtag.as_bytes();
             (bytes.len() == 2 && bytes.iter().all(u8::is_ascii_alphabetic))
                 .then(|| [bytes[0].to_ascii_uppercase(), bytes[1].to_ascii_uppercase()])

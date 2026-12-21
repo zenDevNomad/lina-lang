@@ -254,7 +254,7 @@ fn argument_name(argument: Option<&Value>) -> Result<String> {
     }
 }
 
-fn field(value: &Value, name: &NameSel, single: bool) -> Result<Selection> {
+pub(crate) fn field(value: &Value, name: &NameSel, single: bool) -> Result<Selection> {
     match value.plain() {
         Value::Null => Ok(Selection::Missing),
         Value::Object(object) => {
@@ -504,11 +504,13 @@ fn key_value(value: &Value, name: Option<&NameSel>) -> Result<Selection> {
     match value.plain() {
         Value::Null => Ok(Selection::Missing),
         Value::Object(object) => {
-            let kept: Vec<_> = object
-                .iter()
-                .filter(|(key, _)| name.is_none_or(|name| name_matches(key, name)))
-                .cloned()
-                .collect();
+            let kept: Vec<_> = match name {
+                Some(name) => object
+                    .matching(&name.name, name.namespace_uri.as_deref())
+                    .map(|(_, pair)| pair.clone())
+                    .collect(),
+                None => object.entries().to_vec(),
+            };
             if kept.is_empty() {
                 Ok(Selection::Missing)
             } else {
@@ -743,13 +745,12 @@ fn index(interp: &Interp<'_>, value: &Value, argument: &Value) -> Result<Selecti
             None => Selection::Missing,
         },
         // Strings index characters (Unicode scalar values).
-        Value::String(text) => {
-            let units = crate::stdlib::util::chars(text);
-            match position(at, units.len()) {
-                Some(position) => Selection::Value(Value::string(units[position].to_string())),
-                None => Selection::Missing,
+        Value::String(text) => match crate::stdlib::util::character_at(text, at) {
+            Some((start, ch)) => {
+                Selection::Value(Value::string(&text[start..start + ch.len_utf8()]))
             }
-        }
+            None => Selection::Missing,
+        },
         Value::Object(object) => match position(at, object.len()) {
             Some(position) => Selection::Entry(object.entries()[position].clone()),
             None => Selection::Missing,
@@ -821,16 +822,16 @@ fn slice(interp: &Interp<'_>, value: &Value, start: i64, end: i64) -> Result<Sel
         },
         // Characters (Unicode scalar values).
         Value::String(text) => {
-            let units = crate::stdlib::util::chars(text);
-            match bounds(units.len()) {
-                Some((low, high, reversed)) => {
-                    let mut slice: Vec<char> = units[low..=high].to_vec();
-                    if reversed {
-                        slice.reverse();
-                    }
-                    Selection::Value(Value::string(crate::stdlib::util::from_chars(&slice)))
+            use crate::stdlib::util::character_at;
+            match (character_at(text, start), character_at(text, end)) {
+                (Some((a, first)), Some((b, _))) if a > b => {
+                    let reversed: String = text[b..a + first.len_utf8()].chars().rev().collect();
+                    Selection::Value(Value::string(reversed))
                 }
-                None => Selection::Missing,
+                (Some((a, _)), Some((b, last))) => {
+                    Selection::Value(Value::string(&text[a..b + last.len_utf8()]))
+                }
+                _ => Selection::Missing,
             }
         }
         Value::Binary(bytes) => match bounds(bytes.len()) {

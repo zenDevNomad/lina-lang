@@ -50,13 +50,9 @@ fuzz_target!(|data: &[u8]| {
         );
         // Formatting must not change the program: both sources lower to
         // the same tree.
-        let mut before = lina_lower::parse(input);
+        let before = lina_lower::parse(input);
         if before.errors.is_empty() {
-            // The formatter writes a quoted level (`%lina "0.1"`) unquoted,
-            // the replacement its deprecation names: the same level.
-            if let Some(version) = &mut before.module.version {
-                *version = version.trim_matches('"').to_owned();
-            }
+            // Keep the level exactly as written. Quotes affect deprecation diagnostics.
             let after = lina_lower::parse(&formatted);
             assert_eq!(
                 without_spans(&format!("{:?}", before.module)),

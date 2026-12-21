@@ -47,6 +47,12 @@ pub struct Violation {
 }
 
 impl Violation {
+    /// Build a path only on the way out of a failed check.
+    fn under(mut self, prefix: &str) -> Self {
+        self.path.insert_str(0, prefix);
+        self
+    }
+
     fn with_help(mut self, help: impl Into<String>) -> Violation {
         self.help = Some(help.into());
         self
@@ -93,38 +99,7 @@ pub fn conform(
     source: Source,
     parts: Option<PartSource>,
 ) -> Result<Value, Violation> {
-    let mut checker = Checker {
-        parts,
-        ..Checker::default()
-    };
-    match checker.check(value, ty, None, 0, source) {
-        Ok(fix) => Ok(fix.value.unwrap_or_else(|| value.clone())),
-        Err(violation) => {
-            // A whole text input, such as a plain text file, usually ends
-            // with a line break: `42\n` reads as the Number `42`. Only one
-            // trailing line break is dropped, and only when the text does
-            // not read as the type with it.
-            if source == Source::Text
-                && let Value::String(text) = value.plain()
-                && let Some(stripped) = text
-                    .strip_suffix("\r\n")
-                    .or_else(|| text.strip_suffix('\n'))
-            {
-                let mut trimmed = Value::from(stripped);
-                if let Some(metadata) = value.metadata() {
-                    trimmed = trimmed.with_metadata(metadata.clone());
-                }
-                let mut checker = Checker {
-                    parts,
-                    ..Checker::default()
-                };
-                if let Ok(fix) = checker.check(&trimmed, ty, None, 0, source) {
-                    return Ok(fix.value.unwrap_or(trimmed));
-                }
-            }
-            Err(violation)
-        }
-    }
+    Checker::new(parts).conform(value, ty, source)
 }
 
 /// As [`conform`], for an object entry: the value under `key`, whose
@@ -137,11 +112,9 @@ pub fn conform_entry(
     source: Source,
     path: &str,
 ) -> Result<(Key, Value), Violation> {
-    let mut checker = Checker {
-        path: vec![path.to_owned()],
-        ..Checker::default()
-    };
-    let fix = checker.check(value, ty, Some(key), 0, source)?;
+    let fix = Checker::default()
+        .check(value, ty, Some(key), 0, source)
+        .map_err(|error| error.under(path))?;
     Ok((
         fix.key.unwrap_or_else(|| key.clone()),
         fix.value.unwrap_or_else(|| value.clone()),
@@ -179,7 +152,7 @@ pub(crate) fn repeated_key_type(ty: &Type, arena: &mut Vec<Arc<Type>>) -> Arc<Ty
                 project(target, seen, arena)
             }
             Type::Object(object) => {
-                for field in &mut object.fields {
+                for field in object.fields.make_mut() {
                     let item = match &*field.value.resolved() {
                         Type::Array(item) => Some((**item).clone()),
                         _ => None,
@@ -255,7 +228,7 @@ pub fn shape_problem(ty: &Type, shape: Shape, format: &str) -> Option<String> {
 fn object_problem(ty: &Type, format: &str, repeats: bool) -> Option<String> {
     let resolved = ty.resolved();
     let fields = match &*resolved {
-        Type::Object(object) => &object.fields,
+        Type::Object(object) => object.fields.as_ref(),
         Type::Any | Type::Parameter(_) => return None,
         _ if can_be_object(&resolved) => return None,
         _ => {
@@ -337,6 +310,12 @@ impl Fix {
         }
     }
 
+    fn save(self, index: usize, fixes: &mut Vec<(usize, Fix)>) {
+        if self.value.is_some() || self.key.is_some() {
+            fixes.push((index, self));
+        }
+    }
+
     /// `next`, found on the value this fix gives, on top of this fix.
     fn then(&mut self, next: Fix) {
         if next.value.is_some() {
@@ -348,18 +327,59 @@ impl Fix {
     }
 }
 
+/// Checks one input, including a stream of records. A checker's pattern
+/// cache lasts only for this input and is never shared between runs.
 #[derive(Default)]
-struct Checker {
-    path: Vec<String>,
+pub struct Checker {
     parts: Option<PartSource>,
     /// Each pattern is compiled once for all entries of this input.
     patterns: HashMap<Arc<str>, lina_value::Pattern>,
 }
 
 impl Checker {
+    pub fn new(parts: Option<PartSource>) -> Self {
+        Checker {
+            parts,
+            ..Checker::default()
+        }
+    }
+
+    /// As [`conform`], reusing patterns for subsequent records.
+    pub fn conform(
+        &mut self,
+        value: &Value,
+        ty: &Type,
+        source: Source,
+    ) -> Result<Value, Violation> {
+        match self.check(value, ty, None, 0, source) {
+            Ok(fix) => Ok(fix.value.unwrap_or_else(|| value.clone())),
+            Err(violation) => {
+                // A whole text input, such as a plain text file, usually ends
+                // with a line break: `42\n` reads as the Number `42`. Only one
+                // trailing line break is dropped, and only when the text does
+                // not read as the type with it.
+                if source == Source::Text
+                    && let Value::String(text) = value.plain()
+                    && let Some(stripped) = text
+                        .strip_suffix("\r\n")
+                        .or_else(|| text.strip_suffix('\n'))
+                {
+                    let mut trimmed = Value::from(stripped);
+                    if let Some(metadata) = value.metadata() {
+                        trimmed = trimmed.with_metadata(metadata.clone());
+                    }
+                    if let Ok(fix) = self.check(&trimmed, ty, None, 0, source) {
+                        return Ok(fix.value.unwrap_or(trimmed));
+                    }
+                }
+                Err(violation)
+            }
+        }
+    }
+
     fn fail(&self, message: impl Into<String>) -> Violation {
         Violation {
-            path: self.path.concat(),
+            path: String::new(),
             message: message.into(),
             help: None,
         }
@@ -411,7 +431,7 @@ impl Checker {
             },
             _ => source,
         };
-        let facets = ty.metadata();
+        let facets = ty.metadata_view();
         let resolved = ty.resolved();
         let plain = value.plain();
         let fix = match &*resolved {
@@ -466,10 +486,10 @@ impl Checker {
                 Value::Array(items) => {
                     let mut fixed: Option<Vec<Value>> = None;
                     for (index, element) in items.iter().enumerate() {
-                        self.path.push(format!("[{index}]"));
-                        let result = self.check(element, item, None, 0, source);
-                        self.path.pop();
-                        if let Some(new) = result?.value {
+                        let fix = self
+                            .check(element, item, None, 0, source)
+                            .map_err(|error| error.under(&format!("[{index}]")))?;
+                        if let Some(new) = fix.value {
                             let all = fixed.get_or_insert_with(|| items.to_vec());
                             if let Some(slot) = all.get_mut(index) {
                                 *slot = new;
@@ -587,6 +607,15 @@ impl Checker {
         for pass in passes {
             let mut matched = None;
             for member in members {
+                // A failed literal test is cheap. Avoid constructing a
+                // diagnostic that the union would immediately discard.
+                if let Type::Literal(expected) = member
+                    && (*pass == Source::Typed || !matches!(value.plain(), Value::String(_)))
+                    && (*pass != source || first.is_some())
+                    && !expected.op_equals(value.plain())
+                {
+                    continue;
+                }
                 match self.check(value, member, key, type_depth.saturating_add(1), *pass) {
                     Ok(fix) => {
                         if matched.is_some() {
@@ -648,10 +677,9 @@ impl Checker {
                 return Err(self.fail(format!("expected an object, got {}", describe(value))));
             }
             let mut fix = Fix::default();
-            for field in &object.fields {
+            for field in object.fields.iter() {
                 let name = field.name.as_deref().unwrap_or_default();
                 if name == "#text" {
-                    self.path.push(".#text".to_owned());
                     let result = self.check(
                         value,
                         &field.value,
@@ -659,8 +687,7 @@ impl Checker {
                         type_depth.saturating_add(1),
                         source,
                     );
-                    self.path.pop();
-                    fix.then(result?);
+                    fix.then(result.map_err(|error| error.under(".#text"))?);
                 } else {
                     let attribute = name.trim_start_matches('@');
                     if let Some(read) = self.attribute(key, attribute, field, source)? {
@@ -672,17 +699,18 @@ impl Checker {
             return Ok(fix);
         };
         let mut fixes: Vec<(usize, Fix)> = Vec::new();
-        for field in &object.fields {
+        let aligned = crate::typecheck::aligned(entries, object);
+        for (index, field) in object.fields.iter().enumerate() {
             let Some(name) = field.name.as_deref() else {
                 let applies = crate::typecheck::wildcard(object, field);
                 for (index, (entry_key, entry)) in entries.iter().enumerate() {
                     if !applies(&entry_key.name) {
                         continue;
                     }
-                    self.path.push(format!(".{}", entry_key.name));
-                    let result = self.check(entry, &field.value, Some(entry_key), 0, source);
-                    self.path.pop();
-                    fixes.push((index, result?));
+                    let fix = self
+                        .check(entry, &field.value, Some(entry_key), 0, source)
+                        .map_err(|error| error.under(&format!(".{}", entry_key.name)))?;
+                    fix.save(index, &mut fixes);
                 }
                 continue;
             };
@@ -692,31 +720,33 @@ impl Checker {
                 }
                 continue;
             }
-            let found: Vec<usize> = entries
-                .iter()
-                .enumerate()
-                .filter(|(_, (entry_key, _))| entry_key.matches(name, None))
-                .map(|(index, _)| index)
-                .collect();
-            self.path.push(format!(".{name}"));
-            let result = self.field(entries, &found, field, name, source);
-            self.path.pop();
-            fixes.extend(result?);
-        }
-        if object.closed {
-            for (entry_key, _) in entries.iter() {
-                let declared = object.fields.iter().any(|field| {
-                    field
-                        .name
-                        .as_deref()
-                        .is_none_or(|name| name == &*entry_key.name)
-                });
-                if !declared {
-                    return Err(self.fail(format!("the field `{}` is not allowed", entry_key.name)));
+            let mut repeated = Vec::new();
+            let first;
+            let indexes = if aligned {
+                std::slice::from_ref(&index)
+            } else {
+                let mut found = entries.matching(name, None).map(|(index, _)| index);
+                let Some(i) = found.next() else {
+                    if field.optional {
+                        continue;
+                    }
+                    return Err(self.fail(format!("the required field `{name}` is missing")));
+                };
+                first = i;
+                if let Some(second) = found.next() {
+                    repeated.extend([first, second]);
+                    repeated.extend(found);
+                    repeated.as_slice()
+                } else {
+                    std::slice::from_ref(&first)
                 }
-            }
+            };
+            self.field(entries, indexes, field, name, source, &mut fixes)
+                .map_err(|error| error.under(&format!(".{name}")))?;
         }
-        fixes.retain(|(_, fix)| fix.value.is_some() || fix.key.is_some());
+        if !aligned && let Some(entry_key) = crate::typecheck::unexpected_key(entries, object) {
+            return Err(self.fail(format!("the field `{}` is not allowed", entry_key.name)));
+        }
         let value = if fixes.is_empty() {
             None
         } else {
@@ -748,87 +778,62 @@ impl Checker {
         field: &FieldType,
         name: &str,
         source: Source,
-    ) -> Result<Vec<(usize, Fix)>, Violation> {
+        fixes: &mut Vec<(usize, Fix)>,
+    ) -> Result<(), Violation> {
         let entries = object.entries();
-        let entry = |index: usize| entries.get(index).map(|(key, value)| (key, value));
-        match found {
-            // `a: Number | Null` takes null, but the field must be there,
-            // as for `is`; `a?: Number` may be missing.
-            [] => {
-                if field.optional {
-                    Ok(Vec::new())
-                } else {
-                    let field_name = self.path.pop().unwrap_or_default();
-                    let violation = self.fail(format!("the required field `{name}` is missing"));
-                    self.path.push(field_name);
-                    Err(violation)
-                }
-            }
-            // A format with typed values holds an array as an array: one
-            // value, or the key repeated, is no array.
-            indexes
-                if source == Source::Typed
-                    && is_array(&field.value)
-                    && !matches!(indexes, [only] if entry(*only)
-                        .is_some_and(|(_, value)| matches!(value.plain(), Value::Array(_) | Value::Range(_)))) =>
-            {
-                Err(match indexes {
-                    [only] => match entry(*only) {
+        let resolved = field.value.resolved();
+        // Repeated XML elements can supply an array. Typed formats
+        // require one array value in a single entry.
+        if let Type::Array(item) = &*resolved
+            && !matches!(found, [i] if entries.get(*i).is_some_and(|(_, v)| v.items().is_some()))
+        {
+            if source == Source::Typed {
+                return Err(match found {
+                    [i] => match entries.get(*i) {
                         Some((_, value)) => self.mismatch(&field.value, value),
                         None => self.fail(format!("expected {}", field.value.name())),
                     },
-                    _ => self.repeated(name, indexes.len()),
-                })
+                    _ => self.repeated(name, found.len()),
+                });
             }
-            // Repeated XML elements, or one, for an array field.
-            indexes
-                if is_array(&field.value)
-                    && !matches!(indexes, [only] if entry(*only)
-                        .is_some_and(|(_, value)| matches!(value.plain(), Value::Array(_) | Value::Range(_)))) =>
-            {
-                let item = match &*field.value.resolved() {
-                    Type::Array(item) => (**item).clone(),
-                    _ => Type::Any,
+            let facets = field.value.metadata_view();
+            let mut items = (!facets.is_empty()).then(|| Vec::with_capacity(found.len()));
+            for (position, &index) in found.iter().enumerate() {
+                let Some((entry_key, value)) = entries.get(index) else {
+                    continue;
                 };
-                let mut fixes = Vec::with_capacity(indexes.len());
-                let mut items = Vec::with_capacity(indexes.len());
-                for (position, index) in indexes.iter().enumerate() {
-                    let Some((entry_key, value)) = entry(*index) else {
-                        continue;
-                    };
-                    self.path.push(format!("[{position}]"));
-                    let result = self.entry(entry_key, value, field, &item, source);
-                    self.path.pop();
-                    let fix = result?;
+                let fix = self
+                    .entry(entry_key, value, field, item, source)
+                    .map_err(|error| error.under(&format!("[{position}]")))?;
+                if let Some(items) = &mut items {
                     items.push(fix.value.clone().unwrap_or_else(|| value.clone()));
-                    fixes.push((*index, fix));
                 }
-                self.facets(&Value::array(items), &field.value.metadata())?;
-                Ok(fixes)
+                fix.save(index, fixes);
             }
-            indexes if !field.repeated && indexes.len() > 1 => {
-                Err(self.repeated(name, indexes.len()))
+            if let Some(items) = items {
+                self.facets(&Value::array(items), &facets)?;
             }
-            indexes => {
-                // Repeated keys (`line*: T`) are numbered in messages.
-                let numbered = field.repeated;
-                let mut fixes = Vec::with_capacity(indexes.len());
-                for (position, index) in indexes.iter().enumerate() {
-                    let Some((entry_key, value)) = entry(*index) else {
-                        continue;
-                    };
-                    if numbered {
-                        self.path.push(format!("[{position}]"));
-                    }
-                    let result = self.entry(entry_key, value, field, &field.value, source);
-                    if numbered {
-                        self.path.pop();
-                    }
-                    fixes.push((*index, result?));
-                }
-                Ok(fixes)
-            }
+            return Ok(());
         }
+        if !field.repeated && found.len() > 1 {
+            return Err(self.repeated(name, found.len()));
+        }
+        for (position, &index) in found.iter().enumerate() {
+            let Some((entry_key, value)) = entries.get(index) else {
+                continue;
+            };
+            let fix = self
+                .entry(entry_key, value, field, &field.value, source)
+                .map_err(|error| {
+                    if field.repeated {
+                        error.under(&format!("[{position}]"))
+                    } else {
+                        error
+                    }
+                })?;
+            fix.save(index, fixes);
+        }
+        Ok(())
     }
 
     /// One entry of a declared field, with the value type `ty`: the
@@ -899,7 +904,6 @@ impl Checker {
             .and_then(|key| key.attributes.as_ref())
             .and_then(|attributes| attributes.get(name))
             .cloned();
-        self.path.push(format!(".@{name}"));
         let result = match value {
             Some(value) => self
                 .optional(&value, &field.value, field.optional, source, |checker| {
@@ -909,8 +913,7 @@ impl Checker {
             None if field.optional || accepts_null(&field.value) => Ok(None),
             None => Err(self.fail(format!("the required attribute `{name}` is missing"))),
         };
-        self.path.pop();
-        result
+        result.map_err(|error| error.under(&format!(".@{name}")))
     }
 
     /// Constraints from external schemas, kept as type metadata.
@@ -929,7 +932,7 @@ impl Checker {
             _ => None,
         };
         if let Some(text) = text {
-            let length = Number::from_i64(text.chars().count() as i64);
+            let length = std::cell::LazyCell::new(|| Number::from_i64(text.chars().count() as i64));
             if let Some(min) = number("minLength")
                 && length.cmp_value(&min).is_lt()
             {
@@ -967,7 +970,6 @@ impl Checker {
             }
         }
         if let Value::Number(actual) = plain {
-            let shown = actual.to_canonical_string();
             let bounds: [Bound; 4] = [
                 ("minimum", |ordering| ordering.is_lt(), "less than"),
                 ("maximum", |ordering| ordering.is_gt(), "greater than"),
@@ -987,19 +989,24 @@ impl Checker {
                     && violates(actual.cmp_value(&bound))
                 {
                     return Err(self.fail(format!(
-                        "{shown} is {wording} {}",
+                        "{} is {wording} {}",
+                        actual.to_canonical_string(),
                         bound.to_canonical_string()
                     )));
                 }
             }
             if matches!(facets.get("integer"), Some(Value::Bool(true))) && !actual.is_integer() {
-                return Err(self.fail(format!("{shown} is not an integer")));
+                return Err(self.fail(format!(
+                    "{} is not an integer",
+                    actual.to_canonical_string()
+                )));
             }
             if let Some(step) = number("multipleOf")
                 && !actual.rem(&step).is_ok_and(|rem| rem.is_zero())
             {
                 return Err(self.fail(format!(
-                    "{shown} is not a multiple of {}",
+                    "{} is not a multiple of {}",
+                    actual.to_canonical_string(),
                     step.to_canonical_string()
                 )));
             }
@@ -1058,10 +1065,6 @@ impl Checker {
         }
         Ok(())
     }
-}
-
-fn is_array(ty: &Type) -> bool {
-    matches!(&*ty.resolved(), Type::Array(_))
 }
 
 fn accepts_null(ty: &Type) -> bool {
@@ -1156,7 +1159,7 @@ mod tests {
 
     fn object(fields: Vec<FieldType>) -> Type {
         Type::Object(ObjectType {
-            fields,
+            fields: fields.into(),
             closed: false,
             ordered: false,
         })
@@ -1177,6 +1180,136 @@ mod tests {
 
     fn shown(value: &Value) -> String {
         crate::stdlib::util::shown(value)
+    }
+
+    #[test]
+    fn small_records_agree_with_the_field_rules_for_every_key_order() {
+        // Enumerate all records of up to four entries over this alphabet.
+        // Derive the answer directly from counts and values, independently
+        // of both the declaration index and the runtime lookup algorithm.
+        let alphabet = [
+            ("a", Value::from(1)),
+            ("a", text("one")),
+            ("b", text("ok")),
+            ("b", Value::from(0)),
+            ("other", Value::Null),
+        ];
+        for flags in 0..8 {
+            let (optional, repeated, closed) = (flags & 1 != 0, flags & 2 != 0, flags & 4 != 0);
+            let mut a = field("a", Type::Number);
+            a.optional = optional;
+            a.repeated = repeated;
+            let ty = Type::Object(ObjectType {
+                fields: vec![a, field("b", Type::String)].into(),
+                closed,
+                ordered: false,
+            });
+            for len in 0..=4 {
+                for mut code in 0..alphabet.len().pow(len) {
+                    let entries: Vec<_> = (0..len)
+                        .map(|_| {
+                            let pair = alphabet[code % alphabet.len()].clone();
+                            code /= alphabet.len();
+                            pair
+                        })
+                        .collect();
+                    let a = entries.iter().filter(|(k, _)| *k == "a").count();
+                    let b = entries.iter().filter(|(k, _)| *k == "b").count();
+                    let accepts = (optional || a > 0)
+                        && (repeated || a <= 1)
+                        && b == 1
+                        && entries.iter().all(|(name, val)| match *name {
+                            "a" => matches!(val, Value::Number(_)),
+                            "b" => matches!(val, Value::String(_)),
+                            _ => !closed,
+                        });
+                    let row = record(&entries);
+                    assert_eq!(
+                        crate::typecheck::conforms(&row, &ty),
+                        accepts,
+                        "{row:?} {ty:?}"
+                    );
+                    assert_eq!(validate(&row, &ty).is_ok(), accepts, "{row:?} {ty:?}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn matching_names_need_the_right_namespace_and_multiplicity() {
+        let ns = std::sync::Arc::new(lina_value::Namespace::new("x", "urn:x"));
+        let mut x = field("qty", Type::Number);
+        x.namespace = Some(ns.clone());
+        let ty = object(vec![x]);
+        assert!(!crate::typecheck::conforms(
+            &record(&[("qty", 1.into())]),
+            &ty
+        ));
+        let name = Key::new("qty").with_namespace(Some(ns));
+        let row = Value::Object(Object::from_entries(vec![(name, Value::from(1))]));
+        assert!(crate::typecheck::conforms(&row, &ty));
+        let double = object(vec![field("qty", Type::Number), field("qty", Type::Number)]);
+        let row = record(&[("qty", 1.into()), ("qty", 2.into())]);
+        assert!(!crate::typecheck::conforms(&row, &double));
+        let error = validate(&row, &double).unwrap_err();
+        assert_eq!(error.path, ".qty");
+        assert!(error.message.contains("appears 2 times"));
+    }
+
+    #[test]
+    fn wide_records_keep_the_first_unexpected_key_and_nested_error_path() {
+        let fields = (0..48)
+            .map(|i| field(&format!("field{i}"), Type::Number))
+            .collect();
+        let row = Type::Object(ObjectType {
+            fields,
+            closed: true,
+            ordered: false,
+        });
+        let ty = object(vec![field("rows", Type::Array(Box::new(row)))]);
+        let mut entries: Vec<_> = (0..48)
+            .rev()
+            .map(|i| (Key::new(format!("field{i}")), Value::from(i)))
+            .collect();
+        let validate_row = |entries: &[(Key, Value)]| {
+            let row = Value::Object(Object::from_entries(entries.to_vec()));
+            validate(&record(&[("rows", Value::array(vec![row]))]), &ty)
+        };
+        validate_row(&entries).unwrap();
+        entries.extend([(Key::new("z"), Value::Null), (Key::new("a"), Value::Null)]);
+        let error = validate_row(&entries).unwrap_err();
+        assert_eq!(error.path, ".rows[0]");
+        assert_eq!(error.message, "the field `z` is not allowed");
+        entries[0].1 = Value::Null;
+        let error = validate_row(&entries).unwrap_err();
+        assert_eq!(error.path, ".rows[0].field47");
+        entries.remove(0);
+        let error = validate_row(&entries).unwrap_err();
+        assert_eq!(error.path, ".rows[0]");
+        assert!(error.message.contains("field47"));
+    }
+
+    #[test]
+    fn streamed_patterns_are_reused_without_reusing_results_or_errors() {
+        let ty = object(vec![field(
+            "id",
+            Type::WithMetadata {
+                ty: Box::new(Type::String),
+                metadata: Object::from_entries(vec![(Key::new("pattern"), text("^ORD-[0-9]{6}$"))]),
+            },
+        )]);
+        let mut checker = super::Checker::new(None);
+        for id in ["ORD-123456", "X", "ORD-000004", "12"] {
+            let value = record(&[("id", text(id))]);
+            let checked = checker.conform(&value, &ty, Source::Typed);
+            assert_eq!(checked, conform(&value, &ty, Source::Typed, None));
+            assert_eq!(checked.is_ok(), id.starts_with("ORD-"));
+            if let Err(violation) = checked {
+                assert_eq!(violation.path, ".id");
+            }
+        }
+        assert_eq!(checker.patterns.len(), 1);
+        assert!(super::Checker::default().patterns.is_empty());
     }
 
     #[test]

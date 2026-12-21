@@ -715,6 +715,12 @@ enum Imported {
 /// The values and module aliases a `do` block's imports bring into scope.
 type BlockImports = (HashMap<String, Imported>, HashMap<String, ModuleRef>);
 
+#[derive(Clone, Copy)]
+struct InputSlot {
+    global: u32,
+    spec: usize,
+}
+
 /// A module alias: `import lina::core::Strings` makes `Strings::…` available.
 #[derive(Clone, Debug)]
 struct ModuleRef {
@@ -757,11 +763,9 @@ struct ModuleCompiler<'b, 'a> {
     /// The imports in scope in each `do` block that imports, by the span
     /// of its body, for the checker, which runs after the block is closed.
     block_imports: HashMap<Span, BlockImports>,
-    input_globals: HashMap<String, u32>,
+    input_globals: HashMap<String, InputSlot>,
     /// Types of the values after the reader has applied the contracts.
     input_types: HashMap<String, Arc<Type>>,
-    /// References to each input (see [`InputSpec::uses`]).
-    input_uses: HashMap<String, u32>,
     /// Where the values of module-level `var`s and `fun`s come from.
     global_locations: HashMap<String, StaticLocation>,
     /// How many functions or lambdas enclose the code being compiled.
@@ -834,7 +838,6 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
             block_imports: HashMap::new(),
             input_globals: HashMap::new(),
             input_types: HashMap::new(),
-            input_uses: HashMap::new(),
             global_locations: HashMap::new(),
             repeatable: 0,
             scopes: Vec::new(),
@@ -947,7 +950,7 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
                     span,
                     ..
                 } => {
-                    if self.inputs.iter().any(|input| input.name == name.name) {
+                    if self.input_globals.contains_key(&name.name) {
                         self.error(
                             "LC001",
                             format!("the input `{}` is declared more than once", name.name),
@@ -958,7 +961,7 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
                     if let Some(mime) = mime {
                         self.check_directive(false, mime, &properties, *span);
                     }
-                    self.inputs.push(InputSpec {
+                    self.register_input(InputSpec {
                         uses: 0,
                         name: name.name.clone(),
                         mime: mime.clone(),
@@ -966,7 +969,6 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
                         ty: None,
                         declared: true,
                     });
-                    self.input_global(&name.name);
                 }
                 tree::Directive::Output {
                     mime,
@@ -1022,9 +1024,8 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
         }
         // Types next, so values and functions can use them, each after the
         // types it is defined with (`type A = B.x` before `type B`).
-        self.alias_cycles.extend(alias_cycles(&module.directives));
         let mut declared_types = HashSet::new();
-        for decl in dependency_order(&module.directives) {
+        for decl in dependency_order(&module.directives, &mut self.alias_cycles) {
             {
                 if !declared_types.insert(decl.name.name.clone()) {
                     self.error(
@@ -1049,7 +1050,8 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
             {
                 let span = ty.span;
                 let ty = self.compile_type(ty);
-                if let Some(input) = self.inputs.iter_mut().find(|input| input.name == name.name) {
+                if let Some(slot) = self.input_globals.get(&name.name) {
+                    let input = &mut self.inputs[slot.spec];
                     let shape = input
                         .mime
                         .as_deref()
@@ -1137,9 +1139,6 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
         }
         if let Some(body) = &module.body {
             self.main = Some(self.compile_template(Some("main"), &[], None, body, body.span, None));
-            for input in &mut self.inputs {
-                input.uses = self.input_uses.get(&input.name).copied().unwrap_or(0);
-            }
         }
         self.type_check(module);
     }
@@ -1334,22 +1333,27 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
         true
     }
 
-    fn count_input_use(&mut self, name: &str) {
+    fn count_input_use(&mut self, slot: InputSlot) {
         let weight = if self.repeatable > 0 { 2 } else { 1 };
-        let uses = self.input_uses.entry(name.to_owned()).or_insert(0);
-        *uses = uses.saturating_add(weight);
+        let input = &mut self.inputs[slot.spec];
+        input.uses = input.uses.saturating_add(weight);
     }
 
-    fn input_global(&mut self, name: &str) -> u32 {
-        if let Some(slot) = self.input_globals.get(name) {
+    fn register_input(&mut self, spec: InputSpec) -> InputSlot {
+        if let Some(slot) = self.input_globals.get(&spec.name) {
             return *slot;
         }
-        let slot = self.globals.len() as u32;
+        let slot = InputSlot {
+            global: self.globals.len() as u32,
+            spec: self.inputs.len(),
+        };
+        let name: Str = spec.name.as_str().into();
         self.globals.push(GlobalDef {
-            name: name.into(),
-            kind: GlobalKind::Input(name.into()),
+            name: name.clone(),
+            kind: GlobalKind::Input(name),
         });
-        self.input_globals.insert(name.to_owned(), slot);
+        self.input_globals.insert(spec.name.clone(), slot);
+        self.inputs.push(spec);
         slot
     }
 
@@ -1739,27 +1743,6 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
         Node::Lambda { template, captures }
     }
 
-    /// The step that makes the functions of a `do` block declared so far
-    /// (`templates`), with the captures they have registered so far.
-    fn emit_group(
-        &mut self,
-        steps: &mut Vec<Step>,
-        group_slot: Option<u32>,
-        group_index: usize,
-        templates: &[Arc<Template>],
-    ) {
-        let Some(slot) = group_slot else { return };
-        let captures = self.group_captures[group_index]
-            .iter()
-            .map(|(_, source)| capture_source(source))
-            .collect();
-        steps.push(Step::Group {
-            slot,
-            group: Arc::new(GroupDef::new(templates.to_vec())),
-            captures,
-        });
-    }
-
     /// Resolves a scoped name to a node valid at the current function level.
     fn resolve_scoped(&mut self, name: &str) -> Option<Node> {
         let (binding, level) = self.scopes.iter().rev().find_map(|scope| {
@@ -1829,10 +1812,10 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
             };
         }
         if let Some(slot) = self.input_globals.get(name).copied() {
-            self.count_input_use(name);
+            self.count_input_use(slot);
             return Node::Global {
                 module: self.module,
-                slot,
+                slot: slot.global,
                 span: ident.span,
             };
         }
@@ -1879,21 +1862,18 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
                 Some(inputs) => inputs.iter().any(|input| input == name),
             };
         if allowed {
-            let slot = self.input_global(name);
-            self.count_input_use(name);
-            if self.is_main && !self.inputs.iter().any(|input| input.name == name) {
-                self.inputs.push(InputSpec {
-                    uses: 0,
-                    name: name.to_owned(),
-                    mime: None,
-                    properties: Vec::new(),
-                    ty: None,
-                    declared: false,
-                });
-            }
+            let slot = self.register_input(InputSpec {
+                uses: 0,
+                name: name.to_owned(),
+                mime: None,
+                properties: Vec::new(),
+                ty: None,
+                declared: false,
+            });
+            self.count_input_use(slot);
             return Node::Global {
                 module: self.module,
-                slot,
+                slot: slot.global,
                 span: ident.span,
             };
         }
@@ -2155,7 +2135,9 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
             tree::ExprKind::As { value, ty, options } => Node::As {
                 value: self.boxed(value),
                 ty: self.compile_type(ty),
-                options: options.as_ref().map(|options| self.boxed(options)),
+                options: options
+                    .as_ref()
+                    .map(|options| AsOptions::new(self.expr(options))),
                 span,
             },
             tree::ExprKind::Is { value, ty } => Node::Is {
@@ -2740,13 +2722,11 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
         if !funs.is_empty() {
             let slot = self.alloc_slot();
             group_slot = Some(slot);
+            let mut seen = HashSet::with_capacity(funs.len());
             for (index, fun) in funs.iter().enumerate() {
                 // The name of an overloaded `fun` refers to its first
                 // definition, which dispatches over all of them.
-                if funs[..index]
-                    .iter()
-                    .any(|earlier| earlier.name.name == fun.name.name)
-                {
+                if !seen.insert(fun.name.name.as_str()) {
                     continue;
                 }
                 let location = self.static_location(&fun.body);
@@ -2804,8 +2784,7 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
                 self.namespaces.insert(prefix.name.clone(), namespace);
             }
         }
-        self.alias_cycles.extend(alias_cycles(directives));
-        for decl in dependency_order(directives) {
+        for decl in dependency_order(directives, &mut self.alias_cycles) {
             let ty = self.compile_type_decl(decl);
             self.types.insert(decl.name.name.clone(), ty);
         }
@@ -2814,7 +2793,10 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
         // block. Before each `var` that follows functions, and at the end, a
         // group step makes the functions declared so far, with the captures
         // they have so far.
-        let mut templates: Vec<Arc<Template>> = Vec::new();
+        let mut templates = Vec::with_capacity(funs.len());
+        // Record which declarations and captures were visible at each
+        // variable, then share one overload index across all group steps.
+        let mut groups = Vec::new();
         let mut emitted = 0;
         let group_index = self.group_captures.len();
         if group_slot.is_some() {
@@ -2827,7 +2809,11 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
                     // `var`, whose value may call them.
                     if templates.len() > emitted {
                         emitted = templates.len();
-                        self.emit_group(&mut steps, group_slot, group_index, &templates);
+                        groups.push((
+                            steps.len(),
+                            templates.len(),
+                            self.group_captures[group_index].len(),
+                        ));
                     }
                     let location = self.static_location(&var.value);
                     self.lambda_name = matches!(var.value.kind, tree::ExprKind::Lambda { .. })
@@ -2885,10 +2871,33 @@ impl<'b, 'a> ModuleCompiler<'b, 'a> {
             }
         }
         if templates.len() > emitted {
-            self.emit_group(&mut steps, group_slot, group_index, &templates);
+            groups.push((
+                steps.len(),
+                templates.len(),
+                self.group_captures[group_index].len(),
+            ));
         }
-        if group_slot.is_some() {
-            self.group_captures[group_index].clear();
+        if let Some(slot) = group_slot {
+            let sources = self.group_captures.pop().unwrap_or_default();
+            let definition = GroupDef::new(templates);
+            let mut variables = steps.into_iter();
+            steps = Vec::with_capacity(variables.len() + groups.len());
+            let mut previous = 0;
+            for (position, visible, captured) in groups {
+                steps.extend(variables.by_ref().take(position - previous));
+                previous = position;
+                let captures = sources
+                    .iter()
+                    .take(captured)
+                    .map(|(_, source)| capture_source(source))
+                    .collect();
+                steps.push(Step::Group {
+                    slot,
+                    group: Arc::new(definition.prefix(visible)),
+                    captures,
+                });
+            }
+            steps.extend(variables);
         }
         let body = self.expr(body);
         for (name, previous, arity, cycle) in shadowed_types.into_iter().rev() {
@@ -3391,47 +3400,87 @@ fn imported_node(imported: Imported, span: Span) -> Node {
 
 /// The `type` declarations of a header or `do` block, each after the ones
 /// it names, so a type selector (`type A = B.x`) sees the type it selects
-/// from even when that is declared later. Cycles (recursive types) keep
-/// their source order, as do blocks that declare a name twice.
-fn dependency_order(directives: &[tree::Directive]) -> Vec<&tree::TypeDecl> {
-    let decls: Vec<&tree::TypeDecl> = directives
+/// from even when that is declared later. On a cycle, skip the back edge.
+/// Blocks that declare a name twice keep their source order for diagnostics.
+fn dependency_order<'a>(
+    directives: &'a [tree::Directive],
+    cycles: &mut HashMap<String, Arc<HashSet<String>>>,
+) -> Vec<&'a tree::TypeDecl> {
+    let decls: Vec<_> = directives
         .iter()
         .filter_map(|directive| match directive {
             tree::Directive::Type(decl) => Some(decl),
             _ => None,
         })
         .collect();
-    let names: HashSet<&str> = decls.iter().map(|decl| decl.name.name.as_str()).collect();
-    if names.len() != decls.len() {
+    if decls.is_empty() {
         return decls;
     }
-    fn visit<'a>(
-        index: usize,
-        decls: &[&'a tree::TypeDecl],
-        state: &mut [u8],
-        out: &mut Vec<&'a tree::TypeDecl>,
-    ) {
-        // 0: not visited, 1: in progress, 2: done.
-        if state[index] != 0 {
-            return;
+    let indices: HashMap<_, _> = decls
+        .iter()
+        .enumerate()
+        .map(|(i, decl)| (decl.name.name.as_str(), i))
+        .collect();
+    let mut dependencies = vec![Vec::new(); decls.len()];
+    let mut aliases = vec![Vec::new(); decls.len()];
+    let mut names = Vec::new();
+    for (i, decl) in decls.iter().enumerate() {
+        if indices[decl.name.name.as_str()] != i {
+            continue;
         }
-        state[index] = 1;
-        let mut used = Vec::new();
-        type_names(&decls[index].ty, &mut used);
-        for name in used {
-            if let Some(dependency) = decls.iter().position(|decl| decl.name.name == name) {
-                visit(dependency, decls, state, out);
+        type_names(&decl.ty, true, &mut names);
+        for (name, unguarded) in names.drain(..) {
+            if let Some(&j) = indices.get(name) {
+                dependencies[i].push(j);
+                if unguarded && !decl.type_params.iter().any(|p| p.name.name == name) {
+                    aliases[i].push(j);
+                }
             }
         }
-        state[index] = 2;
-        out.push(decls[index]);
     }
-    let mut state = vec![0u8; decls.len()];
-    let mut out = Vec::with_capacity(decls.len());
-    for index in 0..decls.len() {
-        visit(index, &decls, &mut state, &mut out);
+    if aliases.iter().any(|edges| !edges.is_empty()) {
+        for component in alias_cycles(&aliases) {
+            let names: Arc<HashSet<_>> = Arc::new(
+                component
+                    .iter()
+                    .map(|&i| decls[i].name.name.clone())
+                    .collect(),
+            );
+            for i in component {
+                cycles.insert(decls[i].name.name.clone(), names.clone());
+            }
+        }
     }
-    out
+    if indices.len() != decls.len() || dependencies.iter().all(Vec::is_empty) {
+        return decls;
+    }
+    postorder(&dependencies)
+        .into_iter()
+        .map(|i| decls[i])
+        .collect()
+}
+
+/// Depth-first finish order without growing the call stack on long aliases.
+fn postorder(edges: &[Vec<usize>]) -> Vec<usize> {
+    let mut visited = vec![false; edges.len()];
+    let mut stack = Vec::new();
+    let mut order = Vec::with_capacity(edges.len());
+    for root in 0..edges.len() {
+        if visited[root] {
+            continue;
+        }
+        stack.push((root, false));
+        while let Some((i, done)) = stack.pop() {
+            if done {
+                order.push(i);
+            } else if !visited[i] {
+                visited[i] = true;
+                stack.push((i, true));
+                stack.extend(edges[i].iter().rev().map(|&j| (j, false)));
+            }
+        }
+    }
+    order
 }
 
 /// Substitution can expose a cycle that the original syntax did not
@@ -3473,124 +3522,77 @@ fn cut_unguarded_edges(ty: &mut Type, pending: &Arc<lina_value::TypeReference>) 
     }
 }
 
-/// The declared types on cycles of aliases with nothing in between, each
-/// with the names on its cycle: `type A = B` and `type B = A | Number`
-/// refer to each other through no object, array, function or `Type<…>`
-/// type, so following them never ends.
-fn alias_cycles(directives: &[tree::Directive]) -> HashMap<String, Arc<HashSet<String>>> {
-    let edges: HashMap<&str, Vec<String>> = directives
-        .iter()
-        .filter_map(|directive| match directive {
-            tree::Directive::Type(decl) => {
-                let mut names = Vec::new();
-                unguarded_type_names(&decl.ty, &mut names);
-                names.retain(|name| {
-                    !decl
-                        .type_params
-                        .iter()
-                        .any(|param| param.name.name == *name)
-                });
-                Some((decl.name.name.as_str(), names))
-            }
-            _ => None,
-        })
-        .collect();
-    // The declarations each one reaches through unguarded names.
-    let reach = |start: &str| -> HashSet<String> {
-        let mut seen = HashSet::new();
-        let mut stack: Vec<&str> = edges
-            .get(start)
-            .into_iter()
-            .flatten()
-            .map(String::as_str)
-            .collect();
-        while let Some(name) = stack.pop() {
-            if seen.insert(name.to_owned()) {
-                stack.extend(edges.get(name).into_iter().flatten().map(String::as_str));
-            }
+/// A self-edge or a nontrivial strongly connected component of aliases
+/// denotes a cycle through no object, array, function or `Type<…>` type.
+/// Kosaraju's two traversals avoid storing every reachable set.
+fn alias_cycles(edges: &[Vec<usize>]) -> Vec<Vec<usize>> {
+    let mut reverse = vec![Vec::new(); edges.len()];
+    for (i, outgoing) in edges.iter().enumerate() {
+        for &j in outgoing {
+            reverse[j].push(i);
         }
-        seen
-    };
-    let reached: HashMap<&str, HashSet<String>> = edges
-        .iter()
-        .filter(|(_, names)| !names.is_empty())
-        .map(|(name, _)| (*name, reach(name)))
-        .collect();
-    let mut cycles = HashMap::new();
-    for (name, reaches) in &reached {
-        if !reaches.contains(*name) {
+    }
+    let mut visited = vec![false; edges.len()];
+    let mut stack = Vec::new();
+    let mut cycles = Vec::new();
+    let mut component = Vec::new();
+    for root in postorder(edges).into_iter().rev() {
+        if visited[root] {
             continue;
         }
-        let cycle: HashSet<String> = reaches
-            .iter()
-            .filter(|other| {
-                reached
-                    .get(other.as_str())
-                    .is_some_and(|back| back.contains(*name))
-            })
-            .cloned()
-            .collect();
-        cycles.insert((*name).to_owned(), Arc::new(cycle));
+        stack.push(root);
+        while let Some(i) = stack.pop() {
+            if !visited[i] {
+                visited[i] = true;
+                component.push(i);
+                stack.extend_from_slice(&reverse[i]);
+            }
+        }
+        if component.len() > 1 || edges[root].contains(&root) {
+            cycles.push(std::mem::take(&mut component));
+        } else {
+            component.clear();
+        }
     }
     cycles
 }
 
-/// The single-segment type names a type expression uses outside object,
-/// array, function and `Type<…>` types.
-fn unguarded_type_names(ty: &tree::TypeExpr, out: &mut Vec<String>) {
-    match &ty.kind {
-        TypeKind::Named { path, .. } => {
-            if let [name] = path.as_slice()
-                && name.name != "Array"
-                && name.name != "Type"
-            {
-                out.push(name.name.clone());
-            }
-        }
-        TypeKind::Union(members) | TypeKind::Intersection(members) => {
-            for member in members {
-                unguarded_type_names(member, out);
-            }
-        }
-        TypeKind::Select { target, .. } => unguarded_type_names(target, out),
-        TypeKind::WithMetadata { ty, .. } => unguarded_type_names(ty, out),
-        TypeKind::Object { .. } | TypeKind::Literal(_) | TypeKind::Function { .. } => {}
-    }
-}
-
-/// The single-segment type names a type expression uses.
-fn type_names(ty: &tree::TypeExpr, out: &mut Vec<String>) {
+/// Type names and whether an alias would follow them without consuming a value.
+fn type_names<'a>(ty: &'a tree::TypeExpr, unguarded: bool, out: &mut Vec<(&'a str, bool)>) {
     match &ty.kind {
         TypeKind::Named { path, args } => {
             if let [name] = path.as_slice() {
-                out.push(name.name.clone());
+                out.push((
+                    &name.name,
+                    unguarded && name.name != "Array" && name.name != "Type",
+                ));
             }
             for arg in args {
-                type_names(arg, out);
+                type_names(arg, false, out);
             }
         }
         TypeKind::Object { fields, .. } => {
             for field in fields {
-                type_names(&field.ty, out);
+                type_names(&field.ty, false, out);
                 for attribute in &field.attributes {
-                    type_names(&attribute.ty, out);
+                    type_names(&attribute.ty, false, out);
                 }
             }
         }
         TypeKind::Union(members) | TypeKind::Intersection(members) => {
             for member in members {
-                type_names(member, out);
+                type_names(member, unguarded, out);
             }
         }
         TypeKind::Literal(_) => {}
         TypeKind::Function { params, ret } => {
             for (_, param, _) in params {
-                type_names(param, out);
+                type_names(param, false, out);
             }
-            type_names(ret, out);
+            type_names(ret, false, out);
         }
-        TypeKind::Select { target, .. } => type_names(target, out),
-        TypeKind::WithMetadata { ty, .. } => type_names(ty, out),
+        TypeKind::Select { target, .. } => type_names(target, unguarded, out),
+        TypeKind::WithMetadata { ty, .. } => type_names(ty, unguarded, out),
     }
 }
 
@@ -3903,13 +3905,15 @@ pub(crate) fn builtin_module_types(module: &str) -> Vec<(&'static str, Type)> {
                                         value: Type::String,
                                         namespace: None,
                                         attributes: Vec::new(),
-                                    }],
+                                    }]
+                                    .into(),
                                     closed: false,
                                     ordered: false,
                                 }),
                             )
                         },
-                    ],
+                    ]
+                    .into(),
                     closed: false,
                     ordered: false,
                 })),
@@ -3983,7 +3987,8 @@ fn dictionary_type(value: Type) -> Type {
                 value,
                 namespace: None,
                 attributes: Vec::new(),
-            }],
+            }]
+            .into(),
             closed: false,
             ordered: false,
         })),
@@ -4172,5 +4177,58 @@ fn capture_source(node: &Node) -> Node {
             index: *index,
         },
         other => unreachable!("a capture reads a variable, not {other:?}"),
+    }
+}
+
+#[cfg(test)]
+mod graph_tests {
+    use super::{alias_cycles, postorder};
+
+    #[test]
+    fn alias_components_match_mutual_reachability() {
+        // Every directed graph with up to four vertices, including
+        // self-loops, branches and components connected by one-way edges.
+        for n in 1..=4 {
+            for mask in 0..(1_u32 << (n * n)) {
+                let edges: Vec<Vec<usize>> = (0..n)
+                    .map(|i| (0..n).filter(|&j| mask & (1 << (i * n + j)) != 0).collect())
+                    .collect();
+                let mut reachable = [[false; 4]; 4];
+                for (i, row) in edges.iter().enumerate() {
+                    for &j in row {
+                        reachable[i][j] = true;
+                    }
+                }
+                for k in 0..n {
+                    for i in 0..n {
+                        for j in 0..n {
+                            reachable[i][j] |= reachable[i][k] && reachable[k][j];
+                        }
+                    }
+                }
+                let components = alias_cycles(&edges);
+                for (i, row) in reachable.iter().enumerate().take(n) {
+                    for (j, other) in reachable.iter().enumerate().take(n) {
+                        assert_eq!(
+                            components.iter().any(|c| c.contains(&i) && c.contains(&j)),
+                            row[j] && other[i],
+                            "{i} and {j} in {edges:?}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn dependencies_keep_source_order_for_siblings_and_avoid_recursive_stack_growth() {
+        assert_eq!(
+            postorder(&[vec![1, 2], vec![2, 3], vec![], vec![], vec![0]]),
+            [2, 3, 1, 0, 4]
+        );
+        let mut chain: Vec<_> = (1..=30_000).map(|i| vec![i]).collect();
+        chain.push(Vec::new());
+        assert!(postorder(&chain).into_iter().eq((0..chain.len()).rev()));
+        assert!(alias_cycles(&chain).is_empty());
     }
 }

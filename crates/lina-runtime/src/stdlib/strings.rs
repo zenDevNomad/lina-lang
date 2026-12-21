@@ -25,8 +25,8 @@ use crate::grow;
 use crate::registry::RegistryBuilder;
 use crate::stdlib::util::arg_at;
 use crate::stdlib::util::{
-    char_index_checked, char_offset_checked, chars, coerced_text, count_matches_checked,
-    from_chars, function, no_overload,
+    char_index_checked, char_offset_checked, character_at, chars, coerced_text as text,
+    count_matches_checked, from_chars, function, no_overload,
 };
 
 pub(crate) const MODULE: &str = "lina::core::Strings";
@@ -389,11 +389,6 @@ pub(crate) fn register(r: &mut RegistryBuilder) {
 
 // ---- argument helpers ----
 
-/// The text of an argument accepted as a String.
-fn text(value: &Value) -> Option<String> {
-    coerced_text(value)
-}
-
 /// A Number argument; text is not one (`"3" as Number` is).
 fn number(value: &Value) -> Option<Number> {
     match value.plain() {
@@ -412,7 +407,7 @@ fn whole(args: &[Value], index: usize, name: &str, what: &str) -> Result<i64> {
 }
 
 /// The text argument at `index`, or the no-overload error.
-fn text_at(args: &[Value], index: usize, name: &str) -> Result<String> {
+fn text_at(args: &[Value], index: usize, name: &str) -> Result<lina_value::Str> {
     args.get(index)
         .and_then(text)
         .ok_or_else(|| no_overload(name, args))
@@ -434,7 +429,7 @@ fn string(units: &[char]) -> Value {
 
 /// A one-character string, as handed to character callbacks.
 fn unit_string(unit: char) -> Value {
-    Value::string(unit.to_string())
+    Value::string(&*unit.encode_utf8(&mut [0; 4]))
 }
 
 fn index_value(index: usize) -> Value {
@@ -507,10 +502,10 @@ fn append_if_missing(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Valu
     }
     let source = text_at(args, 0, "appendIfMissing")?;
     let suffix = text_at(args, 1, "appendIfMissing")?;
-    Ok(Value::string(if source.ends_with(&suffix) {
+    Ok(Value::String(if source.ends_with(&*suffix) {
         source
     } else {
-        source + &suffix
+        format!("{source}{suffix}").into()
     }))
 }
 
@@ -520,10 +515,10 @@ fn prepend_if_missing(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Val
     }
     let source = text_at(args, 0, "prependIfMissing")?;
     let prefix = text_at(args, 1, "prependIfMissing")?;
-    Ok(Value::string(if source.starts_with(&prefix) {
+    Ok(Value::String(if source.starts_with(&*prefix) {
         source
     } else {
-        prefix + &source
+        format!("{prefix}{source}").into()
     }))
 }
 
@@ -542,12 +537,15 @@ fn wrap_if_missing(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value>
     }
     let source = text_at(args, 0, "wrapIfMissing")?;
     let wrapper = text_at(args, 1, "wrapIfMissing")?;
-    let mut result = if source.starts_with(&wrapper) {
-        source
+    let mut result = if source.starts_with(&*wrapper) {
+        if source.ends_with(&*wrapper) {
+            return Ok(Value::String(source));
+        }
+        source.to_string()
     } else {
         format!("{wrapper}{source}")
     };
-    if !result.ends_with(&wrapper) {
+    if !result.ends_with(&*wrapper) {
         result.push_str(&wrapper);
     }
     Ok(Value::string(result))
@@ -563,8 +561,8 @@ fn unwrap(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
     // overlapping: `unwrap("'", "'")` keeps its one quote.
     if !wrapper.is_empty()
         && source.len() >= 2 * wrapper.len()
-        && source.starts_with(&wrapper)
-        && source.ends_with(&wrapper)
+        && source.starts_with(&*wrapper)
+        && source.ends_with(&*wrapper)
     {
         Ok(Value::string(
             &source[wrapper.len()..source.len() - wrapper.len()],
@@ -809,14 +807,13 @@ fn char_code_at(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
     if arg_at(args, 0).is_null() {
         return Ok(Value::Null);
     }
-    let units = chars(&text_at(args, 0, "charCodeAt")?);
+    let source = text_at(args, 0, "charCodeAt")?;
     let index = whole(args, 1, "charCodeAt", "position")?;
-    let len = i64::try_from(units.len()).unwrap_or(i64::MAX);
-    let position = if index < 0 { index + len } else { index };
-    match usize::try_from(position).ok().and_then(|at| units.get(at)) {
-        Some(&unit) => Ok(Value::Number(Number::from_i64(i64::from(u32::from(unit))))),
+    match character_at(&source, index) {
+        Some((_, unit)) => Ok(Value::from(i64::from(u32::from(unit)))),
         None => Err(crate::message::invalid_argument(format!(
-            "the index {index} is out of range for a text of {len} characters"
+            "the index {index} is out of range for a text of {} characters",
+            source.chars().count()
         ))),
     }
 }
@@ -914,9 +911,9 @@ fn count_characters_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> R
     if arg_at(args, 0).is_null() {
         return Ok(Value::Null);
     }
-    let units = chars(&text_at(args, 0, "countCharactersBy")?);
+    let units = text_at(args, 0, "countCharactersBy")?;
     let mut count = 0usize;
-    for unit in units {
+    for unit in units.chars() {
         let result = interp.call(callback, &[unit_string(unit)], span)?;
         if truthy(&result)? {
             count += 1;
@@ -930,7 +927,7 @@ fn every_character(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Resul
     if arg_at(args, 0).is_null() {
         return Ok(Value::Bool(true));
     }
-    for unit in chars(&text_at(args, 0, "everyCharacter")?) {
+    for unit in text_at(args, 0, "everyCharacter")?.chars() {
         let result = interp.call(callback, &[unit_string(unit)], span)?;
         if !truthy(&result)? {
             return Ok(Value::Bool(false));
@@ -944,7 +941,7 @@ fn some_character(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result
     if arg_at(args, 0).is_null() {
         return Ok(Value::Bool(false));
     }
-    for unit in chars(&text_at(args, 0, "someCharacter")?) {
+    for unit in text_at(args, 0, "someCharacter")?.chars() {
         let result = interp.call(callback, &[unit_string(unit)], span)?;
         if truthy(&result)? {
             return Ok(Value::Bool(true));
@@ -959,10 +956,7 @@ fn map_string(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Val
         return Ok(Value::Null);
     }
     let mut out = String::new();
-    for (index, unit) in chars(&text_at(args, 0, "mapString")?)
-        .into_iter()
-        .enumerate()
-    {
+    for (index, unit) in text_at(args, 0, "mapString")?.chars().enumerate() {
         let result = interp.call(mapper, &[unit_string(unit), index_value(index)], span)?;
         let Some(piece) = text(&result) else {
             return Err(expecting_string(&result));
@@ -978,38 +972,54 @@ fn substring_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<V
     if arg_at(args, 0).is_null() {
         return Ok(Value::Null);
     }
-    let units = chars(&text_at(args, 0, "substringBy")?);
+    let source = text_at(args, 0, "substringBy")?;
     let mut pieces = Vec::new();
     let mut start = 0;
-    for (index, &unit) in units.iter().enumerate() {
+    for (index, (at, unit)) in source.char_indices().enumerate() {
         let result = interp.call(predicate, &[unit_string(unit), index_value(index)], span)?;
         if truthy(&result)? {
-            pieces.push(string(&units[start..index]));
-            start = index + 1;
+            pieces.push(Value::string(&source[start..at]));
+            start = at + unit.len_utf8();
         }
     }
-    pieces.push(string(&units[start..]));
+    pieces.push(Value::string(&source[start..]));
     Ok(Value::array(pieces))
 }
 
 // ---- slicing ----
 
+/// Keep the complete shared string when the requested prefix includes it.
+fn prefix(source: lina_value::Str, amount: usize) -> Value {
+    if amount >= source.len() {
+        return Value::String(source);
+    }
+    match source.char_indices().nth(amount) {
+        Some((end, _)) => Value::string(&source[..end]),
+        None => Value::String(source),
+    }
+}
+
 fn first(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
     if arg_at(args, 0).is_null() {
         return Ok(Value::Null);
     }
-    let units = chars(&text_at(args, 0, "first")?);
-    let amount = usize_of(whole(args, 1, "first", "amount")?).min(units.len());
-    Ok(string(&units[..amount]))
+    let source = text_at(args, 0, "first")?;
+    Ok(prefix(source, usize_of(whole(args, 1, "first", "amount")?)))
 }
 
 fn last(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
     if arg_at(args, 0).is_null() {
         return Ok(Value::Null);
     }
-    let units = chars(&text_at(args, 0, "last")?);
-    let amount = usize_of(whole(args, 1, "last", "amount")?).min(units.len());
-    Ok(string(&units[units.len() - amount..]))
+    let source = text_at(args, 0, "last")?;
+    let amount = usize_of(whole(args, 1, "last", "amount")?);
+    if amount >= source.len() {
+        return Ok(Value::String(source));
+    }
+    Ok(match source.char_indices().nth_back(amount) {
+        Some((at, ch)) => Value::string(&source[at + ch.len_utf8()..]),
+        None => Value::String(source),
+    })
 }
 
 fn substring(interp: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
@@ -1027,11 +1037,11 @@ fn substring(interp: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> 
     Ok(Value::string(&source[start..end]))
 }
 
-fn substring_every(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
+fn substring_every(interp: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
     if arg_at(args, 0).is_null() {
         return Ok(Value::Null);
     }
-    let units = chars(&text_at(args, 0, "substringEvery")?);
+    let source = text_at(args, 0, "substringEvery")?;
     let size = whole(args, 1, "substringEvery", "piece size")?;
     if size < 1 {
         return Err(crate::message::invalid_argument(format!(
@@ -1039,7 +1049,17 @@ fn substring_every(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value>
         )));
     }
     let size = usize_of(size);
-    Ok(Value::array(units.chunks(size).map(string).collect()))
+    let mut parts = crate::grow::Items::new(interp);
+    let mut start = 0;
+    for (end, _) in source.char_indices().step_by(size).skip(1) {
+        interp.work(end - start)?;
+        parts.push(Value::string(&source[start..end]))?;
+        start = end;
+    }
+    if start < source.len() {
+        parts.push(Value::string(&source[start..]))?;
+    }
+    Ok(Value::array(parts.into_vec()))
 }
 
 fn with_max_size(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
@@ -1057,11 +1077,7 @@ fn with_max_size(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
     }
     let max = usize_of(crate::stdlib::util::whole_number(&max, "maximum size")?);
     let source = text_at(args, 0, "withMaxSize")?;
-    let units = chars(&source);
-    if units.len() <= max {
-        return Ok(Value::string(source));
-    }
-    Ok(string(&units[..max]))
+    Ok(prefix(source, max))
 }
 
 fn substring_after(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value> {
@@ -1070,7 +1086,7 @@ fn substring_after(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value>
     }
     let source = text_at(args, 0, "substringAfter")?;
     let separator = text_at(args, 1, "substringAfter")?;
-    Ok(Value::string(match source.find(&separator) {
+    Ok(Value::string(match source.find(&*separator) {
         Some(at) => &source[at + separator.len()..],
         None => "",
     }))
@@ -1082,7 +1098,7 @@ fn substring_after_last(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<V
     }
     let source = text_at(args, 0, "substringAfterLast")?;
     let separator = text_at(args, 1, "substringAfterLast")?;
-    Ok(Value::string(match source.rfind(&separator) {
+    Ok(Value::string(match source.rfind(&*separator) {
         Some(at) => &source[at + separator.len()..],
         None => "",
     }))
@@ -1094,7 +1110,7 @@ fn substring_before(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<Value
     }
     let source = text_at(args, 0, "substringBefore")?;
     let separator = text_at(args, 1, "substringBefore")?;
-    Ok(Value::string(match source.find(&separator) {
+    Ok(Value::string(match source.find(&*separator) {
         Some(at) => &source[..at],
         None => "",
     }))
@@ -1106,7 +1122,7 @@ fn substring_before_last(_: &mut Interp<'_>, args: &[Value], _: Span) -> Result<
     }
     let source = text_at(args, 0, "substringBeforeLast")?;
     let separator = text_at(args, 1, "substringBeforeLast")?;
-    Ok(Value::string(match source.rfind(&separator) {
+    Ok(Value::string(match source.rfind(&*separator) {
         Some(at) => &source[..at],
         None => "",
     }))
@@ -1323,9 +1339,9 @@ fn pad(interp: &Interp<'_>, args: &[Value], name: &str, left: bool) -> Result<Va
     let size = whole(args, 1, name, "size")?;
     let padding = match args.get(2) {
         Some(value) => text(value).ok_or_else(|| no_overload(name, args))?,
-        None => " ".to_owned(),
+        None => " ".into(),
     };
-    let len = i64::try_from(chars(&source).len()).unwrap_or(i64::MAX);
+    let len = i64::try_from(source.chars().count()).unwrap_or(i64::MAX);
     let missing = usize_of(size.saturating_sub(len));
     if missing == 0 || padding.is_empty() {
         return Ok(Value::string(source));
@@ -1335,7 +1351,7 @@ fn pad(interp: &Interp<'_>, args: &[Value], name: &str, left: bool) -> Result<Va
     Ok(Value::string(if left {
         fill + &source
     } else {
-        source + &fill
+        source.to_string() + &fill
     }))
 }
 
@@ -1518,24 +1534,27 @@ fn truncate(interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Result<Valu
     let max_len = whole(args, 1, "truncate", "maxLength")?;
     let suffix = match args.get(2) {
         Some(v) if !v.plain().is_null() => text_at(args, 2, "truncate")?,
-        _ => "...".to_owned(),
+        _ => "...".into(),
     };
     if max_len <= 0 {
         return Ok(Value::string(""));
     }
     let limit = crate::stdlib::util::clamp_usize(max_len);
-    let units = chars(&s);
-    if units.len() <= limit {
-        return Ok(Value::string(s));
-    }
-    let suf_units = chars(&suffix);
-    if suf_units.len() >= limit {
-        let val = Value::string(from_chars(&suf_units[..limit]));
+    let Some((end, _)) = s.char_indices().nth(limit) else {
+        return Ok(Value::String(s));
+    };
+    let suffix_len = suffix.chars().take(limit).count();
+    if suffix_len == limit {
+        let val = prefix(suffix, limit);
         interp.check_size(&val)?;
         return Ok(val);
     }
-    let keep = limit - suf_units.len();
-    let mut out = from_chars(&units[..keep]);
+    let keep = s[..end]
+        .char_indices()
+        .nth_back(suffix_len)
+        .map_or(0, |(at, ch)| at + ch.len_utf8());
+    let mut out = String::with_capacity(keep + suffix.len());
+    out.push_str(&s[..keep]);
     out.push_str(&suffix);
     let val = Value::string(out);
     interp.check_size(&val)?;
@@ -1551,7 +1570,13 @@ fn equals_ignore_case(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> 
         (false, false) => {
             let sa = text_at(args, 0, "equalsIgnoreCase")?;
             let sb = text_at(args, 1, "equalsIgnoreCase")?;
-            Ok(Value::Bool(sa.to_lowercase() == sb.to_lowercase()))
+            Ok(Value::Bool(if sa == sb {
+                true
+            } else if sa.is_ascii() && sb.is_ascii() {
+                sa.eq_ignore_ascii_case(&sb)
+            } else {
+                sa.to_lowercase() == sb.to_lowercase()
+            }))
         }
     }
 }
@@ -1625,6 +1650,27 @@ fn to_title_case(_interp: &mut Interp<'_>, args: &[Value], _span: Span) -> Resul
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn substring_every_matches_splitting_a_list_of_characters() {
+        for text in ["", "💚", "café", "🇦🇹e\u{301}é\r\n𐐷"] {
+            let chars = text.chars().collect::<Vec<_>>();
+            for len in (1..=12).chain([i64::MAX]) {
+                let actual = crate::stdlib::util::call_builtin(
+                    MODULE,
+                    "substringEvery",
+                    &[Value::string(text), Value::from(len)],
+                    &crate::RunOptions::default(),
+                )
+                .unwrap();
+                let expected = chars
+                    .chunks(usize::try_from(len).unwrap_or(usize::MAX))
+                    .map(|s| Value::string(s.iter().collect::<String>()))
+                    .collect();
+                assert_eq!(actual, Value::array(expected));
+            }
+        }
+    }
 
     #[test]
     fn camelize_follows_underscores_only() {

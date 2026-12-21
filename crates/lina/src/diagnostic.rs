@@ -11,23 +11,57 @@ pub struct Location {
 
 impl Location {
     pub fn of(source: &str, offset: usize) -> Location {
-        let offset = offset.min(source.len());
-        let offset = (0..=offset)
-            .rev()
-            .find(|index| source.is_char_boundary(*index))
-            .unwrap_or(0);
-        let before = &source[..offset];
-        let line = before.matches('\n').count() + 1;
-        let line_start = before.rfind('\n').map_or(0, |index| index + 1);
-        // A byte order mark at the start of the file is no column.
-        let text = &source[line_start..offset];
-        let text = if line_start == 0 {
-            text.strip_prefix('\u{feff}').unwrap_or(text)
-        } else {
-            text
+        let offset = source.floor_char_boundary(offset);
+        Self::START.advance(&source[..offset], true)
+    }
+
+    const START: Self = Self { line: 1, column: 1 };
+
+    fn advance(self, text: &str, first: bool) -> Self {
+        let (column, last) = match text.rsplit_once('\n') {
+            Some((_, last)) => (1, last),
+            None if first => (self.column, text.strip_prefix('\u{feff}').unwrap_or(text)),
+            None => (self.column, text),
         };
-        let column = text.chars().count() + 1;
-        Location { line, column }
+        Self {
+            line: self.line + text.matches('\n').count(),
+            column: column + last.chars().count(),
+        }
+    }
+}
+
+/// A batch of diagnostics can be in any order, even on a single long
+/// line. Save the location every 256 bytes as the first lookups need it.
+pub(crate) struct Locations<'a> {
+    text: &'a str,
+    blocks: Vec<Location>,
+}
+
+impl<'a> Locations<'a> {
+    pub(crate) fn new(text: &'a str) -> Self {
+        Self {
+            text,
+            blocks: Vec::new(),
+        }
+    }
+
+    pub(crate) fn at(&mut self, offset: usize) -> Location {
+        const BLOCK: usize = 256;
+        let offset = self.text.floor_char_boundary(offset);
+        let block = offset / BLOCK;
+        let boundary = |i: usize| self.text.floor_char_boundary(i * BLOCK);
+        while self.blocks.len() < block {
+            let i = self.blocks.len();
+            let from = self.blocks.last().copied().unwrap_or(Location::START);
+            self.blocks
+                .push(from.advance(&self.text[boundary(i)..boundary(i + 1)], i == 0));
+        }
+        let from = block
+            .checked_sub(1)
+            .and_then(|i| self.blocks.get(i))
+            .copied()
+            .unwrap_or(Location::START);
+        from.advance(&self.text[boundary(block)..offset], block == 0)
     }
 }
 
@@ -91,6 +125,29 @@ pub fn render(error: &Error, source: Option<&str>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn batch_locations_follow_scalar_columns_and_ignore_only_the_initial_bom() {
+        let text = format!(
+            "\u{feff}{}🦦\r\n{}",
+            "x".repeat(252),
+            "é𝄞\u{feff}\n\rλ".repeat(160)
+        );
+        let mut positions = Locations::new(&text);
+        for offset in (0..=text.len() + 4)
+            .step_by(17)
+            .chain((0..=text.len()).rev())
+        {
+            let end = text.floor_char_boundary(offset);
+            let before = text[..end].strip_prefix('\u{feff}').unwrap_or(&text[..end]);
+            let expected = Location {
+                line: before.matches('\n').count() + 1,
+                column: before.rsplit('\n').next().unwrap().chars().count() + 1,
+            };
+            assert_eq!(positions.at(offset), expected, "offset {offset}");
+            assert_eq!(Location::of(&text, offset), expected);
+        }
+    }
 
     #[test]
     fn locates_offsets() {
