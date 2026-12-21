@@ -1,0 +1,7 @@
+command: eval
+module: parcel.lina
+payload:
+  file: parcels.csv
+expect:
+  json: expected.json
+covers: [transforms]

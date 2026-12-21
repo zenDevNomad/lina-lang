@@ -6,10 +6,20 @@
 // refresh just the warm flows on the same host, or pass an output path to run
 // the CLIs separately. Use --with-mule for a full run at a custom path.
 
+// From the repository root with Java 17 and the tools listed on the page:
+//   node website/scripts/run-benchmarks.mjs --with-mule website/src/generated/benchmarks.json
+//   node website/scripts/run-load-benchmarks.mjs website/src/generated/load-benchmarks.json
+// Set MULE_CONNECTOR_DIR if the connector is outside ../mule-lina-connector.
+// With Mule, the connector's bundled executable is also the measured CLI.
+// To measure an override, set serveBinary in a copy of the benchmark XML to
+// the absolute path of the lina executable on PATH.
+
+import { benchmarkWorker, checksum } from "./benchmark-worker.mjs";
+import { generateOrders, REGIONS, STATUSES } from "./benchmark-orders.mjs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { cpus, tmpdir, totalmem } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -68,6 +78,7 @@ function getEngineMeta() {
       id: "lina",
       name: "Lina",
       version: linaVer,
+      sha256: checksum(execFileSync("which", ["lina"], { encoding: "utf8" }).trim()),
       runtime: "Rust native",
       formats: ["JSON", "XML", "CSV", "YAML", "NDJSON", "10+ more"],
       streaming: true,
@@ -168,33 +179,7 @@ function getEngineMeta() {
 }
 
 // Deterministic generators (fixed seed math, zero randomness)
-const REGIONS = ["EU", "US", "APAC", "LATAM"];
-const STATUSES = ["paid", "paid", "pending", "cancelled"];
 const TIERS = ["gold", "silver", "bronze", "enterprise"];
-
-function generateOrders(count) {
-  const arr = new Array(count);
-  for (let i = 0; i < count; i++) {
-    const itemCount = (i % 3) + 1;
-    const items = new Array(itemCount);
-    for (let j = 0; j < itemCount; j++) {
-      items[j] = {
-        sku: `SKU-${String((i + j * 7) % 90).padStart(3, "0")}`,
-        qty: (j % 3) + 1,
-        price: Number((5.5 + ((i + j * 13) % 40)).toFixed(2)),
-      };
-    }
-    arr[i] = {
-      id: `ORD-${String(i).padStart(6, "0")}`,
-      customerId: `C-${String(i % 2000).padStart(4, "0")}`,
-      region: REGIONS[i % 4],
-      status: STATUSES[i % 4],
-      total: Number((15 + ((i * 737) % 48500) / 100).toFixed(2)),
-      items,
-    };
-  }
-  return arr;
-}
 
 function generateCustomers(count) {
   const arr = new Array(count);
@@ -344,6 +329,10 @@ const work = mkdtempSync(join(tmpdir(), "lina-bench-"));
 console.log("Working directory:", work);
 
 function run() {
+  const xml = withMule ? readFileSync(join(muleConnectorDir, "src/test/resources/bench-mule-config.xml"), "utf8") : null;
+  const worker = withMule ? benchmarkWorker(muleConnectorDir, xml, work) : null;
+  if (worker?.bundled) process.env.PATH = work + delimiter + process.env.PATH;
+
   // Prepare Node JSONata runner wrapper
   const jsonataRunner = join(work, "run-jsonata.mjs");
   writeFileSync(
@@ -417,7 +406,7 @@ process.stdout.write(JSON.stringify(result));
     if (JSON.stringify(snapshot.hardware) !== JSON.stringify(getHardware())) {
       throw new Error("Run the full benchmark suite when changing hardware");
     }
-    return measureMule(snapshot);
+    return measureMule(snapshot, xml, worker);
   }
 
   const workloads = [];
@@ -1035,7 +1024,7 @@ output application/json indent=false
     workloads,
     scaling,
   };
-  return withMule ? measureMule(snapshot) : snapshot;
+  return withMule ? measureMule(snapshot, xml, worker) : snapshot;
 }
 
 // Read the actual components measured by Mule, including the script directives.
@@ -1053,8 +1042,13 @@ function flowComponent(xml, flow) {
   return component;
 }
 
-function measureMule(snapshot) {
+function measureMule(snapshot, xml, { revision, ...worker }) {
   const { workloads, scaling } = snapshot;
+  const cli = snapshot.engines.find(e => e.id === "lina");
+  if (cli.sha256 !== worker.workerSha256 || cli.version.split(" ")[0] !== worker.workerVersion) {
+    throw new Error("Mule worker differs from the measured CLI. Run the full suite with --with-mule.");
+  }
+  if (!revision) cli.version = worker.workerVersion + (worker.bundled ? " (bundled)" : " (local build)");
   // Only link a commit when it describes the actual flows and worker bundle.
   const git = { cwd: muleConnectorDir, encoding: "utf8" };
   const status = spawnSync("git", ["status", "--porcelain", "--", "pom.xml", "src"], git);
@@ -1069,13 +1063,11 @@ function measureMule(snapshot) {
   ], { cwd: muleConnectorDir, stdio: "inherit" });
 
   const mule = JSON.parse(readFileSync(join(work, "mule-results.json"), "utf8"));
-  const xml = readFileSync(join(muleConnectorDir, "src/test/resources/bench-mule-config.xml"), "utf8");
-  const { revision } = JSON.parse(readFileSync(join(muleConnectorDir, "src/main/resources/META-INF/lina-native/workers.json"), "utf8"));
   const engines = snapshot.engines.filter(e => !e.sharedJvm);
   engines.splice(2, 0,
     {
       id: "mule-lina", name: "Mule Lina Connector",
-      version: `Connector ${mule.connectorVersion} (Lina ${revision.slice(0, 12)})`,
+      version: `Connector ${mule.connectorVersion} (Lina ${worker.workerVersion})`,
       runtime: "Mule 4 · isolated native workers (warm)",
       formats: ["JSON", "XML", "CSV", "YAML", "NDJSON", "10+ more"],
       streaming: true, sharedJvm: true, color: "#c93822", darkColor: "#ff967a",
@@ -1143,7 +1135,7 @@ function measureMule(snapshot) {
     warmFlows: {
       measuredAt: new Date().toISOString().slice(0, 10),
       muleRuntimeVersion: mule.muleRuntimeVersion, dataWeaveVersion: mule.dataWeaveVersion,
-      javaVersion: mule.javaVersion, connectorVersion: mule.connectorVersion, connectorRevision, workerRevision: revision,
+      javaVersion: mule.javaVersion, connectorVersion: mule.connectorVersion, connectorRevision, workerRevision: revision, ...worker,
       smallApiWorkload: {
         id: "api-small", name: "Small REST API payload",
         inputLabel: `25 orders (${(statSync(small).size / 1024).toFixed(1)} KiB)`,

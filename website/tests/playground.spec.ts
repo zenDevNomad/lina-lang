@@ -4,7 +4,7 @@ import { test, expect, url, done, result, edit, noOverflow } from "./site";
 test("edit all inputs, inspect a tree, log, correct errors and rerun", async ({page})=>{
   const assets:string[] = [];
   page.on("request",r=>assets.push(r.url()));
-  await page.goto(url("playground/"));
+  await page.goto(url("playground/#example=flight"));
   expect((await result(page)).join("")).toContain("38.5");
   expect(assets.filter(link=>link.includes("/film/"))).toEqual([]);
   const inputs = page.locator("#input-editor");
@@ -43,7 +43,7 @@ test("edit all inputs, inspect a tree, log, correct errors and rerun", async ({p
 });
 
 test("named inputs and module files survive a share, save, export and import", async ({page})=>{
-  await page.goto(url("playground/"));
+  await page.goto(url("playground/#example=flight"));
   await done(page);
   await page.locator("#add-input").click();
   await page.locator("#resource-name").fill("rates");
@@ -126,7 +126,7 @@ test("CSV import, examples, undo a replacement and recover from a broken link", 
 
 test("the keyboard and mobile panel switcher reach all three panes", async ({page})=>{
   await page.setViewportSize({width:375,height:812});
-  await page.goto(url("playground/"));
+  await page.goto(url("playground/#example=flight"));
   await done(page);
   await noOverflow(page);
   await page.locator('[data-switch="inputs"]').click();
@@ -139,7 +139,7 @@ test("the keyboard and mobile panel switcher reach all three panes", async ({pag
   await noOverflow(page);
 });
 test("pinned output reports exact changes and clears when opening an example",async({page})=>{
-  await page.goto(url("playground/"));
+  await page.goto(url("playground/#example=flight"));
   await done(page);
   await page.locator("#pin-output").click();
   await expect(page.locator("#changes")).toContainText("Matches the pinned result");

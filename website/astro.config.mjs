@@ -7,7 +7,7 @@ import starlight from "@astrojs/starlight";
 import starlightLinksValidator from "starlight-links-validator";
 import starlightLlmsTxt from "starlight-llms-txt";
 import { sidebar } from "./src/sidebar.mjs";
-import { base, site, withBase } from "./src/site.mjs";
+import { base, site, socialImage, withBase } from "./src/site.mjs";
 
 const description =
   "Lina transforms data between JSON, XML, CSV, YAML and more. Try it in the browser, on the command line or in an application.";
@@ -66,8 +66,7 @@ export default defineConfig({
         ThemeProvider: "./src/components/ThemeProvider.astro",
       },
       head: [
-        { tag: "meta", attrs: { property: "og:image", content: `${site}${withBase("/og.png")}` } },
-        { tag: "meta", attrs: { property: "og:image:alt", content: "Lina: transform data with one small language" } },
+        ...socialImage.map(attrs => ({ tag: "meta", attrs })),
         { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
       ],
       sidebar,
@@ -79,7 +78,7 @@ export default defineConfig({
                 errorOnLocalLinks: true,
                 errorOnFallbackPages: false,
                 // Application routes are checked against the built site by the browser tests.
-                exclude: ["/", "/playground/", "/playground/#*", "/tutorial/", "/tutorial/#*", "/download/", "/reference/", "/reference/#*", "/benchmarks/", "/benchmarks/#warm-flows", "/licenses/"].map(withBase),
+                exclude: ["/", "/playground/", "/playground/#*", "/tutorial/", "/tutorial/#*", "/download/", "/reference/", "/reference/#*", "/benchmarks/", "/benchmarks/#warm-flows", "/benchmarks/#small-requests", "/licenses/"].map(withBase),
               }),
             ]),
         starlightLlmsTxt({

@@ -1,0 +1,853 @@
+{
+  "measuredAt": "2026-12-19T11:58:26.591Z",
+  "smoke": false,
+  "cpu": "Apple M3 Pro",
+  "cores": 11,
+  "ramGiB": 36,
+  "platform": "darwin",
+  "arch": "arm64",
+  "revision": "1a5882825a2cf91779d5ea412d0e3a0d573a5181",
+  "orders": {
+    "small": 25,
+    "batch": 50000,
+    "stream": 250000
+  },
+  "warmup": 6,
+  "intervalMs": 250,
+  "results": [
+    {
+      "profile": "small",
+      "engine": "dw",
+      "versions": {
+        "connector": "0.1.0",
+        "dw": "2.11.5",
+        "heapLimit": 2147483648,
+        "java": "17.0.21.1",
+        "mule": "4.11.7"
+      },
+      "phases": [
+        {
+          "clients": 1,
+          "seconds": 15,
+          "elapsed": 15.0000485,
+          "count": 224117,
+          "perSecond": 14941.08502382509,
+          "p50": 0.065292,
+          "p95": 0.0705,
+          "p99": 0.074083,
+          "byJob": {
+            "small": {
+              "count": 224117,
+              "perSecond": 14941.08502382509,
+              "p50": 0.065292,
+              "p95": 0.0705,
+              "p99": 0.074083
+            }
+          },
+          "timeline": [],
+          "samples": 59,
+          "meanMiB": 548.2820444915254,
+          "peakMiB": 548.453125,
+          "jvmAtPeakMiB": 548.453125,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        },
+        {
+          "clients": 4,
+          "seconds": 15,
+          "elapsed": 15.000049125,
+          "count": 794481,
+          "perSecond": 52965.226538883086,
+          "p50": 0.070292,
+          "p95": 0.095208,
+          "p99": 0.116208,
+          "byJob": {
+            "small": {
+              "count": 794481,
+              "perSecond": 52965.226538883086,
+              "p50": 0.070292,
+              "p95": 0.095208,
+              "p99": 0.116208
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 727.1596354166667,
+          "peakMiB": 727.578125,
+          "jvmAtPeakMiB": 727.578125,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        },
+        {
+          "clients": 8,
+          "seconds": 15,
+          "elapsed": 15.00013575,
+          "count": 1208294,
+          "perSecond": 80552.20433588409,
+          "p50": 0.080792,
+          "p95": 0.177375,
+          "p99": 0.217209,
+          "byJob": {
+            "small": {
+              "count": 1208294,
+              "perSecond": 80552.20433588409,
+              "p50": 0.080792,
+              "p95": 0.177375,
+              "p99": 0.217209
+            }
+          },
+          "timeline": [],
+          "samples": 59,
+          "meanMiB": 860.1753177966102,
+          "peakMiB": 861.25,
+          "jvmAtPeakMiB": 861.25,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "engine": "lina",
+      "versions": {
+        "java": "17.0.21.1",
+        "mule": "4.11.7",
+        "connector": "0.1.0",
+        "dw": "2.11.5",
+        "heapLimit": 2147483648
+      },
+      "phases": [
+        {
+          "clients": 1,
+          "seconds": 15,
+          "elapsed": 15.000006458,
+          "count": 153840,
+          "perSecond": 10255.995584452035,
+          "p50": 0.096875,
+          "p95": 0.103125,
+          "p99": 0.108125,
+          "byJob": {
+            "small": {
+              "count": 153840,
+              "perSecond": 10255.995584452035,
+              "p50": 0.096875,
+              "p95": 0.103125,
+              "p99": 0.108125
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 486.9088541666667,
+          "peakMiB": 486.953125,
+          "jvmAtPeakMiB": 454.484375,
+          "workersAtPeakMiB": 32.46875,
+          "workerCount": 4
+        },
+        {
+          "clients": 4,
+          "seconds": 15,
+          "elapsed": 15.000118583,
+          "count": 500825,
+          "perSecond": 33388.06938283789,
+          "p50": 0.116208,
+          "p95": 0.150375,
+          "p99": 0.172167,
+          "byJob": {
+            "small": {
+              "count": 500825,
+              "perSecond": 33388.06938283789,
+              "p50": 0.116208,
+              "p95": 0.150375,
+              "p99": 0.172167
+            }
+          },
+          "timeline": [],
+          "samples": 59,
+          "meanMiB": 487.6787605932203,
+          "peakMiB": 487.78125,
+          "jvmAtPeakMiB": 455.3125,
+          "workersAtPeakMiB": 32.46875,
+          "workerCount": 4
+        },
+        {
+          "clients": 8,
+          "seconds": 15,
+          "elapsed": 15.000278208,
+          "count": 603501,
+          "perSecond": 40232.6537969235,
+          "p50": 0.191417,
+          "p95": 0.309709,
+          "p99": 0.415458,
+          "byJob": {
+            "small": {
+              "count": 603501,
+              "perSecond": 40232.6537969235,
+              "p50": 0.191417,
+              "p95": 0.309709,
+              "p99": 0.415458
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 489.1203125,
+          "peakMiB": 489.265625,
+          "jvmAtPeakMiB": 456.796875,
+          "workersAtPeakMiB": 32.46875,
+          "workerCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "batch",
+      "engine": "lina",
+      "versions": {
+        "dw": "2.11.5",
+        "heapLimit": 2147483648,
+        "java": "17.0.21.1",
+        "mule": "4.11.7",
+        "connector": "0.1.0"
+      },
+      "phases": [
+        {
+          "clients": 1,
+          "seconds": 15,
+          "elapsed": 15.006932625,
+          "count": 172,
+          "perSecond": 11.461369508214208,
+          "p50": 86.104958,
+          "p95": 88.695292,
+          "p99": 140.954375,
+          "byJob": {
+            "batch": {
+              "count": 172,
+              "perSecond": 11.461369508214208,
+              "p50": 86.104958,
+              "p95": 88.695292,
+              "p99": 140.954375
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 503.409375,
+          "peakMiB": 503.703125,
+          "jvmAtPeakMiB": 469.28125,
+          "workersAtPeakMiB": 34.421875,
+          "workerCount": 4
+        },
+        {
+          "clients": 4,
+          "seconds": 15,
+          "elapsed": 15.053702291,
+          "count": 653,
+          "perSecond": 43.378033348673455,
+          "p50": 91.959125,
+          "p95": 93.993125,
+          "p99": 97.274792,
+          "byJob": {
+            "batch": {
+              "count": 653,
+              "perSecond": 43.378033348673455,
+              "p50": 91.959125,
+              "p95": 93.993125,
+              "p99": 97.274792
+            }
+          },
+          "timeline": [],
+          "samples": 59,
+          "meanMiB": 524.3138241525423,
+          "peakMiB": 524.5,
+          "jvmAtPeakMiB": 489.1875,
+          "workersAtPeakMiB": 35.3125,
+          "workerCount": 4
+        },
+        {
+          "clients": 8,
+          "seconds": 15,
+          "elapsed": 15.169188375,
+          "count": 681,
+          "perSecond": 44.89363459434263,
+          "p50": 177.701208,
+          "p95": 180.303,
+          "p99": 182.131584,
+          "byJob": {
+            "batch": {
+              "count": 681,
+              "perSecond": 44.89363459434263,
+              "p50": 177.701208,
+              "p95": 180.303,
+              "p99": 182.131584
+            }
+          },
+          "timeline": [],
+          "samples": 59,
+          "meanMiB": 526.1302966101695,
+          "peakMiB": 526.203125,
+          "jvmAtPeakMiB": 490.890625,
+          "workersAtPeakMiB": 35.3125,
+          "workerCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "batch",
+      "engine": "dw",
+      "versions": {
+        "connector": "0.1.0",
+        "mule": "4.11.7",
+        "java": "17.0.21.1",
+        "heapLimit": 2147483648,
+        "dw": "2.11.5"
+      },
+      "phases": [
+        {
+          "clients": 1,
+          "seconds": 15,
+          "elapsed": 15.101678208,
+          "count": 69,
+          "perSecond": 4.569028623815317,
+          "p50": 217.408958,
+          "p95": 227.587125,
+          "p99": 235.294083,
+          "byJob": {
+            "batch": {
+              "count": 69,
+              "perSecond": 4.569028623815317,
+              "p50": 217.408958,
+              "p95": 227.587125,
+              "p99": 235.294083
+            }
+          },
+          "timeline": [],
+          "samples": 59,
+          "meanMiB": 746.8546080508474,
+          "peakMiB": 747.34375,
+          "jvmAtPeakMiB": 747.34375,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        },
+        {
+          "clients": 4,
+          "seconds": 15,
+          "elapsed": 15.210936,
+          "count": 256,
+          "perSecond": 16.82999652355384,
+          "p50": 234.911208,
+          "p95": 256.482459,
+          "p99": 262.758875,
+          "byJob": {
+            "batch": {
+              "count": 256,
+              "perSecond": 16.82999652355384,
+              "p50": 234.911208,
+              "p95": 256.482459,
+              "p99": 262.758875
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 810.4247395833333,
+          "peakMiB": 815.859375,
+          "jvmAtPeakMiB": 815.859375,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        },
+        {
+          "clients": 8,
+          "seconds": 15,
+          "elapsed": 15.24556525,
+          "count": 361,
+          "perSecond": 23.67901708334494,
+          "p50": 330.191875,
+          "p95": 393.504917,
+          "p99": 462.994334,
+          "byJob": {
+            "batch": {
+              "count": 361,
+              "perSecond": 23.67901708334494,
+              "p50": 330.191875,
+              "p95": 393.504917,
+              "p99": 462.994334
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 1177.2390625,
+          "peakMiB": 1179.046875,
+          "jvmAtPeakMiB": 1179.046875,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        }
+      ]
+    },
+    {
+      "profile": "stream",
+      "engine": "dw",
+      "versions": {
+        "heapLimit": 2147483648,
+        "dw": "2.11.5",
+        "connector": "0.1.0",
+        "mule": "4.11.7",
+        "java": "17.0.21.1"
+      },
+      "phases": [
+        {
+          "clients": 1,
+          "seconds": 15,
+          "elapsed": 15.350743042,
+          "count": 42,
+          "perSecond": 2.736023910053539,
+          "p50": 365.25675,
+          "p95": 366.795083,
+          "p99": 368.386916,
+          "byJob": {
+            "stream": {
+              "count": 42,
+              "perSecond": 2.736023910053539,
+              "p50": 365.25675,
+              "p95": 366.795083,
+              "p99": 368.386916
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 535.76640625,
+          "peakMiB": 538.046875,
+          "jvmAtPeakMiB": 538.046875,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        },
+        {
+          "clients": 4,
+          "seconds": 15,
+          "elapsed": 15.0028,
+          "count": 152,
+          "perSecond": 10.13144213080225,
+          "p50": 393.859333,
+          "p95": 397.705875,
+          "p99": 421.546542,
+          "byJob": {
+            "stream": {
+              "count": 152,
+              "perSecond": 10.13144213080225,
+              "p50": 393.859333,
+              "p95": 397.705875,
+              "p99": 421.546542
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 735.46640625,
+          "peakMiB": 736,
+          "jvmAtPeakMiB": 736,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        },
+        {
+          "clients": 8,
+          "seconds": 15,
+          "elapsed": 15.442207042,
+          "count": 216,
+          "perSecond": 13.987637868895243,
+          "p50": 566.852583,
+          "p95": 597.317875,
+          "p99": 614.637834,
+          "byJob": {
+            "stream": {
+              "count": 216,
+              "perSecond": 13.987637868895243,
+              "p50": 566.852583,
+              "p95": 597.317875,
+              "p99": 614.637834
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 803.38515625,
+          "peakMiB": 803.796875,
+          "jvmAtPeakMiB": 803.796875,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        }
+      ]
+    },
+    {
+      "profile": "stream",
+      "engine": "lina",
+      "versions": {
+        "connector": "0.1.0",
+        "dw": "2.11.5",
+        "heapLimit": 2147483648,
+        "java": "17.0.21.1",
+        "mule": "4.11.7"
+      },
+      "phases": [
+        {
+          "clients": 1,
+          "seconds": 15,
+          "elapsed": 15.001378125,
+          "count": 37,
+          "perSecond": 2.4664400624859257,
+          "p50": 404.99225,
+          "p95": 408.362209,
+          "p99": 408.392084,
+          "byJob": {
+            "stream": {
+              "count": 37,
+              "perSecond": 2.4664400624859257,
+              "p50": 404.99225,
+              "p95": 408.362209,
+              "p99": 408.392084
+            }
+          },
+          "timeline": [],
+          "samples": 59,
+          "meanMiB": 483.5487288135593,
+          "peakMiB": 484.765625,
+          "jvmAtPeakMiB": 450.484375,
+          "workersAtPeakMiB": 34.28125,
+          "workerCount": 4
+        },
+        {
+          "clients": 4,
+          "seconds": 15,
+          "elapsed": 15.314755125,
+          "count": 140,
+          "perSecond": 9.141510840840168,
+          "p50": 436.980292,
+          "p95": 441.043709,
+          "p99": 441.9855,
+          "byJob": {
+            "stream": {
+              "count": 140,
+              "perSecond": 9.141510840840168,
+              "p50": 436.980292,
+              "p95": 441.043709,
+              "p99": 441.9855
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 495.15546875,
+          "peakMiB": 495.453125,
+          "jvmAtPeakMiB": 460.59375,
+          "workersAtPeakMiB": 34.859375,
+          "workerCount": 4
+        },
+        {
+          "clients": 8,
+          "seconds": 15,
+          "elapsed": 15.802031958,
+          "count": 145,
+          "perSecond": 9.176035106459313,
+          "p50": 856.786958,
+          "p95": 865.754292,
+          "p99": 873.70575,
+          "byJob": {
+            "stream": {
+              "count": 145,
+              "perSecond": 9.176035106459313,
+              "p50": 856.786958,
+              "p95": 865.754292,
+              "p99": 873.70575
+            }
+          },
+          "timeline": [],
+          "samples": 60,
+          "meanMiB": 497.29322916666666,
+          "peakMiB": 497.765625,
+          "jvmAtPeakMiB": 462.109375,
+          "workersAtPeakMiB": 35.65625,
+          "workerCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "mixed",
+      "engine": "lina",
+      "versions": {
+        "dw": "2.11.5",
+        "connector": "0.1.0",
+        "mule": "4.11.7",
+        "java": "17.0.21.1",
+        "heapLimit": 2147483648
+      },
+      "phases": [
+        {
+          "clients": 4,
+          "seconds": 300,
+          "elapsed": 300.289969458,
+          "count": 94540,
+          "perSecond": 314.829030655394,
+          "p50": 0.121208,
+          "p95": 91.2305,
+          "p99": 161.655417,
+          "byJob": {
+            "small": {
+              "count": 85086,
+              "perSecond": 283.3461275898546,
+              "p50": 0.118666,
+              "p95": 0.184292,
+              "p99": 0.253417
+            },
+            "batch": {
+              "count": 8509,
+              "perSecond": 28.335944804810108,
+              "p50": 91.119667,
+              "p95": 92.571583,
+              "p99": 93.634083
+            },
+            "stream": {
+              "count": 945,
+              "perSecond": 3.1469582607292925,
+              "p50": 437.2915,
+              "p95": 442.473,
+              "p99": 447.38825
+            }
+          },
+          "timeline": [
+            {
+              "start": 0,
+              "count": 9506,
+              "perSecond": 316.8666666666667,
+              "p50": 0.144666,
+              "p95": 90.859708,
+              "p99": 156.231667,
+              "peakMiB": 519.03125
+            },
+            {
+              "start": 30,
+              "count": 9440,
+              "perSecond": 314.6666666666667,
+              "p50": 0.121959,
+              "p95": 91.06175,
+              "p99": 429.543167,
+              "peakMiB": 528.4375
+            },
+            {
+              "start": 60,
+              "count": 9470,
+              "perSecond": 315.6666666666667,
+              "p50": 0.118708,
+              "p95": 91.169292,
+              "p99": 107.02,
+              "peakMiB": 528.734375
+            },
+            {
+              "start": 90,
+              "count": 9430,
+              "perSecond": 314.3333333333333,
+              "p50": 0.120416,
+              "p95": 91.318166,
+              "p99": 433.089417,
+              "peakMiB": 529.21875
+            },
+            {
+              "start": 120,
+              "count": 9430,
+              "perSecond": 314.3333333333333,
+              "p50": 0.119791,
+              "p95": 91.427666,
+              "p99": 107.00275,
+              "peakMiB": 529.71875
+            },
+            {
+              "start": 150,
+              "count": 9470,
+              "perSecond": 315.6666666666667,
+              "p50": 0.119334,
+              "p95": 91.081417,
+              "p99": 431.358041,
+              "peakMiB": 529.96875
+            },
+            {
+              "start": 180,
+              "count": 9464,
+              "perSecond": 315.46666666666664,
+              "p50": 0.1185,
+              "p95": 91.158625,
+              "p99": 111.551958,
+              "peakMiB": 530.203125
+            },
+            {
+              "start": 210,
+              "count": 9436,
+              "perSecond": 314.53333333333336,
+              "p50": 0.119042,
+              "p95": 91.304333,
+              "p99": 433.349459,
+              "peakMiB": 530.421875
+            },
+            {
+              "start": 240,
+              "count": 9430,
+              "perSecond": 314.3333333333333,
+              "p50": 0.118584,
+              "p95": 91.499375,
+              "p99": 95.173625,
+              "peakMiB": 530.625
+            },
+            {
+              "start": 270,
+              "count": 9460,
+              "perSecond": 315.3333333333333,
+              "p50": 0.118125,
+              "p95": 91.259416,
+              "p99": 430.526083,
+              "peakMiB": 530.828125
+            }
+          ],
+          "samples": 1191,
+          "meanMiB": 528.2485962426532,
+          "peakMiB": 530.828125,
+          "jvmAtPeakMiB": 494.34375,
+          "workersAtPeakMiB": 36.484375,
+          "workerCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "mixed",
+      "engine": "dw",
+      "versions": {
+        "heapLimit": 2147483648,
+        "dw": "2.11.5",
+        "connector": "0.1.0",
+        "mule": "4.11.7",
+        "java": "17.0.21.1"
+      },
+      "phases": [
+        {
+          "clients": 4,
+          "seconds": 300,
+          "elapsed": 300.238625625,
+          "count": 43430,
+          "perSecond": 144.65160806539382,
+          "p50": 0.099292,
+          "p95": 248.124083,
+          "p99": 320.936583,
+          "byJob": {
+            "small": {
+              "count": 39087,
+              "perSecond": 130.18644725885443,
+              "p50": 0.095958,
+              "p95": 0.208958,
+              "p99": 0.411542
+            },
+            "batch": {
+              "count": 3909,
+              "perSecond": 13.01964393109888,
+              "p50": 247.626167,
+              "p95": 265.200417,
+              "p99": 276.646625
+            },
+            "stream": {
+              "count": 434,
+              "perSecond": 1.4455168754405,
+              "p50": 496.195458,
+              "p95": 501.237167,
+              "p99": 527.188791
+            }
+          },
+          "timeline": [
+            {
+              "start": 0,
+              "count": 4186,
+              "perSecond": 139.53333333333333,
+              "p50": 0.144333,
+              "p95": 261.559667,
+              "p99": 320.936583,
+              "peakMiB": 707.59375
+            },
+            {
+              "start": 30,
+              "count": 4230,
+              "perSecond": 141,
+              "p50": 0.110333,
+              "p95": 260.113292,
+              "p99": 286.3365,
+              "peakMiB": 783.75
+            },
+            {
+              "start": 60,
+              "count": 4350,
+              "perSecond": 145,
+              "p50": 0.097667,
+              "p95": 249.387334,
+              "p99": 493.665,
+              "peakMiB": 786.3125
+            },
+            {
+              "start": 90,
+              "count": 4380,
+              "perSecond": 146,
+              "p50": 0.095042,
+              "p95": 247.344459,
+              "p99": 274.9455,
+              "peakMiB": 790.578125
+            },
+            {
+              "start": 120,
+              "count": 4380,
+              "perSecond": 146,
+              "p50": 0.094375,
+              "p95": 246.919083,
+              "p99": 494.404708,
+              "peakMiB": 791.734375
+            },
+            {
+              "start": 150,
+              "count": 4370,
+              "perSecond": 145.66666666666666,
+              "p50": 0.093709,
+              "p95": 246.898375,
+              "p99": 492.656875,
+              "peakMiB": 793.875
+            },
+            {
+              "start": 180,
+              "count": 4400,
+              "perSecond": 146.66666666666666,
+              "p50": 0.093875,
+              "p95": 247.130208,
+              "p99": 273.495667,
+              "peakMiB": 794.96875
+            },
+            {
+              "start": 210,
+              "count": 4360,
+              "perSecond": 145.33333333333334,
+              "p50": 0.093875,
+              "p95": 247.297792,
+              "p99": 277.796541,
+              "peakMiB": 795.6875
+            },
+            {
+              "start": 240,
+              "count": 4400,
+              "perSecond": 146.66666666666666,
+              "p50": 0.093375,
+              "p95": 246.683875,
+              "p99": 273.918333,
+              "peakMiB": 795.796875
+            },
+            {
+              "start": 270,
+              "count": 4370,
+              "perSecond": 145.66666666666666,
+              "p50": 0.093583,
+              "p95": 247.009,
+              "p99": 493.079916,
+              "peakMiB": 795.96875
+            }
+          ],
+          "samples": 1191,
+          "meanMiB": 780.2713974601176,
+          "peakMiB": 795.96875,
+          "jvmAtPeakMiB": 795.96875,
+          "workersAtPeakMiB": 0,
+          "workerCount": 0
+        }
+      ]
+    }
+  ]
+}

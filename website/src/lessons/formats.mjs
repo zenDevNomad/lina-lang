@@ -1,5 +1,5 @@
 import { check } from "./cases.mjs";
-import { featured } from "../lib/samples.mjs";
+import { featured, parcel } from "../lib/samples.mjs";
 
 const mail = featured.find(item => item.id === "mail");
 
@@ -18,6 +18,20 @@ export default {
       cases: [
         check([750,2000],"city,grams\noslo,750\nkyoto,2000\n",{},"application/csv"),
         check([42.5],"city,grams\nbern,42.5\n",{},"application/csv"),
+      ],
+    },
+    {
+      id: "typed-csv", title: "Keep the parcel ID", guide: "guide/script-structure/#typed-text-inputs",
+      intro: "The carrier rejects parcel 7. The label says 007. The scale sends the ID and the weight as CSV.",
+      concept: "A declared input type tells the CSV reader how to read each column. A String keeps every digit. A Number lets you calculate the weight in kilograms.",
+      task: "Change the type of id so the result keeps its leading zeros. Leave grams as a number.",
+      hint: "In the Parcel type, change `id: Number` to `id: String`.",
+      starter: parcel.project.script.replace("id: String", "id: Number"),
+      solution: parcel.project.script,
+      why: "You can declare these types in your mapping. If a partner provides a schema, you can also check an input against that contract.",
+      cases: [
+        check(parcel.expected, parcel.project.inputs[0].text, {}, "application/csv"),
+        check([{parcelId: "008", weightKg: 2}], "id,grams\n008,2000", {}, "application/csv"),
       ],
     },
     {

@@ -139,7 +139,7 @@ const shortcuts = [
     </aside>
     <div class="lab-bottom">
       <button id="offline-info" class="local-pill" type="button" aria-haspopup="dialog">
-        <Icon name="cpu" size={16}/> Runs 100% locally in WebAssembly
+        <Icon name="cpu" size={16}/> Runs in your browser
       </button>
       <a class="offline-link" href={withBase("/playground/lina-playground.html")} download="lina-playground.html">
         <Icon name="download-simple" size={15}/> Offline copy
@@ -219,15 +219,15 @@ const shortcuts = [
   </dialog>
   <dialog id="offline-dialog" class="lab-dialog" aria-labelledby="offline-heading">
     <div class="dialog-top"><h2 id="offline-heading">Local WebAssembly engine</h2><Tool id="close-offline" icon="x" label="Close offline info" class="close"/></div>
-    <p>Every transformation here runs directly on your machine inside your browser via Lina’s Rust WebAssembly engine. <strong>Zero data leaves your device</strong> and nothing runs on a remote server.</p>
-    <p>Want an air-gapped copy? Download <code>lina-playground.html</code>, a single self-contained HTML file with all 38 examples, CodeMirror, and the WebAssembly engine embedded. Just double-click it; no ZIP, no server, and no internet needed.</p>
+    <p>The editor runs Lina in your browser using WebAssembly. Your scripts and inputs stay in the browser unless you share them.</p>
+    <p>Save <code>lina-playground.html</code> and open it in your browser to work offline. The file includes the editor, examples and Lina engine.</p>
     <div class="project-actions">
       <a class="action primary" href={withBase("/playground/lina-playground.html")} download="lina-playground.html">
         <Icon name="download-simple" size={17}/> Download lina-playground.html
       </a>
     </div>
     <div class="offline-more">
-      <a class="inline-link" href={withBase("/benchmarks/")}>See 1-to-1 benchmarks <Icon name="arrow-right" size={15}/></a>
+      <a class="inline-link" href={withBase("/benchmarks/")}>Benchmarks <Icon name="arrow-right" size={15}/></a>
       <a class="inline-link" href={withBase("/download/")}>Get the native CLI <Icon name="arrow-right" size={15}/></a>
     </div>
   </dialog>

@@ -34,10 +34,47 @@ For commands that run Lina, export `LINA_BIN="$PWD/../target/release/lina"` or p
 
 `npm run test:browser` uses the system Chrome channel for H.264 playback. For coverage in all three engines, run `npx playwright install firefox webkit` once and then `npx playwright test`. The suite fulfills requests from `dist` without a dev server. To test a deployed build, set `TEST_SITE` to its full root URL including the trailing slash. The build in `dist` must match the target site.
 
+## Refresh the benchmark reports
+
+Keep results together by Lina version. Before replacing the current results, copy
+`benchmarks.json`, `load-benchmarks.json` and, when available, `small-requests.json`
+from `src/generated/` to `src/generated/benchmarks/<version>/`. Import that set
+in `src/benchmarks.mjs` and add it after the current report. The first entry
+serves `/benchmarks/`. Every report also has a `/benchmarks/<version>/`
+permalink in the archive under Method. Set `inlinePlans` to match the measured
+connector’s execution model.
+
+Follow the setup and commands at the top of
+[`run-benchmarks.mjs`](scripts/run-benchmarks.mjs) to measure both reports on
+the same idle machine. The full suite uses the connector's bundled executable
+for both the CLI and the flow. It checks the SHA-256 digest before running.
+
+The small-request chart uses a separate paired study. To refresh it, run
+`node website/scripts/import-small-requests.mjs <experiment>` from the repository
+root. The importer reads order arrays in `trials/` and single values in
+`documents/trials/`. It verifies the four rounds for each of the 42 cases
+and keeps per-round measurements in the JSON download. Include `-before.json`
+trials for every case and round to offer the optional pre-optimization baseline,
+or omit them all. For a version without the study, set `requests: null` in
+the report list. The build rejects results from a different executable.
+
+Verify the generated pages from the repository root.
+
+```sh
+cd website
+npm run build
+npm run check
+npm run test:browser -- --grep 'benchmark|scaling and matrix'
+```
+
+The load runner writes to a partial file until all eight runs finish. Use
+`--smoke` with a separate output path for a quick check. A smoke run cannot
+supply a published report.
+
 ## Change an exercise or example
 
 - `src/lessons/` contains the chapter sequence, explanations, starter scripts, solutions and fixed inputs. Each lesson needs a stable ID, an unsolved starter that runs, and an expected output for each case. Use the same concept with another input to check that a solution generalizes. Inline backticks display code.
-- `src/lib/samples.mjs` contains the introductory projects. `scripts/library.mjs` adds curated examples from the documentation. The `mail` project also appears in the [trailer](film/README.md) and the CLI downloads.
+- `src/lib/samples.mjs` contains the introductory projects. `scripts/library.mjs` adds curated examples from the documentation. The homepage, playground, quickstart and CLI downloads share `parcel.lina`. The `mail` project also appears in the [trailer](film/README.md).
 - `src/lib/workspace.mjs` defines the project and its link format. A `#workspace=` fragment is a base64url-encoded UTF-8 project. Anyone with the link can read the entire project.
 - `src/client/engine.ts` handles worker startup, cancellation and timeouts. `src/client/engine.worker.ts` loads the engine. An edit supersedes any pending calculation.
 - The [film sources and rendering instructions](film/README.md) are independent of normal site builds.
@@ -142,7 +179,7 @@ run [Check published CLI previews](../.github/workflows/previews.yml) on
 `main` in GitHub Actions. It verifies all five downloads on their respective
 operating systems and CPUs. Each job checks the archive signature and checksum, runs the same
 commands as the download page, verifies both installed signatures, versions and notices,
-starts the language server and runs a bundled example. The installed CLI
+starts the language server and runs all three bundled examples and the parcel test. The installed CLI
 then runs the conformance suite in `tests/conformance/cli`.
 
 ## Writing pages

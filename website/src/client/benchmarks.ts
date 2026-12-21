@@ -45,6 +45,17 @@ interface BenchData {
   scaling: ScalingPoint[];
 }
 
+const archive = document.querySelector<HTMLDetailsElement>("#benchmark-archive")!;
+document.querySelector('a[href="#benchmark-archive"]')?.addEventListener("click", () => { archive.open = true; });
+if (location.hash === "#benchmark-archive") archive.open = true;
+const filter = document.querySelector<HTMLInputElement>("#archive-filter");
+filter?.addEventListener("input", () => {
+  const query = filter.value.trim().toLowerCase();
+  for (const row of archive.querySelectorAll<HTMLElement>("[data-version]")) {
+    row.hidden = !row.dataset.version!.toLowerCase().includes(query);
+  }
+});
+
 const payloadEl = document.getElementById("bench-data");
 if (payloadEl?.textContent) {
   const data: BenchData = JSON.parse(payloadEl.textContent);
@@ -136,6 +147,7 @@ if (payloadEl?.textContent) {
 
   function renderExplorer() {
     const w = activeWorkload();
+    document.getElementById("cli-ratios")!.hidden = activeScope === "warm" || activeMetric !== "time" || w.id === "startup";
     titleEl.textContent = w.name;
     descEl.textContent = w.description;
     formatPill.textContent = `${w.inputFormat} → ${w.outputFormat}`;
@@ -374,6 +386,7 @@ if (payloadEl?.textContent) {
     matrixMetricButtons.forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.matrixMetric === matrixMetric))
     );
+    const cli = data.engines.filter(engine => !isMuleEngine(engine));
     matrixBody.innerHTML = "";
     for (const w of data.workloads) {
       const tr = document.createElement("tr");
@@ -381,21 +394,17 @@ if (payloadEl?.textContent) {
         const stats = w.results[id];
         return (matrixMetric === "time" ? stats?.medianMs : stats?.rssMib) ?? null;
       }
-      const minimum = (mule: boolean) => Math.min(...data.engines
-        .filter(engine => isMuleEngine(engine) === mule)
-        .map(engine => value(engine.id) ?? Infinity));
-      const cliBest = minimum(false);
-      const muleBest = minimum(true);
-      let cells = `<td><strong>${w.name}</strong><span class="row-sub">${w.inputLabel}</span></td>`;
-      for (const engine of data.engines) {
+      const minimum = Math.min(...cli.map(engine => value(engine.id) ?? Infinity));
+      const baseline = value("lina")!;
+      let cells = `<th scope="row">${w.name}<span class="row-sub">${w.inputLabel}</span></th>`;
+      for (const engine of cli) {
         const v = value(engine.id);
         if (v === null) {
           cells += `<td class="na">—</td>`;
           continue;
         }
-        const mule = isMuleEngine(engine);
-        const isBest = v === (mule ? muleBest : cliBest);
-        const ratio = v / value(mule ? "mule-lina" : "lina")!;
+        const isBest = v === minimum;
+        const ratio = v / baseline;
         const sub = `${ratio.toFixed(ratio < 2 ? 2 : 1)}×`;
         cells += `<td class="num${isBest ? " best" : ""}">${matrixMetric === "time" ? fmtMs(v) : fmtRss(v)}<span class="ratio">${sub}</span></td>`;
       }

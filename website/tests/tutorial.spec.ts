@@ -12,7 +12,7 @@ test("the course remembers edits and progress and explains a second input",async
   await expect(page.locator("#verdict")).toHaveText("Try one more change");
   await edit(page.locator("#program"),'"Hello, Pip!"');
   await page.keyboard.press("ControlOrMeta+Enter");
-  await expect(page.locator("#completed")).toHaveText("1 of 42 complete");
+  await expect(page.locator("#completed")).toHaveText(`1 of ${lessons.length} complete`);
   await page.locator("#continue").click();
   await expect(page.locator("#lesson-title")).toHaveText("Weigh the mail");
   await page.locator("#contents").click();
@@ -30,12 +30,12 @@ test("the course remembers edits and progress and explains a second input",async
   await page.goto(url("tutorial/"));
   await expect(page.locator("#lesson-title")).toHaveText("Open the envelope");
   await expect(page.locator("#program")).toContainText("payload.recipient.city");
-  await expect(page.locator("#completed")).toHaveText("2 of 42 complete");
+  await expect(page.locator("#completed")).toHaveText(`2 of ${lessons.length} complete`);
   await page.locator("#contents").click();
   await page.locator("#clear").click();
   await page.locator("#confirm").click();
   await expect(page.locator("#result")).toHaveText('"Hello, world!"');
-  await expect(page.locator("#completed")).toHaveText("0 of 42 complete");
+  await expect(page.locator("#completed")).toHaveText(`0 of ${lessons.length} complete`);
 });
 
 test("mobile learners can inspect data, use a solution and take the module to the playground",async({page})=>{

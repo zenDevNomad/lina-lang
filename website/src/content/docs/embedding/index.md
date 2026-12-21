@@ -1,12 +1,14 @@
 ---
 title: Embedding Lina
-description: Run Lina scripts inside Rust, Java, Node.js, Python, C and WebAssembly hosts, with the same engine and guarantees as the CLI.
+description: Compile a Lina mapping once and run it with each new input from your application.
 sidebar:
   label: Overview
   order: 0
 ---
 
-The engine behind the `lina` command is a library. Applications compile a script once and run it many times, in-process, from the language they are written in.
+Applications can compile a `.lina` file when they start and reuse it for each request. The application reads the data and chooses where to send the result. The script describes the mapping.
+
+## Choose a host
 
 | Host | Package | Page |
 | --- | --- | --- |
@@ -25,30 +27,31 @@ The engine behind the `lina` command is a library. Applications compile a script
 The packages are not on crates.io, Maven Central, npm or PyPI yet. Until they are, build them from the repository as each page describes.
 :::
 
-## The same model everywhere
+## Reuse a mapping
 
-Every host has the same three steps:
+The [parcel example](/lina/getting-started/quickstart/) works unchanged in an application. With the [Node.js binding](/lina/embedding/nodejs/) installed, save this file next to `parcel.lina` and run `node carrier.cjs`.
 
-1. **Compile** the script. Compiling checks syntax, names and declared types, and reports problems as errors with a code, a line and a column. A compiled script is immutable and can be shared between threads.
-2. **Run** it with inputs: each input has a name (`payload` and any others the script uses) and is either bytes in a data format, with a media type such as `application/json`, or a value of the host language. When the script declares an input's type (`input payload: Array<Row> format application/csv`), bytes in a text format such as CSV or XML are read as that type, the same on every host; values of the host language must already have it. See [Typed text inputs](/lina/guide/script-structure/#typed-text-inputs).
-3. **Read** the output: bytes in the script's output format, with their media type, or a host value.
+```js title="carrier.cjs"
+const { readFileSync } = require("node:fs");
+const lina = require("@ralsr/lina");
 
-A script passed as text is read as Lina when it starts with the `%lina 0.1` header or when its name ends in `.lina`. Start every embedded script with `%lina 0.1`, or load it from a `.lina` file:
+const script = lina.compile(readFileSync("parcel.lina", "utf8"), {
+  name: "parcel.lina",
+});
 
-```lina title="names.lina" test="names"
-%lina 0.1
-output application/json indent=false
----
-{ name: upper(payload.name) }
+function shipment(csv) {
+  return script.run({ payload: lina.input(csv, "application/csv") }).text;
+}
+
+console.log(shipment("id,grams\n007,750"));
+console.log(shipment("id,grams\n008,2000"));
 ```
 
-```json title="payload.json" test="names" input
-{"name": "Ada"}
-```
+The first call produces a JSON array with parcel `007` at `0.75` kg. The second produces parcel `008` at `2` kg. Both use the same compiled script.
 
-```json title="Output" test="names" output
-{"name":"ADA"}
-```
+The CLI infers CSV from the filename. Here the application supplies the media type. For [typed text inputs](/lina/guide/script-structure/#typed-text-inputs), Lina reads the bytes using the declared types. When passing host values directly, supply values that already have those types.
+
+For scripts passed as text, use a name ending in `.lina` or start the script with `%lina 0.1`.
 
 ## Running untrusted scripts
 

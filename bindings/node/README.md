@@ -21,7 +21,7 @@ npm test
 npm pack
 ```
 
-In your application directory, run `npm install /path/to/ralsr-lina-0.1.0-rc1.tgz` with the path printed by `npm pack`. Then check that the binding prints `42`.
+In your application directory, run `npm install /path/to/ralsr-lina-0.1.0-rc3.tgz` with the path printed by `npm pack`. Then check that the binding prints `42`.
 
 ```sh
 node -e "console.log(require('@ralsr/lina').compile('6 * 7').run({}).text)"

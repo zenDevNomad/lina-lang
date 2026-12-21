@@ -1,6 +1,6 @@
 # Lina CLI preview
 
-This folder includes the Lina command, the Lina language server, two
+This folder includes the Lina command, the Lina language server, three
 examples with their input files, and license notices.
 
 [Verify the signature](https://lina.ralsr.de/getting-started/installation/#verify-a-download)
@@ -28,6 +28,25 @@ lina run 'sum([2, 5, 8])'
 ```
 
 You should see `15`. The number is the value of the expression.
+
+## Convert a scale reading
+
+```sh
+lina check parcel.lina
+lina run -f parcel.lina -i payload=parcels.csv
+```
+
+The first column is a string, so the parcel ID keeps its leading zeros.
+The second is a number. The mapping divides the weight by 1,000.
+
+```json
+[{"parcelId":"007","weightKg":0.75}]
+```
+
+Run `lina test parcel.case.yaml` to compare the result with `expected.json`.
+
+Change `750` to `750g` in `parcels.csv` and run the script again.
+Lina points to `[0].grams` in the input.
 
 ## Recreate Special Delivery
 

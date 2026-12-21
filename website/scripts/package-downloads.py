@@ -56,11 +56,11 @@ def build(target, revision):
 
 
 def examples(directory):
-    """Include the playground's two introductory examples, ready to run offline."""
+    """Include the playground's introductory examples, ready to run offline."""
     projects = json.loads(read(
         "node", "--input-type=module", "-e",
         'import { featured } from "./website/src/lib/samples.mjs";'
-        'console.log(JSON.stringify(featured.filter(e => ["mail","flight"].includes(e.id))))',
+        'console.log(JSON.stringify(featured.filter(e => ["parcel","mail","flight"].includes(e.id))))',
     ))
     files = [ROOT / "website" / "cli" / "README.md"]
     for sample in projects:
@@ -68,9 +68,14 @@ def examples(directory):
         script = directory / project["name"]
         script.write_text(project["script"] + "\n")
         files.append(script)
+        if sample["id"] == "parcel":
+            expected = directory / "expected.json"
+            expected.write_text(json.dumps(sample["expected"], indent=2) + "\n")
+            files.extend([expected, ROOT / "website" / "cli" / "parcel.case.yaml"])
         for item in project["inputs"]:
-            name = "parcels" if sample["id"] == "mail" else item["name"]
-            data = directory / (name + ".json")
+            name = "parcels" if sample["id"] in ("parcel", "mail") else item["name"]
+            suffix = {"application/csv": ".csv", "application/json": ".json"}[item["mime"]]
+            data = directory / (name + suffix)
             data.write_text(item["text"] + "\n")
             files.append(data)
     return files

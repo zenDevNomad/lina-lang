@@ -1,31 +1,29 @@
 ---
-import Site from "../layouts/Site.astro";
-import Icon from "../components/Icon.astro";
-import Tool from "../components/Tool.astro";
-import { withBase } from "../site.mjs";
-import bench from "../generated/benchmarks.json";
-import downloads from "../generated/downloads.json";
-import "../styles/benchmarks.css";
+import Site from "../../layouts/Site.astro";
+import SmallRequests from "../../components/SmallRequests.astro";
+import LoadBenchmarks from "../../components/LoadBenchmarks.astro";
+import Icon from "../../components/Icon.astro";
+import Tool from "../../components/Tool.astro";
+import { withBase } from "../../site.mjs";
+import { reports } from "../../benchmarks.mjs";
+import { benchmarkSummary, fmtMs, median, stats } from "../../lib/benchmark-summary";
+import downloads from "../../generated/downloads.json";
+import "../../styles/benchmarks.css";
 
+export function getStaticPaths() {
+  return [
+    { params: { benchmarkVersion: undefined }, props: { index: 0 } },
+    ...reports.map(({ version }, index) => ({ params: { benchmarkVersion: version }, props: { index } })),
+  ];
+}
+
+interface Props { index: number }
+const { index } = Astro.props;
+const { bench, load, version, requests, inlinePlans } = reports[index];
+const { transforms, runtime, flowRows, flowRatio, streamCase, streamLina, streamOrders, small } = benchmarkSummary(reports[index], "mule-lina", "mule-dw");
 const categories = ["All", "JSON", "Multi-format", "Streaming", "Startup"] as const;
 
-type BenchStats = { medianMs: number; rssMib: number | null; runs: number[] };
-type Results = Partial<Record<string, BenchStats>>;
-
-function stats(results: Results, id: string): BenchStats {
-  const value = results[id];
-  if (!value) throw new Error(`Missing benchmark for ${id}`);
-  return value;
-}
-
-function median(values: number[]) {
-  const sorted = values.slice().sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-}
-
 const cli = bench.engines.filter(e => !e.sharedJvm);
-const transforms = bench.workloads.filter(w => w.id !== "startup");
 const cliRatio = (engine: string) => {
   const pairs = transforms.filter(w => engine in w.results);
   return {
@@ -35,12 +33,6 @@ const cliRatio = (engine: string) => {
 };
 const dw = cliRatio("dataweave");
 const jaq = cliRatio("jaq");
-const runtime = bench.warmFlows;
-const muleRows = [runtime.smallApiWorkload, ...transforms].map(w => ({
-  ...w, dw: stats(w.results, "mule-dw"), lina: stats(w.results, "mule-lina"),
-}));
-const muleRatio = median(muleRows.map(row => row.dw.medianMs / row.lina.medianMs));
-const streamCase = transforms.find(w => w.id === "json-stream")!;
 const cliStream = [
   { id: "lina", name: "Lina", mode: "streaming (--stream)" },
   { id: "jaq", name: "jaq", mode: "materialized (Rust)" },
@@ -50,63 +42,56 @@ const cliStream = [
 ].map(card => ({ ...card, result: stats(streamCase.results, card.id) }));
 const streamMaxRss = Math.max(...cliStream.map(c => c.result.rssMib ?? 0));
 const streamMaxTime = Math.max(...cliStream.map(c => c.result.medianMs));
-const streamLina = streamCase.results.lina;
 const scalingEngines = bench.engines.filter(e => bench.scaling.every(p => e.id in p.results));
-const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms.toFixed(ms < 2 ? 2 : 1)} ms`;
 ---
 <Site
-  title="Benchmarks"
+  title={`Benchmarks (${version})`}
   current="Benchmarks"
-  description="1-to-1 performance and memory benchmarks comparing Lina CLI and the Mule 4 Lina Connector against DataWeave, Mule Transform, jaq, VRL, Bloblang, Miller, jq, yq, JSONata, and XSLT."
+  description="Compare command-line tools on the same inputs, or see throughput and latency for the Lina connector and DataWeave in Mule. Read the scripts and measurements."
 >
   <div class="read-width benchmarks">
-    <section class="bench-hero">
-      <div class="bench-hero-top">
-        <span class="eyebrow"><Icon name="gauge" weight="duotone" size={20}/> CLI and Mule 4 benchmarks</span>
-        <h1>Fast transforms, measured side by side.</h1>
-        <p class="lead">
-          Compare {cli.length} command-line tools on the same JSON, CSV and XML inputs.
-          Then see how the Lina connector and DataWeave Transform Message perform in a running Mule app.
-          CLI timings include startup. Mule timings cover a warm flow through its last output byte.
-        </p>
-        <div class="bench-meta-strip">
-          <span><Icon name="cpu" size={16}/> {bench.hardware.cpu} ({bench.hardware.cores} cores, {bench.hardware.ramGb} GB)</span>
-          <span><Icon name="terminal-window" size={16}/> {bench.hardware.os} · Mule {runtime.muleRuntimeVersion} (Java {runtime.javaVersion})</span>
-          <span><Icon name="check-circle" size={16}/> {cli.length} CLIs · {bench.engines.length - cli.length} Mule flows · {transforms.length} shared transforms</span>
-          <span><Icon name="calendar-blank" size={16}/> CLI {bench.generatedAt} · Mule {runtime.measuredAt}</span>
-        </div>
+    {index > 0 && (
+      <p class="archive-banner">Archived snapshot · Lina {version} —
+        <a href={withBase("/benchmarks/")}>View latest benchmarks ({reports[0].version}) →</a>
+      </p>
+    )}
+    <header class="bench-hero">
+      <h1>Benchmarks</h1>
+      <p>Each command-line run starts a new process. A Mule flow reuses a running application. Choose the setting that matches how you plan to run the mapping.</p>
+      <nav class="bench-contexts" aria-label="Choose a runtime">
+        <a href="#explorer">
+          <strong>Command-line tools <Icon name="arrow-down" size={18}/></strong>
+          <span>Compare scripts, elapsed time and peak memory across {cli.length} tools.</span>
+        </a>
+        <a href={requests ? "#small-requests" : "#warm-flows"}>
+          <strong>Mule flows <Icon name="arrow-down" size={18}/></strong>
+          <span>Compare the Lina connector and DataWeave by request size and concurrent clients.</span>
+        </a>
+      </nav>
+      <div class="bench-meta-strip">
+        <span>Lina {version}</span>
+        <span><Icon name="cpu" size={16}/> {bench.hardware.cpu} · {bench.hardware.cores} cores · {bench.hardware.ramGb} GB</span>
+        <span><Icon name="calendar-blank" size={16}/> {bench.generatedAt === runtime.measuredAt
+          ? bench.generatedAt : `CLI ${bench.generatedAt} · Mule ${runtime.measuredAt}`}</span>
+        {reports.length > 1 && <a href="#benchmark-archive">Archive ({reports.length})</a>}
       </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card highlight">
-          <span class="kpi-label">DataWeave CLI / Lina CLI</span>
-          <span class="kpi-value">{dw.median.toFixed(1)}×</span>
-          <span class="kpi-sub">Median time ratio across {dw.count} transforms, including sort. The startup test is separate.</span>
-        </div>
-        <div class="kpi-card highlight">
-          <span class="kpi-label">Transform Message / Lina</span>
-          <span class="kpi-value">{muleRatio.toFixed(1)}×</span>
-          <span class="kpi-sub">Median time ratio across {muleRows.length} warm Mule flows, including the 25-order case.</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Lina CLI · {streamCase.inputMib} MiB JSON</span>
-          <span class="kpi-value">{streamLina.rssMib} MiB</span>
-          <span class="kpi-sub">Peak process memory while filtering 250,000 orders at {(1000 * streamCase.inputMib / streamLina.medianMs).toFixed(0)} MiB/s.</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">jaq / Lina CLI</span>
-          <span class="kpi-value">{jaq.median.toFixed(1)}×</span>
-          <span class="kpi-sub">Median time ratio across {jaq.count} shared transforms. Ratios above 1 mean Lina took less time.</span>
-        </div>
-      </div>
-    </section>
+      <nav class="bench-index" aria-label="Benchmark sections">
+        <a href="#scaling">Scaling</a>
+        <a href="#streaming">Streaming</a>
+        <a href="#all-results">CLI table</a>
+        {requests && <a href="#small-requests">Small requests</a>}
+        <a href="#warm-flows">Serial flows</a>
+        <a href="#load-benchmarks">Under load</a>
+        <a href="#methodology">Method</a>
+      </nav>
+    </header>
 
     <section class="bench-section" id="explorer" aria-labelledby="explorer-heading">
       <div class="section-head">
         <div>
-          <span class="eyebrow"><Icon name="chart-bar" weight="duotone" size={18}/> Head-to-head explorer</span>
-          <h2 id="explorer-heading">Compare every workload 1-to-1</h2>
-          <p>Compare each CLI with Lina CLI and each warm flow with the Lina connector. Pick a workload to inspect the scripts or Mule XML.</p>
+          <span class="eyebrow"><Icon name="chart-bar" weight="duotone" size={18}/> CLI and Mule scripts</span>
+          <h2 id="explorer-heading">Compare tools by workload</h2>
+          <p>Choose an input and inspect the scripts that produce the same result. CLI times include startup. The Mule measurements cover the warm flow through the last output byte and exclude HTTP.</p>
         </div>
         <div class="control-bar">
           <div class="segmented" role="group" aria-label="Engine scope">
@@ -126,6 +111,11 @@ const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms
         </div>
       </div>
 
+      <p class="bench-context" id="cli-ratios">
+        Across {dw.count} shared transforms, DataWeave CLI took <strong>{dw.median.toFixed(1)}×</strong> as long as Lina CLI
+        at the median. For jaq, the median was <strong>{jaq.median.toFixed(1)}×</strong> across {jaq.count} transforms.
+        Both comparisons exclude the startup-only test.
+      </p>
       <div class="category-pills" role="group" aria-label="Filter workloads by category">
         {categories.map((cat, idx) => (
           <button type="button" data-category={cat} aria-pressed={idx === 0 ? "true" : "false"}>{cat}</button>
@@ -191,65 +181,6 @@ const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms
       </div>
     </section>
 
-    <section class="bench-section" id="warm-flows" aria-labelledby="mule-heading">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow"><Icon name="plugs-connected" weight="duotone" size={18}/> Inside Mule {bench.warmFlows.muleRuntimeVersion} Runtime</span>
-          <h2 id="mule-heading">Transform Message vs the Lina connector</h2>
-          <p>
-            Both flows run in the same Mule instance. Each timer includes reading the entire output, including deferred DataWeave results.
-            The 25-order case measures the flow without HTTP transport.
-          </p>
-        </div>
-        <a class="inline-link" href={withBase("/embedding/mulesoft/")}>Explore the MuleSoft connector <Icon name="arrow-right" size={16}/></a>
-      </div>
-
-      <div class="table-shell" data-scroll-shell>
-        <div class="table-frame">
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Mule 4 runtime benchmark comparison">
-            <table class="bench-table">
-              <thead>
-                <tr>
-                  <th scope="col">Workload</th>
-                  <th scope="col">Transform Message (DW {bench.warmFlows.dataWeaveVersion})</th>
-                  <th scope="col">Mule Lina Connector</th>
-                  <th scope="col">Transform / Lina</th>
-                </tr>
-              </thead>
-              <tbody>
-                {muleRows.map(({ id, name, inputLabel, dw, lina }) => (
-                  <tr data-flow-case={id}>
-                    <td><strong>{name}</strong><span class="row-sub">{inputLabel}</span></td>
-                    <td class:list={["num", { best: dw.medianMs <= lina.medianMs }]}>{fmtMs(dw.medianMs)}</td>
-                    <td class:list={["num", { best: lina.medianMs <= dw.medianMs }]}>{fmtMs(lina.medianMs)}</td>
-                    <td class="num">{(dw.medianMs / lina.medianMs).toFixed(2)}×</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="backend-grid">
-        <div class="backend-card">
-          <h3><span class="engine-dot" style="background:#c93822"></span> Where Lina runs</h3>
-          <p>
-            The connector starts native workers in separate processes and sends data through pipes.
-            A worker crash can fail an event, and the pool replaces the worker. The JVM and workers still share host resources.
-          </p>
-        </div>
-        <div class="backend-card">
-          <h3><span class="engine-dot" style="background:#005a87"></span> What streaming covers</h3>
-          <p>
-            The connector transfers streams in chunks. A filter can process records as they arrive.
-            Sorting may require the entire input, and Mule can buffer repeatable streams.
-            These measurements cover elapsed time for the complete flow.
-          </p>
-        </div>
-      </div>
-    </section>
-
     <section class="bench-section" id="scaling" aria-labelledby="scaling-heading">
       <div class="section-head">
         <div>
@@ -259,7 +190,7 @@ const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms
         </div>
         <div class="segmented" role="group" aria-label="Scaling chart metric">
           <button type="button" data-scaling-metric="time" aria-pressed="true">Wall time (ms)</button>
-          <button type="button" data-scaling-metric="rss" aria-pressed="false">Peak RAM (MiB)</button>
+          <button type="button" data-scaling-metric="rss" aria-pressed="false">Peak RAM</button>
         </div>
       </div>
 
@@ -290,11 +221,12 @@ const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms
       <div class="section-head">
         <div>
           <span class="eyebrow"><Icon name="waves" weight="duotone" size={18}/> Streaming JSON</span>
-          <h2 id="streaming-heading">250,000 orders ({streamCase.inputMib} MiB JSON)</h2>
+          <h2 id="streaming-heading">{streamOrders} orders ({streamCase.inputMib} MiB JSON)</h2>
           <p>
             In Mule, Lina processed the file in <strong>{fmtMs(stats(streamCase.results, "mule-lina").medianMs)}</strong>.
             Transform Message with <code>deferred=true</code> took <strong>{fmtMs(stats(streamCase.results, "mule-dw").medianMs)}</strong>.
-            The cards below show separate CLI measurements relative to Lina CLI.
+            In the separate CLI test, Lina used <strong>{streamLina.rssMib} MiB</strong> of peak memory
+            at {(1000 * streamCase.inputMib / streamLina.medianMs).toFixed(0)} MiB/s. The cards compare each CLI with Lina CLI.
           </p>
         </div>
       </div>
@@ -348,24 +280,25 @@ const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms
     <section class="bench-section" id="all-results" aria-labelledby="matrix-heading">
       <div class="section-head">
         <div>
-          <span class="eyebrow"><Icon name="table" weight="duotone" size={18}/> Complete dataset</span>
-          <h2 id="matrix-heading">All {bench.workloads.length} workloads across all {bench.engines.length} engines</h2>
-          <p>Green cells show the minimum in each group. CLI ratios use Lina CLI as the baseline. Warm Mule ratios use the Lina connector. Only CLI measurements include peak memory.</p>
+          <span class="eyebrow"><Icon name="table" weight="duotone" size={18}/> Command line</span>
+          <h2 id="matrix-heading">{cli.length} tools across {bench.workloads.length} workloads</h2>
+          <p>Green marks the lowest value in each row. Ratios are relative to Lina.
+            <a href="#warm-flows">Compare warm Mule flows separately</a>.</p>
         </div>
         <div class="segmented" role="group" aria-label="Matrix metric">
-          <button type="button" data-matrix-metric="time" aria-pressed="true">Median time (ms)</button>
-          <button type="button" data-matrix-metric="rss" aria-pressed="false">Peak RAM (MiB)</button>
+          <button type="button" data-matrix-metric="time" aria-pressed="true">Median time</button>
+          <button type="button" data-matrix-metric="rss" aria-pressed="false">Peak RAM</button>
         </div>
       </div>
 
       <div class="table-shell" data-scroll-shell>
         <div class="table-frame">
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Complete benchmark results matrix">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="CLI benchmark results">
             <table class="bench-table">
               <thead>
                 <tr>
                   <th scope="col">Workload</th>
-                  {bench.engines.map(eng => <th scope="col">{eng.name}</th>)}
+                  {cli.map(eng => <th scope="col" title={eng.name}>{eng.name.split(" (")[0]}</th>)}
                 </tr>
               </thead>
               <tbody id="matrix-body"></tbody>
@@ -375,14 +308,83 @@ const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms
       </div>
     </section>
 
-    <section class="bench-section" id="methodology" aria-labelledby="method-heading">
+    {requests && small && <SmallRequests experiment={requests} chart={small}/>}
+
+    <section class="bench-section" id="warm-flows" aria-labelledby="mule-heading">
       <div class="section-head">
         <div>
-          <span class="eyebrow"><Icon name="flask" weight="duotone" size={18}/> Reproducible methodology</span>
-          <h2 id="method-heading">Engines, fairness, and how to reproduce</h2>
+          <span class="eyebrow"><Icon name="plugs-connected" weight="duotone" size={18}/> Warm Mule flows · Serial requests</span>
+          <h2 id="mule-heading">Transform Message vs the Lina connector</h2>
+          <p>
+            Each flow runs one request at a time in the same Mule instance. Timing ends at the last output byte and excludes HTTP.
+            Each row compares median times. A ratio above 1 means Lina took less time.
+            The median ratio across these {flowRows.length} workloads was <strong>{flowRatio.toFixed(1)}×</strong>.
+          </p>
+        </div>
+        <a class="inline-link" href={withBase("/embedding/mulesoft/")}>Explore the MuleSoft connector <Icon name="arrow-right" size={16}/></a>
+      </div>
+
+      <div class="table-shell" data-scroll-shell>
+        <div class="table-frame">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Mule 4 runtime benchmark comparison">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">Workload</th>
+                  <th scope="col">DataWeave {bench.warmFlows.dataWeaveVersion}</th>
+                  <th scope="col">Lina connector</th>
+                  <th scope="col">DW time / Lina time</th>
+                </tr>
+              </thead>
+              <tbody>
+                {flowRows.map(({ id, name, inputLabel, peer: dw, lina }) => (
+                  <tr data-flow-case={id}>
+                    <td><strong>{id === "api-small" ? "Small JSON request" : name}</strong><span class="row-sub">{inputLabel}{id === "api-small" && " · fixed input, 31 runs"}</span></td>
+                    <td class:list={["num", { best: dw.medianMs <= lina.medianMs }]}>{fmtMs(dw.medianMs)}</td>
+                    <td class:list={["num", { best: lina.medianMs <= dw.medianMs }]}>{fmtMs(lina.medianMs)}</td>
+                    <td class="num">{(dw.medianMs / lina.medianMs).toFixed(2)}×</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
+      <div class="backend-grid">
+        <div class="backend-card">
+          <h3><span class="engine-dot" style="background:#c93822"></span> Where Lina runs</h3>
+          <p>
+            {inlinePlans && "For eligible small JSON requests, the connector executes a worker-compiled plan inline in bounded, pure Java 17. "}
+            {inlinePlans ? "General scripts, large payloads and streams" : "Transformations"} run in separate native
+            <code>lina serve</code> worker processes over pipes. No native Lina code runs inside the Mule JVM.
+          </p>
+        </div>
+        <div class="backend-card">
+          <h3><span class="engine-dot" style="background:#005a87"></span> What streaming covers</h3>
+          <p>
+            The connector transfers streams in chunks. A filter can process records as they arrive.
+            Sorting may require the entire input, and Mule can buffer repeatable streams.
+            These measurements cover elapsed time for the complete flow.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <LoadBenchmarks load={load}/>
+
+    <section class="bench-section" id="methodology" aria-labelledby="method-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><Icon name="flask" weight="duotone" size={18}/> Method</span>
+          <h2 id="method-heading">Tools, versions and measurement procedure</h2>
+        </div>
+      </div>
+
+      <p class="bench-context">
+        {bench.hardware.cpu} · {bench.hardware.cores} cores · {bench.hardware.ramGb} GB · {bench.hardware.os} ·
+        Mule {runtime.muleRuntimeVersion} · Java {runtime.javaVersion}
+      </p>
       <div class="method-grid">
         <div class="method-card">
           <h3>Tested engines</h3>
@@ -415,13 +417,20 @@ const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms
         </div>
 
         <div class="method-card">
-          <h3>How we measured</h3>
+          <h3>How each suite is measured</h3>
           <ul class="method-list">
-            <li><strong>CLI runs.</strong> Each run starts a fresh process. We discard one warmup, then report median wall time and the highest peak RSS recorded by <code>os.wait4</code> across three to {bench.runsPerCase} trials.</li>
+            <li><strong>CLI runs.</strong> Each run starts a fresh process. After one discarded warmup, the harness reports median wall time and the highest peak RSS recorded by <code>os.wait4</code> across 3 to {bench.runsPerCase} trials.</li>
             <li><strong>Warm flows.</strong> Transform Message and the connector alternate in Mule {runtime.muleRuntimeVersion}. Both receive five warmups and seven timed runs per case. The 25-order case uses 20 warmups and 31 timed runs.</li>
-            <li><strong>Validation.</strong> We check the last output of each transform and scaling input against Lina CLI. JSON comparisons ignore key order and round numbers to four decimals. XML comparisons ignore declarations and whitespace between tags.</li>
-            <li><strong>Memory.</strong> A single JVM hosts both flows, and Lina also uses child processes. We omit per-flow memory figures because process RSS cannot separate those costs.</li>
-            <li><strong>Builds.</strong> The connector bundles <a href={`https://github.com/zenDevNomad/lina-lang/tree/${runtime.workerRevision}`}>Lina {runtime.workerRevision.slice(0, 12)}</a>. The <a href={withBase("/download/")}>signed CLI download</a> uses {downloads.revision.slice(0, 12)}. Use the versions in the table to reproduce the timings.</li>
+            <li><strong>Validation.</strong> The harness checks the last output of each transform and scaling input against Lina CLI. JSON comparisons ignore key order and round numbers to four decimals. XML comparisons ignore declarations and whitespace between tags.</li>
+            <li><strong>Memory.</strong> The serial timings share one JVM. The <a href="#load-benchmarks">concurrent tests</a> isolate each engine to measure memory.</li>
+            <li><strong>Concurrent tests.</strong> Each client count gets six seconds of warmup followed by 15 seconds of load, or 300 seconds for the mix. Overall rates include the time to finish outstanding requests. Each interval counts responses completed within it. The harness verifies one output per input against an independent JavaScript transform and checks every response against its checksum. Run <code>node website/scripts/run-load-benchmarks.mjs</code> separately.</li>
+            <li><strong>Builds.</strong> {runtime.workerRevision
+              ? <>The connector bundles <a href={`https://github.com/zenDevNomad/lina-lang/tree/${runtime.workerRevision}`}>Lina {runtime.workerRevision.slice(0, 12)}</a>.</>
+              : "bundled" in runtime && runtime.bundled
+              ? <>The CLI and connector used the same bundled Lina {version} executable. The connector used its default worker selection.</>
+              : <>The CLI and connector used the same local Lina {version} binary via <code>serveBinary</code>.</>}
+              {" "}{"workerSha256" in runtime && <>The measured executable’s SHA-256 starts with <code>{runtime.workerSha256.slice(0, 12)}</code>. </>}
+              The <a href={withBase("/download/")}>signed CLI download</a> is Lina {downloads.version}, built from <code>{downloads.revision.slice(0, 12)}</code>.</li>
             <li><strong>Reproduction.</strong> Install the listed CLIs, Node.js, Python 3 and Java 17. Check out the connector next to the language repository. Its Maven wrapper needs access to Mule EE dependencies. Set <code>VECTOR_BIN</code> and <code>JSONATA_PATH</code> to the Vector executable and JSONata module.</li>
           </ul>
           <div class="repro-cmd">
@@ -437,9 +446,29 @@ const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms
           </div>
         </div>
       </div>
+
+      <details id="benchmark-archive" class="bench-archive" open={index > 0}>
+        <summary>Benchmark archive · {reports.length} published snapshots</summary>
+        <p><a href={withBase("/benchmarks/")}>/benchmarks/</a> tracks the latest measured release.
+          Historical snapshots remain available at versioned permalinks.</p>
+        {reports.length > 6 && <input id="archive-filter" type="search" placeholder="Filter versions..." aria-label="Filter versions" autocomplete="off"/>}
+        <ul class="archive-list">
+          {reports.map((report, i) => (
+            <li data-version={report.version}>
+              <strong>{report.version} {i === 0 && <small>Latest</small>} {i === index && <small>Viewing</small>}</strong>
+              <time datetime={report.bench.generatedAt}>{report.bench.generatedAt}</time>
+              <span>{report.bench.hardware.cpu}</span>
+              <span>{report.requests && "Small requests, "}Mule flows, Load, CLI</span>
+              <a href={withBase(report.permalink)} aria-current={i === index ? "page" : undefined}>
+                {i === index ? "Current" : "View snapshot"}<span class="sr-only"> {report.version}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   </div>
 
   <script id="bench-data" type="application/json" set:html={JSON.stringify(bench)}/>
-  <script src="../client/benchmarks.ts"></script>
+  <script src="../../client/benchmarks.ts"></script>
 </Site>

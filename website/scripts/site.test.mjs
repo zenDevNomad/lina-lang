@@ -1,14 +1,20 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { parse } from "parse5";
 import { lessons } from "../src/lessons/index.mjs";
 import { library } from "./library.mjs";
+import { examplesOfFile, projectFor } from "./examples-lib.mjs";
+import { parcel } from "../src/lib/samples.mjs";
 import { contentSecurityPolicy } from "./content-security.mjs";
 import { unpack } from "../src/lib/workspace.mjs";
 import catalogue from "../src/generated/functions.json" with {type:"json"};
+import { summarize } from "../src/lib/small-requests.ts";
 import manifest from "../src/generated/downloads.json" with {type:"json"};
-import bench from "../src/generated/benchmarks.json" with {type:"json"};
+import { reports } from "../src/benchmarks.mjs";
+import { benchmarkWorker, checksum } from "./benchmark-worker.mjs";
 import { production } from "../src/site.mjs";
 
 const files = new Set(readdirSync("dist",{recursive:true}));
@@ -66,10 +72,25 @@ test("the staged site limits inline scripts to build hashes and allows WebAssemb
   assert.match(scripts, /^script-src 'self' 'wasm-unsafe-eval'( 'sha256-[a-zA-Z0-9+/]{43}=')+$/);
 });
 
-test("marketing, reference and editor entry points have separate assets",()=>{
+test("shared links identify the page and use the site image",()=>{
+  assert.ok(files.has("og.png"));
+  for (const path of ["","benchmarks/","reference/changelog/"]) {
+    const html = read(path+"index.html");
+    assert.ok(html.includes(`property="og:url" content="${at(path).href}"`),path);
+    assert.ok(html.includes(`property="og:image" content="${at("og.png").href}"`),path);
+    assert.match(html,/property="og:image:alt" content="[^"]+"/);
+    assert.doesNotMatch(html,/property="og:title" content="[^"]*Lina[^"]*Lina/);
+  }
+});
+
+test("the homepage, reference and editor entry points have separate assets",()=>{
   const home = read("index.html");
   assert.doesNotMatch(home,/lina\.wasm|lab-ui\.|engine\.worker-/);
   assert.match(home,/preload="none" data-src=.*special-delivery\.mp4/);
+  assert.doesNotMatch(home, /(?:\ssrc|href)="[^"]*\.mp4"|\.wasm/);
+  assert.doesNotMatch(home,/small-request tests|cases won|\b(?:JVM|JNI|FFM)\b/i);
+  assert.ok(home.includes(at("embedding/").pathname));
+  assert.ok(home.includes(at("reference/").pathname+"#lina-core/map"));
   const editor = read("playground/index.html");
   assert.doesNotMatch(editor,/special-delivery\.mp4|\/film\//);
   assert.doesNotMatch(read("reference/index.html"),/lina\.wasm|lab-ui\./);
@@ -88,6 +109,20 @@ test("marketing, reference and editor entry points have separate assets",()=>{
   }
 });
 
+test("the quickstart, archives and editor teach the same mapping",()=>{
+  const path = "src/content/docs/getting-started/quickstart.md";
+  const first = examplesOfFile(path).get("first");
+  const project = projectFor(first);
+  project.inputs[0].text = project.inputs[0].text.trimEnd();
+  assert.deepEqual(project, parcel.project);
+  assert.deepEqual(JSON.parse(first.output.code), parcel.expected);
+  assert.equal(samples[0].id, parcel.id);
+  assert.ok(readFileSync(path,"utf8").includes(readFileSync("cli/parcel.case.yaml","utf8")));
+  const readme = readFileSync("../README.md","utf8");
+  assert.ok(readme.includes(project.script));
+  assert.ok(readme.includes(project.inputs[0].text));
+});
+
 test("the source installation guides use the signed preview's tag and package versions",()=>{
   const guide = slug => readFileSync(`src/content/docs/${slug}.md`, "utf8");
   for (const host of ["java", "nodejs", "python", "rust"]) {
@@ -100,37 +135,223 @@ test("the source installation guides use the signed preview's tag and package ve
   assert.ok(guide("getting-started/installation").includes(`--tag cli-${manifest.version}`));
 });
 
-test("benchmark results include measured scripts, matching warm trials and reproducible medians",()=>{
-  const flows = bench.engines.filter(e=>e.sharedJvm);
-  assert.equal(flows.length,2);
-  assert.match(bench.warmFlows.connectorRevision,/^[0-9a-f]{40}$/);
-  assert.match(bench.warmFlows.workerRevision,/^[0-9a-f]{40}$/);
-  for (const w of bench.workloads) {
-    assert.deepEqual(Object.keys(w.scripts).sort(), Object.keys(w.results).sort(), w.id);
-    for (const engine of flows) {
-      if (w.id === "startup") assert.ok(!(engine.id in w.results));
-      else assert.match(w.scripts[engine.id], engine.id.endsWith("lina") ? /^<lina:transform / : /^<ee:transform>/);
+for (const {version, path, bench, load} of reports) {
+  test(`Lina ${version} includes measured scripts, matching warm trials and reproducible medians`,()=>{
+    const flows = bench.engines.filter(e=>e.sharedJvm);
+    assert.equal(flows.length,2);
+    if (bench.warmFlows.workerRevision) {
+      assert.match(bench.warmFlows.connectorRevision,/^[0-9a-f]{40}$/);
+      assert.match(bench.warmFlows.workerRevision,/^[0-9a-f]{40}$/);
+      assert.equal(bench.warmFlows.workerRevision,load.revision);
+    } else {
+      assert.match(load.workerSha256,/^[0-9a-f]{64}$/);
+      assert.equal(load.workerSha256,bench.engines.find(e=>e.id==="lina").sha256);
+      assert.equal(load.workerSha256,bench.warmFlows.workerSha256);
+      assert.equal(bench.warmFlows.workerVersion,version);
+      assert.equal(load.workerVersion,version);
     }
-  }
-  const small = bench.warmFlows.smallApiWorkload;
-  for (const w of [...bench.workloads, small, ...bench.scaling]) {
-    const label = w.id ?? String(w.rows);
-    for (const [id, stats] of Object.entries(w.results)) {
-      const trials = stats.runs.toSorted((a,b)=>a-b);
-      assert.ok(trials.length % 2 === 1 && trials.every(t=>Number.isFinite(t) && t>0), label);
-      assert.equal(stats.minMs,trials[0],label);
-      assert.equal(stats.maxMs,trials.at(-1),label);
-      assert.equal(stats.medianMs,trials[Math.floor(trials.length / 2)],label);
-      if (flows.some(e=>e.id===id)) assert.equal(stats.rssMib,null,label);
-      else assert.ok(stats.rssMib>0,label);
-    }
-    if (w.id !== "startup") {
-      for (const {id} of flows) {
-        assert.equal(w.results[id].warmups, w === small ? 20 : 5, label);
-        assert.equal(w.results[id].runs.length, w === small ? 31 : 7, label);
+    for (const w of bench.workloads) {
+      assert.deepEqual(Object.keys(w.scripts).sort(), Object.keys(w.results).sort(), w.id);
+      for (const engine of flows) {
+        if (w.id === "startup") assert.ok(!(engine.id in w.results));
+        else assert.match(w.scripts[engine.id], engine.id.endsWith("lina") ? /^<lina:transform / : /^<ee:transform>/);
       }
     }
+    const small = bench.warmFlows.smallApiWorkload;
+    for (const w of [...bench.workloads, small, ...bench.scaling]) {
+      const label = w.id ?? String(w.rows);
+      for (const [id, stats] of Object.entries(w.results)) {
+        const trials = stats.runs.toSorted((a,b)=>a-b);
+        assert.ok(trials.length % 2 === 1 && trials.every(t=>Number.isFinite(t) && t>0), label);
+        assert.equal(stats.minMs,trials[0],label);
+        assert.equal(stats.maxMs,trials.at(-1),label);
+        assert.equal(stats.medianMs,trials[Math.floor(trials.length / 2)],label);
+        if (flows.some(e=>e.id===id)) assert.equal(stats.rssMib,null,label);
+        else assert.ok(stats.rssMib>0,label);
+      }
+      if (w.id !== "startup") {
+        for (const {id} of flows) {
+          assert.equal(w.results[id].warmups, w === small ? 20 : 5, label);
+          assert.equal(w.results[id].runs.length, w === small ? 31 : 7, label);
+        }
+      }
+    }
+    assert.deepEqual(bench.scaling.find(p=>p.rows===50000).results,
+      bench.workloads.find(w=>w.id==="json-filter").results);
+  });
+
+  test(`Lina ${version} covers both isolated runtimes and every client count`,()=>{
+    assert.equal(load.smoke,false);
+    assert.deepEqual(load.orders,{small:25,batch:50000,stream:250000});
+    assert.equal(load.results.length,8);
+    const html = read(path.slice(1)+"index.html");
+    const payload = html.match(/<script[^>]+id="bench-data"[^>]*>(.*?)<\/script>/s);
+    assert.deepEqual(JSON.parse(payload[1]),bench);
+    assert.ok(!html.includes('id="bench-version"'));
+    assert.ok(html.includes('id="benchmark-archive"'));
+    assert.equal(html.includes('id="archive-filter"'), reports.length > 6);
+    assert.equal(html.includes('class="archive-banner"'), version !== reports[0].version);
+    const snapshot = read("benchmarks/"+version+"/index.html");
+    assert.deepEqual(JSON.parse(snapshot.match(/<script[^>]+id="bench-data"[^>]*>(.*?)<\/script>/s)[1]),bench);
+    for (const report of reports) assert.ok(html.includes(`data-version="${report.version}"`));
+    const flows = bench.engines.filter(e=>e.sharedJvm);
+    const lina = flows.find(e=>e.id.endsWith("lina")).id;
+    const peer = flows.find(e=>e.id!==lina).id;
+    const times = [bench.warmFlows.smallApiWorkload,...bench.workloads.filter(w=>w.id!=="startup")]
+      .map(w=>w.results[peer].medianMs/w.results[lina].medianMs).sort((a,b)=>a-b);
+    const ratio = (times[Math.floor((times.length-1)/2)]+times[Math.floor(times.length/2)])/2;
+    const warm = html.match(/<section[^>]*id="warm-flows"[^>]*>(.*?)<\/section>/s)[1];
+    assert.ok(warm.includes(`<strong>${ratio.toFixed(1)}×</strong>`));
+    const stream = bench.workloads.find(w=>w.id==="json-stream").results.lina;
+    const cli = html.match(/<div class="stream-card baseline">(.*?)<div class="stream-bar-wrap">/s)[1];
+    assert.ok(cli.includes(`<strong>${stream.medianMs.toFixed(1)} ms</strong>`));
+    assert.ok(cli.includes(`<strong>${stream.rssMib} MiB</strong>`));
+    assert.equal((html.match(/data-load-case=/g) ?? []).length,10);
+    for (const profile of ["small","batch","stream","mixed"]) {
+      const mixed = profile === "mixed";
+      const runs = load.results.filter(r=>r.profile===profile);
+      assert.equal(new Set(runs.map(r=>r.engine)).size,2);
+      assert.ok(runs.some(r=>r.engine==="lina"));
+      for (const {engine,versions,phases} of runs) {
+        assert.deepEqual(versions,load.results[0].versions);
+        assert.deepEqual(phases.map(p=>p.clients),mixed ? [4] : [1,4,8]);
+        for (const phase of phases) {
+          assert.equal(phase.seconds,mixed ? 300 : 15);
+          assert.ok(phase.elapsed>=phase.seconds && phase.samples>=2*phase.seconds);
+          // The archived RC2 report used a fixed pool of four.
+          const defaultWorkers = versions.defaultWorkers ?? 4;
+          assert.ok(Number.isInteger(defaultWorkers) && defaultWorkers > 0);
+          assert.equal(phase.workerCount,engine==="lina" ? defaultWorkers : 0);
+          assert.equal(phase.workersAtPeakMiB>0,engine==="lina");
+          assert.ok(phase.meanMiB>0 && phase.meanMiB<=phase.peakMiB);
+          assert.equal(phase.peakMiB,phase.jvmAtPeakMiB+phase.workersAtPeakMiB);
+          assert.deepEqual(Object.keys(phase.byJob).sort(),mixed ? ["batch","small","stream"] : [profile]);
+          assert.equal(Object.values(phase.byJob).reduce((sum,j)=>sum+j.count,0),phase.count);
+          for (const m of [phase,...Object.values(phase.byJob),...phase.timeline]) {
+            assert.ok(m.count>0 && m.p99>=m.p95 && m.p95>=m.p50 && m.p50>0);
+            assert.equal(m.perSecond,m.count/(m.start===undefined ? phase.elapsed : 30));
+          }
+          assert.equal(phase.timeline.length,mixed ? 10 : 0);
+          if (mixed) {
+            assert.equal(phase.byJob.stream.count,Math.floor(phase.count/100));
+            assert.equal(phase.byJob.small.count,phase.count-Math.floor(phase.count/10));
+            assert.deepEqual(phase.timeline.map(t=>t.start),Array.from({length:10},(_,i)=>i*30));
+            const drained = phase.count - phase.timeline.reduce((sum,t)=>sum+t.count,0);
+            assert.ok(drained>=0 && drained<=phase.clients);
+            assert.equal(Math.max(...phase.timeline.map(t=>t.peakMiB)),phase.peakMiB);
+          }
+        }
+      }
+    }
+  });
+}
+
+test("a full run stages the pinned worker and detects a stale or damaged bundle", t=>{
+  const work = mkdtempSync(join(tmpdir(),"bench-worker-"));
+  t.after(()=>rmSync(work,{force:true,recursive:true}));
+  const root = join(work,"src/main/resources/META-INF/lina-native");
+  const system = {darwin:"macos",linux:"linux",win32:"windows"}[process.platform];
+  const arch = {arm64:"aarch64",x64:"x86_64"}[process.arch];
+  const name = process.platform==="win32" ? "lina.exe" : "lina";
+  const host = system+"-"+arch;
+  const binary = join(root,host,name);
+  mkdirSync(join(root,host),{recursive:true});
+  writeFileSync(binary,"test worker");
+  const sourceSha256 = "b".repeat(64);
+  const pin = {version:"1.0.0",revision:null,sourceSha256,sha256:{[host+"/"+name]:checksum(binary)}};
+  const manifest = join(root,"workers.json");
+  const xml = '<lina:config name="test"/>';
+  writeFileSync(manifest,JSON.stringify(pin));
+  const result = benchmarkWorker(work,xml,work);
+  assert.equal(result.workerVersion,pin.version);
+  assert.equal(result.sourceSha256,sourceSha256);
+  assert.equal(result.bundled,true);
+  assert.equal(checksum(join(work,name)),result.workerSha256);
+  assert.throws(()=>benchmarkWorker(work,'<lina:config serveBinary="relative"/>'),/absolute/);
+  writeFileSync(manifest,JSON.stringify({...pin,sourceSha256:""}));
+  assert.throws(()=>benchmarkWorker(work,xml),/metadata/);
+  writeFileSync(manifest,JSON.stringify({...pin,sourceSha256:undefined,revision:"c".repeat(40)}));
+  assert.equal(benchmarkWorker(work,xml).revision,"c".repeat(40));
+  writeFileSync(binary,"different worker");
+  assert.throws(()=>benchmarkWorker(work,xml),/checksum/);
+});
+
+test("small requests without a baseline retain the paired measurements",()=>{
+  const requests = reports.find(r=>r.requests).requests;
+  const rows = requests.rows.map(({earlier, ...row})=>row);
+  const chart = summarize({ ...requests, rows, workers: { lina: requests.workers.lina } });
+  assert.equal(chart.hasEarlier,false);
+  const expected = summarize(requests);
+  for (const row of expected.rows) {
+    for (const stat of Object.values(row.stats)) delete stat.earlier;
   }
-  assert.deepEqual(bench.scaling.find(p=>p.rows===50000).results,
-    bench.workloads.find(w=>w.id==="json-filter").results);
+  assert.deepEqual(chart.rows,expected.rows);
+});
+
+test("every small request point has four paired rounds and a downloadable source",()=>{
+  for (const { version, requests, load, path } of reports) {
+    const page = read(path.slice(1)+"index.html");
+    assert.equal(page.includes('id="small-requests"'), Boolean(requests));
+    if (!requests) continue;
+    assert.deepEqual(JSON.parse(read("benchmarks/"+version+"/small-requests.json")),requests);
+    assert.deepEqual(requests.rounds,["A","B","C","D"]);
+    for (const round of requests.rounds) {
+      assert.deepEqual([...requests.roundOrder[round]].sort(),Object.keys(requests.engineNames).sort());
+    }
+    assert.equal(requests.latencyUnit,"ms");
+    assert.equal(requests.workers.lina.sha256,load.workerSha256);
+    const hasEarlier = Boolean(requests.workers.earlier);
+    if (hasEarlier) assert.notEqual(requests.workers.earlier.sha256,requests.workers.lina.sha256);
+    assert.equal(page.includes('id="request-baseline"'),hasEarlier);
+    assert.equal(page.includes('id="request-earlier-row" hidden'),hasEarlier);
+    assert.doesNotMatch(page, /id="request-baseline"[^>]*checked|Before tuning|Earlier RC/);
+    assert.ok(page.includes('id="request-delta"'));
+    const graph = JSON.parse(page.match(/<script[^>]+id="request-data"[^>]*>(.*?)<\/script>/s)[1]);
+    assert.equal(graph.hasEarlier,hasEarlier);
+    assert.doesNotMatch(page,/cases won|native code in JVM|Lina led|request-leads/);
+    assert.equal(graph.rounds,requests.rounds.length);
+    assert.equal(graph.rows.length,requests.rows.length);
+    const cases = new Set();
+    for (const [i,row] of requests.rows.entries()) {
+      const { clients, orders, input } = row;
+      const point = graph.rows[i];
+      const id = clients+"/"+(orders ?? input.name);
+      assert(!cases.has(id),id);
+      cases.add(id);
+      assert.equal(input.verified,100);
+      assert.equal(input.inputs,100);
+      assert.match(input.inputsSha256,/^[a-f0-9]{64}$/);
+      assert(input.maxBytes>=input.minBytes && input.minBytes>0);
+      assert.equal(point.clients,clients);
+      assert.equal(point.orders,orders);
+      assert.equal(point.minBytes,input.minBytes);
+      assert.equal(point.maxBytes,input.maxBytes);
+      const metrics = ["perSecond","p50","p95","p99","peakMiB"];
+      assert.equal(Boolean(row.earlier),hasEarlier);
+      for (const name of hasEarlier ? ["lina","peer","earlier"] : ["lina","peer"]) {
+        const series = row[name];
+        assert.equal(series.length,requests.rounds.length);
+        for (const run of series) {
+          assert(run.count>0 && run.perSecond>0 && run.peakMiB>0);
+          assert(run.p50>0 && run.p50<=run.p95 && run.p95<=run.p99);
+          assert(run.elapsed>=requests.seconds && Math.abs(run.count-run.perSecond*run.elapsed)<1e-5);
+          assert(run.samples>=30 && run.externalCpu.busy>=0 && run.externalCpu.busy<=1);
+        }
+        for (const key of metrics) {
+          const sorted = series.map(run=>run[key]).sort((a,b)=>a-b);
+          const factor = ["p50","p95","p99"].includes(key) ? 1000 : 1;
+          assert.equal(point.stats[key][name],(sorted[1]+sorted[2])/2*factor,id+" "+key+" "+name);
+        }
+      }
+    }
+    const sizes = requests.rows.flatMap(row=>row.orders===null ? [] : [row.orders]);
+    const intro = page.match(/<p[^>]+id="request-task"[^>]*>(.*?)<\/p>/s)[1];
+    assert.ok(intro.includes(`${Math.min(...sizes)} to ${Math.max(...sizes)} orders`));
+    assert.ok(intro.includes(`median requests per second over ${requests.rounds.length} rounds`));
+    for (const n of [1,4,8]) {
+      const sizes = requests.rows.filter(r=>r.clients===n && r.orders!==null).map(r=>r.orders);
+      assert.deepEqual(sizes,n===1 ? [1,2,3,4,5,6,7,8,9,10,15,20,25] : [1,5,9,10,11,12,13,14,15,16,18,20,25]);
+    }
+    assert.deepEqual(requests.rows.filter(r=>r.orders===null).map(r=>r.input.name),["One digit","Line item","Single order"]);
+  }
 });

@@ -561,16 +561,15 @@ function generateChangelog() {
     "editUrl: false",
     "---",
     "",
-    "Notable changes to the language, tools and libraries.",
+    "[Download the CLI and language server](/lina/download/) · [Installation instructions](/lina/getting-started/installation/) · [Versioning and stability](/lina/reference/stability/)",
     "",
   ];
   const link = (line) =>
     line.replace(/\[([^\]]*)\]\(((?:docs|crates|bindings|editors|playground)\/[^)]*)\)/g,
       (_, label, path) => siteLink(label, path, repo, "CHANGELOG.md"));
-  const lines = text.split("\n");
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i];
-    if (/^All notable changes/.test(line)) continue;
+  // The site has its own introduction. Keep every release and subsection.
+  const releases = text.slice(text.search(/^## /m));
+  for (const line of releases.split("\n")) {
     if (/^#{2,3} /.test(line)) {
       out.push("", line, "");
     } else if (/^- /.test(line)) {

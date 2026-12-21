@@ -104,11 +104,19 @@ try {
   }
   execFileSync(executable("lina-lsp"), [], { ...options, input: "" });
   console.log("Language server started and exited on EOF");
+  const runExample = (...args) => execFileSync(executable("lina"), args, { ...options, cwd: folder });
+  runExample("check", "parcel.lina");
+  runExample("test", "parcel.case.yaml");
+  const parcels = runExample("run", "-f", "parcel.lina", "-i", "payload=parcels.csv");
+  assert.deepEqual(JSON.parse(parcels), [{ parcelId: "007", weightKg: 0.75 }]);
+  const postage = runExample("run", "-f", "postage.lina", "-i", "payload=payload.json",
+    "-i", "vars=vars.json", "-i", "attributes=attributes.json");
+  assert.equal(JSON.parse(postage).postage, 38.5);
   const csv = execFileSync(executable("lina"), [
     "run", "--untrusted", "-f", "mail.lina", "-i", "payload=parcels.json",
   ], { ...options, cwd: folder });
   assert.equal(csv.trim().replaceAll("\r\n", "\n"), "city,kg\nOSLO,0.75\nKYOTO,2");
-  console.log("Bundled example passed on", target);
+  console.log("Bundled examples passed on", target);
   const cases = join(import.meta.dirname, "../../tests/conformance/cli");
   const report = execFileSync(executable("lina"), ["test", "--json", cases], options);
   const { passed, total } = JSON.parse(report);

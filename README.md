@@ -1,8 +1,6 @@
 # Lina
 
-Lina is an open-source language for transforming data. It reads JSON, XML, CSV, YAML and other formats, reshapes the data with selectors, functions and transform operators such as `map`, `filter` and `groupBy`, and writes the result in any of those formats.
-
-A script is a `.lina` file: a header that declares inputs, output, types and functions, then `---` and the expression that produces the result.
+Lina is an open-source language for transforming data between systems. Write a mapping in your browser and run the same `.lina` file from the command line or in an application.
 
 [Try Lina in the playground](https://lina.ralsr.de/playground/) · [Take the interactive tutorial](https://lina.ralsr.de/tutorial/) · [Look up a function](https://lina.ralsr.de/reference/) · [Download the CLI](https://lina.ralsr.de/download/)
 
@@ -21,79 +19,52 @@ For local development, start with the [quickstart](website/src/content/docs/gett
 
 ## Installing
 
-The [signed 0.1.0-rc2 downloads](https://lina.ralsr.de/download/) include the CLI and language server. Homebrew and Scoop currently install 0.1.0-rc1. On macOS or Linux, install both tools with Homebrew.
+[Download Lina 0.1.0-rc3](https://lina.ralsr.de/download/) for macOS, Linux or Windows. Each archive includes the CLI, language server, examples and license notices. [Verify the download](https://lina.ralsr.de/getting-started/installation/#verify-a-download) before running the tools.
+
+To install both tools from the RC3 source with Rust 1.95 or newer, run the following command.
 
 ```sh
-brew install zendevnomad/tap/lina
+cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-0.1.0-rc3 lina-cli lina-lsp
 ```
 
-On Windows x64, run these commands in PowerShell with Scoop installed.
-
-```powershell
-scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket
-scoop install zendevnomad/lina
-```
-
-To try Lina with Docker, run `docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0-rc2 run '6 * 7'`. The result is `42`.
-
-To build the CLI from this checkout with Rust 1.95 or newer, run these commands from the repository root.
-
-```sh
-cargo install --locked --path crates/lina-cli
-lina --version
-```
-
-To try the CLI without installing it, use `cargo run --locked -p lina-cli -- run '6 * 7'`. See [Installation](website/src/content/docs/getting-started/installation.md) for platform and release options.
-
-For in-process use, install the [Python binding from Git](bindings/python/README.md#install-the-preview) or [build a local npm package](bindings/node/README.md#install-from-a-checkout).
+If you already have this checkout, use `cargo install --locked --path crates/lina-cli` and `cargo install --locked --path crates/lina-lsp`.
 
 ## A quick example
 
-`orders.json`:
+A warehouse scale sends parcel IDs and weights as CSV. The carrier needs JSON with the original ID and the weight in kilograms. [Try the example](https://lina.ralsr.de/playground/#example=parcel) or open the extracted download folder.
 
-```json
-{
-  "orders": [
-    { "id": "SO-1001", "customer": "mara ortega", "lines": [{ "qty": 2, "unitPrice": 7.5 }, { "qty": 1, "unitPrice": 14 }] },
-    { "id": "SO-1002", "customer": "linnea berg", "lines": [{ "qty": 3, "unitPrice": 11.25 }] }
-  ]
-}
+**`parcels.csv`**
+
+```csv
+id,grams
+007,750
 ```
 
-`totals.lina`:
+**`parcel.lina`**
 
 ```lina
+type Parcel = {
+  id: String, grams: Number
+}
+input payload: Array<Parcel>
 output application/json
 ---
-payload.orders map (order) -> {
-  id: order.id,
-  customer: capitalize(order.customer),
-  total: sum(order.lines map (line) -> line.qty * line.unitPrice)
+payload map (p) -> {
+  parcelId: p.id,
+  weightKg: p.grams / 1000
 }
 ```
 
-Run it:
-
 ```sh
-lina run -f totals.lina -i payload=orders.json
+lina check parcel.lina
+lina run -f parcel.lina -i payload=parcels.csv
 ```
 
 ```json
-[
-  {
-    "id": "SO-1001",
-    "customer": "Mara Ortega",
-    "total": 29
-  },
-  {
-    "id": "SO-1002",
-    "customer": "Linnea Berg",
-    "total": 33.75
-  }
-]
+[{"parcelId":"007","weightKg":0.75}]
 ```
 
-For CSV, change the header to `output application/csv`. XML needs a single root element. The [XML recipe](website/src/content/docs/cookbook/xml-namespaces-and-attributes.md#export-nested-orders) shows how to turn the rows into repeated elements under one root.
+The ID stays a string, so `007` keeps both leading zeros. The weight is a number. Try changing `750` to `750g` in the CSV to see which field failed validation. The [quickstart](website/src/content/docs/getting-started/quickstart.md) shows how to run the included test.
 
 ## Embedding
 

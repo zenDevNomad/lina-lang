@@ -1,0 +1,127 @@
+---
+import Icon from "./Icon.astro";
+import { metrics, type ChartData, type Experiment } from "../lib/small-requests";
+import { withBase } from "../site.mjs";
+import "../styles/small-requests.css";
+
+interface Props { experiment: Experiment; chart: ChartData }
+const { experiment, chart } = Astro.props;
+const { versions, workerVersion, warmup, seconds, intervalMs } = experiment;
+const { rows, rounds, hasEarlier } = chart;
+const arrays = rows.filter(r => r.orders !== null);
+const clients = [...new Set(arrays.map(r => r.clients))];
+const values = rows.filter(r => r.orders === null);
+const count = experiment.rows.reduce((total, row) =>
+  total + [...row.lina, ...(row.earlier ?? []), ...row.peer].reduce((n, trial) => n + trial.count, 0), 0);
+---
+<section data-peer="DataWeave" id="small-requests" class="request-study" aria-labelledby="requests-heading">
+  <div class="request-intro">
+    <span class="eyebrow"><Icon name="plugs-connected" weight="duotone" size={18}/> Warm Mule {versions.mule}</span>
+    <h2 id="requests-heading">Small JSON requests</h2>
+    <p id="request-task">Each request contains 1 to 25 orders. Both flows keep paid orders worth at least 100
+      and return the ID, region, total and item count. The chart shows median requests per second over {rounds} rounds.</p>
+  </div>
+  <div class="request-findings">
+    <div id="request-clients">
+      <h3>Compare client counts</h3>
+      <p>Lina’s <span id="request-metric">throughput</span> relative to DataWeave for <span id="request-size">1 order</span>. A dash means this size was not measured.</p>
+      {clients.map(n => (
+        <button type="button" class="request-jump" data-clients={n}>
+          {n} {n === 1 ? "client" : "clients"} <strong>—</strong>
+          <Icon name="arrow-right" size={16}/>
+        </button>
+      ))}
+    </div>
+    <div id="request-examples" hidden>
+      <h3>What each flow does</h3>
+      {values.map((row, i) => (
+        <button type="button" class="request-jump" data-value={i}>
+          {row.label} <strong>{["Add one", "Calculate cost", "Select fields"][i]}</strong>
+          <Icon name="arrow-right" size={16}/>
+        </button>
+      ))}
+    </div>
+    <a class="inline-link" href={withBase("/embedding/mulesoft/")}>Mule connector guide <Icon name="arrow-right" size={16}/></a>
+  </div>
+  <div class="request-figure">
+    <div class="request-tools">
+      <div class="segmented" role="group" aria-label="Small request metric">
+        {Object.entries(metrics).map(([key, { label, unit }]) => (
+          <button type="button" data-request-metric={key} aria-pressed={key === "perSecond" ? "true" : "false"}
+            title={unit}>{label}</button>
+        ))}
+      </div>
+      <select id="request-input" aria-label="Input and concurrent clients" autocomplete="off">
+        {clients.map(n => <option value={n}>Order arrays · {n} {n === 1 ? "client" : "clients"}</option>)}
+        <option value="values">Single values · 1 client</option>
+      </select>
+    </div>
+    <div class="request-axes">
+      <span id="request-unit">Requests per second · higher is better</span>
+      <span id="request-axis">Orders per request</span>
+    </div>
+    <svg id="request-plot" role="img" aria-label="Small request measurements" aria-describedby="request-summary"></svg>
+    <div class="request-selector">
+      <label id="request-name" for="request-range">Orders</label>
+      <input id="request-range" type="range" min="1" step="1" value="1" aria-label="Measured input"
+        aria-describedby="request-bytes" autocomplete="off"/>
+      <span id="request-bytes"></span>
+    </div>
+    <div class="request-readout" role="status" aria-atomic="true">
+      <div class="request-stats">
+        <div><span><i class="request-lina"></i>Lina
+          {experiment.workers.lina.bundled && <span class="request-detail">Bundled</span>}</span><strong id="request-lina"></strong></div>
+        <div><span><i class="request-peer"></i>DataWeave <span class="request-detail">{versions.dw}</span></span><strong id="request-peer"></strong></div>
+        <div><span>Delta</span><strong id="request-delta"></strong></div>
+      </div>
+      <p id="request-summary"></p>
+      {hasEarlier && <p id="request-earlier-row" hidden>
+        Pre-optimization baseline: <strong id="request-earlier"></strong> (<span id="request-change"></span> vs current Lina)
+      </p>}
+    </div>
+    {hasEarlier && <label class="request-baseline-toggle">
+      <input id="request-baseline" type="checkbox" autocomplete="off" aria-controls="request-plot request-earlier-row"/>
+      Show pre-optimization baseline
+    </label>}
+  </div>
+  <details class="request-method">
+    <summary>How small requests are measured</summary>
+    <div class="request-notes">
+      <div>
+        <h3>Changing inputs</h3>
+        <p>Each array size cycles through 100 inputs that vary in spacing, field order and use of Unicode.
+          At one order, 40 of the 100 inputs pass the filter and 60 return an empty array.</p>
+        <p>The connector runs eligible array and single-value requests in Java using a cached plan.
+          Both the input and the output
+          must fit in 8 KiB each. Other requests go to a separate worker process.
+          The 120-second timeout and 512 MiB memory limit stay enabled.</p>
+        <p>Each client waits for the full response before sending the next request.
+          Timing covers the warm Mule flow through the last output byte and excludes HTTP.
+          The <a href="#load-benchmarks">load test</a> repeats a fixed 25-order input for its small case.</p>
+      </div>
+      <div>
+        <h3>Paired rounds</h3>
+        <p>Each point shows the median across {rounds} rounds. Each size gets {warmup} seconds of warmup
+          followed by {seconds} seconds of measurement. The harness checked {count.toLocaleString("en-US")} responses.
+          The p95 and p99 values show when 95% and 99% of requests finished in each round.</p>
+        <p>Each engine ran in a separate JVM. The harness sampled resident memory every {intervalMs} ms.
+          Lina’s total includes all {versions.defaultWorkers} worker processes.</p>
+        {hasEarlier && <p>The optional baseline and downloadable JSON preserve the pre-optimization measurements from the same hardware for reproducibility.</p>}
+        <p>All rounds count, including those with background activity. The download includes timings and CPU usage summaries for each case.</p>
+        <a class="inline-link" download href={withBase(`/benchmarks/${workerVersion}/small-requests.json`)}>
+          <Icon name="download-simple" size={16}/> Download all rounds (JSON)
+        </a>
+      </div>
+      <div class="request-expressions">
+        <h3>Single-value transforms</h3>
+        <p>Both engines run the same expression on a single JSON value. The single order is an object.
+          This flow skips the filter and returns an object for every request.</p>
+        <dl>{experiment.rows.filter(row => row.orders === null).map(({ input }) => (
+          <div><dt>{input.name}</dt><dd><code>{input.expression}</code></dd></div>
+        ))}</dl>
+      </div>
+    </div>
+  </details>
+  <script type="application/json" id="request-data" set:html={JSON.stringify(chart).replaceAll("<", "\\u003c")}/>
+</section>
+<script src="../client/small-requests.ts"></script>

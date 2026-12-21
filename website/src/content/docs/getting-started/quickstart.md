@@ -1,68 +1,87 @@
 ---
 title: Quickstart
-description: Run your first Lina transformation in five minutes, change its output format and read XML and CSV.
+description: Convert a scale reading from CSV to JSON, check the script, diagnose a bad row and test the result.
 sidebar:
   order: 2
 ---
 
-This page takes about five minutes. You need the `lina` command from [Installation](/lina/getting-started/installation/), or you can follow along in the [playground](/lina/playground/).
+A warehouse scale sends parcel IDs and weights as CSV. The carrier needs JSON. The ID has to keep its leading zeros, and the weight has to be in kilograms.
+
+[Open the example in the playground](/lina/playground/#example=parcel) or [install the CLI](/lina/getting-started/installation/). The download includes the files below. Open a terminal in the extracted folder to run the commands.
 
 ## Your first script
 
-A Lina script has two parts separated by `---`: a **header** with directives such as `output`, and a **body**, one expression whose value becomes the output. The data you feed in is the **input**; the main input is called `payload`.
+The scale sends one row per parcel. The first column holds the ID, and the second holds the weight in grams.
 
-Save this order export as `orders.json`:
-
-```json title="orders.json" test="first" input
-{
-  "orders": [
-    { "id": "SO-1001", "customer": "mara ortega", "lines": [{ "qty": 2, "unitPrice": 7.5 }, { "qty": 1, "unitPrice": 14 }] },
-    { "id": "SO-1002", "customer": "linnea berg", "lines": [{ "qty": 3, "unitPrice": 11.25 }] }
-  ]
-}
+```csv title="parcels.csv" test="first" input
+id,grams
+007,750
 ```
 
-and this script as `totals.lina`:
+Save the mapping as `parcel.lina`. The header above `---` describes the rows and chooses the output format. The expression below it maps each row to one JSON object.
 
-```lina title="totals.lina" test="first"
+```lina title="parcel.lina" test="first"
+type Parcel = {
+  id: String, grams: Number
+}
+input payload: Array<Parcel>
 output application/json
 ---
-payload.orders map (order) -> {
-  id: order.id,
-  customer: capitalize(order.customer),
-  total: sum(order.lines map (line) -> line.qty * line.unitPrice)
+payload map (p) -> {
+  parcelId: p.id,
+  weightKg: p.grams / 1000
 }
 ```
 
-Run it, binding the file to the input `payload`:
+The first command checks the script without reading any data. The second binds the CSV file to the input named `payload`. Lina recognizes CSV from the file extension.
 
 ```sh
-lina run -f totals.lina -i payload=orders.json
+lina check parcel.lina
+lina run -f parcel.lina -i payload=parcels.csv
 ```
 
-```json title="Output" test="first" output
+```json title="expected.json" test="first" output
 [
   {
-    "id": "SO-1001",
-    "customer": "Mara Ortega",
-    "total": 29
-  },
-  {
-    "id": "SO-1002",
-    "customer": "Linnea Berg",
-    "total": 33.75
+    "parcelId": "007",
+    "weightKg": 0.75
   }
 ]
 ```
 
-What happened:
+The declaration `id: String` preserves `007`. The declaration `grams: Number` lets the body divide the weight by 1,000.
 
-- `payload.orders` is a **selector**: it picks the `orders` field of the input.
-- `map` applies a **lambda**, `(order) -> { … }`, to every order and collects the results in an array.
-- The object literal `{ id: …, customer: …, total: … }` describes the shape of each result.
-- `capitalize` and `sum` come from the [standard library](/lina/reference/stdlib/), which every script can use without an import.
+## Check the data and the script
 
-Lina reads the input format from the file extension (`.json` here) and writes the format named by `output`.
+Change `750` to `750g` in the CSV file and run the script again. The input fails validation with `LI006` at `[0].grams`. The zero means the first data row. Restore `750`.
+
+Now change `p.grams / 1000` to `p.id / 1000` in the script. Run `lina check parcel.lina`. The checker reports `LC017` because division requires a number. Undo the edit before continuing.
+
+## Test the mapping
+
+The archive includes this test. If you created the files yourself, save the JSON above as `expected.json` and the following file as `parcel.case.yaml`.
+
+```yaml title="parcel.case.yaml"
+command: eval
+module: parcel.lina
+payload:
+  file: parcels.csv
+expect:
+  json: expected.json
+covers: [transforms]
+```
+
+```sh
+lina test parcel.case.yaml
+```
+
+The test compares the result with the saved JSON. Try changing the ID to `7` in the expected file and run the test again.
+
+## Add a second input
+
+The carrier also needs a daily manifest. [Open the XML example](/lina/playground/#example=manifest) to see how `routes[p.id]` looks up each destination in a second file. Remove a route to see what the `!` after the lookup requires.
+
+The parcel mapping can process one row at a time with `--stream`. The XML example collects the parcels under one root element. Run `lina stream-plan parcel.lina` to [check which scripts can stream](/lina/guide/streaming/).
 
 ## Read from standard input
 
@@ -93,7 +112,7 @@ echo '{"name": "Ada", "languages": ["Rust", "OCaml"]}' | lina run -f greet.lina 
 
 ## Change the output format
 
-The body describes data, not text, so switching the output to CSV is a one-line change. Each object in the array becomes a row, and its keys become the header:
+For an order report, choose `output application/csv`. Each object in the array becomes a row. Its keys form the header.
 
 ```lina title="totals-csv.lina" test="csv"
 output application/csv
@@ -230,7 +249,7 @@ error[LR002]: cannot convert String `"two"` to Number
  --> quantities.lina:3:29
 ```
 
-`lina check totals.lina` compiles a script without running it, and `--diagnostics=json` prints errors as JSON for editors and CI. The [error code reference](/lina/reference/error-codes/) explains every code.
+`lina check parcel.lina` compiles a script without running it, and `--diagnostics=json` prints errors as JSON for editors and CI. The [error code reference](/lina/reference/error-codes/) explains every code.
 
 ## Next steps
 

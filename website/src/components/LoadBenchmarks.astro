@@ -1,0 +1,161 @@
+---
+import type { reports } from "../benchmarks.mjs";
+import Icon from "./Icon.astro";
+
+interface Props { load: (typeof reports)[number]["load"] }
+const { load } = Astro.props;
+
+const profiles = [
+  ["small", "25 orders"],
+  ["batch", "50,000 orders"],
+  ["stream", "250,000 orders streamed"],
+  ["mixed", "Five-minute mix"],
+] as const;
+const phases = (profile: string, engine: string) =>
+  load.results.find(r => r.profile === profile && r.engine === engine)!.phases;
+const rows = profiles.flatMap(([profile, label]) => phases(profile, "dw").map(dw => ({
+  profile, label, dw, lina: phases(profile, "lina").find(p => p.clients === dw.clients)!,
+})));
+const mixed = rows.find(row => row.profile === "mixed")!;
+const mixedJobs = [mixed.dw, mixed.lina].map(({ byJob }) => {
+  if (!("small" in byJob && "batch" in byJob && "stream" in byJob)) throw new Error("Incomplete mixed run");
+  return byJob;
+});
+const fmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format;
+const latency = (n: number) => n < 1 ? Math.round(n * 1000) + " µs" : fmt(n) + " ms";
+const timeline = mixed.dw.timeline.map((dw, index) => ({ dw, lina: mixed.lina.timeline[index] }));
+const versions = load.results[0].versions;
+---
+<section class="bench-section" id="load-benchmarks" aria-labelledby="load-heading">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow"><Icon name="gauge" weight="duotone" size={18}/> Mule {versions.mule} under load · {load.measuredAt.slice(0, 10)}</span>
+      <h2 id="load-heading">Throughput, latency and memory under load</h2>
+      <p>
+        Each client sends another request as soon as its last response finishes.
+        The first three workloads repeat a fixed JSON input. The last mixes all three sizes.
+        Both engines run equivalent filters without HTTP.
+      </p>
+    </div>
+  </div>
+  <p class="bench-context">
+    Green marks higher requests per second. Lower times and peak memory are better.
+    Half of requests finished by the median time and 95% by the p95 time.
+    DW stands for DataWeave {versions.dw}.
+  </p>
+  <div class="table-shell" data-scroll-shell>
+    <div class="table-frame">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Concurrent Mule flow measurements">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th scope="col">Workload</th>
+              <th scope="col">Clients</th>
+              <th scope="col">DW req/s</th><th scope="col">Lina req/s</th>
+              <th scope="col">DW median</th><th scope="col">Lina median</th>
+              <th scope="col">DW peak RSS</th><th scope="col">Lina peak RSS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ label, profile, dw, lina }) => (
+              <tr data-load-case={profile}>
+                <th scope="row">{label}</th>
+                <td class="num">{dw.clients}</td>
+                <td class:list={["num", { best: dw.perSecond > lina.perSecond }]}>{fmt(dw.perSecond)}</td>
+                <td class:list={["num", { best: lina.perSecond > dw.perSecond }]}>{fmt(lina.perSecond)}</td>
+                {[dw, lina].map(phase => (
+                  <td class="num">
+                    {latency(phase.p50)}
+                    <span class="row-sub">p95 {latency(phase.p95)}</span>
+                  </td>
+                ))}
+                <td class="num">{Math.round(dw.peakMiB)} MiB</td><td class="num">{Math.round(lina.peakMiB)} MiB</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="backend-grid">
+    <div class="backend-card">
+      <h3>Five minutes at four clients</h3>
+      <p>
+        Every 100 requests include 90 small payloads, nine batches and one stream.
+        DataWeave completed {fmt(mixed.dw.count)} requests and Lina completed {fmt(mixed.lina.count)}.
+        This synthetic mix measures capacity on one machine. Real traffic and network delays can change the results.
+      </p>
+    </div>
+    <div class="backend-card">
+      <h3>Memory includes native workers</h3>
+      <p>
+        Each engine starts a fresh Mule JVM per workload with a {versions.heapLimit / 2 ** 30} GiB heap limit.
+        The harness samples resident memory every {load.intervalMs} ms. At Lina’s peak during the mix,
+        the JVM used {Math.round(mixed.lina.jvmAtPeakMiB)} MiB. The {mixed.lina.workerCount} workers used {Math.round(mixed.lina.workersAtPeakMiB)} MiB combined.
+        Sampling can miss brief peaks and count shared pages twice.
+      </p>
+    </div>
+  </div>
+  <details>
+    <summary>Compare response times by payload size during the mix</summary>
+    <div class="table-shell" data-scroll-shell>
+      <div class="table-frame">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Latency by workload during the mixed run">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th scope="col">Workload</th>
+                <th scope="col">DW median</th><th scope="col">Lina median</th>
+                <th scope="col">DW p95</th><th scope="col">Lina p95</th>
+                <th scope="col">DW p99</th><th scope="col">Lina p99</th>
+              </tr>
+            </thead>
+            <tbody>
+              {profiles.map(([key, label]) => key !== "mixed" && (
+                <tr>
+                  <th scope="row">{label}</th>
+                  {(["p50", "p95", "p99"] as const).map(metric => (
+                    mixedJobs.map(jobs => <td class="num">{latency(jobs[key][metric])}</td>)
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>Inspect the five-minute run in 30-second intervals</summary>
+    <div class="table-shell" data-scroll-shell>
+      <div class="table-frame">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Mixed load over time">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th scope="col">Elapsed time</th>
+                <th scope="col">DW req/s</th><th scope="col">Lina req/s</th>
+                <th scope="col">DW p99</th><th scope="col">Lina p99</th>
+                <th scope="col">DW peak RSS</th><th scope="col">Lina peak RSS</th>
+              </tr>
+            </thead>
+            <tbody>
+              {timeline.map(({ dw, lina }) => (
+                <tr>
+                  <th scope="row">{dw.start}–{dw.start + 30} s</th>
+                  <td class="num">{fmt(dw.perSecond)}</td><td class="num">{fmt(lina.perSecond)}</td>
+                  <td class="num">{latency(dw.p99)}</td><td class="num">{latency(lina.p99)}</td>
+                  <td class="num">{Math.round(dw.peakMiB)} MiB</td><td class="num">{Math.round(lina.peakMiB)} MiB</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
+<style>
+  details { margin-top: 20px; }
+  summary { cursor: pointer; font-weight: 650; color: var(--ink); margin-bottom: 14px; }
+</style>
