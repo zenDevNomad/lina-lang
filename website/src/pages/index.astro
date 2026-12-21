@@ -46,10 +46,13 @@ const github = "https://github.com/zenDevNomad/lina-lang";
       <div class="hero-copy">
         <h1 id="headline">A language for <span>transforming data</span> <em>between systems.</em></h1>
         <p>Write a mapping in your browser. Run the same <code>.lina</code> file from the command line or in your application.</p>
-        <button type="button" class="watch" id="watch" aria-haspopup="dialog">
-          <span class="reel"><Icon name="play" weight="fill" size={14}/></span>
-          Watch the film <span class="duration">0:36</span>
-        </button>
+        <div class="hero-actions">
+          <a class="pill primary" id="open-example" href={cases[0].href}>Open in playground <Icon name="arrow-up-right" weight="bold" size={17}/></a>
+          <button type="button" class="watch" id="watch" aria-haspopup="dialog">
+            <span class="reel"><Icon name="play" weight="fill" size={14}/></span>
+            Watch the film <span class="duration">0:36</span>
+          </button>
+        </div>
       </div>
       <div class="flight">
         <svg class="route" viewBox="0 0 960 620" fill="none" aria-hidden="true">
@@ -164,10 +167,14 @@ const github = "https://github.com/zenDevNomad/lina-lang";
   premiere.addEventListener("close", () => film.pause());
   document.querySelector<HTMLElement>(".format-switch")!.hidden = false;
   const choices = document.querySelectorAll<HTMLButtonElement>("[data-choice]");
+  const openExample = document.querySelector<HTMLAnchorElement>("#open-example")!;
   for (const button of choices) {
     button.addEventListener("click", () => {
       for (const option of choices) option.setAttribute("aria-pressed", String(option === button));
-      for (const item of document.querySelectorAll<HTMLElement>("[data-demo]")) item.hidden = item.dataset.demo !== button.dataset.choice;
+      for (const item of document.querySelectorAll<HTMLElement>("[data-demo]")) {
+        item.hidden = item.dataset.demo !== button.dataset.choice;
+        if (!item.hidden) openExample.href = item.querySelector("a")!.href;
+      }
     });
   }
 </script>

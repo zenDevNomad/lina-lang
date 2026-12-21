@@ -40,6 +40,8 @@ test("homepage examples fit on a phone and open the same script in the playgroun
       await page.locator(`[data-choice="${id}"]`).click();
       const demo = page.locator(`[data-demo="${id}"]`);
       await expect(demo).toBeVisible();
+      const destination = await demo.getByRole("link").evaluate((link:HTMLAnchorElement) => link.href);
+      await expect(page.locator("#open-example")).toHaveJSProperty("href", destination);
       const blocks = await demo.locator("pre").evaluateAll(els=>els.map(el=>({
         y:el.getBoundingClientRect().top + scrollY, overflow:el.scrollWidth-el.clientWidth,
       })));
@@ -142,10 +144,7 @@ test("download methods expose the right commands, copy actions and guides",async
   await page.goto(url("download/"));
   await page.setViewportSize({width:320,height:680});
   const commands = {
-    Homebrew: "brew install zendevnomad/tap/lina",
-    Scoop: "scoop install zendevnomad/lina",
-    Nix: "nix profile add git+https://github.com/zenDevNomad/lina-lang.git",
-    Docker: `docker run --rm ghcr.io/zendevnomad/lina-lang:${builds.version}`,
+    Nix: "nix profile add github:zenDevNomad/lina-lang/",
     Cargo: `--tag cli-${builds.version} lina-cli lina-lsp`,
   };
   await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{
@@ -166,6 +165,8 @@ test("download methods expose the right commands, copy actions and guides",async
 
 test("download selectors always agree with the digest, archive and commands",async({page})=>{
   await page.goto(url("download/"));
+  await expect(page.locator(".download-hero")).toContainText(builds.version);
+  await expect(page.locator(".steps")).toContainText("lina test parcel.case.yaml");
   await expect(page.locator(".build-version code")).toHaveText(builds.revision.slice(0,12));
   await expect(page.getByRole("link",{name:"Rust source for this build"})).toHaveAttribute("href",production+"/cli/"+builds.source.file);
   for (const item of builds.downloads) {

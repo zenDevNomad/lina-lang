@@ -20,6 +20,7 @@
 .hero-copy em { font:italic 1.13em/.95 var(--script); letter-spacing:-.032em; white-space:nowrap; }
 .hero-copy p { margin:22px 0 10px; font-size:clamp(1.05rem,1.42vw,1.25rem); color:var(--ink); max-width:27em; text-wrap:pretty; }
 .hero-copy code { background:none; padding:0; }
+.hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px; padding-top:10px; }
 .watch, .reel { display: inline-flex; align-items:center; justify-content: center; }
 .watch {
   font-size: 1.03rem; font-weight:660; letter-spacing:-.02em; gap: 10px; height: 48px;
@@ -95,6 +96,7 @@
   [data-home] .lina-nav .get-lina { height:38px; padding-inline:16px; }
   .hero-content { padding-top:calc(var(--height) + 24px); }
   .hero-copy h1 { font-size:5.6vw; }
+  .hero-actions .pill { font-size:.925rem; padding-inline:15px; min-height:46px; gap:7px; }
   .hero-copy p { font-size:1rem; margin-block:16px 8px; }
   .showcase-top, .example-note { align-items:start; flex-direction:column; }
   .use-lina { gap:30px; }
@@ -107,7 +109,7 @@
   .hero-content { padding:calc(var(--height) + 12px) 0 82px; }
   .watch { gap:8px; font-size:.91rem; height:42px; }
   .reel { width:32px; height:32px; }
-  .flight { transform:none; inset:auto -3% 50px auto; width:36%; }
+  .flight { transform:none; inset:auto -3% 50px auto; width:33%; }
   .landscape { background-size:auto 100%; background-position:65% bottom; }
   .postcard { display:block; }
   .post-code { border:0; border-block:1px solid var(--line); }
@@ -119,9 +121,10 @@
   .use-lina { grid-template-columns:minmax(0,1fr); gap:34px; padding-inline:0; }
   .project-note { padding-inline:0; }
 }
-@media(max-width:36rem) {
+@media(max-width:42rem) {
   [data-home] .read-width { width:calc(100% - 36px); }
-  .hero-content { padding-bottom:88px; }
+  .hero-content { padding-bottom:60px; }
+  .hero-actions { align-items:start; flex-direction:column; gap:5px; padding-top:6px; }
   .hero-copy h1 { font-size:clamp(1.9rem,9.3vw,2.9rem); }
   .hero-copy p { max-width:100%; line-height:1.45; }
   .flight { width:min(35%,145px); bottom:50px; right:-3%; }
@@ -137,5 +140,7 @@
 @media(max-width:23rem) {
   .postcard > div { padding:13px 12px; }
   .postcard pre { font-size:.765rem; }
+  .hero-actions .pill { font-size:.875rem; padding-inline:13px; }
+  .flight { width:32%; }
   .duration { display:none; }
 }

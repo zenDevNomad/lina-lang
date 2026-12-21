@@ -9,16 +9,19 @@ The [VS Code extension](#vs-code) lets you run and debug Lina scripts. In other 
 
 ## VS Code
 
-Choose the VSIX that matches your VS Code installation and [verify its signature](/lina/getting-started/installation/#linux-packages-and-chocolatey). The preview is available directly from GitHub.
+[Install the 0.1.0-rc3 CLI and language server](/lina/getting-started/installation/) first. If you already have the extension, set `lina.cliPath` and `lina.serverPath` to the installed executables. These two settings take precedence over the bundled copies.
 
-| System | x64 | ARM64 |
-| --- | --- | --- |
-| macOS | [VSIX for x64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-darwin-x64.vsix) | [VSIX for Apple silicon](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-darwin-arm64.vsix) |
-| Windows | [VSIX for x64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-win32-x64.vsix) | — |
-| Linux | [VSIX for x64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-linux-x64.vsix) | [VSIX for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-linux-arm64.vsix) |
-| Alpine Linux | [VSIX for x64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-alpine-x64.vsix) | [VSIX for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-vscode-0.1.0-rc1-alpine-arm64.vsix) |
+To build the extension from the RC3 source, use Git and Node.js 22 or newer. From a terminal where both tools are on your path, run the following commands.
 
-In the Command Palette, run **Extensions: Install from VSIX…** and select the file. The extension includes the CLI and language server. Open a `.lina` file to activate it.
+```sh
+git clone --branch cli-0.1.0-rc3 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+cd lina-lang/editors/vscode
+npm ci
+npm test
+npm exec -- vsce package --out lina-vscode.vsix
+```
+
+In VS Code, run **Extensions: Install from VSIX…** and choose `lina-vscode.vsix`. This local package uses the CLI and language server from your installation. Open a `.lina` file to start the server.
 
 The extension provides these features for `.lina` files.
 
@@ -69,7 +72,7 @@ Start `lina-lsp` without arguments to communicate over standard input and output
 The [editor configurations](https://github.com/zenDevNomad/lina-lang/tree/main/editors/tree-sitter) are in the source repository. If you only have the CLI, get the files with Git.
 
 ```sh
-git clone --depth 1 https://github.com/zenDevNomad/lina-lang.git
+git clone --branch cli-0.1.0-rc3 --depth 1 https://github.com/zenDevNomad/lina-lang.git
 cd lina-lang/editors/tree-sitter
 ```
 

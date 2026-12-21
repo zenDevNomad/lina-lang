@@ -13,7 +13,7 @@ sidebar:
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>camel-lina</artifactId>          <!-- or camel-quarkus-lina -->
-  <version>0.1.0-rc2-SNAPSHOT</version>
+  <version>0.1.0-rc3-SNAPSHOT</version>
 </dependency>
 ```
 

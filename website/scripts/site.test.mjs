@@ -132,7 +132,20 @@ test("the source installation guides use the signed preview's tag and package ve
     assert.ok(guide("embedding/"+host).includes(`<version>${manifest.version}-SNAPSHOT</version>`), host);
   }
   assert.ok(guide("embedding/nodejs").includes(`ralsr-lina-${manifest.version}.tgz`));
-  assert.ok(guide("getting-started/installation").includes(`--tag cli-${manifest.version}`));
+  const installation = guide("getting-started/installation");
+  assert.ok(installation.includes(`--tag cli-${manifest.version}`));
+  const nixCommand = installation.match(/^nix profile add github:zenDevNomad\/lina-lang\/[a-f0-9]{40}$/m)?.[0];
+  const download = read("download/index.html");
+  assert.ok(nixCommand && download.includes(nixCommand));
+  assert.ok(download.includes(`/releases/tag/cli-${manifest.version}`));
+  const docs = "src/content/docs/embedding";
+  const guides = readdirSync(docs).filter(name => /\.mdx?$/.test(name)).map(name => join(docs,name));
+  for (const path of ["../README.md", "dist/download/index.html", "src/content/docs/getting-started/installation.md",
+    "src/content/docs/tools/cli.md", "src/content/docs/tools/editors.md", ...guides]) {
+    for (const version of readFileSync(path,"utf8").match(/\b\d+\.\d+\.\d+-rc\d+\b/g) ?? []) {
+      assert.equal(version, manifest.version, `${path} refers to ${version}`);
+    }
+  }
 });
 
 for (const {version, path, bench, load} of reports) {

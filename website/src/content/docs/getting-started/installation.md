@@ -1,89 +1,23 @@
 ---
 title: Installation
-description: Install Lina with Homebrew, Scoop, Nix or Cargo, download a Linux or Windows package, or run the CLI with Docker.
+description: Install the Lina 0.1.0-rc3 command and language server on macOS, Linux or Windows, verify the signature and test a mapping.
 sidebar:
   order: 1
 ---
 
-## Download a preview
+## Install Lina 0.1.0-rc3
 
-[Download Lina](/lina/download/) for macOS, Linux or Windows. Each archive contains `lina`, the `lina-lsp` language server and license notices. Choose your platform for the checksum, installation steps and a first command to try.
+[Download the signed archive](/lina/download/) for your operating system and processor. The same files are available on [GitHub Releases](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc3).
 
-For scripts from other people, use [`--untrusted`](/lina/tools/cli/#what-a-script-may-reach) and [set resource limits](/lina/tools/cli/#limits-and-time).
+1. Choose macOS or Linux for ARM64 or x64, or Windows for x64. If you’re unsure, select **Which one?** next to **Processor** on the download page.
+2. [Verify the archive](#verify-a-download) in your download folder.
+3. Run the **Extract and install** commands on the download page. They install `lina` and `lina-lsp` together and add both to the current terminal’s path.
 
-You can also [run Lina in the browser](/lina/playground/) without installing anything.
+For new terminals, add `$HOME/.local/bin` to your shell’s `PATH` on macOS or Linux. On Windows, add `%LOCALAPPDATA%\Programs\Lina` to your user Path in Environment Variables.
 
-## Package managers
+**Upgrading from an earlier preview?** Replace both tools. If your application uses [the Java client](/lina/embedding/java/#worker-processes) with `lina serve`, upgrade the client and worker together. RC3 uses protocol 2. See the [release notes](/lina/reference/changelog/).
 
-The signed archives, Nix, Docker and the source commands below use **0.1.0-rc2**. Homebrew, Scoop, the Linux packages and Chocolatey currently provide **0.1.0-rc1**. Choose one method to keep the CLI and language server on the same version.
-
-### Homebrew on macOS and Linux
-
-The [Lina tap](https://github.com/zenDevNomad/homebrew-tap) supports ARM64 and x86-64. The Mac binaries have Apple Developer ID signatures and have not been notarized.
-
-```sh
-brew install zendevnomad/tap/lina
-```
-
-### Scoop on Windows x64
-
-Add the [Lina bucket](https://github.com/zenDevNomad/scoop-bucket) once, then install the package in PowerShell.
-
-```powershell
-scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket
-scoop install zendevnomad/lina
-```
-
-You can follow the [WinGet submission](https://github.com/microsoft/winget-pkgs/pull/505573) on GitHub.
-
-### Nix on Linux and macOS
-
-With flakes enabled, run the CLI once or install both tools in your profile.
-
-```sh
-nix run git+https://github.com/zenDevNomad/lina-lang.git -- --version
-nix profile add git+https://github.com/zenDevNomad/lina-lang.git
-```
-
-### Linux packages and Chocolatey
-
-Choose the package for your processor. These are individual downloads from the [GitHub release](https://github.com/zenDevNomad/lina-lang/releases/tag/cli-0.1.0-rc1). To update, download and install a newer version.
-
-| System | x86-64 | ARM64 |
-| --- | --- | --- |
-| Debian or Ubuntu | [DEB for x86-64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.deb) | [DEB for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.deb) |
-| Fedora | [RPM for x86-64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.rpm) | [RPM for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.rpm) |
-| Arch Linux | [PKG for x86-64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-amd64.pkg.tar.zst) | [PKG for ARM64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang-0.1.0-rc1-arm64.pkg.tar.zst) |
-| Windows with Chocolatey | [NUPKG for x86-64](https://github.com/zenDevNomad/lina-lang/releases/download/cli-0.1.0-rc1/lina-lang.0.1.0-rc1.nupkg) | — |
-
-Before installing, verify the package in the download directory with the [GitHub CLI](https://cli.github.com/). Replace the example filename with your download. The same check works for a VS Code extension or Chocolatey package.
-
-```sh
-gh attestation verify lina-lang-0.1.0-rc1-amd64.deb --repo zenDevNomad/lina-lang --cert-identity https://github.com/zenDevNomad/lina-lang/.github/workflows/package-checks.yml@refs/heads/main
-```
-
-Run the command for your system. The Linux examples use x86-64. For Chocolatey, open an administrator PowerShell in a directory containing only the verified `.nupkg`.
-
-| System | Install from the download directory |
-| --- | --- |
-| Debian or Ubuntu | `sudo apt install ./lina-lang-0.1.0-rc1-amd64.deb` |
-| Fedora | `sudo dnf install ./lina-lang-0.1.0-rc1-amd64.rpm` |
-| Arch Linux | `sudo pacman -U ./lina-lang-0.1.0-rc1-amd64.pkg.tar.zst` |
-| Windows x64 | `choco install lina-lang --pre --source "$PWD"` |
-
-## Run the CLI with Docker
-
-The Linux image includes the CLI for AMD64 and ARM64. This command runs a calculation and removes the container after it prints `42`.
-
-```sh
-docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0-rc2 run '6 * 7'
-```
-
-You can check the image signature with the GitHub CLI before running it.
-
-```sh
-gh attestation verify oci://ghcr.io/zendevnomad/lina-lang:0.1.0-rc2 --repo zenDevNomad/lina-lang --cert-identity https://github.com/zenDevNomad/lina-lang/.github/workflows/preview-image.yml@refs/heads/main
-```
+You can also [try the mapping in your browser](/lina/playground/#example=parcel) without installing anything.
 
 ## Verify a download
 
@@ -95,33 +29,45 @@ To check the Rust source archive, either extracted executable or the [browser en
 
 On macOS, you can check the Apple Developer ID signature on the extracted binaries with `codesign --verify --strict lina lina-lsp` (or `codesign -dv lina` to inspect the certificate). Gatekeeper may block a browser download because the Mac binaries are not notarized. Windows may show an unknown publisher warning because the executables have no Authenticode signature.
 
-## From source with Cargo
-
-With Rust 1.95 or newer, install both programs from the public Git tag. A source build reports the Git tag’s commit. The prebuilt archives report their original build revision.
-
-```sh
-cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-0.1.0-rc2 lina-cli lina-lsp
-```
-
-If you already have a checkout, you can install just the CLI from its root.
-
-```sh
-cargo install --locked --path crates/lina-cli
-lina --version
-```
-
-To build locally without installing, run `cargo build --locked --release -p lina-cli`. The executable is `target/release/lina` (`lina.exe` on Windows).
-
 ## Check the installation
 
-Run these commands in the same terminal you used to install Lina.
+Run both version commands. Each should report `0.1.0-rc3` and the same 12-character commit shown on the [download page](/lina/download/). If a different version appears, check which directory comes first on your path.
 
 ```sh
 lina --version
-lina run 'sum([2, 4, 9])'
+lina-lsp --version
 ```
 
-The second command prints `15`. If a new terminal cannot find `lina`, follow the PATH instructions for your system on the [download page](/lina/download/). Keep the archive checksum with the download if you need to verify the same build later.
+Open the extracted folder to run the [quickstart example](/lina/getting-started/quickstart/). The archive includes the script, CSV input, expected result and test.
+
+```sh
+lina check parcel.lina
+lina run -f parcel.lina -i payload=parcels.csv
+lina test parcel.case.yaml
+```
+
+The result contains parcel `007` with a weight of `0.75` kg. The test compares the result with `expected.json`.
+
+For scripts from other people, use [`--untrusted`](/lina/tools/cli/#what-a-script-may-reach) and [set resource limits](/lina/tools/cli/#limits-and-time).
+
+## From source with Cargo
+
+With Git and Rust 1.95 or newer, build the CLI and language server from the RC3 tag.
+
+```sh
+cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-0.1.0-rc3 lina-cli lina-lsp
+```
+
+From an existing checkout, run `cargo build --locked --release -p lina-cli -p lina-lsp`. The two programs are in `target/release/`. Source builds do not include the example files. Copy them from the [quickstart](/lina/getting-started/quickstart/).
+
+## Nix on Linux and macOS
+
+The [Nix flake](https://github.com/zenDevNomad/lina-lang/blob/main/flake.nix) installs the two executables from the signed archive for your platform. With flakes enabled, check the version before adding both tools to your profile.
+
+```sh
+nix run github:zenDevNomad/lina-lang/5a01cf9fac2b2a5d192e487f7719e98460b5e003 -- --version
+nix profile add github:zenDevNomad/lina-lang/5a01cf9fac2b2a5d192e487f7719e98460b5e003
+```
 
 ## Editor support
 
@@ -129,6 +75,6 @@ All preview archives include `lina-lsp`. Run `lina-lsp --version` and compare th
 
 ## Next steps
 
-- [Transform a sample order](/lina/getting-started/quickstart/)
+- [Convert a scale reading from CSV to JSON](/lina/getting-started/quickstart/)
 - [Explore command-line options](/lina/tools/cli/)
 - [Work through the interactive tutorial](/lina/tutorial/)

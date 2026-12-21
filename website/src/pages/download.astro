@@ -11,64 +11,20 @@ const options=downloads.map(item=>({...item,...installer(item)}));
 const guide="/getting-started/installation/";
 const release=`https://github.com/zenDevNomad/lina-lang/releases/tag/cli-${version}`;
 const methods=[
-  ["Homebrew", "macOS and Linux · 0.1.0-rc1", "brew install zendevnomad/tap/lina", "homebrew-on-macos-and-linux"],
-  ["Scoop", "Windows x64 · PowerShell · 0.1.0-rc1", "scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket\nscoop install zendevnomad/lina", "scoop-on-windows-x64"],
-  ["Docker", "Run the CLI in a Linux container", `docker run --rm ghcr.io/zendevnomad/lina-lang:${version} run '6 * 7'`, "run-the-cli-with-docker"],
-  ["Nix", "macOS and Linux · flakes enabled", "nix profile add git+https://github.com/zenDevNomad/lina-lang.git", "nix-on-linux-and-macos"],
   ["Cargo", "Build both tools from source", `cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-${version} lina-cli lina-lsp`, "from-source-with-cargo"],
+  ["Nix", "macOS and Linux with flakes enabled", "nix profile add github:zenDevNomad/lina-lang/5a01cf9fac2b2a5d192e487f7719e98460b5e003", "nix-on-linux-and-macos"],
 ];
 ---
 <Site title="Download the CLI" current="Download" description="Install the Lina command-line tool and language server for macOS, Linux and Windows. Get checksums and try your first transformation.">
   <div class="read-width downloads">
     <div class="download-hero">
       <div>
-        <span class="eyebrow"><Icon name="package" weight="duotone" size={20}/> Developer preview</span>
+        <span class="eyebrow"><Icon name="package" weight="duotone" size={20}/> Lina {version}</span>
         <h1>Download Lina</h1>
-        <p>Run a transformation from your terminal. Each archive includes the <code>lina</code> command, the <code>lina-lsp</code> language server, two examples and license notices.</p>
-        <p class="note">For third-party scripts, use <code>--untrusted</code> and <a href={withBase("/tools/cli/#limits-and-time")}>set resource limits</a>.</p>
+        <p>Each signed archive contains the <code>lina</code> command, the <code>lina-lsp</code> language server, three examples with their inputs, a test and license notices.</p>
+        <p class="note">For scripts from others, use <code>--untrusted</code> and <a href={withBase("/tools/cli/#limits-and-time")}>set resource limits</a>.</p>
       </div>
       <img src={withBase("/parcel.webp")} width="900" height="714" alt="A ribboned parcel with a stamped letter."/>
-    </div>
-
-    <div class="channels">
-      <section aria-labelledby="terminal">
-        <h2 id="terminal">Install from your terminal</h2>
-        <div class="methods" role="group" aria-label="Installation method">
-          {methods.map(([name],i)=>
-            <button type="button" aria-pressed={i===0?"true":"false"} aria-controls={`method-${name}`} data-method={name}>{name}</button>
-          )}
-        </div>
-        {methods.map(([name,platform,command,anchor],i)=>
-          <div id={`method-${name}`} data-instructions={name} hidden={i>0}>
-            <div class="command line">
-              <code>{command}</code><Tool id={`copy-${name}`} class="copy-code" icon="copy" label={`Copy ${name} command`}/>
-            </div>
-            <p class="note">{platform} · <a href={withBase(guide+"#"+anchor)}>{name} guide</a></p>
-          </div>
-        )}
-        <noscript><a href={withBase(guide)}>All installation commands</a></noscript>
-      </section>
-      <section aria-labelledby="more">
-        <h2 id="more">Packages and integrations</h2>
-        <dl>
-          <div><dt>Packages</dt><dd>
-            <a href={withBase(guide+"#linux-packages-and-chocolatey")}>Debian, Fedora and Arch</a>
-            <a href={withBase(guide+"#linux-packages-and-chocolatey")}>Chocolatey</a>
-          </dd></div>
-          <div><dt>Editors</dt><dd>
-            <a href={withBase("/tools/editors/#vs-code")}>VS Code</a>
-            <a href={withBase("/tools/editors/#tree-sitter-editors")}>Neovim, Helix and Zed</a>
-          </dd></div>
-          <div><dt>Libraries</dt><dd>
-            <a href={withBase("/embedding/python/")}>Python</a>
-            <a href={withBase("/embedding/nodejs/")}>Node.js</a>
-            <a href={withBase("/embedding/rust/")}>Rust</a>
-            <a href={withBase("/embedding/java/")}>Java</a>
-            <a href={withBase("/embedding/")}>All hosts</a>
-          </dd></div>
-        </dl>
-        <a class="inline-link" href={release}>All v{version} files on GitHub <Icon name="arrow-right" size={16}/></a>
-      </section>
     </div>
 
     <div class="installer">
@@ -105,7 +61,7 @@ const methods=[
             </details>
           </div>
         )}
-        <p class="build-version">v{version} · <code>{revision.slice(0,12)}</code></p>
+        <p class="build-version">{version} · <code>{revision.slice(0,12)}</code></p>
         <p class="note" id="signature-v1">Lina signs the archives and executables through <a href={withBase("/getting-started/installation/#verify-a-download")}>GitHub artifact attestations</a>.</p>
         <p class="note" data-system-note="mac">Both tools carry Maximilian Ralser’s Apple Developer ID signature. Apple has not notarized these previews.</p>
         <p class="note" data-system-note="windows" hidden>The executables have no Windows Authenticode signature. Windows may show an unknown publisher warning.</p>
@@ -126,7 +82,7 @@ const methods=[
           <h2><span>1</span> Extract and install</h2>
           {options.map((entry,i)=>
             <div data-build={entry.target} hidden={i>0}>
-              <p>Open {entry.os==="windows"?"PowerShell":"a terminal"} in the folder containing the downloaded archive. These commands extract the archive, install both tools and print the version.</p>
+              <p>Open {entry.os==="windows"?"PowerShell":"a terminal"} in the download folder. Run the <strong>Verify signature</strong> command for the archive first. Once verification succeeds, install both tools.</p>
               <div class="command">
                 <div><span>{entry.os==="windows"?"PowerShell":"Shell"} · {entry.arch}</span><Tool id={`commands-${i}`} icon="copy" label="Copy installation commands" class="copy-code"/></div>
                 <pre tabindex="0"><code>{entry.commands}</code></pre>
@@ -136,18 +92,20 @@ const methods=[
           )}
         </section>
         <section>
-          <h2><span>2</span> Run your first expression</h2>
-          <p>Pass an array of three parcel weights to <code>sum</code>. Lina should print <code>15</code>.</p>
+          <h2><span>2</span> Check both versions</h2>
+          <p>Both commands should print <code>{version}</code> and commit <code>{revision.slice(0,12)}</code>.</p>
           <div class="command line">
-            <code>lina run 'sum([2, 5, 8])'</code><Tool id="first" class="copy-code" icon="copy" label="Copy first command"/>
+            <code>{"lina --version\nlina-lsp --version"}</code><Tool id="version-command" class="copy-code" icon="copy" label="Copy version checks"/>
           </div>
+          <p class="note">Using <code>lina serve</code> from Java? Upgrade the <a href={withBase("/embedding/java/#worker-processes")}>client and worker</a> together for protocol 2.</p>
         </section>
         <section>
-          <h2><span>3</span> Try the trailer’s example</h2>
-          <p>In the extracted folder, run the included script to turn two JSON parcels into CSV. Open <code>README.md</code> for a second example with variables and attributes.</p>
+          <h2><span>3</span> Run the parcel example</h2>
+          <p>Open the extracted folder. The scale reading in <code>parcels.csv</code> should produce parcel <code>007</code> with a weight of <code>0.75</code> kg.</p>
           <div class="command line">
-            <code>lina run -f mail.lina -i payload=parcels.json</code><Tool id="mail-command" class="copy-code" icon="copy" label="Copy example command"/>
+            <code>{"lina run -f parcel.lina -i payload=parcels.csv\nlina test parcel.case.yaml"}</code><Tool id="parcel-command" class="copy-code" icon="copy" label="Copy example commands"/>
           </div>
+          <p class="note">The test compares the result with <code>expected.json</code>. The archive’s <code>README.md</code> also covers the film’s <code>mail.lina</code> and a postage calculation.</p>
           <div class="more-downloads">
             <a class="inline-link" href={withBase("/getting-started/quickstart/")}>Quickstart <Icon name="arrow-right" size={17}/></a>
             <a class="inline-link" href={withBase("/tools/cli/")}>CLI reference <Icon name="arrow-right" size={17}/></a>
@@ -155,6 +113,43 @@ const methods=[
           </div>
         </section>
       </div>
+    </div>
+
+    <div class="channels">
+      <section aria-labelledby="terminal">
+        <h2 id="terminal">Other ways to install</h2>
+        <div class="methods" role="group" aria-label="Installation method">
+          {methods.map(([name],i)=>
+            <button type="button" aria-pressed={i===0?"true":"false"} aria-controls={`method-${name}`} data-method={name}>{name}</button>
+          )}
+        </div>
+        {methods.map(([name,platform,command,anchor],i)=>
+          <div id={`method-${name}`} data-instructions={name} hidden={i>0}>
+            <div class="command line">
+              <code>{command}</code><Tool id={`copy-${name}`} class="copy-code" icon="copy" label={`Copy ${name} command`}/>
+            </div>
+            <p class="note">{platform} · <a href={withBase(guide+"#"+anchor)}>{name} guide</a></p>
+          </div>
+        )}
+        <noscript><a href={withBase(guide)}>All installation commands</a></noscript>
+      </section>
+      <section aria-labelledby="more">
+        <h2 id="more">Editors and libraries</h2>
+        <dl>
+          <div><dt>Editors</dt><dd>
+            <a href={withBase("/tools/editors/#vs-code")}>VS Code</a>
+            <a href={withBase("/tools/editors/#tree-sitter-editors")}>Neovim, Helix and Zed</a>
+          </dd></div>
+          <div><dt>Libraries</dt><dd>
+            <a href={withBase("/embedding/python/")}>Python</a>
+            <a href={withBase("/embedding/nodejs/")}>Node.js</a>
+            <a href={withBase("/embedding/rust/")}>Rust</a>
+            <a href={withBase("/embedding/java/")}>Java</a>
+            <a href={withBase("/embedding/")}>All hosts</a>
+          </dd></div>
+        </dl>
+        <a class="inline-link" href={release}>Lina {version} on GitHub <Icon name="arrow-right" size={16}/></a>
+      </section>
     </div>
   </div>
   <dialog id="processor" aria-labelledby="processor-title">
@@ -200,7 +195,6 @@ const methods=[
     document.querySelectorAll<HTMLElement>("[data-instructions]").forEach(panel=>panel.hidden=panel.dataset.instructions!==name);
   }
   methods.forEach(button=>button.onclick=()=>showMethod(button.dataset.method!));
-  if (os==="windows") showMethod("Scoop");
   const selected=options.find(item=>item.dataset.choice===location.hash.slice(1)) ?? options.find(item=>item.dataset.system===os);
   if (selected) choose(selected);
 </script>

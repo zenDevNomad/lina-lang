@@ -6,23 +6,24 @@
 .download-hero img { width:clamp(240px,27%,344px); height:auto; transform:rotate(3deg); }
 .download-hero h1 { font-size:clamp(3rem,5.5vw,5rem); margin-block:12px 20px; letter-spacing:-.05em; }
 .download-hero p { font-size:1.16rem; max-width:52ch; line-height:1.64; text-wrap:pretty; }
+.download-hero .note code { white-space:nowrap; }
 .download-hero .note { margin-top:1em; font-size:.96rem; }
 .channels {
   display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(28px,5vw,76px);
-  border-block:1px solid var(--line); padding-block:32px; margin-bottom:44px;
+  border-top:1px solid var(--line); padding-top:32px; margin-top:48px;
 }
 .channels h2 { font-size:1.55rem; margin-bottom:18px; }
 .methods,.channels dd { display:flex; flex-wrap:wrap; gap:4px 16px; }
 .methods button { font-size:.94rem; font-weight:650; padding-block:5px; border-bottom:2px solid transparent; }
 .methods button[aria-pressed=true],.methods button:hover { color:var(--link); border-color:currentColor; }
 .channels .command { margin-block:12px; }
-.channels code { white-space:pre-wrap; overflow-wrap:anywhere; min-width:0; }
+.command.line code { white-space:pre-wrap; overflow-wrap:anywhere; min-width:0; }
 .channels dl { display:grid; gap:10px; margin-bottom:16px; }
 .channels dl>div { display:grid; grid-template-columns:5.7rem 1fr; }
 .channels dl,.channels .inline-link { font-size:.94rem; }
 .channels dt { font-weight:650; color:var(--ink); }
 @media(max-width:59rem) {
-  .channels { grid-template-columns:minmax(0,1fr); padding-block:24px; margin-bottom:32px; }
+  .channels { grid-template-columns:minmax(0,1fr); padding-top:24px; margin-top:32px; }
   .channels .command.line { padding-inline:14px; }
   .methods { gap:4px 13px; }
 }
@@ -86,9 +87,9 @@ aside details .icon-button { flex:none; }
   .installer h2 { font-size:1.47rem; }
 }
 @media(max-width: 47rem) {
-  .download-hero { display:block; position:relative; padding:56px 0 32px; }
+  .download-hero { display:block; position:relative; padding:36px 0 24px; }
   .download-hero h1 { font-size:clamp(2rem,7.8vw,3.8rem); margin:14px 0 24px; }
-  .download-hero img { position:absolute; width:clamp(95px,28%,178px); top:32px; right:-8px; }
+  .download-hero img { position:absolute; width:clamp(95px,28%,178px); top:14px; right:-8px; }
   .download-hero p { max-width:unset; font-size:1.01rem; }
   .installer { grid-template-columns:minmax(0,1fr); gap:44px; }
   .select-build { padding:24px; }
@@ -98,7 +99,7 @@ aside details .icon-button { flex:none; }
   .downloads { padding-bottom:72px; }
 }
 @media(max-width: 24rem) {
-  .download-hero img { width:80px; right:-13px; top:41px; }
+  .download-hero img { width:74px; right:-12px; top:20px; }
   .select-build { padding:16px; }
   .platforms button { font-size:.81rem; }
 }
