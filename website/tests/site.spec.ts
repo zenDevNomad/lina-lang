@@ -480,12 +480,12 @@ test("small request benchmarks follow the measured sizes, clients and metrics",a
   const raw = await link.evaluate(async (a:HTMLAnchorElement)=>(await fetch(a.href)).json());
   expect(raw).toEqual(data);
   await noOverflow(page);
-  const old = reports.find(r=>!r.requests)!;
+  const withoutStudy = reports.find(r=>!r.requests)!;
   if (!await page.locator("#benchmark-archive").evaluate(el=>(el as HTMLDetailsElement).open)) {
     await page.locator("#benchmark-archive summary").click();
   }
-  await page.locator(`#benchmark-archive [data-version="${old.version}"] a`).click();
-  await expect(page).toHaveURL(url(old.path.slice(1)+"flows/"));
+  await page.locator(`#benchmark-archive [data-version="${withoutStudy.version}"] a`).click();
+  await expect(page).toHaveURL(url(withoutStudy.permalink.slice(1)+"flows/"));
   await expect(study).toHaveCount(0);
   await expect(page.locator('a[href="#small-requests"]')).toHaveCount(0);
 });
