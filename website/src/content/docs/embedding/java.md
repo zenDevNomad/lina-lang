@@ -15,24 +15,25 @@ sidebar:
 
 ## Install the JVM bindings
 
-The preview is available from source. You need Git, JDK 25 or newer, Maven 3.9 and Rust 1.95 or newer. Check that `mvn --version` reports the intended JDK. Maven uses Cargo to build both the native library and the WebAssembly module, which requires the `wasm32-wasip1` target.
+The [0.1.0 release](https://github.com/zenDevNomad/lina-lang/releases/tag/v0.1.0) includes `lina-java` and `lina-java-wasm` JARs. To install the libraries and their dependencies in your local Maven repository, use Git, JDK 25 or newer, Maven 3.9 and Rust 1.95 or newer. Check that `mvn --version` reports the intended JDK. Maven uses Cargo to build both the native library and the WebAssembly module, which requires the `wasm32-wasip1` target.
 
-With Rust installed through rustup, run these commands to build the preview and install the artifacts in your local Maven repository.
+With Rust installed through rustup, build from the release tag. The `maven-set-version` command sets the local Maven project versions to match the published JARs.
 
 ```sh
-git clone --branch cli-0.1.0-rc4 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+git clone --branch v0.1.0 --depth 1 https://github.com/zenDevNomad/lina-lang.git
 cd lina-lang
 rustup target add wasm32-wasip1
+cargo run --locked -q -p xtask -- maven-set-version 0.1.0
 mvn install -f bindings/pom.xml
 ```
 
-The build also installs the Spring Boot, Quarkus and Apache Camel integrations. Maven Central does not host this preview. Use the local snapshot version in your application’s dependencies.
+The build also installs the Spring Boot, Quarkus and Apache Camel integrations. Use `0.1.0` in your application’s dependencies.
 
 ```xml title="pom.xml"
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-java</artifactId>
-  <version>0.1.0-rc4-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
@@ -136,7 +137,7 @@ LinaEngine engine = LinaEngine.builder()
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-java-wasm</artifactId>
-  <version>0.1.0-rc4-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
@@ -150,7 +151,7 @@ Use `-Dlina.backend=wasm` to select this backend for every engine. Runs take 10 
 
 `de.ralsr.lina.serve` is a pure-Java client of [`lina serve`](/lina/tools/cli/#lina-serve). It needs only the `lina` executable. The pool replaces workers that crash or time out. Workers share the host’s CPU, memory and filesystem permissions.
 
-**Upgrade the client and worker together.** The [0.1.0-rc4 executable](/lina/download/) and the Java client built from the tag above use [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/cli-0.1.0-rc4/docs/serve.md), including chunked input and output with `runStream`. Older workers and clients use an incompatible protocol.
+**Upgrade the client and worker together.** The [0.1.0 executable](/lina/download/) and the Java client built from the tag above use [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/serve.md), including chunked input and output with `runStream`. Protocol 1 clients and workers are incompatible with protocol 2.
 
 ```java
 try (LinaServePool pool = LinaServePool.builder()

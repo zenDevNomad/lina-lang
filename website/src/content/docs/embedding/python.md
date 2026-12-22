@@ -5,10 +5,12 @@ sidebar:
   order: 8
 ---
 
-Use CPython 3.9 or newer with Git and Rust 1.95 or newer installed. In a virtual environment, build the native extension from the public Git tag. The package is not published on PyPI.
+Use CPython 3.9 or newer in a virtual environment. For a prebuilt extension, download the `.whl` file for your platform from the [0.1.0 release](https://github.com/zenDevNomad/lina-lang/releases/tag/v0.1.0) and run `python -m pip install` with the path to the file. pip installs `tzdata` for named time zones.
+
+To build from source, install Git and Rust 1.95 or newer. Then run these commands.
 
 ```sh
-python -m pip install 'git+https://github.com/zenDevNomad/lina-lang.git@cli-0.1.0-rc4#subdirectory=bindings/python'
+python -m pip install 'git+https://github.com/zenDevNomad/lina-lang.git@v0.1.0#subdirectory=bindings/python'
 python -c "import lina; print(lina.compile('6 * 7').run({}).text)"
 ```
 

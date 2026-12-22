@@ -67,6 +67,11 @@ the timer stops.
 The snapshot records the exact component that ran. A locally changed flow
 has no connector commit link, even when the worker is a published binary.
 
+The site serves each report at a versioned URL under `/benchmarks/<version>/`.
+The raw timings are in `benchmarks.json`. Releases with additional measurements
+also have `load-benchmarks.json` or `small-requests.json`. The archive keeps
+those links working when a new release becomes current.
+
 The small-request chart uses a separate paired study. To refresh it, run
 `node website/scripts/import-small-requests.mjs <experiment>` from the repository
 root. The importer reads order arrays in `trials/` and single values in
@@ -117,27 +122,45 @@ railway up --environment production --service lina --ci
 railway service status
 ```
 
-For a web-only update, `--published` fetches the five preview archives and their Rust source archive. For a new release, omit it to use `../target/downloads/`. Staging checks the hashes in `src/generated/downloads.json` and uses an authenticated GitHub CLI to verify the signatures on the archives and browser engine. Use the same signed `playground/lina.wasm` for website-only updates. Stage a new engine only after updating the manifest and signing its digest. The page and the archives deploy together. The manifest records the full source commit. The filename and `lina --version` use the first 12 characters.
+For a web-only update, `--published` fetches the five signed archives and their Rust source archive. For a new release, omit it to use `../target/downloads/`. Staging checks the hashes in `src/generated/downloads.json` and uses an authenticated GitHub CLI to verify the signatures on the archives and browser engine. Use the same signed `playground/lina.wasm` for website-only updates. Stage a new engine only after updating the manifest and signing its digest. The page and the archives deploy together. The manifest records the full source commit. The filename and `lina --version` use the first 12 characters.
 
 Staging hashes the inline scripts in the built HTML and writes the content security policy into the staged Caddyfile. The policy permits local scripts, those exact inline scripts and WebAssembly compilation. The standalone preview tests use the same policy. If the HTML or scripts change, stage the site again.
 
 The Railway domain targets port 8080. The service sets `PORT=8080` for the `/health` check. It uses one replica, idle sleeping, 0.1 vCPU and 125,000,000 bytes of memory. Resource limits do not cap transfer charges. There is no build farm or extra storage service. The separate GitHub Pages workflow builds on pushes to `main` and links to the same Railway downloads.
 
-### Package a new CLI preview
+### Package the website downloads
 
-Start from the same clean commit on each build host. Use Python 3.11+, the
-pinned Rust toolchain, the required Rust targets and `cargo-auditable`. The
-Linux cross-builds need Clang, `llvm-ar` and MinGW-w64. Packaging also needs
-Node and `cargo-about`. Run these commands from the repository root.
+Start at the clean release tag on the signing Mac. Use Python 3.11+, the
+pinned Rust toolchain, Node, `gh` and `cargo-about`. Run these commands
+from the repository root in a fresh checkout. Reuse the release's Linux
+and macOS tools after checking their build provenance against the tag.
 
 ```sh
-# macOS
-python3 website/scripts/package-downloads.py --build-only \
-  aarch64-apple-darwin x86_64-apple-darwin
+set -eu
+repo=zenDevNomad/lina-lang
+revision=$(git rev-parse HEAD)
+version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n1)
+tag="v$version"
+test "$(git rev-parse "$tag^{commit}")" = "$revision"
+for target in aarch64-apple-darwin x86_64-apple-darwin \
+  x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
+  name="lina-$version-$target"
+  dir="target/$target/dist"
+  mkdir -p "$dir"
+  gh release download "$tag" -R "$repo" -p "$name.tar.gz" -D "$dir"
+  gh attestation verify "$dir/$name.tar.gz" --repo "$repo" \
+    --cert-identity "https://github.com/$repo/.github/workflows/release.yml@refs/tags/$tag" \
+    --source-digest "$revision"
+  tar -xzf "$dir/$name.tar.gz" -C "$dir" --strip-components=1 "$name/lina" "$name/lina-lsp"
+done
+```
 
-# Linux
-python3 website/scripts/package-downloads.py --build-only \
-  x86_64-unknown-linux-musl aarch64-unknown-linux-musl x86_64-pc-windows-gnu
+The website's Windows archive uses the GNU target. With MinGW-w64 and
+`cargo-auditable` installed, build that pair at the same commit.
+
+```sh
+rustup target add x86_64-pc-windows-gnu
+python3 website/scripts/package-downloads.py --build-only x86_64-pc-windows-gnu
 ```
 
 On the Mac, set `APPLE_SIGNING_IDENTITY` to the Developer ID Application
@@ -154,9 +177,7 @@ done
 ```
 
 Build the playground engine and its notices with `cargo run -p xtask -- playground --engine-only`.
-Copy the verified `lina` and `lina-lsp` pairs (with `.exe` on Windows)
-to the Mac, keeping the `target/<target>/dist/` paths. Check the
-file hashes against the build host before packaging. The script checks
+If you built the Windows tools on another host, copy the two `.exe` files to `target/x86_64-pc-windows-gnu/dist/` and compare their hashes with the originals. The packaging script checks
 both version markers against the checkout and includes the examples, crate
 licenses and [native runtime notices](../packaging/notices/README.md).
 
@@ -173,7 +194,7 @@ Set `LINA_GIT_COMMIT` to the manifest revision to include the original version s
 
 Use a new revision for each build. Production caches versioned archives as immutable.
 
-### Sign a preview
+### Sign the downloads
 
 Review the manifest against the files you tested. On `main`, run
 [Sign reviewed Lina downloads](../.github/workflows/sign-downloads.yml)
@@ -193,7 +214,7 @@ Authenticode status on the download page for each release.
 
 Run `node website/scripts/check-download.mjs target/downloads` on a matching
 host to test the install commands in a temporary home. After deployment,
-run [Check published CLI previews](../.github/workflows/previews.yml) on
+run [Check published CLI downloads](../.github/workflows/check-downloads.yml) on
 `main` in GitHub Actions. It verifies all five downloads on their respective
 operating systems and CPUs. Each job checks the archive signature and checksum, runs the same
 commands as the download page, verifies both installed signatures, versions and notices,

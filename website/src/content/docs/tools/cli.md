@@ -227,7 +227,7 @@ Downloads the dependencies listed in the project's `lina.toml` (in `DIR` or a di
 
 ## `lina serve`
 
-`lina serve` is a long-lived worker. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output. Use a matching [Java client](/lina/embedding/java/#worker-processes) and executable. The [0.1.0-rc4 CLI](/lina/download/) uses [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/cli-0.1.0-rc4/docs/serve.md) and accepts chunked payloads with `run_stream`. Upgrade the worker and Java client together.
+`lina serve` is a long-lived worker. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output. Use a matching [Java client](/lina/embedding/java/#worker-processes) and executable. The [0.1.0 CLI](/lina/download/) uses [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/serve.md) and accepts chunked payloads with `run_stream`. Upgrade the worker and Java client together.
 
 ## Error output
 

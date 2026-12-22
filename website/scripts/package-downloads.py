@@ -1,4 +1,4 @@
-"""Build the website's CLI previews from a clean Lina tree and index their bytes.
+"""Build the website's CLI bundles from a clean Lina tree and index their bytes.
 
 Build with --build-only, sign the Mac executables, then assemble all five
 targets with --package-only at the same commit. See website/README.md.
@@ -152,7 +152,7 @@ def crate_notices(directory):
 
 def clean_revision():
     if read("git", "status", "--porcelain"):
-        raise SystemExit("Preview builds and packaging require a clean checkout")
+        raise SystemExit("CLI builds and packaging require a clean checkout")
     return read("git", "rev-parse", "--verify", "HEAD")
 
 
@@ -169,7 +169,7 @@ def main():
             build(target, revision)
             binaries(target, revision)
         if clean_revision() != revision:
-            raise SystemExit("HEAD changed while building previews")
+            raise SystemExit("HEAD changed while building the CLI")
         return
 
     engine = metadata(ROOT / "playground/lina.wasm")
@@ -183,7 +183,7 @@ def main():
                      for target, bins in pairs.items()]
         source = source_archive(revision, directory)
         if clean_revision() != revision:
-            raise SystemExit("HEAD changed while packaging previews")
+            raise SystemExit("HEAD changed while packaging the CLI")
         for item in [*downloads, source]:
             (directory / item["file"]).replace(DEST / item["file"])
     (DEST / "SHA256SUMS").write_text("".join(

@@ -5,20 +5,30 @@ sidebar:
   order: 7
 ---
 
-The Node.js binding requires Node.js 18 or newer, Git and Rust 1.95 or newer. Build the native addon from the public Git tag. The resulting npm package works on the platform where you built it.
+Use Node.js 18 or newer. From the [0.1.0 release](https://github.com/zenDevNomad/lina-lang/releases/tag/v0.1.0), download `ralsr-lina-0.1.0.tgz` and the native package for your operating system and processor.
+
+Run `node -p "process.platform + '-' + process.arch"` to find your platform. On Linux with glibc, add `-gnu` to that name. On a Mac with Apple silicon, install both files in your application directory like this.
 
 ```sh
-git clone --branch cli-0.1.0-rc4 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+npm install ./ralsr-lina-0.1.0.tgz ./ralsr-lina-darwin-arm64-0.1.0.tgz
+```
+
+## Build from source
+
+For other platforms, or to make a single package for your machine, install Git and Rust 1.95 or newer.
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/zenDevNomad/lina-lang.git
 cd lina-lang/bindings/node
 npm run build
 npm test
 npm pack
 ```
 
-In your application directory, install the local file. Replace the path with the location of the archive you just built. The package is not published on npm.
+In your application directory, install the local file. Replace the path with the location of the archive you just built.
 
 ```sh
-npm install /path/to/ralsr-lina-0.1.0-rc4.tgz
+npm install /path/to/ralsr-lina-0.1.0.tgz
 ```
 
 ## A first run

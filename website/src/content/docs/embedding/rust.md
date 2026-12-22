@@ -5,11 +5,11 @@ sidebar:
   order: 1
 ---
 
-The `lina` crate is the engine. Its package name is `ralsr-lina` and its library name is `lina`. With Rust 1.95 or newer, add the preview to your project using its Git tag.
+The `lina` crate is the engine. Its package name is `ralsr-lina` and its library name is `lina`. With Rust 1.95 or newer, pin the dependency to the release tag.
 
 ```toml title="Cargo.toml"
 [dependencies]
-lina = { package = "ralsr-lina", git = "https://github.com/zenDevNomad/lina-lang.git", tag = "cli-0.1.0-rc4" }
+lina = { package = "ralsr-lina", git = "https://github.com/zenDevNomad/lina-lang.git", tag = "v0.1.0" }
 ```
 
 ## Compile once, run many times

@@ -24,9 +24,9 @@ function verifyPublished(path) {
 const arch = { arm64: "aarch64", x64: "x86_64" }[process.arch];
 const system = { darwin: "apple-darwin", linux: "unknown-linux-musl", win32: "pc-windows-gnu" }[process.platform];
 const target = `${arch}-${system}`;
-if (process.env.PREVIEW_TARGET) assert.equal(target, process.env.PREVIEW_TARGET);
+if (process.env.DOWNLOAD_TARGET) assert.equal(target, process.env.DOWNLOAD_TARGET);
 const item = manifest.downloads.find(entry => entry.target === target);
-assert.ok(item, `No preview for ${target}`);
+assert.ok(item, `No download for ${target}`);
 const windows = process.platform === "win32";
 const revision = manifest.revision.slice(0, 12);
 const name = `lina-${manifest.version}-${revision}-${target}-signed`;

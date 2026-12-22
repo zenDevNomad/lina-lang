@@ -13,7 +13,7 @@ The starter configures Lina in a Spring Boot 4 application: an engine, run optio
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-spring-boot-starter</artifactId>
-  <version>0.1.0-rc4-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 

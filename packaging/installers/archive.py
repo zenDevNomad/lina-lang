@@ -19,17 +19,14 @@ def check(path, expected):
 
 def unpack(target):
     item = next(d for d in manifest["downloads"] if d["target"] == target)
-    folder = Path("target/preview", target).resolve()
+    folder = Path("target/installers", target).resolve()
     folder.mkdir(parents=True, exist_ok=True)
     file = folder / item["file"]
-    url = f"https://github.com/zenDevNomad/lina-lang/releases/download/cli-{version}/{file.name}"
+    url = f"https://github.com/zenDevNomad/lina-lang/releases/download/v{version}/{file.name}"
     urlretrieve(url, file)
     check(file, item["sha256"])
-    if file.suffix == ".zip":
-        subprocess.run(["unzip", "-qo", file, "-d", folder], check=True)
-    else:
-        subprocess.run(["tar", "-xzf", file, "-C", folder], check=True)
-    root = folder / file.name.removesuffix(".tar.gz").removesuffix(".zip")
+    subprocess.run(["tar", "-xzf", file, "-C", folder], check=True)
+    root = folder / file.name.removesuffix(".tar.gz")
     for name, digest in item["binaries"].items():
         check(root / name, digest)
     return root

@@ -9,12 +9,12 @@ import "../styles/download.css";
 
 const options=downloads.map(item=>({...item,...installer(item)}));
 const guide="/getting-started/installation/";
-const release=`https://github.com/zenDevNomad/lina-lang/releases/tag/cli-${version}`;
+const release=`https://github.com/zenDevNomad/lina-lang/releases/tag/v${version}`;
 const methods=[
   ["Homebrew", "macOS and Linux", "brew install zendevnomad/tap/lina", "homebrew"],
   ["Scoop", "Windows with PowerShell", "scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket\nscoop install zendevnomad/lina", "scoop"],
-  ["Cargo", "Build both tools from source", `cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-${version} lina-cli lina-lsp`, "from-source-with-cargo"],
-  ["Nix", "macOS and Linux with flakes enabled", "nix profile add github:zenDevNomad/lina-lang/5620d9bc49efd3d80ae8df9b7a23488f6985cb55", "nix-on-linux-and-macos"],
+  ["Cargo", "Build both tools from source", `cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag v${version} lina-cli lina-lsp`, "from-source-with-cargo"],
+  ["Nix", "macOS and Linux with flakes enabled", "nix profile add github:zenDevNomad/lina-lang/8e0a7430312daad9043441ed8d18f9b8d69d77fd", "nix-on-linux-and-macos"],
 ];
 ---
 <Site title="Download the CLI" current="Download" description="Install the Lina command-line tool and language server for macOS, Linux and Windows. Get checksums and try your first transformation.">
@@ -22,7 +22,7 @@ const methods=[
     <div class="download-hero">
       <div>
         <div class="build-version">
-          <span>Lina {version} · Preview<code>{revision.slice(0,12)}</code></span>
+          <span>Lina {version} <code>{revision.slice(0,12)}</code></span>
           <a href={withBase("/reference/changelog/")}>What changed</a>
         </div>
         <h1>Download Lina</h1>
@@ -60,7 +60,7 @@ const methods=[
             </details>
           </div>
         )}
-        <p class="note" data-system-note="mac">Both tools carry Maximilian Ralser’s Apple Developer ID signature. Apple has not notarized these previews.</p>
+        <p class="note" data-system-note="mac">Both tools carry Maximilian Ralser’s Apple Developer ID signature. Apple has not notarized these executables.</p>
         <p class="note" data-system-note="windows" hidden>The executables have no Windows Authenticode signature. Windows may show an unknown publisher warning.</p>
         <noscript>
           <h3>All builds</h3>

@@ -1,4 +1,4 @@
-name: Check published CLI previews
+name: Check published CLI downloads
 
 on: workflow_dispatch
 
@@ -39,4 +39,4 @@ jobs:
       - run: node website/scripts/check-download.mjs
         env:
           GH_TOKEN: ${{ github.token }}
-          PREVIEW_TARGET: ${{ matrix.target }}
+          DOWNLOAD_TARGET: ${{ matrix.target }}

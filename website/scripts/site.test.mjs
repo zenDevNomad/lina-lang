@@ -123,28 +123,30 @@ test("the quickstart, archives and editor teach the same mapping",()=>{
   assert.ok(readme.includes(project.inputs[0].text));
 });
 
-test("the source installation guides use the signed preview's tag and package versions",()=>{
+test("the source installation guides use the release tag and package versions",()=>{
+  assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   const guide = slug => readFileSync(`src/content/docs/${slug}.md`, "utf8");
   for (const host of ["java", "nodejs", "python", "rust"]) {
-    assert.ok(guide("embedding/"+host).includes(`cli-${manifest.version}`), host);
+    assert.ok(guide("embedding/"+host).includes(`v${manifest.version}`), host);
   }
   for (const host of ["java", "camel", "quarkus", "spring-boot"]) {
-    assert.ok(guide("embedding/"+host).includes(`<version>${manifest.version}-SNAPSHOT</version>`), host);
+    assert.ok(guide("embedding/"+host).includes(`<version>${manifest.version}</version>`), host);
   }
+  assert.ok(guide("embedding/java").includes(`maven-set-version ${manifest.version}`));
   assert.ok(guide("embedding/nodejs").includes(`ralsr-lina-${manifest.version}.tgz`));
   const installation = guide("getting-started/installation");
-  assert.ok(installation.includes(`--tag cli-${manifest.version}`));
+  assert.ok(installation.includes(`--tag v${manifest.version}`));
   const nixCommand = installation.match(/^nix profile add github:zenDevNomad\/lina-lang\/[a-f0-9]{40}$/m)?.[0];
   const download = read("download/index.html");
   assert.ok(nixCommand && download.includes(nixCommand));
-  assert.ok(download.includes(`/releases/tag/cli-${manifest.version}`));
+  assert.ok(download.includes(`/releases/tag/v${manifest.version}`));
+  assert.ok(guide("tools/editors").includes(`/releases/tag/v${manifest.version}`));
+  assert.doesNotMatch(download, /· Preview|\/releases\/tag\/cli-/);
   const docs = "src/content/docs/embedding";
   const guides = readdirSync(docs).filter(name => /\.mdx?$/.test(name)).map(name => join(docs,name));
   for (const path of ["../README.md", "dist/download/index.html", "src/content/docs/getting-started/installation.md",
     "src/content/docs/tools/cli.md", "src/content/docs/tools/editors.md", ...guides]) {
-    for (const version of readFileSync(path,"utf8").match(/\b\d+\.\d+\.\d+-rc\d+\b/g) ?? []) {
-      assert.equal(version, manifest.version, `${path} refers to ${version}`);
-    }
+    assert.doesNotMatch(readFileSync(path,"utf8"), /\b\d+\.\d+\.\d+-rc\d+\b/, path);
   }
 });
 

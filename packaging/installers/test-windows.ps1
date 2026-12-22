@@ -42,7 +42,7 @@ switch ($Manager) {
     "chocolatey" {
         $packages = New-Item -ItemType Directory packages
         choco pack target/windows/chocolatey/lina-lang.nuspec --output-directory $packages.FullName
-        choco install lina-lang --pre --source $packages.FullName -y --no-progress
+        choco install lina-lang --source $packages.FullName -y --no-progress
         $bin = "$env:ChocolateyInstall/bin"
     }
 }

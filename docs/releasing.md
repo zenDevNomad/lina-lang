@@ -2,14 +2,14 @@
 
 This page covers what the maintainer has to set up once (accounts, secrets, repository settings), how a release is cut, and what can be checked locally before tagging. The gates a release must pass (the repo gate, the blocker review, the changelog entry) are in the [release checklist](release-checklist.md), which also describes each job of the release workflow.
 
-## CLI previews
+## Website downloads and package managers
 
-CLI previews use a `cli-*` tag such as `cli-0.1.0-rc4`. The [website release procedure](../website/README.md) records the signed inputs. Attach those same archives to the GitHub prerelease before running the package workflows on `main`.
+The `v<version>` release includes the command-line tools, libraries, container and editor packages. The [website downloads](../website/README.md#package-the-website-downloads) bundle the tools with runnable examples. Build them at the same tag. Their names include the source revision and end in `-signed.tar.gz` or `-signed.zip`.
 
-1. Update the [Homebrew formula](https://github.com/zenDevNomad/homebrew-tap) and [Scoop manifest](https://github.com/zenDevNomad/scoop-bucket) with the reviewed archive URLs and SHA-256 digests. The Nix flake reads the download manifest directly.
-2. Run [package checks](../.github/workflows/package-checks.yml). Enable **Sign packages for a GitHub preview** for a publication run. Check the Windows install log before submitting the three YAML files from the WinGet artifact. Keep that submission separate from the Chocolatey package.
-3. Run [the image workflow](../.github/workflows/preview-image.yml) to test Nix and publish the versioned Linux images to GHCR. This workflow writes to the registry.
-4. Download the tested packages with `gh run download RUN_ID`. Verify each package against the workflow that produced it with `gh attestation verify FILE --repo zenDevNomad/lina-lang --cert-identity https://github.com/zenDevNomad/lina-lang/.github/workflows/package-checks.yml@refs/heads/main --source-digest COMMIT`. Use `preview-image.yml` for Docker archives. Upload verified packages to the matching prerelease with `gh release upload`. Keep previously published assets immutable.
+1. Follow the [website procedure](../website/README.md#sign-the-downloads) to attest the website files on `main`. Verify the signed archives, executables and browser engine. Attach the five bundles and Rust source archive to the existing GitHub release. Leave the original release files unchanged.
+2. Update the [Homebrew formula](https://github.com/zenDevNomad/homebrew-tap) and [Scoop manifest](https://github.com/zenDevNomad/scoop-bucket) with the versioned download URLs and SHA-256 digests. The Nix flake reads the download manifest directly.
+3. Run [package checks](../.github/workflows/package-checks.yml) with **Sign packages for a GitHub release** enabled. Verify the tested Linux and Chocolatey packages with `gh attestation verify FILE --repo zenDevNomad/lina-lang --cert-identity https://github.com/zenDevNomad/lina-lang/.github/workflows/package-checks.yml@refs/heads/main --source-digest COMMIT`. Upload those files with `gh release upload`. The WinGet manifests are for a separate submission.
+4. After the site deploys, run [the installation checks](../.github/workflows/check-downloads.yml) against the published downloads.
 
 ## What a release produces
 

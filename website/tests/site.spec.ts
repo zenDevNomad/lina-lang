@@ -211,7 +211,7 @@ test("download methods expose the right commands, copy actions and guides",async
     Homebrew: "brew install zendevnomad/tap/lina",
     Scoop: "scoop install zendevnomad/lina",
     Nix: "nix profile add github:zenDevNomad/lina-lang/",
-    Cargo: `--tag cli-${builds.version} lina-cli lina-lsp`,
+    Cargo: `--tag v${builds.version} lina-cli lina-lsp`,
   };
   await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{
     writeText: async(value:string)=>{ document.body.dataset.copied=value; },

@@ -13,7 +13,7 @@ sidebar:
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>quarkus-lina</artifactId>
-  <version>0.1.0-rc4-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 

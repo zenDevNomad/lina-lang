@@ -7,7 +7,7 @@ manifest = json.loads(Path("website/src/generated/downloads.json").read_text())
 version = manifest["version"]
 item = next(d for d in manifest["downloads"] if d["target"] == "x86_64-pc-windows-gnu")
 repo = "https://github.com/zenDevNomad/lina-lang"
-url = f"{repo}/releases/download/cli-{version}/{item['file']}"
+url = f"{repo}/releases/download/v{version}/{item['file']}"
 folder = Path(item["file"]).stem
 digest = item["sha256"]
 package = "MaximilianRalser.Lina"
@@ -41,14 +41,14 @@ PublisherSupportUrl: {repo}/issues
 PackageName: Lina
 PackageUrl: https://lina.ralsr.de/
 License: Apache-2.0
-LicenseUrl: {repo}/blob/cli-{version}/LICENSE
+LicenseUrl: {repo}/blob/v{version}/LICENSE
 ShortDescription: Data transformation language, command-line tool and language server.
 Tags:
 - cli
 - data-transformation
 - json
 - language-server
-ReleaseNotesUrl: {repo}/releases/tag/cli-{version}""")
+ReleaseNotesUrl: {repo}/releases/tag/v{version}""")
 write("installer", ".installer", f"""InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
@@ -72,7 +72,7 @@ Installers:
     <authors>Maximilian Ralser</authors>
     <title>Lina</title>
     <projectUrl>https://lina.ralsr.de/</projectUrl>
-    <licenseUrl>{repo}/blob/cli-{version}/LICENSE</licenseUrl>
+    <licenseUrl>{repo}/blob/v{version}/LICENSE</licenseUrl>
     <description>Lina data transformation language, CLI and language server for Windows x64.</description>
     <tags>lina cli data-transformation</tags>
   </metadata>

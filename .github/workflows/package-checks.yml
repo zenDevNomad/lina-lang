@@ -1,10 +1,10 @@
-name: Test preview package managers
+name: Test release packages
 
 on:
   workflow_dispatch:
     inputs:
       attest:
-        description: Sign packages for a GitHub preview
+        description: Sign packages for a GitHub release
         type: boolean
         default: false
 
@@ -20,6 +20,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: website/src/generated
       - name: Install and test the public tap
         run: |
           if [ "$RUNNER_OS" = Linux ]; then
@@ -27,6 +31,9 @@ jobs:
           fi
           brew install zendevnomad/tap/lina
           brew test zendevnomad/tap/lina
+          version=$(jq -r .version website/src/generated/downloads.json)
+          lina --version | grep -F "lina $version (commit "
+          lina-lsp --version | grep -F "lina-lsp $version (commit "
 
   windows:
     strategy:
@@ -39,8 +46,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - run: python packaging/preview/windows.py
-      - run: ./packaging/preview/test-windows.ps1 ${{ matrix.manager }}
+      - run: python packaging/installers/windows.py
+      - run: ./packaging/installers/test-windows.ps1 ${{ matrix.manager }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: matrix.manager != 'scoop'
         with:
@@ -60,35 +67,31 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools
-      - run: python3 packaging/preview/linux.py
+      - run: python3 packaging/installers/linux.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: linux-${{ matrix.os }}
           path: packages/*
           if-no-files-found: error
 
-  vscode:
+  nix:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 22
-          package-manager-cache: false
-      - run: npm ci && npm test
-        working-directory: editors/vscode
-      - run: python3 packaging/preview/vsix.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: vscode
-          path: packages/*.vsix
-          if-no-files-found: error
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - run: |
+          nix flake lock
+          nix build
+          version=$(jq -r .version website/src/generated/downloads.json)
+          result/bin/lina --version | grep -F "lina $version (commit "
+          result/bin/lina-lsp --version | grep -F "lina-lsp $version (commit "
+          test "$(nix run . -- run '6 * 7')" = 42
 
   attest:
-    needs: [windows, linux, vscode]
+    needs: [homebrew, windows, linux, nix]
     if: inputs.attest && github.repository == 'zenDevNomad/lina-lang' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
