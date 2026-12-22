@@ -2,7 +2,27 @@
 
 See the [stability policy](docs/stability.md) for what can change between release candidates.
 
-## 0.1.0-rc3
+## 0.1.0-rc4 (2026-12-22)
+
+Lina now points to the field or expression that needs a change. For example, a weight of `750g` in a numeric CSV column produces an error at `payload[0].grams`. Dividing a parcel ID by 1,000 tells you which side of the division needs a number.
+
+### Diagnostics
+
+- Arithmetic errors no longer repeat the same pair of types. For a union, Lina still names the specific pair that failed.
+- Input errors include the input name and the full path in one place. The error codes and the structured `data_path` field are unchanged.
+- The WebAssembly response includes the end of the source range so editors can mark the complete expression, including text after non-ASCII characters.
+
+### Website and playground
+
+- Try a mapping on the homepage and open the same inputs and script in the playground. Both views show the engine’s own diagnostics.
+- The playground keeps a draft in the current tab so you can reload while editing. Error links open the corresponding entry in the reference.
+- The [benchmarks](https://lina.ralsr.de/benchmarks/) show command-line runs and warm flows separately. The revised sorting comparison selects just the three output fields before sorting. Earlier results stay in the archive.
+
+### Upgrading
+
+Replace `lina` and `lina-lsp` together. RC4 uses the same `lina serve` protocol as RC3.
+
+## 0.1.0-rc3 (2026-12-21)
 
 Existing JSON mappings can use the faster streaming reader without changes to the script. Run `lina stream-plan mapping.lina` to see whether Lina can process the input one record at a time. The type checker also points more precisely to errors inside strings.
 

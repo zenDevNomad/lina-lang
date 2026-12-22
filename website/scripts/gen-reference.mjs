@@ -535,6 +535,7 @@ function generateErrorCodes() {
     if (line.startsWith("|")) {
       const cells = line.split(/(?<!\\)\|/).slice(1, -1).map((cell) => scrub(cell.trim()));
       if (row && !cells[cells.length - 1]) continue;
+      if (row) cells[0] = `<code id="${row[1].toLowerCase()}">${row[1]}</code>`;
       out.push(`|${cells.map((cell) => ` ${cell} `).join("|")}|`);
     } else if (line.startsWith("#")) {
       out.push(line);
@@ -557,11 +558,13 @@ function generateChangelog() {
   const out = [
     "---",
     "title: Changelog",
-    "description: Notable changes to Lina, release by release.",
+    "description: Release notes and upgrade instructions for each version of Lina.",
+    "tableOfContents:",
+    "  maxHeadingLevel: 2",
     "editUrl: false",
     "---",
     "",
-    "[Download the CLI and language server](/lina/download/) · [Installation instructions](/lina/getting-started/installation/) · [Versioning and stability](/lina/reference/stability/)",
+    "[Installation guide](/lina/getting-started/installation/) · [Version policy](/lina/reference/stability/)",
     "",
   ];
   const link = (line) =>

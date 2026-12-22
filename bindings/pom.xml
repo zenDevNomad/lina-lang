@@ -14,7 +14,7 @@
 
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-bindings</artifactId>
-  <version>0.1.0-rc3-SNAPSHOT</version>
+  <version>0.1.0-rc4-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>Lina :: JVM bindings</name>
 

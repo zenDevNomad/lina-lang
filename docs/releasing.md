@@ -4,7 +4,7 @@ This page covers what the maintainer has to set up once (accounts, secrets, repo
 
 ## CLI previews
 
-CLI previews use a `cli-*` tag such as `cli-0.1.0-rc3`. The [website release procedure](../website/README.md) records the signed inputs. Attach those same archives to the GitHub prerelease before running the package workflows on `main`.
+CLI previews use a `cli-*` tag such as `cli-0.1.0-rc4`. The [website release procedure](../website/README.md) records the signed inputs. Attach those same archives to the GitHub prerelease before running the package workflows on `main`.
 
 1. Update the [Homebrew formula](https://github.com/zenDevNomad/homebrew-tap) and [Scoop manifest](https://github.com/zenDevNomad/scoop-bucket) with the reviewed archive URLs and SHA-256 digests. The Nix flake reads the download manifest directly.
 2. Run [package checks](../.github/workflows/package-checks.yml). Enable **Sign packages for a GitHub preview** for a publication run. Check the Windows install log before submitting the three YAML files from the WinGet artifact. Keep that submission separate from the Chocolatey package.

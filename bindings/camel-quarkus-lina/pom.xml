@@ -6,7 +6,7 @@
 
   <groupId>de.ralsr.lina</groupId>
   <artifactId>camel-quarkus-lina-parent</artifactId>
-  <version>0.1.0-rc3-SNAPSHOT</version>
+  <version>0.1.0-rc4-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <name>Camel Quarkus :: Lina :: Parent</name>
@@ -41,7 +41,7 @@
     <maven.compiler.release>25</maven.compiler.release>
     <quarkus.version>3.40.2</quarkus.version>
     <camel-quarkus.version>3.40.1</camel-quarkus.version>
-    <lina.version>0.1.0-rc3-SNAPSHOT</lina.version>
+    <lina.version>0.1.0-rc4-SNAPSHOT</lina.version>
     <surefire.version>3.6.0</surefire.version>
   </properties>
 
