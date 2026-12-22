@@ -203,7 +203,8 @@ const runtimes = [
                   {runtime.connectorRevision && <a class="inline-link" href={`https://github.com/zenDevNomad/mule-lina-connector/blob/${runtime.connectorRevision}/src/test/resources/bench-mule-config.xml`}>Measured Mule flows <Icon name="arrow-right" size={16}/></a>}
                   <a class="inline-link" href={withBase("/embedding/mulesoft/")}>MuleSoft connector guide <Icon name="arrow-right" size={16}/></a>
                 </>}
-                <a class="inline-link" href={`https://github.com/zenDevNomad/lina-lang/blob/main/website/src/generated/${index ? "benchmarks/" + version + "/" : ""}benchmarks.json`}>Raw timings <Icon name="arrow-up-right" size={16}/></a>
+                <a class="inline-link" download href={withBase(report.permalink + "benchmarks.json")}>Raw timings (JSON) <Icon name="download-simple" size={16}/></a>
+                {mule && load && <a class="inline-link" download href={withBase(report.permalink + "load-benchmarks.json")}>Load results (JSON) <Icon name="download-simple" size={16}/></a>}
                 <a class="inline-link" href="https://github.com/zenDevNomad/lina-lang/blob/main/website/scripts/run-benchmarks.mjs">Benchmark source <Icon name="arrow-up-right" size={16}/></a>
                 <a class="inline-link" href="https://github.com/zenDevNomad/lina-lang/blob/main/docs/performance.md">Engineering performance notes <Icon name="arrow-right" size={16}/></a>
               </div>

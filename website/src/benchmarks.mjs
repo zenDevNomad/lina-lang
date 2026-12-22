@@ -1,4 +1,7 @@
 import current from "./generated/benchmarks.json" with { type: "json" };
+import currentLoad from "./generated/load-benchmarks.json" with { type: "json" };
+import currentRequests from "./generated/small-requests.json" with { type: "json" };
+import rc4 from "./generated/benchmarks/0.1.0-rc4/benchmarks.json" with { type: "json" };
 import rc3 from "./generated/benchmarks/0.1.0-rc3/benchmarks.json" with { type: "json" };
 import rc3Load from "./generated/benchmarks/0.1.0-rc3/load-benchmarks.json" with { type: "json" };
 import rc3Requests from "./generated/benchmarks/0.1.0-rc3/small-requests.json" with { type: "json" };
@@ -7,7 +10,8 @@ import rc2Load from "./generated/benchmarks/0.1.0-rc2/load-benchmarks.json" with
 
 // Keep optional experiments with the version they measured.
 export const reports = [
-  { bench: current, load: null, requests: null, inlinePlans: true },
+  { bench: current, load: currentLoad, requests: currentRequests, inlinePlans: true },
+  { bench: rc4, load: null, requests: null, inlinePlans: true },
   { bench: rc3, load: rc3Load, requests: rc3Requests, inlinePlans: true },
   { bench: rc2, load: rc2Load, requests: null, inlinePlans: false },
 ].map(({ bench, load, requests, inlinePlans }, index) => {

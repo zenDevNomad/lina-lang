@@ -218,11 +218,26 @@ for (const {version, path, bench, load} of reports) {
   test(`Lina ${version} shows only the measured scripts, medians and studies`,()=>{
     const html = read(path.slice(1)+"flows/index.html");
     const cliPage = read(path.slice(1)+"cli/index.html");
+    const check = bench.streamingCheck;
+    if (check) {
+      assert.equal(Object.keys(check.rowsBeforeEnd).length, 2);
+      for (const early of Object.values(check.rowsBeforeEnd)) {
+        assert.ok(early > 0 && early < check.matchingRows);
+        assert.ok(cliPage.includes(early.toLocaleString("en-US")));
+      }
+      assert.ok(cliPage.includes(check.matchingRows.toLocaleString("en-US")));
+    }
+    const folder = `benchmarks/${version}/`;
+    assert.deepEqual(JSON.parse(read(folder+"benchmarks.json")),bench);
+    assert.equal(files.has(folder+"load-benchmarks.json"),Boolean(load));
+    if (load) assert.deepEqual(JSON.parse(read(folder+"load-benchmarks.json")),load);
     for (const root of new Set([path.slice(1),"benchmarks/"+version+"/"])) {
       const overview = read(root+"index.html");
       assert.ok(!overview.includes('id="bench-data"'));
       for (const view of ["cli","flows"]) {
         const page = read(root+view+"/index.html");
+        assert.ok(page.includes(folder+'benchmarks.json"'));
+        assert.equal(page.includes(folder+'load-benchmarks.json"'),view==="flows" && Boolean(load));
         assert.ok(overview.includes(root+view+'/"'));
         assert.equal(page.includes('id="archive-filter"'), reports.length > 6);
         assert.equal(page.includes('class="archive-banner"'), version !== reports[0].version);
@@ -325,7 +340,7 @@ test("a full run stages the pinned worker and detects a stale or damaged bundle"
 });
 
 test("small requests without a baseline retain the paired measurements",()=>{
-  const requests = reports.find(r=>r.requests).requests;
+  const requests = reports.find(r=>r.requests?.workers.earlier).requests;
   const rows = requests.rows.map(({earlier, ...row})=>row);
   const chart = summarize({ ...requests, rows, workers: { lina: requests.workers.lina } });
   assert.equal(chart.hasEarlier,false);

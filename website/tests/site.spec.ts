@@ -385,9 +385,33 @@ test("benchmark section links keep the release and clear the sticky navigation",
   await expect(page).toHaveURL(url(root));
 });
 
+test("small requests without a baseline show each engine’s measured throughput",async({page})=>{
+  const report = reports.find(r=>r.requests && !("earlier" in r.requests.workers))!;
+  const study = page.locator("section#small-requests");
+  for (const orders of [1,10]) {
+    await page.goto(url(report.path.slice(1)+`flows/?orders=${orders}&baseline=1#small-requests`));
+    await expect(study.locator("#request-baseline, #request-earlier-row")).toHaveCount(0);
+    await expect(study.locator("polyline")).toHaveCount(2);
+    for (const clients of [1,4,8]) {
+      await study.locator(`[data-clients="${clients}"]`).click();
+      await expect(study.getByRole("slider")).toHaveValue(String(orders));
+      const row = report.requests!.rows.find(r=>r.clients===clients && r.orders===orders)!;
+      for (const series of ["lina","peer"] as const) {
+        const rates = row[series].map(t=>t.perSecond).sort((a,b)=>a-b);
+        const median = Math.round((rates[1]+rates[2])/2);
+        await expect(study.locator("#request-"+series)).toHaveText(median.toLocaleString("en-US"));
+      }
+      expect(new URL(page.url()).searchParams.has("baseline")).toBe(false);
+    }
+  }
+  await noOverflow(page);
+});
+
 test("small request benchmarks follow the measured sizes, clients and metrics",async({page})=>{
-  const report = reports.find(r=>r.requests?.workers.earlier)!;
+  const report = reports.find(r=>r.requests && "earlier" in r.requests.workers)!;
   const data = report.requests!;
+  const rows = data.rows.filter(row => "earlier" in row);
+  expect(rows).toHaveLength(data.rows.length);
   await page.goto(url(report.path.slice(1)+"flows/#small-requests"));
   const study = page.locator("section#small-requests");
   const slider = study.getByRole("slider");
@@ -422,7 +446,7 @@ test("small request benchmarks follow the measured sizes, clients and metrics",a
   await expect(slider).toHaveAttribute("aria-valuetext","25 orders");
   await slider.press("ArrowLeft");
   await expect(slider).toHaveAttribute("aria-valuetext","20 orders");
-  const current = data.rows.find(r=>r.clients===8 && r.orders===20)!;
+  const current = rows.find(r=>r.clients===8 && r.orders===20)!;
   const before = await summary.innerText();
   const original = await study.locator("polyline.request-lina").getAttribute("points");
   await toggle.check();
@@ -458,7 +482,7 @@ test("small request benchmarks follow the measured sizes, clients and metrics",a
   await toggle.check();
   await expect(bars).toHaveCount(9);
   await expect(earlier).toBeVisible();
-  const trials = data.rows.find(r=>r.orders===null)!.earlier.map(t=>t.perSecond).sort((a,b)=>a-b);
+  const trials = rows.find(r=>r.orders===null)!.earlier.map(t=>t.perSecond).sort((a,b)=>a-b);
   await expect(study.locator("#request-earlier")).toHaveText(Math.round((trials[1]+trials[2])/2).toLocaleString("en-US"));
   await noOverflow(page);
   await toggle.uncheck();
@@ -475,7 +499,7 @@ test("small request benchmarks follow the measured sizes, clients and metrics",a
   await expect(slider).toHaveAttribute("aria-valuetext","1 order");
   await study.locator("summary").click();
   await expect(study.locator(".request-expressions code")).toHaveText(
-    data.rows.filter(row=>row.orders===null).map(row=>row.input.expression!));
+    rows.filter(row=>row.orders===null).map(row=>row.input.expression!));
   const link = study.locator("a[download]");
   const raw = await link.evaluate(async (a:HTMLAnchorElement)=>(await fetch(a.href)).json());
   expect(raw).toEqual(data);
@@ -491,7 +515,7 @@ test("small request benchmarks follow the measured sizes, clients and metrics",a
 });
 
 test("a shared flow link restores only measured inputs and explicitly selected comparisons",async({page})=>{
-  const paired = reports.find(r=>r.requests?.workers.earlier)!;
+  const paired = reports.find(r=>r.requests && "earlier" in r.requests.workers)!;
   await page.goto(url(paired.path.slice(1)+"flows/"));
   const study = page.locator("section#small-requests");
   const slider = study.getByRole("slider");

@@ -9,7 +9,7 @@ interface Props {
   count: number;
 }
 const {summary, cli, count} = Astro.props;
-const {streamCase, streamOrders, streamLina} = summary;
+const {streamCase, streamOrders, streamLina, streamingCheck: check} = summary;
 const cliStream = [
   { id: "lina", name: "Lina", mode: "--stream" },
   { id: "jaq", name: "jaq", mode: "Full array" },
@@ -33,8 +33,11 @@ const streamMaxTime = Math.max(...cliStream.map(c => c.result.medianMs));
       <details class="stream-check">
         <summary>How to verify streaming</summary>
         <p>Run <code>python3 website/scripts/check-streaming.py</code> from the repository root.
-          It pauses the input after 8 MB and checks the records both commands have already written.
-          It then sends the rest and verifies every result. The timed runs read a regular file without pauses.</p>
+          The check pauses the input after 8 MB, counts complete rows and then verifies the full output.
+          Timed runs read a regular file without pauses.</p>
+        {check && <p>After {check.pauseSeconds} seconds with input paused, Lina had written {check.rowsBeforeEnd.lina.toLocaleString("en-US")} complete rows
+          and DataWeave had written {check.rowsBeforeEnd.dataweave.toLocaleString("en-US")}.
+          Both finished with the same {check.matchingRows.toLocaleString("en-US")} rows.</p>}
       </details>
     </div>
   </div>

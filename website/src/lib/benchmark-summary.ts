@@ -31,6 +31,7 @@ export function benchmarkSummary({ bench, requests, load }: (typeof reports)[num
   return {
     transforms, runtime, flowRows, flowRatio, streamCase, streamLina: streamCase.results.lina,
     streamOrders: rows.toLocaleString("en-US"),
+    streamingCheck: "streamingCheck" in bench ? bench.streamingCheck : null,
     small: requests ? summarize(requests) : null,
   };
 }
