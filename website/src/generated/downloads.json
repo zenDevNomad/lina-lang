@@ -1,66 +1,66 @@
 {
-  "version": "0.1.0-rc4",
-  "revision": "6481d9385aaa69e3832b06f06d98c3d9d8441ca6",
+  "version": "0.1.0",
+  "revision": "29d1c7a311c248d4fc730ca386a16b610edae0f8",
   "source": {
-    "file": "lina-0.1.0-rc4-6481d9385aaa-source.tar.gz",
-    "bytes": 1992687,
-    "sha256": "67ef65515926a53197953e368c34a61234932df1847b47b4826dcff5a4e189f1"
+    "file": "lina-0.1.0-29d1c7a311c2-source.tar.gz",
+    "bytes": 1994294,
+    "sha256": "fef310c2fdfd83ea330ec70ad8a3654f176614b969fe921f5eecc085cebec0a0"
   },
   "downloads": [
     {
       "target": "aarch64-apple-darwin",
-      "file": "lina-0.1.0-rc4-6481d9385aaa-aarch64-apple-darwin-signed.tar.gz",
-      "bytes": 10105461,
-      "sha256": "97a9fcac03a56eb8b671433268b2031ffca179e45f6eaa561e26951a2dd95cc1",
+      "file": "lina-0.1.0-29d1c7a311c2-aarch64-apple-darwin-signed.tar.gz",
+      "bytes": 10106659,
+      "sha256": "5398e69773efad735be2d875c21ef2613d81e10d6c2ce8f92a0ddf4578156434",
       "binaries": {
-        "lina": "7a778dcd368293d3b8c29c6b3d4911be37f111f80285723b25068e03dabf4ea0",
-        "lina-lsp": "560a5d882aedbbb39912e7a5bdd1c610cb8dc04b4298b908a6f9252b1a2d5251"
+        "lina": "271cfc0d68a25e3797855808e8cf13decc47c745453b5cc760c3867449ae3055",
+        "lina-lsp": "3771d8214227f2f54e4937601bd3d2e32b3a90635d67170de5fa3b107739445d"
       }
     },
     {
       "target": "x86_64-apple-darwin",
-      "file": "lina-0.1.0-rc4-6481d9385aaa-x86_64-apple-darwin-signed.tar.gz",
-      "bytes": 11106981,
-      "sha256": "91d557e17185257d138a9e7c848538f70ab2bfc8d961da91b854711ca32df2c7",
+      "file": "lina-0.1.0-29d1c7a311c2-x86_64-apple-darwin-signed.tar.gz",
+      "bytes": 11105916,
+      "sha256": "665165553c994a48c2c5088d1993f41577882635b943cf179f1e3ecfb2a8ed4c",
       "binaries": {
-        "lina": "e78f4d38318376fc4f678f06278aa221c5a390e8fb5fe5c12e725520c495faaa",
-        "lina-lsp": "e45a97fa7a63ad0003886ec8014034bf7a9558ef8026b354cae6ac91fe8e9de1"
+        "lina": "ba99229c79fefea4a2c1172014044ce0873f31d4bb0b1386f12a9725a7174531",
+        "lina-lsp": "b62dbc542558540f1b21ad90dc4a4f859deec52d897a5211fd57a9411b9bc9e5"
       }
     },
     {
       "target": "x86_64-unknown-linux-musl",
-      "file": "lina-0.1.0-rc4-6481d9385aaa-x86_64-unknown-linux-musl-signed.tar.gz",
-      "bytes": 11250551,
-      "sha256": "2f9684559c7a72ba4ea70182444be30d7845f1953f34df9693908f09839c5bf8",
+      "file": "lina-0.1.0-29d1c7a311c2-x86_64-unknown-linux-musl-signed.tar.gz",
+      "bytes": 11293759,
+      "sha256": "6b7e122a2f86b7bade30efd2c6b0a3c3f8798442059a7d533aca49e58c981cd4",
       "binaries": {
-        "lina": "ee7fefd09050a10b10e2aa4a462b0683da9b1df9fd440e32feacd060096eb242",
-        "lina-lsp": "3c8dc1ef105b96568ce4ed70c35178e55e140c5ddbcfd79b8b7ddb6b98830dbc"
+        "lina": "8a1f308c8611d9f12102d73da2667aab4a7e4ed78c0d710c7d085f1f3d0099c2",
+        "lina-lsp": "c1ead30a3fbb6db5494309d7bec96f1b658eb97f706d4452541e01cf1b5ba1ed"
       }
     },
     {
       "target": "aarch64-unknown-linux-musl",
-      "file": "lina-0.1.0-rc4-6481d9385aaa-aarch64-unknown-linux-musl-signed.tar.gz",
-      "bytes": 10540996,
-      "sha256": "c19fc830b466086396edfc1687577a416bf77916967817688f98954a8e131616",
+      "file": "lina-0.1.0-29d1c7a311c2-aarch64-unknown-linux-musl-signed.tar.gz",
+      "bytes": 10479433,
+      "sha256": "ec39f2fc300dd046379f9cc50216c7b1132514d481d148ee71cfc333b548c7e2",
       "binaries": {
-        "lina": "52732c93ce65041ee2da38297f3742b3321732340444661f846a7961e938ba87",
-        "lina-lsp": "c62f91c9d25b008dfa6b2890b76d550570d9729d0fdfaca73eef60df00faf77e"
+        "lina": "f1d66c6f8e99c233d03effe10ce291bc59d035ec4f018fbae1003d802f62d60b",
+        "lina-lsp": "9dda9f12f2f46c1332b7c78f0b418d7b82f2ca9801627526b4768533fcbaee7e"
       }
     },
     {
       "target": "x86_64-pc-windows-gnu",
-      "file": "lina-0.1.0-rc4-6481d9385aaa-x86_64-pc-windows-gnu-signed.zip",
-      "bytes": 10898826,
-      "sha256": "f2d3d9364f0f7d0edd92970612c40c6d2b5267d39215d7235417632614281138",
+      "file": "lina-0.1.0-29d1c7a311c2-x86_64-pc-windows-gnu-signed.zip",
+      "bytes": 10896549,
+      "sha256": "b4a293ad593639671af83cb38487f67f4fe1f7a403183f173ca9a017c744ccff",
       "binaries": {
-        "lina.exe": "8d96afab1179aa2047b63bc3fe689e2b7a6de3c63a342b4a54a663c42e705d95",
-        "lina-lsp.exe": "fd662c697b18fb7dcd318085b03ff09a546e5ea7a50c08571f9053275be2287e"
+        "lina.exe": "1459c94ed03edfb4c08879b0c5b88ff9001aaef07c35a27c7184d9943b01cd23",
+        "lina-lsp.exe": "598a9cbfbc4203ff0617db3d58e3153e7a792b8229d3575a566e6d400ee664ec"
       }
     }
   ],
   "engine": {
     "file": "lina.wasm",
-    "bytes": 8776871,
-    "sha256": "4bb35493def2622ea4af6ebb8ab6c5bfafffd1c94684d57f1cc35b5f228d3930"
+    "bytes": 8775402,
+    "sha256": "7d5d0830c0194f7cb29be338f158cdf4b7157573e3ad68e5aa7b3ca502df2b22"
   }
 }

@@ -21,7 +21,7 @@
             pname = "lina-lang";
             version = manifest.version;
             src = pkgs.fetchurl {
-              url = "https://github.com/zenDevNomad/lina-lang/releases/download/cli-${manifest.version}/${asset.file}";
+              url = "https://github.com/zenDevNomad/lina-lang/releases/download/v${manifest.version}/${asset.file}";
               sha256 = asset.sha256;
             };
             # Preserve the signed executables byte for byte.
