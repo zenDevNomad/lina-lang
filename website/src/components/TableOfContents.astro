@@ -42,6 +42,7 @@ const markdown = page === home ? `${home}/index.md` : `${page}.md`;
       button.addEventListener("click", async () => {
         try {
           const response = await fetch(markdown);
+          if (!response.ok) throw new Error("Page unavailable");
           await navigator.clipboard.writeText(await response.text());
           label.textContent = "Copied";
         } catch {
@@ -67,9 +68,9 @@ const markdown = page === home ? `${home}/index.md` : `${page}.md`;
     position: relative;
     display: flex;
     margin-block-end: 1.25rem;
-    border: 1px solid var(--sl-color-accent);
-    border-radius: 0.25rem;
-    color: var(--sl-color-accent);
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    color: var(--dim);
     font-size: var(--sl-text-sm);
     font-weight: 600;
   }
@@ -89,7 +90,7 @@ const markdown = page === home ? `${home}/index.md` : `${page}.md`;
     padding: 0.5rem 0.75rem;
   }
   details {
-    border-inline-start: 1px solid var(--sl-color-accent);
+    border-inline-start: 1px solid var(--line);
   }
   summary {
     height: 100%;

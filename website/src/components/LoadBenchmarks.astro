@@ -2,7 +2,7 @@
 import type { reports } from "../benchmarks.mjs";
 import Icon from "./Icon.astro";
 
-interface Props { load: (typeof reports)[number]["load"] }
+interface Props { load: NonNullable<(typeof reports)[number]["load"]> }
 const { load } = Astro.props;
 
 const profiles = [
@@ -46,7 +46,7 @@ const versions = load.results[0].versions;
   <div class="table-shell" data-scroll-shell>
     <div class="table-frame">
       <div class="table-wrap" tabindex="0" role="region" aria-label="Concurrent Mule flow measurements">
-        <table class="bench-table">
+        <table class="bench-table load-table" role="table">
           <thead>
             <tr>
               <th scope="col">Workload</th>
@@ -60,16 +60,16 @@ const versions = load.results[0].versions;
             {rows.map(({ label, profile, dw, lina }) => (
               <tr data-load-case={profile}>
                 <th scope="row">{label}</th>
-                <td class="num">{dw.clients}</td>
-                <td class:list={["num", { best: dw.perSecond > lina.perSecond }]}>{fmt(dw.perSecond)}</td>
-                <td class:list={["num", { best: lina.perSecond > dw.perSecond }]}>{fmt(lina.perSecond)}</td>
-                {[dw, lina].map(phase => (
-                  <td class="num">
+                <td class="num" data-clients={dw.clients === 1 ? "client" : "clients"}>{dw.clients}</td>
+                <td data-label="DW req/s" class:list={["num", { best: dw.perSecond > lina.perSecond }]}>{fmt(dw.perSecond)}</td>
+                <td data-label="Lina req/s" class:list={["num", { best: lina.perSecond > dw.perSecond }]}>{fmt(lina.perSecond)}</td>
+                {[dw, lina].map((phase,i) => (
+                  <td class="num" data-label={i === 0 ? "DW median" : "Lina median"}>
                     {latency(phase.p50)}
                     <span class="row-sub">p95 {latency(phase.p95)}</span>
                   </td>
                 ))}
-                <td class="num">{Math.round(dw.peakMiB)} MiB</td><td class="num">{Math.round(lina.peakMiB)} MiB</td>
+                <td data-label="DW peak RSS" class="num">{Math.round(dw.peakMiB)} MiB</td><td data-label="Lina peak RSS" class="num">{Math.round(lina.peakMiB)} MiB</td>
               </tr>
             ))}
           </tbody>
@@ -101,7 +101,7 @@ const versions = load.results[0].versions;
     <div class="table-shell" data-scroll-shell>
       <div class="table-frame">
         <div class="table-wrap" tabindex="0" role="region" aria-label="Latency by workload during the mixed run">
-          <table class="bench-table">
+          <table class="bench-table load-table" role="table">
             <thead>
               <tr>
                 <th scope="col">Workload</th>
@@ -115,7 +115,7 @@ const versions = load.results[0].versions;
                 <tr>
                   <th scope="row">{label}</th>
                   {(["p50", "p95", "p99"] as const).map(metric => (
-                    mixedJobs.map(jobs => <td class="num">{latency(jobs[key][metric])}</td>)
+                    mixedJobs.map((jobs,i) => <td data-label={`${i === 0 ? "DW" : "Lina"} ${metric === "p50" ? "median" : metric}`} class="num">{latency(jobs[key][metric])}</td>)
                   ))}
                 </tr>
               ))}
@@ -130,7 +130,7 @@ const versions = load.results[0].versions;
     <div class="table-shell" data-scroll-shell>
       <div class="table-frame">
         <div class="table-wrap" tabindex="0" role="region" aria-label="Mixed load over time">
-          <table class="bench-table">
+          <table class="bench-table load-table" role="table">
             <thead>
               <tr>
                 <th scope="col">Elapsed time</th>
@@ -143,9 +143,9 @@ const versions = load.results[0].versions;
               {timeline.map(({ dw, lina }) => (
                 <tr>
                   <th scope="row">{dw.start}–{dw.start + 30} s</th>
-                  <td class="num">{fmt(dw.perSecond)}</td><td class="num">{fmt(lina.perSecond)}</td>
-                  <td class="num">{latency(dw.p99)}</td><td class="num">{latency(lina.p99)}</td>
-                  <td class="num">{Math.round(dw.peakMiB)} MiB</td><td class="num">{Math.round(lina.peakMiB)} MiB</td>
+                  <td data-label="DW req/s" class="num">{fmt(dw.perSecond)}</td><td data-label="Lina req/s" class="num">{fmt(lina.perSecond)}</td>
+                  <td data-label="DW p99" class="num">{latency(dw.p99)}</td><td data-label="Lina p99" class="num">{latency(lina.p99)}</td>
+                  <td data-label="DW peak RSS" class="num">{Math.round(dw.peakMiB)} MiB</td><td data-label="Lina peak RSS" class="num">{Math.round(lina.peakMiB)} MiB</td>
                 </tr>
               ))}
             </tbody>

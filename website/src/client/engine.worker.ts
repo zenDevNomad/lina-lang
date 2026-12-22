@@ -11,6 +11,9 @@ async function decompress(base64: string) {
 }
 
 let engine: Awaited<ReturnType<typeof load>>;
+// A first call can include lazy WebAssembly compilation and initialization.
+// Report timings only once this worker has completed a real evaluation.
+let warm = false;
 self.onmessage = async ({ data }) => {
   try {
     if (data.url || data.gzip) {
@@ -20,7 +23,8 @@ self.onmessage = async ({ data }) => {
     }
     const start = performance.now();
     const result = run(engine, data.project);
-    postMessage({ result, elapsed: performance.now() - start });
+    postMessage({ result, elapsed: warm ? performance.now() - start : undefined });
+    warm = true;
   } catch (error) {
     postMessage({ failure: error instanceof Error ? error.message : String(error) });
   }

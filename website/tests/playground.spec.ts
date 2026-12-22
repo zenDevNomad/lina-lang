@@ -56,6 +56,19 @@ test("named inputs and module files survive a share, save, export and import", a
   await page.locator("#file-tabs button").first().click();
   await edit(page.locator("#script-editor"),'import cost from "./lib/cost.lina"\n---\ncost.quote(sum(payload.parcels.kg), rates.rate)');
   expect(await result(page)).toEqual(["77"]);
+  await page.reload();
+  expect(await result(page)).toEqual(["77"]);
+  await expect(page.locator("#file-tabs")).toContainText("lib/cost.lina");
+  await expect(page.locator("#input-tabs")).toContainText("rates");
+  await page.locator("#file-tabs button").last().click();
+  await edit(page.locator("#script-editor"),"export var quote = (kg, rate) -> kg *");
+  await expect(page.locator("#lab")).toHaveAttribute("data-outcome","error");
+  await page.locator("#file-tabs button").first().click();
+  await expect(page.locator("#script-editor .cm-lintRange-error")).toHaveCount(0);
+  await page.locator("#jump").click();
+  await expect(page.locator('#file-tabs button[aria-pressed="true"]')).toHaveText("lib/cost.lina");
+  await edit(page.locator("#script-editor"),"export var quote = (kg, rate) -> kg * rate");
+  expect(await result(page)).toEqual(["77"]);
   await page.locator("#share").click();
   const link=await page.locator("#link").inputValue();
   expect(link).toContain("#workspace=");
@@ -124,6 +137,93 @@ test("CSV import, examples, undo a replacement and recover from a broken link", 
   await expect(page.locator("#file-tabs")).toContainText("shop.desc");
 });
 
+test("phone editing keeps the result in view and Tab leaves the script", async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url("playground/"));
+  await done(page);
+  await expect(page.locator("#walkthrough")).toBeHidden();
+  await expect(page.locator("#result-editor")).toBeInViewport();
+  await edit(page.locator("#script-editor"),"6 * 7");
+  await expect(page.locator("#result-editor")).toContainText("42");
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#script-editor .cm-content")).not.toBeFocused();
+  await page.locator("#expand-result").click();
+  await expect(page.locator('[data-switch="output"]')).toBeFocused();
+  await expect(page.locator("#script")).toBeHidden();
+  await page.locator("#view-console").click();
+  await page.locator('[data-switch="script"]').click();
+  await expect(page.locator("#expand-result")).toHaveAccessibleName("Expand console");
+  await page.locator("#show-settings").click();
+  await page.locator("#auto").click();
+  await expect(page.locator("#auto")).toHaveAttribute("aria-checked","false");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#editor-settings")).toBeHidden();
+  await page.setViewportSize({width:1280,height:840});
+  await expect(page.locator("#auto")).toBeVisible();
+  await expect(page.locator("#auto")).toHaveAttribute("aria-checked","false");
+});
+
+test("dismissing a phone menu leaves the current work untouched", async ({page})=>{
+  await page.setViewportSize({width:375,height:812});
+  await page.goto(url("playground/"));
+  await done(page);
+  const menu = page.locator(".menu-switch");
+  const settings = page.locator("#show-settings");
+  const inputs = page.locator('[data-switch="inputs"]');
+  const script = page.locator("#script-editor .cm-content");
+  await menu.click();
+  await expect(page.locator("#primary-menu a").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await menu.click();
+  const box = (await script.boundingBox())!;
+  await page.mouse.click(box.x + 12,box.y + box.height - 8);
+  await expect(menu).toHaveAttribute("aria-expanded","false");
+  await expect(script).not.toBeFocused();
+  await settings.click();
+  const rect = (await inputs.boundingBox())!;
+  await page.mouse.click(rect.x + 10,rect.y + rect.height/2);
+  await expect(page.locator("#editor-settings")).toBeHidden();
+  await expect(page.locator("#lab")).toHaveAttribute("data-pane","script");
+  await settings.click();
+  await page.setViewportSize({width:1180,height:768});
+  await expect(page.locator("#editor-settings")).not.toHaveAttribute("popover");
+  await expect(page.locator("[inert]")).toHaveCount(0);
+  await script.click();
+  await expect(script).toBeFocused();
+  await page.setViewportSize({width:375,height:812});
+  await menu.click();
+  await page.setViewportSize({width:1180,height:768});
+  await expect(menu).toHaveAttribute("aria-expanded","false");
+  await expect(page.locator("main")).not.toHaveAttribute("inert");
+});
+
+test.describe("touch controls",()=>{
+  test.use({hasTouch:true});
+
+  test("a tap outside settings dismisses it without switching panels",async({page})=>{
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(url("playground/"));
+    await done(page);
+    const settings = page.locator("#show-settings");
+    const inputs = page.locator('[data-switch="inputs"]');
+    const box = (await inputs.boundingBox())!;
+    await settings.tap();
+    await expect(inputs).toHaveAttribute("aria-pressed","false");
+    await expect(page.locator(".choose-pane")).toHaveJSProperty("inert",true);
+    await page.touchscreen.tap(box.x + 18,box.y + box.height/2);
+    await expect(page.locator(".choose-pane")).toHaveJSProperty("inert",false);
+    await expect(page.locator("#lab")).toHaveAttribute("data-pane","script");
+    await settings.tap();
+    await page.locator("#explain").tap();
+    await expect(page.locator("#hide-guide")).toBeFocused();
+    await page.locator("#hide-guide").tap();
+    await expect(settings).toBeFocused();
+    await inputs.tap();
+    await expect(page.locator("#lab")).toHaveAttribute("data-pane","inputs");
+  });
+});
+
 test("the keyboard and mobile panel switcher reach all three panes", async ({page})=>{
   await page.setViewportSize({width:375,height:812});
   await page.goto(url("playground/#example=flight"));
@@ -151,4 +251,61 @@ test("pinned output reports exact changes and clears when opening an example",as
   await done(page);
   await expect(page.locator("#view-changes")).toBeHidden();
   await expect(page.locator("#pin-output")).toHaveAttribute("aria-pressed","false");
+});
+
+test("a draft survives immediate refresh without replacing shared links or new examples",async({page})=>{
+  await page.goto(url("playground/#example=parcel"));
+  await done(page);
+  await expect(page.locator("#status")).toHaveText("Done");
+  await edit(page.locator("#input-editor"),"id,grams\n005,2300");
+  await expect(page.locator("#status")).toHaveText(/Done · .+ ms/);
+  await page.locator("#share").click();
+  const link=await page.locator("#link").inputValue();
+  await page.locator("#close-share").click();
+  await page.goto(link);
+  await expect(page.locator("#project-name")).toHaveText("Shared project");
+  await page.locator("#auto").click();
+  await edit(page.locator("#input-editor"),"id,grams\n005,1234");
+  await edit(page.locator("#script-editor"),"payload[0].grams");
+  await page.reload();
+  await expect(page.locator("#script-editor .cm-content")).toHaveText("payload[0].grams");
+  await expect(page.locator("#status")).toHaveText("Press Run");
+  await page.locator("#run").click();
+  await expect(page.locator("#result-editor")).toContainText("1234");
+  await page.goto(url("playground/#example=flight"));
+  await expect(page.locator("#project-name")).toHaveText("Price a mail flight");
+  await page.goto(link);
+  await expect(page.locator("#input-editor")).toContainText("005,2300");
+  await page.locator("#projects").click();
+  await page.locator("#restore").click();
+  await expect(page.locator("#input-editor")).toContainText("005,1234");
+  await page.locator("#projects").click();
+  await page.locator("#save-name").fill("Edited weights");
+  await page.locator("#save-form button").click();
+  await page.reload();
+  await expect(page.locator("#project-name")).toHaveText("Edited weights");
+  await expect(page.locator("#input-editor")).toContainText("005,1234");
+});
+
+test("blocked draft storage keeps the editor usable and warns before leaving",async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(window,"sessionStorage",{get(){throw new Error("disabled");}}));
+  await page.goto(url("playground/"));
+  await done(page);
+  await edit(page.locator("#script-editor"),"40 + 2");
+  await expect(page.locator("#toast")).toContainText("Export your project");
+  await expect(page.locator("#result-editor")).toContainText("42");
+  expect(await page.evaluate(()=>window.dispatchEvent(new Event("beforeunload",{cancelable:true})))).toBe(false);
+});
+
+test("locations use Unicode scalars and error links target the reference entry",async({page})=>{
+  await page.goto(url("playground/"));
+  await done(page);
+  await edit(page.locator("#script-editor"),'input p: { id: String }\n---\n["🦊", p.id / 1000]');
+  await expect(page.locator("#script-editor .cm-lintRange-error")).toHaveText("p.id / 1000");
+  await expect(page.locator("#issue-title")).toContainText("Number on the left");
+  const help = await page.locator("#error-help").getAttribute("href");
+  expect(help).toMatch(/#lc017$/);
+  await page.goto(new URL(help!, page.url()).href);
+  await expect(page.locator("#lc017:target")).toBeInViewport();
+  await expect(page.locator("#lc017:target")).toHaveText("LC017");
 });

@@ -10,13 +10,24 @@ export function withBase(path) {
   return `${base.replace(/\/$/, "")}${path}`;
 }
 
+export const github = "https://github.com/zenDevNomad/lina-lang";
+export const navigation = [
+  ["Playground", "/playground/"],
+  ["Tutorial", "/tutorial/"],
+  ["Docs", "/docs/"],
+  ["Functions", "/reference/"],
+  ["Benchmarks", "/benchmarks/"],
+];
+
 /** The CLI archives are published on the production origin. */
 export const production = "https://lina.ralsr.de";
+
+export const headline = ["Transform data", "between systems."];
 
 /** The same link preview image accompanies the site and the documentation. */
 export const socialImage = [
   { property: "og:image", content: new URL(withBase("/og.png"), site).href },
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },
-  { property: "og:image:alt", content: "Lina. Give your data a new shape. A fox pilots a red mail plane over the Alps." },
+  { property: "og:image:alt", content: "Lina. " + headline.join(" ") + " A fox pilots a red mail plane over the Alps." },
 ];

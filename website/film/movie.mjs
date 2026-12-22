@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
 import { paintSky, scenery, width as W, height as H } from "./scenery.mjs";
 import { featured } from "../src/lib/samples.mjs";
+import { headline } from "../src/site.mjs";
 
 const [, , source, ...proof] = process.argv;
 const fps = 24;
@@ -18,11 +19,8 @@ const { project, expected } = featured.find(({ id }) => id === "mail");
 const input = project.inputs[0].text.split("\n");
 const script = project.script.split("\n");
 const rows = expected.trim().split("\n");
-const [brand, parcel, still] = await Promise.all([
-  loadImage(new URL("../public/favicon.svg", import.meta.url).pathname),
-  loadImage(file("parcel.png")),
-  loadImage(file("airmail.png")),
-]);
+const brand = await loadImage(new URL("../public/favicon.svg", import.meta.url).pathname);
+const parcel = proof.length === 1 && proof[0] === "og" ? null : await loadImage(file("parcel.png"));
 const alpine = new Map();
 const canvas = createCanvas(W, H);
 const ctx = canvas.getContext("2d");
@@ -382,12 +380,13 @@ function transition(t, start, end, draw) {
   });
 }
 
-function social() {
+async function social() {
+  const still = await loadImage(new URL("../public/film/airmail-1800.webp", import.meta.url).pathname);
   landscape("day",.85);
   trail(1300,505,1,54);
   logo(94,366,210);
-  text("Give your data",114,549,110);
-  text("a new shape.",114,684,148,ink,"Italic");
+  text(headline[0],110,533,96);
+  text(headline[1],110,638,96);
   image(still,1377,521,1093);
   const og = createCanvas(1200,630);
   og.getContext("2d").drawImage(canvas,0,0,W,H,0,-22.5,1200,675);

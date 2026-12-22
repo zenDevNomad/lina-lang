@@ -10,6 +10,12 @@ for (const path of ["","playground/","tutorial/","reference/","benchmarks/","ben
       await page.setViewportSize({width,height});
       await noOverflow(page);
     }
+    for (const width of [390, 1024]) {
+      await page.setViewportSize({width,height:844});
+      await page.evaluate(()=>document.documentElement.style.fontSize="150%");
+      await noOverflow(page);
+      await page.evaluate(()=>document.documentElement.style.removeProperty("font-size"));
+    }
     await page.setViewportSize({width:1360,height:852});
     const issues = [];
     for (const theme of ["light","dark"]) {

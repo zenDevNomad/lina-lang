@@ -1,17 +1,27 @@
 ---
-// The search box on top of the navigation, as on most documentation sites.
-// On narrow screens the sidebar is the menu, so search opens with it.
-import Default from "@astrojs/starlight/components/Sidebar.astro";
+import SidebarPersister from "@astrojs/starlight/components/SidebarPersister.astro";
+import SidebarSublist from "@astrojs/starlight/components/SidebarSublist.astro";
+import { github, navigation, withBase } from "../site.mjs";
 import Search from "@astrojs/starlight/components/Search.astro";
 ---
 
 <div class="lina-sidebar-search">
   <Search />
 </div>
-<Default />
+<nav class="md:sl-hidden" aria-label="Main">
+  {navigation.map(([label, path]) =>
+    <a href={withBase(path)} aria-current={label === "Docs" ? "page" : undefined}>{label}</a>)}
+  <a href={github}>GitHub</a>
+</nav>
+<SidebarPersister>
+  <SidebarSublist sublist={Astro.locals.starlightRoute.sidebar} />
+</SidebarPersister>
 
 <style>
   .lina-sidebar-search {
     margin-block-end: 1rem;
   }
+  nav { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+  nav a { display:inline-flex; align-items:center; min-height:42px; margin-right:18px; font-weight:600; color:var(--link); text-decoration:none; }
+  nav a[aria-current] { color:var(--ink); text-decoration:underline; text-decoration-color:var(--coral); text-underline-offset:6px; }
 </style>

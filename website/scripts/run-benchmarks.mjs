@@ -17,7 +17,7 @@
 import { benchmarkWorker, checksum } from "./benchmark-worker.mjs";
 import { generateOrders, REGIONS, STATUSES } from "./benchmark-orders.mjs";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { cpus, tmpdir, totalmem } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -382,8 +382,9 @@ process.stdout.write(JSON.stringify(result));
   writeOrdersXml(xmlPath, 25000);
   const xmlMib = Number((statSync(xmlPath).size / 1048576).toFixed(2));
 
+  const streamOrders = 250000;
   const streamJsonPath = join(work, "orders-250k.json");
-  writeFileSync(streamJsonPath, JSON.stringify(generateOrders(250000)) + "\n");
+  writeFileSync(streamJsonPath, JSON.stringify(generateOrders(streamOrders)) + "\n");
   const streamJsonMib = Number((statSync(streamJsonPath).size / 1048576).toFixed(2));
 
   console.log(`Datasets: orders25k=${orders25kMib} MiB, orders50k=${orders50kMib} MiB, customers=${customersMib} MiB, csv100k=${csvMib} MiB, xml25k=${xmlMib} MiB, stream250k=${streamJsonMib} MiB`);
@@ -636,13 +637,13 @@ acc`,
       lina: `%lina 0.1
 output application/json indent=false
 ---
-((payload orderBy (o) -> -o.total)[0 to 99])
-  map (o) -> { id: o.id, region: o.region, total: o.total }`,
+((payload map (o) -> { id: o.id, region: o.region, total: o.total })
+  orderBy (o) -> -o.total)[0 to 99]`,
       dataweave: `%dw 2.0
 output application/json indent=false
 ---
-((payload orderBy (o) -> -o.total)[0 to 99])
-  map (o) -> { id: o.id, region: o.region, total: o.total }`,
+((payload map (o) -> { id: o.id, region: o.region, total: o.total })
+  orderBy (o) -> -o.total)[0 to 99]`,
       jaq: `[sort_by(-.total)[:100][] | {id, region, total}]`,
       bloblang: `root = this.sort_by(o -> -o.total).slice(0, 100).map_each(o -> {
   "id": o.id,
@@ -761,11 +762,13 @@ payload map (o) -> do {
     console.log("\n[6/9] CSV -> JSON transform (100,000 rows)");
     const scripts = {
       lina: `%lina 0.1
+input payload application/csv streaming=true
 output application/json indent=false
 ---
 (payload filter (r) -> r.active == "true" && (r.score as Number) >= 80)
   map (r) -> { id: r.id, region: r.region, score: r.score as Number }`,
       dataweave: `%dw 2.0
+input payload application/csv streaming=true
 output application/json indent=false
 ---
 (payload filter (r) -> r.active == "true" and (r.score as Number) >= 80)
@@ -796,7 +799,7 @@ output application/json indent=false
       outputFormat: "JSON",
       inputMib: csvMib,
       inputLabel: `100k rows (${csvMib} MiB)`,
-      description: "Parse a 100,000-row CSV with headers, filter active high-scoring records, coerce numeric types, and emit compact JSON.",
+      description: "Read 100,000 CSV rows and write active users scoring at least 80 to compact JSON. Lina and DataWeave both use their streaming CSV readers.",
       scripts,
       results,
     });
@@ -973,6 +976,7 @@ output application/json indent=false
       inputFormat: "JSON",
       outputFormat: "JSON",
       inputMib: streamJsonMib,
+      rows: streamOrders,
       inputLabel: `250k orders (${streamJsonMib} MiB)`,
       description: "Filter a JSON array of 250,000 orders and return the ID, region and total for each paid order with a total of at least 100.",
       scripts,
@@ -1049,18 +1053,44 @@ function measureMule(snapshot, xml, { revision, ...worker }) {
     throw new Error("Mule worker differs from the measured CLI. Run the full suite with --with-mule.");
   }
   if (!revision) cli.version = worker.workerVersion + (worker.bundled ? " (bundled)" : " (local build)");
-  // Only link a commit when it describes the actual flows and worker bundle.
-  const git = { cwd: muleConnectorDir, encoding: "utf8" };
-  const status = spawnSync("git", ["status", "--porcelain", "--", "pom.xml", "src"], git);
-  const connectorRevision = status.status === 0 && !status.stdout
-    ? execFileSync("git", ["rev-parse", "HEAD"], git).trim() : null;
+  // Keep the measured scripts in sync across runtimes without editing the
+  // connector checkout. Mule supplies reader settings on the event as well.
+  const connector = join(work, "connector");
+  for (const entry of ["mvnw", ".mvn", "pom.xml", "icon", "src"]) {
+    cpSync(join(muleConnectorDir, entry), join(connector, entry), { recursive: true });
+  }
+  const csv = workloads.find(w => w.id === "csv-to-json").scripts;
+  const sort = workloads.find(w => w.id === "json-sort").scripts;
+  for (const [flow, script] of [
+    ["dw-json-sort", sort.dataweave],
+    ["lina-json-sort", sort.lina],
+    ["dw-csv-to-json", csv.dataweave.replace("indent=false", "indent=false, deferred=true")],
+    ["lina-csv-to-json", csv.lina],
+  ]) {
+    const source = flowComponent(xml, flow);
+    let measured = source.replace(/<!\[CDATA\[[\s\S]*?\]\]>/, () => `<![CDATA[${script}]]>`);
+    if (!measured.includes(script)) throw new Error(`Missing script in ${flow}`);
+    if (flow === "lina-csv-to-json" && !measured.includes('streaming="true"')) {
+      measured = measured.replace("<lina:transform ", '<lina:transform streaming="true" ');
+    }
+    xml = xml.replace(source, () => measured);
+  }
+  writeFileSync(join(connector, "src/test/resources/bench-mule-config.xml"), xml);
+  const harness = join(connector, "src/test/java/de/ralsr/lina/mule/MuleBenchmarks.java");
+  const runner = readFileSync(harness, "utf8").replace('MediaType.parse("application/csv")',
+    'MediaType.parse("application/csv; streaming=true")');
+  if (!runner.includes('MediaType.parse("application/csv; streaming=true")')) {
+    throw new Error("Missing CSV reader configuration in MuleBenchmarks.java");
+  }
+  writeFileSync(harness, runner);
+  // The local harness and flow definitions differ from the connector checkout.
   const small = join(work, "orders-small.json");
   writeFileSync(small, JSON.stringify(generateOrders(25)) + "\n");
   console.log("\n[Mule 4] Measuring warm Transform Message and Lina connector flows");
   execFileSync("./mvnw", [
     "--batch-mode", "--no-transfer-progress", "test", "-Dtest=MuleBenchmarks",
     "-DrunMuleBench=true", "-Dmule.test.timeoutSecs=600", `-DmuleBenchDir=${work}`,
-  ], { cwd: muleConnectorDir, stdio: "inherit" });
+  ], { cwd: connector, stdio: "inherit" });
 
   const mule = JSON.parse(readFileSync(join(work, "mule-results.json"), "utf8"));
   const engines = snapshot.engines.filter(e => !e.sharedJvm);
@@ -1135,7 +1165,7 @@ function measureMule(snapshot, xml, { revision, ...worker }) {
     warmFlows: {
       measuredAt: new Date().toISOString().slice(0, 10),
       muleRuntimeVersion: mule.muleRuntimeVersion, dataWeaveVersion: mule.dataWeaveVersion,
-      javaVersion: mule.javaVersion, connectorVersion: mule.connectorVersion, connectorRevision, workerRevision: revision, ...worker,
+      javaVersion: mule.javaVersion, connectorVersion: mule.connectorVersion, connectorRevision: null, workerRevision: revision, ...worker,
       smallApiWorkload: {
         id: "api-small", name: "Small REST API payload",
         inputLabel: `25 orders (${(statSync(small).size / 1024).toFixed(1)} KiB)`,

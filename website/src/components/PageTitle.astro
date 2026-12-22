@@ -32,7 +32,7 @@ const crumbs = trail(sidebar) ?? [];
 if (crumbs.at(-1)?.label === entry.data.title) crumbs.pop();
 ---
 
-<nav class="lina-breadcrumbs" aria-label="Breadcrumbs">
+{crumbs.length > 0 && <nav class="lina-breadcrumbs" aria-label="Breadcrumbs">
   <ol>
     <li>
       <a href={withBase("/")} aria-label="Home">
@@ -53,9 +53,8 @@ if (crumbs.at(-1)?.label === entry.data.title) crumbs.pop();
         </li>
       ))
     }
-    <li><span aria-current="page">{entry.data.title}</span></li>
   </ol>
-</nav>
+</nav>}
 <Default />
 
 <style>

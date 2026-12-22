@@ -152,16 +152,36 @@ for (const {version, path, bench, load} of reports) {
   test(`Lina ${version} includes measured scripts, matching warm trials and reproducible medians`,()=>{
     const flows = bench.engines.filter(e=>e.sharedJvm);
     assert.equal(flows.length,2);
+    // A published CLI can also be benchmarked in a local connector build.
+    if (bench.warmFlows.connectorRevision) assert.match(bench.warmFlows.connectorRevision,/^[0-9a-f]{40}$/);
     if (bench.warmFlows.workerRevision) {
-      assert.match(bench.warmFlows.connectorRevision,/^[0-9a-f]{40}$/);
       assert.match(bench.warmFlows.workerRevision,/^[0-9a-f]{40}$/);
-      assert.equal(bench.warmFlows.workerRevision,load.revision);
-    } else {
-      assert.match(load.workerSha256,/^[0-9a-f]{64}$/);
-      assert.equal(load.workerSha256,bench.engines.find(e=>e.id==="lina").sha256);
-      assert.equal(load.workerSha256,bench.warmFlows.workerSha256);
+      if (load) assert.equal(bench.warmFlows.workerRevision,load.revision);
+    }
+    if (!bench.warmFlows.workerRevision || bench.warmFlows.workerSha256) {
+      assert.match(bench.warmFlows.workerSha256,/^[0-9a-f]{64}$/);
+      assert.equal(bench.warmFlows.workerSha256,bench.engines.find(e=>e.id==="lina").sha256);
+      if (load) assert.equal(load.workerSha256,bench.warmFlows.workerSha256);
       assert.equal(bench.warmFlows.workerVersion,version);
-      assert.equal(load.workerVersion,version);
+      if (load) assert.equal(load.workerVersion,version);
+    }
+    if (version === manifest.version && bench.warmFlows.workerRevision) {
+      assert.equal(bench.warmFlows.workerRevision,manifest.revision);
+      assert.equal(bench.warmFlows.workerSha256,manifest.downloads.find(item=>item.target==="aarch64-apple-darwin").binaries.lina);
+      const sort = bench.workloads.find(w => w.id==="json-sort").scripts;
+      const csv = bench.workloads.find(w => w.id === "csv-to-json").scripts;
+      const scripts = Object.entries(sort).filter(([, text]) => text.startsWith("%"));
+      assert.equal(scripts.length, 2);
+      for (const [id, cli] of scripts) {
+        const flow = flows.find(e => e.id.endsWith("lina") === (id === "lina"));
+        assert.ok(cli.indexOf("map (") >= 0 && cli.indexOf("map (") < cli.indexOf("orderBy"));
+        assert.ok(sort[flow.id].includes(cli));
+        for (const engine of [id, flow.id]) {
+          assert.match(csv[engine], /input payload application\/csv streaming=true/);
+        }
+      }
+      assert.match(csv[flows.find(e => e.id.endsWith("lina")).id], /streaming="true"/);
+      assert.match(csv[flows.find(e => !e.id.endsWith("lina")).id], /deferred=true/);
     }
     for (const w of bench.workloads) {
       assert.deepEqual(Object.keys(w.scripts).sort(), Object.keys(w.results).sort(), w.id);
@@ -193,10 +213,7 @@ for (const {version, path, bench, load} of reports) {
       bench.workloads.find(w=>w.id==="json-filter").results);
   });
 
-  test(`Lina ${version} covers both isolated runtimes and every client count`,()=>{
-    assert.equal(load.smoke,false);
-    assert.deepEqual(load.orders,{small:25,batch:50000,stream:250000});
-    assert.equal(load.results.length,8);
+  test(`Lina ${version} shows only the measured scripts, medians and studies`,()=>{
     const html = read(path.slice(1)+"flows/index.html");
     const cliPage = read(path.slice(1)+"cli/index.html");
     for (const root of new Set([path.slice(1),"benchmarks/"+version+"/"])) {
@@ -226,10 +243,16 @@ for (const {version, path, bench, load} of reports) {
     const warm = html.match(/<section[^>]*id="warm-flows"[^>]*>(.*?)<\/section>/s)[1];
     assert.ok(warm.includes(`<strong>${ratio.toFixed(1)}×</strong>`));
     const stream = bench.workloads.find(w=>w.id==="json-stream").results.lina;
-    const cli = cliPage.match(/<div class="stream-card baseline">(.*?)<div class="stream-bar-wrap">/s)[1];
+    const cli = cliPage.match(/<tr data-stream-tool="lina">(.*?)<\/tr>/s)[1];
     assert.ok(cli.includes(`<strong>${stream.medianMs.toFixed(1)} ms</strong>`));
     assert.ok(cli.includes(`<strong>${stream.rssMib} MiB</strong>`));
-    assert.equal((html.match(/data-load-case=/g) ?? []).length,10);
+    assert.equal((html.match(/data-load-case=/g) ?? []).length,load ? 10 : 0);
+  });
+
+  if (load) test(`Lina ${version} covers both isolated runtimes and every client count`,()=>{
+    assert.equal(load.smoke,false);
+    assert.deepEqual(load.orders,{small:25,batch:50000,stream:250000});
+    assert.equal(load.results.length,8);
     for (const profile of ["small","batch","stream","mixed"]) {
       const mixed = profile === "mixed";
       const runs = load.results.filter(r=>r.profile===profile);
@@ -314,7 +337,7 @@ test("small requests without a baseline retain the paired measurements",()=>{
 test("every small request point has four paired rounds and a downloadable source",()=>{
   for (const { version, requests, load, path } of reports) {
     const page = read(path.slice(1)+"flows/index.html");
-    assert.equal(page.includes('id="small-requests"'), Boolean(requests));
+    assert.equal(/<section\b[^>]*\bid="small-requests"/.test(page), Boolean(requests));
     if (!requests) continue;
     assert.deepEqual(JSON.parse(read("benchmarks/"+version+"/small-requests.json")),requests);
     assert.deepEqual(requests.rounds,["A","B","C","D"]);
@@ -370,7 +393,8 @@ test("every small request point has four paired rounds and a downloadable source
     const sizes = requests.rows.flatMap(row=>row.orders===null ? [] : [row.orders]);
     const intro = page.match(/<p[^>]+id="request-task"[^>]*>(.*?)<\/p>/s)[1];
     assert.ok(intro.includes(`${Math.min(...sizes)} to ${Math.max(...sizes)} orders`));
-    assert.ok(intro.includes(`median requests per second over ${requests.rounds.length} rounds`));
+    assert.ok(intro.includes(`median of ${requests.rounds.length} rounds`));
+    assert.ok(intro.includes("throughput, response time or memory"));
     for (const n of [1,4,8]) {
       const sizes = requests.rows.filter(r=>r.clients===n && r.orders!==null).map(r=>r.orders);
       assert.deepEqual(sizes,n===1 ? [1,2,3,4,5,6,7,8,9,10,15,20,25] : [1,5,9,10,11,12,13,14,15,16,18,20,25]);

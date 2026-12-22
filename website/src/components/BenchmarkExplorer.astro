@@ -2,14 +2,12 @@
 import Icon from "./Icon.astro";
 import Tool from "./Tool.astro";
 import type { reports } from "../benchmarks.mjs";
-import {median, stats} from "../lib/benchmark-summary";
 
 type Report = (typeof reports)[number];
 interface Props { report: Report; mule: boolean; engines: Report["bench"]["engines"] }
 const {report, mule, engines} = Astro.props;
 const {bench} = report;
 const transforms = bench.workloads.filter(w => w.id !== "startup");
-const categories = ["All", "JSON", "Multi-format", "Streaming", ...(mule ? [] : ["Startup"])];
 const ids = new Set(engines.map(e => e.id));
 const select = (values: object) => Object.fromEntries(Object.entries(values).filter(([id]) => ids.has(id)));
 const workloads = (mule ? transforms : bench.workloads).map(w => ({
@@ -19,85 +17,43 @@ const workloads = (mule ? transforms : bench.workloads).map(w => ({
 }));
 const scaling = bench.scaling.map(p => ({...p, results: select(p.results)}));
 const scalingEngines = engines.filter(e => scaling.every(p => e.id in p.results));
-const cliRatio = (engine: string) => {
-  const pairs = transforms.filter(w => engine in w.results);
-  return {
-    median: median(pairs.map(w => stats(w.results, engine).medianMs / w.results.lina.medianMs)),
-    count: pairs.length,
-  };
-};
-const ratios = mule ? null : { dw: cliRatio("dataweave"), jaq: cliRatio("jaq") };
+const categories = [...new Set(workloads.map(w => w.category))];
 ---
 <section class="bench-section" id="explorer" aria-labelledby="explorer-heading">
-  <div class="section-head">
-    <div>
-      <span class="eyebrow"><Icon name="chart-bar" weight="duotone" size={18}/> {mule ? "Mule flows" : "Command-line tools"}</span>
-      <h2 id="explorer-heading">{mule ? "Compare flow components" : "Compare tools by workload"}</h2>
-      <p>Choose an input and inspect the scripts that produce the same result.</p>
-    </div>
+  <h2 id="explorer-heading" class:list={{"sr-only":!mule}}>{mule ? "Compare flow components" : "Compare tools by workload"}</h2>
+  <div class="explorer-controls">
+    <label class="workload-label" for="workload">Workload</label>
+    <select id="workload" autocomplete="off">
+      {categories.map(category => (
+        <optgroup label={category}>
+          {workloads.filter(w => w.category === category).map(w => (
+            <option value={w.id} selected={w.id === "json-filter"}>{w.name}</option>
+          ))}
+        </optgroup>
+      ))}
+    </select>
     <div class="control-bar">
       <div class="segmented" role="group" aria-label="Metric">
         <button type="button" data-metric="time" aria-pressed="true">Wall time</button>
         {!mule && <button type="button" data-metric="rss" aria-pressed="false">Peak RAM</button>}
         <button type="button" data-metric="throughput" aria-pressed="false">MiB/s</button>
       </div>
-      <div class="segmented" role="group" aria-label="Chart scale">
-        <button type="button" data-scale="linear" aria-pressed="true">Linear</button>
-        <button type="button" data-scale="log" aria-pressed="false">Log</button>
-      </div>
+      <label class="log-scale"><input type="checkbox" id="log-scale" autocomplete="off"/> Log scale</label>
     </div>
   </div>
-  {ratios && (
-    <p class="bench-context" id="cli-ratios">
-      Across {ratios.dw.count} shared transforms, DataWeave CLI took <strong>{ratios.dw.median.toFixed(1)}×</strong> as long as Lina CLI
-      at the median. For jaq, the median was <strong>{ratios.jaq.median.toFixed(1)}×</strong> across {ratios.jaq.count} transforms.
-      Both comparisons exclude the startup-only test.
-    </p>
-  )}
-  <div class="category-pills" role="group" aria-label="Filter workloads by category">
-    {categories.map((cat, idx) => (
-      <button type="button" data-category={cat} aria-pressed={idx === 0 ? "true" : "false"}>{cat}</button>
-    ))}
-  </div>
-
-  <div class="workload-grid" role="group" aria-label="Select a benchmark workload">
-    {workloads.map(w => (
-      <button
-        type="button"
-        class="workload-tab"
-        data-workload={w.id}
-        data-workload-category={w.category}
-        aria-pressed={w.id === "json-filter" ? "true" : "false"}
-      >
-        <span class="workload-tab-top">
-          <span class="workload-tab-name">{w.name}</span>
-          <span class="workload-tab-badge">{w.inputFormat}</span>
-        </span>
-        <span class="workload-tab-meta">{w.inputLabel}</span>
-      </button>
-    ))}
-  </div>
-
   <div class="explorer-card">
-    <div class="explorer-header">
-      <div>
-        <h3 id="exp-title">JSON filter &amp; reshape</h3>
-        <p id="exp-desc"></p>
-      </div>
-      <div class="explorer-pills">
-        <span class="meta-pill" id="exp-format"></span>
-        <span class="meta-pill" id="exp-size"></span>
-      </div>
+    <div class="explorer-header" role="status">
+      <p id="exp-desc"></p>
+      <span id="exp-meta"></span>
     </div>
-
     <div class="bars" id="exp-bars"></div>
     <p class="outlier-callout" id="exp-outlier" hidden></p>
     <div class="unsupported-note" id="exp-unsupported" hidden></div>
 
     <div class="code-compare">
       <div class="code-compare-bar">
-        <h4>{mule ? "Flow components" : "Scripts"}</h4>
-        <div class="segmented" id="compare-tabs" hidden={mule} role="group" aria-label="Engine script to compare with Lina"></div>
+        <h3>{mule ? "Flow components" : "Scripts"}</h3>
+        <label hidden={mule}>Compare Lina with <select id="compare-engine" aria-label="Engine script to compare with Lina" autocomplete="off"></select></label>
       </div>
       <div class="code-panels">
         <div class="code-box">

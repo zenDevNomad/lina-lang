@@ -9,7 +9,7 @@ import Icon from "../../components/Icon.astro";
 import Tool from "../../components/Tool.astro";
 import { withBase } from "../../site.mjs";
 import { reports } from "../../benchmarks.mjs";
-import { benchmarkSummary } from "../../lib/benchmark-summary";
+import { benchmarkSummary, fmtMs } from "../../lib/benchmark-summary";
 import downloads from "../../generated/downloads.json";
 import "../../styles/benchmarks.css";
 
@@ -24,28 +24,34 @@ export function getStaticPaths() {
 interface Props { index: number; view: "" | "cli" | "flows"; base: string }
 const {index, view, base} = Astro.props;
 const report = reports[index];
+const study = index === 0 && !report.requests ? reports.find(r => r.requests) : null;
+const concurrent = index === 0 && !report.load ? reports.find(r => r.load) : null;
 const {bench, load, version, requests} = report;
 const summary = benchmarkSummary(report, "mule-lina", "mule-dw");
-const {runtime, small} = summary;
+const {runtime, small, streamLina, streamOrders, flowRows, flowRatio} = summary;
+const sortScript = bench.workloads.find(w => w.id === "json-sort")!.scripts.dataweave!;
+const projectsFirst = sortScript.indexOf("map (o)") >= 0 && sortScript.indexOf("map (o)") < sortScript.indexOf("orderBy");
 const mule = view === "flows";
 const suffix = view ? view + "/" : "";
 const engines = bench.engines.filter(e => Boolean(e.sharedJvm) === mule);
 const titles = { "": "Benchmarks", cli: "Command-line benchmarks", flows: "Mule flow benchmarks" };
 const descriptions = {
   "": "Command-line timings include starting a new process. Mule timings measure requests in an application that’s already running.",
-  cli: `Compare ${engines.length} tools on the same files. Each run includes process startup, parsing, transformation and writing the result.`,
-  flows: `Compare the Lina connector and DataWeave in Mule ${runtime.muleRuntimeVersion}. Both flows run in a warmed application. Timing includes reading the entire result and excludes HTTP.`,
+  cli: `Each of the ${engines.length} tools starts a new process. Timings include startup, parsing, transformation and writing the result.`,
+  flows: `Lina and DataWeave run in a warm Mule ${runtime.muleRuntimeVersion} application. Timings include reading the full result and exclude HTTP.`,
 };
 const topics = {
-  cli: [["explorer","Scripts"],["scaling","Scaling"],["streaming","Streaming"],["all-results","Results"]],
-  flows: [...(requests ? [["small-requests","Small requests"]] : []),["warm-flows","Serial flows"],["load-benchmarks","Under load"],["explorer","Scripts"],["scaling","Scaling"]],
+  cli: [["explorer","Compare tools"],["scaling","Scaling"],["streaming","Streaming"],["all-results","All results"]],
+  flows: [["warm-flows","Serial flows"],...(requests ? [["small-requests","Small requests"]] : []),...(load ? [["load-benchmarks","Under load"]] : []),["explorer","Scripts"],["scaling","Scaling"]],
 };
 const runtimes = [
-  { id: "cli", name: "Command-line tools", icon: "terminal", intro: "Compare elapsed time, throughput and peak memory for a single command." },
-  { id: "flows", name: "Mule flows", icon: "plugs-connected", intro: "Compare the Lina connector and DataWeave by request size and number of clients." },
+  { id: "cli", name: "Command-line tools", icon: "terminal", value: fmtMs(streamLina.medianMs),
+    intro: `Lina’s median time to filter and stream ${streamOrders} JSON orders, including startup.` },
+  { id: "flows", name: "Mule flows", icon: "plugs-connected", value: `${flowRatio.toFixed(1)}×`,
+    intro: `Median ratio of DataWeave time to Lina time across ${flowRows.length} workloads, one request at a time.` },
 ] as const;
 ---
-<Site title={`${titles[view]} (${version})`} current="Benchmarks" description={descriptions[view]}>
+<Site title={`${titles[view]} (${version})`} current="Benchmarks" description={descriptions[view]} canonicalPath={withBase(report.path + suffix)}>
   <div class="read-width benchmarks">
     {index > 0 && (
       <p class="archive-banner">Archived snapshot · Lina {version} ·
@@ -60,17 +66,17 @@ const runtimes = [
         <span><Icon name="cpu" size={16}/> {bench.hardware.cpu} · {bench.hardware.cores} cores · {bench.hardware.ramGb} GB</span>
         <span><Icon name="calendar-blank" size={16}/>{view ? (mule ? runtime.measuredAt : bench.generatedAt) :
           bench.generatedAt === runtime.measuredAt ? bench.generatedAt : `CLI ${bench.generatedAt} · Mule ${runtime.measuredAt}`}</span>
-        {reports.length > 1 && <a href="#benchmark-archive">Archive ({reports.length})</a>}
+        {view && reports.length > 1 && <a href="#benchmark-archive">Archive</a>}
       </div>
     </header>
 
     {!view ? (
       <nav class="bench-contexts" aria-label="Choose a runtime">
-        {runtimes.map(({id, name, icon, intro}) => (
+        {runtimes.map(({id, name, icon, intro, value}) => (
           <div class="runtime-card">
             <a class="runtime-link" href={withBase(base + id + "/")}>
-              <Icon name={icon} weight="duotone" size={34}/>
-              <strong>{name} <Icon name="arrow-right" size={23}/></strong>
+              <strong><Icon name={icon} weight="duotone" size={25}/>{name} <Icon name="arrow-right" size={22}/></strong>
+              <b class="runtime-value">{value}</b>
               <span>{intro}</span>
             </a>
             <div class="topic-links">
@@ -86,17 +92,24 @@ const runtimes = [
           <a href={withBase(base)}>Overview</a>
           {runtimes.map(({id, name, icon}) =>
             <a href={withBase(base + id + "/")} aria-current={id === view ? "page" : undefined}>
-              <Icon name={icon} size={19}/>{name}
+              <Icon name={icon} size={19}/>{id === "cli" ? <><span class="wide-name">{name}</span><span class="short-name">CLI tools</span></> : name}
             </a>)}
-        </nav>
-        <nav class="bench-index" aria-label="Benchmark sections">
-          {topics[view].map(([anchor,label]) => <a href={"#" + anchor}>{label}</a>)}
-          <a href="#methodology">Method</a>
+          <details class="bench-index">
+            <summary>Sections <Icon name="caret-down" size={14}/></summary>
+            <div>
+              {topics[view].map(([anchor,label]) => <a href={"#" + anchor}>{label}</a>)}
+              <a href="#methodology">Method</a>
+            </div>
+          </details>
         </nav>
         {mule && <>
+          <FlowResults summary={summary} inlinePlans={report.inlinePlans} projectsFirst={projectsFirst}/>
           {requests && small && <SmallRequests experiment={requests} chart={small}/>}
-          <FlowResults summary={summary} inlinePlans={report.inlinePlans}/>
-          <LoadBenchmarks load={load}/>
+          {(study || concurrent) && <div class="more-measurements bench-context">
+            {study && <a id="small-requests" href={withBase(study.permalink + "flows/#small-requests")}>Small requests (1–25 orders) · Lina {study.version}</a>}
+            {concurrent && <a id="load-benchmarks" href={withBase(concurrent.permalink + "flows/#load-benchmarks")}>Concurrent requests · Lina {concurrent.version}</a>}
+          </div>}
+          {load && <LoadBenchmarks load={load}/>}
         </>}
         <BenchmarkExplorer report={report} mule={mule} engines={engines}/>
         {!mule && <CliResults summary={summary} cli={engines} count={bench.workloads.length}/>}
@@ -104,7 +117,7 @@ const runtimes = [
           <div class="section-head">
             <div>
               <span class="eyebrow"><Icon name="flask" weight="duotone" size={18}/> Method</span>
-              <h2 id="method-heading">Tools, versions and measurement procedure</h2>
+              <h2 id="method-heading">How we measured</h2>
             </div>
           </div>
 
@@ -112,6 +125,7 @@ const runtimes = [
             {bench.hardware.cpu} · {bench.hardware.cores} cores · {bench.hardware.ramGb} GB · {bench.hardware.os}
             {mule && ` · Mule ${runtime.muleRuntimeVersion} · Java ${runtime.javaVersion}`}
           </p>
+          {"conditions" in bench && <p class="bench-context">{bench.conditions}</p>}
           <div class="method-grid">
             <div class="method-card">
               <h3>Tested engines</h3>
@@ -144,28 +158,44 @@ const runtimes = [
             </div>
 
             <div class="method-card">
-              <h3>How we measured</h3>
+              <h3>Procedure</h3>
               <ul class="method-list">
                 {mule ? <>
                   <li><strong>Warm flows.</strong> Transform Message and the connector alternate in Mule {runtime.muleRuntimeVersion}. Both receive five warmups and seven timed runs per case. The 25-order case uses 20 warmups and 31 timed runs.</li>
-                  <li><strong>Memory.</strong> The serial timings share one JVM. The <a href="#load-benchmarks">concurrent tests</a> isolate each engine to measure memory.</li>
-                  <li><strong>Concurrent tests.</strong> Each client count gets six seconds of warmup followed by 15 seconds of load, or 300 seconds for the mix. Overall rates include the time to finish outstanding requests. Each interval counts responses completed within it. The harness verifies one output per input against an independent JavaScript transform and checks every response against its checksum. Run <code>node website/scripts/run-load-benchmarks.mjs</code> separately.</li>
+                  <li><strong>Memory.</strong> The serial timings share one JVM. {load
+                    ? <>The <a href="#load-benchmarks">concurrent tests</a> isolate each engine to measure memory.</>
+                    : <>These timings cannot separate each engine’s memory use.</>}</li>
+                  {load && <li><strong>Concurrent tests.</strong> Each client count gets six seconds of warmup followed by 15 seconds of load, or 300 seconds for the mix. Overall rates include the time to finish outstanding requests. Each interval counts responses completed within it. The harness verifies one output per input against an independent JavaScript transform and checks every response against its checksum. Run <code>node website/scripts/run-load-benchmarks.mjs</code> separately.</li>}
                 </> : <>
                   <li><strong>CLI runs.</strong> Each run starts a fresh process. After one discarded warmup, the harness reports median wall time and the highest peak RSS recorded by <code>os.wait4</code> across 3 to {bench.runsPerCase} trials.</li>
                   <li><strong>Memory.</strong> Peak RSS includes the runtime, parser and writer as well as the data in memory.</li>
                 </>}
+                <li><strong>Sorting.</strong> {projectsFirst
+                  ? <>Lina and DataWeave keep only the ID, region and total before sorting 25,000 orders by total. Both return the same top 100.</>
+                  : <>This archived run sorted complete orders in DataWeave. Selecting the three output fields first reduces the work. See the <a href={withBase("/benchmarks/" + suffix + "?workload=json-sort#explorer")}>revised comparison</a>.</>}
+                </li>
+                {bench.workloads.find(w => w.id === "csv-to-json")!.scripts.lina!.includes("streaming=true") &&
+                  <li><strong>CSV.</strong> Lina and DataWeave use streaming readers. {mule
+                    ? <>The event carries <code>application/csv; streaming=true</code>. Transform Message uses <code>deferred=true</code> and the connector enables streaming. Both timers include reading the full output.</>
+                    : <>DataWeave uses the default JSON writer. The deferred writer produced an empty file with this CLI.</>}</li>}
                 <li><strong>Validation.</strong> The harness checks the last output of each transform and scaling input against Lina CLI. JSON comparisons ignore key order and round numbers to four decimals. XML comparisons ignore declarations and whitespace between tags.</li>
-                <li><strong>Builds.</strong> {runtime.workerRevision
-                  ? <>The connector bundles <a href={`https://github.com/zenDevNomad/lina-lang/tree/${runtime.workerRevision}`}>Lina {runtime.workerRevision.slice(0, 12)}</a>.</>
+                <li><strong>Builds.</strong> {!mule ? <>The measured CLI was Lina {version}.</> : runtime.workerRevision
+                  ? <>{runtime.connectorRevision ? "The connector" : "The local connector build"} bundles <a href={`https://github.com/zenDevNomad/lina-lang/tree/${runtime.workerRevision}`}>Lina {runtime.workerRevision.slice(0, 12)}</a>.</>
                   : "bundled" in runtime && runtime.bundled
                   ? <>The CLI and connector used the same bundled Lina {version} executable. The connector used its default worker selection.</>
                   : <>The CLI and connector used the same local Lina {version} binary via <code>serveBinary</code>.</>}
                   {" "}{"workerSha256" in runtime && <>The measured executable’s SHA-256 starts with <code>{runtime.workerSha256.slice(0, 12)}</code>. </>}
-                  The <a href={withBase("/download/")}>signed CLI download</a> is Lina {downloads.version}, built from <code>{downloads.revision.slice(0, 12)}</code>.</li>
-                <li><strong>Full suite.</strong> The command below measures CLI and serial flow timings. Install the listed <a href={withBase(base + "cli/#methodology")}>CLI tools</a>, Node.js, Python 3 and Java 17. Check out the connector next to the language repository. Its Maven wrapper needs access to Mule EE dependencies. Set <code>VECTOR_BIN</code> and <code>JSONATA_PATH</code> to the Vector executable and JSONata module.</li>
+                  {runtime.workerRevision === downloads.revision
+                    ? <>This is the <a href={withBase("/download/")}>signed download</a> for macOS on Apple silicon.</>
+                    : <>The current <a href={withBase("/download/")}>signed download</a> is Lina {downloads.version}.</>}</li>
               </ul>
+              <h3>Run the {mule ? "CLI and serial flow benchmarks" : "CLI benchmarks"}</h3>
+              <p>Install {mule ? <a href={withBase(base + "cli/#methodology")}>the CLI tools</a> : "the tools listed here"}, Node.js, Python 3 and Java 17.
+                Put the commands on your <code>PATH</code>. Set <code>VECTOR_BIN</code> to the Vector executable and <code>JSONATA_PATH</code> to the JSONata module.</p>
+              {mule && <p>Check out the connector next to the language repository. Its Maven wrapper needs access to Mule EE dependencies.</p>}
+              <p>From the root of the Lina repository, run</p>
               <div class="repro-cmd">
-                <code id="repro-command">node website/scripts/run-benchmarks.mjs --with-mule</code>
+                <code id="repro-command">{mule ? "node website/scripts/run-benchmarks.mjs --with-mule results.json" : "node website/scripts/run-benchmarks.mjs cli-results.json"}</code>
                 <Tool id="copy-repro" class="copy-bench" icon="copy" label="Copy benchmark command"/>
               </div>
               <div class="method-links">
@@ -173,8 +203,8 @@ const runtimes = [
                   {runtime.connectorRevision && <a class="inline-link" href={`https://github.com/zenDevNomad/mule-lina-connector/blob/${runtime.connectorRevision}/src/test/resources/bench-mule-config.xml`}>Measured Mule flows <Icon name="arrow-right" size={16}/></a>}
                   <a class="inline-link" href={withBase("/embedding/mulesoft/")}>MuleSoft connector guide <Icon name="arrow-right" size={16}/></a>
                 </>}
-                <a class="inline-link" href={withBase("/playground/")}>Try Lina in the browser <Icon name="arrow-right" size={16}/></a>
-                <a class="inline-link" href={withBase("/download/")}>Download the CLI <Icon name="arrow-right" size={16}/></a>
+                <a class="inline-link" href={`https://github.com/zenDevNomad/lina-lang/blob/main/website/src/generated/${index ? "benchmarks/" + version + "/" : ""}benchmarks.json`}>Raw timings <Icon name="arrow-up-right" size={16}/></a>
+                <a class="inline-link" href="https://github.com/zenDevNomad/lina-lang/blob/main/website/scripts/run-benchmarks.mjs">Benchmark source <Icon name="arrow-up-right" size={16}/></a>
                 <a class="inline-link" href="https://github.com/zenDevNomad/lina-lang/blob/main/docs/performance.md">Engineering performance notes <Icon name="arrow-right" size={16}/></a>
               </div>
             </div>
@@ -193,7 +223,7 @@ const runtimes = [
             <strong>{report.version} {i === 0 && <small>Latest</small>} {i === index && <small>Viewing</small>}</strong>
             <time datetime={report.bench.generatedAt}>{report.bench.generatedAt}</time>
             <span>{report.bench.hardware.cpu}</span>
-            <span>{view === "cli" ? "Command-line tools" : <>{report.requests && "Small requests, "}Mule flows, load{!view && ", CLI"}</>}</span>
+            <span>{view === "cli" ? "Command-line tools" : <>{report.requests && "Small requests, "}Mule flows{report.load && ", load"}{!view && ", CLI"}</>}</span>
             <a href={withBase(report.permalink + suffix)} aria-current={i === index ? "page" : undefined}>
               {i === index ? "Current" : "View snapshot"}<span class="sr-only"> {report.version}</span>
             </a>

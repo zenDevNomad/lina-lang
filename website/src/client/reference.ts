@@ -8,6 +8,8 @@ const link = (id: string) => get(id) as HTMLAnchorElement;
 const base = import.meta.env.BASE_URL.replace(/\/$/,"");
 const root = document.querySelector<HTMLElement>(".reference")!;
 const list = get("function-list");
+const matches = get("matches");
+const totals = matches.textContent;
 const query = get("function-query") as HTMLInputElement;
 const moduleSelect = get("module") as HTMLSelectElement;
 const all = Array.from(list.querySelectorAll("a")).map((el,i) => {
@@ -96,10 +98,8 @@ function select(item:Item, open=false) {
   if (open) {
     root.classList.add("selected");
     item.el.scrollIntoView({block:"nearest"});
-    if (mobile.matches) {
-      window.scrollTo(0,0);
-      get("entry-name").focus({preventScroll:true});
-    }
+    if (mobile.matches) window.scrollTo(0,0);
+    if (document.activeElement!==document.body) get("entry-name").focus({preventScroll:true});
   }
 }
 
@@ -111,8 +111,9 @@ function search(prefer?:Item) {
     words.every(word=>item.text.includes(word)));
   hits.sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name,"en"));
   list.replaceChildren(...hits.map(item=>item.el));
-  get("matches").textContent=hits.length===1?"1 entry":`${hits.length} entries`;
-  get("clear").hidden=!text&&!moduleSelect.value;
+  const filtered=!!(text||moduleSelect.value);
+  matches.textContent=filtered ? (hits.length===1?"1 match":`${hits.length} matches`) : totals;
+  get("clear").hidden=!filtered;
   get("entry").hidden=!hits.length;
   list.toggleAttribute("data-empty",!hits.length);
   get("no-entry").hidden=!!hits.length;
@@ -134,6 +135,8 @@ function browse() {
     }
     get("entry").hidden=false;
     select(selected,true);
+  } else if (!location.hash && current && root.classList.contains("selected")) {
+    showList();
   } else {
     if (location.hash) toast("This reference link is unknown. Showing map instead.");
     root.classList.remove("selected");
@@ -154,10 +157,13 @@ get("clear").onclick=get("reset-search").onclick=()=>{
   filter();
   query.focus();
 };
-get("go-back").onclick=()=>{
+function showList() {
   root.classList.remove("selected");
-  history.replaceState(null,"",location.pathname);
   current?.el.focus();
+}
+get("go-back").onclick=()=>{
+  history.replaceState(null,"",location.pathname);
+  showList();
 };
 list.onclick=(event)=>{
   const anchor=(event.target as HTMLElement).closest("a");

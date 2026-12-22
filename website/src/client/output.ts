@@ -3,9 +3,9 @@ import { renderTree } from "./result-tree";
 import { compare } from "./comparison";
 import { byId, click, format, size, download } from "./lab-ui";
 import { copy } from "./feedback";
-import type { Resource, Result } from "./engine";
+import type { Problem, Resource, Result } from "./engine";
 
-export function createOutput(jump: (line: number, column?: number) => void) {
+export function createOutput(jump: (problem: Problem) => void) {
   const editor = new Editor({parent:byId("result-editor"), label:"Result",readOnly:true});
   const tree = byId("tree"), issue = byId("issue"), log = byId("console");
   const treeButton = byId<HTMLButtonElement>("view-tree");
@@ -30,6 +30,9 @@ export function createOutput(jump: (line: number, column?: number) => void) {
   let active = "result";
   function select(view: string) {
     active = view;
+    const label = view === "result" ? "Output" : byId("view-"+view).firstChild!.textContent!.trim();
+    byId("preview-label").textContent = view === "result" ? "Expand" : label;
+    byId("expand-result").setAttribute("aria-label","Expand " + label.toLowerCase());
     for (const id of tabs) byId("view-"+id).setAttribute("aria-pressed", String(id === active));
     byId("result-editor").hidden = view !== "result" || !output;
     issue.hidden = view !== "result" || !!output;
@@ -64,8 +67,8 @@ export function createOutput(jump: (line: number, column?: number) => void) {
       const language = binary ? "" : result.mime;
       byId("output-format").textContent = (type?.name.toUpperCase() ?? result.mime) + (binary ? " · Base64" : "");
       byId("output-size").textContent = size(text,binary);
-      const time = result.elapsed < 1 ? "<1" : result.elapsed.toFixed(1);
-      status(`Done · ${time} ms`, "good");
+      const time = result.elapsed === undefined ? "" : ` · ${result.elapsed < 1 ? "<1" : result.elapsed.toFixed(1)} ms`;
+      status(`Done${time}`, "good");
       treeButton.disabled = type?.name !== "json" || text.length > 256000;
       treeButton.title = treeButton.disabled ? "Tree view is available for JSON results up to 256k characters" : "View the JSON tree";
       editor.show("result", text,language);
@@ -74,11 +77,19 @@ export function createOutput(jump: (line: number, column?: number) => void) {
       const { error } = result;
       status(`Error · ${error.code}`,"error");
       byId("issue-title").textContent = error.message;
-      byId("diagnostic").textContent = error.rendered === error.message ? "" : error.rendered;
+      const heading = `error[${error.code}]: ${error.message}\n`;
+      const details = error.rendered.startsWith(heading) ? error.rendered.slice(heading.length) : error.rendered;
+      const diagnostic = byId("diagnostic");
+      diagnostic.textContent = details === error.message ? "" : details.trimEnd();
+      diagnostic.hidden = !diagnostic.textContent;
+      const help = byId<HTMLAnchorElement>("error-help");
+      help.hidden = !/^L[A-Z]\d{3}$/.test(error.code);
+      help.hash = error.code.toLowerCase();
+      help.querySelector("span")!.textContent = "About " + error.code;
       byId("jump").hidden = !error.line;
       if (error.line) {
         byId("jump").textContent = "Go to line " + error.line;
-        click("jump", () => jump(error.line!,error.column));
+        click("jump", () => jump(error));
       }
       byId("output-format").textContent = "";
       byId("output-size").textContent = "";

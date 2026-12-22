@@ -1,37 +1,28 @@
 ---
-title: Lina documentation
-description: Learn the language, transform your first payload, and look up syntax, formats, and host libraries.
+title: Documentation
+tableOfContents: false
+description: Start with a CSV to JSON mapping, learn by editing scripts, or find a guide for your data format or application.
 ---
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-Lina is a language for transforming data between systems. Write the mapping in a `.lina` file, check it on its own and run it wherever the data arrives.
-
-## Start with one row
-
-A scale sends the row `007,750`. The carrier wants parcel `007` and a weight of `0.75` kg.
-[Try the mapping](/lina/playground/#example=parcel) or [download the CLI](/lina/download/). The archive includes the script, input and a test. In the extracted folder, run the following commands after installation.
-
-```sh
-lina check parcel.lina
-lina run -f parcel.lina -i payload=parcels.csv
-lina test parcel.case.yaml
-```
-
-The [quickstart](/lina/getting-started/quickstart/) explains why the ID keeps its leading zeros and how to tell a bad row from a mistake in the script. The [interactive tutorial](/lina/tutorial/) gives you a sample input and checks each change.
-
-## Working with real files
-
-- [Read and write formats](/lina/formats/). Specify how to read a date or how to write CSV for a particular spreadsheet.
-- [Join two inputs](/lina/cookbook/join-two-inputs/). Look up related records by ID.
-- [Check an input against a schema](/lina/cookbook/validate-against-a-schema/). Reject data that breaks an agreed contract.
-- [Inspect a streaming plan](/lina/guide/streaming/). Find out whether a script can process records as they arrive.
-
-## Running Lina
-
 <CardGrid>
-  <LinkCard title="Command line" description="Install the CLI and run files or read from standard input." href="/lina/getting-started/installation/" />
-  <LinkCard title="Embedding" description="Compile a script once and supply new input on each call." href="/lina/embedding/" />
-  <LinkCard title="Cookbook" description="Find a working recipe for a join, report or conversion." href="/lina/cookbook/" />
-  <LinkCard title="Reference" description="Search the standard library and run the examples." href="/lina/reference/" />
+  <LinkCard title="Quickstart" description="Convert CSV to JSON, catch a bad row and test the mapping from the command line." href="/lina/getting-started/quickstart/" />
+  <LinkCard title="Interactive tutorial" description="Learn by editing short scripts in your browser. Start with a string or jump to a chapter." href="/lina/tutorial/" />
 </CardGrid>
+
+## Write a mapping
+
+- [Read and write formats](/lina/formats/) to control dates, delimiters and character encoding.
+- [Join two inputs](/lina/cookbook/join-two-inputs/) to look up related records by ID.
+- [Validate data against a schema](/lina/cookbook/validate-against-a-schema/) before mapping it.
+- [Inspect a streaming plan](/lina/guide/streaming/) to see which steps can process records as they arrive.
+
+## Run it
+
+[Install the CLI](/lina/getting-started/installation/) to run files and read from standard input.
+To reuse a mapping in an application, [choose a host library](/lina/embedding/) and compile the script once.
+
+## Look something up
+
+[Search functions](/lina/reference/) by name or description, [find a recipe](/lina/cookbook/) or [look up an error code](/lina/reference/error-codes/).

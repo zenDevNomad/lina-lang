@@ -29,6 +29,7 @@
   --token-number: #964600;
   --token-field: #115c9b;
   --height: 72px;
+  --nav-gutter: max(4.5vw, (100vw - 1392px) / 2);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -60,7 +61,7 @@
 :where(a, button, input, select, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--focus); outline-offset: 3px;
 }
-@media (max-width: 54rem) { :root { --height: 64px; } }
+@media (max-width: 54rem) { :root { --height: 64px; --nav-gutter: 16px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

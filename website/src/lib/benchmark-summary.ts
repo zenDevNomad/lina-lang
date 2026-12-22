@@ -26,9 +26,11 @@ export function benchmarkSummary({ bench, requests, load }: (typeof reports)[num
   }));
   const flowRatio = median(flowRows.map(row => row.peer.medianMs / row.lina.medianMs));
   const streamCase = transforms.find(w => w.id === "json-stream")!;
+  const rows = "rows" in streamCase ? streamCase.rows : load?.orders.stream;
+  if (typeof rows !== "number" || rows <= 0) throw new Error("Missing streaming input size");
   return {
     transforms, runtime, flowRows, flowRatio, streamCase, streamLina: streamCase.results.lina,
-    streamOrders: load.orders.stream.toLocaleString("en-US"),
+    streamOrders: rows.toLocaleString("en-US"),
     small: requests ? summarize(requests) : null,
   };
 }

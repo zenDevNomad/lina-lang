@@ -10,15 +10,14 @@ const modules = Array.from(new Set(catalogue.map(row=>row.module))).sort();
 const functionCount = catalogue.filter(row=>!row.constant).length;
 const description = `Search ${functionCount} functions and ${catalogue.length-functionCount} constants across ${modules.length} Lina modules. See signatures, real inputs, results and examples you can run.`;
 ---
-<Site app title="Function reference" current="Reference" description={description}>
+<Site app title="Function reference" current="Functions" description={description}>
   <div class="reference">
     <aside class="finder" aria-labelledby="finder-title">
       <div class="finder-top">
         <h1 id="finder-title">Function reference</h1>
-        <p>{functionCount} functions · {catalogue.length-functionCount} constants · {modules.length} modules</p>
         <label class="find-function">
           <Icon name="magnifying-glass" size={20}/>
-          <input id="function-query" type="search" placeholder="Search functions…" aria-label="Search functions" autocomplete="off" spellcheck="false"/>
+          <input id="function-query" type="search" placeholder="Name or description" aria-label="Search functions" autocomplete="off" spellcheck="false"/>
           <kbd>/</kbd>
         </label>
         <div class="module-picker">
@@ -30,7 +29,7 @@ const description = `Search ${functionCount} functions and ${catalogue.length-fu
           <Icon name="caret-down" size={15}/>
         </div>
       </div>
-      <div class="group-label"><span id="matches" role="status">All entries</span><button id="clear" hidden>Clear</button></div>
+      <div class="group-label"><span id="matches" role="status">{functionCount} functions · {catalogue.length-functionCount} constants</span><button id="clear" hidden>Clear</button></div>
       <nav class="function-list" id="function-list" aria-label="Functions and constants">
         {catalogue.map(entry=>
           <a href={`#${entry.page}/${encodeURIComponent(entry.name)}`} data-module={entry.module}>
@@ -42,8 +41,8 @@ const description = `Search ${functionCount} functions and ${catalogue.length-fu
     </aside>
     <div class="detail" id="detail">
       <nav class="see-also" aria-label="More reference material">
-        <button class="inline-link" id="go-back"><Icon name="arrow-left" size={16}/> All functions</button>
-        <a href={withBase("/reference/spec/")}>Language spec</a>
+        <button class="inline-link" id="go-back"><Icon name="arrow-left" size={16}/> Functions</button>
+        <a href={withBase("/reference/spec/")} aria-label="Language spec"><span>Language </span>spec</a>
         <a href={withBase("/reference/error-codes/")}>Errors</a>
         <a href={withBase("/formats/")}>Formats</a>
       </nav>

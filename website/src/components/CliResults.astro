@@ -15,7 +15,7 @@ const cliStream = [
   { id: "jaq", name: "jaq", mode: "Full array" },
   { id: "jq", name: "jq", mode: "Full array" },
   { id: "miller", name: "Miller (mlr)", mode: "JSON array input" },
-  { id: "dataweave", name: "DataWeave", mode: "Input streaming=true" },
+  { id: "dataweave", name: "DataWeave", mode: "streaming=true" },
 ].map(card => ({ ...card, result: stats(streamCase.results, card.id) }));
 const streamMaxRss = Math.max(...cliStream.map(c => c.result.rssMib ?? 0));
 const streamMaxTime = Math.max(...cliStream.map(c => c.result.medianMs));
@@ -24,11 +24,11 @@ const streamMaxTime = Math.max(...cliStream.map(c => c.result.medianMs));
   <div class="section-head">
     <div>
       <span class="eyebrow"><Icon name="waves" weight="duotone" size={18}/> Streaming JSON</span>
-      <h2 id="streaming-heading">{streamOrders} orders ({streamCase.inputMib} MiB JSON)</h2>
+      <h2 id="streaming-heading">{streamOrders} orders · {streamCase.inputMib} MiB</h2>
       <p>
         All five commands filter the same JSON array and write a new array. Peak RSS covers the whole process.
         Lina uses <code>--stream</code>. DataWeave uses <code>streaming=true</code> on the input with its default JSON writer.
-        Both write records before the input ends.
+        Both write records before the input ends. <a href="?workload=json-stream#explorer">Compare the scripts</a>
       </p>
       <details class="stream-check">
         <summary>How to verify streaming</summary>
@@ -39,49 +39,33 @@ const streamMaxTime = Math.max(...cliStream.map(c => c.result.medianMs));
     </div>
   </div>
 
-  <div class="stream-grid">
-    {cliStream.map(card => {
-      const st = card.result;
-      const eng = cli.find(e => e.id === card.id)!;
-      const rss = st.rssMib ?? 0;
-      const linaRss = streamLina.rssMib ?? 1;
-      return (
-        <div class:list={["stream-card", { baseline: card.id === "lina" }]}>
-          <div class="stream-card-head">
-            <h3>{card.name}</h3>
-            <span class="stream-mode">{card.mode}</span>
-          </div>
-          <div class="stream-metrics">
-            <div class="stream-metric">
-              <span>Wall time</span>
-              <strong>{fmtMs(st.medianMs)}</strong>
-            </div>
-            <div class="stream-metric">
-              <span>Peak RSS</span>
-              <strong>{rss} MiB</strong>
-            </div>
-          </div>
-          <div class="stream-bar-wrap">
-            <div class="stream-bar-label">
-              <span>Time</span>
-              <span>{(st.medianMs / streamLina.medianMs).toFixed(1)}×</span>
-            </div>
-            <div class="stream-bar-track">
-              <div class="stream-bar-fill" style={`width:${((st.medianMs / streamMaxTime) * 100).toFixed(1)}%;background:${eng.color}`}></div>
-            </div>
-          </div>
-          <div class="stream-bar-wrap">
-            <div class="stream-bar-label">
-              <span>Memory</span>
-              <span>{(rss / linaRss).toFixed(1)}×</span>
-            </div>
-            <div class="stream-bar-track">
-              <div class="stream-bar-fill" style={`width:${Math.max(2, (rss / streamMaxRss) * 100).toFixed(1)}%;background:${eng.color}`}></div>
-            </div>
-          </div>
-        </div>
-      );
-    })}
+  <div class="stream-comparison" role="region" aria-label="Streaming time and memory by tool" tabindex="0">
+    <table>
+      <caption>Ratios compare each tool with Lina on the same input.</caption>
+      <thead>
+        <tr><th scope="col">Tool</th><th scope="col">Wall time</th><th scope="col">Peak RSS</th></tr>
+      </thead>
+      <tbody>
+        {cliStream.map(({id, name, mode, result}) => {
+          const color = cli.find(e => e.id === id)!.color;
+          const time = result.medianMs;
+          const rss = result.rssMib!;
+          return (
+            <tr data-stream-tool={id}>
+              <th scope="row">{name}<span>{mode}</span></th>
+              <td>
+                <div><strong>{fmtMs(time)}</strong> <span>{(time / streamLina.medianMs).toFixed(1)}×</span></div>
+                <div class="stream-track"><i style={`width:${time / streamMaxTime * 100}%;background:${color}`}></i></div>
+              </td>
+              <td>
+                <div><strong>{rss} MiB</strong> <span>{(rss / streamLina.rssMib!).toFixed(1)}×</span></div>
+                <div class="stream-track"><i style={`width:${rss / streamMaxRss * 100}%;background:${color}`}></i></div>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   </div>
 </section>
 

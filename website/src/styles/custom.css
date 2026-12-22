@@ -1,24 +1,33 @@
 :root {
   --sl-font: var(--sans);
   --sl-font-mono: var(--mono);
-  --sl-nav-height: 4.5rem;
+  --sl-nav-height: var(--height);
+  --sl-nav-pad-x: var(--nav-gutter);
+  --sl-menu-button-size: 40px;
+  --sl-nav-gap: 4px;
   --sl-sidebar-width: 19rem;
   --sl-content-width: 50rem;
-  --sl-text-h1: 2.75rem;
-  --sl-text-h2: 2rem;
+  --sl-text-h1: clamp(2rem, 7.8vw, 2.75rem);
+  --sl-text-h2: clamp(1.625rem, 6.6vw, 2rem);
   --sl-text-h3: 1.45rem;
   --sl-text-h4: 1.2rem;
 
   --sl-color-bg: var(--surface);
   --sl-color-bg-nav: var(--surface);
   --sl-color-bg-sidebar: var(--surface);
-  --sl-color-accent-low: #12233f;
   --sl-color-accent: var(--link);
-  --sl-color-accent-high: #d3e4ff;
-  --lina-heading: var(--ink);
-  --lina-current-bg: var(--wash);
-  --lina-code-bg: #161b24;
-  --lina-code-border: #2a3140;
+}
+:root[data-theme="dark"] {
+  --sl-color-black: var(--surface);
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--body);
+  --sl-color-gray-3: var(--dim);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline-shade: var(--rule);
+  --sl-color-accent-low: var(--wash);
+  --sl-color-accent-high: var(--link);
 }
 :root[data-theme="light"] {
   --sl-color-white: var(--ink);
@@ -40,10 +49,6 @@
   --sl-color-accent-low: #e7f0fd;
   --sl-color-accent: var(--link);
   --sl-color-accent-high: var(--link);
-  --lina-heading: var(--ink);
-  --lina-current-bg: var(--wash);
-  --lina-code-bg: #f7f8fa;
-  --lina-code-border: #e1e5ea;
 }
 
 /* ---------- Header ---------- */
@@ -52,6 +57,14 @@
   border-block-end: 1px solid var(--sl-color-hairline);
   padding-block: 0;
 }
+button.sl-menu-button {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  padding: 9px;
+  font-size: 22px;
+}
+button.sl-menu-button:is(:hover, :has(~ :popover-open)) { background:var(--wash); }
 h1, h2, h3 { font-family: var(--display); letter-spacing: -.035em; }
 
 /* ---------- Sidebar ---------- */
@@ -70,10 +83,23 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -.035em; }
 .lina-sidebar-search button[data-open-modal] {
   height: 2.75rem;
   border: 1px solid var(--sl-color-hairline-shade);
-  border-radius: 0.3rem;
+  border-radius: 0.625rem;
   background: var(--sl-color-black);
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
+}
+.lina-sidebar-search button[data-open-modal] > span {
+  display:block;
+}
+@media (max-width:49.99rem) {
+  .lina-sidebar-search button[data-open-modal] {
+    padding-inline: 12px;
+    font-size: 1rem;
+    color: var(--body);
+  }
+  .sidebar-content li :is(summary, a) {
+    min-height: 42px;
+  }
 }
 .lina-sidebar-search button[data-open-modal]:hover {
   border-color: var(--sl-color-accent);
@@ -118,7 +144,7 @@ site-search button[data-open-modal] kbd {
 .sidebar-content .top-level > li > details > summary .large {
   font-weight: 600;
 }
-.sidebar-content a {
+.sidebar-content li a {
   padding: 0.35rem var(--sl-sidebar-item-padding-inline);
   padding-inline-start: calc(var(--sl-sidebar-item-padding-inline) + 1rem);
   border-inline-start: 3px solid transparent;
@@ -126,20 +152,31 @@ site-search button[data-open-modal] kbd {
   color: var(--sl-color-gray-1);
   font-size: var(--sl-text-sm);
 }
-.sidebar-content a:hover {
+.sidebar-content li a:hover {
   color: var(--sl-color-accent);
 }
-.sidebar-content a[aria-current="page"],
-.sidebar-content a[aria-current="page"]:hover,
-.sidebar-content a[aria-current="page"]:focus {
+.sidebar-content li a[aria-current="page"],
+.sidebar-content li a[aria-current="page"]:hover,
+.sidebar-content li a[aria-current="page"]:focus {
   border-inline-start-color: var(--sl-color-accent);
-  background: var(--lina-current-bg);
+  background: var(--wash);
   color: var(--sl-color-accent);
   font-weight: 500;
 }
 .sidebar-content details .top-level,
 .sidebar-content details > ul {
   margin-block: 0.1rem 0.4rem;
+}
+
+/* Let the documentation cards use the available reading width between sidebars. */
+.sl-markdown-content .card-grid:has(.sl-link-card) {
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.sl-markdown-content .sl-link-card {
+  min-width:0;
+  overflow-wrap:anywhere;
+  border-radius:.9rem;
+  box-shadow:none;
 }
 
 /* ---------- Page title and content ---------- */
@@ -156,9 +193,9 @@ site-search button[data-open-modal] kbd {
   border-block-start: 0;
 }
 h1#_top {
-  margin-block-start: 1.75rem;
-  color: var(--lina-heading);
-  font-weight: 800;
+  margin-block-start: 1rem;
+  color: var(--ink);
+  font-weight: 620;
   letter-spacing: -0.025em;
   line-height: 1.12;
 }
@@ -167,15 +204,12 @@ h1#_top {
   line-height: 1.7;
 }
 .sl-markdown-content :is(h2, h3, h4, h5) {
-  color: var(--lina-heading);
-  font-weight: 800;
+  color: var(--ink);
+  font-weight: 620;
   letter-spacing: -0.02em;
 }
 .sl-markdown-content :is(h2, h3, h4, h5):not(:where(.not-content *)) {
   margin-block-start: 2.5rem;
-}
-.sl-markdown-content h2:not(:where(.not-content *)) {
-  margin-block-start: 3.25rem;
 }
 .sl-markdown-content a:not(:where(.not-content *)) {
   color: var(--sl-color-accent);
@@ -186,9 +220,9 @@ h1#_top {
 }
 .sl-markdown-content :not(pre) > code {
   padding: 0.12em 0.4em;
-  border: 1px solid var(--lina-code-border);
+  border: 1px solid var(--line);
   border-radius: 0.2rem;
-  background: var(--lina-code-bg);
+  background: var(--soft);
   color: var(--sl-color-gray-1);
   font-size: 0.875em;
 }
@@ -197,7 +231,7 @@ h1#_top {
 }
 .sl-markdown-content th {
   background: var(--sl-color-gray-7);
-  color: var(--lina-heading);
+  color: var(--ink);
 }
 
 /* ---------- On this page ---------- */
@@ -209,7 +243,7 @@ h1#_top {
   padding-block-start: 1.75rem !important;
 }
 starlight-toc h2 {
-  color: var(--lina-heading) !important;
+  color: var(--ink) !important;
   font-size: var(--sl-text-base) !important;
   font-weight: 700 !important;
 }
@@ -281,3 +315,7 @@ starlight-toc a[aria-current="true"] {
 }
 
 .sl-link-button { border-radius: .5rem; }
+
+/* Keep linked error codes below the fixed docs header. */
+.sl-markdown-content td code[id] { scroll-margin-block-start: calc(var(--sl-nav-height) + 2rem); }
+.sl-markdown-content tr:has(code:target) { background: var(--sl-color-accent-low); }

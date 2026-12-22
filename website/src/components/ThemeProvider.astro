@@ -1,6 +1,8 @@
 <script is:inline>
-  document.documentElement.dataset.theme = "light";
-  try {
-    if (localStorage.getItem("starlight-theme") === "dark") document.documentElement.dataset.theme = "dark";
-  } catch {}
+  {
+    let theme;
+    try { theme = localStorage.getItem("starlight-theme"); } catch {}
+    document.documentElement.dataset.theme = theme === "light" || theme === "dark"
+      ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
 </script>

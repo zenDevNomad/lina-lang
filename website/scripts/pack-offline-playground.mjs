@@ -49,18 +49,7 @@ try {
 
 window.__linaOfflineWorker = () => new OfflineWorker();
 
-// Dark/light mode toggle (matches Navigation.astro)
-const root = document.documentElement;
-const themeBtn = document.querySelector<HTMLButtonElement>(".appearance");
-if (themeBtn) {
-  const sync = () => themeBtn.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-  sync();
-  themeBtn.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("starlight-theme", root.dataset.theme); } catch {}
-    sync();
-  });
-}
+import ${JSON.stringify(join(siteRoot, "src/client/navigation.ts"))};
 `
   );
   const entryPath = join(tempDir, "offline-entry.ts");
@@ -110,7 +99,7 @@ let html = rawHtml;
 // Replace external stylesheet links & module scripts with inline equivalents
 html = html.replace(/<link\s+rel="stylesheet"\s+href="[^"]+"[^>]*>/g, "");
 html = html.replace(/<script\s+type="module"\s+src="[^"]+"[^>]*><\/script>/g, "");
-// Remove inline Navigation script (our IIFE handles theme toggle cleanly)
+// The offline bundle includes the same navigation as the online editor.
 html = html.replace(/<script\s+type="module">[\s\S]*?<\/script>/g, "");
 // Inline favicon & brand logo SVG
 html = html.replace(/href="[^"]*favicon\.svg"/g, `href="${faviconDataUri}"`);

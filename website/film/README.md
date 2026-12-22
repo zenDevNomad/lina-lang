@@ -11,6 +11,12 @@ four layers, animates type, and reads the `mail` example from
 instruments, a propeller, wind, typing and stamp sounds at 48 kHz. All
 scenes are timed in seconds at 24 frames per second.
 
+## Refresh the link preview
+
+The link preview uses the homepage headline from `src/site.mjs` and the plane from
+`public/film/`. To refresh `public/og.png`, run the font and `og` steps below.
+They only require the website dependencies, fonttools and brotli.
+
 ## Render from source
 
 Start in `website` with Node, a Python 3.13 environment and FFmpeg with

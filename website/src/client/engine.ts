@@ -9,15 +9,15 @@ declare global {
 
 export interface Resource { name: string; text: string; mime?: string; binary?: boolean }
 export interface Project { name: string; script: string; inputs: Resource[]; files: Resource[] }
-export interface Problem { code: string; message: string; rendered: string; line?: number; column?: number }
-interface Run { elapsed: number; logs: string[]; warnings: string[] }
+export interface Problem { code: string; message: string; rendered: string; line?: number; column?: number; endLine?: number; endColumn?: number; module?: string | null }
+interface Run { elapsed?: number; logs: string[]; warnings: string[] }
 export type Result = Run & (
   | { ok: true; mime: string; output?: string; outputBase64?: string }
   | { ok: false; error: Problem }
 );
 
 function failure(message: string): Result {
-  return { ok:false, logs:[], warnings:[], elapsed:0, error:{ code:"Browser", message, rendered:message } };
+  return { ok:false, logs:[], warnings:[], error:{ code:"Browser", message, rendered:message } };
 }
 
 // One worker per active page. A new edit replaces a queued job, and a stuck

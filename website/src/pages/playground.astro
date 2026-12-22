@@ -27,11 +27,16 @@ const shortcuts = [
         <Icon name="folder-open" size={20}/><span id="project-name">Untitled</span><Icon name="caret-down" size={14} weight="bold"/>
       </button>
       <div class="run-tools">
-        <Tool id="explain" label="Show explanation" icon="lightbulb" size={21} pressed={true}/>
-        <Tool id="wrap" label="Wrap lines" icon="text-align-left" size={20} pressed={true}/>
-        <button id="auto" type="button" role="switch" aria-checked="true" aria-label="Auto-run">
-          <span class="switch"></span><span>Auto-run</span>
+        <button id="show-settings" class="icon-button" popovertarget="editor-settings" aria-label="Editor settings" title="Editor settings">
+          <Icon name="sliders-horizontal" size={21}/>
         </button>
+        <div id="editor-settings">
+          <Tool id="explain" label="Example guide" icon="lightbulb" size={21} pressed={true}/>
+          <Tool id="wrap" label="Wrap lines" icon="text-align-left" size={20} pressed={true}/>
+          <button id="auto" type="button" role="switch" aria-checked="true" aria-label="Auto-run">
+            <span class="switch"></span><span>Auto-run</span>
+          </button>
+        </div>
         <button type="button" class="action" id="share" aria-label="Share" aria-haspopup="dialog">
           <Icon name="share-network" size={18}/><span>Share</span>
         </button>
@@ -110,9 +115,12 @@ const shortcuts = [
           <strong id="issue-title"></strong>
           <pre id="diagnostic" tabindex="0"></pre>
           <button class="inline-link" id="jump" type="button"></button>
-          <a class="inline-link" href={withBase("/reference/error-codes/")} target="_blank" rel="noopener">Error codes <Icon name="arrow-up-right" size={15}/></a>
+          <a id="error-help" class="inline-link" href={withBase("/reference/error-codes/")} target="_blank" rel="noopener"><span>Error codes</span> <Icon name="arrow-up-right" size={15}/></a>
         </div>
         <div class="pane-foot">
+          <button type="button" id="expand-result" aria-label="Expand output">
+            <Icon name="arrows-out-simple" size={16}/><span id="preview-label">Expand</span>
+          </button>
           <span id="output-format"></span><span id="output-size"></span><span class="spacer"></span>
           <span id="status" role="status">Loading engine…</span>
         </div>
@@ -144,7 +152,6 @@ const shortcuts = [
       <a class="offline-link" href={withBase("/playground/lina-playground.html")} download="lina-playground.html">
         <Icon name="download-simple" size={15}/> Offline copy
       </a>
-      <a href={withBase("/benchmarks/")}><Icon name="chart-bar" size={15}/> Benchmarks</a>
       <a class="licenses-link" href={withBase("/playground/THIRD-PARTY-LICENSES.html")} target="_blank" rel="noopener">Engine licenses</a>
       <span class="spacer"></span>
       <button id="keys" type="button"><Icon name="keyboard" size={18}/>Shortcuts</button>
@@ -179,7 +186,7 @@ const shortcuts = [
       <label class="field">Project name<input type="text" id="save-name" required maxlength="72" autocomplete="off"/></label>
       <button class="action primary" type="submit"><Icon name="floppy-disk" size={18}/> Save</button>
     </form>
-    <p>Saved projects stay in this browser. Export a copy to keep it on disk.</p>
+    <p>This tab keeps a draft as you edit. Save a named copy in this browser or export it to disk.</p>
     <div class="project-actions">
       <button class="action" id="new" type="button"><Icon name="plus" size={17}/>New</button>
       <button class="action" id="open" type="button"><Icon name="folder-open" size={17}/>Import</button>
@@ -234,7 +241,8 @@ const shortcuts = [
   <dialog id="shortcuts" class="lab-dialog" aria-labelledby="shortcut-heading">
     <div class="dialog-top"><h2 id="shortcut-heading">Keyboard shortcuts</h2><Tool id="close-keys" icon="x" label="Close shortcuts" class="close"/></div>
     <dl>{shortcuts.map(([key, action])=><div><dt>{action}</dt><dd><kbd>{key==="Space" ? "Ctrl" : "Ctrl / ⌘"}</kbd> + <kbd>{key}</kbd></dd></div>)}
-      <div><dt>Move focus out of an editor</dt><dd><kbd>Esc</kbd> then <kbd>Tab</kbd></dd></div>
+      <div><dt>Move focus out of an editor</dt><dd><kbd>Tab</kbd></dd></div>
+      <div><dt>Indent or outdent</dt><dd><kbd>Ctrl / ⌘</kbd> + <kbd>]</kbd> or <kbd>[</kbd></dd></div>
     </dl>
   </dialog>
 </Site>

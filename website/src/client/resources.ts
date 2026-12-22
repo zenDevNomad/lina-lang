@@ -3,7 +3,7 @@ import { defaults, json, toBase64, validName, validFile } from "../lib/workspace
 import { Editor } from "./editor";
 import { byId, input, dialog, click, format, size, download, mimeFromName, pick } from "./lab-ui";
 import { copy, toast } from "./feedback";
-import type { Project, Resource } from "./engine";
+import type { Problem, Project, Resource } from "./engine";
 
 const displayNames = ["Payload","Variables","Attributes"];
 const label = (name:string) => displayNames[defaults.indexOf(name)] ?? name;
@@ -12,6 +12,16 @@ export function createResources(change: () => void) {
   let project: Project;
   let activeInput: Resource;
   let activeFile: Resource | undefined;
+  let diagnostic: Problem | undefined;
+
+  function sourceName(problem: Problem) {
+    return problem.module?.replace(/^\.\//, "") ?? project.name;
+  }
+
+  function mark(problem?: Problem) {
+    diagnostic = problem;
+    script.mark(problem && sourceName(problem) === (activeFile?.name ?? project.name) ? problem : undefined);
+  }
   const inputs = new Editor({
     parent:byId("input-editor"), label:"Payload",
     onEdit(text) {
@@ -67,11 +77,13 @@ export function createResources(change: () => void) {
     tabs("file-tabs",[project.name,...project.files.map(item=>item.name)],name,showFile);
     const language = !activeFile || name.endsWith(".lina") ? "lina" : mimeFromName(name);
     script.show(name,activeFile?.text ?? project.script,activeFile?.binary ? "" : language,activeFile ? "Project file "+name : "Lina script");
+    mark(diagnostic);
     byId("script-kind").textContent = activeFile?.binary ? "Base64" : language === "lina" ? "Lina" : format(language)?.name.toUpperCase() ?? "Text";
   }
 
   function open(next: Project) {
     project=next;
+    diagnostic=undefined;
     inputs.clearHistory();
     script.clearHistory();
     const base=defaults.map(name=>project.inputs.find(item=>item.name===name) ?? {name,text:"",mime:json});
@@ -185,10 +197,15 @@ export function createResources(change: () => void) {
   click("copy-script",()=>copy(activeFile?.text ?? project.script,"File copied"));
   click("download-script",()=>download(activeFile ?? {name:project.name,text:project.script}));
   return { inputs,script,open,
-    mark(problem?: Parameters<Editor["mark"]>[0]) { script.mark(activeFile ? undefined : problem); },
-    jump(line:number,column?:number) {
-      if (activeFile) showFile(project.name);
-      script.jump(line,column);
+    mark,
+    jump(problem: Problem) {
+      const file = sourceName(problem);
+      if (file !== project.name && !project.files.some(item=>item.name === file)) {
+        toast("The file with this error is no longer in the project.");
+        return;
+      }
+      if (file !== (activeFile?.name ?? project.name)) showFile(file);
+      script.jump(problem.line!,problem.column);
     }
   };
 }

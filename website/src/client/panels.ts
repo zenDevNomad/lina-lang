@@ -3,12 +3,35 @@ export function setupPanels(lab: HTMLElement, measure: () => void) {
   const sections = ["inputs","script","output"];
   const switches = lab.querySelectorAll<HTMLButtonElement>("[data-switch]");
   const mobile = window.matchMedia("(max-width: 56rem)");
+  const settings = document.getElementById("editor-settings")!;
+  const background = document.querySelectorAll<HTMLElement>(
+    ".site-top, .lab > :not(.lab-bar), .lab-bar button:not(#show-settings, #editor-settings button)"
+  );
+  function blockEditor(open: boolean) {
+    background.forEach(element => { element.inert = open; });
+  }
+  // Block immediately on open. On dismissal, WebKit can synthesize a click
+  // on the underlying tab between beforetoggle and toggle.
+  settings.addEventListener("beforetoggle", event => {
+    if (event.newState === "open") blockEditor(true);
+  });
+  settings.addEventListener("toggle", () => blockEditor(settings.matches(":popover-open")));
+  const updateSettings = () => {
+    settings.toggleAttribute("popover", mobile.matches);
+    if (!mobile.matches) blockEditor(false);
+  };
+  updateSettings();
+  mobile.addEventListener("change", updateSettings);
   const choose = (key: string) => {
     lab.dataset.pane = key;
     switches.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.switch === key)));
     measure();
   };
   switches.forEach(btn => btn.addEventListener("click", () => choose(btn.dataset.switch!)));
+  document.getElementById("expand-result")!.onclick = () => {
+    choose("output");
+    lab.querySelector<HTMLButtonElement>('[data-switch="output"]')!.focus();
+  };
   let focus = "";
   function expand(name: string) {
     focus = focus === name ? "" : name;

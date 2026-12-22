@@ -101,6 +101,11 @@ function selectTab(i:number, item?:Resource) {
 function tabs() {
   const box = byId("sources");
   box.replaceChildren();
+  if (!project.inputs.length && !project.files.length) {
+    box.textContent = project.name;
+    selectTab(0);
+    return;
+  }
   [undefined,...project.inputs,...project.files].forEach((item,i) => {
     const tab = document.createElement("button");
     tab.textContent = item?.name ?? project.name;
@@ -121,6 +126,7 @@ function show(i:number, navigate = true) {
   byId<HTMLButtonElement>("prev").disabled = index === 0;
   byId<HTMLButtonElement>("next").disabled = index === lessons.length-1;
   byId<HTMLAnchorElement>("guide").href = base+lesson.guide;
+  byId("jump-lessons").hidden = index !== 0;
   rich("intro",lesson.intro);
   rich("concept",lesson.concept);
   rich("assignment",lesson.task);
@@ -250,6 +256,10 @@ click("continue", () => {
   else go(index+1 < lessons.length ? index+1 : lessons.findIndex(l => !completed.has(l.id)));
 });
 click("contents", () => {
+  const narrow = matchMedia("(max-width: 40rem)").matches;
+  for (const chapter of directory.querySelectorAll("details")) {
+    chapter.open = !narrow || !!chapter.querySelector("[aria-current]");
+  }
   directory.showModal();
   directory.querySelector<HTMLElement>('[aria-current="step"]')?.scrollIntoView({block:"nearest"});
 });

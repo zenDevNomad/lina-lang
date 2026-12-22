@@ -38,6 +38,28 @@ test("the course remembers edits and progress and explains a second input",async
   await expect(page.locator("#completed")).toHaveText(`0 of ${lessons.length} complete`);
 });
 
+test("the first exercise fits on a phone and the directory opens to the active chapter",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url("tutorial/"));
+  await expect(page.locator("#result")).toHaveText('"Hello, world!"');
+  await expect(page.locator("#result")).toBeInViewport();
+  const check = (await page.locator("#check").boundingBox())!;
+  expect(check.y+check.height).toBeLessThanOrEqual(740);
+  await page.locator("#contents").click();
+  await expect(page.locator("#directory details[open]")).toHaveCount(1);
+  const chapter=page.locator("#directory details").filter({has:page.locator('[data-lesson="payload"]')});
+  await chapter.locator("summary").click();
+  await chapter.locator('[data-lesson="payload"]').click();
+  await expect(page.locator("#lesson-title")).toHaveText("Open the envelope");
+  await page.locator("#contents").click();
+  await expect(chapter.locator('[aria-current="step"]')).toBeInViewport();
+  await page.keyboard.press("Escape");
+  await page.goto(url("tutorial/#hello"));
+  await page.locator('#jump-lessons a[href="#typed-csv"]').click();
+  await expect(page.locator("#step")).toHaveText(String(lessons.findIndex(lesson=>lesson.id==="typed-csv")+1));
+  await expect(page.locator("#jump-lessons")).toBeHidden();
+});
+
 test("mobile learners can inspect data, use a solution and take the module to the playground",async({page})=>{
   await page.setViewportSize({width:375,height:812});
   await page.goto(url("tutorial/#modules"));

@@ -15,10 +15,37 @@ function setup(root: HTMLElement) {
   const jumps = root.querySelectorAll<HTMLButtonElement>("[data-clients]");
   const examples = root.querySelectorAll<HTMLButtonElement>("[data-value]");
   const originalIntro = get("task").textContent!;
-  let metric: Metric = "perSecond";
+  const params = new URLSearchParams(location.search);
+  const clients = params.get("clients");
+  const requested = params.get("stat");
+  if (clients && [...input.options].some(option => option.value === clients)) input.value = clients;
+  if (params.has("sample")) input.value = "values";
+  if (baseline) baseline.checked = params.get("baseline") === "1";
+  let metric: Metric = requested && Object.hasOwn(metrics, requested) ? requested as Metric : "perSecond";
   let points: Point[] = [];
   let selected = 0;
   let chart: ReturnType<typeof draw>;
+
+  // Only deliberate choices belong in a shared link. Moving the pointer just previews a point.
+  function shareSelection() {
+    const url = new URL(location.href);
+    const point = points[selected];
+    const query = url.searchParams;
+    query.set("stat", metric);
+    if (point.orders === null) {
+      query.delete("clients");
+      query.delete("orders");
+      query.set("sample", point.label);
+    } else {
+      query.delete("sample");
+      query.set("clients", input.value);
+      query.set("orders", String(point.orders));
+    }
+    if (baseline?.checked) query.set("baseline", "1");
+    else query.delete("baseline");
+    url.hash = root.id;
+    history.replaceState(null, "", url);
+  }
 
   function select(index: number) {
     selected = index;
@@ -85,23 +112,30 @@ function setup(root: HTMLElement) {
     select(next);
   }
 
+  function commitSettings() {
+    update();
+    shareSelection();
+  }
+
   for (const button of buttons) button.onclick = () => {
     metric = button.dataset.requestMetric as Metric;
-    update();
+    commitSettings();
   };
   for (const button of jumps) button.onclick = () => {
     input.value = button.dataset.clients!;
-    update();
+    commitSettings();
     slider.focus({ preventScroll: true });
     plot.parentElement!.scrollIntoView({ block: "nearest" });
   };
   for (const button of examples) button.onclick = () => {
     select(Number(button.dataset.value));
+    shareSelection();
     slider.focus({ preventScroll: true });
     plot.parentElement!.scrollIntoView({ block: "nearest" });
   };
-  baseline?.addEventListener("change", () => update());
-  input.onchange = () => update();
+  baseline?.addEventListener("change", commitSettings);
+  input.onchange = commitSettings;
+  slider.onchange = shareSelection;
   // The axis is numeric. Snap to real measurements, including across gaps such as 10 → 15.
   slider.oninput = () => select(nearest(points.map((p, i) => p.orders ?? i + 1), slider.valueAsNumber));
   slider.onkeydown = event => {
@@ -109,14 +143,19 @@ function setup(root: HTMLElement) {
     event.preventDefault();
     const change = event.key === "ArrowRight" || event.key === "ArrowUp" ? 1 : -1;
     select(Math.min(points.length - 1, Math.max(0, selected + change)));
+    shareSelection();
   };
   function choose(event: MouseEvent) {
     const index = chart.nearestPoint(event.clientX - plot.getBoundingClientRect().left);
     if (selected !== index) select(index);
   }
   plot.onpointermove = event => { if (event.pointerType === "mouse" || event.buttons) choose(event); };
-  plot.onclick = choose;
+  plot.onclick = event => { choose(event); shareSelection(); };
   update();
+  const linkedPoint = points.findIndex(p => p.orders === null
+    ? p.label === params.get("sample")
+    : p.orders === Number(params.get("orders")));
+  if (linkedPoint >= 0) select(linkedPoint);
   new ResizeObserver(() => {
     chart = draw(plot, points, metric, visibleSeries());
     chart.highlight(selected);

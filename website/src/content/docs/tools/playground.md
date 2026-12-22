@@ -62,7 +62,7 @@ An empty input is omitted unless you choose plain text. For an explicit JSON nul
 
 ## Run and inspect
 
-**Auto-run** evaluates after a short pause. Turn it off to make several edits, then use **Run** or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>⌘</kbd> + <kbd>Enter</kbd> on macOS). Press **Stop** to interrupt a run. On a phone, use **Inputs**, **Script** and **Output** to switch panels.
+**Auto-run** evaluates after a short pause. Turn it off to make several edits, then use **Run** or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>⌘</kbd> + <kbd>Enter</kbd> on macOS). Press **Stop** to interrupt a run. On a phone, **Inputs** and **Script** show the result below the editor. Choose **Output** to inspect the whole result. **Editor settings** contains the example guide, line wrapping and auto-run controls.
 
 - **Result** shows the serialized output or a diagnostic. When a line number is available you can jump to it.
 - **Tree** lets you fold JSON objects and arrays up to 256,000 characters, including repeated keys.
@@ -70,13 +70,15 @@ An empty input is omitted unless you choose plain text. For an explicit JSON nul
 - **Console** shows warnings and values you inspect with `log("weight", kg)`.
 - **Examples** searches the library by task, function or format. Each walkthrough explains the script and suggests a change.
 
-In an editor use <kbd>Ctrl</kbd> + <kbd>Space</kbd> for completions and <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd> for search. Hover over a function to see its signature and open the [reference](/lina/reference/). To leave an editor with the keyboard, press <kbd>Esc</kbd> and then <kbd>Tab</kbd>.
+In an editor use <kbd>Ctrl</kbd> + <kbd>Space</kbd> for completions and <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>F</kbd> for search. Hover over a function to see its signature and open the [reference](/lina/reference/). Press <kbd>Tab</kbd> to leave the editor.
 
 ## Save or share a project
 
 Open **Projects** using the folder beside **Examples**, or press <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>S</kbd>.
 
-- **Save** stores a named copy in this browser on this site. Clearing site data removes these copies. **Restore previous workspace** brings back the last edited workspace you replaced in the current tab.
+The playground keeps your latest edits, including inputs and files, in this tab’s session storage. Reloading restores the draft. Opening another example or shared link opens that project. Use **Restore previous workspace** to return to your edits. Save or export before closing the tab, especially if your browser blocks storage.
+
+- **Save** stores a named copy in this browser on this site. Clearing site data removes these copies.
 - **Export** downloads a JSON project with the main script, inputs, formats and files. **Import** opens a project or a single `.lina` file.
 - **Share** creates a snapshot in the link fragment after `#workspace=`. The link uses Base64 encoding and provides no encryption. Anyone with the link can read every input and file, and the URL may be saved in browser history. Replace private data before sharing. For links over 32,000 characters, use a project export.
 

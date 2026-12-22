@@ -2,7 +2,7 @@
 
 [Main site](https://lina.ralsr.de/) · [Playground](https://lina.ralsr.de/playground/) · [Tutorial](https://lina.ralsr.de/tutorial/) · [Reference](https://lina.ralsr.de/reference/) · [Downloads](https://lina.ralsr.de/download/)
 
-Astro builds the application pages and Starlight builds the documentation. Caddy serves the static output on Railway. No application server, database or server-side script evaluation is required. Each editor starts a dedicated Web Worker running the Rust engine compiled to WebAssembly. The home page never starts that worker. Its movie loads on demand.
+Astro builds the application pages and Starlight builds the documentation. Caddy serves the static output on Railway. No application server, database or server-side script evaluation is required. Each editor starts a dedicated Web Worker running the Rust engine compiled to WebAssembly. The homepage shows the first result as static HTML. Editing the example starts a worker on demand. The film only loads when you open it.
 
 ## Build and test
 
@@ -37,13 +37,16 @@ For commands that run Lina, export `LINA_BIN="$PWD/../target/release/lina"` or p
 ## Refresh the benchmark reports
 
 Keep results together by Lina version. Before replacing the current results, copy
-`benchmarks.json`, `load-benchmarks.json` and, when available, `small-requests.json`
+`benchmarks.json` and any associated `load-benchmarks.json` and `small-requests.json`
 from `src/generated/` to `src/generated/benchmarks/<version>/`. Import that set
 in `src/benchmarks.mjs` and add it after the current report. The first entry
 serves the overview at /benchmarks/ and separate reports at /benchmarks/cli/
 and /benchmarks/flows/. Each archive keeps the same structure under
 `/benchmarks/<version>/`. Switching reports preserves the selected release. Set `inlinePlans` to match the measured
-connector’s execution model.
+connector’s execution model. Each serial snapshot records the size of the streaming
+input. Use `load: null` and `requests: null` if the concurrent studies have not
+been run against the same executable. The latest page links to those studies under
+the release they measured. Record relevant test conditions on the snapshot.
 
 To check streaming independently, run `python3 website/scripts/check-streaming.py`
 from the repository root on macOS or Linux with Node.js and the two streaming
@@ -55,6 +58,14 @@ Follow the setup and commands at the top of
 [`run-benchmarks.mjs`](scripts/run-benchmarks.mjs) to measure both reports on
 the same idle machine. The full suite uses the connector's bundled executable
 for both the CLI and the flow. It checks the SHA-256 digest before running.
+The serial harness copies the connector into its temporary work directory
+and selects the three output fields before sorting in both engines.
+Both CSV readers stream. The event declares `application/csv; streaming=true`,
+the connector uses `streaming="true"`, and Transform Message uses `deferred=true`.
+The CLI uses the default JSON writer. Both flows drain the entire result before
+the timer stops.
+The snapshot records the exact component that ran. A locally changed flow
+has no connector commit link, even when the worker is a published binary.
 
 The small-request chart uses a separate paired study. To refresh it, run
 `node website/scripts/import-small-requests.mjs <experiment>` from the repository

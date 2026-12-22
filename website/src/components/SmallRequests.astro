@@ -16,10 +16,8 @@ const count = experiment.rows.reduce((total, row) =>
 ---
 <section data-peer="DataWeave" id="small-requests" class="request-study" aria-labelledby="requests-heading">
   <div class="request-intro">
-    <span class="eyebrow"><Icon name="plugs-connected" weight="duotone" size={18}/> Warm Mule {versions.mule}</span>
     <h2 id="requests-heading">Small JSON requests</h2>
-    <p id="request-task">Each request contains 1 to 25 orders. Both flows keep paid orders worth at least 100
-      and return the ID, region, total and item count. The chart shows median requests per second over {rounds} rounds.</p>
+    <p id="request-task">Both flows filter batches of 1 to 25 orders, keeping paid orders worth at least 100. Compare throughput, response time or memory at each batch size and client count. Each point shows the median of {rounds} rounds.</p>
   </div>
   <div class="request-findings">
     <div id="request-clients">
@@ -56,11 +54,6 @@ const count = experiment.rows.reduce((total, row) =>
         <option value="values">Single values · 1 client</option>
       </select>
     </div>
-    <div class="request-axes">
-      <span id="request-unit">Requests per second · higher is better</span>
-      <span id="request-axis">Orders per request</span>
-    </div>
-    <svg id="request-plot" role="img" aria-label="Small request measurements" aria-describedby="request-summary"></svg>
     <div class="request-selector">
       <label id="request-name" for="request-range">Orders</label>
       <input id="request-range" type="range" min="1" step="1" value="1" aria-label="Measured input"
@@ -79,6 +72,11 @@ const count = experiment.rows.reduce((total, row) =>
         Pre-optimization baseline: <strong id="request-earlier"></strong> (<span id="request-change"></span> vs current Lina)
       </p>}
     </div>
+    <div class="request-axes">
+      <span id="request-unit">Requests per second · higher is better</span>
+      <span id="request-axis">Orders per request</span>
+    </div>
+    <svg id="request-plot" role="img" aria-label="Small request measurements" aria-describedby="request-summary"></svg>
     {hasEarlier && <label class="request-baseline-toggle">
       <input id="request-baseline" type="checkbox" autocomplete="off" aria-controls="request-plot request-earlier-row"/>
       Show pre-optimization baseline
@@ -89,7 +87,7 @@ const count = experiment.rows.reduce((total, row) =>
     <div class="request-notes">
       <div>
         <h3>Changing inputs</h3>
-        <p>Each array size cycles through 100 inputs that vary in spacing, field order and use of Unicode.
+        <p>The response contains each matching order’s ID, region, total and item count. Each array size cycles through 100 inputs that vary in spacing, field order and use of Unicode.
           At one order, 40 of the 100 inputs pass the filter and 60 return an empty array.</p>
         <p>The connector runs eligible array and single-value requests in Java using a cached plan.
           Both the input and the output
@@ -101,7 +99,7 @@ const count = experiment.rows.reduce((total, row) =>
       </div>
       <div>
         <h3>Paired rounds</h3>
-        <p>Each point shows the median across {rounds} rounds. Each size gets {warmup} seconds of warmup
+        <p>Each size gets {warmup} seconds of warmup
           followed by {seconds} seconds of measurement. The harness checked {count.toLocaleString("en-US")} responses.
           The p95 and p99 values show when 95% and 99% of requests finished in each round.</p>
         <p>Each engine ran in a separate JVM. The harness sampled resident memory every {intervalMs} ms.

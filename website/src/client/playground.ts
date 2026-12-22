@@ -1,4 +1,5 @@
 import { Engine, type Project } from "./engine";
+import { readDraft, rememberDraft, forgetDraft, flushDraft } from "./draft";
 import { setupPanels } from "./panels";
 import { createOutput } from "./output";
 import { createResources } from "./resources";
@@ -22,11 +23,12 @@ let previous: Draft | undefined;
 let timer: number | undefined;
 let running = false;
 let autoRun = true;
-let explain = true;
+const compact = window.matchMedia("(max-width: 56rem)");
+let explain = !compact.matches;
 const resources = createResources(edit);
-const result = createOutput((line,col) => {
+const result = createOutput(problem => {
   choosePane("script");
-  resources.jump(line,col);
+  resources.jump(problem);
 });
 const editors = [resources.inputs, resources.script, result.editor];
 const choosePane = setupPanels(root, () => editors.forEach(editor=>editor.measure()));
@@ -55,8 +57,12 @@ function cancel() {
   engine.cancel();
   setRunning(false);
 }
+function keepDraft() {
+  rememberDraft({ title: draft.title, project: draft.project, example: draft.sample?.id, autoRun });
+}
 function edit() {
   draft.dirty = true;
+  keepDraft();
   root.dataset.outcome = "changed";
   byId("project-name").dataset.dirty = "true";
   cancel();
@@ -78,12 +84,16 @@ function showExplanation() {
 }
 function load(next:Draft, updateAddress=true) {
   cancel();
-  if (draft?.dirty) previous = draft;
+  if (draft?.dirty) {
+    flushDraft();
+    previous = draft;
+  }
   draft = next;
   byId("project-name").textContent = draft.title;
   byId("project-name").dataset.dirty=String(!!draft.dirty);
   if (updateAddress) history.replaceState(null,"",location.pathname+(draft.sample?"#example="+draft.sample.id:""));
   resources.open(draft.project);
+  if (draft.dirty && updateAddress) keepDraft();
   result.reset();
   delete root.dataset.outcome;
   showExplanation();
@@ -116,6 +126,7 @@ click("run",()=>{
 });
 click("auto",()=>{
   autoRun=!autoRun;
+  if (draft.dirty) keepDraft();
   auto.setAttribute("aria-checked",String(autoRun));
   if (autoRun) run();
   else if (root.dataset.outcome==="changed") { cancel(); result.status("Out of date"); }
@@ -125,8 +136,20 @@ click("wrap",()=>{
   byId("wrap").setAttribute("aria-pressed",String(wrap));
   editors.forEach(editor=>editor.setWrap(wrap));
 });
-click("explain",()=>{ explain=!explain; showExplanation(); });
-click("hide-guide",()=>{explain=false;showExplanation();});
+click("explain",()=>{
+  explain = !explain;
+  showExplanation();
+  if (compact.matches) {
+    const settings = byId("editor-settings");
+    if (explain) settings.addEventListener("toggle", () => byId("hide-guide").focus(), { once: true });
+    settings.hidePopover();
+  }
+});
+click("hide-guide",()=>{
+  explain = false;
+  showExplanation();
+  byId(compact.matches ? "show-settings" : "explain").focus();
+});
 click("reset-sample",()=>use(draft.sample!));
 click("next-sample",()=>use(examples[(examples.indexOf(draft.sample!)+1)%examples.length]));
 click("keys",()=>dialog("shortcuts").showModal());
@@ -164,7 +187,7 @@ categories.forEach(button=>button.onclick=()=>{
 });
 rows.forEach((button,index)=>button.onclick=()=>{
   library.close();
-  explain=true;
+  explain=!compact.matches;
   use(examples[index]);
 });
 query.oninput=search;
@@ -181,8 +204,7 @@ click("examples",()=>{
   query.focus();
 });
 
-// A save only writes to local storage on an explicit Save. Replacing an
-// edited workspace keeps one in-memory undo slot until this tab closes.
+// Named copies use localStorage only on explicit Save.
 const projects=dialog("project-dialog");
 const projectName=input("save-name");
 const savedKey = "lina.projects";
@@ -235,6 +257,8 @@ byId<HTMLFormElement>("save-form").onsubmit=(event)=>{
   const list=saved();
   if (list.some(item=>item.title===title) && !window.confirm(`Replace the saved copy of “${title}”?`)) return;
   if (!persist([{title,project:draft.project},...list.filter(item=>item.title!==title)])) return;
+  if (draft.dirty) forgetDraft();
+  history.replaceState({linaProject:title}, "", location.pathname);
   draft.title=title;
   draft.dirty=false;
   byId("project-name").textContent=title;
@@ -294,5 +318,24 @@ document.addEventListener("keydown",event=>{
     openProjects();
   }
 },true);
+function start() {
+  const recovery = readDraft();
+  if (recovery) {
+    const sample = examples.find(item => item.id === recovery.example);
+    const recovered = {title:recovery.title, project:recovery.project, sample, dirty:true};
+    if (recovery.current) {
+      autoRun = recovery.autoRun;
+      auto.setAttribute("aria-checked",String(autoRun));
+      load(recovered,false);
+      toast("Draft restored in this tab");
+      return;
+    }
+    previous = recovered;
+  }
+  const named = history.state?.linaProject;
+  const project = named && saved().find(item => item.title === named);
+  if (project) load(project,false);
+  else fromLocation();
+}
 window.addEventListener("hashchange",fromLocation);
-fromLocation();
+start();

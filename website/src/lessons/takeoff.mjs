@@ -5,9 +5,9 @@ export default {
   lessons: [
     {
       id: "hello", title: "Hello, Pip!", guide: "guide/script-structure",
-      intro: "Meet Pip, the fox who flies the mountain mail. Today you’re writing the tiny programs that get each parcel to the right place.",
-      concept: 'A Lina script can be a single expression. This one is a string, a piece of text between quotes. Edit the script and watch the result change.',
-      task: 'Greet the pilot by name. Change `world` to `Pip`, then check your answer.',
+      intro: "Pip flies the mountain mail. Say hello.",
+      concept: 'Text in quotes is a string.',
+      task: 'Change `world` to `Pip`.',
       hint: 'Keep both quotes and the exclamation mark. The capital P matters.',
       starter: '"Hello, world!"',
       solution: '"Hello, Pip!"',

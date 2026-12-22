@@ -35,9 +35,7 @@ kbd {
 .page-width { width: min(91%, 1392px); margin-inline: auto; }
 .read-width { width: min(89%, 1184px); margin-inline: auto; }
 .site-top { height: var(--height); border-bottom: 1px solid var(--line); background: var(--surface); }
-.site-top .page-width { height: 100%; }
-[data-app] .site-top .page-width { width: 100%; padding-inline: clamp(16px,2.1vw,36px); }
-[data-app] .site-top { --height: 64px; }
+.site-top .page-width { height: 100%; width: auto; margin-inline: var(--nav-gutter); }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .75em; font: 650 .77rem/1.5 var(--mono);
   color: var(--link); letter-spacing: .095em; text-transform: uppercase;

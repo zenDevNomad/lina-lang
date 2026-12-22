@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { test, expect, url, noOverflow, done, edit } from "./site";
 import builds from "../src/generated/downloads.json" with { type:"json" };
 import { reports } from "../src/benchmarks.mjs";
-const { bench, load } = reports[0];
+const { bench } = reports[0];
 import { installer, verifyArgs } from "../src/lib/install.mjs";
 import { production } from "../src/site.mjs";
 
@@ -11,7 +11,7 @@ test("the homepage stays light, plays the film on request and opens its real exa
   const assets:string[] = [];
   page.on("request",r=>assets.push(r.url()));
   await page.goto(url());
-  await expect(page.getByRole("heading",{level:1})).toHaveText("A language for transforming data between systems.");
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Transform data between systems.");
   await expect(page.locator("#film")).not.toHaveAttribute("src",/.+/);
   expect(assets.filter(link=>link.includes(".wasm")||link.includes(".mp4")||link.includes("lab-ui"))).toEqual([]);
   await page.locator("#watch").click();
@@ -27,54 +27,110 @@ test("the homepage stays light, plays the film on request and opens its real exa
   await noOverflow(page);
 });
 
-test("homepage examples fit on a phone and open the same script in the playground",async({page})=>{
+test("the home example edits the real inputs, runs locally and restores the original result",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
   await page.goto(url());
-  await expect(page.locator("main h2").first()).toHaveText("From the scale to the carrier");
-  await expect(page.getByRole("link",{name:"Choose a host"})).toHaveAttribute("href",/\/embedding\/$/);
+  const csv = page.locator("#parcel-payload");
+  const demo = page.locator("#case-parcel");
+  const result = demo.getByRole("status");
+  const initial = await csv.inputValue();
+  const launch = page.locator("#open-example");
+  await expect(page.getByRole("link",{name:/Use Lina in your app/})).toHaveAttribute("href",/\/embedding\/$/);
+  await expect(page.getByRole("link",{name:"stream large files"})).toHaveAttribute("href",/\/guide\/streaming\/$/);
+  await expect(page.getByRole("link",{name:/What’s new in Lina/})).toHaveAttribute("href",/\/reference\/changelog\/$/);
   await expect(page.locator("footer .fine span a")).toHaveText("Maximilian Ralser");
-  const cases = [["valid",""],["input","LI006"],["script","LC017"]];
-  for (const width of [1360,1024,768,428,360,320,375]) {
-    await page.setViewportSize({width,height:812});
-    await noOverflow(page);
-    for (const [id] of cases) {
-      await page.locator(`[data-choice="${id}"]`).click();
-      const demo = page.locator(`[data-demo="${id}"]`);
-      await expect(demo).toBeVisible();
-      const destination = await demo.getByRole("link").evaluate((link:HTMLAnchorElement) => link.href);
-      await expect(page.locator("#open-example")).toHaveJSProperty("href", destination);
-      const blocks = await demo.locator("pre").evaluateAll(els=>els.map(el=>({
-        y:el.getBoundingClientRect().top + scrollY, overflow:el.scrollWidth-el.clientWidth,
-      })));
-      expect(blocks).toHaveLength(3);
-      expect(blocks.every(block=>block.overflow<=1)).toBe(true);
-      if (width <= 768) {
-        expect(blocks[0].y).toBeLessThan(812);
-        expect(blocks[0].y).toBeLessThan(blocks[1].y);
-        expect(blocks[1].y).toBeLessThan(blocks[2].y);
-      }
-    }
-  }
-  for (const [id,error] of cases) {
+  await expect(csv).toBeInViewport();
+  await expect(result).toBeInViewport();
+  await expect(launch).toHaveAttribute("href",/#example=parcel$/);
+  expect(page.workers()).toHaveLength(0);
+  await demo.locator(".edit-hint").click();
+  await expect(csv).toBeFocused();
+  expect(await csv.evaluate((el:HTMLTextAreaElement) => el.value.slice(el.selectionStart,el.selectionEnd))).toBe("750");
+  await page.locator("#add-row").click();
+  await expect(result).toContainText('"parcelId": "008"');
+  await page.locator("#bad-row").click();
+  await expect(result).toContainText("LI006");
+  await expect(csv).toHaveValue(initial+"g\n008,2000");
+  await page.locator("#bad-row").click();
+  await expect(result).toHaveText(/0\.75[\s\S]*"008"/);
+  await page.locator("#add-row").click();
+  await expect(csv).toHaveValue(initial);
+  await csv.fill("id,grams\n009,100");
+  await csv.fill("id,grams\n009,1250");
+  await expect(result).toContainText('"weightKg": 1.25');
+  await expect(page.locator("#bad-row")).toBeHidden();
+  await page.locator('[data-choice="types"]').click();
+  await expect(page.locator("#case-types [role=status]")).toContainText("LC017");
+  await page.locator("#repair").click();
+  await expect(page.locator("#case-types [role=status]")).toContainText("0.75");
+  await page.locator('[data-choice="parcel"]').click();
+  await expect(csv).toHaveValue("id,grams\n009,1250");
+  await expect(result).toContainText("1.25");
+  await demo.locator(".reset-demo").click();
+  await expect(csv).toHaveValue(initial);
+  await expect(result).toContainText("0.75");
+  await expect(launch).toHaveAttribute("href",/#example=parcel$/);
+});
+
+test("homepage mappings, joins and diagnostics open unchanged in the editor",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  for (const [id,action,expected] of [
+    ["parcel","","0.75"],["parcel","change","1.234"],["parcel","bad","LI006"],
+    ["types","","LC017"],["types","repair","0.75"],["manifest","","Kyoto"],["manifest","change","Vienna"],
+  ]) {
     await page.goto(url());
-    await page.locator(`[data-choice="${id}"]`).click();
-    const demo = page.locator(`[data-demo="${id}"]`);
-    const script = await demo.locator(".post-code pre").innerText();
-    const input = await demo.locator(".post-input pre").innerText();
-    await demo.getByRole("link",{name:"Open in playground"}).click();
+    await page.locator('[data-choice="'+id+'"]').click();
+    const demo = page.locator('[data-demo="'+id+'"]');
+    if (action==="bad") await page.locator("#bad-row").click();
+    if (action==="repair") await page.locator("#repair").click();
+    if (action==="change" && id==="manifest") await page.locator("#manifest-routes").fill('{"007":"Vienna","008":"Oslo"}');
+    if (action==="change" && id==="parcel") await page.locator("#parcel-payload").fill("id,grams\n005,1234");
+    await expect(demo.getByRole("status")).toContainText(expected);
+    const message = await demo.locator(".demo-error span").textContent();
+    const script = await demo.locator(".script-source pre").innerText();
+    const input = await demo.locator("textarea").first().inputValue();
+    await page.locator("#open-example").click();
+    const error = /^L[CI]/.test(expected);
     await expect(page.locator("#lab")).toHaveAttribute("data-outcome",error ? "error" : "done");
     await expect(page.locator("#script-editor .cm-line")).toHaveText(script.split("\n"));
     await page.locator('[data-switch="inputs"]').click();
     await expect(page.locator("#input-editor .cm-line")).toHaveText(input.split("\n"));
     await page.locator('[data-switch="output"]').click();
-    if (error) await expect(page.locator("#status")).toContainText(error);
-    else await expect(page.locator("#result-editor")).toContainText("0.75");
+    await expect(page.locator(error ? "#status" : "#result-editor")).toContainText(expected);
+    if (error) {
+      expect(message).toBeTruthy();
+      await expect(page.locator("#issue-title")).toHaveText(message!);
+      await expect(page.locator("#diagnostic")).not.toContainText(message!);
+      await expect(page.locator("#error-help")).toHaveAttribute("href",new RegExp("/reference/error-codes/#"+expected.toLowerCase()+"$"));
+      if (id==="types") {
+        await page.locator("#jump").click();
+        await expect(page.locator("#script-editor .cm-lintRange-error")).toHaveText("p.id / 1000");
+      }
+    }
+    if (id==="manifest") await expect(page.locator("#result-editor")).toContainText("ship:destination");
     await noOverflow(page);
   }
+});
+
+test("homepage examples fit at every layout breakpoint",async({page})=>{
   await page.goto(url());
-  await page.getByRole("link",{name:/Join the CSV/}).click();
-  await done(page);
-  await expect(page.locator("#result-editor")).toContainText("ship:destination");
-  await expect(page.locator("#result-editor")).toContainText("Kyoto");
+  for (const width of [1440,1024,928,865,768,700,600,428,390,360,320]) {
+    await page.setViewportSize({width,height:812});
+    for (const id of ["parcel","types","manifest"]) {
+      await page.locator('[data-choice="'+id+'"]').click();
+      const demo = page.locator('[data-demo="'+id+'"]');
+      await expect(demo).toBeVisible();
+      await noOverflow(page);
+      const blocks = await demo.locator("pre:visible, textarea").evaluateAll(els=>els.map(el=>({
+        y:el.getBoundingClientRect().top + scrollY, overflow:el.scrollWidth-el.clientWidth,
+      })));
+      expect(blocks.every(block=>block.overflow<=1)).toBe(true);
+      if (width <= 700 && id==="parcel") {
+        expect(blocks[0].y).toBeLessThan(600);
+        expect(blocks[2].y).toBeLessThan(blocks[1].y);
+      }
+    }
+  }
 });
 
 test("mobile navigation and the theme follow readers into the docs",async({page})=>{
@@ -85,10 +141,13 @@ test("mobile navigation and the theme follow readers into the docs",async({page}
   await page.getByLabel("Navigation",{exact:true}).click();
   await page.getByRole("link",{name:"Docs",exact:true}).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
-  await expect(page.locator("h1")).toHaveText("Lina documentation");
+  await expect(page.locator("h1")).toHaveText("Documentation");
+  await expect(page.locator(".get-lina span")).toBeInViewport();
   await noOverflow(page);
   await page.locator("button[popovertarget='starlight__sidebar']").click();
-  await page.getByRole("navigation",{name:"Main"}).getByRole("link",{name:"Tutorial",exact:true}).click();
+  const menu = page.getByRole("navigation",{name:"Main"});
+  await expect(menu.getByRole("link",{name:"Benchmarks"})).toBeInViewport();
+  await menu.getByRole("link",{name:"Tutorial",exact:true}).click();
   await expect(page.locator("#live")).toContainText("Live");
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await noOverflow(page);
@@ -136,6 +195,11 @@ test("the phone reference opens, preserves a filter and identifies CLI examples"
   await expect(page.locator("#use-cli")).toBeVisible();
   await expect(page.locator("#try-function")).toBeHidden();
   await noOverflow(page);
+  await page.goBack();
+  await expect(page.locator("#function-query")).toHaveValue("currentMilliseconds");
+  await expect(page.locator("#function-list a").first()).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".see-also a").first()).toBeVisible();
   await page.locator("#go-back").click();
   await expect(page.locator("#function-query")).toHaveValue("currentMilliseconds");
 });
@@ -216,6 +280,21 @@ test("a download link keeps the requested processor and matches the verification
   await expect(page).toHaveURL(url("download/#terminal"));
 });
 
+test("the changelog’s phone menu jumps between releases",async({page})=>{
+  await page.setViewportSize({width:375,height:812});
+  await page.goto(url("download/"));
+  await page.getByRole("link",{name:"What changed"}).click();
+  await expect(page.locator("main h2").first()).toContainText(builds.version);
+  const menu = page.locator("#starlight__mobile-toc");
+  await menu.locator("summary").click();
+  const releases = menu.locator('a:not([href="#_top"])');
+  await expect(releases).toHaveCount(await page.locator("main h2").count());
+  await expect(releases.first()).toContainText(builds.version);
+  await releases.nth(1).click();
+  await expect(page.locator("main h2").nth(1)).toBeInViewport();
+  await expect(page.locator("main").getByRole("link",{name:"Installation guide"})).toHaveAttribute("href",/getting-started\/installation\/$/);
+});
+
 test("search the documentation for the playground guide",async({page})=>{
   await page.goto(url("docs/"));
   await page.getByRole("button",{name:/^Search/}).click();
@@ -230,6 +309,7 @@ test("the benchmark archive switches the explorer and load report together",asyn
   const choices = page.getByRole("navigation",{name:"Choose a runtime"});
   await expect(choices.getByRole("link",{name:/Command-line tools/})).toHaveAttribute("href",/\/benchmarks\/cli\/$/);
   await expect(page.locator("section#explorer, section#load-benchmarks")).toHaveCount(0);
+  await expect(choices.locator(".runtime-value")).toHaveText([/ms| s$/, /×$/]);
   await noOverflow(page);
   await choices.locator('a[href$="/flows/"]').click();
   await expect(page).toHaveURL(url("benchmarks/flows/"));
@@ -254,11 +334,22 @@ test("the benchmark archive switches the explorer and load report together",asyn
       await expect(archive).toHaveJSProperty("open",true);
     }
     await expect(page).toHaveURL(url(report.path.slice(1)+"flows/"));
-    await expect(page.locator("#small-requests")).toHaveCount(report.requests ? 1 : 0);
+    await expect(page.locator("section#small-requests")).toHaveCount(report.requests ? 1 : 0);
+    const study = reports.find(r=>r.requests);
+    if (study && report === reports[0] && !report.requests) {
+      await expect(page.locator("a#small-requests")).toHaveAttribute("href",new URL(url(study.permalink.slice(1)+"flows/")).pathname + "#small-requests");
+    }
     await expect(archive.locator('[aria-current="page"]')).toContainText(report.version);
     await expect(page.locator(".bench-meta-strip")).toContainText(report.version);
-    const rate = report.load.results.find(r=>r.profile==="mixed" && r.engine==="lina")!.phases[0].perSecond;
-    await expect(page.locator('[data-load-case="mixed"] td').nth(2)).toHaveText(rate.toLocaleString("en-US",{maximumFractionDigits:2}));
+    await expect(page.locator("section#load-benchmarks")).toHaveCount(report.load ? 1 : 0);
+    for (const selector of report.load ? [".load-table",".flow-table"] : [".flow-table"]) {
+      const table = page.locator(selector).first();
+      expect(await table.evaluate(el=>el.parentElement!.scrollWidth - el.parentElement!.clientWidth)).toBeLessThanOrEqual(1);
+    }
+    if (report.load) {
+      const rate = report.load.results.find(r=>r.profile==="mixed" && r.engine==="lina")!.phases[0].perSecond;
+      await expect(page.locator('[data-load-case="mixed"] td').nth(2)).toHaveText(rate.toLocaleString("en-US",{maximumFractionDigits:2}));
+    }
     await noOverflow(page);
   }
   await page.goBack();
@@ -278,7 +369,16 @@ test("benchmark section links keep the release and clear the sticky navigation",
   await expect(section).toBeInViewport();
   await expect.poll(async()=> (await section.boundingBox())!.y - (await nav.boundingBox())!.height).toBeGreaterThanOrEqual(0);
   await section.locator("summary").click();
+  await expect(section.locator("[data-stream-tool]")).toHaveCount(5);
+  const streamingPeer = section.locator("[data-stream-tool]").filter({hasText:"streaming=true"});
+  await expect(streamingPeer).toHaveCount(1);
+  const peerId = await streamingPeer.getAttribute("data-stream-tool");
   await noOverflow(page);
+  await section.getByRole("link",{name:"Compare the scripts"}).click();
+  await expect(page.locator("#workload")).toHaveValue("json-stream");
+  await expect(page.locator("#compare-engine")).toHaveValue(peerId!);
+  await expect(page.locator("#code-other")).toContainText("streaming=true");
+  await expect(page).toHaveURL(url(root+"cli/?workload=json-stream#explorer"));
   await nav.getByRole("link",{name:/flows/i}).click();
   await expect(page).toHaveURL(url(root+"flows/"));
   await nav.getByRole("link",{name:"Overview"}).click();
@@ -289,7 +389,7 @@ test("small request benchmarks follow the measured sizes, clients and metrics",a
   const report = reports.find(r=>r.requests?.workers.earlier)!;
   const data = report.requests!;
   await page.goto(url(report.path.slice(1)+"flows/#small-requests"));
-  const study = page.locator("#small-requests");
+  const study = page.locator("section#small-requests");
   const slider = study.getByRole("slider");
   const input = study.getByRole("combobox");
   const metric = (key:string)=>study.locator(`[data-request-metric="${key}"]`);
@@ -381,11 +481,39 @@ test("small request benchmarks follow the measured sizes, clients and metrics",a
   expect(raw).toEqual(data);
   await noOverflow(page);
   const old = reports.find(r=>!r.requests)!;
-  await page.locator("#benchmark-archive summary").click();
+  if (!await page.locator("#benchmark-archive").evaluate(el=>(el as HTMLDetailsElement).open)) {
+    await page.locator("#benchmark-archive summary").click();
+  }
   await page.locator(`#benchmark-archive [data-version="${old.version}"] a`).click();
   await expect(page).toHaveURL(url(old.path.slice(1)+"flows/"));
   await expect(study).toHaveCount(0);
   await expect(page.locator('a[href="#small-requests"]')).toHaveCount(0);
+});
+
+test("a shared flow link restores only measured inputs and explicitly selected comparisons",async({page})=>{
+  const paired = reports.find(r=>r.requests?.workers.earlier)!;
+  await page.goto(url(paired.path.slice(1)+"flows/"));
+  const study = page.locator("section#small-requests");
+  const slider = study.getByRole("slider");
+  const input = study.getByRole("combobox");
+  await input.selectOption("8");
+  await slider.press("End");
+  await slider.press("ArrowLeft");
+  await study.locator('[data-request-metric="p95"]').click();
+  const before=await study.locator("#request-lina").innerText();
+  await page.reload();
+  await expect(input).toHaveValue("8");
+  await expect(slider).toHaveAttribute("aria-valuetext","20 orders");
+  await expect(study.locator('[data-request-metric="p95"]')).toHaveAttribute("aria-pressed","true");
+  await expect(study.locator("#request-lina")).toHaveText(before);
+  await expect(study.locator("#request-baseline")).not.toBeChecked();
+  await input.selectOption("values");
+  await slider.press("End");
+  await page.reload();
+  await expect(slider).toHaveAttribute("aria-valuetext","Single order");
+  await page.goto(url(paired.path.slice(1)+"flows/?clients=8&orders=2&stat=unknown#small-requests"));
+  await expect(slider).toHaveAttribute("aria-valuetext","1 order");
+  await expect(study.locator('[data-request-metric="perSecond"]')).toHaveAttribute("aria-pressed","true");
 });
 
 test("benchmark controls keep warm flows separate from CLI timings",async({page})=>{
@@ -402,12 +530,12 @@ test("benchmark controls keep warm flows separate from CLI timings",async({page}
   await expect(page.locator("#code-other")).not.toBeEmpty();
 
   await expect(page.locator("#warm-flows, #load-benchmarks, #small-requests")).toHaveCount(0);
-  await page.locator('[data-workload="json-stream"]').click();
+  await page.locator("#workload").selectOption("json-stream");
   await expect(page.locator("#code-other")).toContainText("streaming=true");
   await page.setViewportSize({width:320,height:780});
   await page.locator("#methodology").scrollIntoViewIfNeeded();
   await expect(nav.locator('[aria-current="page"]')).toBeInViewport();
-  await expect(nav.locator('[aria-current="page"]')).toHaveText("Command-line tools");
+  await expect(nav.locator('[aria-current="page"]')).toHaveAccessibleName("CLI tools");
   await noOverflow(page);
   await nav.getByRole("link",{name:/flows/i}).click();
   await expect(page).toHaveURL(url("benchmarks/flows/"));
@@ -416,34 +544,62 @@ test("benchmark controls keep warm flows separate from CLI timings",async({page}
   await expect(metric("rss")).toHaveCount(0);
   await expect(metric("time")).toHaveAttribute("aria-pressed","true");
   await expect(bars).toHaveCount(2);
-  await expect(page.locator('[data-workload="startup"], #matrix-body, #streaming, [data-scaling-metric]')).toHaveCount(0);
+  await expect(page.locator('#workload option[value="startup"], #matrix-body, #streaming, [data-scaling-metric]')).toHaveCount(0);
   await expect(page.locator("#scaling-svg path.series-line")).toHaveCount(2);
   await expect(nav.locator('[aria-current="page"]')).toHaveText(/flows/i);
-  await page.locator('[data-workload="json-join"]').click();
+  await page.locator("#workload").selectOption("json-join");
   await expect(page.locator("#code-lina")).toContainText("vars.customers");
   await expect(page.locator("#code-other")).toContainText("vars.customers");
   await expect(page.locator("[data-flow-case]")).toHaveCount(bench.workloads.filter(w=>transform.id in w.results).length+1);
   await expect(page.locator('[data-flow-case="api-small"]')).toContainText("25 orders");
 
-  await nav.getByRole("link",{name:"Command-line tools"}).click();
+  await nav.getByRole("link",{name:"CLI tools"}).click();
   await expect(page).toHaveURL(url("benchmarks/cli/"));
   await expect(page.locator("#code-lina")).not.toContainText("<lina:transform");
   await metric("rss").click();
   await expect(page.locator("#exp-bars")).toContainText("MiB");
-  await page.getByRole("button",{name:"Log",exact:true}).click();
-  await page.getByRole("button",{name:"Multi-format",exact:true}).click();
-  await page.locator('[data-workload="xml-to-xml"]').click();
+  await page.getByRole("checkbox",{name:"Log scale"}).check();
+  await page.locator("#workload").selectOption("xml-to-xml");
   const xml = bench.workloads.find(w=>w.id==="xml-to-xml")!;
   await expect(bars).toHaveCount(cli.filter(e=>e.id in xml.results).length);
   await expect(page.locator("#exp-bars")).toContainText("XSLT");
-  await page.locator('[data-category="Startup"]').click();
-  await expect(page.locator('[data-workload="startup"]')).toHaveAttribute("aria-pressed","true");
+  await page.locator("#workload").selectOption("startup");
+  await expect(page.locator("#workload")).toHaveValue("startup");
   await expect(metric("throughput")).toBeDisabled();
   await noOverflow(page);
 });
 
+test("a shared benchmark URL keeps the chart, metric and comparison script",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url("benchmarks/cli/"));
+  await expect(page.locator("#exp-bars .bar-row").first()).toBeInViewport();
+  await page.locator("#workload").selectOption("json-stream");
+  await page.locator('[data-metric="rss"]').click();
+  await page.locator("#log-scale").check();
+  await page.locator("#compare-engine").selectOption("jaq");
+  const script=await page.locator("#code-other").innerText();
+  await page.reload();
+  await expect(page.locator("#workload")).toHaveValue("json-stream");
+  await expect(page.locator("#log-scale")).toBeChecked();
+  await expect(page.locator('[data-metric="rss"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator("#compare-engine")).toHaveValue("jaq");
+  await expect(page.locator("#code-other")).toHaveText(script);
+  const menu=page.locator(".bench-index");
+  await menu.locator("summary").click();
+  await page.keyboard.press("Escape");
+  await expect(menu.locator("summary")).toBeFocused();
+  await menu.locator("summary").click();
+  await menu.getByRole("link",{name:"Method"}).click();
+  await expect(menu).toHaveJSProperty("open",false);
+  await expect(page.locator("#methodology")).toBeInViewport();
+  await expect(page.locator("#repro-command")).toHaveText("node website/scripts/run-benchmarks.mjs cli-results.json");
+  await noOverflow(page);
+});
+
 test("Concurrent benchmark results show both engines and the complete five-minute interval",async({page})=>{
-  await page.goto(url("benchmarks/flows/#load-benchmarks"));
+  const report = reports.find(r=>r.load)!;
+  const load = report.load!;
+  await page.goto(url(report.path.slice(1)+"flows/#load-benchmarks"));
   const section = page.locator("#load-benchmarks");
   const mixed = section.locator('[data-load-case="mixed"]');
   const engines = load.results.filter(r=>r.profile==="mixed").map(r=>r.engine);
@@ -524,6 +680,11 @@ test("playground exposes single-file offline HTML download and runs directly ove
     await done(offlinePage);
     await expect(offlinePage.locator("#result-editor")).toContainText("007");
     await expect(offlinePage.locator("#result-editor")).toContainText("0.75");
+    await offlinePage.setViewportSize({width:390,height:844});
+    await offlinePage.getByRole("button",{name:"Navigation"}).click();
+    await expect(offlinePage.getByRole("navigation",{name:"Main"})).toBeVisible();
+    await offlinePage.keyboard.press("Escape");
+    await offlinePage.setViewportSize({width:1360,height:855});
     expect(offlinePage.workers()).toHaveLength(1);
     // Pause the worker during its next job. The editor must stay responsive
     // and be able to discard the blocked worker and load a fresh copy.
@@ -549,4 +710,21 @@ test("documentation examples carry the named inputs into the playground",async({
   await done(page);
   await expect(page.locator("#result-editor")).toContainText("38.5");
   await noOverflow(page);
+});
+
+test("site navigation keeps its alignment and download button across pages",async({page})=>{
+  for (const width of [390, 1360]) {
+    await page.setViewportSize({width,height:844});
+    let reference: number[] | undefined;
+    for (const route of ["","tutorial/","benchmarks/","reference/changelog/","download/","playground/"]) {
+      await page.goto(url(route));
+      await page.evaluate(()=>document.fonts.ready);
+      const brand=(await page.locator(".lina-brand").first().boundingBox())!;
+      const download=(await page.locator(".get-lina").first().boundingBox())!;
+      const positions=[brand.x,brand.y,download.width,download.x];
+      reference ??= positions;
+      positions.forEach((value,i)=>expect(Math.abs(value-reference![i]),route).toBeLessThan(2));
+      await noOverflow(page);
+    }
+  }
 });

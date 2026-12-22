@@ -1,7 +1,7 @@
 import { EditorState, Compartment, type Extension } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, hoverTooltip,
   highlightSpecialChars, drawSelection } from "@codemirror/view";
-import { history, historyKeymap, defaultKeymap, indentWithTab } from "@codemirror/commands";
+import { history, historyKeymap, defaultKeymap } from "@codemirror/commands";
 import { StreamLanguage, HighlightStyle, bracketMatching, indentOnInput, foldGutter, foldKeymap, syntaxHighlighting } from "@codemirror/language";
 import { completionKeymap, closeBrackets, closeBracketsKeymap, autocompletion, type CompletionContext } from "@codemirror/autocomplete";
 import { search, searchKeymap, highlightSelectionMatches } from "@codemirror/search";
@@ -110,8 +110,7 @@ export class Editor {
       readOnly ? [EditorState.readOnly.of(true),EditorView.editable.of(false)] :
         [history(),closeBrackets(),bracketMatching(),indentOnInput(),highlightActiveLine(), highlightActiveLineGutter()],
       mime.includes("json") || mime.includes("xml") || mime.includes("yaml") ? foldGutter() : [],
-      keymap.of([...closeBracketsKeymap,...completionKeymap,...defaultKeymap,...searchKeymap,...historyKeymap,...foldKeymap,
-        ...(readOnly ? [] : [indentWithTab])]),
+      keymap.of([...closeBracketsKeymap,...completionKeymap,...defaultKeymap,...searchKeymap,...historyKeymap,...foldKeymap]),
       EditorView.updateListener.of((change) => {
         if (change.docChanged) onEdit?.(change.state.doc.sliceString(0,change.state.doc.length,lineBreak));
         if (change.selectionSet && onCursor) {
@@ -145,20 +144,30 @@ export class Editor {
     this.key = "";
     this.histories.clear();
   }
+  // Lina counts Unicode scalars, CodeMirror counts UTF-16 code units.
+  private position(line: number, column = 1) {
+    const doc = this.view.state.doc;
+    const row = doc.line(Math.min(Math.max(1,line),doc.lines));
+    let offset = row.from;
+    let remaining = column - 1;
+    for (const char of row.text) {
+      if (!(row.number === 1 && offset === 0 && char === "\uFEFF") && remaining-- <= 0) break;
+      offset += char.length;
+    }
+    return offset;
+  }
   mark(problem?: Problem) {
     const doc = this.view.state.doc;
     if (!problem?.line || problem.line > doc.lines) {
       this.view.dispatch(setDiagnostics(this.view.state, []));
       return;
     }
-    const line = doc.line(problem.line);
-    const from = Math.min(line.to, line.from + Math.max((problem.column ?? 1)-1,0));
-    const to = Math.min(line.to,from + (doc.sliceString(from,line.to).match(/^\w+/)?.[0].length || 1));
+    const from = this.position(problem.line,problem.column);
+    const to = problem.endLine ? Math.max(from,this.position(problem.endLine,problem.endColumn)) : from;
     this.view.dispatch(setDiagnostics(this.view.state,[{from,to,severity:"error",message:problem.message,source:problem.code}]));
   }
   jump(line: number, column = 1) {
-    const row = this.view.state.doc.line(Math.min(Math.max(1,line),this.view.state.doc.lines));
-    const pos = Math.min(row.to,row.from+Math.max(0,column-1));
+    const pos = this.position(line,column);
     this.view.dispatch({selection:{anchor:pos},scrollIntoView:true});
     this.view.focus();
   }

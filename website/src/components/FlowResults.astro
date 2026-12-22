@@ -3,8 +3,8 @@ import Icon from "./Icon.astro";
 import { benchmarkSummary, fmtMs, stats } from "../lib/benchmark-summary";
 import { withBase } from "../site.mjs";
 
-interface Props { summary: ReturnType<typeof benchmarkSummary>; inlinePlans: boolean }
-const {summary, inlinePlans} = Astro.props;
+interface Props { summary: ReturnType<typeof benchmarkSummary>; inlinePlans: boolean; projectsFirst: boolean }
+const {summary, inlinePlans, projectsFirst} = Astro.props;
 const {flowRows, flowRatio, runtime, streamCase, streamOrders} = summary;
 ---
 <section class="bench-section" id="warm-flows" aria-labelledby="mule-heading">
@@ -13,18 +13,19 @@ const {flowRows, flowRatio, runtime, streamCase, streamOrders} = summary;
       <span class="eyebrow"><Icon name="plugs-connected" weight="duotone" size={18}/> Warm Mule flows · Serial requests</span>
       <h2 id="mule-heading">Transform Message vs the Lina connector</h2>
       <p>
-        Each flow runs one request at a time in the same Mule instance. Timing ends at the last output byte and excludes HTTP.
-        Each row compares median times. A ratio above 1 means Lina took less time.
-        The median ratio across these {flowRows.length} workloads was <strong>{flowRatio.toFixed(1)}×</strong>.
+        Across {flowRows.length} workloads, the median ratio of DataWeave time to Lina time was <strong>{flowRatio.toFixed(1)}×</strong>.
+        Both flows run one request at a time in the same Mule instance. Each row shows median times.
+        A ratio above 1 means Lina took less time.
       </p>
     </div>
     <a class="inline-link" href={withBase("/embedding/mulesoft/")}>Explore the MuleSoft connector <Icon name="arrow-right" size={16}/></a>
   </div>
 
+  {!projectsFirst && <p class="bench-context">This run sorted whole orders in DataWeave. The <a href={withBase("/benchmarks/flows/?workload=json-sort#explorer")}>revised sort</a> selects only the fields needed for the result.</p>}
   <div class="table-shell" data-scroll-shell>
     <div class="table-frame">
       <div class="table-wrap" tabindex="0" role="region" aria-label="Mule 4 runtime benchmark comparison">
-        <table class="bench-table">
+        <table class="bench-table flow-table" role="table">
           <thead>
             <tr>
               <th scope="col">Workload</th>
@@ -36,10 +37,10 @@ const {flowRows, flowRatio, runtime, streamCase, streamOrders} = summary;
           <tbody>
             {flowRows.map(({ id, name, inputLabel, peer: dw, lina }) => (
               <tr data-flow-case={id}>
-                <td><strong>{id === "api-small" ? "Small JSON request" : name}</strong><span class="row-sub">{inputLabel}{id === "api-small" && " · fixed input, 31 runs"}</span></td>
-                <td class:list={["num", { best: dw.medianMs <= lina.medianMs }]}>{fmtMs(dw.medianMs)}</td>
-                <td class:list={["num", { best: lina.medianMs <= dw.medianMs }]}>{fmtMs(lina.medianMs)}</td>
-                <td class="num">{(dw.medianMs / lina.medianMs).toFixed(2)}×</td>
+                <th scope="row"><strong>{id === "api-small" ? "Small JSON request" : name}</strong><span class="row-sub">{inputLabel}{id === "api-small" && " · fixed input, 31 runs"}</span></th>
+                <td data-label="DataWeave" class:list={["num", { best: dw.medianMs <= lina.medianMs }]}>{fmtMs(dw.medianMs)}</td>
+                <td data-label="Lina" class:list={["num", { best: lina.medianMs <= dw.medianMs }]}>{fmtMs(lina.medianMs)}</td>
+                <td data-label="DW / Lina" class="num">{(dw.medianMs / lina.medianMs).toFixed(2)}×</td>
               </tr>
             ))}
           </tbody>

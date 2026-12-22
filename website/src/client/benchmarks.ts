@@ -22,7 +22,6 @@ interface Engine {
 interface Workload {
   id: string;
   name: string;
-  category: string;
   inputFormat: string;
   outputFormat: string;
   inputMib: number;
@@ -55,17 +54,31 @@ filter?.addEventListener("input", () => {
   }
 });
 
+const sectionMenu = document.querySelector<HTMLDetailsElement>(".bench-index");
+if (sectionMenu) {
+  document.addEventListener("click", event => {
+    const target = event.target as Element;
+    if (!sectionMenu.contains(target) || target.closest("a")) sectionMenu.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && sectionMenu.open) {
+      sectionMenu.open = false;
+      sectionMenu.querySelector("summary")!.focus();
+    }
+  });
+  sectionMenu.addEventListener("focusout", event => {
+    if (event.relatedTarget && !sectionMenu.contains(event.relatedTarget as Node)) sectionMenu.open = false;
+  });
+}
+
 const payloadEl = document.getElementById("bench-data");
 if (payloadEl?.textContent) {
   const data: BenchData = JSON.parse(payloadEl.textContent);
   const engineMap = new Map(data.engines.map(e => [e.id, e]));
 
   const baselineId = data.engines.find(e => e.id === "lina" || e.id === "mule-lina")!.id;
-  let activeCategory = "All";
-  let activeWorkloadId = "json-filter";
+  const params = new URLSearchParams(location.search);
   let activeMetric: "time" | "rss" | "throughput" = "time";
-  let activeScale: "linear" | "log" = "linear";
-  let compareEngineId = "dataweave";
   let scalingMetric: "time" | "rss" = "time";
   let matrixMetric: "time" | "rss" = "time";
   const hiddenSeries = new Set<string>(["yq"]);
@@ -80,22 +93,19 @@ if (payloadEl?.textContent) {
     mib > 0 && ms > 0 ? `${(mib / (ms / 1000)).toFixed(1)} MiB/s` : "—";
 
   // Elements
-  const catButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-category]")];
-  const workloadTabs = [...document.querySelectorAll<HTMLButtonElement>("[data-workload]")];
+  const workload = document.querySelector<HTMLSelectElement>("#workload")!;
+  const logScale = document.querySelector<HTMLInputElement>("#log-scale")!;
   const metricButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-metric]")];
-  const scaleButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-scale]")];
   const scalingMetricButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-scaling-metric]")];
   const matrixMetricButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-matrix-metric]")];
   const legendButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-series]")];
 
-  const titleEl = document.getElementById("exp-title")!;
   const descEl = document.getElementById("exp-desc")!;
-  const formatPill = document.getElementById("exp-format")!;
-  const sizePill = document.getElementById("exp-size")!;
+  const metaEl = document.getElementById("exp-meta")!;
   const barsEl = document.getElementById("exp-bars")!;
   const outlierEl = document.getElementById("exp-outlier")!;
   const unsupportedEl = document.getElementById("exp-unsupported")!;
-  const compareTabsEl = document.getElementById("compare-tabs")!;
+  const comparison = document.querySelector<HTMLSelectElement>("#compare-engine")!;
   const linaLabelEl = document.getElementById("code-lina-label")!;
   const linaCodeEl = document.getElementById("code-lina")!;
   const otherLabelEl = document.getElementById("code-other-label")!;
@@ -104,45 +114,27 @@ if (payloadEl?.textContent) {
   const scalingReadout = document.getElementById("scaling-readout")!;
   const matrixBody = document.getElementById("matrix-body")!;
 
-  function activeWorkload(): Workload {
-    return data.workloads.find(w => w.id === activeWorkloadId) ?? data.workloads[0];
-  }
+  const requestedWorkload = params.get("workload");
+  if (requestedWorkload && data.workloads.some(w => w.id === requestedWorkload)) workload.value = requestedWorkload;
+  const requestedMetric = params.get("metric");
+  if (requestedMetric === "throughput" || (requestedMetric === "rss" && matrixBody)) activeMetric = requestedMetric;
+  logScale.checked = params.get("scale") === "log";
 
-  function renderCategoryFilter() {
-    catButtons.forEach(btn => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.category === activeCategory));
-    });
-    let activeVisible = false;
-    workloadTabs.forEach(tab => {
-      const visible = activeCategory === "All" || tab.dataset.workloadCategory === activeCategory;
-      tab.hidden = !visible;
-      if (visible && tab.dataset.workload === activeWorkloadId) activeVisible = true;
-    });
-    if (!activeVisible) {
-      const first = workloadTabs.find(t => !t.hidden);
-      if (first?.dataset.workload) activeWorkloadId = first.dataset.workload;
-    }
-    workloadTabs.forEach(tab => {
-      tab.setAttribute("aria-pressed", String(tab.dataset.workload === activeWorkloadId));
-    });
+  function activeWorkload(): Workload {
+    return data.workloads.find(w => w.id === workload.value)!;
   }
 
   function renderExplorer() {
     const w = activeWorkload();
-    titleEl.textContent = w.name;
     descEl.textContent = w.description;
-    formatPill.textContent = `${w.inputFormat} → ${w.outputFormat}`;
-    sizePill.textContent = w.inputLabel;
+    metaEl.textContent = `${w.inputFormat} → ${w.outputFormat} · ${w.inputLabel}`;
 
     const tpBtn = metricButtons.find(b => b.dataset.metric === "throughput");
     if (tpBtn) {
       tpBtn.disabled = w.inputMib <= 0;
       if (w.inputMib <= 0 && activeMetric === "throughput") activeMetric = "time";
     }
-    const ratios = document.getElementById("cli-ratios");
-    if (ratios) ratios.hidden = activeMetric !== "time" || w.id === "startup";
     metricButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.metric === activeMetric)));
-    scaleButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scale === activeScale)));
 
     const entries = Object.entries(w.results)
       .map(([id, stats]) => ({
@@ -159,19 +151,16 @@ if (payloadEl?.textContent) {
 
     entries.sort((a, b) => activeMetric === "throughput" ? b.val - a.val : a.val - b.val);
 
-    const maxVal = Math.max(...entries.map(e => e.val), 1);
+    const maxVal = Math.max(...entries.map(e => e.val));
     const minVal = Math.min(...entries.map(e => e.val));
-    outlierEl.hidden = activeScale !== "linear" || activeMetric !== "time" || maxVal / minVal <= 25;
-    outlierEl.textContent = "The times span more than 25×. Switch to Log to see the shorter bars in detail.";
+    outlierEl.hidden = logScale.checked || activeMetric !== "time" || maxVal / minVal <= 25;
+    outlierEl.textContent = "The times span more than 25×. Use the log scale to see the shorter bars in detail.";
 
-    const logMax = Math.log10(maxVal + 1);
-    barsEl.innerHTML = "";
+    const baseline = entries.find(e => e.id === baselineId)!;
+    const scale = (value: number) => logScale.checked ? Math.log1p(value) : value;
+    barsEl.replaceChildren();
     for (const item of entries) {
-      const pct =
-        activeScale === "log"
-          ? Math.max(4, (Math.log10(item.val + 1) / Math.max(logMax, 0.01)) * 100)
-          : Math.max(2, (item.val / maxVal) * 100);
-
+      const pct = 100 * scale(item.val) / scale(maxVal);
       const primary =
         activeMetric === "time"
           ? fmtMs(item.stats.medianMs)
@@ -186,10 +175,9 @@ if (payloadEl?.textContent) {
             ? "warm JVM"
             : fmtRss(item.stats.rssMib);
 
-      const baseline = entries.find(e => e.id === baselineId)!;
       const ratio = item.val / baseline.val;
       const detail = item.id === baselineId ? "Baseline" : `${ratio.toFixed(ratio < 2 ? 2 : 1)}×`;
-      const relHtml = `${detail} · ${secondaryDetail}`;
+      const relHtml = `${detail}<span> · ${secondaryDetail}</span>`;
       const isHighlight = item.id === baselineId;
       const row = document.createElement("div");
       row.className = `bar-row${isHighlight ? " is-lina" : ""}`;
@@ -222,30 +210,14 @@ if (payloadEl?.textContent) {
     const others = data.engines
       .map(e => e.id)
       .filter(id => id !== baselineId && w.scripts[id]);
-    if (!others.includes(compareEngineId)) compareEngineId = others[0];
-    compareTabsEl.innerHTML = "";
-    for (const id of others) {
-      const eng = engineMap.get(id);
-      if (!eng) continue;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.dataset.engine = id;
-      btn.textContent = eng.name;
-      btn.setAttribute("aria-pressed", String(id === compareEngineId));
-      btn.addEventListener("click", () => {
-        compareEngineId = id;
-        renderCodePair(w);
-      });
-      compareTabsEl.appendChild(btn);
-    }
+    const selected = comparison.value || params.get("compare") || "dataweave";
+    comparison.replaceChildren(...others.map(id => new Option(engineMap.get(id)!.name, id)));
+    if (others.includes(selected)) comparison.value = selected;
     renderCodePair(w);
   }
 
   function renderCodePair(w: Workload) {
-    compareTabsEl.querySelectorAll("button").forEach(btn => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.engine === compareEngineId));
-    });
-    const other = engineMap.get(compareEngineId)!;
+    const other = engineMap.get(comparison.value)!;
     const lina = engineMap.get(baselineId)!;
     linaLabelEl.textContent = `${lina.name} · ${lina.version}`;
     linaCodeEl.textContent = w.scripts[lina.id];
@@ -371,31 +343,30 @@ if (payloadEl?.textContent) {
     }
   }
 
-  // Wire controls
-  catButtons.forEach(btn =>
-    btn.addEventListener("click", () => {
-      activeCategory = btn.dataset.category!;
-      renderCategoryFilter();
-      renderExplorer();
-    })
-  );
-  workloadTabs.forEach(tab =>
-    tab.addEventListener("click", () => {
-      activeWorkloadId = tab.dataset.workload!;
-      renderCategoryFilter();
-      renderExplorer();
-    })
-  );
+  // Share the visible workload without adding a history entry for every edit.
+  function shareSelection() {
+    const url = new URL(location.href);
+    url.searchParams.set("workload", workload.value);
+    url.searchParams.set("metric", activeMetric);
+    if (logScale.checked) url.searchParams.set("scale","log");
+    else url.searchParams.delete("scale");
+    if (matrixBody) url.searchParams.set("compare", comparison.value);
+    url.hash = "explorer";
+    history.replaceState(null,"",url);
+  }
+  function updateExplorer() {
+    renderExplorer();
+    shareSelection();
+  }
+  workload.onchange = logScale.onchange = updateExplorer;
+  comparison.onchange = () => {
+    renderCodePair(activeWorkload());
+    shareSelection();
+  };
   metricButtons.forEach(btn =>
     btn.addEventListener("click", () => {
       activeMetric = btn.dataset.metric as "time" | "rss" | "throughput";
-      renderExplorer();
-    })
-  );
-  scaleButtons.forEach(btn =>
-    btn.addEventListener("click", () => {
-      activeScale = btn.dataset.scale as "linear" | "log";
-      renderExplorer();
+      updateExplorer();
     })
   );
   scalingMetricButtons.forEach(btn =>
@@ -441,7 +412,6 @@ if (payloadEl?.textContent) {
     renderScaling();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  renderCategoryFilter();
   renderExplorer();
   renderScaling();
   if (matrixBody) renderMatrix();
