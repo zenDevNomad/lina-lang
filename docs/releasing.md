@@ -41,8 +41,8 @@ The CLI, language server, C library, Node addons and Python extensions carry a `
 | `x86_64-unknown-linux-musl` | `ubuntu-22.04` | yes | static; used by the container and the Linux Homebrew formula |
 | `aarch64-unknown-linux-gnu` | `ubuntu-22.04-arm` | yes | |
 | `aarch64-unknown-linux-musl` | `ubuntu-22.04-arm` | yes | static |
-| `x86_64-apple-darwin` | `macos-14` | no | cross-compiled on Apple silicon |
-| `aarch64-apple-darwin` | `macos-14` | yes | |
+| `x86_64-apple-darwin` | `macos-26-intel` | yes | |
+| `aarch64-apple-darwin` | `macos-26` | yes | |
 | `x86_64-pc-windows-msvc` | `windows-2022` | yes | |
 | `aarch64-pc-windows-msvc` | `windows-2022` | no | cross-compiled with the image's MSVC ARM64 tools |
 
@@ -134,15 +134,15 @@ VS Code: the Marketplace does not accept a prerelease suffix, so `editors/vscode
 1. Set `version` in `[workspace.package]` of the root `Cargo.toml` and commit it. The `plan` job fails if the tag differs from `v` plus this version; a version with a `-` (such as `0.1.0-rc1`) becomes a prerelease and does not move `:latest`. Set the same version in `bindings/python/Cargo.toml`, `bindings/node/Cargo.toml`, `bindings/node/package.json` and `editors/vscode/package.json` (without the prerelease suffix there), and run `cargo update -w` in `bindings/python` and `bindings/node` so their lock files follow; set the Maven POMs to `<version>-SNAPSHOT` with `cargo run -p xtask -- maven-set-version <version>-SNAPSHOT` (`0.1.0-rc1-SNAPSHOT` for `0.1.0-rc1`), which the `java` job replaces with the release version. `dist-prep` (step 4) fails when one of them differs, and when a published POM lacks the `name`, `description`, `url`, `licenses`, `developers` or `scm` that Central requires.
 2. Add a `## <version>` entry to `CHANGELOG.md`; it becomes the release body. Regenerate the website's copy of it with `npm run generate` in `website/` (with `LINA_BIN` naming a `lina` binary); `xtask ci` and the `docs` job of CI, and so the release's `ci` job, fail while the copy is out of date.
 3. Pass the gates in the [release checklist](release-checklist.md), including `cargo run -q -p xtask -- ci`, on the commit with the new version.
-4. Run the local preparation below.
+4. Run the local preparation below. Once the source is on `main`, run `gh workflow run release.yml --ref main` to exercise the full build matrix without publishing.
 5. Tag and push: `git tag -a v0.1.0 -m "Lina 0.1.0" && git push origin v0.1.0`.
-6. Watch the workflow. Rerun a failed job to retry a transient failure. Once the tag has a release, a full rerun rebuilds and tests the artifacts but skips publication. Retry a failed registry job on the original run. To rebuild without publishing, run `gh workflow run release.yml --ref v0.1.0` or pick the tag under **Use workflow from**. Running from a branch fails in `plan`.
+6. Watch the workflow. Rerun a failed job to retry a transient failure. Once the tag has a release, a full rerun rebuilds and tests the artifacts but skips publication. Retry a failed registry job on the original run. To rebuild without publishing, run `gh workflow run release.yml --ref v0.1.0` or pick the tag under **Use workflow from**. The manual run checks out the selected commit in every job.
 7. Verify the release:
 
    ```sh
    gh release download v0.1.0 -p 'lina-0.1.0-x86_64-unknown-linux-musl.tar.gz' -p SHA256SUMS
    sha256sum --check --ignore-missing SHA256SUMS
-   gh attestation verify lina-0.1.0-x86_64-unknown-linux-musl.tar.gz --repo ralsr/lina
+   gh attestation verify lina-0.1.0-x86_64-unknown-linux-musl.tar.gz --repo zenDevNomad/lina-lang
    docker run --rm ghcr.io/zendevnomad/lina-lang:0.1.0 --version
    brew install zendevnomad/tap/lina && lina --version
    ```

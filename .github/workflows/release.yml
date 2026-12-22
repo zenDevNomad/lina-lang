@@ -57,8 +57,8 @@ on:
   push:
     tags:
       - "v*"
-  # Run it from a tag ("Use workflow from", or `gh workflow run release.yml
-  # --ref v0.1.0`) to rebuild that tag's files; nothing is published.
+  # Manual runs build the selected commit without publishing. This exercises
+  # the release matrix on main before the first push of an immutable tag.
   workflow_dispatch:
 
 permissions:
@@ -91,14 +91,12 @@ jobs:
           REF_TYPE: ${{ github.ref_type }}
           TAG: ${{ github.ref_name }}
         run: |
-          # Every job builds and records github.sha, the commit of this ref.
-          if [ "${REF_TYPE}" != "tag" ]; then
-            echo "::error::run the release workflow from a tag, not the ${REF_TYPE} ${TAG}"
-            exit 1
-          fi
           version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n1)"
-          if [ "v${version}" != "${TAG}" ]; then
-            echo "::error::tag ${TAG} does not match the workspace version ${version} in Cargo.toml"
+          test -n "${version}"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$REF_TYPE" = "branch" ]; then
+            TAG="v${version}"
+          elif [ "$REF_TYPE" != "tag" ] || [ "v${version}" != "${TAG}" ]; then
+            echo "::error::tag ${TAG} does not match the workspace version ${version}"
             exit 1
           fi
           case "${version}" in
@@ -143,7 +141,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - run: rustup toolchain install
       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
@@ -200,14 +198,13 @@ jobs:
             musl: true
             smoke: true
           - target: aarch64-apple-darwin
-            runner: macos-14
+            runner: macos-26
             smoke: true
             native: darwin-aarch64
             capi: liblina_capi.dylib
           - target: x86_64-apple-darwin
-            runner: macos-14
-            # Cross-compiled on Apple silicon; the binary is not run.
-            smoke: false
+            runner: macos-26-intel
+            smoke: true
             native: darwin-x86_64
             capi: liblina_capi.dylib
           - target: x86_64-pc-windows-msvc
@@ -240,7 +237,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - name: Install the toolchain
         run: |
           rustup toolchain install
@@ -384,7 +381,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       # rust-toolchain.toml lists wasm32-wasip1 for lina-java-wasm.
       - run: rustup toolchain install
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -504,13 +501,13 @@ jobs:
             manylinux: musllinux_1_2
             smoke: false
           - wheel: macos-aarch64
-            runner: macos-14
+            runner: macos-26
             target: aarch64
             smoke: true
           - wheel: macos-x86_64
-            runner: macos-14
+            runner: macos-26-intel
             target: x86_64
-            smoke: false
+            smoke: true
           - wheel: windows-x86_64
             runner: windows-2022
             target: x64
@@ -522,7 +519,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - id: toolchain
         name: Read the pinned toolchain
         run: echo "channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
@@ -598,7 +595,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           command: sdist
@@ -632,14 +629,14 @@ jobs:
             smoke: true
           - node: darwin-arm64
             target: aarch64-apple-darwin
-            runner: macos-14
+            runner: macos-26
             lib: liblina_node.dylib
             smoke: true
           - node: darwin-x64
             target: x86_64-apple-darwin
-            runner: macos-14
+            runner: macos-26-intel
             lib: liblina_node.dylib
-            smoke: false
+            smoke: true
           - node: win32-x64
             target: x86_64-pc-windows-msvc
             runner: windows-2022
@@ -659,7 +656,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - name: Install the toolchain
         run: |
           rustup toolchain install
@@ -701,7 +698,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -788,7 +785,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -845,7 +842,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: dist-*
@@ -941,7 +938,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: dist-*-linux-musl
@@ -1025,7 +1022,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - run: rustup toolchain install
       - name: Render lina.rb
         env:
@@ -1203,7 +1200,7 @@ jobs:
         if: env.VSCE_PAT != '' || env.OVSX_PAT != ''
         with:
           persist-credentials: false
-          ref: ${{ needs.plan.outputs.tag }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.VSCE_PAT != '' || env.OVSX_PAT != ''
         with:
