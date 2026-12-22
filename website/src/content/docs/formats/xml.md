@@ -78,6 +78,47 @@ output application/json
 
 The reader never fetches anything from the network or the file system. A `DOCTYPE` is checked and kept as the `docType` metadata of the document; entities declared in it are applied only with `supportDtd=true`.
 
+### Read invoice items
+
+Read the invoice number from an attribute and collect all the `item` elements, including their prices.
+
+```xml title="invoice.xml" test="xml" input
+<invoice number="2041">
+  <item price="3.5">Notebook</item>
+  <item price="1.2">Pencil</item>
+</invoice>
+```
+
+```lina title="invoice.lina" test="xml"
+output application/json
+---
+{
+  number: payload.invoice.@number as Number,
+  items: payload.invoice.*item map (item) -> {
+    name: item,
+    price: item.@price as Number
+  }
+}
+```
+
+```json title="Output" test="xml" output
+{
+  "number": 2041,
+  "items": [
+    {
+      "name": "Notebook",
+      "price": 3.5
+    },
+    {
+      "name": "Pencil",
+      "price": 1.2
+    }
+  ]
+}
+```
+
+Use `as Number` to convert the text in each attribute.
+
 ### Typed elements and attributes
 
 When the `input` directive declares the document's type, element text and attribute values are read as the declared types as the document is read. Declare attributes with `name @(attr: Type)` or as `"@attr"` fields, the text of an element that also has attributes as `"#text"`, and a repeated element with `name*`. Text declared `String` stays text, and an empty element becomes `null` where the type allows it:

@@ -144,6 +144,8 @@ test("download methods expose the right commands, copy actions and guides",async
   await page.goto(url("download/"));
   await page.setViewportSize({width:320,height:680});
   const commands = {
+    Homebrew: "brew install zendevnomad/tap/lina",
+    Scoop: "scoop install zendevnomad/lina",
     Nix: "nix profile add github:zenDevNomad/lina-lang/",
     Cargo: `--tag cli-${builds.version} lina-cli lina-lsp`,
   };
@@ -166,7 +168,9 @@ test("download methods expose the right commands, copy actions and guides",async
 test("download selectors always agree with the digest, archive and commands",async({page})=>{
   await page.goto(url("download/"));
   await expect(page.locator(".download-hero")).toContainText(builds.version);
-  await expect(page.locator(".steps")).toContainText("lina test parcel.case.yaml");
+  await expect(page.locator(".steps").getByRole("link",{name:"parcel quickstart"})).toHaveAttribute("href",/getting-started\/quickstart\/$/);
+  await expect(page.locator(".verification:visible")).toHaveCount(0);
+  await page.locator(".signature summary").click();
   await expect(page.locator(".build-version code")).toHaveText(builds.revision.slice(0,12));
   await expect(page.getByRole("link",{name:"Rust source for this build"})).toHaveAttribute("href",production+"/cli/"+builds.source.file);
   for (const item of builds.downloads) {
@@ -175,9 +179,8 @@ test("download selectors always agree with the digest, archive and commands",asy
     const chip=page.locator(`[data-choice="${item.target}"]`);
     if (await chip.isVisible()) await chip.click();
     const archive=page.locator("a[download]:visible");
-    const signature = page.locator(".build-card:visible details").first();
-    const checksum = page.locator(".build-card:visible details").nth(1);
-    await signature.locator("summary").click();
+    const signature = page.locator(".verification:visible");
+    const checksum = page.locator(".build-card:visible details");
     await expect(signature.locator("code")).toHaveText(["gh", ...verifyArgs(item.file)].join(" "));
     await checksum.locator("summary").click();
     await expect(checksum.locator("code")).toHaveText(item.sha256);
@@ -187,6 +190,9 @@ test("download selectors always agree with the digest, archive and commands",asy
     const stem = item.file.replace(/\.(zip|tar\.gz)$/, "");
     await expect(page.locator("pre:visible")).toContainText(stem);
     await expect(page.locator("pre:visible")).not.toContainText("codesign");
+    await expect(page.locator("pre:visible")).toContainText("lina-lsp --version");
+    await expect(page.locator("pre:visible")).toHaveText(installer(item).commands);
+    await expect(page.locator("pre:visible")).toContainText(item.sha256);
     await noOverflow(page);
   }
   await page.getByText("Source archive SHA-256").click();
@@ -196,6 +202,18 @@ test("download selectors always agree with the digest, archive and commands",asy
   await noOverflow(page);
   await page.locator("#arch-help").click();
   await expect(page.locator("#processor")).toBeVisible();
+});
+
+test("a download link keeps the requested processor and matches the verification command",async({page})=>{
+  const item=builds.downloads.find(entry=>entry.target.startsWith("x86_64-apple"))!;
+  await page.goto(url("download/#"+item.target));
+  await page.locator('[data-os="mac"]').click();
+  await expect(page.locator("a[download]:visible")).toHaveAttribute("download",item.file);
+  await page.locator(".signature summary").click();
+  await expect(page.locator(".verification:visible")).toContainText(item.file);
+  await page.goto(url("download/#terminal"));
+  await expect(page.locator("#terminal")).toBeInViewport();
+  await expect(page).toHaveURL(url("download/#terminal"));
 });
 
 test("search the documentation for the playground guide",async({page})=>{

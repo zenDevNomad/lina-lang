@@ -85,6 +85,31 @@ lina run --stdin-format xml -f invoice.lina -i payload=- < invoice.xml
 lina run -f report.lina -i payload=orders.json -i rates=rates.csv -o report.csv
 ```
 
+### Read from standard input
+
+Pass `-i payload=-` to pipe JSON into `greet.lina`.
+
+```lina title="greet.lina" test="stdin"
+output application/json
+---
+{ greeting: `Hello, ${payload.name}!`, languages: sizeOf(payload.languages) }
+```
+
+```json test="stdin" input
+{ "name": "Ada", "languages": ["Rust", "OCaml"] }
+```
+
+```sh
+echo '{"name": "Ada", "languages": ["Rust", "OCaml"]}' | lina run -f greet.lina -i payload=-
+```
+
+```json title="Output" test="stdin" output
+{
+  "greeting": "Hello, Ada!",
+  "languages": 2
+}
+```
+
 ### Streaming
 
 `--stream` reads the payload record by record when the script's body is a pipeline over `payload` (`map`, `filter` and `flatMap` stages, optionally ending in an aggregate such as `sum` or `sizeOf`). Memory then stays flat however large the input is. A script can also ask for it in its header with `streaming=true` on its `payload` input. See [Streaming large inputs](/lina/guide/streaming/).
@@ -202,7 +227,7 @@ Downloads the dependencies listed in the project's `lina.toml` (in `DIR` or a di
 
 ## `lina serve`
 
-`lina serve` is a long-lived worker. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output. Use a matching [Java client](/lina/embedding/java/#worker-processes) and executable. The [0.1.0-rc3 CLI](/lina/download/) uses [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/cli-0.1.0-rc3/docs/serve.md) and accepts chunked payloads with `run_stream`. Upgrade the worker and Java client together.
+`lina serve` is a long-lived worker. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output. Use a matching [Java client](/lina/embedding/java/#worker-processes) and executable. The [0.1.0-rc4 CLI](/lina/download/) uses [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/cli-0.1.0-rc4/docs/serve.md) and accepts chunked payloads with `run_stream`. Upgrade the worker and Java client together.
 
 ## Error output
 
@@ -238,6 +263,43 @@ payload.items map (item) -> item.price * item.qty
 | `line`, `column` | The 1-based position in `file`, counted in characters, or `null`. |
 | `help` | A hint for fixing the error, or `null`. |
 | `data_path` | Where in the data the error happened, such as `payload.items[2].price` or `output.rows[0]`, or `null`. |
+
+### Syntax and runtime errors
+
+Errors name a stable code, the file, the line and the column. A script that does not parse is rejected before it runs, with exit code 4:
+
+```lina title="broken.lina" test="parse"
+output application/json
+---
+{
+  id: payload.id,
+  total: payload.qty *
+}
+```
+
+```text title="Output" test="parse" error
+error[LP001]: expected expression, found `}`
+ --> broken.lina:6:1
+```
+
+Problems that only show up with real data stop the run with exit code 1 and point at the expression that failed:
+
+```json title="bad.json" test="runtime" input
+{ "lines": [{ "qty": "2" }, { "qty": "two" }] }
+```
+
+```lina title="quantities.lina" test="runtime"
+output application/json
+---
+payload.lines map (line) -> line.qty as Number
+```
+
+```text title="Output" test="runtime" error
+error[LR002]: cannot convert String `"two"` to Number
+ --> quantities.lina:3:29
+```
+
+Use the [error code reference](/lina/reference/error-codes/) to look up a diagnostic by its code.
 
 ## Exit codes
 

@@ -9,12 +9,12 @@ The [VS Code extension](#vs-code) lets you run and debug Lina scripts. In other 
 
 ## VS Code
 
-[Install the 0.1.0-rc3 CLI and language server](/lina/getting-started/installation/) first. If you already have the extension, set `lina.cliPath` and `lina.serverPath` to the installed executables. These two settings take precedence over the bundled copies.
+[Install the 0.1.0-rc4 CLI and language server](/lina/getting-started/installation/) first. If you already have the extension, set `lina.cliPath` and `lina.serverPath` to the installed executables. These two settings take precedence over the bundled copies.
 
-To build the extension from the RC3 source, use Git and Node.js 22 or newer. From a terminal where both tools are on your path, run the following commands.
+To build the extension from the RC4 source, use Git and Node.js 22 or newer. From a terminal where both tools are on your path, run the following commands.
 
 ```sh
-git clone --branch cli-0.1.0-rc3 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+git clone --branch cli-0.1.0-rc4 --depth 1 https://github.com/zenDevNomad/lina-lang.git
 cd lina-lang/editors/vscode
 npm ci
 npm test
@@ -72,7 +72,7 @@ Start `lina-lsp` without arguments to communicate over standard input and output
 The [editor configurations](https://github.com/zenDevNomad/lina-lang/tree/main/editors/tree-sitter) are in the source repository. If you only have the CLI, get the files with Git.
 
 ```sh
-git clone --branch cli-0.1.0-rc3 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+git clone --branch cli-0.1.0-rc4 --depth 1 https://github.com/zenDevNomad/lina-lang.git
 cd lina-lang/editors/tree-sitter
 ```
 

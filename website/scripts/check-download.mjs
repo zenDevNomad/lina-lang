@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import manifest from "../src/generated/downloads.json" with { type: "json" };
@@ -59,13 +59,14 @@ try {
   };
   writeFileSync(join(home, item.file), bytes);
   verifyPublished(join(home, item.file));
-  const { commands } = installer(item);
-  if (windows) {
-    execFileSync("pwsh", ["-NoProfile", "-NonInteractive", "-Command",
-      "$ErrorActionPreference = 'Stop'\n" + commands], options);
-  } else {
-    execFileSync("sh", ["-ec", commands], options);
-  }
+  const install = ({ commands }) => windows
+    ? execFileSync("pwsh", ["-NoProfile", "-NonInteractive", "-Command", commands], options)
+    : execFileSync("sh", ["-ec", commands], options);
+  // A valid archive paired with a wrong digest must stop before extraction.
+  assert.throws(() => install(installer({ ...item, sha256: "0".repeat(64) })), error => error.status !== 0);
+  assert.ok(!existsSync(join(home, name)), "checksum mismatch extracted files");
+  console.log("Rejected an incorrect checksum before extraction");
+  install(installer(item));
   // A developer toolchain on PATH could hide a missing runtime DLL.
   if (windows) {
     const { SystemRoot } = process.env;

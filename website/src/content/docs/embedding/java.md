@@ -20,7 +20,7 @@ The preview is available from source. You need Git, JDK 25 or newer, Maven 3.9 a
 With Rust installed through rustup, run these commands to build the preview and install the artifacts in your local Maven repository.
 
 ```sh
-git clone --branch cli-0.1.0-rc3 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+git clone --branch cli-0.1.0-rc4 --depth 1 https://github.com/zenDevNomad/lina-lang.git
 cd lina-lang
 rustup target add wasm32-wasip1
 mvn install -f bindings/pom.xml
@@ -32,7 +32,7 @@ The build also installs the Spring Boot, Quarkus and Apache Camel integrations. 
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-java</artifactId>
-  <version>0.1.0-rc3-SNAPSHOT</version>
+  <version>0.1.0-rc4-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -136,7 +136,7 @@ LinaEngine engine = LinaEngine.builder()
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-java-wasm</artifactId>
-  <version>0.1.0-rc3-SNAPSHOT</version>
+  <version>0.1.0-rc4-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -150,7 +150,7 @@ Use `-Dlina.backend=wasm` to select this backend for every engine. Runs take 10 
 
 `de.ralsr.lina.serve` is a pure-Java client of [`lina serve`](/lina/tools/cli/#lina-serve). It needs only the `lina` executable. The pool replaces workers that crash or time out. Workers share the host’s CPU, memory and filesystem permissions.
 
-**Upgrade the client and worker together.** The [0.1.0-rc3 executable](/lina/download/) and the Java client built from the tag above use [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/cli-0.1.0-rc3/docs/serve.md), including chunked input and output with `runStream`. Older workers and clients use an incompatible protocol.
+**Upgrade the client and worker together.** The [0.1.0-rc4 executable](/lina/download/) and the Java client built from the tag above use [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/cli-0.1.0-rc4/docs/serve.md), including chunked input and output with `runStream`. Older workers and clients use an incompatible protocol.
 
 ```java
 try (LinaServePool pool = LinaServePool.builder()

@@ -55,6 +55,38 @@ payload map (row) -> {
 ]
 ```
 
+### Filter rows by quantity
+
+Filter on the numeric quantity while keeping the original text in the output.
+
+```csv title="stock.csv" test="csvin" input
+sku,warehouse,qty
+TEA-GRN-250,north,40
+MUG-STN,north,0
+TEA-GRN-250,south,12
+```
+
+```lina title="stock.lina" test="csvin"
+output application/json
+---
+payload filter (row) -> (row.qty as Number) > 0
+```
+
+```json title="Output" test="csvin" output
+[
+  {
+    "sku": "TEA-GRN-250",
+    "warehouse": "north",
+    "qty": "40"
+  },
+  {
+    "sku": "TEA-GRN-250",
+    "warehouse": "south",
+    "qty": "12"
+  }
+]
+```
+
 ### Typed columns
 
 When the `input` directive declares the rows' type, each field is read as the type of its column: Numbers, Booleans, dates, times and periods are read as `as` reads them, with the `format` of a type alias where it has one. A column declared `String` keeps its text, and an empty field becomes `null` where the type allows it:
@@ -183,6 +215,37 @@ sku;name;qty
 "A-001";"Desk lamp";"7"
 "B-114";"Shelf; oak";""
 ```
+
+### Write order totals
+
+For an order report, choose `output application/csv`. Each object in the array becomes a row. Its keys form the header.
+
+```lina title="totals-csv.lina" test="csv"
+output application/csv
+---
+payload.orders map (order) -> {
+  id: order.id,
+  customer: capitalize(order.customer),
+  total: sum(order.lines map (line) -> line.qty * line.unitPrice)
+}
+```
+
+```json title="orders.json" test="csv" input
+{
+  "orders": [
+    { "id": "SO-1001", "customer": "mara ortega", "lines": [{ "qty": 2, "unitPrice": 7.5 }, { "qty": 1, "unitPrice": 14 }] },
+    { "id": "SO-1002", "customer": "linnea berg", "lines": [{ "qty": 3, "unitPrice": 11.25 }] }
+  ]
+}
+```
+
+```csv title="Output" test="csv" output
+id,customer,total
+SO-1001,Mara Ortega,29
+SO-1002,Linnea Berg,33.75
+```
+
+Writers take properties after the media type, such as `output application/csv separator=";"` or `output application/json indent=false`. Each format's properties are listed under [Data formats](/lina/formats/).
 
 ### Protecting spreadsheets
 

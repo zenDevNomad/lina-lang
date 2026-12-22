@@ -3,11 +3,13 @@ title: Versioning and stability
 description: "How Lina is versioned, what the stability promise covers, how language levels work and how constructs are deprecated."
 ---
 
-Lina makes two kinds of promise: about releases of the software, which follow Semantic Versioning, and about the language, which scripts pin with a language level.
+The version on the [download page](/lina/download/) identifies the tools you install. The `%lina 0.1` line in a script selects the language rules it uses.
 
 ## Versions
 
-Lina follows [Semantic Versioning](https://semver.org/). Before 1.0, a minor version (0.x) may break compatibility; every break is listed in the [changelog](/lina/reference/changelog/).
+Lina follows [Semantic Versioning](https://semver.org/). A suffix like `-rc4` means the fourth release candidate, a preview for testing before the regular release.
+
+Before 1.0, a minor release such as 0.2.0 may change how an existing script behaves. The [changelog](/lina/reference/changelog/) lists each breaking change.
 
 From 1.0:
 
