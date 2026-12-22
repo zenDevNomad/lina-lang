@@ -56,6 +56,35 @@ fn lina_reports_typed_code_as_errors_and_the_rest_as_warnings() {
 }
 
 #[test]
+fn arithmetic_names_the_wrong_operand_without_repeating_the_pair() {
+    for (expression, reason) in [
+        (
+            "payload.id / 1000",
+            "division requires a Number on the left, found `String`",
+        ),
+        (
+            "1000 / payload.id",
+            "division requires a Number on the right, found `String`",
+        ),
+        (
+            "payload.id / payload.id",
+            "division requires two numbers, found `String` and `String`",
+        ),
+        (
+            "payload.id * 2",
+            "`*` cannot be applied to `String` and `2`",
+        ),
+        (
+            "payload.n + 1",
+            "`+` cannot be applied to `Number | Null` and `1`: it fails for `Null` and `1`",
+        ),
+    ] {
+        let source = format!("input payload: {{ id: String, n?: Number }}\n---\n{expression}");
+        assert_eq!(first_error(lina(&source)), format!("LC017: {reason}"));
+    }
+}
+
+#[test]
 fn logical_guards_propagate_only_facts_that_must_hold() {
     let head = "input p: { x?: Number, y?: Number }\n---\n";
     for body in [

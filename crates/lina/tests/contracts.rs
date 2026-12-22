@@ -37,12 +37,12 @@ fn declared_input_types_are_checked_in_lina() {
     let error = run(&script, r#"{"id": "seven"}"#, "application/json").unwrap_err();
     assert_eq!(error.code, "LI006");
     assert_eq!(error.kind, ErrorClass::Format);
+    assert_eq!(error.data_path.as_deref(), Some("payload.id"));
     assert!(
-        error.message.contains("failed input validation"),
+        error.message.starts_with("`payload.id`: expected Number"),
         "{}",
         error.message
     );
-    assert!(error.message.contains("`.id`"), "{}", error.message);
 }
 
 #[test]

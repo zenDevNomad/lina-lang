@@ -1,2 +1,2 @@
 LI006
-the input `payload` failed input validation: the required field `a` is missing
+`payload`: the required field `a` is missing

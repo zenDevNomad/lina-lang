@@ -562,23 +562,23 @@ impl Checker {
                 };
                 let how = match resolved {
                     Type::Number => {
-                        "numbers are read as in Lina, such as `12`, `-3.5` or `1.2e3`; give the type a `format` for others, as in `Number {format: \"#,##0.00\"}`"
+                        "use a number without units, such as `12`, `-3.5` or `1.2e3`. For grouped digits, declare `Number {format: \"#,##0.00\"}`"
                     }
-                    Type::Boolean => "a Boolean is the text `true` or `false`",
+                    Type::Boolean => "use `true` or `false`",
                     Type::Date
                     | Type::DateTime
                     | Type::LocalDateTime
                     | Type::Time
                     | Type::LocalTime => {
-                        "dates and times are read in ISO 8601, such as `2024-05-01`; give the type a `format` for others, as in `Date {format: \"dd.MM.yyyy\"}`"
+                        "use ISO 8601 or specify the input format, for example `Date {format: \"dd.MM.yyyy\"}`"
                     }
-                    Type::Period => "a Period is written as `P1Y2M3D` or `PT4H5M6S`",
+                    Type::Period => "use a period such as `P1Y2M3D` or `PT4H5M6S`",
                     _ => "",
                 };
                 let help = if how.is_empty() {
-                    format!("the text is read as `as {shown}` reads it")
+                    format!("check that the text converts with `as {shown}`")
                 } else {
-                    format!("the text is read as `as {shown}` reads it: {how}")
+                    format!("for `as {shown}`, {how}")
                 };
                 Err(self.fail(error.message).with_help(help))
             }

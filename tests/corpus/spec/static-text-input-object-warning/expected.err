@@ -1,2 +1,2 @@
 LI006
-the input `payload` failed input validation: at `.a`: expected an object, got "1"
+`payload.a`: expected an object, got "1"

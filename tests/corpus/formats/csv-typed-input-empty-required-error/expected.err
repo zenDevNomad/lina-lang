@@ -1,2 +1,2 @@
 LI006
-the input `payload` failed input validation: at `[0].qty`: the value is empty, and Number does not take null
+`payload[0].qty`: the value is empty, and Number does not take null

@@ -5,7 +5,7 @@
 //   const result = lina.run("%lina 0.1\noutput application/json\n---\npayload.a",
 //     [{ name: "payload", text: '{"a": 1}', mime: "application/json" }]);
 //   // { ok: true, output: "1", mime: "application/json", warnings: [], logs: [] }
-//   // or { ok: false, error: { code, message, line, column, rendered }, ... }
+//   // or { ok: false, error: { code, message, line, column, endLine, endColumn, module, rendered }, ... }
 
 export async function load(source) {
   let bytes = source;

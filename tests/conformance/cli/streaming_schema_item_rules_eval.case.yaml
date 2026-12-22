@@ -3,7 +3,7 @@ module: streaming_schema_item_rules_eval.lina
 payload:
   file: streaming_schema_item_rules_eval.payload.ndjson
 expect:
-  error_contains: failed input validation
+  error_contains: 'payload[1].name'
 tags:
 - contract
 - streaming

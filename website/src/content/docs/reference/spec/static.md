@@ -427,7 +427,7 @@ is accepted, while `f(max([1, 2]))` is rejected ([3.4.4](#static.check.calls)).
 
 ### 3.4.5 Operators
 
-`+`, `-`, `*` and `/` are checked by running the runtime's operator on representative values of each pair of operand members, so the checker accepts exactly what the runtime accepts. A pair that fails with a type or coercion error is `LC017`. The message is "`*` cannot be applied to `"a"` and `2`: it fails for `"a"` and `2`." Unary `-` on text or a Boolean is `LC017` too (`-"3"`).
+`+`, `-`, `*` and `/` are checked by running the runtime's operator on representative values of each pair of operand members, so the checker accepts exactly what the runtime accepts. A pair that fails with a type or coercion error is `LC017`. For a union, the message identifies the member pair that fails. Division expects two numbers and identifies which operand has the wrong type. Unary `-` on text or a Boolean is `LC017` too (`-"3"`).
 
 Nullable operands are reported too (`payload.a + 1` with `payload.a: Number | Null`).
 

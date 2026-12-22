@@ -1,2 +1,2 @@
 LI006
-the input `payload` failed input validation: at `.qty`: expected Number, got "3"
+`payload.qty`: expected Number, got "3"

@@ -1,3 +1,3 @@
-LC017 `-` cannot be applied to `LocalTime` and `Time`: it fails for `LocalTime` and `Time`
-LC017 `+` cannot be applied to `"1"` and `"2"`: it fails for `"1"` and `"2"`
-LC017 `*` cannot be applied to `"2"` and `Period`: it fails for `"2"` and `Period`
+LC017 `-` cannot be applied to `LocalTime` and `Time`
+LC017 `+` cannot be applied to `"1"` and `"2"`
+LC017 `*` cannot be applied to `"2"` and `Period`

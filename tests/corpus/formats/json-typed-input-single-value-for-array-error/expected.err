@@ -1,2 +1,2 @@
 LI006
-the input `payload` failed input validation: at `.tags`: expected Array, got "abc"
+`payload.tags`: expected Array, got "abc"

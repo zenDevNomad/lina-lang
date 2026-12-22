@@ -1328,7 +1328,6 @@ impl<'m, 'r> Checker<'m, 'r> {
             return Ty::new(Type::Any, typed);
         }
         let mut results = Vec::new();
-        let mut failures = Vec::new();
         for left_member in &left_members {
             for right_member in &right_members {
                 let (Some(a), Some(b)) = (sample(left_member), sample(right_member)) else {
@@ -1343,33 +1342,49 @@ impl<'m, 'r> Checker<'m, 'r> {
                         results.push(if both_literal { ty } else { types::widen(&ty) });
                     }
                     Err(error) if matches!(error.kind, ErrorKind::Type | ErrorKind::Coercion) => {
-                        failures.push((left_member.clone(), right_member.clone(), error.message));
+                        let message = if left_members.len() > 1 || right_members.len() > 1 {
+                            format!(
+                                "`{}` cannot be applied to `{}` and `{}`: it fails for `{}` and `{}`",
+                                op.symbol(),
+                                display(&left.ty),
+                                display(&right.ty),
+                                display(left_member),
+                                display(right_member)
+                            )
+                        } else if op == tree::BinaryOp::Div {
+                            match (a.plain(), b.plain()) {
+                                (Value::Number(_), _) => format!(
+                                    "division requires a Number on the right, found `{}`",
+                                    display(right_member)
+                                ),
+                                (_, Value::Number(_)) => format!(
+                                    "division requires a Number on the left, found `{}`",
+                                    display(left_member)
+                                ),
+                                _ => format!(
+                                    "division requires two numbers, found `{}` and `{}`",
+                                    display(left_member),
+                                    display(right_member)
+                                ),
+                            }
+                        } else {
+                            format!(
+                                "`{}` cannot be applied to `{}` and `{}`",
+                                op.symbol(),
+                                display(left_member),
+                                display(right_member)
+                            )
+                        };
+                        // Constant + and - fail at run time, where `default`
+                        // and `try` can catch them.
+                        let constants =
+                            folded && matches!(op, tree::BinaryOp::Add | tree::BinaryOp::Sub);
+                        self.report("LC017", message, span, typed && !constants);
+                        return Ty::new(Type::Any, typed);
                     }
                     Err(_) => results.push(Type::Any),
                 }
             }
-        }
-        if let Some((failing_left, failing_right, _)) = failures.first() {
-            // Two constants are folded by the compiler, and a failing `+`
-            // or `-` of them fails when it runs; `*` and `/`, which take
-            // numbers only, are rejected here (`"x" * 2`).
-            let constants = folded && !matches!(op, tree::BinaryOp::Mul | tree::BinaryOp::Div);
-            self.report(
-                "LC017",
-                format!(
-                    "`{}` cannot be applied to `{}` and `{}`: it fails for `{}` and `{}`",
-                    op.symbol(),
-                    display(&left.ty),
-                    display(&right.ty),
-                    display(failing_left),
-                    display(failing_right)
-                ),
-                span,
-                // Constants fail when they run, where `default` and
-                // `try` catch it: `(|2024-02-29| + |PT36H|) default x`.
-                typed && !constants,
-            );
-            return Ty::new(Type::Any, typed);
         }
         Ty::new(union(results), typed)
     }

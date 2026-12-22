@@ -91,7 +91,7 @@ sum(payload.items map (item) -> item.qty)
 ```
 
 ```text title="Error" test="invalid" error
-error[LI006]: the input `payload` failed input validation: at `.items[0].qty`: expected Number, got "lots"
+error[LI006]: `payload.items[0].qty`: expected Number, got "lots"
 ```
 
 The command exits with code 3, the code for bad input, so a pipeline can tell bad data from a broken script.

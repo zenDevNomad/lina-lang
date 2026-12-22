@@ -1,1 +1,1 @@
-LC017 `+` cannot be applied to `LocalTime` and `Period`: it fails for `LocalTime` and `Period`
+LC017 `+` cannot be applied to `LocalTime` and `Period`

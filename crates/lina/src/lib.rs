@@ -920,17 +920,18 @@ pub(crate) fn missing_input_error(name: &str, mime: Option<&str>) -> Error {
 
 /// The error for an input that does not meet its declared type.
 pub(crate) fn contract_error(name: &str, violation: &lina_runtime::contract::Violation) -> Error {
+    let path = format!("{name}{}", violation.path);
     Error {
         kind: ErrorClass::Format,
         code: "LI006",
-        message: format!("the input `{name}` failed input validation: {violation}"),
+        message: format!("`{path}`: {}", violation.message),
         span: None,
         location: None,
         module: String::new(),
         help: Some(violation.help.clone().unwrap_or_else(|| {
             "the value does not match the type its `input` directive declares".to_owned()
         })),
-        data_path: Some(format!("{name}{}", violation.path)),
+        data_path: Some(path),
         module_text: None,
     }
 }

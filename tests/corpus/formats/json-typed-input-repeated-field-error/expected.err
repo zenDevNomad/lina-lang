@@ -1,2 +1,2 @@
 LI006
-the input `payload` failed input validation: at `.n`: the field `n` appears 2 times
+`payload.n`: the field `n` appears 2 times

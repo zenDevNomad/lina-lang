@@ -1,1 +1,1 @@
-LC017 `/` cannot be applied to `Date` and `2`: it fails for `Date` and `2`
+LC017 division requires a Number on the left, found `Date`

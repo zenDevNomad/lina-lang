@@ -78,19 +78,19 @@ pub struct RequestInput {
 }
 
 impl RequestInput {
-    fn bytes(&self, kind: &str) -> Result<Vec<u8>, ResponseError> {
+    fn bytes(&self, kind: &str) -> Result<Vec<u8>, Box<ResponseError>> {
         match &self.base64 {
             Some(data) => base64::engine::general_purpose::STANDARD
                 .decode(data)
                 .map_err(|error| {
                     let message =
                         format!("the {kind} `{}` is not valid base64: {error}", self.name);
-                    ResponseError {
+                    Box::new(ResponseError {
                         code: "LI003".to_owned(),
                         rendered: message.clone(),
                         message,
                         ..ResponseError::default()
-                    }
+                    })
                 }),
             None => Ok(self.text.as_deref().unwrap_or_default().as_bytes().to_vec()),
         }
@@ -124,6 +124,12 @@ pub struct ResponseError {
     pub message: String,
     pub line: Option<usize>,
     pub column: Option<usize>,
+    /// Exclusive end of the source range, in the same 1-based scalar
+    /// coordinates as `line` and `column`.
+    pub end_line: Option<usize>,
+    pub end_column: Option<usize>,
+    /// Imported module containing the range. Absent for the main script.
+    pub module: Option<String>,
     /// The message with its location and a source excerpt.
     pub rendered: String,
 }
@@ -146,11 +152,18 @@ pub fn run_json(request: &str) -> String {
 }
 
 fn failure(error: &lina::Error, source: &str) -> ResponseError {
+    let text = error.module_text.as_deref().unwrap_or(source);
+    let end = error
+        .span
+        .map(|span| lina::Location::of(text, span.end as usize));
     ResponseError {
         code: error.code.to_owned(),
         message: error.message.clone(),
         line: error.location.map(|location| location.line),
         column: error.location.map(|location| location.column),
+        end_line: end.map(|location| location.line),
+        end_column: end.map(|location| location.column),
+        module: error.module_text.as_ref().map(|_| error.module.clone()),
         rendered: lina::render(error, Some(source)),
     }
 }
@@ -164,7 +177,7 @@ pub fn run(request: &Request) -> Response {
             Ok(data) => files.push((file.name.clone(), data)),
             Err(error) => {
                 return Response {
-                    error: Some(error),
+                    error: Some(*error),
                     ..Response::default()
                 };
             }
@@ -201,7 +214,7 @@ pub fn run(request: &Request) -> Response {
             Ok(data) => data,
             Err(error) => {
                 return Response {
-                    error: Some(error),
+                    error: Some(*error),
                     warnings,
                     ..Response::default()
                 };
@@ -394,6 +407,20 @@ mod tests {
         assert_eq!(response["error"]["line"], 3);
         let response = run_value(serde_json::json!({"script": 1}));
         assert_eq!(response["error"]["code"], "LI002");
+    }
+
+    #[test]
+    fn expression_range_counts_unicode_scalars_and_includes_the_whole_expression() {
+        let response = run_value(serde_json::json!({
+            "script": "input p: { id: String }\n---\n[\"🦊\", p.id / 1000]"
+        }));
+        let error = &response["error"];
+        assert_eq!(error["code"], "LC017");
+        assert_eq!(error["line"], 3);
+        assert_eq!(error["column"], 7);
+        assert_eq!(error["endLine"], 3);
+        assert_eq!(error["endColumn"], 18);
+        assert!(error["module"].is_null());
     }
 
     #[test]

@@ -99,7 +99,7 @@ sum(payload map (order) -> order.total)
 ```
 
 ```text test="validate" error
-error[LI006]: the input `payload` failed input validation: at `[0].total`: expected Number, got "twenty"
+error[LI006]: `payload[0].total`: expected Number, got "twenty"
 ```
 
 Formats that have only text work differently: CSV fields, XML text and attributes, Java properties and form fields are always text, so a declared type reads that text as its types (`"42"` as a Number, `"true"` as a Boolean, `"2024-03-01"` as a Date), and the script sees the converted values. Text that does not read as the declared type fails with the same error. See [Typed text inputs](/lina/guide/script-structure/#typed-text-inputs).
@@ -157,7 +157,7 @@ payload
 ```
 
 ```text test="compose-invalid" error
-error[LI006]: the input `payload` failed input validation: at `.customer.billing`: the required field `city` is missing
+error[LI006]: `payload.customer.billing`: the required field `city` is missing
 ```
 
 ### Selecting a field's type

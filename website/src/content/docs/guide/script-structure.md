@@ -219,7 +219,7 @@ B,two
 ```
 
 ```text test="typed-csv-error" error
-error[LI006]: the input `payload` failed input validation: at `[1].qty`: cannot convert String `"two"` to Number
+error[LI006]: `payload[1].qty`: cannot convert String `"two"` to Number
 ```
 
 - Undeclared inputs, and fields the type does not name, stay text. JSON, YAML and the other formats that have their own numbers and booleans are never converted: there, `"3"` where a Number is declared is an error, because the data itself is typed wrongly.

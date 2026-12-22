@@ -1,2 +1,2 @@
-LC017 `+` cannot be applied to `"1"` and `"2"`: it fails for `"1"` and `"2"`
-LC017 `/` cannot be applied to `"9"` and `"3"`: it fails for `"9"` and `"3"`
+LC017 `+` cannot be applied to `"1"` and `"2"`
+LC017 division requires two numbers, found `"9"` and `"3"`
