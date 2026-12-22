@@ -19,12 +19,12 @@ For local development, start with the [quickstart](website/src/content/docs/gett
 
 ## Installing
 
-[Download Lina 0.1.0-rc4](https://lina.ralsr.de/download/) for macOS, Linux or Windows. Each archive includes the CLI, language server, examples and license notices. [Verify the download](https://lina.ralsr.de/getting-started/installation/#verify-a-download) before running the tools.
+[Download Lina 0.1.0](https://lina.ralsr.de/download/) for macOS, Linux or Windows. Each archive includes the CLI, language server, examples and license notices. [Verify the download](https://lina.ralsr.de/getting-started/installation/#verify-a-download) before running the tools.
 
-To install both tools from the RC4 source with Rust 1.95 or newer, run the following command.
+With Rust 1.95 or newer, you can build both tools from the tagged source.
 
 ```sh
-cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag cli-0.1.0-rc4 lina-cli lina-lsp
+cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag v0.1.0 lina-cli lina-lsp
 ```
 
 If you already have this checkout, use `cargo install --locked --path crates/lina-cli` and `cargo install --locked --path crates/lina-lsp`.

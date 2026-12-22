@@ -7,9 +7,13 @@ The version on the [download page](/lina/download/) identifies the tools you ins
 
 ## Versions
 
-Lina follows [Semantic Versioning](https://semver.org/). A suffix like `-rc4` means the fourth release candidate, a preview for testing before the regular release.
+Lina follows [Semantic Versioning](https://semver.org/). While Lina is below 1.0, use the version number to decide when to upgrade.
 
-Before 1.0, a minor release such as 0.2.0 may change how an existing script behaves. The [changelog](/lina/reference/changelog/) lists each breaking change.
+- **0.1.0** is the first regular release.
+- **0.1.1** would be a patch with compatible fixes. Keep `%lina 0.1` in your scripts.
+- **0.2.0** would be a minor release. It can add features or change existing behavior. Check the [changelog](/lina/reference/changelog/) for breaking changes.
+
+A release candidate is a preview you can use to test an upcoming version. For example, `0.1.0-rc4` was the fourth preview of `0.1.0`. Choose the regular release when it’s available.
 
 From 1.0:
 

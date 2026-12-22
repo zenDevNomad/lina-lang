@@ -1,6 +1,24 @@
 # Changelog
 
-See the [stability policy](docs/stability.md) for what can change between release candidates.
+See the [stability policy](docs/stability.md) for how Lina versions work.
+
+## 0.1.0 (2026-12-22)
+
+Lina 0.1.0 is the first regular release. [Try a CSV to JSON mapping](https://lina.ralsr.de/playground/#example=parcel) or [download the CLI and language server](https://lina.ralsr.de/download/).
+
+### Using Lina
+
+- Run a mapping from a file, pipe records through the CLI or embed the engine in an application.
+- Check a script before running it. The editor and playground highlight the expression that needs a change.
+- The [benchmark reports](https://lina.ralsr.de/benchmarks/) separate command-line timings, which include startup, from requests in a running application.
+
+### Upgrading from RC4
+
+Replace `lina` and `lina-lsp` together. Scripts still use `%lina 0.1` and `lina serve` still uses protocol 2. The mapping language and output are unchanged.
+
+### Versioning
+
+Version 0.1.0 starts the 0.x series. Patch releases such as 0.1.1 are for compatible fixes. A minor release such as 0.2.0 can introduce breaking changes, which will be listed here.
 
 ## 0.1.0-rc4 (2026-12-22)
 

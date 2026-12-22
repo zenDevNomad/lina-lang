@@ -6,7 +6,7 @@
 
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-spring-boot-starter</artifactId>
-  <version>0.1.0-rc4-SNAPSHOT</version>
+  <version>0.1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>Lina :: Spring Boot Starter</name>
@@ -34,7 +34,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>25</maven.compiler.release>
     <spring-boot.version>4.0.8</spring-boot.version>
-    <lina.version>0.1.0-rc4-SNAPSHOT</lina.version>
+    <lina.version>0.1.0-SNAPSHOT</lina.version>
   </properties>
 
   <dependencyManagement>

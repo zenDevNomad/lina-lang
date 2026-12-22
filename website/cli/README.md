@@ -1,4 +1,4 @@
-# Lina CLI preview
+# Lina CLI
 
 This folder includes the Lina command, the Lina language server, three
 examples with their input files, and license notices.
