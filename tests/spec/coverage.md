@@ -495,7 +495,7 @@ Regenerate this report with `cargo run -p xtask -- spec-claims --write`.
 
 - `static-compare-check`: operand types that never compare are `LC017` ("`>` cannot compare `String` with `9`: they have different types", for `s > 9` with `s: String`: the literal keeps its literal type)
 - `static-condition-boolean`: An `if` condition, an operand of `!`, `&&` or `||` whose type is known and has no Boolean member is `LC017` ("the condition must be a Boolean, got `"true"`").
-- `static-operator-check`: A pair that fails with a type or coercion error is `LC017`. The message is "`*` cannot be applied to `"a"` and `2`: it fails for `"a"` and `2`." Unary `-` on text or a Boolean is `LC017` too (`-"3"`).
+- `static-operator-check`: A pair that fails with a type or coercion error is `LC017`. For a union, the message identifies the member pair that fails. Division expects two numbers and identifies which operand has the wrong type. Unary `-` on text or a Boolean is `LC017` too (`-"3"`).
 - `static-unary-minus-text`: Unary `-` on text or a Boolean is `LC017` too (`-"3"`).
 
 ## 3.4.6 Declared types (`static.check.declared`)

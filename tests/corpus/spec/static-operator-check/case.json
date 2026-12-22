@@ -3,5 +3,5 @@
     "spec"
   ],
   "spec": "static.check.operators",
-  "claim": "A pair that fails with a type or coercion error is `LC017`. The message is \"`*` cannot be applied to `\"a\"` and `2`: it fails for `\"a\"` and `2`.\" Unary `-` on text or a Boolean is `LC017` too (`-\"3\"`)."
+  "claim": "A pair that fails with a type or coercion error is `LC017`. For a union, the message identifies the member pair that fails. Division expects two numbers and identifies which operand has the wrong type. Unary `-` on text or a Boolean is `LC017` too (`-\"3\"`)."
 }
