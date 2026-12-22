@@ -8,6 +8,7 @@ description = "Run Lina transformation scripts in-process"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.9"
+dependencies = ["tzdata"]
 dynamic = ["version"]
 classifiers = [
   "Programming Language :: Rust",

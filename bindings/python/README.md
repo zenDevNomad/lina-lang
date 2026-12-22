@@ -18,7 +18,7 @@ result.bytes  # the same as bytes
 
 ## Install from source
 
-With Git, Rust and Python 3.9 or newer, run this command in a virtual environment. pip builds the native module from the public Git tag.
+With Git, Rust and Python 3.9 or newer, run this command in a virtual environment. pip builds the native module from the public Git tag. It also installs `tzdata` so named time zones work on Windows and other systems without a time zone database.
 
 ```sh
 python -m pip install 'git+https://github.com/zenDevNomad/lina-lang.git@v0.1.0#subdirectory=bindings/python'

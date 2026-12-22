@@ -16,6 +16,8 @@ Lina 0.1.0 is the first regular release. [Try a CSV to JSON mapping](https://lin
 
 Replace `lina` and `lina-lsp` together. Scripts still use `%lina 0.1` and `lina serve` still uses protocol 2. The mapping language and output are unchanged.
 
+The Python package now installs `tzdata` so named time zones such as `Europe/Berlin` work on Windows.
+
 ### Versioning
 
 Version 0.1.0 starts the 0.x series. Patch releases such as 0.1.1 are for compatible fixes. A minor release such as 0.2.0 can introduce breaking changes, which will be listed here.
