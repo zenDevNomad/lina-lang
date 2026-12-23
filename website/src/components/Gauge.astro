@@ -1,0 +1,36 @@
+---
+interface Props { value: number; max: number; major: number; unit: string; name: string; caption: string; }
+const { value, max, major, unit, name, caption } = Astro.props;
+const start = -132, sweep = 264;
+const angle = (n: number) => start+n/max*sweep;
+const at = (degrees: number, radius: number) => {
+  const a = (degrees-90)*Math.PI/180;
+  return [100+Math.cos(a)*radius,100+Math.sin(a)*radius] as const;
+};
+const ticks = Array.from({length:max/major*5+1},(_,i) => i*major/5);
+---
+<figure class="gauge" data-dial>
+  <svg viewBox="0 0 200 200" aria-hidden="true">
+    <circle class="bezel" cx="100" cy="100" r="98"/>
+    <circle class="rim" cx="100" cy="100" r="90"/>
+    <circle class="face" cx="100" cy="100" r="87"/>
+    {ticks.map((n,i) => {
+      const big = i%5 === 0;
+      const [x1,y1] = at(angle(n),80), [x2,y2] = at(angle(n),big ? 68 : 74);
+      return <line class:list={["tick",{big}]} x1={x1} y1={y1} x2={x2} y2={y2}/>;
+    })}
+    {ticks.filter((_,i) => i%5 === 0).map(n => {
+      const [x,y] = at(angle(n),55);
+      return <text class="number" x={x} y={y}>{n}</text>;
+    })}
+    <text class="unit" x="100" y="137">{unit}</text>
+    <text class="reading" x="100" y="165">{value}</text>
+    <g class="needle" style={`--from:${start}deg;--to:${angle(value).toFixed(1)}deg`}>
+      <path d="M97.4 118 98.6 26 100 20l1.4 6 1.2 92Z"/>
+      <circle cx="100" cy="100" r="9"/>
+      <circle class="pin" cx="100" cy="100" r="3.6"/>
+    </g>
+    <path class="glare" d="M24 76A80 80 0 0 1 150 32 104 104 0 0 0 24 76Z"/>
+  </svg>
+  <figcaption><strong>{name} <span class="sr-only">{value} {unit}</span></strong>{caption}</figcaption>
+</figure>

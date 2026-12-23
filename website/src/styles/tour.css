@@ -28,13 +28,6 @@
 #step::after { content:""; height:1px; width:24px; background:var(--rule); }
 #lesson-title { font-weight:600; margin-top:14px; font-size:clamp(2.4rem,3.8vw,3.85rem); line-height:1.04; text-wrap:balance; }
 #lesson-title:focus-visible, #verdict:focus-visible { outline:2px solid var(--focus); outline-offset:4px; }
-.pilot {
-  width:clamp(76px,7vw,107px); aspect-ratio:1; flex:none;
-  background:linear-gradient(180deg,#97d4eb,#d6f1fc 70%,#ffe8b6);
-  border-radius:48% 52% 47% 53%; transform:rotate(6deg); margin-right:4px;
-  outline:1.5px dashed var(--rule); outline-offset:5px; overflow:hidden;
-}
-.pilot img { display:block; width:100%; height:100%; object-fit:cover; transform:translate(1%,6%) scale(1.04); }
 #jump-lessons { display:flex; flex-wrap:wrap; align-items:center; gap:0 16px; font-size:.91rem; margin:-9px 0 14px; }
 #jump-lessons span { color:var(--dim); }
 #jump-lessons a { display:inline-flex; align-items:center; min-height:40px; font-weight:600; }

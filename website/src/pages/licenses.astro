@@ -5,7 +5,7 @@ import Site from "../layouts/Site.astro";
 import { withBase } from "../site.mjs";
 
 const packages = [
-  "@astrojs/starlight", "astro", "@phosphor-icons/core", "crelt", "diff", "style-mod", "w3c-keyname",
+  "@astrojs/starlight", "astro", "@phosphor-icons/core", "crelt", "diff", "style-mod", "three", "w3c-keyname",
   "@marijn/find-cluster-break", "@fontsource/instrument-serif", "@fontsource-variable/bricolage-grotesque",
   "@fontsource-variable/dm-sans", "@fontsource-variable/jetbrains-mono",
   ...["@codemirror","@lezer"].flatMap(scope => readdirSync(join("node_modules",scope)).filter(s=>!s.startsWith(".")).map(name=>scope+"/"+name)),
@@ -23,6 +23,8 @@ for (const name of packages.sort()) {
     <details><summary>Lina license</summary><pre>{readFileSync("../LICENSE","utf8")}</pre></details>
     <details><summary>Lina notices</summary><pre>{readFileSync("../NOTICE","utf8")}</pre></details>
     <p><a href={withBase("/playground/THIRD-PARTY-LICENSES.html")}>Third-party licenses for the WebAssembly engine</a></p>
+    <h2>Landscape</h2>
+    <p>The landscape on the home page and in its still pictures is built from open geodata and has been modified. Aerial images: SWISSIMAGE, <a href="https://www.swisstopo.admin.ch/">© swisstopo</a>. Nearby elevation: swissALTI3D, © swisstopo. Distant elevation: Terrain Tiles by Mapzen, from the <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">sources in its attribution list</a>. Building positions: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database License.</p>
     <h2>Website components</h2>
     {Array.from(notices).map(([text,names])=><details><summary>{names.join(", ")}</summary><pre>{text}</pre></details>)}
   </article>

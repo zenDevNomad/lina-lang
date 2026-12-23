@@ -56,7 +56,7 @@ lina run -f postage.lina -i payload=payload.json -i vars=vars.json -i attributes
 1. Open a tab in **Inputs**. Paste data or use **Load input from a file**. The format button below the editor controls how Lina reads the content. Use a [media type](/lina/formats/) such as `application/csv` for a spreadsheet export.
 2. Use **Add named input** for another data source. If you call it `airports`, the script can read `airports` directly. Try [joining two inputs](/lina/cookbook/join-two-inputs/).
 3. Use **Add project file** in the script panel for a module, schema or other resource. Give it a relative path such as `lib/prices.lina`, then use `import prices from "./lib/prices.lina"`. The [modules exercise](/lina/tutorial/#modules) includes both files.
-4. Choose the output format in the script. For example, `output application/csv` writes an array of objects as rows. See [the film’s example](/lina/playground/#example=mail).
+4. Choose the output format in the script. For example, `output application/csv` writes an array of objects as rows. See [an example that writes CSV](/lina/playground/#example=mail).
 
 An empty input is omitted unless you choose plain text. For an explicit JSON null, type `null`. The Base64 option lets you inspect or enter binary bytes. **Download output** saves the decoded bytes. Excel workbooks, Avro data and Protobuf messages use binary formats. Include any required schema or compiled descriptor in the project.
 

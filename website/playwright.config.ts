@@ -8,7 +8,7 @@ export default defineConfig({
   expect: { timeout: 8_000 },
   reporter: "line",
   projects: [
-    // The trailer needs an H.264-capable browser.
+    // The phone version of the home page needs an H.264-capable browser.
     { name: "chrome", use: { browserName: "chromium", channel: "chrome" } },
     { name: "firefox", use: { browserName: "firefox" } },
     { name: "webkit", use: { browserName: "webkit" } },

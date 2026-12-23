@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -16,6 +16,8 @@ import manifest from "../src/generated/downloads.json" with {type:"json"};
 import { reports } from "../src/benchmarks.mjs";
 import { benchmarkWorker, checksum } from "./benchmark-worker.mjs";
 import { production } from "../src/site.mjs";
+import formats from "../src/generated/formats.json" with {type:"json"};
+import { cases, formats as pages, hosts } from "../src/lib/voyage.mjs";
 
 const files = new Set(readdirSync("dist",{recursive:true}));
 const read = file => readFileSync("dist/"+file,"utf8");
@@ -86,13 +88,9 @@ test("shared links identify the page and use the site image",()=>{
 test("the homepage, reference and editor entry points have separate assets",()=>{
   const home = read("index.html");
   assert.doesNotMatch(home,/lina\.wasm|lab-ui\.|engine\.worker-/);
-  assert.match(home,/preload="none" data-src=.*special-delivery\.mp4/);
-  assert.doesNotMatch(home, /(?:\ssrc|href)="[^"]*\.mp4"|\.wasm/);
+  assert.doesNotMatch(home, /\ssrc="[^"]*\.mp4"|\.wasm/);
   assert.doesNotMatch(home,/small-request tests|cases won|\b(?:JVM|JNI|FFM)\b/i);
   assert.ok(home.includes(at("embedding/").pathname));
-  assert.ok(home.includes(at("reference/").pathname+"#lina-core/map"));
-  const editor = read("playground/index.html");
-  assert.doesNotMatch(editor,/special-delivery\.mp4|\/film\//);
   assert.doesNotMatch(read("reference/index.html"),/lina\.wasm|lab-ui\./);
   assert.ok(files.has("playground/lina.wasm"));
   assert.ok(files.has("playground/lina-playground.html"));
@@ -418,4 +416,21 @@ test("every small request point has four paired rounds and a downloadable source
     }
     assert.deepEqual(requests.rows.filter(r=>r.orders===null).map(r=>r.input.name),["One digit","Line item","Single order"]);
   }
+});
+
+test("the lists on the home page agree with their sources", t => {
+  assert.deepEqual(Object.keys(pages).sort(),formats.map(format => format.name).sort());
+  const overview = readFileSync("src/content/docs/embedding/index.md","utf8");
+  for (const [,,name,page] of hosts) {
+    assert.ok(overview.includes(`/lina/embedding/${page}/`),page);
+    assert.ok(overview.includes(name),name);
+  }
+  // A partial checkout of the repository has no corpus.
+  if (!existsSync("../tests/corpus")) return t.diagnostic("tests/corpus is not checked out");
+  let count = 0;
+  for (const file of readdirSync("../tests/corpus",{recursive:true})) {
+    if (file.endsWith("script.lina")) count++;
+    if (file.endsWith("matrix.json")) count += JSON.parse(readFileSync(`../tests/corpus/${file}`,"utf8")).cases.length;
+  }
+  assert.ok(count >= cases && count < cases*1.1,`${count} cases`);
 });

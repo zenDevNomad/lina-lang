@@ -22,12 +22,12 @@ export const navigation = [
 /** The CLI archives are published on the production origin. */
 export const production = "https://lina.ralsr.de";
 
-export const headline = ["Transform data", "between systems."];
+export const headline = ["Give every system", "the data it expects."];
 
 /** The same link preview image accompanies the site and the documentation. */
 export const socialImage = [
   { property: "og:image", content: new URL(withBase("/og.png"), site).href },
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },
-  { property: "og:image:alt", content: "Lina. " + headline.join(" ") + " A fox pilots a red mail plane over the Alps." },
+  { property: "og:image:alt", content: "Lina. " + headline.join(" ") + " A red biplane flies over an Alpine lake." },
 ];

@@ -47,10 +47,11 @@ function text(file) {
 // Lock-file integrity hashes are base64 and may spell anything.
 const IGNORED_LINE = /^\s*"integrity": "sha\d+-/;
 
-// The public 1-to-1 benchmarks page, its harness, and the connector embedding
-// page (any .mdx page under src/content/docs/embedding/) reference peer
-// tools/runtimes by name, so those specific files — and Starlight's generated
-// sidebar/pagination/sitemap links to them — are exempt from the guard.
+// The public 1-to-1 benchmarks page, its harness, the connector embedding page
+// (any .mdx page under src/content/docs/embedding/) and the list of runtimes on
+// the home page (src/lib/voyage.mjs) reference peer tools/runtimes by name, so
+// those specific files — and links to the connector page, such as Starlight's
+// generated sidebar/pagination/sitemap links — are exempt from the guard.
 const embeddingDir = join(site, "src/content/docs/embedding");
 const exemptEmbeddingSlugs = existsSync(embeddingDir)
   ? readdirSync(embeddingDir)
@@ -61,7 +62,7 @@ const exemptSlugPattern = exemptEmbeddingSlugs.length
   ? exemptEmbeddingSlugs.map((slug) => slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")
   : null;
 const BENCHMARK_EXEMPT = new RegExp(
-  `^(?:README\\.md|(?:website/)?(?:src/(?:pages/benchmarks/\\[\\.\\.\\.benchmarkVersion\\]\\.astro|client/benchmarks\\.ts|components/(?:LoadBenchmarks|SmallRequests|CliResults|FlowResults|BenchmarkExplorer)\\.astro|generated/(?:benchmarks/[0-9][0-9a-z.-]*/)?(?:benchmarks|load-benchmarks|small-requests)\\.json|content/docs/embedding/(?:index\\.md${exemptSlugPattern ? `|(?:${exemptSlugPattern})\\.mdx` : ""}))|scripts/(?:(?:run-(?:load-)?benchmarks|import-small-requests)\\.mjs|check-streaming\\.py)|dist/(?:benchmarks/[0-9][0-9a-z.-]*/(?:benchmarks|load-benchmarks|small-requests)\\.json|(?:benchmarks(?:/[0-9][0-9a-z.-]*)?(?:/(?:cli|flows))?|embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""})/index\\.html)|dist/_astro/_\\.\\.\\.benchmarkVersion_\\.astro_astro_type_script_index_0_lang\\.[^/]+\\.js|dist/playground/lina-playground\\.html|dist/llms(?:-full|-small)?\\.txt|dist/embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""}(?:\\.md|/index\\.md)))$`,
+  `^(?:README\\.md|(?:website/)?(?:src/(?:pages/benchmarks/\\[\\.\\.\\.benchmarkVersion\\]\\.astro|client/benchmarks\\.ts|components/(?:LoadBenchmarks|SmallRequests|CliResults|FlowResults|BenchmarkExplorer)\\.astro|lib/voyage\\.mjs|generated/(?:benchmarks/[0-9][0-9a-z.-]*/)?(?:benchmarks|load-benchmarks|small-requests)\\.json|content/docs/embedding/(?:index\\.md${exemptSlugPattern ? `|(?:${exemptSlugPattern})\\.mdx` : ""}))|scripts/(?:(?:run-(?:load-)?benchmarks|import-small-requests)\\.mjs|check-streaming\\.py)|dist/(?:benchmarks/[0-9][0-9a-z.-]*/(?:benchmarks|load-benchmarks|small-requests)\\.json|(?:benchmarks(?:/[0-9][0-9a-z.-]*)?(?:/(?:cli|flows))?|embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""})/index\\.html)|dist/_astro/_\\.\\.\\.benchmarkVersion_\\.astro_astro_type_script_index_0_lang\\.[^/]+\\.js|dist/playground/lina-playground\\.html|dist/llms(?:-full|-small)?\\.txt|dist/embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""}(?:\\.md|/index\\.md)))$`,
 );
 const EXEMPT_NAV_LINK = exemptSlugPattern
   ? new RegExp(

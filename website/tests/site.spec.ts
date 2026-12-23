@@ -1,3 +1,4 @@
+import { AxeBuilder } from "@axe-core/playwright";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { test, expect, url, noOverflow, done, edit } from "./site";
@@ -7,129 +8,34 @@ const { bench } = reports[0];
 import { installer, verifyArgs } from "../src/lib/install.mjs";
 import { production } from "../src/site.mjs";
 
-test("the homepage stays light, plays the film on request and opens its real example",async({page})=>{
+test("the homepage stays light and opens its example in the playground",async({page})=>{
   const assets:string[] = [];
   page.on("request",r=>assets.push(r.url()));
   await page.goto(url());
-  await expect(page.getByRole("heading",{level:1})).toHaveText("Transform data between systems.");
-  await expect(page.locator("#film")).not.toHaveAttribute("src",/.+/);
-  expect(assets.filter(link=>link.includes(".wasm")||link.includes(".mp4")||link.includes("lab-ui"))).toEqual([]);
-  await page.locator("#watch").click();
-  await expect(page.locator("#premiere")).toBeVisible();
-  await expect.poll(()=>page.locator("#film").evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeGreaterThan(.1);
-  expect(await page.locator("#film").evaluate((el:HTMLVideoElement)=>el.duration)).toBeCloseTo(36,1);
-  await page.keyboard.press("Escape");
-  await expect(page.locator("#film")).toHaveJSProperty("paused",true);
-  await page.locator("#watch").click();
-  await page.getByText("Try the film’s example").click();
+  await expect(page.getByRole("heading",{level:1})).toContainText("Give every system");
+  expect(assets.filter(link=>/\.(wasm|mp4|glb|relief)|lab-ui/.test(link))).toEqual([]);
+  await page.locator('[data-choice="erp"]').click();
+  const example = page.locator('[data-demo="erp"]');
+  await expect(example).toBeVisible();
+  await noOverflow(page);
+  await example.getByRole("link",{name:"Open in playground"}).click();
   await done(page);
-  await expect(page.locator("#result-editor")).toContainText("OSLO,0.75");
+  await expect(page.locator("#result-editor")).toContainText("SO-1042");
   await noOverflow(page);
 });
 
-test("the home example edits the real inputs, runs locally and restores the original result",async({page})=>{
+test("the opened phone menu is readable on the home page",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(url());
-  const csv = page.locator("#parcel-payload");
-  const demo = page.locator("#case-parcel");
-  const result = demo.getByRole("status");
-  const initial = await csv.inputValue();
-  const launch = page.locator("#open-example");
-  await expect(page.getByRole("link",{name:/Use Lina in your app/})).toHaveAttribute("href",/\/embedding\/$/);
-  await expect(page.getByRole("link",{name:"stream large files"})).toHaveAttribute("href",/\/guide\/streaming\/$/);
-  await expect(page.getByRole("link",{name:/What’s new in Lina/})).toHaveAttribute("href",/\/reference\/changelog\/$/);
-  await expect(page.locator("footer .fine span a")).toHaveText("Maximilian Ralser");
-  await expect(csv).toBeInViewport();
-  await expect(result).toBeInViewport();
-  await expect(launch).toHaveAttribute("href",/#example=parcel$/);
-  expect(page.workers()).toHaveLength(0);
-  await demo.locator(".edit-hint").click();
-  await expect(csv).toBeFocused();
-  expect(await csv.evaluate((el:HTMLTextAreaElement) => el.value.slice(el.selectionStart,el.selectionEnd))).toBe("750");
-  await page.locator("#add-row").click();
-  await expect(result).toContainText('"parcelId": "008"');
-  await page.locator("#bad-row").click();
-  await expect(result).toContainText("LI006");
-  await expect(csv).toHaveValue(initial+"g\n008,2000");
-  await page.locator("#bad-row").click();
-  await expect(result).toHaveText(/0\.75[\s\S]*"008"/);
-  await page.locator("#add-row").click();
-  await expect(csv).toHaveValue(initial);
-  await csv.fill("id,grams\n009,100");
-  await csv.fill("id,grams\n009,1250");
-  await expect(result).toContainText('"weightKg": 1.25');
-  await expect(page.locator("#bad-row")).toBeHidden();
-  await page.locator('[data-choice="types"]').click();
-  await expect(page.locator("#case-types [role=status]")).toContainText("LC017");
-  await page.locator("#repair").click();
-  await expect(page.locator("#case-types [role=status]")).toContainText("0.75");
-  await page.locator('[data-choice="parcel"]').click();
-  await expect(csv).toHaveValue("id,grams\n009,1250");
-  await expect(result).toContainText("1.25");
-  await demo.locator(".reset-demo").click();
-  await expect(csv).toHaveValue(initial);
-  await expect(result).toContainText("0.75");
-  await expect(launch).toHaveAttribute("href",/#example=parcel$/);
-});
-
-test("homepage mappings, joins and diagnostics open unchanged in the editor",async({page})=>{
-  await page.setViewportSize({width:390,height:844});
-  for (const [id,action,expected] of [
-    ["parcel","","0.75"],["parcel","change","1.234"],["parcel","bad","LI006"],
-    ["types","","LC017"],["types","repair","0.75"],["manifest","","Kyoto"],["manifest","change","Vienna"],
-  ]) {
-    await page.goto(url());
-    await page.locator('[data-choice="'+id+'"]').click();
-    const demo = page.locator('[data-demo="'+id+'"]');
-    if (action==="bad") await page.locator("#bad-row").click();
-    if (action==="repair") await page.locator("#repair").click();
-    if (action==="change" && id==="manifest") await page.locator("#manifest-routes").fill('{"007":"Vienna","008":"Oslo"}');
-    if (action==="change" && id==="parcel") await page.locator("#parcel-payload").fill("id,grams\n005,1234");
-    await expect(demo.getByRole("status")).toContainText(expected);
-    const message = await demo.locator(".demo-error span").textContent();
-    const script = await demo.locator(".script-source pre").innerText();
-    const input = await demo.locator("textarea").first().inputValue();
-    await page.locator("#open-example").click();
-    const error = /^L[CI]/.test(expected);
-    await expect(page.locator("#lab")).toHaveAttribute("data-outcome",error ? "error" : "done");
-    await expect(page.locator("#script-editor .cm-line")).toHaveText(script.split("\n"));
-    await page.locator('[data-switch="inputs"]').click();
-    await expect(page.locator("#input-editor .cm-line")).toHaveText(input.split("\n"));
-    await page.locator('[data-switch="output"]').click();
-    await expect(page.locator(error ? "#status" : "#result-editor")).toContainText(expected);
-    if (error) {
-      expect(message).toBeTruthy();
-      await expect(page.locator("#issue-title")).toHaveText(message!);
-      await expect(page.locator("#diagnostic")).not.toContainText(message!);
-      await expect(page.locator("#error-help")).toHaveAttribute("href",new RegExp("/reference/error-codes/#"+expected.toLowerCase()+"$"));
-      if (id==="types") {
-        await page.locator("#jump").click();
-        await expect(page.locator("#script-editor .cm-lintRange-error")).toHaveText("p.id / 1000");
-      }
-    }
-    if (id==="manifest") await expect(page.locator("#result-editor")).toContainText("ship:destination");
-    await noOverflow(page);
-  }
-});
-
-test("homepage examples fit at every layout breakpoint",async({page})=>{
-  await page.goto(url());
-  for (const width of [1440,1024,928,865,768,700,600,428,390,360,320]) {
-    await page.setViewportSize({width,height:812});
-    for (const id of ["parcel","types","manifest"]) {
-      await page.locator('[data-choice="'+id+'"]').click();
-      const demo = page.locator('[data-demo="'+id+'"]');
-      await expect(demo).toBeVisible();
-      await noOverflow(page);
-      const blocks = await demo.locator("pre:visible, textarea").evaluateAll(els=>els.map(el=>({
-        y:el.getBoundingClientRect().top + scrollY, overflow:el.scrollWidth-el.clientWidth,
-      })));
-      expect(blocks.every(block=>block.overflow<=1)).toBe(true);
-      if (width <= 700 && id==="parcel") {
-        expect(blocks[0].y).toBeLessThan(600);
-        expect(blocks[2].y).toBeLessThan(blocks[1].y);
-      }
-    }
+  for (const theme of ["light","dark"]) {
+    await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
+    await page.getByLabel("Navigation",{exact:true}).click();
+    await expect(page.getByRole("navigation",{name:"Main"}).getByRole("link")).toHaveCount(6);
+    const {passes,violations} = await new AxeBuilder({page}).include("#primary-menu").withRules("color-contrast").analyze();
+    expect(violations.flatMap(rule=>rule.nodes.map(node=>node.failureSummary))).toEqual([]);
+    expect(passes.flatMap(rule=>rule.nodes)).toHaveLength(6);
+    await page.keyboard.press("Escape");
+    await page.getByLabel("Toggle dark mode").click();
   }
 });
 

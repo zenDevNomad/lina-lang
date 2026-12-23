@@ -1,0 +1,16 @@
+---
+interface Props { value: number; unit: string; name: string; caption: string; }
+const { value, unit, name, caption } = Astro.props;
+const wheels = String(value).split("").map(Number);
+---
+<figure class="gauge odometer" data-dial>
+  <div class="case" aria-hidden="true">
+    <span class="counter">
+      {wheels.map((digit,i) => (
+        <span class="wheel"><span style={`--digit:${digit};--turn:${i}`}>{Array.from({length:20},(_,n) => <b>{n%10}</b>)}</span></span>
+      ))}
+    </span>
+    <small>{unit}</small>
+  </div>
+  <figcaption><strong>{name} <span class="sr-only">{value} {unit}</span></strong>{caption}</figcaption>
+</figure>

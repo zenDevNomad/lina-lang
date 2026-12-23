@@ -22,7 +22,7 @@
 		query v=*
 	}
 	header @engine Cache-Control "public, max-age=31536000, immutable"
-	@media path /film/* /og.png /favicon.svg /parcel.webp
+	@media path /flight/* /flight-day.webp /flight-night.webp /og.png /favicon.svg
 	header @media Cache-Control "public, max-age=86400"
 	header /cli/* Content-Disposition attachment
 	header /cli/*.zip Content-Type application/zip

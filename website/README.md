@@ -2,7 +2,7 @@
 
 [Main site](https://lina.ralsr.de/) · [Playground](https://lina.ralsr.de/playground/) · [Tutorial](https://lina.ralsr.de/tutorial/) · [Reference](https://lina.ralsr.de/reference/) · [Downloads](https://lina.ralsr.de/download/)
 
-Astro builds the application pages and Starlight builds the documentation. Caddy serves the static output on Railway. No application server, database or server-side script evaluation is required. Each editor starts a dedicated Web Worker running the Rust engine compiled to WebAssembly. The homepage shows the first result as static HTML. Editing the example starts a worker on demand. The film only loads when you open it.
+Astro builds the application pages and Starlight builds the documentation. Caddy serves the static output on Railway. No application server, database or server-side script evaluation is required. Each editor starts a dedicated Web Worker running the Rust engine compiled to WebAssembly. The home page never starts that worker, and its 3D flight loads after the text is on screen.
 
 ## Build and test
 
@@ -28,11 +28,11 @@ Open `http://localhost:4321/lina/`. The website task installs locked dependencie
 | `npm run typecheck` | Check Astro components and TypeScript. |
 | `npm run test:examples` | Compare documentation examples with the native CLI. Pass `-- guide/` to select a section. |
 | `npm run test:engine` | Run the course, examples, browser links and reference against WebAssembly. |
-| `npm run test:browser` | Exercise the last build in Chrome. Includes keyboard, small-screen, accessibility, playback and editor tests. |
+| `npm run test:browser` | Exercise the last build in Chrome. Includes keyboard, small-screen, accessibility, editor and 3D flight tests. |
 
 For commands that run Lina, export `LINA_BIN="$PWD/../target/release/lina"` or put `lina` on PATH.
 
-`npm run test:browser` uses the system Chrome channel for H.264 playback. For coverage in all three engines, run `npx playwright install firefox webkit` once and then `npx playwright test`. The suite fulfills requests from `dist` without a dev server. To test a deployed build, set `TEST_SITE` to its full root URL including the trailing slash. The build in `dist` must match the target site.
+`npm run test:browser` uses the system Chrome channel, which can play the H.264 clips of the flight. For coverage in all three engines, run `npx playwright install firefox webkit` once and then `npx playwright test`. The suite fulfills requests from `dist` without a dev server. To test a deployed build, set `TEST_SITE` to its full root URL including the trailing slash. The build in `dist` must match the target site.
 
 ## Refresh the benchmark reports
 
@@ -94,13 +94,24 @@ The load runner writes to a partial file until all eight runs finish. Use
 `--smoke` with a separate output path for a quick check. A smoke run cannot
 supply a published report.
 
+## The flight on the home page
+
+The home page is one flight along Lake Brienz in Switzerland. `src/pages/index.astro` holds the sections, and each one marked `data-beat` is a stop for the camera. Scrolling moves the camera from stop to stop.
+
+- `src/client/flight/index.ts` lists the camera position and time of day for each stop, in `shots`. `compact` and `tablet` adjust them for smaller screens. `route` is the path of the plane in metres.
+- `src/client/flight/` also holds the light and the air (`sky.ts`), the terrain and the water (`valley.ts`), the clouds (`clouds.ts`) and the plane (`plane.ts`). `world.ts` draws the background from these parts. The dark theme flies the same route by moonlight.
+- `src/client/courier.ts` carries values from the input through the script to the output. `src/client/stops.ts` places the company systems along the lake. `src/client/cockpit.ts` drives the instruments and the split-flap board.
+- `src/lib/voyage.mjs` holds the content of these sections. The tests run its scripts and compare its lists with their sources. The two gauges read the current [benchmark report](#refresh-the-benchmark-reports).
+- [scene/README.md](scene/README.md) explains how to rebuild the plane and the valley in `src/assets/`.
+
+Drawing the flight is too much for phones, so they play recordings of it, one per section and theme. `src/client/clips.ts` plays them and keeps at most the current and the next one loaded. Readers who prefer reduced motion, or whose browser has no WebGL, get the same sections with still pictures, and so do computers that are too slow. The browser tests cover all versions. After a change to the plane, the light or the first stop, build with `SITE_BASE=/`, serve the result with `npx astro preview` and take the pictures again with `node scripts/stills.mjs`. That also renews the preview image for links, `public/og.png`. After a change to any stop, record the films for phones with `node scripts/clips.mjs`, which needs FFmpeg. Add names such as `hero-light` to record only some of them.
+
 ## Change an exercise or example
 
 - `src/lessons/` contains the chapter sequence, explanations, starter scripts, solutions and fixed inputs. Each lesson needs a stable ID, an unsolved starter that runs, and an expected output for each case. Use the same concept with another input to check that a solution generalizes. Inline backticks display code.
-- `src/lib/samples.mjs` contains the introductory projects. `scripts/library.mjs` adds curated examples from the documentation. The homepage, playground, quickstart and CLI downloads share `parcel.lina`. The `mail` project also appears in the [trailer](film/README.md).
+- `src/lib/samples.mjs` contains the introductory projects. `scripts/library.mjs` adds curated examples from the documentation. The home page follows one order through the `warehouse`, `erp` and `stock` projects. The playground, quickstart and CLI downloads share `parcel.lina`.
 - `src/lib/workspace.mjs` defines the project and its link format. A `#workspace=` fragment is a base64url-encoded UTF-8 project. Anyone with the link can read the entire project.
 - `src/client/engine.ts` handles worker startup, cancellation and timeouts. `src/client/engine.worker.ts` loads the engine. An edit supersedes any pending calculation.
-- The [film sources and rendering instructions](film/README.md) are independent of normal site builds.
 
 ## Publish the site
 

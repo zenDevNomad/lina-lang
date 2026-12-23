@@ -11,7 +11,7 @@ const tagged = "var weight = payload.kg <~ { scale: attributes.source }\n---\n";
 const line = (city, kg, cleared) => ({city, kg, cleared});
 
 export default {
-  title: "Special delivery", icon: "package",
+  title: "Putting it together", icon: "package",
   lessons: [
     {
       id: "metadata", title: "Remember the scale", guide: "guide/metadata",
@@ -78,14 +78,14 @@ export default {
       ],
     },
     {
-      id: "manifest", title: "Clear Pip for takeoff", guide: "guide/script-structure",
+      id: "manifest", title: "Build the flight manifest", guide: "guide/script-structure",
       intro: "One last message, three inputs. The pilot needs a manifest that works for this flight and the next one, even if the plane leaves empty.",
       concept: "Inspect each tab and decide which input owns each fact. Name the cleared parcels so the number of items and the total weight refer to the same group.",
       task: "Return the flight number from Attributes, the count of cleared parcels, and their postage at the rate in Variables. An empty flight costs zero.",
       hint: "Use `filter` on `payload` and `sizeOf` for the count. Sum the cleared kg column with `sum(ready.kg ?? [])` and multiply by `vars.rate`.",
       starter: '{\n  flight: "",\n  count: sizeOf(payload),\n  postage: 0\n}',
       solution: "var ready = payload filter $.cleared\nvar kilos = sum(ready.kg ?? [])\n---\n{\n  flight: attributes.flight,\n  count: sizeOf(ready),\n  postage: kilos * vars.rate\n}",
-      why: "You combined three inputs, selected the right records and handled the empty flight. Pip has a manifest for every trip. Take it to the playground and add your own route.",
+      why: "You combined three inputs, selected the right records and handled the empty flight. Take the script to the playground and try it with your own data.",
       cases: [
         check({flight:"LN-204",count:2,postage:17.5},[line("Lima",2,true),line("Bern",7,false),line("Oslo",3,true)],{vars:{rate:3.5},attributes:{flight:"LN-204"}}),
         check({flight:"LN-311",count:1,postage:6},[line("Linz",4,true)],{vars:{rate:1.5},attributes:{flight:"LN-311"}}),

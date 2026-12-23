@@ -8,6 +8,7 @@ import { projectFor, matches, target } from "../src/lessons/cases.mjs";
 import { data, pack, run, unpack, validate, workspace } from "../src/lib/workspace.mjs";
 import { examplesOfFile, projectFor as docProject } from "./examples-lib.mjs";
 import { library } from "./library.mjs";
+import { journeys, shapes } from "../src/lib/voyage.mjs";
 
 const engine = await load(readFileSync("public/playground/lina.wasm"));
 
@@ -41,7 +42,7 @@ test("all starters run and each exercise distinguishes its solution from its sta
   t.diagnostic(`${ids.size} lessons, ${checks} answer checks`);
 });
 
-test("example library and film run in the browser engine", t => {
+test("example library runs in the browser engine", t => {
   const ids = new Set();
   for (const sample of library()) {
     assert.ok(!ids.has(sample.id),sample.id);
@@ -51,10 +52,12 @@ test("example library and film run in the browser engine", t => {
     if (result.mime === "application/json") assert.deepEqual(JSON.parse(result.output),sample.expected,sample.id);
     else assert.equal(result.output.trimEnd(),sample.expected.trimEnd(),sample.id);
   }
-  const {project, expected} = library().find(item=>item.id === "mail");
-  const story = readFileSync("public/film/transcript.txt","utf8").replace(/^       /gm,"");
-  for (const text of [project.inputs[0].text,project.script,expected]) assert.ok(story.includes(text),text);
   t.diagnostic(`${ids.size} examples`);
+});
+
+test("the home page shows what the engine writes", () => {
+  for (const {id, project, expected} of shapes) assert.equal(execute(project,id).output.trimEnd(),expected,id);
+  for (const id of Object.keys(journeys)) assert.ok(library().some(sample => sample.id === id && sample.expected),id);
 });
 
 test("every function has a distinct lookup key and its example runs as advertised", t => {

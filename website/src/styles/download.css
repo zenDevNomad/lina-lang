@@ -3,7 +3,8 @@
   display:flex;align-items:center;
 }
 .download-hero { justify-content:space-between; padding:36px 6% 34px 0; gap:28px; }
-.download-hero img { width:clamp(164px,19%,240px); height:auto; transform:rotate(3deg); }
+.download-hero .view { flex:none; width:clamp(240px,31%,380px); aspect-ratio:1.6; border-radius:20px; background:var(--day) 98% 57% / 175% auto; }
+[data-theme="dark"] .download-hero .view { background-image:var(--night); }
 .download-hero h1 { font-weight:600; font-size:clamp(2.5rem,4.35vw,4rem); margin-block:10px 12px; letter-spacing:-.045em; }
 .download-hero p { font-size:1.09rem; max-width:58ch; line-height:1.55; text-wrap:pretty; }
 .build-version { font-size:.875rem; font-weight:550; color:var(--dim); display:flex; flex-wrap:wrap; gap:6px 16px; }
@@ -84,7 +85,7 @@
 @media(max-width: 47rem) {
   .download-hero { display:block; position:relative; padding:24px 0 20px; }
   .download-hero h1 { font-size:clamp(2rem,7.8vw,3.8rem); margin:10px 0 14px; }
-  .download-hero img { position:absolute; width:clamp(78px,22%,128px); top:18px; right:4px; }
+  .download-hero .view { width:100%; aspect-ratio:2.4; margin-top:22px; }
   .build-version { gap:4px 14px; }
   .build-version span { font-size:.875rem; }
   .build-version code { display:none; }
@@ -103,7 +104,6 @@
   .arch-heading { gap:6px; flex-wrap:wrap; }
 }
 @media(max-width: 24rem) {
-  .download-hero img { width:68px; right:0; top:28px; }
   .select-build { padding:16px; }
   .platforms button { font-size:.81rem; }
 }

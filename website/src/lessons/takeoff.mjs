@@ -4,15 +4,15 @@ export default {
   title: "First flight", icon: "paper-plane-tilt",
   lessons: [
     {
-      id: "hello", title: "Hello, Pip!", guide: "guide/script-structure",
-      intro: "Pip flies the mountain mail. Say hello.",
+      id: "hello", title: "Hello, Lina!", guide: "guide/script-structure",
+      intro: "The lessons use shipping data, such as parcels, routes and postage. Start with a greeting.",
       concept: 'Text in quotes is a string.',
-      task: 'Change `world` to `Pip`.',
-      hint: 'Keep both quotes and the exclamation mark. The capital P matters.',
+      task: 'Change `world` to `Lina`.',
+      hint: 'Keep both quotes and the exclamation mark. The capital L matters.',
       starter: '"Hello, world!"',
-      solution: '"Hello, Pip!"',
+      solution: '"Hello, Lina!"',
       why: "Lina returned the string itself. The quotes in the result show how JSON represents text.",
-      cases: [check("Hello, Pip!")],
+      cases: [check("Hello, Lina!")],
     },
     {
       id: "arithmetic", title: "Weigh the mail", guide: "guide/values-and-types",
@@ -60,7 +60,7 @@ export default {
     },
     {
       id: "arrays", title: "Find the last stop", guide: "guide/selectors",
-      intro: "Pip visits three towns in order. A list in square brackets is an array, and each position has a number called an index.",
+      intro: "A delivery route visits three cities in order. A list in square brackets is an array, and each position has a number called an index.",
       concept: "`route[0]` selects the first stop. Counting from the end starts at `-1`. A range like `[0 to 1]` includes both ends.",
       task: "Return the last stop. Use an index that would still work if the route grew.",
       hint: "Change the index between the square brackets to `-1`.",

@@ -62,7 +62,7 @@ for (const path of [engine, ...archives.map(item => join(downloads, item.file))]
 // don't request compression and leave video intact for byte-range playback.
 let count = 0;
 for (const file of readdirSync(site,{recursive:true})) {
-  if (!/\.(css|js|mjs|html|txt|xml|md|json|svg|wasm|vtt)$/.test(file)) continue;
+  if (!/\.(css|js|mjs|html|txt|xml|md|json|svg|wasm|glb)$/.test(file)) continue;
   const path = join(site,file);
   const data = readFileSync(path);
   if (data.length < 1024) continue;

@@ -1,10 +1,20 @@
-// Featured examples are shared by the landing page, film and editor.
+// Featured examples are shared by the home page, the playground and the command-line downloads.
 import { data, workspace } from "./workspace.mjs";
 
 const manifest = data("payload", `[
   { "city": "oslo", "grams": 750 },
   { "city": "kyoto", "grams": 2000 }
 ]`);
+/** One order from a web shop. The home page follows it through the company. */
+const order = data("payload", `{
+  "id": "SO-1042",
+  "customer": "nordic freight",
+  "items": [
+    { "sku": "VLV-10", "qty": 2, "price": 12.75 },
+    { "sku": "GSK-04", "qty": 0, "price": 4.20 },
+    { "sku": "PMP-88", "qty": 1, "price": 45.00 }
+  ]
+}`);
 
 export const parcel = {
   id: "parcel", title: "Convert a scale reading", category: "Start here", topic: "formats/csv",
@@ -61,6 +71,53 @@ output application/xml writeDeclaration=false
 </ship:manifest>`,
   },
   {
+    id: "warehouse", title: "Order to warehouse CSV", category: "Start here", topic: "formats/csv",
+    intro: "The warehouse imports CSV. Give it one row for every item of the order that has to be picked.",
+    why: "filter drops the item with quantity 0. map turns each remaining item into an object, and its field names become the CSV header.",
+    try: "Set the quantity of GSK-04 to 3. A third row appears with a total of 12.6.",
+    project: workspace(`output application/csv
+---
+(payload.items filter (i) -> i.qty > 0)
+map (i) -> {
+  order: payload.id,
+  sku: i.sku,
+  total: i.qty * i.price
+}`, [order], [], "warehouse.lina"),
+    expected: "order,sku,total\nSO-1042,VLV-10,25.5\nSO-1042,PMP-88,45\n",
+  },
+  {
+    id: "erp", title: "Order to ERP XML", category: "Start here", topic: "formats/xml",
+    intro: "The ERP system expects XML. Put the order number and the article numbers in attributes.",
+    why: "@(…) writes attributes. The parentheses around map expand its result, so every item becomes a line element of its own.",
+    try: "Add a price attribute to each line: @(sku: i.sku, price: i.price).",
+    project: workspace(`output application/xml writeDeclaration=false
+---
+{ order @(id: payload.id): {
+  customer: capitalize(payload.customer),
+  (payload.items map (i) -> {
+    line @(sku: i.sku): i.qty
+  })
+} }`, [order], [], "erp.lina"),
+    expected: '<order id="SO-1042">\n  <customer>Nordic Freight</customer>\n  <line sku="VLV-10">2</line>\n  <line sku="GSK-04">0</line>\n  <line sku="PMP-88">1</line>\n</order>',
+  },
+  {
+    id: "stock", title: "Stock CSV to web shop JSON", category: "Start here", topic: "guide/script-structure",
+    intro: "The warehouse exports its stock as CSV. The web shop wants JSON, and only the articles it can sell.",
+    why: "CSV cells are strings unless you declare types. Convert the stock to a number before comparing it with zero.",
+    try: "Set the stock of GSK-04 to 5. It should appear between the other two articles.",
+    project: workspace(`output application/json
+---
+(payload filter (row) ->
+  (row.stock as Number) > 0
+) map (row) -> {
+  sku: row.sku,
+  available: row.stock as Number
+}`, [
+      data("payload", "sku,stock\nVLV-10,14\nGSK-04,0\nPMP-88,6", "application/csv"),
+    ], [], "stock.lina"),
+    expected: [{ sku: "VLV-10", available: 14 }, { sku: "PMP-88", available: 6 }],
+  },
+  {
     id: "flight", title: "Price a mail flight", category: "Start here", topic: "guide/variables-and-functions",
     intro: "The payload lists parcels. Open Variables for the price per kilo and Attributes for the flight number.",
     why: "The selector parcels.kg collects the weights into an array. sum turns that array into a single number. The same weight sets both the total and the postage.",
@@ -87,7 +144,7 @@ var weight = sum(parcels.kg)
   },
   {
     id: "mail", title: "From parcels to CSV", category: "Start here", topic: "formats/csv",
-    intro: "Recreate the film’s manifest. Two JSON objects become two rows, with weights converted from grams to kilograms.",
+    intro: "Two JSON objects become two rows, with weights converted from grams to kilograms.",
     why: "Each call to map returns one object. Its keys give the CSV writer the column names. upper standardizes city names and division converts the weights.",
     try: "Add a 125-gram parcel for Rome. The last row should read ROME,0.125.",
     project: workspace(`output application/csv

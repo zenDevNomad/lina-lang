@@ -10,7 +10,7 @@ import "../styles/tour.css";
 const first = lessons[0];
 ---
 <Site app current="Tutorial" title="Interactive tutorial"
-  description={`Learn Lina with Pip in ${lessons.length} hands-on lessons. Edit code, transform real inputs and check your solutions in the browser.`}>
+  description={`Learn Lina in ${lessons.length} hands-on lessons. Edit scripts, transform JSON, CSV and XML inputs, and check your answers in the browser.`}>
   <div class="tour-bar">
     <nav class="tour-width" aria-label="Lessons">
       <button class="action" id="contents" aria-haspopup="dialog">
@@ -39,9 +39,6 @@ const first = lessons[0];
         <div>
           <div class="eyebrow"><span id="step">01</span> <span id="chapter">{first.chapter}</span></div>
           <h1 id="lesson-title" tabindex="-1">{first.title}</h1>
-        </div>
-        <div class="pilot">
-          <img width="520" height="520" src={withBase("/film/fox-520.webp")} alt="Pip the fox in flying goggles"/>
         </div>
       </div>
       <nav id="jump-lessons" aria-label="Start with a topic">

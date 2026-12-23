@@ -4,7 +4,7 @@ const parcels = [{city:"Lima",kg:4},{city:"Oslo",kg:1},{city:"Kyoto",kg:2}];
 const night = [{city:"Bern",kg:5},{city:"Bern",kg:3}];
 
 export default {
-  title: "Sort a mailbag", icon: "tray",
+  title: "Filter and sort", icon: "tray",
   lessons: [
     {
       id: "projection", title: "Read a column", guide: "guide/selectors",

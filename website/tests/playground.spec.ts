@@ -2,11 +2,8 @@ import { readFile } from "node:fs/promises";
 import { test, expect, url, done, result, edit, noOverflow } from "./site";
 
 test("edit all inputs, inspect a tree, log, correct errors and rerun", async ({page})=>{
-  const assets:string[] = [];
-  page.on("request",r=>assets.push(r.url()));
   await page.goto(url("playground/#example=flight"));
   expect((await result(page)).join("")).toContain("38.5");
-  expect(assets.filter(link=>link.includes("/film/"))).toEqual([]);
   const inputs = page.locator("#input-editor");
   const script = page.locator("#script-editor");
   await page.getByRole("button",{name:"Variables",exact:true}).click();

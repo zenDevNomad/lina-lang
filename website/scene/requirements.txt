@@ -1,0 +1,8 @@
+bpy==5.3.1
+numpy==2.5.5
+scipy==1.18.1
+fonttools==4.69.1
+brotli==1.2.1
+pillow==13.0.0
+pyproj==3.8.0
+rasterio==1.5.2

@@ -35,8 +35,8 @@ export default {
       ],
     },
     {
-      id: "write-csv", title: "Make the film’s manifest", guide: "formats/csv", mime: "application/csv",
-      intro: "Here’s the scene from Special Delivery. Two parcels arrive as JSON. The dispatch desk needs a CSV file with uppercase cities and weights in kilograms.",
+      id: "write-csv", title: "Write a CSV manifest", guide: "formats/csv", mime: "application/csv",
+      intro: "Two parcels arrive as JSON. The dispatch desk needs a CSV file with uppercase cities and weights in kilograms.",
       concept: "The `output` line chooses a writer. With `application/csv`, each object becomes a row and its field names supply the column headings. The body still works with Lina values.",
       task: "Keep the column named kg and convert grams to kilos. There are 1,000 grams in one kilogram.",
       hint: "Divide `p.grams` by 1000. The output writer will print the numbers for you.",

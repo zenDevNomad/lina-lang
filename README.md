@@ -76,7 +76,7 @@ The CLI and all bindings use the same engine. The [embedding guide](https://lina
 - `bindings/`: the Python, Node and Java bindings and the framework integrations.
 - `editors/`: the VS Code extension and editor queries.
 - `tree-sitter-lina/`: the tree-sitter grammar.
-- `website/` contains the interactive tutorial, playground, reference, documentation, film and download pages. The example tests use the CLI and the WebAssembly engine.
+- `website/` contains the interactive tutorial, playground, reference, documentation and download pages. The example tests use the CLI and the WebAssembly engine.
 - `docs/`: the [language specification](docs/spec/README.md), the [CLI reference](docs/cli.md), [error codes](docs/error-codes.md), the [stability policy](docs/stability.md) and contributor notes.
 - `tests/`: the corpus of script cases, the conformance suite for the specification, and performance gates.
 

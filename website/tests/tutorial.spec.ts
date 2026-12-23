@@ -7,10 +7,10 @@ test("the course remembers edits and progress and explains a second input",async
   await page.locator("#hint").click();
   await expect(page.locator("#hint-text")).toBeVisible();
   await page.locator("#goal-tab").click();
-  await expect(page.locator("#result")).toHaveText('"Hello, Pip!"');
+  await expect(page.locator("#result")).toHaveText('"Hello, Lina!"');
   await page.locator("#check").click();
   await expect(page.locator("#verdict")).toHaveText("Try one more change");
-  await edit(page.locator("#program"),'"Hello, Pip!"');
+  await edit(page.locator("#program"),'"Hello, Lina!"');
   await page.keyboard.press("ControlOrMeta+Enter");
   await expect(page.locator("#completed")).toHaveText(`1 of ${lessons.length} complete`);
   await page.locator("#continue").click();

@@ -48,7 +48,7 @@ Run `lina test parcel.case.yaml` to compare the result with `expected.json`.
 Change `750` to `750g` in `parcels.csv` and run the script again.
 Lina points to `[0].grams` in the input.
 
-## Recreate Special Delivery
+## Turn JSON into CSV
 
 ```sh
 lina run -f mail.lina -i payload=parcels.json
