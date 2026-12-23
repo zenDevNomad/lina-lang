@@ -42,6 +42,49 @@ function rebaseLinks() {
   };
 }
 
+// The characters of a table row that fit side by side on a phone screen.
+const PHONE_ROW = 34;
+
+/**
+ * Marks the tables that small screens show as one block per row, and names the
+ * column in each of their cells. The style is `table.stacked` in custom.css.
+ *
+ * @returns {import("astro").AstroIntegration}
+ */
+function stackedTables() {
+  const elements = (node, ...tags) => node.children.filter((child) => tags.includes(child.tagName));
+  const plugin = {
+    name: "lina-stacked-tables",
+    element: {
+      filter: ["table"],
+      visit(table, ctx) {
+        const [head, ...rows] = elements(table, "thead", "tbody")
+          .flatMap((section) => elements(section, "tr"))
+          .map((row) => elements(row, "th", "td"));
+        const text = (cell) => ctx.textContent(cell).trim();
+        // Two columns can wrap their text, down to the longest word of each.
+        // More columns than that need every row to fit on one line.
+        const longest = (texts) => Math.max(...texts.map((item) => item.length));
+        const width =
+          head.length > 2
+            ? longest(rows.map((row) => row.map(text).join(" ")))
+            : head.reduce((sum, _, column) => sum + longest(rows.flatMap((row) => text(row[column]).split(/\s+/))), 0);
+        if (width <= PHONE_ROW) return;
+        ctx.setProperty(table, "className", ["stacked"]);
+        for (const row of rows) row.forEach((cell, column) => ctx.setProperty(cell, "data-label", text(head[column])));
+      },
+    },
+  };
+  return {
+    name: "lina-stacked-tables",
+    hooks: {
+      "astro:config:setup": ({ config }) => {
+        config.markdown.processor.options.hastPlugins.push(plugin);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site,
   base,
@@ -89,6 +132,7 @@ export default defineConfig({
         }),
       ],
     }),
+    stackedTables(),
     rebaseLinks(),
   ],
 });

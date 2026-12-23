@@ -233,6 +233,49 @@ h1#_top {
   background: var(--sl-color-gray-7);
   color: var(--ink);
 }
+.sl-markdown-content thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+/* A wide table becomes one block per row: the first cell is its title, and
+   each other cell follows under the name of its column. */
+@media (max-width: 50rem) {
+  .sl-markdown-content table.stacked :is(tbody, tr, td) {
+    display: block;
+  }
+  .sl-markdown-content table.stacked thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sl-markdown-content table.stacked tr {
+    margin: 0;
+    padding-block: 0.9rem;
+    border-block-end: 1px solid var(--line);
+    background: none;
+  }
+  .sl-markdown-content table.stacked td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .sl-markdown-content table.stacked td:first-child {
+    color: var(--ink);
+    font-weight: 620;
+  }
+  .sl-markdown-content table.stacked td:empty {
+    display: none;
+  }
+  .sl-markdown-content table.stacked td:not(:first-child) {
+    margin-block-start: 0.4rem;
+  }
+  .sl-markdown-content table.stacked td:not(:first-child)::before {
+    content: attr(data-label) ": ";
+    color: var(--sl-color-gray-3);
+  }
+}
 
 /* ---------- On this page ---------- */
 
