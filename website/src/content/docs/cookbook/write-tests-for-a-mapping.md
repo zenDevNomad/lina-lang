@@ -2,7 +2,7 @@
 title: Write tests for a mapping
 description: Move mapping rules into a module and test them with lina::Test and lina unit, including coverage for CI.
 sidebar:
-  order: 13
+  order: 17
 ---
 
 ## Problem
@@ -15,7 +15,7 @@ Put the rules in a module, use the module from the mapping, and test the module'
 
 The module, `shipping.lina`:
 
-```lina title="shipping.lina" test="map" file="shipping.lina"
+```lina title="shipping.lina" test="map unit" file="shipping.lina"
 export var freeFrom = 50
 export var shippingCost = (order) ->
   if (order.total >= freeFrom) 0
@@ -26,8 +26,6 @@ export var toShipment = (order) -> {
   cost: shippingCost(order),
   express: order.express ?? false
 }
----
-{}
 ```
 
 The mapping imports it:
@@ -63,21 +61,6 @@ payload map (order) -> shipping.toShipment(order)
 
 The tests, `shipping.test.lina`, call the same functions with small hand-made values:
 
-```lina title="shipping.lina" test="unit" file="shipping.lina"
-export var freeFrom = 50
-export var shippingCost = (order) ->
-  if (order.total >= freeFrom) 0
-  else if (order.country == "DE") 4.9
-  else 12.5
-export var toShipment = (order) -> {
-  id: order.id,
-  cost: shippingCost(order),
-  express: order.express ?? false
-}
----
-{}
-```
-
 ```lina title="shipping.test.lina" test="unit" cmd="unit"
 import t from "lina::Test"
 import shipping from "./shipping.lina"
@@ -105,20 +88,10 @@ coverage: 100.0% of 5 lines
 
 ## How it works
 
-- A module is a script whose header variables other scripts use. `import shipping from "./shipping.lina"` makes them available as `shipping.name`. The module's body is not used when it is imported, so `{}` is enough.
-- `lina::Test` provides `test`, which runs a check and records whether it passed, and assertions such as `assertEquals`, `assertNotEquals`, `assert` and `assertFails`.
-- A test script's result is a test record, an array of them, or an object grouping them. `lina unit` finds every `*.test.lina` file under the directories you name.
+- `export` makes a variable of the module available to other scripts. After `import shipping from "./shipping.lina"` you use it as `shipping.shippingCost`.
+- `t.test` names a check and records whether it passed. `t.assertEquals` compares the actual value with the expected one.
+- `lina unit` exits with code 1 when a test fails, so CI stops. [Testing](/lina/tools/testing/) shows what a failure looks like.
 - `--coverage` reports which lines of the imported modules ran; `--lcov FILE` and `--junit FILE` write reports for CI tools.
-
-## When a test fails
-
-Suppose someone changes the second test to expect a domestic rate of 3.90. The failing assertion names the test and shows both values, and `lina unit` exits with code 1:
-
-```text
-$ lina unit shipping.test.lina
-FAIL shipping.test.lina > small domestic orders pay 3.90: assertion failed: expected 3.9 but got 4.9
-4 tests in 1 file: 3 passed, 1 failed (0.00s)
-```
 
 ## Variations
 

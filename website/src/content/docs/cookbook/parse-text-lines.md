@@ -2,7 +2,7 @@
 title: Parse lines of text into records
 description: Turn a plain-text log or report into structured records with lines, splitBy and regular expressions.
 sidebar:
-  order: 18
+  order: 15
 ---
 
 ## Problem

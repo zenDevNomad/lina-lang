@@ -54,23 +54,7 @@ int main(void) {
 }
 ```
 
-The name `count.lina` makes the source Lina; a `%lina 0.1` header does the same whatever the name. The script and input are the same as in this command-line run, so the program prints the same output:
-
-```lina title="count.lina" test="c"
-output application/json
----
-{ n: sizeOf(payload) }
-```
-
-```json title="payload.json" test="c" input
-[1, 2, 3]
-```
-
-```json title="Output" test="c" output
-{
-  "n": 3
-}
-```
+The program prints `{"n": 3}`, indented over three lines. Error messages show the name given to `lina_engine_compile`, here `count.lina`; it may be `NULL`.
 
 ## Handles
 
@@ -90,9 +74,21 @@ Accessors read each handle: `lina_result_bytes`, `lina_result_len`, `lina_result
 - Strings and buffers returned by accessors belong to their handle and stay valid until it is freed.
 - Everything you pass in is only read during the call; Lina copies what it keeps.
 - Strings are NUL-terminated UTF-8 in both directions.
-- Functions that can fail take a trailing `LinaError **error`. On success they store `NULL` there; on failure they return `NULL` (or -1) and store an error you must free. Pass `NULL` to ignore the details.
-- `NULL` handles and out-of-range indexes are reported as errors (`LI090`), never dereferenced.
-- Using a handle after it was freed, freeing it twice, or passing a pointer that is not a live handle of the expected type is undefined behaviour, as `free` twice is in C: Lina cannot tell such a pointer from a live handle. Neither can it check that a buffer holds the length passed with it. AddressSanitizer finds these mistakes in a host's tests.
+- Using a handle after it was freed, freeing it twice, or passing a wrong pointer or buffer length is undefined behavior. Test your host with AddressSanitizer to find such mistakes.
+
+## Errors
+
+Functions that can fail take a trailing `LinaError **error`. On success they store `NULL` there. On failure they return `NULL` (or -1) and store an error, which you must free. Pass `NULL` to ignore the details.
+
+Match on `lina_error_code`, which returns a stable [error code](/lina/reference/error-codes/):
+
+| Code | Meaning |
+| --- | --- |
+| `LR010` | The run exceeded a limit. |
+| `LR011` | The run timed out or was cancelled. |
+| `LI090` | An argument is invalid, such as a `NULL` handle or an index out of range. |
+| `LI091` | An option is invalid, or `lina.h` does not match the library. |
+| `LI099` | Lina failed internally. A panic never unwinds into your program. |
 
 ## Threading
 
@@ -104,26 +100,22 @@ Accessors read each handle: `lina_result_bytes`, `lina_result_len`, `lina_result
 
 ## Run options
 
-Use a matching header and library (ABI version 2). Call `lina_run_options_init(&options)` before setting any fields. The library checks `options.size` and returns `LI091` if the layout differs. Zero keeps the default for a limit.
-
-Pass `&options` before `&err` in `lina_engine_compile` to set `timeout_ms`, `max_memory_bytes` or `cancel` for compilation. Pass `NULL` for the defaults. Each compile and run starts its own budget. Set `options.flags |= LINA_RUN_UNTRUSTED` to deny host privileges when running the script.
+Call `lina_run_options_init(&options)` before you set any field. It fills in the defaults and the size of the struct, which the library checks (`LI091` if it differs). For every limit, 0 means the default.
 
 | Field | Meaning | Default |
 | --- | --- | --- |
-| `max_call_depth` | Nested function calls, recursion included | 10 000 |
-| `max_steps` | Evaluation steps | unlimited |
-| `max_string_bytes` | Longest string a run may build | 256 MiB |
-| `max_collection_len` | Most items in an array or object | 10^8 |
-| `max_output_bytes` | Most bytes the output may have | unlimited |
-| `max_json_depth` | Deepest nesting the JSON reader accepts | 1 000 |
-| `max_memory_bytes` | Most heap memory a run may hold, in bytes | unlimited |
 | `timeout_ms` | Wall-clock limit | none |
+| `max_call_depth`, `max_steps`, `max_string_bytes`, `max_collection_len`, `max_output_bytes`, `max_json_depth`, `max_memory_bytes` | The other limits | see [Limits](/lina/reference/configuration/#limits) |
 | `time_zone` | IANA name, offset, `UTC` or `system` | UTC |
-| `flags`, `fixed_clock_ms`, `random_seed` | `LINA_RUN_FIXED_CLOCK` fixes `now()`; `LINA_RUN_RANDOM_SEED` seeds `random` and `uuid` | system clock and entropy |
+| `flags` | `LINA_RUN_UNTRUSTED` denies access to resources, nested scripts, properties and the environment. `LINA_RUN_FIXED_CLOCK` and `LINA_RUN_RANDOM_SEED` turn on the next two fields. | 0 |
+| `fixed_clock_ms` | A fixed time for `now()`, in milliseconds since the epoch | system clock |
+| `random_seed` | A seed for `random` and `uuid` | system entropy |
+| `properties`, `property_count` | The values that `prop(name)` returns | none |
+| `property`, `property_user_data` | A callback for properties that are not in the list | none |
 | `log`, `log_user_data` | `void (*)(int32_t level, const char *prefix, const char *text, void *user)` | discard |
 | `cancel` | A `LinaCancel` | not cancellable |
 
-Exceeding a limit ends the run with `LR010`, a timeout or cancellation with `LR011`. A panic inside Lina never unwinds into your program: it becomes an error with code `LI099`.
+To limit compilation, pass options with `timeout_ms`, `max_memory_bytes` or `cancel` to `lina_engine_compile`.
 
 ## Streaming
 
@@ -132,4 +124,4 @@ Exceeding a limit ends the run with `LR010`, a timeout or cancellation with `LR0
 ## Next steps
 
 - [Java](/lina/embedding/java/): a complete binding built on this ABI.
-- [Error codes](/lina/reference/error-codes/): the codes `lina_error_code` returns.
+- [Configuration](/lina/reference/configuration/): the same options on every host.

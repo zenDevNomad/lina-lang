@@ -2,7 +2,7 @@
 title: Fill in missing values
 description: Give missing or null fields a default, treat blank strings as missing, leave out fields that have no value, and read deeply nested optional data safely.
 sidebar:
-  order: 17
+  order: 5
 ---
 
 ## Problem
@@ -63,7 +63,6 @@ payload map (product) -> {
 - `a ?? b` gives `b` when `a` is `null`. A field that does not exist selects as `null`, so `??` covers both missing and explicit `null` values.
 - Selecting through a missing object is safe: `product.attributes.color` is `null` when there is no `attributes` field, rather than an error.
 - An empty or whitespace-only string is not `null`. `isBlank` is true for those and for `null`, so the small `orDefault` helper treats them all as missing.
-- Numbers are exact decimals. A number that reaches the output unchanged keeps the text it had in the input, which is why `14.0` stays `14.0`; a computed number prints without needless digits.
 
 ## Variations
 

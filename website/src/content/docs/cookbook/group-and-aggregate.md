@@ -2,7 +2,7 @@
 title: Group and aggregate records
 description: Group sales by a field and compute counts, sums, averages and extremes per group.
 sidebar:
-  order: 3
+  order: 7
 ---
 
 ## Problem
@@ -64,13 +64,13 @@ byRegion pluck (sales, region) -> {
 
 - `groupBy` returns an object: one key per distinct region, each holding the array of sales in that region, in order of first appearance.
 - `pluck` turns an object back into an array by calling the lambda with each value and its key.
-- `sizeOf`, `sum`, `avg` and `maxBy` aggregate each group. Numbers are exact decimals, so `340.5 + 1500` is exactly `1840.5`.
+- `sizeOf`, `sum`, `avg` and `maxBy` aggregate each group.
 
 ## Variations
 
 ### Count by a key
 
-`countBy` from `lina::core::Arrays` counts the items that satisfy a predicate. To count per key, group first and take the size of each group with `mapObject`:
+Group first, then replace each group with its size:
 
 ```lina title="counts.lina" test="counts"
 output application/json

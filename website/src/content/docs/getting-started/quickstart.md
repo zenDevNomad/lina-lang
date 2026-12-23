@@ -49,7 +49,7 @@ lina run -f parcel.lina -i payload=parcels.csv
 ]
 ```
 
-The declaration `id: String` preserves `007`. The declaration `grams: Number` lets the body divide the weight by 1,000.
+Every value in a CSV file is text. Because the script declares `id: String`, the ID stays `007`. Because it declares `grams: Number`, Lina reads `750` as a number that the body can divide.
 
 ## Check the data and the script
 
@@ -75,11 +75,11 @@ covers: [transforms]
 lina test parcel.case.yaml
 ```
 
-The test compares the result with the saved JSON. Try changing the ID to `7` in the expected file and run the test again.
+The test runs the script on `parcels.csv` and compares the result with `expected.json`. To see it fail, change the ID in `expected.json` to `7` and run the test again. To test single functions of a script, see [Testing](/lina/tools/testing/).
 
 ## Next steps
 
 - [Check the streaming plan](/lina/guide/streaming/) with `lina stream-plan parcel.lina`. Add `--stream` to the run command to read one row at a time.
 - [Add a second input](/lina/playground/#example=manifest) to look up each parcel’s destination and write an XML manifest.
-- [Write CSV](/lina/formats/csv/#write-order-totals) or [read XML](/lina/formats/xml/#read-invoice-items).
+- Look up how to [write CSV](/lina/formats/csv/#writing-csv) or [read XML](/lina/formats/xml/#reading-xml).
 - [Practice with the interactive tutorial](/lina/tutorial/).

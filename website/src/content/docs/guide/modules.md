@@ -5,11 +5,11 @@ sidebar:
   order: 11
 ---
 
-A module is a `.lina` file whose declarations other scripts can use. Modules keep shared logic (a tax rule, a date convention, a type for your order records) in one place, so every mapping that needs it imports the same definition.
+A module is a `.lina` file whose declarations other scripts can use, for example a tax rule or the type of an order. Every script that imports the module uses the same definition.
 
 ## Writing and importing a module
 
-A module is a file of declarations. Mark the declarations that make up its public interface with `export`; the others are private to the module, and an importer that names one gets error `LC014`. A module needs no body: a file that ends after its declarations is a library module. A module may have a body, after `---`, which runs only when the file itself is run as a script; a module without one gives `null` then.
+Mark the declarations that other scripts may use with `export`. The others are private, and an importer that names one gets error `LC014`. A module needs no `---` and no body. If it has a body, the body runs only when the file itself is run as a script. Running a module without a body fails with `LR005`.
 
 ```lina test="local" file="lib/pricing.lina"
 export type Line = { price: Number, qty: Number }
@@ -158,8 +158,8 @@ Standard library modules are named `lina::…` and need no files. A large part o
 | [`lina::core::Objects`](/lina/reference/stdlib/lina-core-objects/) | `mergeWith`, `keySet`, `everyEntry`, … |
 | [`lina::core::Numbers`](/lina/reference/stdlib/lina-core-numbers/) | `toHex`, `fromRadixNumber`, … |
 | [`lina::core::Dates`](/lina/reference/stdlib/lina-core-dates/) | `today`, `atBeginningOfMonth`, `date`, … |
-| [`lina::core::Binaries`](/lina/reference/stdlib/lina-core-binaries/) | Base64 and hex encoding |
 | [`lina::util::Coercions`](/lina/reference/stdlib/lina-util-coercions/) | Conversions between types |
+| [`lina::core::Binaries`](/lina/reference/stdlib/lina-core-binaries/) | Base64 and hex encoding |
 
 When two of these define the same name, the one listed first wins. Every other module is imported like a file module, with its `lina::` name as the path:
 
@@ -181,7 +181,7 @@ output application/json
 }
 ```
 
-An import of a prelude module works too, which is how you reach a function whose name is a keyword as a value: `import Core from "lina::Core"` and then `Core.with`. Called infix, `with`, `match` and `find` need no import: `text replace /-/ with "+"` (see [Regular expressions](/lina/guide/strings/#regular-expressions)). The [standard library reference](/lina/reference/stdlib/) lists every module.
+You can also import the modules in the table. That is how you use a function as a value when its name is a keyword: `import Core from "lina::Core"`, then `Core.with`. The [standard library reference](/lina/reference/stdlib/) lists every module.
 
 ## Unquoted module paths
 
@@ -247,7 +247,7 @@ common = { path = "../common" }
 money = { git = "https://github.com/acme/lina-money.git", version = "^1.2" }
 ```
 
-`lina fetch` downloads the dependencies, and theirs, into `.lina/deps/` and records the exact versions in `lina.lock`. Scripts inside the project then import the dependencies' modules by module path, as if they were under a module root. `lina fetch --locked` fails instead of changing `lina.lock`, which is what you want in CI; `lina fetch --update` picks newer versions within the requirements.
+`lina fetch` downloads the dependencies, and theirs, into `.lina/deps/` and records the exact versions in `lina.lock`. Scripts inside the project then import the dependencies' modules by module path, as if they were under a module root. In CI, use `lina fetch --locked`, which fails instead of changing `lina.lock`; `lina fetch --update` picks newer versions within the requirements.
 
 ## Next steps
 

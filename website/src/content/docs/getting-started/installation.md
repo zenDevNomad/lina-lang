@@ -1,46 +1,31 @@
 ---
 title: Installation
-description: Install the Lina 0.1.0 command and language server on macOS, Linux or Windows, verify the signature and test a mapping.
+description: Install the Lina 0.1.0 command and language server on macOS, Linux or Windows, and check that they work.
 sidebar:
   order: 1
 ---
 
-## Install Lina 0.1.0
+Installing Lina gives you two programs: `lina`, the command that runs scripts, and `lina-lsp`, the language server for editors. You can also [try Lina in the browser](/lina/playground/#example=parcel) without installing anything.
 
-[Download the signed archive](/lina/download/) for macOS, Linux or Windows. It includes the CLI, the language server and the files used in the [quickstart](/lina/getting-started/quickstart/). To install just the tools, use [Homebrew](#homebrew), [Scoop](#scoop), [Cargo](#from-source-with-cargo) or [Nix](#nix-on-linux-and-macos).
+| System | Ways to install |
+| --- | --- |
+| macOS | [signed archive](#signed-archive), [Homebrew](#homebrew), [Cargo](#from-source-with-cargo), [Nix](#nix-on-linux-and-macos) |
+| Linux | [signed archive](#signed-archive), [Homebrew](#homebrew), [Cargo](#from-source-with-cargo), [Nix](#nix-on-linux-and-macos) |
+| Windows | [signed archive](#signed-archive), [Scoop](#scoop), [Cargo](#from-source-with-cargo) |
 
-For a manual install, open a terminal in your download folder and run **Check and install** from the download page. The command checks the SHA-256 checksum and stops if the file differs from the one listed on the site. You can also [verify the GitHub signature](#verify-a-download) before installing.
+The signed archive also contains the files used in the [quickstart](/lina/getting-started/quickstart/).
 
-For new terminals, add `$HOME/.local/bin` to your shell’s `PATH` on macOS or Linux. On Windows, add `%LOCALAPPDATA%\Programs\Lina` to your user Path in Environment Variables.
+## Signed archive
 
-**Upgrading to 0.1.0?** Replace `lina` and `lina-lsp` together. Keep `%lina 0.1` in your scripts. If you use the [Java client](/lina/embedding/java/#worker-processes) with `lina serve`, use protocol 2 on both sides. See the [release notes](/lina/reference/changelog/).
+1. Download the archive for your system from the [download page](/lina/download/).
+2. Open a terminal in your download folder and run the commands under **Check and install** on that page. They check the SHA-256 checksum, stop if the file differs from the one listed on the site, and install both programs.
+3. Add the install directory to your path. On macOS or Linux, add `$HOME/.local/bin` to your shell’s `PATH`. On Windows, add `%LOCALAPPDATA%\Programs\Lina` to your user Path in Environment Variables.
 
-You can also [try the mapping in your browser](/lina/playground/#example=parcel) without installing anything.
-
-## Verify a download
-
-For an independent check, expand **Verify the GitHub signature first** on the [download page](/lina/download/). Sign in to the [GitHub CLI](https://cli.github.com/) with `gh auth login` and run the command in your download folder. Look for a successful verification for `zenDevNomad/lina-lang`. Stop if verification fails.
-
-The command checks a signed statement from [Lina’s signing workflow](https://github.com/zenDevNomad/lina-lang/blob/main/.github/workflows/sign-downloads.yml) on `main`. It confirms that the project approved the exact bytes you downloaded. The Railway URL after `--predicate-type` identifies the signature format. The tools are built separately. The [manifest](https://github.com/zenDevNomad/lina-lang/blob/main/website/src/generated/downloads.json) records their build revision and checksums.
-
-To check the Rust source archive, either extracted executable or the [browser engine](https://lina.ralsr.de/playground/lina.wasm), replace the archive filename in the command with the path to that file.
-
-On macOS, you can check the Apple Developer ID signature on the extracted binaries with `codesign --verify --strict lina lina-lsp` (or `codesign -dv lina` to inspect the certificate). Gatekeeper may block a browser download because the Mac binaries are not notarized. Windows may show an unknown publisher warning because the executables have no Authenticode signature.
-
-## Check the installation
-
-Run both version commands. Each should report `0.1.0` and the same 12-character commit shown on the [download page](/lina/download/). If a different version appears, check which directory comes first on your path.
-
-```sh
-lina --version
-lina-lsp --version
-```
-
-For scripts from other people, use [`--untrusted`](/lina/tools/cli/#what-a-script-may-reach) and [set resource limits](/lina/tools/cli/#limits-and-time).
+To confirm who signed the archive before you install it, see [Verify a download](#verify-a-download).
 
 ## Homebrew
 
-Install the CLI and language server from [Lina’s tap](https://github.com/zenDevNomad/homebrew-tap) on macOS or Linux.
+Install from [Lina’s tap](https://github.com/zenDevNomad/homebrew-tap) on macOS or Linux:
 
 ```sh
 brew install zendevnomad/tap/lina
@@ -48,7 +33,7 @@ brew install zendevnomad/tap/lina
 
 ## Scoop
 
-Add [Lina’s bucket](https://github.com/zenDevNomad/scoop-bucket) once, then install both tools in PowerShell.
+In PowerShell, add [Lina’s bucket](https://github.com/zenDevNomad/scoop-bucket) once and install from it:
 
 ```powershell
 scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket
@@ -57,7 +42,7 @@ scoop install zendevnomad/lina
 
 ## From source with Cargo
 
-With Git and Rust 1.95 or newer, build the CLI and language server from the `v0.1.0` tag.
+You need Git and Rust 1.95 or newer. Build both programs from the `v0.1.0` tag:
 
 ```sh
 cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag v0.1.0 lina-cli lina-lsp
@@ -67,19 +52,48 @@ From an existing checkout, run `cargo build --locked --release -p lina-cli -p li
 
 ## Nix on Linux and macOS
 
-The [Nix flake](https://github.com/zenDevNomad/lina-lang/blob/main/flake.nix) installs the two executables from the signed archive for your platform. With flakes enabled, check the version before adding both tools to your profile.
+The [Nix flake](https://github.com/zenDevNomad/lina-lang/blob/main/flake.nix) installs the two executables from the signed archive for your platform. You need Nix with flakes enabled. The first command only prints the version. The second installs both programs in your profile:
 
 ```sh
 nix run github:zenDevNomad/lina-lang/8e0a7430312daad9043441ed8d18f9b8d69d77fd -- --version
 nix profile add github:zenDevNomad/lina-lang/8e0a7430312daad9043441ed8d18f9b8d69d77fd
 ```
 
-## Editor support
+## Check the installation
 
-Configure your editor to launch `lina-lsp` over standard input and output. See [Editor support](/lina/tools/editors/) for setup and the VS Code extension.
+Open a new terminal and run both commands:
+
+```sh
+lina --version
+lina-lsp --version
+```
+
+Each should report `0.1.0` and the 12-character commit shown on the [download page](/lina/download/). If a different version appears, another installation comes first on your path.
+
+## Verify a download
+
+The checksum shows that the file is the one listed on the site. The signature also shows that the Lina project approved it.
+
+1. Install the [GitHub CLI](https://cli.github.com/) and sign in with `gh auth login`.
+2. On the [download page](/lina/download/), expand **Verify the GitHub signature first** and run the command in your download folder.
+3. Look for a successful verification for `zenDevNomad/lina-lang`. If verification fails, do not install the file.
+
+To check the Rust source archive, an extracted program or the [browser engine](https://lina.ralsr.de/playground/lina.wasm), replace the archive’s filename in the command with the path to that file.
+
+The command checks a statement signed by [Lina’s signing workflow](https://github.com/zenDevNomad/lina-lang/blob/main/.github/workflows/sign-downloads.yml) on `main`. The URL after `--predicate-type` only names the format of that statement. The signing workflow does not build the programs. Their source revision and checksums are in the [manifest](https://github.com/zenDevNomad/lina-lang/blob/main/website/src/generated/downloads.json).
+
+### Warnings from macOS and Windows
+
+The macOS programs are signed with an Apple Developer ID but not notarized, so Gatekeeper may block a copy downloaded with a browser. Check their signature with `codesign --verify --strict lina lina-lsp`, or show the certificate with `codesign -dv lina`.
+
+The Windows programs have no Authenticode signature, so Windows may warn about an unknown publisher.
+
+## Upgrade from an earlier version
+
+Replace `lina` and `lina-lsp` together. Keep `%lina 0.1` in your scripts. If a [Java application](/lina/embedding/java/#worker-processes) runs Lina through `lina serve`, both sides must use protocol 2. The [changelog](/lina/reference/changelog/) lists what changed.
 
 ## Next steps
 
-- [Convert a scale reading from CSV to JSON](/lina/getting-started/quickstart/)
-- [Explore command-line options](/lina/tools/cli/)
-- [Work through the interactive tutorial](/lina/tutorial/)
+- [Quickstart](/lina/getting-started/quickstart/): convert a CSV file to JSON and test the script.
+- [Editor support](/lina/tools/editors/): set up VS Code or another editor.
+- [Command line](/lina/tools/cli/): all commands, and [limits for scripts you did not write](/lina/tools/cli/#what-a-script-may-reach).

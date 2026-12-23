@@ -16,7 +16,9 @@ Whatever format an input comes in, Lina reads it into a small set of values. Scr
 | `Array` | `[1, "two", null]` | Ordered; items of any type |
 | `Object` | `{ id: 7, tags: ["new"] }` | Ordered key-value pairs; keys may repeat |
 | `Date`, `DateTime`, `LocalDateTime`, `LocalTime`, `Time` | `\|2024-03-01\|`, `"2024-03-01" as Date` | Calendar and clock values |
+| `TimeZone` | `\|+02:00\|`, `"Europe/Berlin" as TimeZone` | An offset or a named zone |
 | `Period` | `\|P1D\|`, `"P1D" as Period` | A length of time |
+| `Range` | `1 to 5` | Whole numbers, both ends included |
 | `Regex` | `/[0-9]+/` | A regular expression |
 | `Function` | `(n) -> n * 2` | Functions are values |
 | `Binary` | the content of a `.bin` input | Raw bytes |
@@ -55,7 +57,7 @@ output application/json
 
 ## Strings
 
-A string is written between double quotes, single quotes or backticks. Every string inserts values with `$(expression)` and `$name`, so a literal dollar sign is written `\$`; backtick strings also take `${expression}`, and they may span lines. The usual escapes (`\n`, `\t`, `\"`, `\\`, `é`) work in all three styles. The [Strings](/lina/guide/strings/) page covers the string functions.
+A string is written between double quotes, single quotes or backticks. All three insert values with `$(expression)` and `$name`, so a literal dollar sign is written `\$`. [Strings](/lina/guide/strings/) covers escapes, interpolation and the string functions.
 
 ## Numbers
 
@@ -118,16 +120,7 @@ output application/json
 
 ## Dates and times
 
-Temporal values have their own types. Input formats deliver them as strings, and `as` turns a string into a date or time:
-
-| Type | Text form | Meaning |
-| --- | --- | --- |
-| `Date` | `2024-03-01` | A calendar day |
-| `LocalTime` | `10:30:00` | A time of day without a zone |
-| `Time` | `10:30:00+01:00` | A time of day with an offset |
-| `LocalDateTime` | `2024-03-01T10:30:00` | Day and time without a zone |
-| `DateTime` | `2024-03-01T10:30:00Z` | Day and time with a zone or offset |
-| `Period` | `P1Y2M`, `PT90M` | A duration in ISO 8601 notation |
+Dates, times and periods have their own types. Write one between bars, such as `|2024-03-01|` or `|P5D|`, or convert a string with `as`. Formats such as JSON and CSV deliver dates as strings.
 
 ```lina test="dates"
 output application/json
@@ -147,6 +140,8 @@ var shipped = "2024-02-27" as Date
   "weekday": "Tuesday"
 }
 ```
+
+[Numbers, dates and periods](/lina/guide/numbers-dates-periods/) lists all temporal types and their arithmetic.
 
 ## Functions and regular expressions
 
@@ -204,9 +199,9 @@ output application/json
 }
 ```
 
-CSV cells and XML text are read as strings, so `as Number` and `as Date` are common when a script works with those formats. When the script declares the input's type, such as `input payload: Array<{ qty: Number }> format application/csv`, the text is converted to the declared types as the input is read, and the script needs no `as`; see [Typed text inputs](/lina/guide/script-structure/#typed-text-inputs).
+CSV cells and XML text arrive as strings. To convert them all while the input is read, declare the input's type instead of writing `as` for each value; see [Typed text inputs](/lina/guide/script-structure/#typed-text-inputs).
 
-Lina never converts a value on its own. An operator, a condition or a function takes values of its own type: `"1" + 1`, `"10" > 9`, `if ("true") …` and `"total: " ++ 3` are errors, and the error's help shows the conversion to write, such as `"1" as Number`. Interpolation, `"total: $(3)"`, writes any value as text.
+Lina never converts a value on its own. An operator, a condition or a function takes values of its own type: `"1" + 1`, `"10" > 9`, `if ("true") …` and `"total: " ++ 3` are errors, and the error's help shows the conversion to write, such as `"1" as Number`. Only interpolation turns a value into text without `as`: `"total: $(3)"` works for numbers, booleans, dates and other simple values. `null`, arrays, objects and functions fail there too.
 
 ## Next steps
 

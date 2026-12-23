@@ -633,12 +633,12 @@ test("playground exposes single-file offline HTML download and runs directly ove
 });
 
 test("documentation examples carry the named inputs into the playground",async({page})=>{
-  await page.goto(url("tools/playground/"));
+  await page.goto(url("cookbook/join-two-inputs/"));
   const link = page.getByRole("link",{name:"Try it in the playground"}).first();
   await expect(link).toHaveAttribute("href",/#workspace=/);
   await link.click();
   await done(page);
-  await expect(page.locator("#result-editor")).toContainText("38.5");
+  await expect(page.locator("#result-editor")).toContainText("Ferreira & Filhos");
   await noOverflow(page);
 });
 

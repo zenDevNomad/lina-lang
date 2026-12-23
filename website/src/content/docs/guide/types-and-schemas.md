@@ -5,7 +5,7 @@ sidebar:
   order: 12
 ---
 
-Types are optional in Lina. An untyped script runs as written, and the checker only warns about operations it can tell are doubtful. Once you declare what an input looks like, Lina checks the script against that shape before it runs and checks the input against it when it arrives. Schemas go one step further: they take the shape from a JSON Schema, OpenAPI or XSD document you already have.
+Types are optional in Lina. When you declare the type of an input, Lina uses it twice: it checks the script against the type before the run, and the data when it arrives. You can write the type in the script or take it from a JSON Schema, OpenAPI or XSD document.
 
 ## Writing types
 
@@ -81,7 +81,7 @@ discount.lina:4:17: warning[LC019]: the field `discount` is not declared on `Ord
 ok: discount.lina
 ```
 
-`lina analyze FILE --strict` turns every warning into an error, which is a good setting for CI. The language server shows the same diagnostics in your editor while you type; see [Editor support](/lina/tools/editors/).
+`lina analyze FILE --strict` turns type warnings into errors, which is a good setting for CI. Only `LC023` (a `match` that misses a case) and `LC025` (an input type its format cannot give) stay warnings. The language server shows the same diagnostics in your editor while you type; see [Editor support](/lina/tools/editors/).
 
 ## Inputs are checked when they arrive
 
@@ -102,7 +102,7 @@ sum(payload map (order) -> order.total)
 error[LI006]: `payload[0].total`: expected Number, got "twenty"
 ```
 
-Formats that have only text work differently: CSV fields, XML text and attributes, Java properties and form fields are always text, so a declared type reads that text as its types (`"42"` as a Number, `"true"` as a Boolean, `"2024-03-01"` as a Date), and the script sees the converted values. Text that does not read as the declared type fails with the same error. See [Typed text inputs](/lina/guide/script-structure/#typed-text-inputs).
+In formats that hold only text, such as CSV and XML, the text is first converted to the declared types; see [Typed text inputs](/lina/guide/script-structure/#typed-text-inputs).
 
 ## Building types from other types
 
@@ -343,42 +343,11 @@ type Address = { street: String, city: String }
 error[LR002]: cannot convert Object `{street: "1 Main St", city: 8010}` to {street: String, city: String}
 ```
 
-`as Array<Number>` checks only that the value is an array; the items stay as they are.
-
-### Types from a module
-
-A module exports types with `export type`. The importing script writes the module's alias in front of the type name, and can use it like a local type:
-
-```lina test="module-types" file="contracts.lina"
-export type Address = { street: String, city: String }
-export type Customer = { name: String, billing: Address }
----
-{}
-```
-
-```json title="customer.json" test="module-types" input
-{ "name": "Ada", "billing": { "street": "1 Main St", "city": "Graz" } }
-```
-
-```lina test="module-types"
-import contracts from "./contracts.lina"
-input payload: contracts.Customer
-output application/json
-var label = (address: contracts.Address): String -> `${address.street}, ${address.city}`
----
-{ name: payload.name, address: label(payload.billing) }
-```
-
-```json title="Output" test="module-types" output
-{
-  "name": "Ada",
-  "address": "1 Main St, Graz"
-}
-```
+`as Array<Number>` works the same way: every item must already be a Number.
 
 ### Types as values
 
-Only type names are values: `isArrayType(Nums)` works for `type Nums = Array<Number>`, but `Array<Number>` itself is not an expression. A type of an imported module is written with the module's alias, `contracts.Customer`. See [Type expressions](/lina/reference/spec/syntax/#syntax.types) in the specification.
+A type name can be passed to a function, but a type expression cannot. With `type Nums = Array<Number>` and `import isArrayType from lina::core::Types`, `isArrayType(Nums)` is `true`, while `isArrayType(Array<Number>)` is an error. See [Type expressions](/lina/reference/spec/syntax/#syntax.types) in the specification.
 
 ## Schemas
 
@@ -504,19 +473,39 @@ output application/json
 
 XML text is read as the types the schema declares, so `weight`, an `xs:decimal`, is the Number `2.75` and needs no `as Number`.
 
-### Sharing types and schemas
+## Sharing types and schemas
 
-Put types and schemas in a module and `export` them; importers refer to them as `contracts.Customer`. See [Modules](/lina/guide/modules/).
+A [module](/lina/guide/modules/) exports types with `export type` and schemas with `export schema`. The importing script writes the module's alias in front of the name:
 
-```lina
-export type Customer = { id: Number, name: String }
-export schema CustomerXml = { customer: { name: String } } format application/xml
+```lina test="module-types" file="contracts.lina"
+export type Address = { street: String, city: String }
+export type Customer = { name: String, billing: Address }
 ---
 {}
+```
+
+```json title="customer.json" test="module-types" input
+{ "name": "Ada", "billing": { "street": "1 Main St", "city": "Graz" } }
+```
+
+```lina test="module-types"
+import contracts from "./contracts.lina"
+input payload: contracts.Customer
+output application/json
+var label = (address: contracts.Address): String -> `${address.street}, ${address.city}`
+---
+{ name: payload.name, address: label(payload.billing) }
+```
+
+```json title="Output" test="module-types" output
+{
+  "name": "Ada",
+  "address": "1 Main St, Graz"
+}
 ```
 
 ## Next steps
 
 - [Errors and debugging](/lina/guide/errors-and-debugging/): read diagnostics and their codes.
-- [Validate against a schema](/lina/cookbook/) and other recipes.
+- [Validate against a schema](/lina/cookbook/validate-against-a-schema/) in the cookbook.
 - [Specification: static semantics](/lina/reference/spec/static/): the full typing rules.

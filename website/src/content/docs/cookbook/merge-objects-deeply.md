@@ -2,7 +2,7 @@
 title: Merge objects deeply
 description: Combine default settings with overrides, nested objects included, and understand how ++ treats duplicate keys.
 sidebar:
-  order: 15
+  order: 4
 ---
 
 ## Problem
@@ -55,13 +55,13 @@ lina run -f effective.lina -i payload=defaults.json -i overrides=production.json
 
 - `deepMerge` combines two objects key by key. Where both sides have an object, it merges those too; otherwise the override wins.
 - Arrays are values like any other: `tags` from the override replaces the default list rather than being appended to it.
-- Keys from the base come first, followed by keys only the override has.
+- Keys only the base has come first, followed by the keys of the override. That is why `backoffMs` precedes `attempts` in the result.
 
 ## Variations
 
 ### Shallow merge
 
-`mergeWith` from `lina::core::Objects` replaces whole top-level values. `retry` loses its `backoffMs`:
+`mergeWith` replaces whole top-level values, so `retry` loses its `backoffMs`:
 
 ```lina title="shallow.lina" test="shallow"
 output application/json

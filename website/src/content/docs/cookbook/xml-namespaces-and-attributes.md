@@ -2,7 +2,7 @@
 title: Work with XML namespaces and attributes
 description: Read namespaced XML elements and attributes into JSON, and write XML with namespace prefixes and attributes.
 sidebar:
-  order: 10
+  order: 13
 ---
 
 ## Problem
@@ -140,80 +140,6 @@ payload.invoice.@
   "status": "paid"
 }
 ```
-
-### Export nested orders
-
-A warehouse expects one XML document with a separate `so:order` for each active order. The order export contains the customer ID. The names and country codes come from a CSV file.
-
-```json title="orders.json" test="xml" input
-{
-  "exportedAt": "2026-03-02T08:15:00Z",
-  "orders": [
-    {
-      "id": "SO-1001", "customerId": "C-7", "status": "shipped",
-      "lines": [
-        { "sku": "TEA-GRN-250", "qty": 2, "unitPrice": 7.5 },
-        { "sku": "MUG-STN", "qty": 1, "unitPrice": 14 }
-      ]
-    },
-    {
-      "id": "SO-1002", "customerId": "C-3", "status": "open",
-      "lines": [{ "sku": "TEA-BLK-500", "qty": 3, "unitPrice": 11.25 }]
-    },
-    {
-      "id": "SO-1003", "customerId": "C-9", "status": "cancelled",
-      "lines": [{ "sku": "KTL-GLS", "qty": 1, "unitPrice": 39.9 }]
-    }
-  ]
-}
-```
-
-```csv title="customers.csv" test="xml" input="customers"
-id,name,country,tier
-C-3,Linnea Berg,SE,gold
-C-7,Tomás Ortega,ES,standard
-C-9,Aiko Tanaka,JP,standard
-```
-
-```lina title="orders-xml.lina" test="xml"
-output application/xml
-ns so https://example.com/schemas/sales-orders
-var byId = customers indexBy (customer) -> customer.id
----
-{
-  so#orders @(exported: payload.exportedAt): {
-    (payload.orders
-      filter ((order) -> order.status != "cancelled")
-      map ((order) -> {
-        so#order @(id: order.id, status: order.status): {
-          so#customer @(country: byId[order.customerId].country): byId[order.customerId].name,
-          (order.lines map ((line) -> {
-            so#line @(sku: line.sku, qty: line.qty): line.qty * line.unitPrice
-          }))
-        }
-      }))
-  }
-}
-```
-
-```xml title="Output" test="xml" output
-<?xml version='1.0' encoding='UTF-8'?>
-<so:orders xmlns:so="https://example.com/schemas/sales-orders" exported="2026-03-02T08:15:00Z">
-  <so:order id="SO-1001" status="shipped">
-    <so:customer country="ES">Tomás Ortega</so:customer>
-    <so:line sku="TEA-GRN-250" qty="2">15</so:line>
-    <so:line sku="MUG-STN" qty="1">14</so:line>
-  </so:order>
-  <so:order id="SO-1002" status="open">
-    <so:customer country="SE">Linnea Berg</so:customer>
-    <so:line sku="TEA-BLK-500" qty="3">33.75</so:line>
-  </so:order>
-</so:orders>
-```
-
-The single key `so#orders` gives the document one root. The expression in parentheses spreads the keys from each mapped object into its parent. Those objects all have the key `so#order`, so they become sibling elements. The inner map does the same for `so#line`. One mug and two bags of tea share an order, which is why the first `so:order` contains two lines.
-
-Use `@(…)` for attributes such as `sku` and `qty`. The number after the colon becomes the element’s text. Try adding a second mug and look at both `qty` and the line total.
 
 ## Related
 

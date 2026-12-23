@@ -5,10 +5,6 @@ import { data, workspace } from "../src/lib/workspace.mjs";
 import { featured } from "../src/lib/samples.mjs";
 
 const recipes = [
-  ["Collections","cookbook/discounted-prices","report","Price a tea order",
-    "Join customer tiers to orders and prepare a spreadsheet with a discount for gold customers.",
-    "The module in lib/pricing.lina applies the discount before it formats the result. Three bags at 11.25 come to 30.375 after the discount. Only the displayed amount rounds to 30.38.",
-    "Switch Tomás from standard to gold in the customers input. Which two rows change?"],
   ["Formats","formats/properties","read","Unpack a properties file",
     "Build a connection string from dotted keys and read a feature flag.",
     "Quotes keep the dots inside each key. The backslash joins two lines, and the Boolean conversion gives callers a flag they can test.",

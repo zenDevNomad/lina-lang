@@ -125,7 +125,7 @@ For most work on whole collections, `map`, `filter` and `reduce` are shorter; se
 
 ### Guards
 
-`name if condition -> result` applies only when the condition holds. A guard needs a plain binding to test:
+`name if condition -> result` applies only when the condition holds. A guard needs a name to test: write `a if …`, or `n: Number if …` to test the type as well. A pattern such as `[a, b]` cannot have a guard.
 
 ```lina test="guards"
 output application/json
@@ -206,7 +206,7 @@ payload map describe($)
 ]
 ```
 
-The same holds in an `update` case without a binding: `order update { .total -> $ * 1.2 }` gives `.total` its value times 1.2.
+The same holds in an [`update`](/lina/guide/objects-and-arrays/#changing-nested-fields) case without a binding: `order update { .total -> $ * 1.2 }` gives `.total` its value times 1.2.
 
 ## Testing a type with `is`
 
@@ -250,6 +250,8 @@ payload map (value) -> {
   }
 ]
 ```
+
+For a function type, `is` checks only the number of parameters: `((n) -> n * 2) is (Any) -> Any` is `true`.
 
 `is` binds like `<`, so `qty + 1 is Number` tests the sum.
 

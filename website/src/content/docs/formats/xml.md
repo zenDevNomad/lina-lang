@@ -78,47 +78,6 @@ output application/json
 
 The reader never fetches anything from the network or the file system. A `DOCTYPE` is checked and kept as the `docType` metadata of the document; entities declared in it are applied only with `supportDtd=true`.
 
-### Read invoice items
-
-Read the invoice number from an attribute and collect all the `item` elements, including their prices.
-
-```xml title="invoice.xml" test="xml" input
-<invoice number="2041">
-  <item price="3.5">Notebook</item>
-  <item price="1.2">Pencil</item>
-</invoice>
-```
-
-```lina title="invoice.lina" test="xml"
-output application/json
----
-{
-  number: payload.invoice.@number as Number,
-  items: payload.invoice.*item map (item) -> {
-    name: item,
-    price: item.@price as Number
-  }
-}
-```
-
-```json title="Output" test="xml" output
-{
-  "number": 2041,
-  "items": [
-    {
-      "name": "Notebook",
-      "price": 3.5
-    },
-    {
-      "name": "Pencil",
-      "price": 1.2
-    }
-  ]
-}
-```
-
-Use `as Number` to convert the text in each attribute.
-
 ### Typed elements and attributes
 
 When the `input` directive declares the document's type, element text and attribute values are read as the declared types as the document is read. Declare attributes with `name @(attr: Type)` or as `"@attr"` fields, the text of an element that also has attributes as `"#text"`, and a repeated element with `name*`. Text declared `String` stays text, and an empty element becomes `null` where the type allows it:
@@ -183,10 +142,11 @@ Text that does not read as its declared type stops the run before the script run
 | --- | --- | --- | --- |
 | `nullValueOn` | `"blank"`, `"empty"`, `"none"` | `"blank"` | `"blank"`: empty and whitespace-only text is null. `"empty"`: only empty text is null and whitespace is kept. `"none"`: no text becomes null. |
 | `supportDtd` | Boolean | `false` | Apply the internal DTD subset: entity declarations and attribute defaults. External DTDs are always refused. |
-| `maxEntityCount` | Number | `1000000` | The most entity expansions allowed in one document, nested ones included, a guard against entity bombs. |
+| `maxEntityCount` | Number | `1000000` | The most entity expansions allowed in one document, nested ones included, a guard against entity bombs; a negative value removes the limit. |
 | `maxEntitySize` | Number | `67108864` | The most bytes of text the entity expansions of one document may add in all (64 MiB), a guard against a few references to one huge entity; a negative value removes the limit. |
 | `maxAttributeSize` | Number | `524288` | The longest attribute value, in UTF-16 code units; a negative value removes the limit. |
-| `streaming` | Boolean | `false` | Read the payload record by record when the script can stream. |
+| `encoding` | charset name | detected | The charset of an input without a byte order mark. By default the XML declaration names it, or it is UTF-8. |
+| `streaming` | Boolean | `false` | Read the payload record by record when the script can stream. See [Streaming](/lina/guide/streaming/). |
 
 ## Writing XML
 
@@ -247,28 +207,9 @@ output application/xml writeDeclaration=false
 
 The writer never produces malformed XML: a key that is not a valid XML name, or a character XML does not allow, is an error rather than broken output. The output is namespace-correct too: a key with a prefix but no namespace, such as `"soap:Envelope"` read from JSON, needs that prefix bound by an `xmlns:soap` attribute on it or an ancestor, and is an error otherwise. Prefer a namespace declared with `ns`.
 
-### Writer properties
-
-| Property | Values | Default | Meaning |
-| --- | --- | --- | --- |
-| `indent` | Boolean | `true` | Put each element on its own line, indented two spaces per level. Inside an element with mixed content (text next to child elements) nothing is indented, so the text stays as it is. |
-| `writeDeclaration` | Boolean | `true` | Start with `<?xml version='1.0' encoding='UTF-8'?>`. |
-| `doubleQuoteInDeclaration` | Boolean | `false` | Use double quotes in the declaration. |
-| `encoding` | charset name | `UTF-8` | The output encoding, also named in the declaration. Characters it cannot represent become character references. |
-| `skipNullOn` | `"elements"`, `"attributes"`, `"everywhere"` | none | Leave out null elements, null attributes, or both. |
-| `writeNilOnNull` | Boolean | `false` | Write null elements with `xsi:nil="true"`. |
-| `inlineCloseOn` | `"empty"`, `"none"` | `"empty"` | `"empty"` writes an empty element as `<a/>`, `"none"` as `<a></a>`. |
-| `defaultNamespace` | URI | | A default namespace for every element without one. |
-| `escapeGT` | Boolean | `false` | Escape every `>`, in text and attribute values. `&` and `<` are always escaped, and `>` by default where it could end `]]>`. |
-| `escapeCR` | Boolean | `true` | Escape carriage returns in text as character references, so they read back; a reader turns a raw one into a line feed. `false` writes them raw. Attribute values always escape them. |
-| `onInvalidChar` | `"error"`, `"ignore"`, `"base64"` | `"error"` | What to do with characters XML does not allow in text: fail, drop them, or write the whole text as base64. |
-| `deferred` | Boolean | `false` | On the command line, write the output while the input is still being read, when the script streams. |
-
-Text and attribute values are escaped by one rule, whatever the encoding: `&` and `<` always, `>` as described for `escapeGT`, and the control characters U+007F to U+009F and every character the encoding cannot represent as character references (`&#x85;`, `&#x141;`). Attribute values also escape `"`, tab, newline and carriage return.
-
 ### Repeated elements from an array
 
-An array value repeats its key, which is the usual way to build a list of elements:
+An array writes one element per item, all with the key's name:
 
 ```json title="people.json" test="list" input
 [{ "id": "c1", "name": "Ada" }, { "id": "c2", "name": "Grace" }]
@@ -295,6 +236,25 @@ output application/xml
   </person>
 </people>
 ```
+
+### Writer properties
+
+| Property | Values | Default | Meaning |
+| --- | --- | --- | --- |
+| `indent` | Boolean | `true` | Put each element on its own line, indented two spaces per level. Inside an element with mixed content (text next to child elements) nothing is indented, so the text stays as it is. |
+| `writeDeclaration` | Boolean | `true` | Start with `<?xml version='1.0' encoding='UTF-8'?>`. |
+| `doubleQuoteInDeclaration` | Boolean | `false` | Use double quotes in the declaration. |
+| `encoding` | charset name | `UTF-8` | The output encoding, also named in the declaration. Characters it cannot represent become character references. |
+| `skipNullOn` | `"elements"`, `"attributes"`, `"everywhere"` | none | Leave out null elements, null attributes, or both. |
+| `writeNilOnNull` | Boolean | `false` | Write null elements with `xsi:nil="true"`. |
+| `inlineCloseOn` | `"empty"`, `"none"` | `"empty"` | `"empty"` writes an empty element as `<a/>`, `"none"` as `<a></a>`. |
+| `defaultNamespace` | URI | | A default namespace for every element without one. |
+| `escapeGT` | Boolean | `false` | Escape every `>`, in text and attribute values. `&` and `<` are always escaped, and `>` by default where it could end `]]>`. |
+| `escapeCR` | Boolean | `true` | Escape carriage returns in text as character references, so they read back; a reader turns a raw one into a line feed. `false` writes them raw. Attribute values always escape them. |
+| `onInvalidChar` | `"error"`, `"ignore"`, `"base64"` | `"error"` | What to do with characters XML does not allow in text: fail, drop them, or write the whole text as base64. |
+| `deferred` | Boolean | `false` | On the command line, write the output while the input is still being read, when the script streams. |
+
+The control characters U+007F to U+009F are always written as character references, such as `&#x85;`. Attribute values also escape `"`, tab, newline and carriage return.
 
 ## Next steps
 

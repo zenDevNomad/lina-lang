@@ -7,7 +7,7 @@ sidebar:
 
 | | |
 | --- | --- |
-| Media type | `text/x-java-properties` (also `application/x-java-properties`, `text/properties`) |
+| Media type | `text/x-java-properties` (also `application/x-java-properties`, `text/properties` and any `*/x-java-properties`) |
 | Short name | `properties` |
 | File extension | `.properties` |
 
@@ -78,4 +78,4 @@ log.level=info
 
 - [YAML](/lina/formats/yaml/): structured configuration files.
 - [Command line](/lina/tools/cli/): `--properties` files on the command line.
-- [Data formats overview](/lina/formats/)
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

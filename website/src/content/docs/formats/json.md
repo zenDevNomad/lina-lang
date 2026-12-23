@@ -72,32 +72,9 @@ Objects, arrays, strings, numbers, booleans and null are written as their JSON c
 
 By default the writer indents with two spaces. There is no newline after the last character.
 
-### Writer properties
-
-| Property | Values | Default | Meaning |
-| --- | --- | --- | --- |
-| `indent` | Boolean | `true` | Pretty-print with two-space indentation. `false` writes everything on one line. |
-| `skipNullOn` | `"arrays"`, `"objects"`, `"everywhere"` | none | Leave out null array items, object entries whose value is null, or both. |
-| `duplicateKeyAsArray` | Boolean | `false` | Write a key that occurs several times in one object once, with an array of all its values. |
-| `writeAttributes` | Boolean | `false` | Write XML attributes of a key as `"@name"` members and the element text as `"__text"`. |
-| `encoding` | charset name | `UTF-8` | The character encoding of the output. A character it cannot represent is written as a `\uXXXX` escape, so nothing is lost. |
-| `deferred` | Boolean | `false` | On the command line, write the output while the input is still being read, when the script streams. |
-
-```lina title="compact.lina" test="compact"
-output application/json indent=false, skipNullOn="everywhere", duplicateKeyAsArray=true
----
-{ sku: "A-001", tag: "new", tag: "sale", note: null, sizes: [1, null, 3] }
-```
-
-```json title="Output" test="compact" output
-{"sku":"A-001","tag":["new","sale"],"sizes":[1,3]}
-```
-
-Compact output has no spaces between tokens.
-
 ### Writing XML attributes as JSON
 
-Data that came from XML carries attributes on its keys. With `writeAttributes=true` they appear in the JSON:
+Data that came from XML carries attributes on its keys. With `writeAttributes=true` they are written as `"@name"` members, and the text of the element as `"__text"`:
 
 ```xml title="part.xml" test="attrs" input
 <part id="P-9" unit="kg">4.2</part>
@@ -117,6 +94,27 @@ payload
     "__text": "4.2"
   }
 }
+```
+
+### Writer properties
+
+| Property | Values | Default | Meaning |
+| --- | --- | --- | --- |
+| `indent` | Boolean | `true` | Pretty-print with two-space indentation. `false` writes everything on one line. |
+| `skipNullOn` | `"arrays"`, `"objects"`, `"everywhere"` | none | Leave out null array items, object entries whose value is null, or both. |
+| `duplicateKeyAsArray` | Boolean | `false` | Write a key that occurs several times in one object once, with an array of all its values. |
+| `writeAttributes` | Boolean | `false` | Write XML attributes, as shown above. |
+| `encoding` | charset name | `UTF-8` | The character encoding of the output. A character it cannot represent is written as a `\uXXXX` escape, so nothing is lost. |
+| `deferred` | Boolean | `false` | On the command line, write the output while the input is still being read, when the script streams. |
+
+```lina title="compact.lina" test="compact"
+output application/json indent=false, skipNullOn="everywhere", duplicateKeyAsArray=true
+---
+{ sku: "A-001", tag: "new", tag: "sale", note: null, sizes: [1, null, 3] }
+```
+
+```json title="Output" test="compact" output
+{"sku":"A-001","tag":["new","sale"],"sizes":[1,3]}
 ```
 
 ## Reading JSON from a string

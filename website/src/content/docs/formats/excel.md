@@ -11,7 +11,7 @@ sidebar:
 | Short name | `excel` |
 | File extension | `.xlsx` |
 
-Lina reads and writes Office Open XML workbooks (`.xlsx`). The older binary `.xls` format is not supported. In the [playground](/lina/playground/), load an `.xlsx` file into an input or choose **Download output** to save a workbook.
+Lina reads and writes `.xlsx` workbooks. The older binary `.xls` format is not supported.
 
 ## Reading workbooks
 
@@ -50,9 +50,12 @@ lina run -f sheets.lina -i payload=stock.xlsx
 
 Write an object of sheets (sheet name to an array of rows) or a plain array of rows, which becomes the sheet `Sheet1`. A sheet's columns are the keys of its rows in the order they first appear. Strings, numbers and booleans become typed cells; dates, local date-times and local times become date cells formatted `yyyy-mm-dd`, `yyyy-mm-dd hh:mm:ss` or `hh:mm:ss`; null leaves the cell empty. Nested arrays and objects cannot be written into a cell.
 
-The writer never changes a value to make it fit. A row with the same key twice is an error. A cell holds a floating-point number with about 15 significant digits and no time zone, so a number with more digits (such as an ID like `9007199254740993`) and a DateTime or Time with a zone are errors: write such a number `as String`, and convert a zoned value to a local one first. Text with control characters is written with the spreadsheet's `_xHHHH_` escapes and reads back unchanged.
+A value that does not fit a cell unchanged is an error:
 
-Sheet names must have 1 to 31 characters, no control characters, none of `[ ] : * ? / \`, and be unique. The same value always produces the same bytes, which keeps generated workbooks reproducible.
+- A cell holds about 15 significant digits. Write a longer number, such as the ID `9007199254740993`, `as String`.
+- A cell holds no time zone. Convert a DateTime or a Time with a zone to a local one first.
+- A row cannot have the same key twice.
+- A sheet name has 1 to 31 characters, without control characters or `[ ] : * ? / \`, and does not start or end with `'`. Names must differ in more than case.
 
 ```lina title="stock-report.lina"
 output application/xlsx
@@ -65,7 +68,7 @@ output application/xlsx
 
 The output is binary, so send it to a file: `lina run -f stock-report.lina -i payload=stock.json -o stock.xlsx`.
 
-To see what a workbook holds, read the bytes back with `read`. This round trip writes a sheet and reads it again:
+This round trip writes a sheet and reads it again with `read`:
 
 ```lina title="round-trip.lina" test="roundtrip"
 output application/json
@@ -152,4 +155,4 @@ var bytes = write([{ sku: "A-001", qty: 7 }, { sku: "B-114", qty: 12 }], "applic
 
 - [CSV](/lina/formats/csv/): plain-text tables.
 - [Numbers, dates and periods](/lina/guide/numbers-dates-periods/): working with the dates a workbook holds.
-- [Data formats overview](/lina/formats/)
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

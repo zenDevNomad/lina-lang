@@ -29,11 +29,11 @@ var greeting = "Hello"
 }
 ```
 
-Three ideas carry the whole language:
+Three rules apply to every script:
 
-- **Everything is an expression.** There are no statements and no assignments. A script is a header of declarations followed by one expression; `if`, `match` and lambdas are expressions too.
-- **One value model for every format.** JSON, XML, CSV, YAML and the other formats are read into the same values: objects, arrays, strings, numbers, booleans, dates and `null`. A script that reads XML can write CSV without caring how either is spelled.
-- **Values never change.** Functions such as `map` and operators such as `++` return new values. This makes scripts easy to reason about and safe to run in parallel.
+- **Everything is an expression.** There are no statements and no assignments. `if`, `match` and functions are expressions that produce a value, like the rest of the body.
+- **One value model for every format.** JSON, XML, CSV, YAML and the other formats are read into the same values: objects, arrays, strings, numbers, booleans, dates and `null`. The same script body can therefore read XML and write CSV.
+- **Values never change.** Functions such as `map` and operators such as `++` return new values and leave their inputs as they are.
 
 ## Pages in this guide
 
@@ -57,5 +57,6 @@ Three ideas carry the whole language:
 
 ## Next steps
 
-- New to Lina? Start with the [Quickstart](/lina/getting-started/quickstart/) or the [Tutorial](/lina/tutorial/).
-- Want the precise rules? See the [specification](/lina/reference/spec/).
+- [Script structure](/lina/guide/script-structure/): the first page of the guide.
+- [Tutorial](/lina/tutorial/): short exercises in the browser.
+- [Specification](/lina/reference/spec/): the precise rules.

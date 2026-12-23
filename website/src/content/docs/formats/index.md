@@ -6,7 +6,7 @@ sidebar:
   label: Overview
 ---
 
-Every format Lina knows reads into the same values (objects, arrays, strings, numbers, booleans, dates, binaries and null) and writes from them. That is why one script can read XML and write CSV: the body works on values, and the header decides the formats.
+Lina reads every format into the same kinds of values and writes any format from them. The header of a script names the formats and the body works on the values, so one script can read XML and write CSV.
 
 ## Supported formats
 
@@ -28,7 +28,7 @@ Every format Lina knows reads into the same values (objects, arrays, strings, nu
 | [Flat files and copybooks](/lina/formats/flat-files/) | `application/flatfile` | `flatfile` | | yes |
 | [Lina literals](/lina/formats/lina-literals/) | `application/lina` | `lina` | `.lina` | |
 
-Wherever a media type is expected you can also write the short name. Matching ignores case. Some formats accept more types: any `*/json` or `+json` type is JSON, any `*/xml` or `+xml` type is XML, and any `*/csv` type is CSV. Each format page lists its aliases. The [playground](/lina/playground/) and the CLI support all 15 formats, including Excel, Avro and Protobuf. The playground displays binary output as Base64 and downloads it as bytes.
+You can write the short name wherever a media type is expected. Matching ignores case. Each format page lists the other media types the format accepts, such as `application/hal+json` for JSON. The command line and the [playground](/lina/playground/) support all of these formats.
 
 ## Choosing the input format
 
@@ -66,7 +66,7 @@ payload map (row) -> { sku: row.sku, price: row.price as Number }
 ]
 ```
 
-The part before `format` is the input's type. `Any` accepts anything; a more precise type lets the checker catch mistakes, as described in [Types and schemas](/lina/guide/types-and-schemas/). A directive wins over the file extension, so the same script works whatever the file is called.
+The part before `format` is the input's type. `Any` accepts anything; a more precise type lets Lina check the data and the script, as described in [Types and schemas](/lina/guide/types-and-schemas/). When you only need the format, the short form `input payload application/csv separator="|"` does the same.
 
 ## Choosing the output format
 
@@ -89,7 +89,7 @@ A-18;13
 
 ## Properties
 
-Properties follow the media type as `name=value` pairs, separated by commas. Values are literals: `true`, `false`, numbers, or quoted strings with the usual escapes such as `"\t"`. Each format page lists the reader and writer properties it accepts. An unknown property, or a value of the wrong type, is an error that lists the valid properties:
+Properties follow the media type as `name=value` pairs, separated by commas or spaces. Values are literals: `true`, `false`, numbers, or quoted strings with the usual escapes such as `"\t"`. Each format page lists the reader and writer properties it accepts. An unknown property, or a value of the wrong type, is an error that lists the valid properties:
 
 ```lina title="typo.lina" test="unknown"
 output application/json indnet=false
@@ -118,7 +118,12 @@ var pretty = false
 
 ## Character encodings
 
-Writers with an `encoding` property (JSON, XML, CSV, YAML, NDJSON, text, properties, URL-encoded, flat files) default to UTF-8 and accept the common charset names, such as `UTF-16`, `ISO-8859-1` and `windows-1252`. Readers expect UTF-8, except XML, which detects its encoding from the byte order mark and the XML declaration, and flat files, which have their own `encoding` property. JSON, CSV, NDJSON and YAML skip a leading UTF-8 byte order mark.
+Lina reads and writes text as UTF-8 unless you say otherwise. The `encoding` property names another charset, such as `UTF-16`, `ISO-8859-1` or `windows-1252`:
+
+- **Writing:** every text format except multipart and Lina literals has the property.
+- **Reading:** CSV, plain text, XML, URL-encoded forms and flat files have it. XML also detects its encoding from the byte order mark or the XML declaration, and multipart uses the `charset` of each part.
+
+A UTF-8 byte order mark at the start of a JSON, NDJSON, YAML, properties or URL-encoded input is skipped. CSV, plain text and XML also recognize UTF-16 and UTF-32 byte order marks and read the input in that encoding. Input that is not valid in its encoding is an error.
 
 Values read from an input carry metadata about where they came from: `mediaType`, `encoding`, and `raw`, the original bytes. See [Metadata](/lina/guide/metadata/).
 

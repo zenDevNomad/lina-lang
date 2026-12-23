@@ -61,4 +61,4 @@ The binary writer has no properties.
 
 - [`lina::core::Binaries`](/lina/reference/stdlib/lina-core-binaries/): base64, hex and byte conversions.
 - [Multipart](/lina/formats/multipart/): bodies that mix text and binary parts.
-- [Data formats overview](/lina/formats/)
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

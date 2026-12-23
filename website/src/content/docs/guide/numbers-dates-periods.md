@@ -5,8 +5,6 @@ sidebar:
   order: 8
 ---
 
-Lina has one number type and a family of temporal types. Numbers are exact decimals, so money adds up the way it does on paper. Dates and times are real values with fields, arithmetic and formatting, not strings that happen to look like dates.
-
 ## Numbers are exact decimals
 
 `Number` holds integers and decimals of any size. `0.1 + 0.2` is exactly `0.3`, and a 30-digit integer stays a 30-digit integer. Division that does not terminate is carried to 34 significant digits.
@@ -98,7 +96,7 @@ Other helpers: `abs`, `pow`, `sqrt`, `mod` (the remainder, with the sign of the 
 | `Time` | A time of day with an offset | `\|10:15:00+02:00\|` | `"10:15:00+02:00" as Time` |
 | `LocalDateTime` | A date and time without a zone | `\|2024-01-01T08:00:00\|` | `"2024-01-01T08:00:00" as LocalDateTime` |
 | `DateTime` | A date and time with an offset or zone | `\|2024-03-10T14:30:00+01:00\|` | `"2024-03-10T14:30:00+01:00" as DateTime` |
-| `TimeZone` | An offset | `\|+02:00\|`, `\|Z\|` | `"Europe/Berlin" as TimeZone` |
+| `TimeZone` | An offset or a named zone | `\|+02:00\|`, `\|Z\|` | `"Europe/Berlin" as TimeZone` |
 | `Period` | An amount of time | `\|P1M\|`, `\|PT1H30M\|` | `"P1M" as Period` |
 
 ### Temporal literals
@@ -137,7 +135,7 @@ output application/json
 
 A period is `P` followed by years, months and days (`|P1Y2M3D|`), and optionally `T` with hours, minutes and seconds (`|PT1H30M|`, `|PT1.5S|`). A `|` starts a literal only where a value is expected and directly before a digit, `P`, `Z`, `+` or `-`, so `a || b` and union types such as `String | Null` are unaffected. Region zones such as `Europe/Berlin` have no literal form; convert a string with `as TimeZone`.
 
-Data formats such as JSON and CSV have no date type, so dates arrive as strings. Convert them with `as` once, near the top of the script, and work with real dates from then on. When a value is written out, dates become ISO 8601 text again.
+JSON and CSV have no date type, so dates arrive as strings. Convert them with `as` once, near the top of the script, or declare them in the `input` directive of a [text format](/lina/guide/script-structure/#typed-text-inputs). In the output, dates become ISO 8601 text again.
 
 ```lina test="dates"
 output application/json
@@ -257,5 +255,5 @@ output application/json
 ## Next steps
 
 - [Strings](/lina/guide/strings/): templates, splitting, padding and regular expressions.
-- [Filter by a date range](/lina/cookbook/) and other recipes in the cookbook.
+- [Filter by a date range](/lina/cookbook/filter-by-date-range/) and [format numbers and dates](/lina/cookbook/format-numbers-and-dates/) in the cookbook.
 - [Values and types](/lina/guide/values-and-types/): how `as` converts between types.

@@ -48,19 +48,23 @@ fn main() -> Result<(), lina::Error> {
 
 The `%lina 0.1` header line is optional. `compile_named(source, "orders.lina")` gives the script a name for error messages.
 
+## Errors
+
+Compiling and running return `lina::Error`, which has a stable `code` (see [Error codes](/lina/reference/error-codes/)), a `kind`, a `message`, the `module`, an optional `location` (line and column), `help`, and a `data_path` that says where in the data a reader, writer or input check failed, such as `payload.items[2].price`. `lina::render(&error, Some(source))` formats it as the command line does, with the source line underneath.
+
 ## Run options
 
 `RunOptions` is a plain struct; start from `RunOptions::default()` and set what you need:
 
 | Field | Meaning |
 | --- | --- |
-| `limits` | A `Limits`: `max_call_depth`, `max_steps`, `max_string_bytes`, `max_collection_len`, `max_output_bytes`, `max_json_depth`, `max_memory_bytes` and `timeout`. |
+| `limits` | A `Limits` with fields such as `max_steps` and `timeout`; see [Limits](/lina/reference/configuration/#limits). |
 | `cancel` | An `Arc<AtomicBool>`. Set it from any thread to stop the run with `LR011`. |
 | `now`, `time_zone` | The clock and zone that `now()` uses. Fix them to make runs reproducible. |
 | `random_seed` | A seed for `random` and `uuid`. |
 | `host` | What the script may reach, as a `Host`. |
 
-`RunOptions::default()` has the host `NoHost`, which gives the script nothing: `read`, `write` and `readUrl` fail, `log` output is dropped and `p()` finds no property. Most applications want `StandardHost` instead:
+`RunOptions::default()` has the host `NoHost`, which gives the script nothing: `read`, `write` and `readUrl` fail, `log` output is dropped and `prop` finds no property. Use `StandardHost` instead when a script needs any of these:
 
 ```rust
 use std::sync::Arc;
@@ -72,7 +76,12 @@ let options = RunOptions {
 };
 ```
 
-`StandardHost` reads and writes every format, logs to standard error, answers property lookups from its `properties` map, reads no files unless you set `file_root` (for `file:` URLs) or `classpath`, and grants environment access only when `privileges` include it. Implement the `Host` trait to route logging, properties and URL reads into your application.
+`StandardHost` reads and writes every format, logs to standard error and answers `prop` from its `properties` map. By default it reads no files and no environment variables:
+
+- `file_root` allows `file:` URLs under one directory, and `classpath` allows `classpath:` URLs under the directories it lists.
+- `privileges` grants access to environment variables, or takes away what a script may do otherwise.
+
+To send logging, property lookups and URL reads to your own application, implement the `Host` trait.
 
 ## Memory limit
 
@@ -85,13 +94,9 @@ static ALLOCATOR: lina::CountingAllocator = lina::CountingAllocator;
 
 It forwards every call to the system allocator and adds to a thread-local counter. With another allocator, report its per-thread counts with `lina::set_allocation_counter`. Without either, a run with a memory limit fails with `LI091`. A run past the limit ends with `LR010`.
 
-## Errors
-
-Compiling and running return `lina::Error`, which has a stable `code` (see [Error codes](/lina/reference/error-codes/)), a `kind`, a `message`, the `module`, an optional `location` (line and column), `help`, and a `data_path` that says where in the data a reader, writer or input check failed, such as `payload.items[2].price`. `lina::render(&error, Some(source))` formats it as the command line does, with the source line underneath.
-
 ## Streaming
 
-For large payloads, give the payload as a stream and let the script write into a sink (inside a function that returns `Result<(), Box<dyn std::error::Error>>`):
+For large payloads, pass the payload as a reader and let the script write to a writer:
 
 ```rust
 use std::fs::File;
@@ -122,6 +127,6 @@ The bytes hold the whole program, imported modules included, so the loaded scrip
 
 ## Next steps
 
-- [Embedding overview](/lina/embedding/): the guarantees every host shares.
+- [Configuration](/lina/reference/configuration/): every option and its default.
 - [C](/lina/embedding/c/): the same engine through a C ABI.
 - [Types and schemas](/lina/guide/types-and-schemas/): declared input types are checked on every host.

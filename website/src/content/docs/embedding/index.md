@@ -6,7 +6,7 @@ sidebar:
   order: 0
 ---
 
-Applications can compile a `.lina` file when they start and reuse it for each request. The application reads the data and chooses where to send the result. The script describes the mapping.
+An application compiles a `.lina` script once, for example at startup, and runs it for each request. The script describes the mapping; your code reads the data and sends the result on.
 
 ## Choose a host
 
@@ -24,7 +24,7 @@ Applications can compile a `.lina` file when they start and reuse it for each re
 | Browsers and Node.js, without native code | `crates/lina-wasm` | [WebAssembly](/lina/embedding/webassembly/) |
 
 :::note
-The packages are not on crates.io, Maven Central, npm or PyPI yet. Until they are, build them from the repository as each page describes.
+The packages are not on crates.io, Maven Central, npm or PyPI yet. Each page describes how to get them from the GitHub release or build them from source.
 :::
 
 ## Reuse a mapping
@@ -47,22 +47,25 @@ console.log(shipment("id,grams\n007,750"));
 console.log(shipment("id,grams\n008,2000"));
 ```
 
-The first call produces a JSON array with parcel `007` at `0.75` kg. The second produces parcel `008` at `2` kg. Both use the same compiled script.
+The first call prints a JSON array with parcel `007` at `0.75` kg, the second one with parcel `008` at `2` kg. Both use the same compiled script.
 
-The CLI infers CSV from the filename. Here the application supplies the media type. For [typed text inputs](/lina/guide/script-structure/#typed-text-inputs), Lina reads the bytes using the declared types. When passing host values directly, supply values that already have those types.
+Two things differ from the command line:
 
-For scripts passed as text, use a name ending in `.lina` or start the script with `%lina 0.1`.
+- There is no file name to infer the format from, so the application passes the media type, here `application/csv`.
+- There is no script file, so the application gives the script a name, which error messages show.
 
 ## Running untrusted scripts
 
-Choose the module directories a script can import from when you compile it. At run time, grant only the host privileges the script needs. The standard host denies environment access by default but allows resource lookups, nested execution and property access.
+A host gives a script no environment variables, files or network by default. For a script you did not write, also take these precautions:
 
-- **Resource limits.** The engine limits call depth, string length, collection size and JSON nesting by default. Set the step, output and memory limits explicitly. Rust applications must [enable allocation tracking](/lina/embedding/rust/#memory-limit) to enforce the memory limit.
-- **Deadlines and cancellation.** Native hosts can set a timeout and cancel a run. Configure limits for compilation as well as execution. The [browser engine](/lina/embedding/webassembly/) has no clock. Its JavaScript wrapper sets a default of 50 million steps.
-- **Errors.** A resource limit ends a run with `LR010`. Timeouts and cancellations return `LR011`. Scripts cannot catch either. The C ABI reports caught panics as `LI099`. See [Error codes](/lina/reference/error-codes/).
+- **Deny the rest.** Turn on the host's untrusted mode, so the script cannot read resources or properties or run other scripts. Allow imports only from directories you control.
+- **Set limits.** Call depth, string length, collection size and JSON nesting are limited by default; steps, output size, memory and time are not. [Limits](/lina/reference/configuration/#limits) lists the option names. A Rust application must also [enable allocation tracking](/lina/embedding/rust/#memory-limit) before it can limit memory.
+- **Limit compilation too.** Native hosts accept a timeout and a memory limit when they compile a script.
+
+A run that exceeds a limit ends with `LR010`, and one that times out or is cancelled with `LR011`. The script cannot catch either.
 
 ## Next steps
 
-- [Rust](/lina/embedding/rust/): the engine's native API.
-- [Compiled scripts and streaming](/lina/embedding/rust/#compiled-scripts): skip compilation at start-up, and stream large payloads.
-- [Command line](/lina/tools/cli/): the same engine, from a terminal.
+- [Configuration](/lina/reference/configuration/): the options of every host.
+- [Testing](/lina/tools/testing/): test a script before you embed it.
+- [Error codes](/lina/reference/error-codes/): the codes your application can match on.

@@ -11,7 +11,7 @@ sidebar:
 | Short name | `lina` |
 | File extension | `.lina` |
 
-The `application/lina` format writes a value as a Lina literal: objects, arrays, strings, numbers, dates between bars and metadata after `as`. Nothing is lost on the way, so it is the format to look at a value while you develop a script, and to keep test data that JSON cannot hold, such as dates and periods.
+The `application/lina` format writes a value as a Lina literal: objects, arrays, strings, numbers, dates between bars and metadata after `as`. Nothing is lost on the way. Use it to look at a value while you develop a script, and to keep test data that JSON cannot hold, such as dates and periods.
 
 ## Writing Lina literals
 
@@ -33,7 +33,7 @@ output application/lina
 }
 ```
 
-When the script declares namespaces, the output starts with a `%lina 0.1` header that declares them, one directive per line, and keys use their prefixes.
+When the script declares namespaces, the output starts with a `%lina 0.1` header that declares them, one directive per line, and keys use their prefixes. A function has no literal form, so writing one is an error.
 
 ### Writer properties
 
@@ -45,7 +45,7 @@ When the script declares namespaces, the output starts with a `%lina 0.1` header
 
 ## Reading Lina literals
 
-The reader takes the literals the writer produces, so every output reads back to the same value: binaries with their metadata, ranges as `1 to 3`, dates, regexes and namespaced keys included. A function has no literal form, so writing one is an error. Expressions other than literals, such as `1 + 2`, are an error.
+The reader takes the literals the writer produces, so every output reads back as the same value. Any other expression, such as `1 + 2`, is an error.
 
 ```lina title="in.lina" test="read" input
 { id: 7, due: |2026-11-01| }
@@ -70,4 +70,4 @@ The reader has no properties.
 ## Next steps
 
 - [JSON](/lina/formats/json/): the usual format for data exchange.
-- [Data formats overview](/lina/formats/)
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

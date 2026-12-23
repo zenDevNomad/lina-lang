@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-`quarkus-lina` runs Lina scripts in any Quarkus application. Its main feature is that the build compiles your scripts: a broken script fails the build, and the application loads the compiled programs at start-up instead of compiling them again.
+`quarkus-lina` compiles your Lina scripts during the build. A broken script fails the build, and the application loads the compiled scripts at startup.
 
 [Build the JVM bindings locally](/lina/embedding/java/#install-the-jvm-bindings) before adding this dependency to your application.
 
@@ -38,6 +38,8 @@ public class Orders {
 }
 ```
 
+A script that fails at run time throws `LinaException`; see [Errors](/lina/embedding/java/#errors).
+
 The extension also provides `LinaEngine` and `LinaRunOptions` beans built from `quarkus.lina.*`; define your own to replace them.
 
 ## What the extension does
@@ -51,7 +53,7 @@ The extension also provides `LinaEngine` and `LinaRunOptions` beans built from `
    --> transforms/broken.lina:3:9
   ```
 
-  The compiled programs are added to the application and loaded at start-up. A script that changed since the build is compiled as usual.
+  The compiled programs are added to the application and loaded at startup. A script that changed since the build is compiled as usual.
 - **Dev mode.** Changing a `.lina` file restarts the application.
 - **Native access.** In JVM mode, `--enable-native-access=ALL-UNNAMED` is added for you. Native images include the scripts and the engine.
 - **Metrics.** With `quarkus-micrometer`, runs record the timer `lina.script.runs` (tags `script` and `outcome`) and the counter `lina.script.compile.errors`.
@@ -61,15 +63,9 @@ The extension also provides `LinaEngine` and `LinaRunOptions` beans built from `
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `quarkus.lina.max-call-depth` | 10000 | Nested calls per run. |
-| `quarkus.lina.max-steps` | unlimited | Evaluation steps per run. |
-| `quarkus.lina.max-string-bytes` | 256 MiB | Longest string a run may build. |
-| `quarkus.lina.max-collection-len` | 10^8 | Largest array or object. |
-| `quarkus.lina.max-output-bytes` | unlimited | Most bytes of a run's output. |
-| `quarkus.lina.max-memory-bytes` | unlimited | Most heap bytes a run may hold. |
-| `quarkus.lina.max-json-depth` | 1000 | Deepest nesting the JSON reader accepts. |
-| `quarkus.lina.timeout` | none | Wall-clock limit per run, such as `5s`. |
+| `quarkus.lina.<limit>` | Lina's defaults | The [limits](/lina/reference/configuration/#limits) of each run: `max-call-depth`, `max-steps`, `max-string-bytes`, `max-collection-len`, `max-output-bytes`, `max-json-depth`, `max-memory-bytes` and `timeout`, such as `quarkus.lina.timeout=5s`. |
 | `quarkus.lina.time-zone` | UTC | The zone of `now()`. |
+| `quarkus.lina.properties.<name>` | none | A property that scripts read with `prop(name)` from `lina::Runtime`. Scripts see no other application settings. |
 | `quarkus.lina.module-roots` | none | Directories scripts may import from, and `classpath:prefix` entries for modules in jars. |
 | `quarkus.lina.backend` | `ffm` | `ffm` or `wasm` (needs `lina-java-wasm`; then no native code is used). Fixed at build time. |
 | `quarkus.lina.validation.enabled` | `true` | Compile scripts during the build. |
@@ -82,6 +78,7 @@ The extension also provides `LinaEngine` and `LinaRunOptions` beans built from `
 ```properties title="application.properties"
 quarkus.lina.timeout=2s
 quarkus.lina.module-roots=classpath:lina-modules
+quarkus.lina.properties."app.host"=${app.host}
 quarkus.lina.validation.include=transforms/**.lina
 ```
 

@@ -5,13 +5,11 @@ sidebar:
   order: 10
 ---
 
-Most transformations take an object or an array apart and build a new one. This page collects the tools for that: object literals with computed and conditional fields, targeted updates, and the array functions you use every day.
-
 ## Building objects
 
 Besides plain `key: value` fields, an object literal can have:
 
-- a **dynamic key** in parentheses, `(expression): value`, whose expression must give a String (or a Key), or a template key, `` `line-${n}`: value ``; for a number key write `` (`${n}`): value `` or `(n as String): value`;
+- a **dynamic key** in parentheses, `(expression): value`, whose expression must give a String or a Key, or a key with interpolation, `` `line-${n}`: value ``. For a number, write `(n as String): value`;
 - a **spread**, `(other)` on its own, which copies in all fields of another object (or of an array of objects);
 - a **conditional field**, `(key: value) if condition`, which is left out when the condition is false.
 
@@ -44,7 +42,13 @@ Objects keep their fields in the order you write them, and a key may appear more
 
 ## Changing nested fields
 
-`with { path: value }` sets fields by path and creates whatever is missing on the way. `update { … }` is the more powerful form: each case names a path, can bind the current value (`name at .path`), can apply only when a condition holds, and can reach into every array item with `[*]`. The cases apply one after the other, so a later case sees what the earlier ones changed.
+`with { path: value }` sets fields by path and creates whatever is missing on the way. `update { … }` computes the new value from the current one. Each case names a path and can:
+
+- bind the current value, as in `name at .path`;
+- apply only when a condition holds;
+- reach into every array item with `[*]`.
+
+The cases apply one after the other, so a later case sees what the earlier ones changed.
 
 ```json title="order.json" test="update" input
 {
@@ -143,64 +147,9 @@ var order = { express: true, giftWrap: false }
 ["base","express"]
 ```
 
-## Transforming arrays
-
-`map`, `filter` and `flatMap` are written between the array and a lambda. The lambda may take a second parameter, the index. Because a lambda body runs as far right as it can, wrap each lambda in parentheses when you chain steps:
-
-```lina test="pipeline"
-output application/json
-var sales = [
-  { region: "north", rep: "Ada", amount: 120 },
-  { region: "south", rep: "Bo", amount: 75.5 },
-  { region: "north", rep: "Cy", amount: 30 }
-]
----
-sales
-  filter ((sale) -> sale.amount > 50)
-  map ((sale, index) -> `${index + 1}. ${sale.rep}: ${sale.amount}`)
-```
-
-```json title="Output" test="pipeline" output
-[
-  "1. Ada: 120",
-  "2. Bo: 75.5"
-]
-```
-
-The same steps read shorter with `$`, the item, and `$$`, its index. A shorthand operand ends at the next operator, so a chain needs no parentheses:
-
-```lina test="pipeline-dollar"
-output application/json
-var sales = [
-  { region: "north", rep: "Ada", amount: 120 },
-  { region: "south", rep: "Bo", amount: 75.5 },
-  { region: "north", rep: "Cy", amount: 30 }
-]
----
-{
-  report: sales filter $.amount > 50 map "$($$ + 1). $($.rep): $($.amount)",
-  byRegion: sales groupBy $.region mapObject ($$): sum($ map $.amount),
-  top: (sales maxBy $.amount).rep
-}
-```
-
-```json title="Output" test="pipeline-dollar" output
-{
-  "report": [
-    "1. Ada: 120",
-    "2. Bo: 75.5"
-  ],
-  "byRegion": {
-    "north": 150,
-    "south": 75.5
-  },
-  "top": "Ada"
-}
-```
-
-In `mapObject`, `$` is the value and `$$` the key; `($$): …` without braces is an object of that one field. See [Shorthand lambdas](/lina/guide/variables-and-functions/#shorthand-lambdas-with-) for the rules.
-
 ## Sorting, grouping and aggregating
+
+`map`, `filter` and the shorthand `$` are explained in [Transforming collections](/lina/guide/variables-and-functions/#transforming-collections). This example combines them with the operators that sort, group and aggregate:
 
 ```lina test="aggregate"
 output application/json
@@ -246,9 +195,42 @@ var sales = [
 }
 ```
 
-`groupBy` returns an object whose keys are the group names, in the order the groups first appear. `reduce` takes the item and an accumulator whose default value is the starting point.
+`reduce` takes the item and an accumulator whose default value is the starting point.
 
-Other array functions you will meet often:
+`groupBy` returns an object with one array per group, in the order the groups first appear. The group names must be strings, so group by a number with `groupBy ($.year as String)`:
+
+```lina test="groupby"
+output application/json
+---
+payload groupBy (sale) -> sale.region
+```
+
+```json title="sales.json" test="groupby" input
+[{ "region": "north", "amount": 120 }, { "region": "south", "amount": 75 }, { "region": "north", "amount": 30 }]
+```
+
+```json title="Output" test="groupby" output
+{
+  "north": [
+    {
+      "region": "north",
+      "amount": 120
+    },
+    {
+      "region": "north",
+      "amount": 30
+    }
+  ],
+  "south": [
+    {
+      "region": "south",
+      "amount": 75
+    }
+  ]
+}
+```
+
+Other array functions:
 
 | Expression | Result |
 | --- | --- |

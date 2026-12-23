@@ -38,9 +38,12 @@ Only the inputs a script refers to are built.
 
 | Input | Source |
 | --- | --- |
-| `payload` | The body. Maps, collections, numbers, booleans, records and `java.time` values are passed as values; anything else is read as bytes in the media type of the `inputMediaType` option, else the `Content-Type` header, else the script's `input` directive, else JSON. An `InputStream` body is streamed when the script streams. |
+| `payload` | The body. Maps, collections, numbers, booleans, records and `java.time` values are passed as values, anything else as bytes. |
 | `headers` | The message headers, as an object. Numbers stay numbers and dates stay dates. |
+| `properties` | The exchange properties. |
 | `variables` | The exchange variables. |
+
+The format of a body passed as bytes is the first of these that is set: the `inputMediaType` option, the `Content-Type` header, the script's `input` directive. Otherwise it is JSON. An `InputStream` body is streamed when the script [streams](/lina/guide/streaming/).
 
 With a body and a header such as these:
 
@@ -84,12 +87,13 @@ Each endpoint compiles its script when it starts, so a broken script stops the r
 | Option | Level | Meaning |
 | --- | --- | --- |
 | `contentCache` | component, endpoint | Cache the compiled script. Default `true`. |
-| `allowTemplateFromHeader` | component, endpoint | Honour the `CamelLinaScript` and `CamelLinaResourceUri` headers. Default `false`: turning it on lets message senders run code. |
+| `allowTemplateFromHeader` | component, endpoint | Take the script from the `CamelLinaScript` or `CamelLinaResourceUri` header. Default `false`: turning it on lets message senders run code. |
 | `inputMediaType` | endpoint | The media type of the body. |
-| `headersInput`, `variablesInput` | endpoint | Rename an input; an empty value binds nothing. |
-| `maxCallDepth`, `maxSteps`, `maxStringBytes`, `maxCollectionLen`, `maxOutputBytes`, `maxJsonDepth`, `maxMemoryBytes`, `timeout` | component, endpoint | Limits; 0 inherits. |
+| `headersInput`, `propertiesInput`, `variablesInput` | endpoint | Rename an input; an empty value binds nothing. |
+| `maxCallDepth`, `maxSteps`, `maxStringBytes`, `maxCollectionLen`, `maxOutputBytes`, `maxJsonDepth`, `maxMemoryBytes`, `timeout` | component, endpoint | [Limits](/lina/reference/configuration/#limits) of each run. On an endpoint, 0 takes the component's value. |
 | `timeZone` | component, endpoint | The zone of `now()`. |
 | `moduleRoots` | component | Comma-separated directories for imports; `classpath:prefix` imports modules from jars. |
+| `resolveProperties` | component | Let `prop(name)` read Camel's properties. Default `false`; turn it on only for scripts you trust. To share single values, set them in `runOptions`. |
 | `engine`, `runOptions` | component | A shared `LinaEngine` and base `LinaRunOptions`. |
 | `backend` | component | `ffm` or `wasm` (see [Java](/lina/embedding/java/#the-webassembly-backend)). |
 

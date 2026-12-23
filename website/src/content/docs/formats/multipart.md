@@ -31,7 +31,7 @@ A part's name comes from the `name` parameter of its `Content-Disposition` heade
 
 ## Reading multipart
 
-Boundary lines follow RFC 2046: `--` and the boundary at the start of the body or after a CRLF, ended by CRLF; the closing one adds `--`. A line that only looks like a boundary, such as one after a bare LF, is content. The boundary is the `boundary` property's, or else the one on the first line that starts with `--`. A body without a closing boundary is an error, so a cut-off upload does not lose its last part silently. Each part's content is read with the reader for its `Content-Type`: JSON, XML, CSV, YAML, text, URL-encoded, properties and nested multipart become values; any other type gives a Binary. A part without a `Content-Type` is read as `defaultContentType`.
+Each part's content is read with the reader for its `Content-Type`. JSON, XML, CSV, YAML, text, URL-encoded, properties, Lina literals and nested multipart become values; any other type gives a Binary.
 
 ```text title="upload.multipart" test="read" input crlf
 --lina-boundary
@@ -67,12 +67,14 @@ output application/json
 
 The `Content-Disposition` header itself is read as an object of its parameters, so `payload.parts.order.headers."Content-Disposition".name` is `"order"`. Each part's content also carries metadata: `raw` (its bytes), `mediaType` and `mimeType`.
 
+The boundary comes from the `boundary` property or, without it, from the first line that starts with `--`. Boundary lines must start the body or follow a CRLF, and end with one, as RFC 2046 requires. A body without its closing boundary is an error, so a cut-off upload does not lose its last part unnoticed.
+
 ### Reader properties
 
 | Property | Values | Default | Meaning |
 | --- | --- | --- | --- |
 | `defaultContentType` | media type | `application/octet-stream` | How to read parts without a `Content-Type` header. |
-| `boundary` | String | | The boundary that separates the parts. Without it, the boundary of the first line that starts with `--`. |
+| `boundary` | String | | The boundary that separates the parts. By default it is taken from the body. |
 
 ## Writing multipart
 
@@ -120,4 +122,4 @@ The standard library module [`lina::module::Multipart`](/lina/reference/stdlib/l
 
 - [URL-encoded forms](/lina/formats/url-encoded/): simple forms without files.
 - [Binary](/lina/formats/binary/): content that is not text.
-- [Data formats overview](/lina/formats/)
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

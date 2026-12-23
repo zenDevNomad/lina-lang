@@ -11,13 +11,13 @@ sidebar:
 | Short name | `avro` |
 | File extension | `.avro` |
 
-Avro is a compact binary format whose layout is described by a JSON schema. Lina reads Avro object container files (which carry their own schema) and single binary-encoded values (which need a schema), and writes container files. In the [playground](/lina/playground/), include the schema as a project file when the reader or writer needs it.
+Avro is a compact binary format whose layout is described by a JSON schema. Lina reads container files, which carry their own schema, and single binary-encoded values, which need one. It writes container files.
 
 ## The schema
 
 The `schemaUrl` property names a schema file. In `input` and `output` directives it is looked up next to the script and in the module directories given with `--path`; in the `read` and `write` functions it is looked up in the module directories only. The examples on this page use this schema:
 
-```json title="order.avsc" test="write" file="order.avsc"
+```json title="order.avsc" test="write roundtrip" file="order.avsc"
 {
   "type": "record",
   "name": "Order",
@@ -71,9 +71,12 @@ Container files stream: a `map` or `filter` pipeline over an Avro payload reads 
 
 ## Writing Avro
 
-Use each key once in a record or map. The writer reports `LR007` for a duplicate key.
+The writer produces an uncompressed container file. An array is written as one value per item, unless the schema itself is an array; anything else is written as one value.
 
-The writer produces a container file with the `null` codec. An array is written as one value per item (unless the schema itself is an array), anything else as one value. A record field without a value takes its schema `default`, or null when its type allows null; otherwise it is an error. A value that does not fit the schema is an error that names where it is, such as `[0].status`. Values must already have the right type, as Lina never converts implicitly: a `string` field takes a String, not `5`; a `bytes` field a Binary; a `timestamp-millis` field a DateTime and a `local-timestamp-millis` field a LocalDateTime. Nothing is rounded or changed to fit: a `decimal` with more decimal places than its scale or more digits than its precision, and a `float` beyond its range, are errors. The same value and schema always produce the same bytes.
+- **Types:** a value must already have the type of its field. A `string` field takes a String, not `5`; a `bytes` field takes a Binary, a `timestamp-millis` field a DateTime and a `local-timestamp-millis` field a LocalDateTime. The error for a value that does not fit names its place, such as `[0].status`.
+- **Precision:** nothing is rounded. A `decimal` with more decimal places or digits than its schema allows, or a `float` out of range, is an error.
+- **Missing fields:** a record field without a value takes its schema `default`, or null when its type allows null. Otherwise it is an error.
+- **Repeated keys:** a key that occurs twice in a record or map is an error (`LR007`).
 
 ```json title="orders.json" test="write" input
 [
@@ -93,25 +96,9 @@ payload map (order) -> {
 }
 ```
 
-Run it with `-o orders.avro` to keep the binary output in a file. The schema is the `order.avsc` above, saved next to the script.
+Save `order.avsc` next to the script, and run it with `-o orders.avro` to write the binary output to a file.
 
-This round trip writes two orders with the schema and reads them back, which shows how values come out of Avro:
-
-```json title="order.avsc (the same schema)" test="roundtrip" file="order.avsc"
-{
-  "type": "record",
-  "name": "Order",
-  "namespace": "shop",
-  "fields": [
-    {"name": "id", "type": "long"},
-    {"name": "note", "type": ["null", "string"], "default": null},
-    {"name": "status", "type": {"type": "enum", "name": "Status", "symbols": ["NEW", "PAID"]}},
-    {"name": "amount", "type": {"type": "bytes", "logicalType": "decimal", "precision": 9, "scale": 2}},
-    {"name": "placed", "type": {"type": "int", "logicalType": "date"}},
-    {"name": "tags", "type": {"type": "array", "items": "string"}}
-  ]
-}
-```
+This round trip writes two orders and reads them back:
 
 ```lina title="round-trip.lina" test="roundtrip" args="--path ."
 output application/json
@@ -157,5 +144,5 @@ The first order has no `note`, so the field takes its default, null. `--path .` 
 ## Next steps
 
 - [Protobuf](/lina/formats/protobuf/): another schema-based binary format.
-- [Streaming](/lina/guide/streaming/)
-- [Data formats overview](/lina/formats/)
+- [Streaming](/lina/guide/streaming/): process large files in constant memory.
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

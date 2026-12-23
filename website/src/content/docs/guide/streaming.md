@@ -5,7 +5,7 @@ sidebar:
   order: 15
 ---
 
-Normally Lina reads the whole input, runs the script and writes the output. For a 10 GB export that is not an option. When a script has the right shape, Lina instead reads one record, runs it through the script, writes the result and moves on, so memory stays flat however large the input is. The output is byte for byte what a normal run would produce.
+Normally Lina reads the whole input, runs the script and writes the output. When a script has the right shape, Lina can instead read, transform and write one record at a time. Memory use then stays the same however large the input is, and the output is byte for byte that of a normal run.
 
 ## Which scripts stream
 
@@ -128,4 +128,4 @@ Limits such as `--timeout` and `--max-output-size` apply as usual; see the [comm
 
 - [NDJSON](/lina/formats/ndjson/) and [CSV](/lina/formats/csv/): the formats that stream most naturally.
 - [Embedding](/lina/embedding/): stream from your own application.
-- [The cookbook](/lina/cookbook/) has a recipe for splitting large files.
+- [Process large files and split output](/lina/cookbook/stream-large-files/) in the cookbook.

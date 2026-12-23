@@ -2,7 +2,7 @@
 title: Format numbers and dates
 description: Write amounts with thousands separators, fixed decimals, percentages and locales, and dates in any pattern or time zone.
 sidebar:
-  order: 8
+  order: 11
 ---
 
 ## Problem

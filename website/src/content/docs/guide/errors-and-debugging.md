@@ -5,8 +5,6 @@ sidebar:
   order: 14
 ---
 
-When a script goes wrong, Lina tells you what happened, where, and which kind of failure it was. This page shows how to read that report, how to recover from failures inside a script, and which tools help when the output is simply not what you expected.
-
 ## Reading a diagnostic
 
 Every error has a stable **code**, a message, and the position in the script:
@@ -38,19 +36,25 @@ The first letters of the code say which stage failed:
 | --- | --- | --- |
 | `LP` | Parsing: the script is not valid syntax | 4 |
 | `LC` | Compiling and type checking | 4 |
-| `LI` | Inputs, outputs and the command line: a file that cannot be read or parsed, a bad flag | 3 (2 for usage errors) |
-| `LR` | Running: a failed conversion, a failed function call, an exceeded limit | 1 |
+| `LI` | Inputs, outputs and the command line: a file that cannot be read, an input of the wrong type, a bad flag | 3 (2 for usage errors) |
+| `LR` | Running: a failed conversion or function call, a malformed input, an exceeded limit | 1 (3 for malformed inputs and outputs) |
 
 Messages may be reworded between releases, but codes keep their meaning, so match on the code in scripts and CI. The [error code reference](/lina/reference/error-codes/) explains each one.
 
 ## Checking without running
 
-`lina check FILE…` compiles scripts, including the modules they import, and prints every error and warning without reading any input. It is quick enough to run on save or in a pre-commit hook. In CI, `--diagnostics json` prints one JSON object per error and `--diagnostics sarif` a SARIF log for code scanning tools:
+`lina check FILE…` compiles scripts and the modules they import and prints every error and warning. It reads no input, so it is fast enough for a pre-commit hook. `lina analyze FILE` checks one script and also rejects names that are not declared, except `payload`. With `--strict`, type warnings become errors.
+
+## Errors for tools
+
+With `--diagnostics json`, `lina check` and `lina run` print one JSON object per error on standard error:
 
 ```text
 $ lina run --diagnostics json -f lines.lina -i payload=order.json
 {"severity":"error","code":"LR006","message":"line P2: negative quantity","file":"lines.lina","line":5,"column":21,"help":null,"data_path":null}
 ```
+
+With `--diagnostics sarif`, they print a SARIF log for code scanning tools: `lina check` on standard output, `lina run` on standard error.
 
 For errors in the data, `data_path` names where in the input or output the problem is, such as `payload.items[2].price`.
 
@@ -139,7 +143,7 @@ With `lina run --log-format json`, each call becomes one JSON line on standard e
 - The [REPL](/lina/tools/repl/) (`lina repl`) evaluates expressions against a loaded input and shows the type of any value with `:type`.
 - The [debugger](/lina/tools/debugger/) (`lina dap`) sets breakpoints and steps through a script from VS Code or any editor that speaks the Debug Adapter Protocol.
 - `lina run --trace` prints how long parsing, checking, reading, evaluating and writing took.
-- `lina check --cost` estimates how a script's work grows with its input, which spots accidental quadratic loops before they meet large data.
+- `lina check --cost` estimates how a script's work grows with its input, for example whether it is quadratic.
 
 ## Next steps
 

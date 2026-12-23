@@ -50,30 +50,24 @@ Without an `output` directive the result is written as JSON.
 
 ## Header directives
 
-Each directive starts on its own line. Where it may go on over further lines:
-
-- A `var` value continues until a line starts another directive or `---`; each further line must continue the expression (`var total = 1 +` and then `2`).
-- A type, in `type`, `schema`, `input` and the annotation of a `var`, may start on the line after `=` or `:`, and continues on the next line inside brackets (`{ … }`, `< … >`, `( … )`) or after a `|` or `&` that ends a line. A line cannot start with `|` or `&`.
-- `@Annotation(…)` arguments and `import { … }` names may span lines inside their brackets.
-- Everything else ends at the line break: `%lina`, `ns` with its URI, `output` with its format and properties, and the `format` of an `input` or `schema` with its properties, which go on the line where the type ends.
-
-A line that continues none of these must start a directive or be `---`.
-
 | Directive | Purpose | Example |
 | --- | --- | --- |
 | `%lina 0.1` | The language level the script was written for | `%lina 0.1` |
-| `output` | The output format and its writer properties | `output text/csv separator=";"` |
+| `output` | The output format and its writer properties | `output application/csv separator=";"` |
 | `input` | The type or the format of an input, or both | `input payload: { id: Number } format application/json`, `input payload application/csv` |
 | `var` | A named value or function | `var double = (n) -> n * 2` |
 | `type` | A named type | `type Order = { id: String, total: Number }` |
 | `schema` | A type tied to a data format | `schema Customer from "./customer.schema.json" format application/json` |
 | `import` | A module, under a name, or some of its names | `import pricing from "./pricing.lina"`, `import camelize from lina::core::Strings` |
 | `ns` | An XML namespace prefix | `ns inv http://example.com/invoice` |
+| `annotation` | A custom [annotation](/lina/guide/variables-and-functions/#annotations) | `annotation Unit(name: String)` |
 | `export` | Placed before `var`, `type` or `schema` in a module: visible to importers | `export var rate = 0.2` |
 
-### The language level
+Each directive starts on its own line, and most of them end there. These may continue on the next lines:
 
-A script may begin with `%lina 0.1` to state the language level it was written for. It is optional; without it the current level is used. A level this version of Lina does not know is rejected, so a script never runs with rules other than the ones it asked for. See [Versioning and stability](/lina/reference/stability/).
+- A `var` value continues until a line starts another directive or `---`. Each further line must continue the expression, such as `var total = 1 +` and then `2`.
+- A type may start on the line after `=` or `:`. It continues inside brackets (`{ … }`, `< … >`, `( … )`) or after a `|` or `&` at the end of a line. A line cannot start with `|` or `&`.
+- The arguments of `@Annotation(…)` and the names in `import { … }` may span lines inside their brackets.
 
 ### Output and writer properties
 
@@ -123,7 +117,7 @@ grace|New York
 
 Here the file ends in `.txt`, but the directive says to read it as CSV with `|` between fields.
 
-When you only want to fix the format, name it right after the input, without a type. The values then stay as the reader gives them:
+When you only want to fix the format, name it right after the input, without a type. The values then stay as the reader gives them. In this script, `$.city` is short for the `city` of each row; see [Shorthand lambdas](/lina/guide/variables-and-functions/#shorthand-lambdas-with-).
 
 ```lina title="cities.lina" test="input-format"
 input payload application/csv separator="|"
@@ -201,7 +195,7 @@ C-9,4,10,true,2024-06-30,
 
 The rules:
 
-- Text is read as `as` reads it: numbers in Lina's syntax (`12`, `-3.5`, `1e3`), `true` and `false`, dates and times in ISO 8601. A type's `format` is honoured, so `type DeDate = Date {format: "dd.MM.yyyy"}` reads `24.12.2024`.
+- Text is converted as [`as`](/lina/guide/values-and-types/#converting-with-as) converts it: numbers in Lina's syntax (`12`, `-3.5`, `1e3`), `true` and `false`, dates and times in ISO 8601. For another layout, declare a [type with a format](/lina/guide/types-and-schemas/#types-with-a-format): `type DeDate = Date {format: "dd.MM.yyyy"}` reads `24.12.2024`.
 - A field declared `String` keeps its text: `sku` above stays `"007"`.
 - An empty field becomes `null` when the type allows it (`Number | Null`, or an optional field such as `discount?: Number`); otherwise the run stops.
 - Text that does not read as the declared type stops the run before the body runs, with the row and column of the value:
@@ -222,7 +216,11 @@ B,two
 error[LI006]: `payload[1].qty`: cannot convert String `"two"` to Number
 ```
 
-- Undeclared inputs, and fields the type does not name, stay text. JSON, YAML and the other formats that have their own numbers and booleans are never converted: there, `"3"` where a Number is declared is an error, because the data itself is typed wrongly.
+- Undeclared inputs, and fields the type does not name, stay text. JSON, YAML and the other formats that have their own numbers and booleans are never converted: there, `"3"` where a Number is declared is an error.
+
+### The language level
+
+A script may begin with `%lina 0.1` to state the language level it was written for. It is optional; without it the current level is used. Lina rejects a level it does not know. See [Versioning and stability](/lina/reference/stability/).
 
 ## Comments
 

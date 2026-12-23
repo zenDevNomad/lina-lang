@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Everything Lina does on your machine goes through one executable, `lina`. This page covers the commands you use day to day. Every command rejects unknown flags with exit code 2, and `lina <command> --help` lists the options of one command.
+The `lina` executable runs, checks and formats scripts. `lina <command> --help` lists every option of a command.
 
 | Command | What it does |
 | --- | --- |
@@ -85,31 +85,6 @@ lina run --stdin-format xml -f invoice.lina -i payload=- < invoice.xml
 lina run -f report.lina -i payload=orders.json -i rates=rates.csv -o report.csv
 ```
 
-### Read from standard input
-
-Pass `-i payload=-` to pipe JSON into `greet.lina`.
-
-```lina title="greet.lina" test="stdin"
-output application/json
----
-{ greeting: `Hello, ${payload.name}!`, languages: sizeOf(payload.languages) }
-```
-
-```json test="stdin" input
-{ "name": "Ada", "languages": ["Rust", "OCaml"] }
-```
-
-```sh
-echo '{"name": "Ada", "languages": ["Rust", "OCaml"]}' | lina run -f greet.lina -i payload=-
-```
-
-```json title="Output" test="stdin" output
-{
-  "greeting": "Hello, Ada!",
-  "languages": 2
-}
-```
-
 ### Streaming
 
 `--stream` reads the payload record by record when the script's body is a pipeline over `payload` (`map`, `filter` and `flatMap` stages, optionally ending in an aggregate such as `sum` or `sizeOf`). Memory then stays flat however large the input is. A script can also ask for it in its header with `streaming=true` on its `payload` input. See [Streaming large inputs](/lina/guide/streaming/).
@@ -143,12 +118,12 @@ A run that exceeds a limit ends with error `LR010`, or `LR011` for the timeout. 
 
 ### What a script may reach
 
-By default the CLI denies access to environment variables and `file:` URLs. Module roots also provide classpath resources. Use a dedicated script directory and grant only the roots you need.
+By default a script cannot read environment variables, `file:` URLs or the network. `readUrl("classpath:…")` reads any file under the `--path` directories, so keep files that a script must not see out of them. No option allows `http:` or `https:` URLs.
 
 | Flag | Meaning |
 | --- | --- |
 | `--privileges NAME[,NAME...]` | Grants exactly these privileges: `Environment` (environment variables), `Resource` (reading URLs), `Execution` (running other scripts) and `Properties` (property lookups). Without the flag, everything except `Environment` is granted. |
-| `--untrusted` | Denies all runtime privileges and skips project dependencies and `LINA_PATH`. Explicit `--path` directories still apply. Set resource limits separately. |
+| `--untrusted` | Denies all runtime privileges and skips project dependencies and `LINA_PATH`. Explicit `--path` directories still apply. It sets no limits, so add those from [Limits and time](#limits-and-time). |
 | `--file-root DIR` | Lets `readUrl("file:…")` read files under `DIR`, and nowhere else. Without it every `file:` URL is refused with `LR009`. |
 
 ### Diagnostics, tracing and logging
@@ -207,7 +182,7 @@ The estimate is a degree in `n`, the size of the collections the script iterates
 lina analyze FILE [--strict]
 ```
 
-Type-checks one script and prints its errors and warnings. Problems in code without declared types are warnings; `--strict` turns every warning into an error, which suits CI. See [Types and schemas](/lina/guide/types-and-schemas/).
+Type-checks one script and prints its errors and warnings. Problems in code without declared types are warnings; `--strict` turns them into errors, except `LC023` and `LC025`, which suits CI. See [Types and schemas](/lina/guide/types-and-schemas/).
 
 ## `lina fmt`
 
@@ -227,7 +202,7 @@ Downloads the dependencies listed in the project's `lina.toml` (in `DIR` or a di
 
 ## `lina serve`
 
-`lina serve` is a long-lived worker. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output. Use a matching [Java client](/lina/embedding/java/#worker-processes) and executable. The [0.1.0 CLI](/lina/download/) uses [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/serve.md) and accepts chunked payloads with `run_stream`. Upgrade the worker and Java client together.
+`lina serve` is a long-lived worker for hosts that keep the engine in a separate process. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output. The [Java client](/lina/embedding/java/#worker-processes) speaks this protocol; for a client of your own, see the [protocol description](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/serve.md).
 
 ## Error output
 
@@ -242,47 +217,7 @@ error[LP001]: expected expression, found `}`
   = help: check the token at this location and the expression just before it
 ```
 
-With `--diagnostics json`, each error is one JSON object on its own line of standard error:
-
-```lina title="typed.lina" test="json" args="--diagnostics json"
-input payload: { items: Array<{ price: Number, qty?: Number }> }
----
-payload.items map (item) -> item.price * item.qty
-```
-
-```text title="Standard error" test="json" error
-{"severity":"error","code":"LC017","message":"`*` cannot be applied to `Number` and `Number | Null`: it fails for `Number` and `Null`","file":"typed.lina","line":3,"column":29,"help":null,"data_path":null}
-```
-
-| Field | Meaning |
-| --- | --- |
-| `severity` | `error`. |
-| `code` | The stable error code; see [Error codes](/lina/reference/error-codes/). |
-| `message` | The message. Its wording may improve between releases, so match on `code`. |
-| `file` | The script file, `main` for script text given on the command line, the module for errors inside an imported module, or `null`. |
-| `line`, `column` | The 1-based position in `file`, counted in characters, or `null`. |
-| `help` | A hint for fixing the error, or `null`. |
-| `data_path` | Where in the data the error happened, such as `payload.items[2].price` or `output.rows[0]`, or `null`. |
-
-### Syntax and runtime errors
-
-Errors name a stable code, the file, the line and the column. A script that does not parse is rejected before it runs, with exit code 4:
-
-```lina title="broken.lina" test="parse"
-output application/json
----
-{
-  id: payload.id,
-  total: payload.qty *
-}
-```
-
-```text title="Output" test="parse" error
-error[LP001]: expected expression, found `}`
- --> broken.lina:6:1
-```
-
-Problems that only show up with real data stop the run with exit code 1 and point at the expression that failed:
+An error that depends on the data stops the run and points at the expression that failed:
 
 ```json title="bad.json" test="runtime" input
 { "lines": [{ "qty": "2" }, { "qty": "two" }] }
@@ -299,7 +234,27 @@ error[LR002]: cannot convert String `"two"` to Number
  --> quantities.lina:3:29
 ```
 
-Use the [error code reference](/lina/reference/error-codes/) to look up a diagnostic by its code.
+With `--diagnostics json`, each error is one JSON object on its own line of standard error:
+
+```lina title="typed.lina" test="json" args="--diagnostics json"
+input payload: { items: Array<{ price: Number, qty?: Number }> }
+---
+payload.items map (item) -> item.price * item.qty
+```
+
+```text title="Standard error" test="json" error
+{"severity":"error","code":"LC017","message":"`*` cannot be applied to `Number` and `Number | Null`: it fails for `Number` and `Null`","file":"typed.lina","line":3,"column":29,"help":null,"data_path":null}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `severity` | `error`, or `warning` for the warnings of `lina check`. |
+| `code` | The stable error code; see [Error codes](/lina/reference/error-codes/). |
+| `message` | The message. Its wording may improve between releases, so match on `code`. |
+| `file` | The script file, `main` for script text given on the command line, the module for errors inside an imported module, or `null`. |
+| `line`, `column` | The 1-based position in `file`, counted in characters, or `null`. |
+| `help` | A hint for fixing the error, or `null`. |
+| `data_path` | Where in the data the error happened, such as `payload.items[2].price` or `output.rows[0]`, or `null`. |
 
 ## Exit codes
 
@@ -310,7 +265,7 @@ Exit codes are covered by the [stability promise](/lina/reference/stability/):
 | 0 | Success. | |
 | 1 | The script failed at run time (limits included), or a test failed. | `LR…` |
 | 2 | The command line is invalid: an unknown flag, a missing value, an unknown time zone or format. | `LI002`, `LI091` |
-| 3 | An input, output or properties file could not be read, written or parsed. | `LI001`, `LI003`, `LI004`, `LI005`, `LR007` |
+| 3 | An input, output or properties file could not be read, written or parsed, or an input is missing or does not match its declared type. | `LI001`, `LI003` to `LI007`, `LR007` |
 | 4 | The script or a module it imports does not compile. | `LP…`, `LC…` |
 
 ## Next steps

@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Tests for Lina code are Lina scripts themselves. A test script imports the `lina::Test` module and the module it tests, and its body is a list of test results. `lina unit` finds and runs such scripts and reports every test.
+Tests are Lina scripts. A test script imports the `lina::Test` module and the module it tests, and its body lists the tests. `lina unit` runs these scripts and reports each test.
 
 ## A first test
 
@@ -17,11 +17,9 @@ export var fee = (amount) ->
   if (amount < 0) Runtime.fail(`negative amount: ${amount}`)
   else if (amount > 100) amount * 2 / 100
   else 0
----
-{}
 ```
 
-A module needs a body, but importing it does not run the body, so `{}` is enough here. Its tests go in a file whose name ends in `.test.lina`:
+Its tests go in a file whose name ends in `.test.lina`:
 
 ```lina title="pricing.test.lina" test="unit" cmd="unit"
 import t from "lina::Test"
@@ -127,6 +125,6 @@ Most CI systems display the JUnit report as a test summary, and coverage service
 
 ## Next steps
 
-- [Cookbook](/lina/cookbook/): recipes that come with tests.
+- [Write tests for a mapping](/lina/cookbook/write-tests-for-a-mapping/): move the rules of a script into a module you can test.
 - [Errors and debugging](/lina/guide/errors-and-debugging/): `try`, `fail` and reading error messages.
 - [Debugger](/lina/tools/debugger/): step through a failing script.

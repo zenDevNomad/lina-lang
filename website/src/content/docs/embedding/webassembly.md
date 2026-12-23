@@ -44,14 +44,23 @@ const lina = await load(await readFile("lina.wasm"));
 
 - `script` is the source text.
 - `inputs` is an array of `{ name, mime, text }` or `{ name, mime, base64 }`; without a `mime`, the script's `input` directive gives the media type.
-- `options` takes `now` (milliseconds since the epoch, the value of `now()`; default `Date.now()`), `seed` (for `random` and `uuid`), `maxSteps` (default 50 million) and the other limits: `maxCallDepth` (default 500), `maxStringBytes`, `maxCollectionLen`, `maxOutputBytes`, `maxJsonDepth` and `maxMemoryBytes`. The JavaScript wrapper supplies the step limit. Direct WebAssembly requests have no step limit by default. The module has no clock or timeout.
+- `options` takes:
+  - `now`, the value of `now()` in milliseconds since the epoch (default `Date.now()`), and `seed` for `random` and `uuid`;
+  - `maxSteps` (default 50 million), `maxCallDepth` (default 500, because browser stacks are small) and the other [limits](/lina/reference/configuration/#limits) under their Node.js names. There is no timeout, as the engine has no clock;
+  - `files`, described in [Modules and files](#modules-and-files).
 
-The result is `{ ok, output, mime, warnings, logs }` on success. For output that is invalid UTF-8, decode `outputBase64` to recover the exact bytes. On failure `ok` is `false` and `error` holds `code`, `message`, `line`, `column` and `rendered`, the diagnostic with a source excerpt:
+The result is `{ ok, output, mime, warnings, logs }` on success. For output that is invalid UTF-8, decode `outputBase64` to recover the exact bytes.
+
+### Errors
+
+On failure `ok` is `false` and `error` holds `code`, `message`, `line`, `column` and `rendered`, the diagnostic with a source excerpt:
 
 ```js
 lina.run("output application/json\n---\n{ a: }", []).error.code;
 // "LP001"
 ```
+
+### Modules and files
 
 Use `options.files` to supply modules, schemas and data for one run. Give each entry a relative `name` and either `text` or `base64`. Later runs cannot see these files.
 
@@ -66,13 +75,13 @@ const result = lina.run(
 
 ## Limits
 
-- Scripts see the bundled modules and the files you pass in. They can read those files with `classpath:` URLs. They cannot open local files or use the network.
-- `now()` returns the time from `options.now`. The engine has no clock, so `lina::util::Timer` and `Runtime::wait` fail with `LR009`. Set a `boundary` when writing multipart output or the writer returns `LR007`.
-- The default call depth is 500 (`LR010`) because browser stacks are small.
+- Scripts see the standard library and the files you pass in, which they can also read with `classpath:` URLs. They cannot open local files or use the network.
+- `now()` always returns `options.now`. `lina::util::Timer` and `Runtime::wait` need a running clock and fail with `LR009`.
+- The multipart writer needs a `boundary`; without one it fails with `LR007`.
 
 ## The ABI
 
-Other WebAssembly hosts can call the module directly. It exports `memory`, `lina_alloc(len)`, `lina_free(ptr, len)`, `lina_run(ptr, len)` and `lina_result_len()`. Write a UTF-8 JSON request (`{ "script", "inputs", "files", "now", "seed", "maxSteps", … }`, with the limits above) into a buffer from `lina_alloc`, call `lina_run`, and read `lina_result_len()` bytes of JSON response at the returned pointer. The response stays valid until the next call. `lina.js` is a 70-line example of exactly this.
+Other WebAssembly hosts can call the module directly. It exports `memory`, `lina_alloc(len)`, `lina_free(ptr, len)`, `lina_run(ptr, len)` and `lina_result_len()`. Write a UTF-8 JSON request (`{ "script", "inputs", "files", "now", "seed", "maxSteps", … }`, with the limits above) into a buffer from `lina_alloc`, call `lina_run`, and read `lina_result_len()` bytes of JSON response at the returned pointer. The response stays valid until the next call. A direct request has no step limit unless you set `maxSteps`. `lina.js` shows a complete client.
 
 For the JVM, `lina-java-wasm` runs a WebAssembly build of the engine as plain bytecode; see [Java](/lina/embedding/java/#the-webassembly-backend).
 

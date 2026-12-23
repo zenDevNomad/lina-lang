@@ -13,7 +13,7 @@ sidebar:
 
 ## Reading text
 
-The whole input becomes one String, decoded as UTF-8. Split it yourself with functions such as `lines` and `splitBy`. When the `input` directive declares a type such as `Number` or `Date`, the text is read as that type, and one line break at its end, which most files have, is dropped first if the text does not read as the type with it. Set `encoding` to read another charset, such as `encoding="ISO-8859-1"`. A UTF-8, UTF-16 or UTF-32 byte order mark is removed and chooses the encoding. Bytes that are not valid in the encoding are an error that gives their offset; nothing is dropped.
+The whole input becomes one String. Split it with functions such as `lines` and `splitBy`:
 
 ```text title="hosts.txt" test="read" input
 # build machines
@@ -51,7 +51,13 @@ lines(payload)
 ]
 ```
 
-The plain-text reader has no properties.
+When the `input` directive declares a type such as `Number` or `Date`, the text is read as that type, even when a line break follows the value; see [Typed text inputs](/lina/guide/script-structure/#typed-text-inputs).
+
+### Reader properties
+
+| Property | Values | Default | Meaning |
+| --- | --- | --- | --- |
+| `encoding` | charset name | `UTF-8` | The charset of the input. A byte order mark is removed and wins over the default. Bytes that are not valid in the encoding are an error that gives their offset. |
 
 ## Writing text
 
@@ -81,4 +87,4 @@ Team PLATFORM: Ana, Li, Sam (3 people)
 
 - [Strings](/lina/guide/strings/): splitting, joining and formatting text.
 - [Binary](/lina/formats/binary/): bytes that are not text.
-- [Data formats overview](/lina/formats/)
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

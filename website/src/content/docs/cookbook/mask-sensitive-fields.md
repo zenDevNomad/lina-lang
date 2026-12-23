@@ -2,7 +2,7 @@
 title: Mask sensitive fields
 description: Hide passwords, card numbers and account numbers anywhere in a document before it is logged or shared.
 sidebar:
-  order: 14
+  order: 6
 ---
 
 ## Problem

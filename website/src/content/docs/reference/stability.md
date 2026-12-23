@@ -7,19 +7,17 @@ The version on the [download page](/lina/download/) identifies the tools you ins
 
 ## Versions
 
-Lina follows [Semantic Versioning](https://semver.org/). While Lina is below 1.0, use the version number to decide when to upgrade.
+Lina follows [Semantic Versioning](https://semver.org/). Below 1.0:
 
-- **0.1.0** is the first regular release.
-- **0.1.1** would be a patch with compatible fixes. Keep `%lina 0.1` in your scripts.
-- **0.2.0** would be a minor release. It can add features or change existing behavior. Check the [changelog](/lina/reference/changelog/) for breaking changes.
-
-A release candidate is a preview you can use to test an upcoming version. For example, `0.1.0-rc4` was the fourth preview of `0.1.0`. Choose the regular release when it’s available.
+- A **patch** release such as 0.1.1 has compatible fixes only.
+- A **minor** release such as 0.2.0 can add features and change existing behavior. The [changelog](/lina/reference/changelog/) lists every breaking change.
+- A **release candidate** such as 0.1.0-rc4 is a preview of the version it names.
 
 From 1.0:
 
 - **Patch** releases fix bugs. A fix that changes output is allowed only when the previous output contradicted the documentation or the [specification](/lina/reference/spec/).
 - **Minor** releases add functions, formats, properties and syntax. Existing scripts keep producing the same output.
-- **Major** releases may remove or change behaviour, after at least one minor release that warns about it.
+- **Major** releases may remove or change behavior, after at least one minor release that warns about it.
 
 ## What is covered
 
@@ -48,7 +46,7 @@ output application/json
 - Levels are `major.minor` numbers written without quotes: `%lina 0.1`. This release knows one level, `0.1`, which is also the current level. A script without the directive gets the current level.
 - A level this release does not know is an error, `LC021`, whether it is newer than the current level (`%lina 0.2`: upgrade Lina) or simply unknown (`%lina 0.0`, `%lina latest`).
 - A new level is introduced only for a change that would alter the output of, or reject, an existing script: a changed default, a removed construct, a stricter check. Additions that cannot affect existing scripts, such as new functions, new formats or new syntax that used to be an error, need no new level.
-- A release keeps every level it ever accepted for the same major version. Code written for an older level keeps the behaviour of that level, and a module at one level may import modules at another.
+- A release keeps every level it ever accepted for the same major version. Code written for an older level keeps the behavior of that level, and a module at one level may import modules at another. From 1.0, a major release may drop a level, but only after a minor release that warned about it.
 
 ```lina test="unknown-level"
 %lina latest
@@ -59,10 +57,6 @@ output application/json
 ```text test="unknown-level" error
 error[LC021]: invalid language level `latest`: write it as `%lina 0.1`
 ```
-
-### Editions
-
-Before 1.0 the levels are `0.x`, and minor releases may still change behaviour, each break listed in the changelog. Lina 1.0 starts edition `1.0`: from then on, behaviour changes reach existing scripts only through a new level, and a major release may drop a level only after a minor release that warned about it.
 
 ## Deprecation
 

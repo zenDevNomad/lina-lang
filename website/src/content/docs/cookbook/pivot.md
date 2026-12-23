@@ -2,7 +2,7 @@
 title: Pivot rows and columns
 description: Turn long rows into a wide table with one column per category, and unpivot a wide table back into rows.
 sidebar:
-  order: 6
+  order: 3
 ---
 
 ## Problem

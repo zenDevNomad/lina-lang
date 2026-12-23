@@ -1,8 +1,8 @@
 ---
 title: Convert CSV to JSON and back
-description: Read CSV with typed columns and custom separators into JSON, and write JSON records out as CSV.
+description: Read CSV into JSON with real numbers and booleans, write JSON records as CSV, and set separators, headers and quoting.
 sidebar:
-  order: 9
+  order: 12
 ---
 
 ## Problem
@@ -88,9 +88,9 @@ SHADE-07,"Linen shade, natural",9
 ## How it works
 
 - A CSV file reads as an array of objects, one per row, keyed by the header line.
-- Every cell is a string. Convert columns with `as Number`, or compare them to get a boolean.
+- Every cell is a string. Convert columns with `as Number`, or compare them to get a boolean. You can also declare the types in the header; see [Typed columns](/lina/formats/csv/#typed-columns).
 - The `input` directive declares the format and its options, here `separator=";"`. Without it, the format comes from the file extension with default options.
-- `output application/csv` writes an array of flat objects as rows; the keys of the first object become the header. A value that holds the separator, a quote or a line break is written in double quotes, as RFC 4180 describes; the next section shows how to quote every value.
+- `output application/csv` writes an array of flat objects as rows; the keys of the first object become the header. A value that holds the separator, a quote or a line break is written in double quotes, as `"Linen shade, natural"` is here.
 
 ## Variations
 
@@ -113,7 +113,7 @@ payload
 2|Lyon
 ```
 
-`quoteValues=true` puts every value in double quotes, which most spreadsheet programs expect when values contain commas:
+If the receiving system needs quotes around every value, set `quoteValues=true`:
 
 ```json title="items.json" test="quoted" input
 [{ "sku": "SHADE-07", "name": "Linen shade, natural" }]

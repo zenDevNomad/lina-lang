@@ -19,7 +19,7 @@ A CSV document becomes an array with one object per row. By default the first ro
 - A field beyond the header is named `column_<index>`, counting from 0.
 - With `header=false` every field is named `column_0`, `column_1`, and so on.
 - Rows that hold a single empty field (blank lines) are skipped unless `ignoreEmptyLine=false`.
-- The file is read as UTF-8 unless `encoding` names another charset (`encoding="ISO-8859-1"`). A UTF-8 or UTF-16 byte order mark is removed and chooses the encoding, so a UTF-16 file needs no property. Bytes that are not valid in the encoding are an error that gives their offset.
+- The file is read as UTF-8 unless `encoding` names another charset (`encoding="ISO-8859-1"`). A byte order mark is removed and chooses the encoding, so a UTF-16 file that has one needs no property. Bytes that are not valid in the encoding are an error that gives their offset.
 
 Set reader properties with an `input` directive. Here the file uses semicolons:
 
@@ -51,38 +51,6 @@ payload map (row) -> {
     "sku": "B-114",
     "name": "Shelf",
     "qty": 12
-  }
-]
-```
-
-### Filter rows by quantity
-
-Filter on the numeric quantity while keeping the original text in the output.
-
-```csv title="stock.csv" test="csvin" input
-sku,warehouse,qty
-TEA-GRN-250,north,40
-MUG-STN,north,0
-TEA-GRN-250,south,12
-```
-
-```lina title="stock.lina" test="csvin"
-output application/json
----
-payload filter (row) -> (row.qty as Number) > 0
-```
-
-```json title="Output" test="csvin" output
-[
-  {
-    "sku": "TEA-GRN-250",
-    "warehouse": "north",
-    "qty": "40"
-  },
-  {
-    "sku": "TEA-GRN-250",
-    "warehouse": "south",
-    "qty": "12"
   }
 ]
 ```
@@ -166,10 +134,10 @@ Text after a closing quote is kept (`"a"b` reads as `ab`). A quoted field that i
 | --- | --- | --- | --- |
 | `separator` | one character | `","` | The field separator. Only the first character counts. |
 | `quote` | one character | `"\""` | The quote character. An empty string turns quoting off. |
-| `escape` | one character | none | An escape character, for files that escape with a backslash (`"\\"`). None by default. |
+| `escape` | one character | none | An escape character, for files that escape with a backslash (`"\\"`). |
 | `header` | Boolean | `true` | Whether the first row names the columns. |
-| `headerLineNumber` | Number | `0` | The line (counting from 1) that holds the header; lines before it are skipped. |
-| `bodyStartLineNumber` | Number | `0` | The line where the rows start; lines between the header and it are skipped. |
+| `headerLineNumber` | Number | `0` | The line that holds the header, counting from 1; lines before it are skipped. With `0` it is the first line. |
+| `bodyStartLineNumber` | Number | `0` | The line where the rows start; lines between the header and it are skipped. With `0` the rows follow the header. |
 | `ignoreEmptyLine` | Boolean | `true` | Skip blank lines. |
 | `encoding` | charset name | `UTF-8` | The charset of the file. A byte order mark wins. |
 | `rejectDuplicateHeaders` | Boolean | `false` | Fail when the header names a column twice, instead of producing objects with a repeated key. |
@@ -197,9 +165,11 @@ the header `id` appears in both column 1 and column 3
 
 ## Writing CSV
 
-The writer takes an array of objects (or a single object, written as one row). The keys of the first object are the columns, and the header line names them. Every row puts its values in the columns by key, in any order: a key a row lacks gives an empty field, and a key that is not a column is an error, since its value would have nowhere to go. Give the first row every key, with null where it has no value. Null becomes an empty field; numbers, dates and other simple values are written as text, and a Binary as base64 text, as in JSON. Nested arrays and objects cannot be written.
+The writer takes an array of objects, one per row, or a single object for a single row. The keys of the first object are the columns:
 
-A value that holds the separator, a quote or a line break is written in quotes, with its quotes doubled, as RFC 4180 describes; other values are written as they are. Header names follow the same rule. Set `quoteValues=true` to quote every value. Whatever the properties, the output reads back with the same `separator`, `quote` and `escape`.
+- Later rows may list their keys in any order. A missing key gives an empty field. A key that is not a column is an error, so give the first row every key, with null where it has no value.
+- Null becomes an empty field. Numbers, dates and other simple values are written as text, and a Binary as Base64 text. Nested arrays and objects cannot be written.
+- A value or header name that holds the separator, a quote or a line break is written in quotes, with its quotes doubled, as RFC 4180 describes. Set `quoteValues=true` to quote every value.
 
 ```lina title="report.lina" test="write"
 output application/csv separator=";", quoteValues=true
@@ -215,37 +185,6 @@ sku;name;qty
 "A-001";"Desk lamp";"7"
 "B-114";"Shelf; oak";""
 ```
-
-### Write order totals
-
-For an order report, choose `output application/csv`. Each object in the array becomes a row. Its keys form the header.
-
-```lina title="totals-csv.lina" test="csv"
-output application/csv
----
-payload.orders map (order) -> {
-  id: order.id,
-  customer: capitalize(order.customer),
-  total: sum(order.lines map (line) -> line.qty * line.unitPrice)
-}
-```
-
-```json title="orders.json" test="csv" input
-{
-  "orders": [
-    { "id": "SO-1001", "customer": "mara ortega", "lines": [{ "qty": 2, "unitPrice": 7.5 }, { "qty": 1, "unitPrice": 14 }] },
-    { "id": "SO-1002", "customer": "linnea berg", "lines": [{ "qty": 3, "unitPrice": 11.25 }] }
-  ]
-}
-```
-
-```csv title="Output" test="csv" output
-id,customer,total
-SO-1001,Mara Ortega,29
-SO-1002,Linnea Berg,33.75
-```
-
-Writers take properties after the media type, such as `output application/csv separator=";"` or `output application/json indent=false`. Each format's properties are listed under [Data formats](/lina/formats/).
 
 ### Protecting spreadsheets
 
@@ -276,13 +215,13 @@ Ada,40
 | `header` | Boolean | `true` | Write a header line. |
 | `quoteHeader` | Boolean | `false` | Quote every header name. |
 | `quoteValues` | Boolean | `false` | Wrap every value, empty ones included, in the quote character. |
-| `lineSeparator` | String | `"\n"` | Written after every line, the last one included. Use `"\r\n"` for Windows line ends. |
+| `lineSeparator` | `"\n"`, `"\r\n"`, `"\r"` | `"\n"` | Written after every line, the last one included. Use `"\r\n"` for Windows line ends. |
 | `encoding` | charset name | `UTF-8` | The output encoding. A character it cannot represent is an error. |
 | `neutralizeFormulas` | Boolean | `false` | Prefix text that starts with `=`, `+`, `-`, `@`, a tab or a carriage return with `'`. |
 | `deferred` | Boolean | `false` | On the command line, write rows while the input is still being read, when the script streams. |
 
 ## Next steps
 
-- [CSV and JSON in the cookbook](/lina/cookbook/): recipes for converting between the two.
+- [Convert CSV to JSON and back](/lina/cookbook/csv-to-json-and-back/): complete scripts for both directions.
 - [Streaming](/lina/guide/streaming/): process CSV files larger than memory.
 - [Excel](/lina/formats/excel/): spreadsheets with typed cells.

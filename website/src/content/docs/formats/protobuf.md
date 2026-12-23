@@ -11,7 +11,7 @@ sidebar:
 | Short name | `protobuf` |
 | File extension | `.protobuf` |
 
-The input or output is one message in the Protobuf binary wire format. In the [playground](/lina/playground/), include the compiled descriptor as a binary project file alongside your script.
+The input or output is one message in the Protobuf binary wire format.
 
 ## Descriptors
 
@@ -78,11 +78,13 @@ output application/json
 
 ## Writing messages
 
-Use an object for each map field. Give each key once. Duplicate map keys and repeated assignments to the same field fail with `LR007`.
+An object is written as one message. Its keys are the names of the message's fields:
 
-An object is written as the message, fields in field-number order. A key that is not a field of the message is an error. Values must have their field's type, since Lina never converts implicitly: numeric fields take Numbers (whole numbers in range for integer fields), `string` fields Strings, `bool` fields Booleans and `bytes` fields Binaries, so `"5"` for an `int64` field is an error. Null values are not written, nor are proto3 fields at their default value unless the field is `optional` or part of a `oneof`. Enums can be given by name or number.
+- Values must already have the type of their field. Numeric fields take Numbers (whole numbers in range for integer fields), `string` fields Strings, `bool` fields Booleans, `bytes` fields Binaries and map fields objects. `"5"` for an `int64` field is an error. An enum takes its name or number.
+- Null values are not written. Neither are proto3 fields at their default value, unless the field is `optional` or part of a `oneof`.
+- A key that is not a field of the message is an error. So is a key that occurs twice in a map, or a field that is set twice (`LR007`).
 
-This round trip writes an order and reads it back. It was run with the descriptor compiled from `shop.proto` above (the descriptor is a binary file, so this example is not part of the automated example tests):
+This round trip writes an order and reads it back with the descriptor compiled from `shop.proto` above:
 
 ```lina title="round-trip.lina"
 output application/json
@@ -132,4 +134,4 @@ lina run --path . -f round-trip.lina
 
 - [Avro](/lina/formats/avro/): schema-based binary records with container files.
 - [Numbers, dates and periods](/lina/guide/numbers-dates-periods/): the DateTime and Period values well-known types become.
-- [Data formats overview](/lina/formats/)
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

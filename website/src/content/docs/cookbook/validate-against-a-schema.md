@@ -2,7 +2,7 @@
 title: Validate input against a schema
 description: Use a JSON Schema as the contract of an input, so bad data is rejected before the mapping runs and mistakes in the script are caught before deployment.
 sidebar:
-  order: 11
+  order: 16
 ---
 
 ## Problem
@@ -13,7 +13,7 @@ Orders come from many partners, and some send malformed data. You already have a
 
 Keep the schema next to the script and declare it as the contract of `payload`:
 
-```json title="order.schema.json" test="valid" file="order.schema.json"
+```json title="order.schema.json" test="valid invalid check" file="order.schema.json"
 {
   "type": "object",
   "required": ["orderId", "items"],
@@ -61,23 +61,6 @@ A valid order runs as usual:
 
 An order that breaks the contract is rejected before the body runs, with the path to the bad value:
 
-```json title="order.schema.json" test="invalid" file="order.schema.json"
-{
-  "type": "object",
-  "required": ["orderId", "items"],
-  "properties": {
-    "orderId": { "type": "string" },
-    "items": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": { "sku": { "type": "string" }, "qty": { "type": "integer" } }
-      }
-    }
-  }
-}
-```
-
 ```lina title="units.lina" test="invalid"
 schema Order from "./order.schema.json" format application/json
 input payload schema Order
@@ -100,22 +83,13 @@ The command exits with code 3, the code for bad input, so a pipeline can tell ba
 
 - `schema Order from "./order.schema.json" format application/json` turns the JSON Schema into a Lina type named `Order`. The path is relative to the script.
 - `input payload schema Order` makes that type the contract of the input. Lina checks the data against it when the input is read.
-- Because the type is known, the checker can also test the script itself. Run `lina check` in CI to catch mistakes before any data arrives.
+- Because the type is known, `lina check` can also find mistakes in the script, before any data arrives.
 
-## Catch mistakes in the script
+## Variations
+
+### Catch mistakes in the script
 
 With a declared type, an operation that cannot work for every allowed value is an error. Here `express` is optional and a boolean, so adding `1` to it is refused:
-
-```json title="order.schema.json" test="check" file="order.schema.json"
-{
-  "type": "object",
-  "required": ["orderId"],
-  "properties": {
-    "orderId": { "type": "string" },
-    "express": { "type": "boolean" }
-  }
-}
-```
 
 ```lina title="priority.lina" test="check" cmd="check"
 schema Order from "./order.schema.json" format application/json
@@ -134,7 +108,7 @@ error[LC017]: `+` cannot be applied to `Boolean | Null` and `1`: it fails for `B
 
 Selecting a field the schema does not declare, such as a misspelled `payload.orderID`, gives the warning `LC019`. `lina analyze --strict` turns such warnings into errors.
 
-## Variations
+### Other kinds of contract
 
 - **OpenAPI:** point at a component schema with a JSON Pointer: `schema Customer from "./api.yaml#/components/schemas/Customer" format application/json`.
 - **XML:** an XSD works the same way: `schema Invoice from "./invoice.xsd" format application/xml`.

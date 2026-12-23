@@ -5,39 +5,11 @@ sidebar:
   order: 9
 ---
 
-Text is the most common thing a transformation touches: names to clean up, codes to pad, lines to split. This page covers how to write strings and the functions you will reach for most.
-
 ## Literals and templates
 
-A string is written in double quotes, single quotes or backticks. Backtick strings may span several lines. Every string can insert values: `$(expression)` inserts the value of any expression, and `$name` the value of a variable. Backtick strings are also templates, where `${expression}` does the same.
+A string is written in double quotes, single quotes or backticks. Strings in double or single quotes must stay on one line. Strings in backticks, called templates, may span several lines.
 
-```lina test="literals"
-output application/json
-var customer = { first: "Ada", last: "Lovelace", city: "london" }
----
-{
-  greeting: `Dear ${customer.first} ${customer.last},`,
-  shipping: `Ships to ${upper(customer.city)} (${sizeOf(customer.city)} letters)`,
-  quoted: 'single quotes "work" too',
-  escaped: "tab\there\nsecond line",
-  literalDollar: `costs \${price}`,
-  multiline: `line one
-line two`
-}
-```
-
-```json title="Output" test="literals" output
-{
-  "greeting": "Dear Ada Lovelace,",
-  "shipping": "Ships to LONDON (6 letters)",
-  "quoted": "single quotes \"work\" too",
-  "escaped": "tab\there\nsecond line",
-  "literalDollar": "costs ${price}",
-  "multiline": "line one\nline two"
-}
-```
-
-The escapes are `\n`, `\r`, `\t`, `\b`, `\f`, `\\`, `\"`, `\'`, `` \` ``, `\$`, `\/` and `\uXXXX`. Double- and single-quoted strings must stay on one line.
+The escapes are `\n`, `\r`, `\t`, `\b`, `\f`, `\\`, `\"`, `\'`, `` \` ``, `\$`, `\/` and `\uXXXX`.
 
 ### Interpolation with `$`
 
@@ -91,7 +63,7 @@ write `\$` for a literal dollar sign
 
 ## Joining and splitting
 
-`++` concatenates two strings, and only strings: Lina never turns a number, a Boolean or a date into text behind your back, so `"INV-" ++ 42` is an error whose help shows the fix. Say that you want text: `"INV-" ++ (42 as String)`, or interpolate, `"INV-$(42)"`. The same holds for every function that takes text (`upper(3)`, `sizeOf(123)` and `[1, 2] joinBy ","` fail) and for computed keys (`{(1): "a"}` fails; write `{("$(1)"): "a"}`). For lists, `joinBy` and `splitBy` are the pair you need; both read well as infix calls:
+`++` joins two strings. Convert other values first, as in `"INV-" ++ (42 as String)`, or use interpolation, as in `"INV-$(42)"`. `splitBy` turns a string into an array, and `joinBy` turns an array of strings into one string:
 
 ```lina test="split"
 output application/json
@@ -126,7 +98,7 @@ var tags = "red, green ,blue"
 
 `lines(text)` splits at line breaks and `words(text)` at whitespace.
 
-## Everyday string functions
+## Common string functions
 
 All of these are available without an import:
 
@@ -181,7 +153,9 @@ A regular expression is written between slashes where a value can start: `/\d+/`
 | Split at a pattern | `"a1b22c" splitBy /\d+/` | `["a", "b", "c"]` |
 | Where are the matches? | `"a1b22" find /\d+/` | `[[1], [3]]` |
 
-A `/` after a value divides, as in `total / count`. A word after a value calls a function infix, so the `/` after `matches`, `scan` or `replace` starts a regular expression. `toRegex("\\d+")` builds the same value from a string, for a pattern computed while the script runs.
+A `/` after a value divides, as in `total / count`. A word after a value calls a function infix, so the `/` after `matches`, `scan` or `replace` starts a regular expression. With a pattern, `find` returns one array per match: the position of the whole match, then of each capture group. With plain text, it returns only the positions.
+
+`toRegex("\\d+")` builds the same value from a string, for a pattern computed while the script runs.
 
 `scan` returns one array per match: the whole match first, then each capture group. `match` returns the match and its groups, and `replace … with …` replaces every match:
 

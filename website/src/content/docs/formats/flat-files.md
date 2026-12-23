@@ -17,8 +17,10 @@ Flat files hold records with a fixed layout: every field has a position and a wi
 
 The `schemaPath` property is required and names the layout. In `input` and `output` directives it is looked up next to the script and in the `--path` directories. Two kinds of schema are understood:
 
-- a YAML schema, described below;
-- a COBOL copybook, when the file name ends in `.cpy`, `.cbl`, `.cob` or `.copybook`.
+- a [YAML schema](#yaml-schemas);
+- a [COBOL copybook](#cobol-copybooks), when the file name ends in `.cpy`, `.cbl`, `.cob` or `.copybook`.
+
+### YAML schemas
 
 A YAML schema is a map. Its `form` says what kind of file it describes: `FIXEDWIDTH` or `FLATFILE` for text records (the two behave the same), or `COPYBOOK` for mainframe records, which only changes the default of `missingValues`. A schema for one record layout lists its fields under `values`, in the order they appear in a record:
 
@@ -47,6 +49,30 @@ Text is left-justified and padded with spaces; numbers are right-justified and p
 A file can mix several kinds of record, such as a header line, item lines and a trailer. Each kind is a *segment*: an entry of `segments` with an `id`, the `tag` text its records start with, and its own `values`. The schema's `tag: { length: N }` says how many leading characters hold that tag; the tag is not part of the record's values, and the writer adds it.
 
 A *structure* says how segments combine into one document: an entry of `structures` with an `id` and `data`, a list of items in file order. An item is `{ idRef: HDR }` for a segment, or `{ groupId: lines, items: [...] }` for a group of items read as one object. Each item may have a `count` (a number, or `'>1'` for any number of repetitions) and a `usage`: `M` (the default) when it must be present, `O` or `C` when it may be absent.
+
+### COBOL copybooks
+
+A copybook describes the same layout in COBOL. Columns 1 to 6 and from 73 on are ignored when the lines use the classic fixed columns; comment lines (`*` or `/` in column 7, or `*>`) are skipped. Each level-01 record becomes a segment. For example:
+
+```text title="customer.cpy" test="copybook copyread" file="customer.cpy"
+       01  CUSTOMER-REC.
+           05  CUST-ID        PIC 9(4).
+           05  CUST-NAME      PIC X(8).
+           05  BALANCE        PIC S9(5)V99 SIGN LEADING SEPARATE.
+```
+
+How pictures map onto fields:
+
+| Copybook | Field |
+| --- | --- |
+| `PIC X(n)`, `PIC A(n)`, edited pictures | text of n characters |
+| `PIC 9(n)V9(m)` | an unsigned number with m implied decimal places |
+| `PIC S9(n)` | a zoned number, the sign combined with the last digit; with `SIGN LEADING SEPARATE` or `SIGN TRAILING SEPARATE` a separate sign character |
+| `COMP`, `COMP-4`, `COMP-5`, `BINARY` | a binary number of 2, 4, 8 or 16 bytes |
+| `COMP-3`, `PACKED-DECIMAL` | a packed decimal |
+| `COMP-1`, `COMP-2` | 4 or 8 raw bytes |
+| `OCCURS n TIMES`, `OCCURS m TO n TIMES DEPENDING ON x` | a repeated field |
+| `REDEFINES`, levels 66 and 88 | skipped |
 
 ## Reading flat files
 
@@ -81,7 +107,9 @@ payload
 ]
 ```
 
-`implicit: 2` places the decimal point two digits from the right, so `00001250` is `12.5`. With several segments the result is an array of one-entry objects keyed by segment id; with a structure it is one object. A record without a structure is read one at a time, so a `map` over a large flat file streams.
+`implicit: 2` places the decimal point two digits from the right, so `00001250` is `12.5`.
+
+With several segments the result is an array of one-entry objects keyed by segment id. With a structure it is one object, and the file cannot be streamed.
 
 `recordParsing` decides where records end:
 
@@ -90,7 +118,47 @@ payload
 - `noTerminator`: records follow each other without line breaks.
 - `singleRecord`: the whole input is one record.
 
-A record that ends inside a binary field is an error, with `lenient` parsing too. Signed numbers must use the standard sign codes: an overpunched last digit is `{`, `A` to `I` (positive) or `}`, `J` to `R` (negative), and a packed or EBCDIC zoned number ends in a `C`, `A`, `E` or `F` (positive) or `D` or `B` (negative) half-byte. Any other sign code is an error, not a guess.
+Records with packed or binary fields are measured in bytes, so read them with a single-byte `encoding` such as `ISO-8859-1` or `IBM037`. A record that ends inside a binary field is an error, with `lenient` parsing too.
+
+Signed numbers must use the standard sign codes; any other code is an error:
+
+| Number | Positive | Negative |
+| --- | --- | --- |
+| overpunched last digit | `{`, `A` to `I` | `}`, `J` to `R` |
+| last half-byte of a packed or EBCDIC zoned number | `C`, `A`, `E`, `F` | `D`, `B` |
+
+This script reads records with the copybook `customer.cpy` from above:
+
+```text title="customers.txt" test="copyread" input
+0007ADA     +0125050
+0012GRACE   -0000375
+```
+
+```lina title="read-customers.lina" test="copyread"
+input payload: Any format application/flatfile schemaPath="customer.cpy"
+output application/json
+---
+payload map (customer) -> {
+  id: customer."CUST-ID",
+  name: customer."CUST-NAME",
+  balance: customer.BALANCE
+}
+```
+
+```json title="Output" test="copyread" output
+[
+  {
+    "id": 7,
+    "name": "ADA",
+    "balance": 1250.5
+  },
+  {
+    "id": 12,
+    "name": "GRACE",
+    "balance": -3.75
+  }
+]
+```
 
 ### Reader properties
 
@@ -109,7 +177,12 @@ A record that ends inside a binary field is an error, with `lenient` parsing too
 
 ## Writing flat files
 
-The writer takes the same shapes the reader produces. Each record is written field by field in schema order, padded to the field widths, and followed by `recordTerminator`. Text that is too long is an error unless `trimValues=true`; a number that does not fit is always an error. Values must have their field's type: number fields take Numbers, `Boolean` fields Booleans, date fields the matching date or time value; only `String` fields take the text of any simple value. Numbers are never rounded, so `12.345` in a field with two implied decimals is an error; round it in the script first.
+The writer takes the same shapes the reader produces. It writes each record field by field in schema order, pads the fields to their widths and ends the record with `recordTerminator`.
+
+- Number fields take Numbers, `Boolean` fields Booleans, and date fields the matching date or time value. Only `String` fields take the text of any simple value.
+- Text that is too long is an error unless `trimValues=true`. A number that does not fit is always an error, and numbers are never rounded: round `12.345` in the script before you write it to a field with two decimals.
+
+This script writes records with the copybook `customer.cpy` from above:
 
 ```lina title="customers.lina" test="copybook"
 output application/flatfile schemaPath="customer.cpy"
@@ -139,74 +212,8 @@ output application/flatfile schemaPath="customer.cpy"
 | `truncateDependingOn` | Boolean | `false` | Write only as many repetitions of a `dependsOn` field as its count field says. |
 | `checkRequired` | Boolean | `false` | A missing value of a field with `usage: M` is an error. |
 
-## COBOL copybooks
-
-A copybook describes the same layout in COBOL. Columns 1 to 6 and from 73 on are ignored when the lines use the classic fixed columns; comment lines (`*` or `/` in column 7, or `*>`) are skipped. Each level-01 record becomes a segment. The customer layout written above is:
-
-```text title="customer.cpy" test="copybook" file="customer.cpy"
-       01  CUSTOMER-REC.
-           05  CUST-ID        PIC 9(4).
-           05  CUST-NAME      PIC X(8).
-           05  BALANCE        PIC S9(5)V99 SIGN LEADING SEPARATE.
-```
-
-How pictures map onto fields:
-
-| Copybook | Field |
-| --- | --- |
-| `PIC X(n)`, `PIC A(n)`, edited pictures | text of n characters |
-| `PIC 9(n)V9(m)` | an unsigned number with m implied decimal places |
-| `PIC S9(n)` | a zoned number, the sign combined with the last digit; with `SIGN LEADING SEPARATE` or `SIGN TRAILING SEPARATE` a separate sign character |
-| `COMP`, `COMP-4`, `COMP-5`, `BINARY` | a binary number of 2, 4 or 8 bytes |
-| `COMP-3`, `PACKED-DECIMAL` | a packed decimal |
-| `COMP-1`, `COMP-2` | 4 or 8 raw bytes |
-| `OCCURS n TIMES`, `OCCURS m TO n TIMES DEPENDING ON x` | a repeated field |
-| `REDEFINES`, levels 66 and 88 | skipped |
-
-Reading the records back with the same copybook gives the values again:
-
-```text title="customers.txt" test="copyread" input
-0007ADA     +0125050
-0012GRACE   -0000375
-```
-
-```text title="customer.cpy" test="copyread" file="customer.cpy"
-       01  CUSTOMER-REC.
-           05  CUST-ID        PIC 9(4).
-           05  CUST-NAME      PIC X(8).
-           05  BALANCE        PIC S9(5)V99 SIGN LEADING SEPARATE.
-```
-
-```lina title="read-customers.lina" test="copyread"
-input payload: Any format application/flatfile schemaPath="customer.cpy"
-output application/json
----
-payload map (customer) -> {
-  id: customer."CUST-ID",
-  name: customer."CUST-NAME",
-  balance: customer.BALANCE
-}
-```
-
-```json title="Output" test="copyread" output
-[
-  {
-    "id": 7,
-    "name": "ADA",
-    "balance": 1250.5
-  },
-  {
-    "id": 12,
-    "name": "GRACE",
-    "balance": -3.75
-  }
-]
-```
-
-Records with packed or binary fields are measured in bytes; read them from a binary file with a single-byte `encoding` such as `ISO-8859-1` or `IBM037`.
-
 ## Next steps
 
 - [Streaming](/lina/guide/streaming/): process large record files in constant memory.
 - [CSV](/lina/formats/csv/): delimited records.
-- [Data formats overview](/lina/formats/)
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

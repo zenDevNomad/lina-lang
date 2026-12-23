@@ -2,7 +2,7 @@
 title: Convert YAML configuration
 description: Edit YAML settings, flatten nested configuration into environment variables, and translate between YAML and JSON.
 sidebar:
-  order: 16
+  order: 14
 ---
 
 ## Problem
@@ -80,60 +80,15 @@ database:
 
 ## How it works
 
-- A YAML file reads into the same objects, arrays, strings and numbers as JSON, so the same selectors and functions apply.
 - `flatten` calls itself for nested objects, building names like `database_pool_max`; arrays become comma-separated values.
 - `reduce` folds the list of small objects that `pluck` returns into one object with `++`.
 - `with { … }` changes fields by their dotted path and leaves everything else as it was.
-- `output text/plain` writes a string as it is, which suits line-based formats like `.env` files.
+- `output text/plain` writes the finished string without quotes.
 
 ## Variations
 
-### YAML without the document header
-
-The YAML writer starts with a version line and a document marker. Turn them off with `writeDeclaration=false`:
-
-```json title="settings.json" test="nodecl" input
-{ "replicas": 3, "image": "shop:1.4.2" }
-```
-
-```lina title="plain.lina" test="nodecl"
-output application/yaml writeDeclaration=false
----
-payload
-```
-
-```yaml title="Output" test="nodecl" output
-replicas: 3
-image: shop:1.4.2
-```
-
-### YAML to JSON
-
-Changing the output directive is all it takes:
-
-```yaml title="app.yaml" test="tojson" input
-server:
-  port: 8080
-features: [search, wishlist]
-```
-
-```lina title="tojson.lina" test="tojson"
-output application/json
----
-payload
-```
-
-```json title="Output" test="tojson" output
-{
-  "server": {
-    "port": 8080
-  },
-  "features": [
-    "search",
-    "wishlist"
-  ]
-}
-```
+- **No document header:** `output application/yaml writeDeclaration=false` leaves out the `%YAML 1.2` line and `---`.
+- **JSON output:** with `output application/json` and `payload` as the body, the script writes the same data as JSON.
 
 ## Related
 

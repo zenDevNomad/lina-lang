@@ -1,82 +1,91 @@
 ---
 title: MuleSoft
-description: Validate and transform Mule events with the Lina connector, its bundled native workers and chunked stream transport.
+description: Install the Lina connector in a Mule 4 app, transform and validate payloads, handle errors and configure the connector.
 sidebar:
   order: 6
 ---
 
 import ThemeScreenshot from "../../../components/ThemeScreenshot.astro";
 
-The Lina connector adds **Transform** and **Check / Validate** to a Mule app.
-One Maven dependency includes both operations and the native Lina workers.
-The connector’s Maven version (`0.1.0`) is independent of the worker version.
-Leave `serveBinary` unset to use the bundled engine. To select a specific
-worker, set `serveBinary` to the absolute path of the [Lina executable](/lina/download/)
-on the host.
+The Lina connector runs Lina scripts inside Mule flows. It adds two operations:
 
-Each configuration starts a pool of `lina serve` processes outside Mule’s JVM.
-A worker crash can fail the current event. The connector replaces the worker
-and never retries a streamed request. The processes share the host’s available
-CPU, memory and disk. Compare the connector with DataWeave Transform Message on
-[small requests](/lina/benchmarks/flows/#small-requests) and [larger workloads](/lina/benchmarks/flows/#warm-flows).
+- **Transform** maps the payload to a new format or structure.
+- **Check / Validate** tests the payload against the types that a script declares.
 
-## Add the connector
+The connector includes the Lina engine, so you don't need to install anything else on the Mule server.
 
-Use Java 17 and Mule 4.9 or later. The JAR includes Linux and macOS binaries
-for ARM64 and x86-64, plus Windows x86-64. Check that the deployment environment
-allows child processes and temporary storage. If execution from the temporary
-directory is disabled, set `serveBinary` to an absolute path on an approved
-filesystem. The connector uses `lina serve` protocol 2. Use the bundled
-worker or the [0.1.0 CLI](/lina/download/) for your platform.
+## Requirements
 
-Clone [mule-lina-connector](https://github.com/zenDevNomad/mule-lina-connector)
-and run `./mvnw clean install` (`mvnw.cmd clean install` on Windows). The wrapper
-uses Maven 3.9.9. Add the installed artifact to the application’s dependencies.
-Rebuild any app that already uses this dependency to include the new JAR.
-CI agents need access to the same Maven artifact.
+- Mule 4.9 or later and Java 17.
+- Linux or macOS on x86-64 or ARM64, or Windows on x86-64.
+- Permission to start child processes and to write to the temporary directory. The connector runs Lina in separate processes, so check this first if you deploy to a managed platform.
 
-```xml title="pom.xml"
-<dependency>
-  <groupId>de.ralsr.lina</groupId>
-  <artifactId>mule-lina-connector</artifactId>
-  <version>0.1.0</version>
-  <classifier>mule-plugin</classifier>
-</dependency>
-```
+## Install the connector
 
-## Check an order before transforming it
+The connector is not on Maven Central yet. Build it once and install it in your local Maven repository:
 
-The [orders example](https://github.com/zenDevNomad/mule-lina-connector/tree/main/examples/orders-api)
-includes the XML namespace and schema declarations. Declare `Lina_Config` once
-and use it in both operations.
+1. Clone the connector and build it. The Maven wrapper downloads the right Maven version. On Windows, use `mvnw.cmd`.
+
+   ```sh
+   git clone https://github.com/zenDevNomad/mule-lina-connector.git
+   cd mule-lina-connector
+   ./mvnw clean install
+   ```
+
+2. Add the connector to the `pom.xml` of your Mule app.
+
+   ```xml title="pom.xml"
+   <dependency>
+     <groupId>de.ralsr.lina</groupId>
+     <artifactId>mule-lina-connector</artifactId>
+     <version>0.1.0</version>
+     <classifier>mule-plugin</classifier>
+   </dependency>
+   ```
+
+3. If a build server packages your app, publish the connector to the Maven repository that the server uses.
+
+To see a complete app first, open the [orders example](https://github.com/zenDevNomad/mule-lina-connector/tree/main/examples/orders-api). It contains a flow that validates and prices an order, its scripts and MUnit tests, and the XML namespace declarations that `lina:` elements need.
+
+## Transform the payload
+
+Declare one `lina:config` for the app and refer to it from each operation. This flow receives an order and renames the customer's keys:
 
 ```xml title="orders-api.xml"
-<configuration-properties file="app.properties"/>
 <lina:config name="Lina_Config"/>
 
 <flow name="process-order">
-  <lina:check config-ref="Lina_Config" target="validation"
-              scriptResource="lina/validate-order.lina"/>
-  <lina:transform config-ref="Lina_Config" scriptResource="lina/orders.lina"/>
+  <lina:transform config-ref="Lina_Config">
+    <lina:script><![CDATA[{
+      id: payload.orderId,
+      customer: mapKeysDeep(payload.customer, (key) -> camelize(key))
+    }]]></lina:script>
+  </lina:transform>
 </flow>
 ```
 
-**Keep the validation target.** By default, both operations replace the
-payload. `target="validation"` stores the validation result in `vars.validation`
-so the transform still receives the order. Use a repeatable stream when two
-processors read the same input.
-
-```lina title="src/main/resources/lina/validate-order.lina"
-%lina 0.1
-input payload: { orderId: String, subtotal: Number, customer: Object }
-output application/json
----
-{ ok: true }
+```json title="Payload before"
+{ "orderId": "A1", "subtotal": 100, "customer": { "first_name": "Ada" } }
 ```
 
-A nonnumeric subtotal raises `LINA:TYPE_ERROR`. To inspect the failure in the
-flow instead, set `failOnError="false"` and read `#[vars.validation.valid]`.
-Use `compileOnly="true"` to check the script without running it.
+```json title="Payload after"
+{
+  "id": "A1",
+  "customer": {
+    "firstName": "Ada"
+  }
+}
+```
+
+A script can read `payload`, `attributes` and `vars`. A script without a header, like this one, returns JSON. To return another format, start the script with a header such as `output application/xml` followed by `---`.
+
+### Keep a script in a file
+
+Put longer scripts under `src/main/resources` and name the file in `scriptResource`:
+
+```xml
+<lina:transform config-ref="Lina_Config" scriptResource="lina/orders.lina"/>
+```
 
 ```lina title="src/main/resources/lina/orders.lina"
 %lina 0.1
@@ -92,23 +101,20 @@ var rate = (prop("app.taxRate") default "0.20") as Number
 }
 ```
 
+The script imports `applyTax` from a second file:
+
 ```lina title="src/main/resources/modules/pricing.lina"
 %lina 0.1
 export var applyTax = (amount: Number, rate: Number): Number -> round((amount * (1 + rate)) * 100) / 100
 ```
 
-With `app.taxRate=0.20` in `src/main/resources/app.properties`, a subtotal of
-100 becomes 120. Modules resolve relative to the application resources, then
-`lina/`. Scripts can use `payload`, `attributes` and `vars`. Literal
-`prop("app.taxRate")` calls can read Mule properties when
-`resolveMuleProperties` is enabled. Supply computed property names explicitly
-through configuration defaults or operation properties.
+Lina looks for modules in `src/main/resources` and then in `src/main/resources/lina`.
 
-## Set flow variables
+`prop("app.taxRate")` reads the Mule property `app.taxRate`. This works when the script contains the property name as text. If the script computes the name, pass the property in the operation's `properties` or in `defaultProperties` of the configuration.
 
-For a short expression, put the script directly inside the operation.
-Use `target` to save a single result object, then read fields such as
-`#[vars.computed.total]` or `#[vars.computed.isVip]` downstream.
+### Save the result in a variable
+
+By default, the result replaces the payload. Set `target` to store it in a flow variable and keep the payload:
 
 ```xml
 <lina:transform config-ref="Lina_Config" target="computed">
@@ -119,44 +125,50 @@ Use `target` to save a single result object, then read fields such as
 </lina:transform>
 ```
 
-## Transform small JSON requests
+Later processors read the fields with `#[vars.computed.total]` and `#[vars.computed.isVip]`.
 
-For some inline scripts, the worker can compile a plan that the connector
-caches and runs directly in Java. It can filter an array of objects, select
-fields from a single object and count array items. The input must be UTF-8
-JSON in a byte array or a JDK `ByteArrayInputStream`. Input and output must
-each fit in 8 KiB.
+## Validate the payload
 
-For example, this script takes a single line item. The connector can
-calculate the total locally when both operands are signed 32-bit integers.
-It sends decimal prices and larger quantities to the worker.
+Declare the expected fields and their types in a script:
 
-```json test="line-item" input title="Input"
-{"id":"A7","qty":3,"priceCents":125}
-```
-
-```lina test="line-item" title="Inline script"
+```lina title="src/main/resources/lina/validate-order.lina"
 %lina 0.1
-input payload application/json
-output application/json indent=false
+input payload: { orderId: String, subtotal: Number, customer: Object }
+output application/json
 ---
-{ id: payload.id, totalCents: payload.qty * payload.priceCents }
+{ ok: true }
 ```
 
-```json test="line-item" output title="Output"
-{"id":"A7","totalCents":375}
+Run it before the transform:
+
+```xml
+<lina:check config-ref="Lina_Config" target="validation"
+            scriptResource="lina/validate-order.lina"/>
+<lina:transform config-ref="Lina_Config" scriptResource="lina/orders.lina"/>
 ```
 
-The default execution limits support this optimization. If the input, script
-or limits prevent local execution, the connector sends the original request
-to a worker. Classpath scripts and explicit streaming also use a worker.
+Keep `target="validation"`. Without it, the validation result replaces the order before the transform can read it. Both operations read the payload, so it must be repeatable. Mule streams are repeatable unless you turned that off.
 
-## Stream a large payload
+An order with `"subtotal": "bad"` stops the flow with `LINA:TYPE_ERROR`. To continue and decide in the flow, set `failOnError="false"` and read `#[vars.validation.valid]`.
 
-The connector sends streams and byte arrays to workers in binary chunks.
-Small in-memory inputs can travel in one frame without Base64
-conversion. You can also request chunking with `streaming="true"` on the
-operation, `streaming=true` on the payload input or `deferred=true` on the output.
+## Handle errors
+
+Both operations raise these error types, which you can use in `on-error-continue` and `on-error-propagate`:
+
+| Error type | Cause |
+| --- | --- |
+| `LINA:SYNTAX` | The script cannot be parsed. |
+| `LINA:COMPILATION` | The script does not compile, for example because an import is missing. |
+| `LINA:TYPE_ERROR` | A value does not have the expected type. |
+| `LINA:FORMAT_ERROR` | The input or output is not valid in its data format. |
+| `LINA:TIMEOUT` | The script or its worker process took too long. |
+| `LINA:LIMIT_EXCEEDED` | The script exceeded a memory, step, call depth or output limit. |
+| `LINA:RUNTIME` | Another error occurred while the script ran. |
+| `LINA:BACKEND` | A script file could not be loaded, or a worker process failed. |
+
+## Process large payloads
+
+Lina can read a large JSON array one record at a time instead of loading all of it. Declare the payload with `streaming=true`:
 
 ```lina title="src/main/resources/lina/stream-filter.lina"
 %lina 0.1
@@ -167,55 +179,84 @@ output application/json
   map (item) -> { id: item.id, doubled: item.amount * 2 }
 ```
 
-```xml
-<lina:transform config-ref="Lina_Config"
-                scriptResource="lina/stream-filter.lina"/>
-```
+This works for steps that need one record at a time, such as `filter` and `map`. Sorting needs the whole input in memory. [Streaming large inputs](/lina/guide/streaming/) lists what can stream. After a transform, `#[attributes.streamed]` tells you whether it did.
 
-A filter can process records as they arrive. A global sort may need the whole
-input. See [Streaming large inputs](/lina/guide/streaming/) for the supported
-plans. Transform attributes report whether the plan streamed.
+The next processor starts when the transform has finished. Results above 2 MiB are written to a temporary file, which is deleted when the result stream is closed.
 
-The operation completes before the next processor receives its result.
-For JSON results up to 2 MiB, the connector returns repeatable bytes with
-the JSON media type. Explicit streaming or deferred output keeps the stream
-interface. On the chunked path, larger results spill to a temporary file
-that disappears when the stream closes. Mule may also buffer repeatable
-streams. Streams nested in variables must be repeatable and at most 2 MiB
-each. Pass large inputs as the payload.
+Pass large data as the payload. A stream inside a flow variable can hold at most 2 MiB.
 
-## Anypoint Studio and Anypoint Code Builder
+## Use Anypoint Studio or Code Builder
 
-Use the Transform operation’s script editor or reference a `.lina` file.
-The following screenshots show the editor workflow in earlier builds.
+In Studio, drag **Transform** from the Lina module in the Mule Palette. Write the script in **Lina Script**, or select a file in **Script Resource**.
 
 <ThemeScreenshot
   light="/images/connector/studio-transform-light.png"
   dark="/images/connector/studio-transform-dark.png"
-  alt="Anypoint Studio 7.24 showing the Lina module in the Mule Palette, a process-orders-flow canvas, and the Transform Order properties panel."
+  alt="Anypoint Studio with the Lina module in the Mule Palette, a flow that validates and transforms an order, and the script in the properties of the Transform operation."
 >
-  <strong>Mule Palette, Message Flow &amp; <code>&lt;lina:transform&gt;</code>.</strong> Write scripts inline in the multi-line <code>@Text</code> editor or reference an external <code>.lina</code> file in <code>src/main/resources</code>.
+  The orders example in Anypoint Studio. The screenshot shows an earlier build with a third operation, Stream Transform, which is now part of Transform.
 </ThemeScreenshot>
 
-<ThemeScreenshot
-  light="/images/connector/acb-vscode-light.png"
-  dark="/images/connector/acb-vscode-dark.png"
-  alt="Anypoint Code Builder in VS Code showing the Mule XML Canvas Viewer for orders-api.xml on the left and lina/orders.lina with Lina LSP syntax highlighting on the right."
-  lazy
->
-  <strong>Anypoint Code Builder (VS Code).</strong> Externalizing scripts into <code>src/main/resources/lina/*.lina</code> pairs ACB's Mule XML Canvas Viewer with Lina's VS Code language server (<code>lina-lsp</code>) for syntax highlighting, standard library completions, type hover, and live diagnostics.
-</ThemeScreenshot>
+In Code Builder, keep scripts in `.lina` files and install the [Lina extension for VS Code](/lina/tools/editors/). It adds highlighting, completion and error messages while you type.
 
-## Configuration reference
+## Worker processes
 
-| Tab | Key settings |
+Each `lina:config` starts at least four Lina processes, called workers, when the app starts. Set `servePoolSize` to choose the number. One worker runs one script at a time.
+
+- **Memory:** `maxMemoryBytes` limits a single run, not the whole process. Allow for the memory of all workers in addition to the memory of Mule.
+- **Crashes:** if a worker crashes, the connector starts a new one. It repeats the request once, unless the payload was streamed to the worker, as Mule streams and large byte arrays are. In that case, the event fails with `LINA:BACKEND`.
+- **Blocked temporary directory:** if the server does not allow programs to run from there, put the [Lina 0.1.0 executable](/lina/download/) in an allowed directory and set `serveBinary` to its absolute path.
+
+To compare the speed and memory use with DataWeave, see the [benchmarks](/lina/benchmarks/flows/).
+
+## Settings
+
+Set these attributes on `lina:config`. All of them are optional.
+
+### General
+
+| Setting | Meaning |
 | --- | --- |
-| **General** | `modulePaths` (defaults to `src/main/resources` first, then `lina/`), `resolveMuleProperties`, `defaultProperties` |
-| **Language & Security** | `languageVersion`, `defaultOutputMediaType`, `autoHeader`, `defaultTimeZone`, `untrusted`, `fixedClockIso`, `randomSeed`, `captureLogsInAttributes` |
-| **Limits** | `timeoutMs`, `maxMemoryBytes`, `maxSteps`, `maxCallDepth`, `maxStringBytes`, `maxCollectionLen`, `maxOutputBytes`, `maxJsonDepth`, `scriptCacheSize` |
-| **Worker Pool** | `serveBinary` (optional absolute path), `servePoolSize`, `serveRequestTimeoutMs`, `serveBorrowTimeoutMs`, `serveRetries`, `serveModuleDirectories` |
+| `modulePaths` | Resource directories to import modules from. Default: the resource root, then `lina`. |
+| `resolveMuleProperties` | Lets `prop` read Mule properties. Default: `true`. |
+| `defaultProperties` | Extra properties for `prop`. |
 
-By default, each configuration starts one worker for every two processors
-visible to Mule, rounded up to between four and six workers. Set `servePoolSize`
-to choose a specific count. Include the memory of each worker when sizing
-the deployment.
+### Language and security
+
+| Setting | Meaning |
+| --- | --- |
+| `autoHeader` | Adds a header to scripts without `---`. Default: `true`. |
+| `languageVersion` | Language level in the added header. Default: `0.1`. |
+| `defaultOutputMediaType` | Output format in the added header. Default: `application/json`. |
+| `defaultTimeZone` | Time zone of `now()`. Default: `UTC`. |
+| `untrusted` | Denies scripts access to properties and resources. Use it for scripts you did not write. Default: `false`. |
+| `fixedClockIso` | Fixed time for `now()`, for tests. |
+| `randomSeed` | Fixed seed for random values, for tests. |
+| `captureLogsInAttributes` | Also returns `log` output in `attributes.logMessages`. Default: `false`. |
+
+### Limits
+
+A script that exceeds a limit fails. In this table, `0` means no limit unless noted otherwise.
+
+| Setting | Meaning |
+| --- | --- |
+| `timeoutMs` | Time for one run, in milliseconds. `serveRequestTimeoutMs` still applies. Default: `30000`. |
+| `maxMemoryBytes` | Memory for one run. Default: `67108864` (64 MiB). |
+| `maxSteps` | Evaluation steps. Default: `0`. |
+| `maxCallDepth` | Nested function calls. `0` means the Lina default of 10,000. Default: `500`. |
+| `maxStringBytes` | Longest string. `0` means the Lina default of 256 MiB. Default: `0`. |
+| `maxCollectionLen` | Items in one array or object. `0` means the Lina default of 100,000,000. Default: `0`. |
+| `maxOutputBytes` | Size of the output. Default: `0`. |
+| `maxJsonDepth` | Nesting depth of JSON input. `0` means the Lina default of 1,000. Default: `1000`. |
+| `scriptCacheSize` | Number of compiled scripts to keep. The minimum is 1. Default: `256`. |
+
+### Worker pool
+
+| Setting | Meaning |
+| --- | --- |
+| `servePoolSize` | Number of workers. Default: at least 4. |
+| `serveRequestTimeoutMs` | Time before a worker that does not answer is replaced. Default: `30000`. |
+| `serveBorrowTimeoutMs` | Time to wait for a free worker. `0` waits indefinitely. Default: `30000`. |
+| `serveRetries` | Retries after a worker crash. Streamed requests are not retried. Default: `1`. |
+| `serveModuleDirectories` | More directories to import modules from, outside the app. |
+| `serveBinary` | Absolute path of another Lina executable. Default: the included engine. |

@@ -73,12 +73,8 @@ payload
 | `encoding` | charset name | `UTF-8` | The output encoding. A character it cannot represent is written as a `\uXXXX` escape. |
 | `deferred` | Boolean | `false` | On the command line, write lines while the input is still being read, when the script streams. |
 
-## Streaming
-
-Because every line stands alone, NDJSON is the easiest format to stream. A script whose body is a `map` or `filter` pipeline over `payload` reads one line, writes its result and moves on, so memory use stays flat however large the file is. See [Streaming](/lina/guide/streaming/).
-
 ## Next steps
 
-- [JSON](/lina/formats/json/)
-- [Streaming](/lina/guide/streaming/)
-- [Data formats overview](/lina/formats/)
+- [Streaming](/lina/guide/streaming/): which scripts process a large file line by line.
+- [Process large files and split output](/lina/cookbook/stream-large-files/): a complete example.
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

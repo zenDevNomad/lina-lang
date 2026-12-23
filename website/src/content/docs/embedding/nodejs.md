@@ -47,10 +47,8 @@ result.text; // '{"total":3.5}'
 
 ## Compiling
 
-`compile` and `engine.compile` accept `timeoutMs` and `maxMemoryBytes` for compilation. Run limits are separate.
-
-- `lina.compile(source, options)` compiles with an engine of its own. Options: `name` (shown in errors), `moduleRoots` (directories imports may read) and `strictTypes`.
-- `new lina.Engine({ moduleRoots, strictTypes })` compiles many scripts with the same settings: `engine.compile(source, { name })`.
+- `lina.compile(source, options)` compiles with an engine of its own. Options: `name` (shown in errors), `moduleRoots` (directories imports may read), `strictTypes` (type errors in untyped code become errors), and `timeoutMs` and `maxMemoryBytes`, which limit the compilation only.
+- `new lina.Engine({ moduleRoots, strictTypes })` compiles many scripts with the same settings: `engine.compile(source, { name })`. It takes the same two limits.
 - `script.toBytes()` returns the compiled script; `lina.load(bytes)` loads it again without compiling.
 - `script.outputMediaType`, `script.inputs` and `script.source` describe the script.
 
@@ -70,26 +68,6 @@ const out = await script.evaluateAsync({ payload: { items: [{ price: 2 }, { pric
 
 Numbers that a JavaScript `number` cannot hold exactly come back as `lina.Decimal`, and dates, times and periods as small immutable classes (`lina.LocalDate`, `lina.Period`, …) that print as ISO 8601.
 
-### Options
-
-Set `untrusted: true` in the options of `run`, `evaluate` or their async forms to deny access to host resources, nested scripts, properties and the environment.
-
-| Option | Meaning | Default |
-| --- | --- | --- |
-| `maxCallDepth` | Nested function calls, recursion included | 10 000 |
-| `maxSteps` | Evaluation steps | unlimited |
-| `maxStringBytes` | Longest string a run may build | 256 MiB |
-| `maxCollectionLen` | Most items in an array or object | 10^8 |
-| `maxOutputBytes` | Most bytes the output may have | unlimited |
-| `maxJsonDepth` | Deepest nesting the JSON reader accepts | 1 000 |
-| `maxMemoryBytes` | Most heap memory a run may hold, in bytes | unlimited |
-| `timeoutMs` | Wall-clock limit | none |
-| `timeZone` | IANA name, offset, `UTC` or `system` | UTC |
-| `now` | `now()` fixed to a `Date` or epoch milliseconds | the system clock |
-| `randomSeed` | Seed for `random` and `uuid` | system entropy |
-| `log` | `'none'`, `'stderr'`, or a function called with `{ level, prefix, text }` | `'none'` |
-| `signal` | An `AbortSignal`; aborting ends the run with `LR011` | none |
-
 ## Errors
 
 Errors are `lina.LinaError`, a subclass of `Error`, with `code`, `kind`, `line`, `column`, `module`, `help`, `dataPath` and `rendered` (the diagnostic with a source excerpt):
@@ -102,7 +80,23 @@ try {
 }
 ```
 
+## Options
+
+`run`, `evaluate` and their async forms take these options:
+
+| Option | Meaning | Default |
+| --- | --- | --- |
+| `timeoutMs` | Wall-clock limit | none |
+| `maxCallDepth`, `maxSteps`, `maxStringBytes`, `maxCollectionLen`, `maxOutputBytes`, `maxJsonDepth`, `maxMemoryBytes` | The other limits | see [Limits](/lina/reference/configuration/#limits) |
+| `untrusted` | Deny access to resources, nested scripts, properties and the environment | `false` |
+| `properties` | An object or `Map` with the values that `prop(name)` returns | none |
+| `timeZone` | IANA name, offset, `UTC` or `system` | UTC |
+| `now` | `now()` fixed to a `Date` or epoch milliseconds | the system clock |
+| `randomSeed` | Seed for `random` and `uuid` | system entropy |
+| `log` | `'none'`, `'stderr'`, or a function called with `{ level, prefix, text }` | `'none'` |
+| `signal` | An `AbortSignal`; aborting ends the run with `LR011` | none |
+
 ## Next steps
 
 - [WebAssembly](/lina/embedding/webassembly/): the engine without a native addon.
-- [Embedding overview](/lina/embedding/): limits and guarantees.
+- [Configuration](/lina/reference/configuration/): the same options on every host.

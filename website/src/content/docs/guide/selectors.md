@@ -7,21 +7,6 @@ sidebar:
 
 Selectors pick values out of objects, arrays and strings. They follow a value and chain from left to right: `payload.customer.address.city`.
 
-All examples on this page read this order:
-
-```json title="order.json"
-{
-  "id": "SO-3311",
-  "customer": { "name": "Lin Okafor", "email": null },
-  "lines": [
-    { "sku": "PEN-01", "qty": 12, "price": 1.5 },
-    { "sku": "INK-07", "qty": 3, "price": 4.25 },
-    { "sku": "PAD-20", "qty": 1, "price": 6 }
-  ],
-  "status": "open"
-}
-```
-
 ## Fields
 
 `.name` selects the value of a field. Any word may follow the dot, including words that are keywords elsewhere, such as `.type` or `.map`. Quote names that contain spaces or punctuation: `payload."ship-to"`. A quoted name is taken literally, so `payload."a#b"` and `payload."@id"` select the fields with those names, not a namespace or an attribute.
@@ -48,11 +33,11 @@ output application/json
 }
 ```
 
-A field that does not exist gives `null`, and so does any selector applied to `null`. That makes long paths safe to write; [Null handling](/lina/guide/null-handling/) shows how to supply defaults.
+A field that does not exist gives `null`, and so does any selector applied to `null`. A long path therefore never fails because a step is missing.
 
 ## Fields of every item
 
-A field selector on an array selects that field from every item. `.*name` selects every field called `name` in an object, which is how you collect repeated keys, such as repeated XML elements. `.*` alone gives all the values of an object.
+A field selector on an array selects that field from every item. `.*name` selects every field called `name` in an object, such as repeated XML elements. `.*` alone gives all the values of an object.
 
 ```lina test="projection"
 output application/json
@@ -114,7 +99,7 @@ output application/json
 
 ## Computed names
 
-`[expression]` with a string selects the field of that name, which lets a script choose the field at run time. `[(expression)]` does the same for any expression:
+`[expression]` selects the field whose name the expression gives, so a script can choose the field at run time. With parentheses inside the brackets, you can put `*`, `@` ([attributes](#xml-attributes-and-namespaces)) or `&` ([key-value pairs](#key-value-pairs)) in front: `[@("id")]` selects the attribute `id`.
 
 ```lina test="dynamic"
 output application/json
@@ -139,7 +124,7 @@ var field = "status"
 
 ## Filters
 
-`[? predicate]` keeps the items for which a function returns `true`:
+`[? predicate]` keeps the items for which a [lambda](/lina/guide/variables-and-functions/#lambdas), an inline function, returns `true`:
 
 ```lina test="filter"
 output application/json
@@ -186,66 +171,9 @@ output application/json
 }
 ```
 
-## Descendants
-
-`..name` searches the whole tree below a value and collects every field called `name`, at any depth:
-
-```lina test="descendants"
-output application/json
----
-payload..sku
-```
-
-```json title="catalog.json" test="descendants" input
-{ "catalog": { "pens": [{ "sku": "PEN-01" }, { "sku": "PEN-02" }], "paper": { "pads": [{ "sku": "PAD-20" }] } } }
-```
-
-```json title="Output" test="descendants" output
-[
-  "PEN-01",
-  "PEN-02",
-  "PAD-20"
-]
-```
-
-`..*name` collects every field called `name`, also when one object has several of them, as XML elements often do; `..name` takes the first such field of each object. `..@id`, `..&name`, `..^name` and `..#` apply the attribute, key-value, metadata and namespace selectors to every descendant: `payload..@id` lists the `id` attribute of every element that has one.
-
-```lina test="descendants-xml"
-output application/json
----
-{
-  firstNames: payload..name,
-  allNames: payload..*name,
-  ids: payload..@id
-}
-```
-
-```xml title="order.xml" test="descendants-xml" input
-<order id="7"><line id="1"><name>Pen</name><name>Blue pen</name></line><line id="2"><name>Pad</name></line></order>
-```
-
-```json title="Output" test="descendants-xml" output
-{
-  "firstNames": [
-    "Pen",
-    "Pad"
-  ],
-  "allNames": [
-    "Pen",
-    "Blue pen",
-    "Pad"
-  ],
-  "ids": [
-    "7",
-    "1",
-    "2"
-  ]
-}
-```
-
 ## Key-value pairs
 
-`.&name` keeps the field together with its key, as an object. It is handy for copying a field into a new object unchanged:
+`.&name` keeps the field together with its key, as an object. Use it to copy a field into another object:
 
 ```lina test="pairs"
 output application/json
@@ -262,55 +190,6 @@ payload.customer.&name ++ { orders: 4 }
   "name": "Lin Okafor",
   "orders": 4
 }
-```
-
-## Optional and required values
-
-Three postfix forms say what you expect of a value:
-
-| Form | Meaning |
-| --- | --- |
-| `x?.name` | Select `name` when `x` is present; `null` otherwise |
-| `x.name?` | `true` when the selection exists, `false` otherwise |
-| `x.name!` | Fail with an error when the value is missing or `null` |
-
-```lina test="presence"
-output application/json
----
-{
-  hasEmailField: payload.customer.email?,
-  hasPhoneField: payload.customer.phone?,
-  shipping: payload.shipping?.method
-}
-```
-
-```json title="order.json" test="presence" input
-{ "customer": { "name": "Lin Okafor", "email": null } }
-```
-
-```json title="Output" test="presence" output
-{
-  "hasEmailField": true,
-  "hasPhoneField": false,
-  "shipping": null
-}
-```
-
-Parentheses around a selection end the forgiving behaviour when an index, a range or `..` follows them: `payload.discount[0 to 1]` is `null`, but in `(payload.discount)[0 to 1]` the range is applied to the value `null`, which fails.
-
-`!` turns a silent `null` into an error at the place where the data was missing:
-
-```lina test="required"
----
-payload.customer.phone!
-```
-
-```json title="order.json" test="required" input
-{ "customer": { "name": "Lin Okafor" } }
-```
-
-```text title="Error" test="required" error
-error[LR005]: the required selection is missing
 ```
 
 ## XML attributes and namespaces
@@ -381,6 +260,77 @@ ns inv http://example.com/invoice
 ```
 
 The [XML format page](/lina/formats/xml/) explains how elements, attributes and text map to values.
+
+## Descendants
+
+`..name` searches the whole tree below a value and collects every field called `name`, at any depth:
+
+```lina test="descendants"
+output application/json
+---
+payload..sku
+```
+
+```json title="catalog.json" test="descendants" input
+{ "catalog": { "pens": [{ "sku": "PEN-01" }, { "sku": "PEN-02" }], "paper": { "pads": [{ "sku": "PAD-20" }] } } }
+```
+
+```json title="Output" test="descendants" output
+[
+  "PEN-01",
+  "PEN-02",
+  "PAD-20"
+]
+```
+
+`..*name` collects every field called `name`, also when one object has several of them, as XML elements often do; `..name` takes the first such field of each object. `..@id`, `..&name`, `..#` and `..^name` apply the attribute, key-value, namespace and [metadata](/lina/guide/metadata/) selectors to every descendant: `payload..@id` lists the `id` attribute of every element that has one.
+
+```lina test="descendants-xml"
+output application/json
+---
+{
+  firstNames: payload..name,
+  allNames: payload..*name,
+  ids: payload..@id
+}
+```
+
+```xml title="order.xml" test="descendants-xml" input
+<order id="7"><line id="1"><name>Pen</name><name>Blue pen</name></line><line id="2"><name>Pad</name></line></order>
+```
+
+```json title="Output" test="descendants-xml" output
+{
+  "firstNames": [
+    "Pen",
+    "Pad"
+  ],
+  "allNames": [
+    "Pen",
+    "Blue pen",
+    "Pad"
+  ],
+  "ids": [
+    "7",
+    "1",
+    "2"
+  ]
+}
+```
+
+## Optional and required values
+
+Three forms say what you expect of a value:
+
+| Form | Meaning |
+| --- | --- |
+| `x?.name` | Select `name` when `x` is present; `null` otherwise |
+| `x.name?` | `true` when the selection exists, `false` otherwise |
+| `x.name!` | Fail with an error when the value is missing or `null` |
+
+[Null handling](/lina/guide/null-handling/) shows each form with an example.
+
+Parentheses around a selection make a difference when a range or `..` follows them: `payload.discount[0 to 1]` is `null`, but in `(payload.discount)[0 to 1]` the range is applied to the value `null`, which fails.
 
 ## Next steps
 

@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-`lina repl` is an interactive session: type an expression and see its value at once. It is the quickest way to poke at an unfamiliar input file or to work out a tricky selector before it goes into a script.
+`lina repl` is an interactive session: type an expression and see its value at once. Use it to look around in an unfamiliar input file, or to work out a selector before you put it in a script.
 
 ```text
 lina repl [--path DIR[:DIR...]] [FILE]
@@ -51,7 +51,7 @@ An entry continues on the next line while a bracket or string is still open, or 
 | `:input NAME FILE [MIME]` | Bind an input. The format comes from the file's extension; a media type or a bare extension such as `csv` overrides it. |
 | `:inputs` | List the bound inputs with their format and size. |
 | `:type EXPR` | Run `EXPR` and print the type of its value. |
-| `:output MIME` | Set the format results are printed in, such as `json`, `application/xml` or `application/csv`. Set it at the start of a session; `json` is a good default. |
+| `:output MIME` | Set the format results are printed in, such as `json`, `application/xml` or `application/csv`. |
 | `:load FILE` | Load a script: keep its header and run its body, if it has one. The file's directory becomes a module directory, and in a project with a `lina.toml` its dependencies become importable too. |
 | `:show` | Print the script that entries currently run in. |
 | `:reset` | Clear the header and the inputs. |

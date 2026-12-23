@@ -24,7 +24,10 @@ Mappings become objects, sequences become arrays, and plain scalars are typed by
 | `.inf`, `-.inf`, `+.inf`, `.nan` (also `.Inf`, `.INF`, `.NaN`, `.NAN`) | an error: Lina numbers are exact decimals and have no infinity or NaN. Quote the scalar to read it as text. |
 | everything else, including dates like `2024-05-02`, `0X1F` and `1_000` | String |
 
-Quoted scalars and block scalars (`|`, `>`) are always strings; `'it''s'` reads as `it's`. Mapping keys are their text, so `1: one` has the key `"1"`. A repeated key in one mapping is an error. A plain `<<` key merges a mapping into its own: `<<: *base` adds the entries of the anchored mapping, and `<<: [*a, *b]` those of several, the earlier ones winning; the mapping's own keys always win. A quoted `"<<"` is an ordinary key. Anchors and aliases are expanded, and an anchor may be reused as often as needed. Each expansion adds the nodes of the anchored value to a count that `maxEntityCount` limits (a million by default), which stops documents that blow up through nested aliases. An alias refers to an anchor of its own document.
+- Quoted scalars and block scalars (`|`, `>`) are always strings; `'it''s'` reads as `it's`.
+- Mapping keys are their text, so `1: one` has the key `"1"`. A repeated key in one mapping is an error.
+- Anchors and aliases are expanded. An alias refers to an anchor of its own document.
+- A plain `<<` key merges a mapping into its own: `<<: *base` adds the entries of the anchored mapping, and `<<: [*a, *b]` those of several, the earlier ones winning. The mapping's own keys always win. A quoted `"<<"` is an ordinary key.
 
 A file with several documents separated by `---` reads as an array of documents.
 
@@ -99,11 +102,15 @@ payload.nightly
 
 | Property | Values | Default | Meaning |
 | --- | --- | --- | --- |
-| `maxEntityCount` | Number | `1000000` | The most nodes alias expansions may add to the document, counting every node of each expanded value; `-1` removes the limit. |
+| `maxEntityCount` | Number | `1000000` | The most nodes that expanding aliases may add to the document, a guard against documents that grow through nested aliases. `-1` removes the limit. |
 
 ## Writing YAML
 
-The writer starts with a `%YAML 1.2` line and `---`, then writes the value in block style with two-space indentation. Strings are written plain when that reads back as the same string, and in double quotes otherwise, so `"1.10"` or `"true"` keep their type. Multi-line strings become literal block scalars. Characters are written as they are, accents and emoji included; only control characters and characters the output `encoding` cannot represent are escaped (`\xE9`, `\u20AC`, `\U0001F600`) inside double quotes. Every scalar sits on its key's line, dates included; a Binary is written as base64 text, as in JSON. An object inside an array starts on the dash's line (`- name: a`).
+The writer starts with a `%YAML 1.2` line and `---`, then writes the value in block style with two-space indentation:
+
+- A string is written plain when it reads back as the same string, and in double quotes otherwise, so `"1.10"` and `"true"` stay strings. A multi-line string becomes a literal block scalar.
+- Accents and emoji are written as they are. Control characters, and characters the `encoding` cannot represent, are escaped inside double quotes (`\xE9`, `\u20AC`).
+- Dates are written as their text, and a Binary as Base64 text.
 
 ```lina title="config.lina" test="write"
 output application/yaml
@@ -158,4 +165,4 @@ tags:
 
 - [JSON](/lina/formats/json/): the same data model in JSON.
 - [Values and types](/lina/guide/values-and-types/): converting strings to dates and numbers.
-- [Data formats overview](/lina/formats/)
+- [Data formats overview](/lina/formats/): how input and output formats are chosen.

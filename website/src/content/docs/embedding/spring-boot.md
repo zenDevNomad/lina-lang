@@ -38,7 +38,9 @@ class Orders {
 }
 ```
 
-`LinaScripts` compiles a script on first use, caches it and shares it between threads. Its methods are `run(location, LinaInput)`, `run(location, Map<String, LinaInput>)`, `evaluate(location, Map<String, ?>)` (Java objects out), `script(location)` and `evict(location)`. A script that does not compile throws `LinaException` and is not cached; a location without a resource throws `IllegalArgumentException`.
+`LinaScripts` compiles a script on first use, caches it and shares it between threads. Its methods are `run(location, LinaInput)`, `run(location, Map<String, LinaInput>)`, `evaluate(location, Map<String, ?>)` (Java objects out), `script(location)` and `evict(location)`. A location without a resource throws `IllegalArgumentException`.
+
+A script that does not compile, or fails at run time, throws `LinaException`; see [Errors](/lina/embedding/java/#errors). A script that failed to compile is not cached, so the next call compiles it again.
 
 ## Beans
 
@@ -59,14 +61,7 @@ Each bean backs off when your application defines its own of the same type.
 | `lina.backend` | `ffm` | `ffm` (native library) or `wasm` (needs `lina-java-wasm`). |
 | `lina.module-paths` | none | Where scripts import modules from: directories, or `classpath:prefix` for modules inside jars. |
 | `lina.time-zone` | UTC | The zone of `now()`: an IANA name, an offset, `UTC` or `system`. |
-| `lina.limits.max-call-depth` | 10000 | Nested calls per run. |
-| `lina.limits.max-steps` | unlimited | Evaluation steps per run. |
-| `lina.limits.max-string-bytes` | 256MB | Longest string a run may build. |
-| `lina.limits.max-collection-len` | 10^8 | Largest array or object. |
-| `lina.limits.max-output-bytes` | unlimited | Most bytes of a run's output, such as `10MB`. |
-| `lina.limits.max-memory-bytes` | unlimited | Most heap memory a run may hold, such as `512MB`. |
-| `lina.limits.max-json-depth` | 1000 | Deepest nesting the JSON reader accepts. |
-| `lina.limits.timeout` | none | Wall-clock limit per run, such as `5s`. |
+| `lina.limits.*` | Lina's defaults | The [limits](/lina/reference/configuration/#limits) of each run: `max-call-depth`, `max-steps`, `max-string-bytes`, `max-collection-len`, `max-output-bytes`, `max-json-depth`, `max-memory-bytes` and `timeout`. Sizes can have a unit, such as `10MB`. |
 | `management.health.lina.enabled` | `true` | The `lina` health indicator. |
 
 ```yaml title="application.yaml"
@@ -86,5 +81,5 @@ The `lina` health indicator compiles and runs a one-line script with the configu
 
 ## Next steps
 
-- [Java](/lina/embedding/java/): the API underneath.
+- [Java](/lina/embedding/java/): `LinaInput`, `LinaResult` and the other types.
 - [Testing](/lina/tools/testing/): test the scripts themselves with `lina unit`.

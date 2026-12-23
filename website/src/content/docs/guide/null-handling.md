@@ -5,7 +5,9 @@ sidebar:
   order: 7
 ---
 
-Real data has gaps: a field that is sometimes absent, an explicit `null`, an empty CSV cell. Lina treats a missing field and `null` the same way, and gives you a few small tools to decide what should happen.
+A missing field and an explicit `null` give the same value in Lina: `null`. This page shows how `null` moves through a script and how to replace it, require a value or leave a field out.
+
+An empty CSV cell is different. It is the empty text `""`, unless the input declares a type that allows `null`; see [Typed text inputs](/lina/guide/script-structure/#typed-text-inputs).
 
 ## Missing data becomes `null`
 
@@ -50,7 +52,7 @@ error[LR001]: `+` cannot take null and Number `1`
 
 ## Defaults with `??`
 
-`a ?? b` gives `b` when `a` is `null`. `default` is a synonym that some people find easier to read in long paths.
+`a ?? b` gives `b` when `a` is `null`, and also when `a` fails because of a bad conversion (`"x" as Number ?? 0`) or a `null` operand (`(payload.qty + 1) ?? 0`). `default` does the same but binds more loosely (see [Precedence](/lina/guide/operators/#precedence)).
 
 ```lina test="defaults"
 output application/json
@@ -100,11 +102,11 @@ output application/json
 }
 ```
 
-`x?.name` is the optional member selector: it selects `name` when `x` is there and gives `null` otherwise. Since selectors on `null` already give `null`, it mostly serves to state the intent; with a declared type it also tells the checker that `x` may be missing.
+`x?.name` is the optional member selector: it selects `name` when `x` is there and gives `null` otherwise. A selector on `null` gives `null` anyway, so the result is the same as for `x.name`. The difference is for the reader and the checker: `?.` says that `x` may be missing.
 
 ## Requiring a value
 
-A postfix `!` says that a value must be there. When the selection is missing, or is a field present with the value `null`, the script stops with error `LR005` at that spot, instead of writing `null` into the output and failing somewhere downstream. Like `?`, it follows a selector such as `.name` or `[0]`:
+A postfix `!` says that a value must be there. When the selection is missing, or is a field present with the value `null`, the script stops with error `LR005`, so no `null` reaches the output. Like `?`, it follows a selector such as `.name` or `[0]`:
 
 ```lina test="required"
 output application/json

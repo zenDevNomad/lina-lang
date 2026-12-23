@@ -1,13 +1,13 @@
 ---
 title: Filter records by a date range
-description: Keep the records whose date falls inside a range, parse dates written in other formats, and bucket records by month.
+description: Keep the records whose date falls inside a range, take the range from parameters, and parse dates in other formats.
 sidebar:
-  order: 7
+  order: 10
 ---
 
 ## Problem
 
-From a list of support tickets, you need the ones opened in the first quarter of 2025. The range comes in as parameters, so it should not be hard-coded in the filter.
+From a list of support tickets, you need the ones opened in the first quarter of 2025.
 
 ## Solution
 
@@ -46,9 +46,8 @@ payload filter (ticket) -> inRange(ticket.opened as DateTime as Date)
 
 ## How it works
 
-- JSON has no date type, so `as DateTime` turns the text into a date-time value. Comparing values rather than strings works for any format and for different time zones.
+- JSON has no date type, so `as DateTime` turns the text into a value that can be compared.
 - Converting the date-time `as Date` drops the time of day, so the last day of the range counts in full: `T-955`, opened late on 31 March, is kept.
-- The bounds and the test live in header variables; the body only states which records to keep.
 
 ## Variations
 

@@ -1,6 +1,6 @@
 ---
 title: Rename and reshape keys
-description: Turn records with one key layout into another, renaming fields, nesting flat fields and flattening nested ones.
+description: Rename fields, group flat fields into nested objects and change the style of keys.
 sidebar:
   order: 1
 ---
@@ -58,9 +58,8 @@ payload map (contact) -> {
 ## How it works
 
 - `map` runs the lambda once per record and collects the results into a new array.
-- The object literal in the lambda body *is* the new layout: each field names an output key and computes its value from the input.
+- The object in the lambda body is the new layout: each field names an output key and computes its value from the input.
 - A backtick string is a template; `${…}` inserts the value of an expression.
-- Nesting is just a nested object literal.
 
 ## Variations
 

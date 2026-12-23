@@ -2,12 +2,12 @@
 title: Deduplicate records
 description: Remove duplicate values or records, keep the first or the latest record per key, and find the duplicates.
 sidebar:
-  order: 5
+  order: 9
 ---
 
 ## Problem
 
-A sign-up export contains the same person several times, sometimes with different capitalisation of the e-mail address. You want one record per address.
+A sign-up export contains the same person several times, sometimes with different capitalization of the email address. You want one record per address.
 
 ## Solution
 

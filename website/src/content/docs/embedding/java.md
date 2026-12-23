@@ -68,7 +68,7 @@ The script prints `{"total":3.5}`. When using the native backend, start the JVM 
 | --- | --- |
 | `Lina` | `engine()`, `engine(Path... moduleRoots)`, `builder()` and `version()`. |
 | `LinaEngine.Builder` | `moduleRoots(Path...)`, `moduleResolver(LinaModuleResolver)`, `backend(Backend)` and `build()`. |
-| `LinaEngine` | `compile(source)`, `compile(source, name, limits)`, `compile(source, name)` (a name ending in `.lina` makes header-less source Lina), `load(byte[] program)`. |
+| `LinaEngine` | `compile(source)`, `compile(source, name)`, `compile(source, name, limits)` and `load(byte[] program)`. Error messages show the name. |
 | `LinaScript` | `run(LinaInput payload)`, `run(Map<String, LinaInput> inputs)`, overloads with `LinaRunOptions`; `run(InputStream payload, mime, OutputStream out)` streams; `evaluate(Map<String, ?> inputs)` returns Java objects; `toBytes()` returns the compiled program. |
 | `LinaInput` | `json(String)`, `of(String, mime)`, `of(byte[], mime)`, and `value(Object)` for a Java object. |
 | `LinaResult` | `bytes()`, `text()`, `mediaType()`. |
@@ -77,11 +77,11 @@ The script prints `{"total":3.5}`. When using the native backend, start the JVM 
 | `LinaCancellation` | `create()`, then `cancel()` from any thread. |
 | `LinaException` | `code()`, `kind()`, `line()`, `column()`, `module()`, `help()`, `dataPath()`, `rendered()`. |
 
+## Errors
+
+A script that does not compile or fails at run time throws `LinaException`. Match on `code()`, which is [stable](/lina/reference/error-codes/), not on the message:
+
 ```java
-LinaRunOptions options = LinaRunOptions.builder()
-        .limits(LinaLimits.builder().timeout(Duration.ofSeconds(2)).maxCallDepth(500).build())
-        .timeZone("Europe/Berlin")
-        .build();
 try {
     script.run(Map.of("payload", LinaInput.of(csv, "application/csv")), options);
 } catch (LinaException e) {
@@ -89,7 +89,21 @@ try {
 }
 ```
 
-Use `engine.compile(source, name, limits)` to apply the timeout and memory limit of a `LinaLimits` to compilation. A zero timeout sets no deadline. The script starts each run with a separate budget. `LinaRunOptions.builder().untrusted(true).build()` denies access to host resources, nested scripts, properties and the environment. The native and WebAssembly backends apply the same rules.
+## Options and limits
+
+`LinaRunOptions` sets the options of a run. Without it, a run has the [default limits](/lina/reference/configuration/#limits) and the time zone UTC:
+
+```java
+LinaRunOptions options = LinaRunOptions.builder()
+        .limits(LinaLimits.builder().timeout(Duration.ofSeconds(2)).maxCallDepth(500).build())
+        .timeZone("Europe/Berlin")
+        .property("app.host", "shop.example.com")
+        .build();
+```
+
+A script reads the property with `prop("app.host")` from `lina::Runtime`. For scripts you do not trust, `untrusted(true)` denies access to resources, nested scripts, properties and the environment.
+
+`engine.compile(source, name, limits)` applies the timeout and the memory limit of a `LinaLimits` to compilation. Each run then starts with its own budget.
 
 ## Java objects in and out
 
@@ -145,13 +159,15 @@ LinaEngine engine = LinaEngine.builder()
 LinaEngine engine = LinaEngine.builder().backend(Backend.WASM).build();
 ```
 
-Use `-Dlina.backend=wasm` to select this backend for every engine. Runs take 10 to 30 times as long as on FFM. The engine copies the files in its module directories into memory at startup. Imports, schema references and `classpath:` URLs use this snapshot. Rebuild the engine to pick up changes. The engine pool uses up to `lina.wasm.instances` instances, which defaults to the number of processors capped at four.
+To select this backend for every engine, start the JVM with `-Dlina.backend=wasm`. Runs take 10 to 30 times as long as on FFM. Up to four runs, or as many as there are processors if that is fewer, execute at the same time; `-Dlina.wasm.instances` changes the number.
+
+The engine copies its module directories into memory when it is built, so rebuild it after you change a module.
 
 ## Worker processes
 
-`de.ralsr.lina.serve` is a pure-Java client of [`lina serve`](/lina/tools/cli/#lina-serve). It needs only the `lina` executable. The pool replaces workers that crash or time out. Workers share the host’s CPU, memory and filesystem permissions.
+`de.ralsr.lina.serve` is a pure-Java client of [`lina serve`](/lina/tools/cli/#lina-serve). It needs only the [`lina` executable](/lina/download/). The pool replaces workers that crash or time out. Workers share the host's CPU, memory and file permissions.
 
-**Upgrade the client and worker together.** The [0.1.0 executable](/lina/download/) and the Java client built from the tag above use [protocol 2](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/serve.md), including chunked input and output with `runStream`. Protocol 1 clients and workers are incompatible with protocol 2.
+Client and executable must speak the same protocol version, so upgrade them together.
 
 ```java
 try (LinaServePool pool = LinaServePool.builder()
@@ -168,17 +184,7 @@ try (LinaServePool pool = LinaServePool.builder()
 
 Inputs travel as bytes in a data format; Java objects (`LinaInput.value`) are not supported here.
 
-## Properties in integrations
-
-Only share configuration that the script needs. Camel reads properties from `LinaRunOptions` unless you enable `resolveProperties` for trusted scripts. In Quarkus and Camel Quarkus you can share a single value in `application.properties`.
-
-```properties
-quarkus.lina.properties."app.host"=${app.host}
-```
-
-A script can read that setting with `prop("app.host")` from `lina::Runtime`. The timeout and memory limit apply to runtime compilation and start again for each run.
-
 ## Next steps
 
 - [Spring Boot](/lina/embedding/spring-boot/), [Quarkus](/lina/embedding/quarkus/) and [Camel](/lina/embedding/camel/) build on this binding.
-- [Embedding overview](/lina/embedding/): limits and other guarantees.
+- [Configuration](/lina/reference/configuration/): every option and its default.
