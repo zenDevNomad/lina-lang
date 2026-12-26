@@ -10,9 +10,7 @@ editUrl: false
 
 [Download Lina](/lina/download/)
 
-## 0.2.1 (2026-12-26)
-
-This is the first published release in the 0.2 series. It fixes a workflow permissions error that prevented the 0.2.0 tag from producing packages.
+## 0.2.0 (2026-12-26)
 
 Repeated filters can now look up matching records by key. Existing scripts keep the same results and language level. Leave `%lina 0.1` in your scripts and upgrade `lina` and `lina-lsp` together.
 
