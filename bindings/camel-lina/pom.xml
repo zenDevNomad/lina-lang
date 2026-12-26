@@ -6,7 +6,7 @@
 
   <groupId>de.ralsr.lina</groupId>
   <artifactId>camel-lina</artifactId>
-  <version>0.2.0-SNAPSHOT</version>
+  <version>0.2.1-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>Camel :: Lina</name>
@@ -35,7 +35,7 @@
     <maven.compiler.release>25</maven.compiler.release>
     <!-- Match the Camel version used by Camel Quarkus. -->
     <camel.version>4.22.2</camel.version>
-    <lina.version>0.2.0-SNAPSHOT</lina.version>
+    <lina.version>0.2.1-SNAPSHOT</lina.version>
     <log4j.version>2.25.6</log4j.version>
   </properties>
 
