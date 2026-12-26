@@ -193,23 +193,26 @@ SO-1042,PMP-88,1
 
 --lina--` },
   { id: "binary", name: "Binary", lang: "text", rows: 7, project: write("application/octet-stream", "payload[0].order as Binary"), expected: `53 4f 2d 31 30 34 32           SO-1042` },
-  // What JSON doesn't have: attributes, repeated keys, dates and values with metadata.
-  { id: "lina", name: "Lina", lang: "lina", project: write("application/lina", `{ (payload map (l) -> {
+  // What JSON doesn't have: attributes, repeated keys, metadata, dates and periods.
+  { id: "lina", name: "DataWeave", lang: "lina", project: write("application/dw", `{ (payload map (l) -> {
   line @(order: l.order): {
     sku: l.sku,
     qty: l.qty as Number {unit: "pcs"},
-    due: |2026-12-31|
+    due: |2026-12-31|,
+    lead: |P7D|
   }
 }) }`), expected: `{
   line @(order: "SO-1042"): {
     sku: "VLV-10",
     qty: 2 as Number {unit: "pcs"},
-    due: |2026-12-31|
+    due: |2026-12-31|,
+    lead: |P7D|
   },
   line @(order: "SO-1042"): {
     sku: "PMP-88",
     qty: 1 as Number {unit: "pcs"},
-    due: |2026-12-31|
+    due: |2026-12-31|,
+    lead: |P7D|
   }
 }` },
 ];

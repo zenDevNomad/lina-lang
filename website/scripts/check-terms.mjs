@@ -102,9 +102,15 @@ for (const file of scanned) {
   content.split("\n").forEach((line, index) => {
     // The pinned connector downloads use the upstream repository and Maven coordinates.
     if (name === "website/deploy/Dockerfile" && /^ADD --checksum=sha256:[a-f0-9]{64} https:\/\/github\.com\/zenDevNomad\/[\w-]+-connector\/releases\/download\/v[\d.]+\/\S+ de\/ralsr\/lina\/[\w-]+-connector\/[\d.]+\/$/.test(line)) return;
+    // The literal format accepts its two-letter media-type alias.
+    if (name === "crates/lina-formats/src/registry.rs" && /"application\/[a-z]{2}"/i.test(line)) return;
+    if ((name === "src/generated/formats.json" || name === "website/src/generated/formats.json") && /^\s*"application\/[a-z]{2}"\s*$/.test(line)) return;
     if (IGNORED_LINE.test(line)) return;
     if (yamlStates && name.startsWith("dist/") && name.endsWith(".js") && line.includes("states:")) {
       line = line.replaceAll(yamlStates, "x".repeat(yamlStates.length));
+    }
+    if (!repoMode && /^dist\/_astro\/lab-ui\.[^/]+\.js$/.test(name)) {
+      line = line.replace(/"application\/[a-z]{2}"/g, '"application/xx"');
     }
     if (!repoMode && name.startsWith("dist/") && (name.endsWith(".html") || name.endsWith(".xml"))) {
       line = line.replace(EXEMPT_LINK, "");

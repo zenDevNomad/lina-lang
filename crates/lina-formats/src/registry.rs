@@ -186,7 +186,7 @@ static FORMATS: &[FormatInfo] = &[
         format: Format::Lina,
         mime: "application/lina",
         id: "lina",
-        aliases: &[],
+        aliases: &["application/dw"],
         suffix: None,
         any_type: true,
         extensions: &["lina"],
@@ -319,6 +319,8 @@ mod tests {
         );
         assert_eq!(format("lina"), Some(Format::Lina));
         assert_eq!(format("application/lina"), Some(Format::Lina));
+        assert_eq!(format("application/dw"), Some(Format::Lina));
+        assert_eq!(format("APPLICATION/DW"), Some(Format::Lina));
         assert_eq!(format("applicaton/json"), Some(Format::Json));
         assert_eq!(format("foo/csv"), Some(Format::Csv));
         assert_eq!(format("foo/yaml"), None);
