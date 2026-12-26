@@ -104,3 +104,11 @@ export function firstMatch(line) {
 
 /** Whether any line of `text` contains a forbidden term. */
 export const forbidden = (text) => text.split("\n").some((line) => firstMatch(line) !== null);
+
+// Only mask the generated hash of assets present in this Astro build.
+// Keep path and text positions intact for diagnostics.
+export function maskAssetHashes(line, assets) {
+  return line.replace(/_astro\/([\w.-]+)\.([\w-]{8})\.(js|css)\b/g, (path, name, hash, ext) =>
+    assets.has(path) ? `_astro/${name}.${"x".repeat(hash.length)}.${ext}` : path,
+  );
+}

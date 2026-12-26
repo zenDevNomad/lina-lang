@@ -11,7 +11,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { firstMatch } from "./terms.mjs";
+import { firstMatch, maskAssetHashes } from "./terms.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = join(site, "..");
@@ -79,13 +79,22 @@ if (repoMode) {
   base = site;
 }
 
+const assets = new Set();
+if (!repoMode) {
+  for (const file of scanned) {
+    const name = relative(base, file);
+    if (name.startsWith("dist/_astro/")) assets.add(name.slice("dist/".length));
+  }
+}
+const scan = (line) => firstMatch(assets.size && line.includes("_astro/") ? maskAssetHashes(line, assets) : line);
+
 const hits = [];
 let read = 0;
 for (const file of scanned) {
   // File and directory names count too, not only file contents.
   const name = relative(base, file);
   if (EXEMPT.test(name)) continue;
-  const named = firstMatch(name);
+  const named = scan(name);
   if (named) hits.push(`${name}: a forbidden term in the path, at column ${named.index + 1}`);
   const content = text(file);
   if (content === null) continue;
@@ -98,7 +107,7 @@ for (const file of scanned) {
     if (!repoMode && name.startsWith("dist/") && (name.endsWith(".html") || name.endsWith(".xml"))) {
       line = line.replace(EXEMPT_LINK, "");
     }
-    const found = firstMatch(line);
+    const found = scan(line);
     if (found) hits.push(`${relative(base, file)}:${index + 1}:${found.index + 1}: a forbidden term (${found.length} characters)`);
   });
 }

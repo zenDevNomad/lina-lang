@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { firstMatch, forbidden } from "./terms.mjs";
+import { firstMatch, forbidden, maskAssetHashes } from "./terms.mjs";
 
 const text = (...codes) => String.fromCharCode(...codes);
 const cap = (word) => word[0].toUpperCase() + word.slice(1);
@@ -104,4 +104,16 @@ test("the guard's own files do not spell the terms out", () => {
     const source = readFileSync(new URL(file, import.meta.url), "utf8");
     assert.equal(forbidden(source), false, file);
   }
+});
+
+test("only masks hashes of generated site assets", () => {
+  const path = `_astro/tutorial.astro.${cap(E1)}Y8Abcd.js`;
+  const named = path.replace("tutorial", E1);
+  const assets = new Set([path, named]);
+  assert.ok(firstMatch(path));
+  assert.equal(firstMatch(maskAssetHashes(`dist/${path}`, assets)), null);
+  assert.equal(firstMatch(maskAssetHashes(`<script src="/${path}">`, assets)), null);
+  assert.ok(firstMatch(maskAssetHashes(path, new Set())));
+  assert.ok(firstMatch(maskAssetHashes(named, assets)));
+  assert.equal(firstMatch(maskAssetHashes(`${path} ${E1}`, assets)).index, path.length + 1);
 });
