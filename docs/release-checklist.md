@@ -1,6 +1,6 @@
 # Lina Release Checklist
 
-Use this checklist for stable releases such as `v0.1.0`.
+Use this checklist for stable releases such as `v0.2.0`.
 
 ## Preconditions
 
@@ -39,7 +39,7 @@ Record anything that turns up as a `release-blocker` issue, or mark it as explic
 Push the release commit to `main`. Once its CI run and the local checks pass, follow these steps.
 
 1. Make sure the tagged commit is the one that passed the gate, with the release version and the `## <version>` entry in `CHANGELOG.md`.
-2. Create and push the annotated tag, for example `git tag -a v0.1.0 -m "Lina 0.1.0" && git push origin v0.1.0`.
+2. Create and push the annotated tag, for example `git tag -a v0.2.0 -m "Lina 0.2.0" && git push origin v0.2.0`.
 
 ## The release workflow
 
@@ -73,15 +73,18 @@ Secrets, all optional; the steps that need them are skipped without them. How to
 | `VSCE_PAT`, `OVSX_PAT` | `vscode-marketplaces`: the Visual Studio Marketplace and Open VSX |
 | (variable) `PYPI_TRUSTED_PUBLISHING` | `pypi`: trusted publishing of `ralsr-lina`, no secret |
 
-To rebuild the artifacts of an existing tag without publishing, run the workflow manually from the tag (`gh workflow run release.yml --ref v0.1.0`).
+To rebuild the artifacts of an existing tag without publishing, run the workflow manually from the tag (`gh workflow run release.yml --ref v0.2.0`).
 
 After the workflow finishes, check the release page, then verify one archive:
 
 ```sh
-gh release download v0.1.0 -p 'lina-0.1.0-x86_64-unknown-linux-musl.tar.gz' -p SHA256SUMS
+gh release download v0.2.0 -p 'lina-0.2.0-x86_64-unknown-linux-musl.tar.gz' -p SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
-gh attestation verify lina-0.1.0-x86_64-unknown-linux-musl.tar.gz --repo ralsr/lina
+gh attestation verify lina-0.2.0-x86_64-unknown-linux-musl.tar.gz --repo zenDevNomad/lina-lang
 ```
+
+Once the signed download manifest is on main, pin its full commit in the README Nix command.
+Run the **Test release packages** workflow on main. The Nix job compares the CLI and language server from that public reference with the workspace version.
 
 ## After the release
 

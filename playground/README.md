@@ -24,7 +24,7 @@ The standalone demo accepts the script and a single input in its URL fragment.
 index.html#script=<base64url>&input=<base64url>&name=payload&mime=application/json
 ```
 
-`script` and `input` are UTF-8 text in base64url without padding. All parameters except `script` are optional. The website uses [complete projects](../website/src/content/docs/tools/playground.md) that include all inputs and files.
+`script` and `input` are UTF-8 text in base64url without padding. All parameters except `script` are optional. The website uses [complete projects](https://lina.ralsr.de/playground/) that include all inputs and files.
 
 ## Files
 

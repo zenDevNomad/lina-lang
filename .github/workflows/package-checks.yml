@@ -83,12 +83,13 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - run: |
-          nix flake lock
-          nix build
-          version=$(jq -r .version website/src/generated/downloads.json)
+          # Check the exact public pin users copy, independently of its downloads manifest.
+          ref=$(grep -oE 'github:zenDevNomad/lina-lang/[0-9a-f]{40}' README.md)
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          nix build "$ref"
           result/bin/lina --version | grep -F "lina $version (commit "
           result/bin/lina-lsp --version | grep -F "lina-lsp $version (commit "
-          test "$(nix run . -- run '6 * 7')" = 42
+          test "$(nix run "$ref" -- run '6 * 7')" = 42
 
   attest:
     needs: [homebrew, windows, linux, nix]

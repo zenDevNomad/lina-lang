@@ -27,6 +27,12 @@ brew install zendevnomad/tap/lina
 
 For Windows, or without Homebrew, [download a signed archive](https://lina.ralsr.de/download/).
 
+For Nix on macOS and Linux, pin the commit that records the signed 0.2.0 downloads. The source tag predates those downloads and still installs 0.1.0.
+
+```sh
+nix run github:zenDevNomad/lina-lang/5252797f4a05b28208cde8ef38ae2f033cd3810d -- --version
+```
+
 To build both tools from this checkout, run `cargo install --locked --path crates/lina-cli` and `cargo install --locked --path crates/lina-lsp` with Rust 1.95 or newer.
 
 ## A quick example
