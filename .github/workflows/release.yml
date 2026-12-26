@@ -144,6 +144,12 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     name: ci
     needs: plan
+    # GitHub validates the permissions of every nested job, even though
+    # CI only deploys Pages on main pushes and never on manual releases.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     uses: ./.github/workflows/ci.yml
 
   dist-prep:
