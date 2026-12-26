@@ -41,7 +41,7 @@ With `--bin-dir`, the script looks for each target's binaries, by Rust target tr
 
 With `--bin-dir` both `lina-lsp` and `lina` (`.exe` for Windows targets) are required; a target that lacks one fails the run, or is skipped with `--skip-missing`. With only `--server`, `lina` is not bundled and the extension falls back to `lina.cliPath` or `lina` on `PATH`. Without `--server`, `--cli` or `--bin-dir`, the VSIX contains whatever is in `server/` already.
 
-Other options: `--target` may be repeated or take a comma-separated list; `--out <file>` names the VSIX of a single target (the default is `lina-vscode-<target>.vsix` in `--out-dir`, or the current directory); `--pre-release` marks a pre-release. Check a package with `unzip -Z1 lina-vscode-<target>.vsix | grep server/`.
+Other options: `--target` may be repeated or take a comma-separated list; `--out <file>` names the VSIX of a single target (the default is `lina-vscode-<target>.vsix` in `--out-dir`, or the current directory). Check a package with `unzip -Z1 lina-vscode-<target>.vsix | grep server/`.
 
 ## Secrets
 
@@ -79,4 +79,4 @@ The release workflow (`.github/workflows/release.yml`) does all of this on a `v*
    `vsce publish` accepts several package paths; `ovsx publish` takes one file per call.
 4. Check the listing on both marketplaces and install the published extension on at least one platform to confirm that the bundled server starts (`Lina Language Server` output channel).
 
-A pre-release is packaged with `--pre-release` added to `npm run package -- …` and attached to its GitHub release, but it is not published: both marketplaces take a version only once, and a candidate carries the final version (`0.1.0` for `0.1.0-rc1`), so publishing it would leave the final release unpublishable. See [docs/releasing.md](../../docs/releasing.md).
+The extension carries the same version as the CLI. See [docs/releasing.md](../../docs/releasing.md).

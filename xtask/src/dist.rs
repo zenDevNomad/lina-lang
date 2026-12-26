@@ -438,14 +438,10 @@ fn check_package_versions(root: &Path, version: &str) -> Result<()> {
 }
 
 /// The versions `file` may carry for a release of `version`. The Maven POMs
-/// may add `-SNAPSHOT`, which the release workflow drops. The Marketplace
-/// takes no prerelease suffix, so the extension carries the plain version
-/// (0.1.0 for 0.1.0-rc1) and is published with `--pre-release`.
+/// may add `-SNAPSHOT`, which the release workflow drops.
 fn accepted_versions(file: &str, version: &str) -> Vec<String> {
     if file.ends_with("pom.xml") {
         vec![format!("{version}-SNAPSHOT"), version.to_owned()]
-    } else if file.starts_with("editors/vscode/") {
-        vec![version.split('-').next().unwrap_or(version).to_owned()]
     } else {
         vec![version.to_owned()]
     }
@@ -583,17 +579,16 @@ mod tests {
     }
 
     #[test]
-    fn the_extension_carries_no_prerelease_suffix() {
+    fn only_maven_accepts_snapshot_versions() {
         let vscode = "editors/vscode/package.json";
-        assert_eq!(accepted_versions(vscode, "0.1.0-rc1"), ["0.1.0"]);
         assert_eq!(accepted_versions(vscode, "0.1.0"), ["0.1.0"]);
         assert_eq!(
-            accepted_versions("bindings/java/pom.xml", "0.1.0-rc1"),
-            ["0.1.0-rc1-SNAPSHOT", "0.1.0-rc1"]
+            accepted_versions("bindings/java/pom.xml", "0.1.0"),
+            ["0.1.0-SNAPSHOT", "0.1.0"]
         );
         assert_eq!(
-            accepted_versions("bindings/node/package.json", "0.1.0-rc1"),
-            ["0.1.0-rc1"]
+            accepted_versions("bindings/node/package.json", "0.1.0"),
+            ["0.1.0"]
         );
     }
 

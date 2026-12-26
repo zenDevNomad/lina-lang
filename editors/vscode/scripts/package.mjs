@@ -21,7 +21,7 @@
 // holds already.
 //
 // Other options: `--target` may be repeated or comma-separated, `--out`
-// names the file for a single target, `--pre-release` marks a pre-release.
+// names the file for a single target.
 
 import { spawnSync } from "node:child_process";
 import {
@@ -60,7 +60,6 @@ const { values } = parseArgs({
     "bin-dir": { type: "string" },
     out: { type: "string" },
     "out-dir": { type: "string" },
-    "pre-release": { type: "boolean" },
     "skip-missing": { type: "boolean" },
   },
 });
@@ -225,9 +224,6 @@ try {
     }
     const out = path.resolve(plan.out ?? path.join(outDir, `lina-vscode-${target}.vsix`));
     const args = ["package", "--target", target, "--out", out];
-    if (plan.preRelease) {
-      args.push("--pre-release");
-    }
     if (run(vsce, args, { cwd: root }) !== 0) {
       console.error(`${target}: vsce package failed`);
       failed = true;

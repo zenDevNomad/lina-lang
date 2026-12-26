@@ -67,7 +67,7 @@ export function findBinary(dirs, executable, isFile) {
   return undefined;
 }
 
-// Parses the command line into a plan: `{ targets, out, outDir, preRelease,
+// Parses the command line into a plan: `{ targets, out, outDir,
 // skipMissing, binDir, server, cli }`, or `{ error }`.
 export function planPackaging(values) {
   let targets;
@@ -90,7 +90,6 @@ export function planPackaging(values) {
     targets: [...new Set(targets)],
     out: values.out,
     outDir: values["out-dir"] || ".",
-    preRelease: Boolean(values["pre-release"]),
     skipMissing: Boolean(values["skip-missing"]),
     binDir: values["bin-dir"],
     server: values.server,
