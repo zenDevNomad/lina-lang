@@ -2,7 +2,6 @@
 // Stage the public site in a new directory. No repository files, compilers,
 // package managers or credentials are needed in the serving container.
 import { execFileSync } from "node:child_process";
-import { stageMaven } from "./stage-maven.mjs";
 import { verifyArgs } from "../src/lib/install.mjs";
 import { createHash } from "node:crypto";
 import { copyFileSync, cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -58,8 +57,6 @@ if (createHash("sha256").update(readFileSync(engine)).digest("hex") !== manifest
 for (const path of [engine, ...archives.map(item => join(downloads, item.file))]) {
   execFileSync("gh", verifyArgs(path), { stdio: "inherit" });
 }
-
-await stageMaven(join(site, "maven"));
 
 // Compress once on the build machine. Keep originals for clients that
 // don't request compression.

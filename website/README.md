@@ -64,13 +64,9 @@ From the root of this repository, run
 tools=$(mktemp -d)
 npm install --prefix "$tools" jsonata@2.3.3
 export JSONATA_PATH="$tools/node_modules/jsonata/jsonata.js"
-export MULE_CONNECTOR_DIR="$tools/connector"
-git clone --branch v0.2.0 --depth 1 https://github.com/zenDevNomad/mule-lina-connector.git "$MULE_CONNECTOR_DIR"
-git -C "$MULE_CONNECTOR_DIR" rev-parse HEAD # 005702d42a8df429011362fa01d1bbbd8297ae1e
-node website/scripts/run-benchmarks.mjs --with-mule "$tools/benchmarks.json"
-node website/scripts/run-load-benchmarks.mjs --smoke "$tools/load-smoke.json"
 ```
 
+Next, follow the [connector checkout and benchmark commands](scripts/run-benchmarks.mjs) at the top of the runner.
 For a publishable load study, omit `--smoke` and use a separate results file.
 Run both studies on the same machine and record the power and workload conditions.
 The full suite checks the bundled worker’s SHA-256 digest and uses that exact
@@ -299,10 +295,10 @@ payload.orders map (order) -> order.total
 
 ## Publish Maven artifacts
 
-Staging downloads the JVM repository ZIP from the Lina GitHub release and the
-plugin JAR and POM from the connector release. Add their SHA-256 digests to
-[`stage-maven.mjs`](scripts/stage-maven.mjs) when publishing a release. Keep
-previous entries so that builds pinned to older releases continue to resolve.
-Staging requires `unzip`. It verifies each input and writes Maven checksum files
-under `public/maven/de/ralsr/lina/`. Check the example apps with an isolated
-Maven cache, using `-C` for strict checksum validation.
+The [Dockerfile](deploy/Dockerfile) fetches the JVM repository ZIP and the
+connector JAR and POM from their GitHub releases during the image build.
+Pin each URL and SHA-256 digest with `ADD --checksum`. Retain earlier versions
+so existing builds keep resolving their dependencies. The builder writes
+Maven checksum files, and only the repository tree goes into the serving image.
+Test the example apps with an isolated Maven cache and `-C` for strict checksum
+validation against `https://lina.ralsr.de/maven/`.

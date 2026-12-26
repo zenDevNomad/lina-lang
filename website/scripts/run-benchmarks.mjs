@@ -6,9 +6,12 @@
 // refresh just the warm flows on the same host, or pass an output path to run
 // the CLIs separately. Use --with-mule for a full run at a custom path.
 
-// From the repository root with Java 17 and the tools listed on the page:
-//   node website/scripts/run-benchmarks.mjs --with-mule website/src/generated/benchmarks.json
-//   node website/scripts/run-load-benchmarks.mjs website/src/generated/load-benchmarks.json
+// From the repository root after setting up the tools in website/README.md:
+//   export MULE_CONNECTOR_DIR="$tools/connector"
+//   git clone --branch v0.2.0 --depth 1 https://github.com/zenDevNomad/mule-lina-connector.git "$MULE_CONNECTOR_DIR"
+//   git -C "$MULE_CONNECTOR_DIR" rev-parse HEAD # 005702d42a8df429011362fa01d1bbbd8297ae1e
+//   node website/scripts/run-benchmarks.mjs --with-mule "$tools/benchmarks.json"
+//   node website/scripts/run-load-benchmarks.mjs --smoke "$tools/load-smoke.json"
 // Set MULE_CONNECTOR_DIR if the connector is outside ../mule-lina-connector.
 // With Mule, the connector's bundled executable is also the measured CLI.
 // To measure an override, set serveBinary in a copy of the benchmark XML to

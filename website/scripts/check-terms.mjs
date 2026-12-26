@@ -100,6 +100,8 @@ for (const file of scanned) {
   if (content === null) continue;
   read++;
   content.split("\n").forEach((line, index) => {
+    // The pinned connector downloads use the upstream repository and Maven coordinates.
+    if (name === "website/deploy/Dockerfile" && /^ADD --checksum=sha256:[a-f0-9]{64} https:\/\/github\.com\/zenDevNomad\/[\w-]+-connector\/releases\/download\/v[\d.]+\/\S+ de\/ralsr\/lina\/[\w-]+-connector\/[\d.]+\/$/.test(line)) return;
     if (IGNORED_LINE.test(line)) return;
     if (yamlStates && name.startsWith("dist/") && name.endsWith(".js") && line.includes("states:")) {
       line = line.replaceAll(yamlStates, "x".repeat(yamlStates.length));

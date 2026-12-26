@@ -16,7 +16,6 @@ import { summarize } from "../src/lib/small-requests.ts";
 import manifest from "../src/generated/downloads.json" with {type:"json"};
 import { reports } from "../src/benchmarks.mjs";
 import { benchmarkWorker, checksum, connectorRevision } from "./benchmark-worker.mjs";
-import { releases } from "./stage-maven.mjs";
 import { production } from "../src/site.mjs";
 import formats from "../src/generated/formats.json" with {type:"json"};
 import { formats as shown, hosts } from "../src/lib/home.mjs";
@@ -128,16 +127,25 @@ test("the installation instructions use the current release",()=>{
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   const docs = "src/content/docs/";
   const guide = path => readFileSync(docs+path, "utf8");
-  assert.ok(releases.some(r => r.version === manifest.version));
+  const dockerfile = readFileSync("deploy/Dockerfile", "utf8");
+  const [, , plugin, path] = hosts[1];
+  const pluginGuide = path.split("/").at(-2) + ".mdx";
+  assert.ok(dockerfile.includes(`/releases/download/v${manifest.version}/lina-jvm-${manifest.version}.zip`));
   for (const [file, artifact] of Object.entries({
     "camel.md": "camel-quarkus-lina", "quarkus.md": "quarkus-lina",
-    "spring-boot.md": "lina-spring-boot-starter", "mulesoft.mdx": "mule-lina-connector",
+    "spring-boot.md": "lina-spring-boot-starter", [pluginGuide]: plugin,
   })) {
     const text = guide("embedding/" + file);
     assert.ok(text.includes(`<url>${production}/maven/</url>`), file);
     assert.ok(text.includes(`<artifactId>${artifact}</artifactId>`), file);
     assert.ok(text.includes(`<version>${manifest.version}</version>`), file);
-    if (artifact === "mule-lina-connector") assert.ok(text.includes("<classifier>mule-plugin</classifier>"));
+    if (artifact === plugin) {
+      const classifier = text.match(/<classifier>([^<]+)<\/classifier>/)?.[1];
+      assert.ok(classifier);
+      const base = `/${plugin}/releases/download/v${manifest.version}/${plugin}-${manifest.version}`;
+      assert.ok(dockerfile.includes(base + ".pom"));
+      assert.ok(dockerfile.includes(base + "-" + classifier + ".jar"));
+    }
   }
   const download = read("download/index.html");
   const homebrew = "brew install zendevnomad/tap/lina";
