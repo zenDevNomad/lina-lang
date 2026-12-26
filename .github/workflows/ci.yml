@@ -198,6 +198,11 @@ jobs:
       - run: cargo run --locked -q -p xtask -- hosts --host wasm
       - run: test -s playground/THIRD-PARTY-LICENSES.html
       - run: cargo run --locked -q -p xtask -- website
+      - name: Check website types and run Chrome regressions
+        working-directory: website
+        run: |
+          npm run typecheck
+          npm run test:browser
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         if: github.event_name == 'push' && vars.DEPLOY_PAGES == 'true'
         with:
