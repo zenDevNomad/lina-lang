@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest]
+        os: [ubuntu-24.04, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -320,9 +320,9 @@ jobs:
           workspaces: |
             .
             fuzz
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-        with:
-          tool: cargo-fuzz@0.13.1
+      # cargo-fuzz defaults to the target it was compiled for. The prebuilt
+      # musl executable selects static libc, which cannot run AddressSanitizer.
+      - run: cargo install --locked --version 0.13.1 cargo-fuzz
       - run: cargo run --locked -q -p xtask -- fuzz-seed
       - run: cargo run --locked -q -p xtask -- fuzz-check
       - run: cargo run --locked -q -p xtask -- fuzz-smoke 10
