@@ -201,7 +201,7 @@ Downloads the dependencies listed in the project's `lina.toml` (in `DIR` or a di
 
 ## `lina serve`
 
-`lina serve` keeps running and executes scripts for another program. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output, as the [protocol description](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/serve.md) explains.
+`lina serve` keeps running and executes scripts for another program. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output, as the [protocol description](https://github.com/zenDevNomad/lina-lang/blob/v0.2.0/docs/serve.md) explains.
 
 ## Error output
 
@@ -248,7 +248,7 @@ payload.items map (item) -> item.price * item.qty
 | Field | Meaning |
 | --- | --- |
 | `severity` | `error`, or `warning` for the warnings of `lina check`. |
-| `code` | The error code, listed in the [error reference](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/error-codes.md). A code keeps its meaning in later releases. |
+| `code` | The error code, listed in the [error reference](https://github.com/zenDevNomad/lina-lang/blob/v0.2.0/docs/error-codes.md). A code keeps its meaning in later releases. |
 | `message` | The message. Its wording may improve between releases, so match on `code`. |
 | `file` | The script file, `main` for script text given on the command line, the module for errors inside an imported module, or `null`. |
 | `line`, `column` | The 1-based position in `file`, counted in characters, or `null`. |

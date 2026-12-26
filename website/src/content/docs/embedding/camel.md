@@ -12,10 +12,10 @@ You’ll need Git, JDK 25 or later, Maven 3.9 and Rust 1.95 or later installed w
 Build the Lina packages from source and install them in your local Maven repository.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+git clone --branch v0.2.0 --depth 1 https://github.com/zenDevNomad/lina-lang.git
 cd lina-lang
 rustup target add wasm32-wasip1
-cargo run --locked -q -p xtask -- maven-set-version 0.1.0
+cargo run --locked -q -p xtask -- maven-set-version 0.2.0
 mvn install -f bindings/pom.xml
 ```
 
@@ -25,7 +25,7 @@ Then add the component to your application:
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>camel-lina</artifactId>          <!-- or camel-quarkus-lina -->
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
@@ -94,7 +94,7 @@ sets the body to:
 
 ### Compilation and errors
 
-Each endpoint compiles its script when it starts, so a broken script stops the route from starting. Failures at run time arrive as `de.ralsr.lina.LinaException` on the exchange, so `onException(LinaException.class)` handles them, and `e.code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/error-codes.md).
+Each endpoint compiles its script when it starts, so a broken script stops the route from starting. Failures at run time arrive as `de.ralsr.lina.LinaException` on the exchange, so `onException(LinaException.class)` handles them, and `e.code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.2.0/docs/error-codes.md).
 
 ### Options
 

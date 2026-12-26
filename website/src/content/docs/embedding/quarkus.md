@@ -12,10 +12,10 @@ You’ll need Git, JDK 25 or later, Maven 3.9 and Rust 1.95 or later installed w
 Build the Lina packages from source and install them in your local Maven repository.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+git clone --branch v0.2.0 --depth 1 https://github.com/zenDevNomad/lina-lang.git
 cd lina-lang
 rustup target add wasm32-wasip1
-cargo run --locked -q -p xtask -- maven-set-version 0.1.0
+cargo run --locked -q -p xtask -- maven-set-version 0.2.0
 mvn install -f bindings/pom.xml
 ```
 
@@ -25,7 +25,7 @@ Then add the extension to your application:
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>quarkus-lina</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
@@ -52,7 +52,7 @@ public class Orders {
 
 - **Input:** `LinaInput.json(text)` passes JSON, `LinaInput.of(bytes, "application/csv")` any other format, and `LinaInput.value(object)` a Java object. For more than one input, pass a `Map` of names and inputs.
 - **Result:** `text()` or `bytes()` returns the output, and `mediaType()` its format.
-- **Errors:** a script that fails throws `LinaException`. `code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/error-codes.md), and `line()` and `column()` the position in the script.
+- **Errors:** a script that fails throws `LinaException`. `code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.2.0/docs/error-codes.md), and `line()` and `column()` the position in the script.
 
 The extension also provides `LinaEngine` and `LinaRunOptions` beans built from `quarkus.lina.*`; define your own to replace them.
 

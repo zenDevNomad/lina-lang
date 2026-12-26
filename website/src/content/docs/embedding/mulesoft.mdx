@@ -193,7 +193,7 @@ In Studio, drag **Transform** from the Lina module in the Mule Palette. Write th
   The orders example in Anypoint Studio. The screenshot shows an earlier build with a third operation, Stream Transform, which is now part of Transform.
 </ThemeScreenshot>
 
-In Code Builder, keep scripts in `.lina` files. The Lina extension adds highlighting, completion and error messages while you type. To install it, download the `.vsix` file for your system from the [0.1.0 release](https://github.com/zenDevNomad/lina-lang/releases/tag/v0.1.0) and choose **Extensions: Install from VSIX…** in the command palette.
+In Code Builder, keep scripts in `.lina` files. The Lina extension adds highlighting, completion and error messages while you type. To install it, download the `.vsix` file for your system from the [0.2.0 release](https://github.com/zenDevNomad/lina-lang/releases/tag/v0.2.0) and choose **Extensions: Install from VSIX…** in the command palette.
 
 ## Worker processes
 
@@ -201,7 +201,7 @@ Each `lina:config` starts at least four Lina processes, called workers, when the
 
 - **Memory:** `maxMemoryBytes` limits a single run, not the whole process. Allow for the memory of all workers in addition to the memory of Mule.
 - **Crashes:** if a worker crashes, the connector starts a new one. It repeats the request once, unless the payload was streamed to the worker, as Mule streams and large byte arrays are. In that case, the event fails with `LINA:BACKEND`.
-- **Blocked temporary directory:** if the server does not allow programs to run from there, put the [Lina 0.1.0 executable](/lina/download/) in an allowed directory and set `serveBinary` to its absolute path.
+- **Blocked temporary directory:** if the server does not allow programs to run from there, put the [Lina 0.2.0 executable](/lina/download/) in an allowed directory and set `serveBinary` to its absolute path.
 
 To compare the speed and memory use with DataWeave, see the [benchmarks](/lina/benchmarks/flows/).
 
