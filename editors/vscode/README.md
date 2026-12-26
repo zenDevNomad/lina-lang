@@ -59,4 +59,4 @@ cargo build --release -p lina-lsp -p lina-cli
 npm run package -- --target linux-x64 --server ../../target/release/lina-lsp --cli ../../target/release/lina
 ```
 
-This writes `lina-vscode-linux-x64.vsix`. `npm run package -- --all --bin-dir <dir>` builds every target from a directory of release archives or builds. Publishing is described in [PUBLISHING.md](PUBLISHING.md).
+This writes `lina-vscode-linux-x64.vsix`. `npm run package -- --all --bin-dir <dir>` builds every target from a directory of release archives or builds. Publishing is described in [PUBLISHING.md](https://github.com/zenDevNomad/lina-lang/blob/main/editors/vscode/PUBLISHING.md).

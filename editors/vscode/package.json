@@ -1,6 +1,6 @@
 {
   "name": "lina-vscode",
-  "displayName": "Lina",
+  "displayName": "Lina for VS Code",
   "description": "Lina transformation language: syntax highlighting, diagnostics, completion, hover, navigation, debugging and running scripts with sample data",
   "version": "0.1.0",
   "publisher": "ralsr",
