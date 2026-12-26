@@ -220,8 +220,8 @@ export const hosts = [
   ["MuleSoft", "Mule 4.9+", "mule-lina-connector", "/embedding/mulesoft/", "xml", `<lina:transform
   config-ref="Lina_Config"
   scriptResource="lina/order.lina"/>`],
-  ["Quarkus", "3", "quarkus-lina", "/embedding/quarkus/", "java", `scripts.run("transforms/order.lina",
-  LinaInput.json(body)).text();`],
-  ["Apache Camel", "4", "camel-lina", "/embedding/camel/", "java", `from("direct:order")
+  ["Apache Camel", "4", "camel-lina, camel-quarkus-lina", "/embedding/camel/", "java", `from("direct:order")
   .to("lina:classpath:transforms/order.lina");`],
+  ["Spring Boot", "4", "lina-spring-boot-starter", "/embedding/spring-boot/", "java", `scripts.run("classpath:transforms/order.lina",
+  LinaInput.json(body)).text();`],
 ];

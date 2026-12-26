@@ -7,29 +7,29 @@ description: Transform messages in Apache Camel routes with the lina component a
 
 ## Install the component
 
-You’ll need Git, JDK 25 or later, Maven 3.9 and Rust 1.95 or later installed with rustup.
+Use JDK 25 or later and Maven 3.9. Add the Lina release repository to your application’s `pom.xml`. If the file already has a `<repositories>` section, add just the `<repository>` entry.
 
-Build the Lina packages from source and install them in your local Maven repository.
-
-```sh
-git clone --branch v0.2.0 --depth 1 https://github.com/zenDevNomad/lina-lang.git
-cd lina-lang
-rustup target add wasm32-wasip1
-cargo run --locked -q -p xtask -- maven-set-version 0.2.0
-mvn install -f bindings/pom.xml
+```xml title="pom.xml"
+<repositories>
+  <repository>
+    <id>lina</id>
+    <url>https://lina.ralsr.de/maven/</url>
+    <snapshots><enabled>false</enabled></snapshots>
+  </repository>
+</repositories>
 ```
 
-Then add the component to your application:
+For Camel Quarkus, add this dependency. For plain Apache Camel, change the artifact ID to `camel-lina`.
 
 ```xml title="pom.xml"
 <dependency>
   <groupId>de.ralsr.lina</groupId>
-  <artifactId>camel-lina</artifactId>          <!-- or camel-quarkus-lina -->
+  <artifactId>camel-quarkus-lina</artifactId>
   <version>0.2.0</version>
 </dependency>
 ```
 
-On plain Camel, start the JVM with `--enable-native-access=ALL-UNNAMED`. The Quarkus extension sets this for you.
+On plain Camel, start the JVM with `--enable-native-access=ALL-UNNAMED`. With `camel-quarkus-lina` on Camel Quarkus, the extension enables native access automatically, compiles and validates scripts at build time, reloads them in dev mode, includes them in native images and reads `quarkus.lina.*` settings — see [Quarkus](/lina/embedding/quarkus/) for the Quarkus configuration keys.
 
 ## The component
 

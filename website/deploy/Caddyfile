@@ -17,7 +17,7 @@
 		X-Content-Type-Options nosniff
 		-Server
 	}
-	@immutable path /_astro/* /cli/*
+	@immutable path /_astro/* /cli/* /maven/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 	@engine {
 		path /playground/lina.wasm

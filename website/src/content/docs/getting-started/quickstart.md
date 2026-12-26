@@ -191,4 +191,4 @@ The command exits with code 1 if the result differs. To test single functions, w
 
 - Look up a [function](/lina/reference/) or a [command-line option](/lina/tools/cli/).
 - Practice in the [tutorial](/lina/tutorial/). It checks your answers in the browser.
-- Use Lina in [MuleSoft](/lina/embedding/mulesoft/), [Quarkus](/lina/embedding/quarkus/) or [Apache Camel](/lina/embedding/camel/).
+- Use Lina in [MuleSoft](/lina/embedding/mulesoft/), [Apache Camel](/lina/embedding/camel/), [Spring Boot](/lina/embedding/spring-boot/) or [Quarkus](/lina/embedding/quarkus/).

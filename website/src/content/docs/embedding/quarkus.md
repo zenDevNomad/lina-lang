@@ -7,19 +7,19 @@ description: Run Lina scripts in Quarkus applications, with scripts compiled and
 
 ## Install the extension
 
-You’ll need Git, JDK 25 or later, Maven 3.9 and Rust 1.95 or later installed with rustup.
+Use JDK 25 or later and Maven 3.9. Add the Lina release repository to your application’s `pom.xml`. If the file already has a `<repositories>` section, add just the `<repository>` entry.
 
-Build the Lina packages from source and install them in your local Maven repository.
-
-```sh
-git clone --branch v0.2.0 --depth 1 https://github.com/zenDevNomad/lina-lang.git
-cd lina-lang
-rustup target add wasm32-wasip1
-cargo run --locked -q -p xtask -- maven-set-version 0.2.0
-mvn install -f bindings/pom.xml
+```xml title="pom.xml"
+<repositories>
+  <repository>
+    <id>lina</id>
+    <url>https://lina.ralsr.de/maven/</url>
+    <snapshots><enabled>false</enabled></snapshots>
+  </repository>
+</repositories>
 ```
 
-Then add the extension to your application:
+Add the following entry to `<dependencies>`.
 
 ```xml title="pom.xml"
 <dependency>

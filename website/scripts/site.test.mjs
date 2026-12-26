@@ -15,6 +15,7 @@ import { summarize } from "../src/lib/small-requests.ts";
 import manifest from "../src/generated/downloads.json" with {type:"json"};
 import { reports } from "../src/benchmarks.mjs";
 import { benchmarkWorker, checksum } from "./benchmark-worker.mjs";
+import { releases } from "./stage-maven.mjs";
 import { production } from "../src/site.mjs";
 import formats from "../src/generated/formats.json" with {type:"json"};
 import { formats as shown, hosts } from "../src/lib/home.mjs";
@@ -126,11 +127,16 @@ test("the installation instructions use the current release",()=>{
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   const docs = "src/content/docs/";
   const guide = path => readFileSync(docs+path, "utf8");
-  for (const host of ["camel", "quarkus"]) {
-    const text = guide(`embedding/${host}.md`);
-    assert.ok(text.includes(`<version>${manifest.version}</version>`), host);
-    assert.ok(text.includes(`git clone --branch v${manifest.version} `), host);
-    assert.ok(text.includes(`maven-set-version ${manifest.version}`), host);
+  assert.ok(releases.some(r => r.version === manifest.version));
+  for (const [file, artifact] of Object.entries({
+    "camel.md": "camel-quarkus-lina", "quarkus.md": "quarkus-lina",
+    "spring-boot.md": "lina-spring-boot-starter", "mulesoft.mdx": "mule-lina-connector",
+  })) {
+    const text = guide("embedding/" + file);
+    assert.ok(text.includes(`<url>${production}/maven/</url>`), file);
+    assert.ok(text.includes(`<artifactId>${artifact}</artifactId>`), file);
+    assert.ok(text.includes(`<version>${manifest.version}</version>`), file);
+    if (artifact === "mule-lina-connector") assert.ok(text.includes("<classifier>mule-plugin</classifier>"));
   }
   const download = read("download/index.html");
   const homebrew = "brew install zendevnomad/tap/lina";

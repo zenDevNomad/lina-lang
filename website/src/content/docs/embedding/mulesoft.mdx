@@ -20,28 +20,30 @@ The connector includes the Lina engine, so you don't need to install anything el
 
 ## Install the connector
 
-1. Build the connector from source and install it in your local Maven repository. The Maven wrapper downloads the right Maven version. On Windows, use `mvnw.cmd`.
+Add the Lina release repository to your Mule app’s `pom.xml`. Keep your existing Mule repositories. If the file already has a `<repositories>` section, add just the `<repository>` entry.
 
-   ```sh
-   git clone https://github.com/zenDevNomad/mule-lina-connector.git
-   cd mule-lina-connector
-   ./mvnw clean install
-   ```
+```xml title="pom.xml"
+<repositories>
+  <repository>
+    <id>lina</id>
+    <url>https://lina.ralsr.de/maven/</url>
+    <snapshots><enabled>false</enabled></snapshots>
+  </repository>
+</repositories>
+```
 
-2. Add the connector to the `pom.xml` of your Mule app.
+Add the following entry to `<dependencies>`.
 
-   ```xml title="pom.xml"
-   <dependency>
-     <groupId>de.ralsr.lina</groupId>
-     <artifactId>mule-lina-connector</artifactId>
-     <version>0.1.0</version>
-     <classifier>mule-plugin</classifier>
-   </dependency>
-   ```
+```xml title="pom.xml"
+<dependency>
+  <groupId>de.ralsr.lina</groupId>
+  <artifactId>mule-lina-connector</artifactId>
+  <version>0.2.0</version>
+  <classifier>mule-plugin</classifier>
+</dependency>
+```
 
-3. If a build server packages your app, publish the connector to the Maven repository that the server uses.
-
-To see a complete app first, open the [orders example](https://github.com/zenDevNomad/mule-lina-connector/tree/main/examples/orders-api). It contains a flow that validates and prices an order, its scripts and MUnit tests, and the XML namespace declarations that `lina:` elements need.
+To see a complete app first, open the [orders example](https://github.com/zenDevNomad/mule-lina-connector/tree/v0.2.0/examples/orders-api). It contains a flow that validates and prices an order, its scripts and MUnit tests, and the XML namespace declarations that `lina:` elements need.
 
 ## Transform the payload
 

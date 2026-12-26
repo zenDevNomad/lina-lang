@@ -280,3 +280,13 @@ payload.orders map (order) -> order.total
 | `reference/changelog.md` | `CHANGELOG.md` |
 | `src/generated/formats.json` | `dataFormatsDescriptor()` of the binary |
 | `src/generated/functions.json` | Standard library docs, signatures, runnable projects and the CLI results linked to each entry |
+
+## Publish Maven artifacts
+
+Staging downloads the JVM repository ZIP from the Lina GitHub release and the
+plugin JAR and POM from the connector release. Add their SHA-256 digests to
+[`stage-maven.mjs`](scripts/stage-maven.mjs) when publishing a release. Keep
+previous entries so that builds pinned to older releases continue to resolve.
+Staging requires `unzip`. It verifies each input and writes Maven checksum files
+under `public/maven/de/ralsr/lina/`. Check the example apps with an isolated
+Maven cache, using `-C` for strict checksum validation.

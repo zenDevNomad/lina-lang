@@ -510,6 +510,7 @@ jobs:
           cargo run -q -p xtask -- maven-bundle --version "${VERSION}" --out maven-bundle
           mkdir -p java-dist
           cp "bindings/java/target/lina-java-${VERSION}.jar" "bindings/java-wasm/target/lina-java-wasm-${VERSION}.jar" java-dist/
+          (cd maven-bundle && zip -qr "../java-dist/lina-jvm-${VERSION}.zip" de)
           find java-dist maven-bundle -type f | sort
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -921,7 +922,7 @@ jobs:
           find . -maxdepth 1 -type f ! -name '*.sha256' ! -name 'SHA256SUMS' -printf '%P\n' \
             | LC_ALL=C sort | xargs -d '\n' sha256sum > ../SHA256SUMS
           mv ../SHA256SUMS .
-          for pattern in 'lina-*.tar.gz' 'lina-*.zip' 'lina-java-*.jar' 'ralsr_lina-*.whl' 'ralsr_lina-*.tar.gz' \
+          for pattern in 'lina-*.tar.gz' 'lina-*-pc-windows-*.zip' 'lina-java-*.jar' 'lina-jvm-*.zip' 'ralsr_lina-*.whl' 'ralsr_lina-*.tar.gz' \
             'ralsr-lina-*.tgz' 'lina-vscode-*.vsix' 'lina-[0-9]*.cdx.json' 'lina-lsp-*.cdx.json'; do
             grep -q "  ${pattern//\*/.*}\$" SHA256SUMS \
               || { echo "::error::SHA256SUMS has no ${pattern}"; exit 1; }
