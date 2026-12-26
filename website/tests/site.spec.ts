@@ -47,7 +47,7 @@ test("mobile navigation and the theme follow readers into the docs",async({page}
 test("the documentation covers the command line and the runtimes",async({page})=>{
   await page.goto(url("getting-started/quickstart/"));
   const sidebar = page.locator("#starlight__sidebar").getByRole("navigation",{name:"Main"}).or(page.locator("#starlight__sidebar"));
-  await expect(sidebar.last().locator(".top-level > li")).toHaveText(["Quickstart",...hosts.map(([name])=>name),"Functions"].map(name=>new RegExp(`^\\s*${name}`)));
+  await expect(sidebar.last().locator(".top-level > li")).toHaveText(["Quickstart","Command line","MuleSoft","Apache Camel","Spring Boot","Quarkus","Functions"].map(name=>new RegExp(`^\\s*${name}`)));
 });
 
 test("the function finder supports keyboard lookup, overloads and links to the correct editor",async({page})=>{
