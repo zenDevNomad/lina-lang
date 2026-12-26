@@ -42,6 +42,19 @@ test("the course remembers edits and progress and explains a second input",async
   await expect(page.locator("#completed")).toHaveText(`0 of ${lessons.length} complete`);
 });
 
+test("rounding and duplicate fields cannot earn tutorial progress", async ({page}) => {
+  for (const [lesson, script] of [
+    ["arithmetic", "(payload + 0.2) * 4 + 0.00000000000000001"],
+    ["objects", "{name: payload, active: false, active: true}"],
+  ]) {
+    await page.goto(url("tutorial/#" + lesson));
+    await edit(page.locator("#program"),script);
+    await page.locator("#check").click();
+    await expect(page.locator("#verdict")).toHaveText("Try one more change");
+    await expect(page.locator("#completed")).toHaveText(`0 of ${lessons.length} complete`);
+  }
+});
+
 test("arithmetic rejects fixed answers and accepts an equivalent expression on a phone",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.addInitScript(() => {

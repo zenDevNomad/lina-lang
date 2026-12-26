@@ -43,6 +43,26 @@ test("all starters run and each exercise distinguishes its solution from its sta
   t.diagnostic(`${ids.size} lessons, ${checks} answer checks`);
 });
 
+test("grading preserves exact decimals and every property in the engine output", () => {
+  for (const [id, script] of [
+    ["arithmetic", "(payload + 0.2) * 4 + 0.00000000000000001"],
+    ["objects", "{name: payload, active: false, active: true}"],
+    ["objects", "{name: payload, active: true, active: true}"],
+  ]) {
+    const lesson = lessons.find(l => l.id === id);
+    const result = execute(projectFor(lesson, script), id);
+    assert.equal(matches(lesson, result), false, result.output);
+  }
+  const lesson = { cases: [{ expected: [{ x: 1.2, y: 0 }] }] };
+  const accepts = output => matches(lesson, { ok: true, mime: "application/json", output });
+  assert.ok(accepts('[{"y":-0,"x":120e-2}]'));
+  assert.ok(accepts('[{"x":1.200,"y":0.0}]'));
+  for (const output of [
+    '[{"x":1.2,"\\u0078":1.2,"y":0}]', '[{"x":1.20000000000000001,"y":0}]',
+    '[{"x":1.2,"y":1e-500}]', '[{"x":"1.2","y":0}]', '[{"x":1.2,"y":0},]',
+  ]) assert.equal(accepts(output), false, output);
+});
+
 test("no lesson accepts the first answer for every input", () => {
   for (const lesson of lessons) {
     const fixed = execute(projectFor(lesson,lesson.solution),lesson.id);
