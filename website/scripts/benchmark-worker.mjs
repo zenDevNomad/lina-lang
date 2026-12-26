@@ -7,6 +7,13 @@ export function checksum(binary) {
   return createHash("sha256").update(readFileSync(binary)).digest("hex");
 }
 
+// Only link to a commit when it contains the measured code and fixtures.
+export function connectorRevision(directory) {
+  const git = (...args) => execFileSync("git", args, { cwd: directory, encoding: "utf8" }).trim();
+  return git("status", "--porcelain", "--", "src", "pom.xml", ".mvn", "mvnw", "icon")
+    ? null : git("rev-parse", "HEAD");
+}
+
 // The benchmark flow may select a local release candidate instead of the
 // packaged worker. Never attribute that binary to the bundle's Git revision.
 export function benchmarkWorker(connector, xml, cliDirectory) {

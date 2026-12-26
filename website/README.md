@@ -54,12 +54,28 @@ CLIs on PATH. It pauses a named pipe after 8 MB, verifies the complete rows
 already written and checks the final array against the input. This check uses
 the latest snapshot’s scripts and does not update the recorded measurements.
 
-Follow the setup and commands at the top of
-[`run-benchmarks.mjs`](scripts/run-benchmarks.mjs) to measure both reports on
-the same idle machine. The full suite uses the connector's bundled executable
-for both the CLI and the flow. It checks the SHA-256 digest before running.
-The serial harness copies the connector into its temporary work directory
-and selects the three output fields before sorting in both engines.
+To reproduce the 0.2.0 run, use this repository’s main branch with the
+[tool versions on the report](https://lina.ralsr.de/benchmarks/0.2.0/cli/#methodology),
+Java 17, Node.js, Python 3 and the connector’s Maven dependencies. Put the
+commands, including `vector`, on PATH or set `VECTOR_BIN` to the Vector executable.
+From the root of this repository, run
+
+```sh
+tools=$(mktemp -d)
+npm install --prefix "$tools" jsonata@2.3.3
+export JSONATA_PATH="$tools/node_modules/jsonata/jsonata.js"
+export MULE_CONNECTOR_DIR="$tools/connector"
+git clone --branch v0.2.0 --depth 1 https://github.com/zenDevNomad/mule-lina-connector.git "$MULE_CONNECTOR_DIR"
+git -C "$MULE_CONNECTOR_DIR" rev-parse HEAD # 005702d42a8df429011362fa01d1bbbd8297ae1e
+node website/scripts/run-benchmarks.mjs --with-mule "$tools/benchmarks.json"
+node website/scripts/run-load-benchmarks.mjs --smoke "$tools/load-smoke.json"
+```
+
+For a publishable load study, omit `--smoke` and use a separate results file.
+Run both studies on the same machine and record the power and workload conditions.
+The full suite checks the bundled worker’s SHA-256 digest and uses that exact
+executable as the CLI. The serial harness copies the connector unchanged into a
+temporary directory. Both sort flows select the three output fields before sorting.
 Both CSV readers stream. The event declares `application/csv; streaming=true`,
 the connector uses `streaming="true"`, and Transform Message uses `deferred=true`.
 The CLI uses the default JSON writer. Both flows drain the entire result before

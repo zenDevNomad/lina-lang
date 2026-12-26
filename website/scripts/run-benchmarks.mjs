@@ -14,7 +14,7 @@
 // To measure an override, set serveBinary in a copy of the benchmark XML to
 // the absolute path of the lina executable on PATH.
 
-import { benchmarkWorker, checksum } from "./benchmark-worker.mjs";
+import { benchmarkWorker, checksum, connectorRevision } from "./benchmark-worker.mjs";
 import { generateOrders, REGIONS, STATUSES } from "./benchmark-orders.mjs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -29,8 +29,11 @@ const outArg = cliArgs.find(a => !a.startsWith("--"));
 const withMule = muleOnly || !outArg || cliArgs.includes("--with-mule");
 const outPath = resolve(outArg ?? join(here, "../src/generated/benchmarks.json"));
 const muleConnectorDir = resolve(process.env.MULE_CONNECTOR_DIR ?? join(here, "../../../mule-lina-connector"));
-const jsonataModule = process.env.JSONATA_PATH ?? "/tmp/lina-bench-tools/node_modules/jsonata/jsonata.js";
-const vectorBin = process.env.VECTOR_BIN ?? "/tmp/lina-bench-tools/vector/vector-arm64-apple-darwin/bin/vector";
+if (!muleOnly && !process.env.JSONATA_PATH) {
+  throw new Error("Set JSONATA_PATH to the installed jsonata.js module. See website/README.md.");
+}
+const jsonataModule = process.env.JSONATA_PATH && resolve(process.env.JSONATA_PATH);
+const vectorBin = process.env.VECTOR_BIN ?? "vector";
 
 const RUNS = Number(process.env.BENCH_RUNS ?? 5);
 if (!Number.isSafeInteger(RUNS) || RUNS < 1 || RUNS % 2 === 0) throw new Error("BENCH_RUNS must be a positive odd integer");
@@ -331,6 +334,7 @@ console.log("Working directory:", work);
 function run() {
   const xml = withMule ? readFileSync(join(muleConnectorDir, "src/test/resources/bench-mule-config.xml"), "utf8") : null;
   const worker = withMule ? benchmarkWorker(muleConnectorDir, xml, work) : null;
+  if (worker) worker.connectorRevision = connectorRevision(muleConnectorDir);
   if (worker?.bundled) process.env.PATH = work + delimiter + process.env.PATH;
 
   // Prepare Node JSONata runner wrapper
@@ -1105,37 +1109,14 @@ function measureMule(snapshot, xml, { revision, ...worker }) {
     throw new Error("Mule worker differs from the measured CLI. Run the full suite with --with-mule.");
   }
   if (!revision) cli.version = worker.workerVersion + (worker.bundled ? " (bundled)" : " (local build)");
-  // Keep the measured scripts in sync across runtimes without editing the
-  // connector checkout. Mule supplies reader settings on the event as well.
+  // Measure the exact connector sources linked from the report.
   const connector = join(work, "connector");
   for (const entry of ["mvnw", ".mvn", "pom.xml", "icon", "src"]) {
     cpSync(join(muleConnectorDir, entry), join(connector, entry), { recursive: true });
   }
-  const csv = workloads.find(w => w.id === "csv-to-json").scripts;
-  const sort = workloads.find(w => w.id === "json-sort").scripts;
-  for (const [flow, script] of [
-    ["dw-json-sort", sort.dataweave],
-    ["lina-json-sort", sort.lina],
-    ["dw-csv-to-json", csv.dataweave.replace("indent=false", "indent=false, deferred=true")],
-    ["lina-csv-to-json", csv.lina],
-  ]) {
-    const source = flowComponent(xml, flow);
-    let measured = source.replace(/<!\[CDATA\[[\s\S]*?\]\]>/, () => `<![CDATA[${script}]]>`);
-    if (!measured.includes(script)) throw new Error(`Missing script in ${flow}`);
-    if (flow === "lina-csv-to-json" && !measured.includes('streaming="true"')) {
-      measured = measured.replace("<lina:transform ", '<lina:transform streaming="true" ');
-    }
-    xml = xml.replace(source, () => measured);
+  if (connectorRevision(muleConnectorDir) !== worker.connectorRevision) {
+    throw new Error("The connector changed during the benchmark");
   }
-  writeFileSync(join(connector, "src/test/resources/bench-mule-config.xml"), xml);
-  const harness = join(connector, "src/test/java/de/ralsr/lina/mule/MuleBenchmarks.java");
-  const runner = readFileSync(harness, "utf8").replace('MediaType.parse("application/csv")',
-    'MediaType.parse("application/csv; streaming=true")');
-  if (!runner.includes('MediaType.parse("application/csv; streaming=true")')) {
-    throw new Error("Missing CSV reader configuration in MuleBenchmarks.java");
-  }
-  writeFileSync(harness, runner);
-  // The local harness and flow definitions differ from the connector checkout.
   const small = join(work, "orders-small.json");
   writeFileSync(small, JSON.stringify(generateOrders(25)) + "\n");
   console.log("\n[Mule 4] Measuring warm Transform Message and Lina connector flows");
@@ -1217,7 +1198,7 @@ function measureMule(snapshot, xml, { revision, ...worker }) {
     warmFlows: {
       measuredAt: new Date().toISOString().slice(0, 10),
       muleRuntimeVersion: mule.muleRuntimeVersion, dataWeaveVersion: mule.dataWeaveVersion,
-      javaVersion: mule.javaVersion, connectorVersion: mule.connectorVersion, connectorRevision: null, workerRevision: revision, ...worker,
+      javaVersion: mule.javaVersion, connectorVersion: mule.connectorVersion, workerRevision: revision, ...worker,
       smallApiWorkload: {
         id: "api-small", name: "Small REST API payload",
         inputLabel: `25 orders (${(statSync(small).size / 1024).toFixed(1)} KiB)`,

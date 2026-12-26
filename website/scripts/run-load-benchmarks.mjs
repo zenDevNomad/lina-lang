@@ -1,4 +1,4 @@
-import { benchmarkWorker } from "./benchmark-worker.mjs";
+import { benchmarkWorker, connectorRevision } from "./benchmark-worker.mjs";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
@@ -138,7 +138,7 @@ async function run(profile, engine) {
 }
 
 const report = { measuredAt: new Date().toISOString(), smoke, cpu: cpus()[0].model, cores: cpus().length,
-  ramGiB: totalmem() / 2 ** 30, platform: process.platform, arch: process.arch, ...worker,
+  ramGiB: totalmem() / 2 ** 30, platform: process.platform, arch: process.arch, ...worker, connectorRevision: connectorRevision(connector),
   orders: sizes, warmup, intervalMs, results: [] };
 try {
   mkdirSync(classes, { recursive: true });
@@ -153,6 +153,7 @@ try {
       writeFileSync(output + ".partial", JSON.stringify(report, null, 2) + "\n");
     }
   }
+  assert.equal(connectorRevision(connector), report.connectorRevision, "Connector changed during the load test");
   renameSync(output + ".partial", output);
   console.log("Wrote", output);
 } finally {

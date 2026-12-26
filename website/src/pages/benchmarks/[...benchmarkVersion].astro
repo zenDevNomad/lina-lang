@@ -192,7 +192,7 @@ const runtimes = [
               <h3>Run the {mule ? "CLI and serial flow benchmarks" : "CLI benchmarks"}</h3>
               <p>Install {mule ? <a href={withBase(base + "cli/#methodology")}>the CLI tools</a> : "the tools listed here"}, Node.js, Python 3 and Java 17.
                 Put the commands on your <code>PATH</code>. Set <code>VECTOR_BIN</code> to the Vector executable and <code>JSONATA_PATH</code> to the JSONata module.</p>
-              {mule && <p>Check out the connector next to the language repository. Its Maven wrapper needs access to Mule EE dependencies.</p>}
+              {mule && <p>Check out the connector next to the language repository{runtime.connectorRevision && <> at commit <code>{runtime.connectorRevision}</code></>}. Its Maven wrapper needs access to Mule EE dependencies.</p>}
               <p>From the root of the Lina repository, run</p>
               <div class="repro-cmd">
                 <code id="repro-command">{mule ? "node website/scripts/run-benchmarks.mjs --with-mule results.json" : "node website/scripts/run-benchmarks.mjs cli-results.json"}</code>

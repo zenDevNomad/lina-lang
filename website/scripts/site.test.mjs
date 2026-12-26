@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -14,7 +15,7 @@ import catalogue from "../src/generated/functions.json" with {type:"json"};
 import { summarize } from "../src/lib/small-requests.ts";
 import manifest from "../src/generated/downloads.json" with {type:"json"};
 import { reports } from "../src/benchmarks.mjs";
-import { benchmarkWorker, checksum } from "./benchmark-worker.mjs";
+import { benchmarkWorker, checksum, connectorRevision } from "./benchmark-worker.mjs";
 import { releases } from "./stage-maven.mjs";
 import { production } from "../src/site.mjs";
 import formats from "../src/generated/formats.json" with {type:"json"};
@@ -167,7 +168,10 @@ for (const {version, path, bench, load} of reports) {
       assert.equal(bench.warmFlows.workerVersion,version);
       if (load) assert.equal(load.workerVersion,version);
     }
-    if (version === manifest.version && bench.warmFlows.workerRevision) {
+    if (version === manifest.version) {
+      assert.match(bench.warmFlows.connectorRevision,/^[0-9a-f]{40}$/);
+      if (load) assert.equal(load.connectorRevision, bench.warmFlows.connectorRevision);
+      assert.ok(read("index.html").includes(`Measured with Lina ${version}`));
       assert.equal(bench.warmFlows.workerRevision,manifest.revision);
       assert.equal(bench.warmFlows.workerSha256,manifest.downloads.find(item=>item.target==="aarch64-apple-darwin").binaries.lina);
       const sort = bench.workloads.find(w => w.id==="json-sort").scripts;
@@ -313,6 +317,24 @@ for (const {version, path, bench, load} of reports) {
     }
   });
 }
+
+test("only clean benchmark sources link to the connector commit", t => {
+  const checkout = mkdtempSync(join(tmpdir(), "bench-source-"));
+  t.after(() => rmSync(checkout, { recursive: true, force: true }));
+  const git = (...args) => execFileSync("git", args, { cwd: checkout, encoding: "utf8" }).trim();
+  git("init", "--quiet");
+  writeFileSync(join(checkout, "pom.xml"), "connector");
+  git("add", "pom.xml");
+  git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "--no-gpg-sign", "-qm", "fixture");
+  writeFileSync(join(checkout, "results.json"), "{}");
+  assert.equal(connectorRevision(checkout), git("rev-parse", "HEAD"));
+  mkdirSync(join(checkout, "src"));
+  writeFileSync(join(checkout, "src/flow.xml"), "new flow");
+  assert.equal(connectorRevision(checkout), null);
+  rmSync(join(checkout, "src/flow.xml"));
+  writeFileSync(join(checkout, "pom.xml"), "modified");
+  assert.equal(connectorRevision(checkout), null);
+});
 
 test("a full run stages the pinned worker and detects a stale or damaged bundle", t=>{
   const work = mkdtempSync(join(tmpdir(),"bench-worker-"));
