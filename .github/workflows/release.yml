@@ -217,7 +217,7 @@ jobs:
             musl: true
             smoke: true
           - target: aarch64-apple-darwin
-            runner: macos-15
+            runner: macos-26
             smoke: true
             native: darwin-aarch64
             capi: liblina_capi.dylib
@@ -548,7 +548,7 @@ jobs:
             manylinux: musllinux_1_2
             smoke: false
           - wheel: macos-aarch64
-            runner: macos-15
+            runner: macos-26
             target: aarch64
             smoke: true
           - wheel: macos-x86_64
@@ -678,7 +678,7 @@ jobs:
             smoke: true
           - node: darwin-arm64
             target: aarch64-apple-darwin
-            runner: macos-15
+            runner: macos-26
             lib: liblina_node.dylib
             smoke: true
           - node: darwin-x64
