@@ -13,7 +13,6 @@ type Example = {
 };
 interface Draft { project:Project; title:string; sample?:Example; dirty?:boolean }
 const examples: Example[] = JSON.parse(byId("example-data").textContent!);
-const base = import.meta.env.BASE_URL.replace(/\/$/,"");
 const root = byId("lab");
 const auto = byId("auto");
 const runButton = byId<HTMLButtonElement>("run");

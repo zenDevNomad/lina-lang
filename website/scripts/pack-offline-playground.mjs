@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds ONE single self-contained offline HTML file (`dist/playground/lina-playground.html`)
+// Builds ONE single self-contained offline HTML file (`dist/playground/lina-studio.html`)
 // that users can double-click directly off their desktop (`file://`) with zero ZIP,
 // zero server, zero terminal, and zero internet connection.
 
@@ -101,9 +101,8 @@ html = html.replace(/<link\s+rel="stylesheet"\s+href="[^"]+"[^>]*>/g, "");
 html = html.replace(/<script\s+type="module"\s+src="[^"]+"[^>]*><\/script>/g, "");
 // The offline bundle includes the same navigation as the online editor.
 html = html.replace(/<script\s+type="module">[\s\S]*?<\/script>/g, "");
-// Inline favicon & brand logo SVG
+// Inline the favicon
 html = html.replace(/href="[^"]*favicon\.svg"/g, `href="${faviconDataUri}"`);
-html = html.replace(/src="[^"]*favicon\.svg"/g, `src="${faviconDataUri}"`);
 // Remove og:image & canonical (not needed offline)
 html = html.replace(/<meta\s+property="og:[^"]+"[^>]*>/g, "");
 html = html.replace(/<meta\s+name="twitter:[^"]+"[^>]*>/g, "");
@@ -117,7 +116,7 @@ const rewriteHref = (p) => {
 html = html.replace(/href="(\/[^"]*)"/g, (_, p) => `href="${rewriteHref(p)}"`);
 // Remove the "Offline copy" download button inside the offline file itself & update pill label
 html = html.replace(/<a class="offline-link"[\s\S]*?<\/a>/, "");
-html = html.replace("Runs 100% locally in WebAssembly", "Offline single-file playground (WebAssembly)");
+html = html.replace("Runs in your browser", "Studio offline");
 // Escape any closing script tags inside JS safely
 const safeJs = bundledJs.replace(/<\/script>/gi, "<\\/script>");
 
@@ -129,8 +128,8 @@ html = html.replace(
   () => `<script id="lina-wasm-b64" type="text/plain">${wasmGzB64}</script>\n<script>${safeJs}</script>\n</body>`
 );
 
-const outFile = join(dist, "playground", "lina-playground.html");
+const outFile = join(dist, "playground", "lina-studio.html");
 writeFileSync(outFile, html);
 
 const mib = (statSync(outFile).size / 1048576).toFixed(2);
-console.log(`offline playground: built single-file playground/lina-playground.html (${mib} MiB)`);
+console.log(`Studio: built single-file playground/lina-studio.html (${mib} MiB)`);

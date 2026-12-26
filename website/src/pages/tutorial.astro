@@ -10,7 +10,7 @@ import "../styles/tour.css";
 const first = lessons[0];
 ---
 <Site app current="Tutorial" title="Interactive tutorial"
-  description={`Learn Lina in ${lessons.length} hands-on lessons. Edit scripts, transform JSON, CSV and XML inputs, and check your answers in the browser.`}>
+  description={`Learn Lina in ${lessons.length} exercises, from basic expressions to mapping orders and reconciling invoices. Test your scripts in the browser.`}>
   <div class="tour-bar">
     <nav class="tour-width" aria-label="Lessons">
       <button class="action" id="contents" aria-haspopup="dialog">
@@ -46,7 +46,7 @@ const first = lessons[0];
         <a href="#map">Mapping</a>
         <a href="#typed-csv">CSV</a>
         <a href="#join">Joins</a>
-        <a href="#types">Types</a>
+        <a href="#reconcile">Reconcile</a>
       </nav>
       <p id="intro">{first.intro}</p>
       <p id="concept">{first.concept}</p>
@@ -113,7 +113,7 @@ const first = lessons[0];
         <Icon name="function" size={18}/> <span>Look up <code></code></span> <Icon name="arrow-up-right" size={14} weight="bold"/>
       </a>
       <a class="inline-link" id="experiment" href={withBase("/playground/")} target="_blank" rel="noopener">
-        <Icon name="code" size={19}/> Open in playground <Icon name="arrow-up-right" size={14} weight="bold"/>
+        <Icon name="code" size={19}/> Open in Studio <Icon name="arrow-up-right" size={14} weight="bold"/>
       </a>
     </div>
   </div>
@@ -140,7 +140,7 @@ const first = lessons[0];
         <h3><Icon name="map-trifold" weight="duotone" size={22}/> Keep exploring</h3>
         <a class="inline-link" href={withBase("/getting-started/quickstart/")}>CLI quickstart <Icon name="arrow-right" size={16}/></a>
         <a class="inline-link" href={withBase("/reference/")}>Functions <Icon name="arrow-right" size={16}/></a>
-        <a class="inline-link" href={withBase("/playground/")}>Playground <Icon name="arrow-right" size={16}/></a>
+        <a class="inline-link" href={withBase("/playground/")}>Studio <Icon name="arrow-right" size={16}/></a>
       </section>
     </div>
     <footer><span id="memory">Your progress and edits stay in this browser.</span>
@@ -161,7 +161,7 @@ const first = lessons[0];
   </dialog>
   <dialog id="erase" class="small-modal" aria-labelledby="erase-title">
     <h2 id="erase-title">Reset all lessons?</h2>
-    <p>This clears your tutorial progress and edited scripts in this browser. Your saved playground projects stay where they are.</p>
+    <p>This clears your tutorial progress and edited scripts in this browser. Your saved Studio projects stay where they are.</p>
     <div class="modal-actions">
       <button id="cancel" class="action" autofocus>Cancel</button>
       <button id="confirm" class="action primary">Reset tutorial</button>

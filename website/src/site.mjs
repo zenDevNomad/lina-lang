@@ -12,7 +12,7 @@ export function withBase(path) {
 
 export const github = "https://github.com/zenDevNomad/lina-lang";
 export const navigation = [
-  ["Playground", "/playground/"],
+  ["Studio", "/playground/"],
   ["Tutorial", "/tutorial/"],
   ["Docs", "/getting-started/quickstart/"],
   ["Functions", "/reference/"],
@@ -28,5 +28,5 @@ export const socialImage = [
   { property: "og:image", content: new URL(withBase("/og.png"), site).href },
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },
-  { property: "og:image:alt", content: "Lina. " + headline.join(" ") + " A machine of three cogs. Balls go in, and cubes come out." },
+  { property: "og:image:alt", content: "Lina. " + headline.join(" ") + " A black letter L and a small silver block." },
 ];

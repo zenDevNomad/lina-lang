@@ -1,20 +1,21 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import { formats, hosts } from "../src/lib/home.mjs";
+import { formats, hosts, mistakes } from "../src/lib/home.mjs";
 import { test, expect, url, noOverflow, done } from "./site";
 
-test("the home page stays light and opens its example in the playground",async({page})=>{
+test("the home page stays light and opens its example in Studio",async({page})=>{
   const assets:string[] = [];
   page.on("request",r=>assets.push(r.url()));
   await page.goto(url());
   await expect(page.getByRole("heading",{level:1})).toContainText("Give every system");
-  expect(assets.filter(link=>/\.(wasm|mp4)|lab-ui/.test(link))).toEqual([]);
+  expect(assets.filter(link=>/\.(wasm|webp)|lab-ui/.test(link))).toEqual([]);
+  await expect(page.locator(".hero")).toHaveAttribute("data-live","");
+  for (const icon of await page.locator(".actions .glyph").all()) await expect(icon).toHaveCSS("opacity","1");
   await page.locator('[data-choice="erp"]').click();
   const example = page.locator('[data-example="erp"]');
   await expect(example).toBeVisible();
-  await expect(page.locator("#machine")).toContainText("XML");
-  await expect(page.locator("#machine img")).toHaveAttribute("src",/json-xml\.webp$/);
+  await expect(page.locator('[data-example="warehouse"]')).toBeHidden();
   await noOverflow(page);
-  await example.getByRole("link",{name:"Open in playground"}).click();
+  await example.getByRole("link",{name:"Open in Studio"}).click();
   await done(page);
   await expect(page.locator("#result-editor")).toContainText("SO-1042");
 });
@@ -42,25 +43,45 @@ test("each step shows where its values go",async({page})=>{
 
 test("every format appears under the pointer and stays",async({page})=>{
   await page.goto(url());
-  const views = page.locator("[data-view]:visible"), shape = page.locator("[data-shape]:visible");
+  const views = page.locator("[data-view][data-shown]");
   await page.locator("#formats .names").scrollIntoViewIfNeeded();
   const place = await page.evaluate(()=>scrollY);
   for (const {id,name} of formats) {
     await page.locator(`[data-format="${id}"]`).hover();
     await expect(views).toHaveCount(1);
     await expect(views).toHaveAttribute("data-view",id);
-    await expect(shape).toHaveAttribute("data-shape",id);
     await expect(views.locator("figcaption").last()).toContainText(name);
     await expect(page.locator('[data-format][aria-pressed="true"]')).toHaveText(name);
   }
   // Nothing moves, whatever the page shows.
   expect(await page.evaluate(()=>scrollY)).toBe(place);
-  await page.getByRole("button",{name:"YAML"}).click();
+  await page.getByRole("button",{name:"YAML",exact:true}).click();
   await page.locator("#formats h2").hover();
   await expect(views).toHaveAttribute("data-view","yaml");
-  await views.getByRole("link",{name:"Open in playground"}).click();
+  await views.getByRole("link",{name:"Open in Studio"}).click();
   await done(page);
   await expect(page.locator("#result-editor")).toContainText("- order: SO-1042");
+});
+
+test("the terminal answers both mistakes and their repairs",async({page})=>{
+  await page.goto(url());
+  const script = page.locator('[data-spot="script"]'), data = page.locator('[data-spot="data"]');
+  const terminal = page.locator("[data-log][data-shown]"), next = page.locator("#next");
+  await expect(script).toHaveText(mistakes.flaw);
+  await expect(terminal).toContainText(mistakes.check.error);
+  await next.click();
+  await expect(script).toHaveText(mistakes.repair);
+  await expect(data).toHaveText('"one"');
+  await expect(terminal).toContainText(mistakes.run.error);
+  await expect(next).toHaveText("Fix the data");
+  await next.click();
+  await expect(data).toHaveText("1");
+  await expect(terminal).toContainText(mistakes.done.expected);
+  await next.click();
+  await expect(script).toHaveText(mistakes.flaw);
+  await expect(data).toHaveText('"one"');
+  await page.locator('[data-step="2"]').click();
+  await expect(terminal).toContainText(mistakes.done.expected);
 });
 
 test("guides, benchmark and install command",async({page,context})=>{
@@ -71,55 +92,100 @@ test("guides, benchmark and install command",async({page,context})=>{
   for (const [name,,,path] of hosts) {
     await expect(page.getByRole("link",{name:`${name} guide`})).toHaveAttribute("href",new URL(url(path.slice(1))).pathname);
   }
-  await page.getByRole("link",{name:"Explore this benchmark"}).click();
-  await expect(page.locator("#workload")).toHaveValue("json-stream");
+  await page.getByRole("button",{name:"Join two files"}).click();
+  await expect(page.locator("[data-case]:not([hidden])")).toHaveAttribute("data-case","json-join");
+  await page.getByRole("link",{name:/^All \d+ tools/}).click();
+  await expect(page.locator("#workload")).toHaveValue("json-join");
 });
 
 test.describe("with motion",()=>{
   test.use({reducedMotion:"no-preference"});
-  test("goes through the example once and keeps the machine running",async({page})=>{
+  test("the hero goes through its shapes once and can be paused",async({page})=>{
+    test.setTimeout(90000);
     await page.goto(url());
-    const film = page.locator("#machine video");
-    const paused = ()=>film.evaluate((video:HTMLVideoElement)=>video.paused);
-    await expect(film).toHaveAttribute("data-ready","");
-    await expect(film).toHaveAttribute("src",/json-csv-light\.mp4$/);
-    const last = page.locator('[data-example="warehouse"] .notes button').last();
-    await expect(last).toHaveAttribute("aria-pressed","true");
-    // The film is long, because browsers hold a frame whenever a film starts over.
-    expect(await film.evaluate((video:HTMLVideoElement)=>video.duration)).toBeGreaterThan(120);
-    // The machine never stops by itself.
-    await page.waitForTimeout(3000);
-    expect(await paused()).toBe(false);
-    await page.getByRole("button",{name:"Pause the machine"}).click();
-    await expect.poll(paused).toBe(true);
-    await page.getByRole("button",{name:"Run the machine"}).click();
-    await expect.poll(paused).toBe(false);
-    // A click on the machine doubles its speed for a moment.
-    const rate = ()=>film.evaluate((video:HTMLVideoElement)=>video.playbackRate);
-    await page.getByRole("button",{name:"Speed up the machine"}).click();
-    expect(await rate()).toBe(2);
-    await expect.poll(rate).toBe(1);
-    // It rests while nobody sees it.
+    const hero = page.locator(".hero");
+    const frames = ()=>page.evaluate(()=>new Promise<number>(done=>{
+      const draw = WebGL2RenderingContext.prototype.drawArrays;
+      let count = 0;
+      WebGL2RenderingContext.prototype.drawArrays = function(...input) { count++; return draw.apply(this,input); };
+      setTimeout(()=>{ WebGL2RenderingContext.prototype.drawArrays = draw; done(count); },400);
+    }));
+    const [play,pause] = [page.locator("#again .glyph").first(),page.locator("#again .glyph").last()];
+    await expect(hero).toHaveAttribute("data-live","");
+    await expect(pause).toHaveCSS("opacity","1");
+    await expect(play).toHaveCSS("opacity","0");
+    await page.getByRole("button",{name:"Pause the animation"}).click();
+    await expect(play).toHaveCSS("opacity","1");
+    await expect(pause).toHaveCSS("opacity","0");
+    await expect.poll(frames).toBe(0);
+    await page.getByRole("button",{name:"Play the animation"}).click();
+    await expect.poll(frames).toBeGreaterThan(2);
+    // It waits while nobody sees it.
     await page.locator("#hosts").scrollIntoViewIfNeeded();
-    await expect.poll(paused).toBe(true);
-    await page.locator("#machine").scrollIntoViewIfNeeded();
-    await expect.poll(paused).toBe(false);
-    await page.locator('[data-choice="stock"]').click();
-    await expect(film).toHaveAttribute("src",/csv-json-light\.mp4$/);
-    await expect(film).toHaveAttribute("data-ready","");
-    await page.getByLabel("Toggle dark mode").click();
-    await expect(film).toHaveAttribute("src",/csv-json-dark\.mp4$/);
+    await expect.poll(frames).toBe(0);
+    await expect(hero).toHaveAttribute("data-playing","");
+    await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));
+    // At the end it rests, and a click starts it again.
+    await expect(hero).not.toHaveAttribute("data-playing",{timeout:60000});
+    await expect.poll(frames).toBe(0);
+    await page.getByRole("button",{name:"Play the animation"}).click();
+    await expect(hero).toHaveAttribute("data-playing","");
   });
-  test("the cogs of the benchmark roll for the measured time",async({page})=>{
+  test("goes through the example once",async({page})=>{
     await page.goto(url());
-    await page.locator("#replay").scrollIntoViewIfNeeded();
-    await page.getByRole("button",{name:"Run again"}).click();
-    const rolls = await page.locator("#speed tr[data-ms]").evaluateAll(rows=>rows.map(row=>({
-      measured:Number((row as HTMLElement).dataset.ms),
-      shown:row.querySelector("svg")!.getAnimations().at(-1)!.effect!.getTiming().duration,
-    })));
-    expect(rolls).toHaveLength(6);
-    for (const {measured,shown} of rolls) expect(shown).toBe(measured);
+    const notes = page.locator('[data-example="warehouse"] .notes button');
+    await expect(notes.first()).toHaveAttribute("aria-pressed","true");
+    await page.locator("#example .panes").first().scrollIntoViewIfNeeded();
+    await expect(page.locator(".parcel").first()).toBeVisible();
+    await expect(notes.last()).toHaveAttribute("aria-pressed","true",{timeout:12000});
+    await expect(page.locator(".parcel")).toHaveCount(0);
+  });
+  test("scrolling shows the first formats until someone chooses one",async({page})=>{
+    await page.goto(url());
+    const view = page.locator("[data-view][data-shown]"), place = (share:number)=>page.evaluate(share=>
+      scrollBy({top:document.querySelector(".views")!.getBoundingClientRect().top-innerHeight*share,behavior:"instant"}),share);
+    await place(.5);
+    await expect(view).not.toHaveAttribute("data-view",formats[0].id);
+    await page.getByRole("button",{name:"Avro",exact:true}).click();
+    await place(.1);
+    await page.waitForTimeout(200);
+    await expect(view).toHaveAttribute("data-view","avro");
+    await expect(page.locator(".flying")).toHaveCount(0);
+  });
+  test("the benchmark runs for the measured time",async({page})=>{
+    await page.goto(url());
+    await page.locator(".results").scrollIntoViewIfNeeded();
+    const rows = page.locator("[data-case]:not([hidden]) tr[data-ms]"), busy = page.locator("[data-case]:not([hidden]) tr[data-running]");
+    const measured = await rows.evaluateAll(list=>list.map(row=>Number((row as HTMLElement).dataset.ms))), longest = Math.max(...measured);
+    await expect(busy).toHaveCount(0,{timeout:longest+4000});
+    const gone = await page.evaluate(()=>new Promise<number>(done=>{
+      const box = document.querySelector("[data-case]:not([hidden])")!, begin = performance.now();
+      new MutationObserver((_,watch)=>{
+        if (box.querySelector("tr[data-running]")) return;
+        watch.disconnect();
+        done(performance.now()-begin);
+      }).observe(box,{subtree:true,attributeFilter:["data-running"]});
+      document.querySelector<HTMLElement>('[data-run][aria-pressed="true"]')!.click();
+    }));
+    expect(gone).toBeGreaterThan(longest-50);
+    expect(gone).toBeLessThan(longest+500);
+    // In the end, the table shows the measured times again.
+    expect(await rows.locator("[data-time]").allInnerTexts()).toEqual(measured.map(ms=>ms < 100 ? ms.toFixed(1) : ms.toFixed(0)));
+  });
+});
+
+test.describe("on a phone with motion",()=>{
+  test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"no-preference"});
+  test("a tap pauses the hero, and scrolling does not",async({page})=>{
+    await page.goto(url());
+    const hero = page.locator(".hero");
+    await expect(hero).toHaveAttribute("data-live","");
+    for (const top of [40,90,20,60]) { await page.evaluate(top=>scrollTo({top,behavior:"instant"}),top); await page.waitForTimeout(120); }
+    await expect(hero).toHaveAttribute("data-playing","");
+    await page.locator("#again").tap();
+    await expect(hero).not.toHaveAttribute("data-playing");
+    await page.locator("#again").tap();
+    await expect(hero).toHaveAttribute("data-playing","");
   });
 });
 
@@ -130,14 +196,14 @@ test.describe("on a phone",()=>{
     for (const width of [320,360,390,430]) {
       await page.setViewportSize({width,height:844});
       await noOverflow(page);
-      const cut = await page.evaluate(()=>[...document.querySelectorAll(".install,.choices button,.names button,.speed :is(th,td),.pane figcaption")]
+      const cut = await page.evaluate(()=>[...document.querySelectorAll(".hero h1,.install,.choices button,.names button,.jobs button,.results tbody :is(th,td),.starts strong,.sheet figcaption")]
         .filter(box=>box.scrollWidth>box.clientWidth+1).map(box=>box.className+box.textContent));
       expect(cut,`${width} px`).toEqual([]);
     }
     await page.locator('[data-choice="stock"]').tap();
     await expect(page.locator('[data-example="stock"]')).toBeVisible();
     await page.locator('[data-format="excel"]').tap();
-    await expect(page.locator('[data-view="excel"]')).toBeVisible();
+    await expect(page.locator("[data-view][data-shown]")).toHaveAttribute("data-view","excel");
     await noOverflow(page);
   });
 });
@@ -149,7 +215,7 @@ test("WCAG checks on the home page",async({page})=>{
     for (const width of [390,1360]) {
       await page.setViewportSize({width,height:852});
       const {violations} = await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
-      expect(violations.map(rule=>({theme,width,rule:rule.id,nodes:rule.nodes.slice(0,4).map(n=>[n.target,n.failureSummary])}))).toEqual([]);
+      expect(violations.map(rule=>({theme,width,rule:rule.id,nodes:rule.nodes.slice(0,8).map(n=>[n.target,n.failureSummary])}))).toEqual([]);
     }
   }
 });

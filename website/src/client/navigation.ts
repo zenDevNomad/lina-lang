@@ -2,10 +2,23 @@ const root = document.documentElement;
 const theme = document.querySelector<HTMLButtonElement>(".appearance")!;
 const sync = () => theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
 sync();
-theme.addEventListener("click", () => {
+function change() {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem("starlight-theme", root.dataset.theme); } catch {}
   sync();
+}
+theme.addEventListener("click", async () => {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return change();
+  // The other theme opens as a circle around the button.
+  const { left, top, width, height } = theme.getBoundingClientRect(), x = left+width/2, y = top+height/2;
+  root.dataset.switching = "";
+  const transition = document.startViewTransition(change);
+  await transition.ready.then(() => root.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))}px at ${x}px ${y}px)`] },
+    { duration: 520, easing: "cubic-bezier(.6,0,.2,1)", pseudoElement: "::view-transition-new(root)" },
+  ), () => {});
+  await transition.finished;
+  delete root.dataset.switching;
 });
 
 const button = document.querySelector<HTMLButtonElement>(".menu-switch");

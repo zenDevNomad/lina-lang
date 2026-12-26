@@ -15,8 +15,8 @@ const shortcuts = [
   ["S","Save this project on this device"],["Z","Undo the last change"],
 ];
 ---
-<Site app title="Playground" current="Playground" description="Write and run Lina with a payload, variables, attributes, and local files. Try an example or share your project with a link.">
-  <h1 class="sr-only">Lina playground</h1>
+<Site app title="Studio" current="Studio" description="Write and run Lina with a payload, variables, attributes, and local files. Try an example or share your project with a link.">
+  <h1 class="sr-only">Lina Studio</h1>
   <div class="lab" id="lab" data-pane="script">
     <div class="lab-bar">
       <button id="examples" type="button" aria-haspopup="dialog">
@@ -147,7 +147,7 @@ const shortcuts = [
       <button id="offline-info" class="local-pill" type="button" aria-haspopup="dialog">
         <Icon name="cpu" size={16}/> Runs in your browser
       </button>
-      <a class="offline-link" href={withBase("/playground/lina-playground.html")} download="lina-playground.html">
+      <a class="offline-link" href={withBase("/playground/lina-studio.html")} download="lina-studio.html">
         <Icon name="download-simple" size={15}/> Offline copy
       </a>
       <a class="licenses-link" href={withBase("/playground/THIRD-PARTY-LICENSES.html")} target="_blank" rel="noopener">Engine licenses</a>
@@ -223,11 +223,11 @@ const shortcuts = [
   </dialog>
   <dialog id="offline-dialog" class="lab-dialog" aria-labelledby="offline-heading">
     <div class="dialog-top"><h2 id="offline-heading">Local WebAssembly engine</h2><Tool id="close-offline" icon="x" label="Close offline info" class="close"/></div>
-    <p>The editor runs Lina in your browser using WebAssembly. Your scripts and inputs stay in the browser unless you share them.</p>
-    <p>Save <code>lina-playground.html</code> and open it in your browser to work offline. The file includes the editor, examples and Lina engine.</p>
+    <p>Studio runs Lina in your browser using WebAssembly. Your scripts and inputs stay in the browser unless you share them.</p>
+    <p>Save <code>lina-studio.html</code> and open it in your browser to work offline. The file includes the editor, examples and Lina engine.</p>
     <div class="project-actions">
-      <a class="action primary" href={withBase("/playground/lina-playground.html")} download="lina-playground.html">
-        <Icon name="download-simple" size={17}/> Download lina-playground.html
+      <a class="action primary" href={withBase("/playground/lina-studio.html")} download="lina-studio.html">
+        <Icon name="download-simple" size={17}/> Download lina-studio.html
       </a>
     </div>
     <div class="offline-more">

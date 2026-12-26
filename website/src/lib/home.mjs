@@ -90,6 +90,10 @@ export const mistakes = {
    |          ^^^^^^^^^^^^^^^` },
   run: { project: workspace(typed.replace("i.qty * i.price","i.qty * (i.price default 0)"),[order],[],"warehouse.lina"), error: `error[LI006]: \`payload.items[1].qty\`: expected Number, got "one"
   = help: the input's format has typed values, so its text is not read as Number; the data must hold a Number here` },
+  /** What the run writes once the data is right, too. */
+  done: { project: workspace(typed.replace("i.qty * i.price","i.qty * (i.price default 0)"),[data("payload",order.text.replace('"one"',"1"))],[],"warehouse.lina"),
+    expected: "order,sku,total\nSO-1042,VLV-10,25.5\nSO-1042,PMP-88,45" },
+  order: order.text,
 };
 
 const lines = data("payload", [{ order: "SO-1042", sku: "VLV-10", qty: 2 }, { order: "SO-1042", sku: "PMP-88", qty: 1 }]);
@@ -189,16 +193,25 @@ SO-1042,PMP-88,1
 
 --lina--` },
   { id: "binary", name: "Binary", lang: "text", rows: 7, project: write("application/octet-stream", "payload[0].order as Binary"), expected: `53 4f 2d 31 30 34 32           SO-1042` },
-  { id: "lina", name: "Lina", lang: "lina", project: write("application/lina", "payload map (l) -> { sku: l.sku, qty: l.qty }"), expected: `[
-  {
-    sku: "VLV-10",
-    qty: 2
-  },
-  {
-    sku: "PMP-88",
-    qty: 1
+  // What JSON doesn't have: attributes, repeated keys, dates and values with metadata.
+  { id: "lina", name: "Lina", lang: "lina", project: write("application/lina", `{ (payload map (l) -> {
+  line @(order: l.order): {
+    sku: l.sku,
+    qty: l.qty as Number {unit: "pcs"},
+    due: |2026-12-31|
   }
-]` },
+}) }`), expected: `{
+  line @(order: "SO-1042"): {
+    sku: "VLV-10",
+    qty: 2 as Number {unit: "pcs"},
+    due: |2026-12-31|
+  },
+  line @(order: "SO-1042"): {
+    sku: "PMP-88",
+    qty: 1 as Number {unit: "pcs"},
+    due: |2026-12-31|
+  }
+}` },
 ];
 
 /** Where Lina runs: the name, the runtime version, the platforms or package, the guide and how to run a script there. */

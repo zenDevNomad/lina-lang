@@ -109,7 +109,7 @@
 .request-stats strong {
   display: block;
   margin-top: 4px;
-  font: 700 clamp(1.6rem, 2.65vw, 2.2rem)/1.05 var(--display);
+  font: 700 clamp(1.6rem, 2.65vw, 2.2rem)/1.05 var(--sans);
   color: var(--ink);
   letter-spacing: -.03em;
 }

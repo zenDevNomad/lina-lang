@@ -1,6 +1,6 @@
 # Lina website
 
-[Main site](https://lina.ralsr.de/) · [Playground](https://lina.ralsr.de/playground/) · [Tutorial](https://lina.ralsr.de/tutorial/) · [Reference](https://lina.ralsr.de/reference/) · [Downloads](https://lina.ralsr.de/download/)
+[Main site](https://lina.ralsr.de/) · [Studio](https://lina.ralsr.de/playground/) · [Tutorial](https://lina.ralsr.de/tutorial/) · [Reference](https://lina.ralsr.de/reference/) · [Downloads](https://lina.ralsr.de/download/)
 
 Astro builds the application pages and Starlight builds the documentation. Caddy serves the static output on Railway. No application server, database or server-side script evaluation is required. Each editor starts a dedicated Web Worker running the Rust engine compiled to WebAssembly. The home page never starts that worker.
 
@@ -26,13 +26,13 @@ Open `http://localhost:4321/lina/`. The website task installs locked dependencie
 | `npm run preview` | Serve the last Pages build locally. |
 | `npm run check` | Verify the generated pages, the project terms, the built links and the examples. |
 | `npm run typecheck` | Check Astro components and TypeScript. |
-| `npm run test:examples` | Compare the examples of the pages and the playground with the native CLI. Pass `-- tools/` to select pages. |
+| `npm run test:examples` | Compare the examples of the pages and Studio with the native CLI. Pass `-- tools/` to select pages. |
 | `npm run test:engine` | Run the course, examples, browser links and reference against WebAssembly. |
 | `npm run test:browser` | Exercise the last build in Chrome. Includes keyboard, small-screen, accessibility and editor tests. |
 
 For commands that run Lina, export `LINA_BIN="$PWD/../target/release/lina"` or put `lina` on PATH.
 
-`npm run test:browser` uses the system Chrome channel, which can play the H.264 film on the home page. For coverage in all three engines, run `npx playwright install firefox webkit` once and then `npx playwright test`. The suite fulfills requests from `dist` without a dev server. To test a deployed build, set `TEST_SITE` to its full root URL including the trailing slash. The build in `dist` must match the target site.
+`npm run test:browser` uses the system Chrome channel. For coverage in all three engines, run `npx playwright install firefox webkit` once and then `npx playwright test`. The suite fulfills requests from `dist` without a dev server. To test a deployed build, set `TEST_SITE` to its full root URL including the trailing slash. The build in `dist` must match the target site.
 
 ## Refresh the benchmark reports
 
@@ -96,17 +96,19 @@ supply a published report.
 
 ## The home page
 
-- `src/lib/home.mjs` holds the content that has to be correct: which value of an input ends up where in the output, the two mistakes with their error messages, the outputs in every format and the runtimes. The engine test runs all of it. The speed comparison comes from the current [benchmark report](#refresh-the-benchmark-reports) and only has tools that read one record at a time.
-- `src/client/home.ts` draws the lines between input, script and output, runs the machine while it is on the screen, and replays the benchmark in real time. Readers can pause the machine. Those who prefer reduced motion see still pictures until they start something themselves.
-- [scene/README.md](scene/README.md) explains how to render the machine and the pieces in `public/cogs/`.
+- `src/lib/home.mjs` describes how values move from input to output, the two errors and repairs, the format examples and the runtimes. The engine tests run these examples. The five command-line comparisons use non-streaming jobs from the current [benchmark report](#refresh-the-benchmark-reports).
+- `src/client/home.ts` connects the examples to the controls and animates the benchmark bars for the measured times.
+- `src/client/machine.ts` draws the mark and the changing shapes in WebGL. `src/client/hero.ts` plays the sequence once and handles pause and replay. Reduced motion starts on the last frame. Browsers without WebGL display `src/components/Mark.astro`.
 - `node scripts/preview-image.mjs` renews `public/og.png`, the preview image for links. Build with `SITE_BASE=/` and serve the result with `npx astro preview` first.
 
 Earlier versions of the home page are in [`deprecated/`](deprecated/README.md).
 
 ## Change an exercise or example
 
-- `src/lessons/` contains the chapter sequence, explanations, starter scripts, solutions and fixed inputs. Each lesson needs a stable ID, an unsolved starter that runs, and an expected output for each case. Use the same concept with another input to check that a solution generalizes. Inline backticks display code.
-- `src/lib/samples.mjs` contains the introductory projects. `scripts/library.mjs` adds more examples for the playground. Their scripts and inputs are in `scripts/library.md`. The home page explains the `warehouse`, `erp` and `stock` projects. The playground, quickstart and CLI downloads share `parcel.lina`.
+- `src/lessons/` contains the chapter sequence, explanations, starter scripts, solutions and fixed inputs. Each lesson needs a stable ID, an unsolved starter that runs, and an expected output for each case. Give every lesson at least two inputs that require different results so a constant answer cannot pass. Inline backticks display code.
+- `src/lib/samples.mjs` contains the introductory projects. The home page explains the `warehouse`, `erp` and `stock` projects.
+- `scripts/library.mjs` adds examples from `scripts/library.md` and selected tutorial solutions to Studio. Edit the lessons to change the scripts and inputs in the Orders category.
+- `cli/examples.mjs` lists the examples bundled with the CLI. Studio, the quickstart and CLI downloads share `parcel.lina`.
 - `src/lib/workspace.mjs` defines the project and its link format. A `#workspace=` fragment is a base64url-encoded UTF-8 project. Anyone with the link can read the entire project.
 - `src/client/engine.ts` handles worker startup, cancellation and timeouts. `src/client/engine.worker.ts` loads the engine. An edit supersedes any pending calculation.
 
@@ -266,7 +268,7 @@ payload.orders map (order) -> order.total
 | An expected failure | ` ```text test="id" error `: the run must fail and standard error must contain each line |
 | An expected warning | ` ```text test="id" warning `: the run must succeed and standard error must contain each line |
 
-`npm run test:examples` writes each example's files into a temporary directory and runs `lina run -f <script> -i <name>=<file>...`. Browser examples also get a "Try it in the playground" link with all inputs and files. Use the `cli` flag on a script fence if the example needs a host-only feature.
+`npm run test:examples` writes each example's files into a temporary directory and runs `lina run -f <script> -i <name>=<file>...`. Browser examples also get a "Try it in Studio" link with all inputs and files. Use the `cli` flag on a script fence if the example needs a host-only feature.
 
 ### Generated pages
 

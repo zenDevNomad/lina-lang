@@ -42,7 +42,7 @@ function inspect(node, page) {
 }
 
 for (const path of files) {
-  if (!path.endsWith(".html") || path.startsWith("playground/THIRD-") || path === "playground/lina-playground.html") continue;
+  if (!path.endsWith(".html") || path.startsWith("playground/THIRD-") || path === "playground/lina-studio.html") continue;
   anchors.set(path,new Set());
   inspect(parse(read(path)),path);
 }
@@ -94,7 +94,7 @@ test("the homepage, reference and editor entry points have separate assets",()=>
   assert.doesNotMatch(home,/small-request tests|cases won|\b(?:JVM|JNI|FFM)\b/i);
   assert.doesNotMatch(read("reference/index.html"),/lina\.wasm|lab-ui\./);
   assert.ok(files.has("playground/lina.wasm"));
-  assert.ok(files.has("playground/lina-playground.html"));
+  assert.ok(files.has("playground/lina-studio.html"));
   assert.match(manifest.revision,/^[0-9a-f]{40}$/);
   const download = read("download/index.html");
   assert.equal(manifest.source.file,`lina-${manifest.version}-${manifest.revision.slice(0,12)}-source.tar.gz`);
@@ -115,7 +115,7 @@ test("the quickstart, archives and editor teach the same mapping",()=>{
   project.inputs[0].text = project.inputs[0].text.trimEnd();
   assert.deepEqual(project, parcel.project);
   assert.deepEqual(JSON.parse(first.output.code), parcel.expected);
-  assert.equal(samples[0].id, parcel.id);
+  assert.deepEqual(samples.find(item => item.id === parcel.id)?.project, project);
   assert.ok(readFileSync(path,"utf8").includes(readFileSync("cli/parcel.case.yaml","utf8")));
   const readme = readFileSync("../README.md","utf8");
   assert.ok(readme.includes(project.script));
@@ -424,20 +424,23 @@ test("the lists on the home page agree with their sources", () => {
   for (const [name,,,page] of hosts) assert.ok(read(page.slice(1)+"index.html").includes(`>${name}</h1>`),name);
 });
 
-test("the home page compares only tools that stream", () => {
+test("the home page shows the measured times of jobs without streaming", () => {
   const home = read("index.html");
-  const { bench } = reports[0];
+  const { bench } = reports[0], [, peer] = bench.engines.map(engine => engine.id);
   const text = value => value.toLocaleString("en-US",{maximumFractionDigits: value < 100 ? 1 : 0});
-  for (const id of ["json-stream","ndjson-stream"]) {
-    const { results, rows } = bench.workloads.find(item => item.id === id);
-    const [table] = home.match(new RegExp(`<table data-case="${id}".*?</table>`,"s"));
-    const shownRows = [...table.matchAll(/<tr data-tool="([^"]+)".*?<\/tr>/gs)];
-    const early = bench.streamingCheck.rowsBeforeEnd[id];
-    assert.deepEqual(shownRows.map(([,tool]) => tool).sort(),Object.keys(early).filter(tool => early[tool] > 0).sort());
-    for (const [row,tool] of shownRows) {
-      assert.ok(row.includes(`>${text(results[tool].medianMs)} ms<`),tool);
+  const cases = [...home.matchAll(/<div data-case="([^"]+)".*?<\/table>/gs)];
+  assert.ok(cases.length > 0);
+  for (const [table,id] of cases) {
+    const { results, scripts } = bench.workloads.find(item => item.id === id);
+    const rows = [...table.matchAll(/<tr data-tool="([^"]+)".*?<\/tr>/gs)];
+    assert.deepEqual(rows.map(([,tool]) => tool).sort(),[peer,"jq","jsonata","lina","xsltproc"].filter(tool => results[tool]).sort());
+    for (const [row,tool] of rows) {
+      assert.ok(!/streaming\s*=\s*true/.test(scripts[tool]),`${id} ${tool}`);
+      assert.ok(row.includes(`${text(results[tool].medianMs)}</span> ms<`),tool);
       assert.ok(row.includes(`>${text(results[tool].rssMib)} MiB<`),tool);
     }
-    if (id === "json-stream") assert.ok(home.includes(`${rows.toLocaleString("en-US")} orders in ${Math.round(results.lina.medianMs)} ms`));
+    const ratio = text(results[peer].medianMs/results.lina.medianMs);
+    assert.equal(home.match(new RegExp(`data-run="${id}".*?<b[^>]*>([^<]+)</b>`,"s"))[1],`${ratio}×`);
   }
+  assert.ok(home.includes(`50,000 orders in ${Math.round(bench.workloads.find(item => item.id === "json-filter").results.lina.medianMs)} ms`));
 });

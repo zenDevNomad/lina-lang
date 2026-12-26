@@ -9,7 +9,7 @@ Every data format has its own shape. A ball stands for JSON, a cube for CSV and 
 - `pieces.py` draws one piece for each of the 15 formats, and the cube that does not fit into a round pocket.
 - `film.py` turns the frames into the files for the page. `repeat.py` lets each film repeat its step 100 times without growing much, because browsers hold a frame for a moment whenever a film starts over.
 
-Start in `website` with Python 3.13 and FFmpeg. Keep the frames outside the checkout.
+Start in `website/deprecated/machine` with Python 3.13 and FFmpeg. Keep the frames outside the checkout.
 
 ```sh
 work=$(mktemp -d)

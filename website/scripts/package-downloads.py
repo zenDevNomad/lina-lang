@@ -56,11 +56,11 @@ def build(target, revision):
 
 
 def examples(directory):
-    """Include the playground's introductory examples, ready to run offline."""
+    """Include the three examples from the CLI guide, ready to run offline."""
     projects = json.loads(read(
         "node", "--input-type=module", "-e",
-        'import { featured } from "./website/src/lib/samples.mjs";'
-        'console.log(JSON.stringify(featured.filter(e => ["parcel","mail","flight"].includes(e.id))))',
+        'import { examples } from "./website/cli/examples.mjs";'
+        'console.log(JSON.stringify(examples))',
     ))
     files = [ROOT / "website" / "cli" / "README.md"]
     for sample in projects:

@@ -1,32 +1,30 @@
 ---
 import grammar from "../../../editors/vscode/syntaxes/lina.tmLanguage.json";
-import { createHighlighter, type DecorationItem, type LanguageRegistration } from "shiki";
+import { createHighlighter, type DecorationItem, type LanguageRegistration, type ThemeRegistration } from "shiki";
 import Site from "../layouts/Site.astro";
 import Icon from "../components/Icon.astro";
+import Mark from "../components/Mark.astro";
 import Tool from "../components/Tool.astro";
 import { headline, withBase } from "../site.mjs";
 import { version } from "../generated/downloads.json";
 import { reports } from "../benchmarks.mjs";
-import { streaming } from "../lib/benchmark-summary";
+import { stats } from "../lib/benchmark-summary";
 import { brew } from "../lib/install.mjs";
 import { featured } from "../lib/samples.mjs";
 import { formats, hosts, mappings, mistakes } from "../lib/home.mjs";
 import { pack } from "../lib/workspace.mjs";
+import { dark, light } from "../mono-theme.mjs";
 import catalogue from "../generated/functions.json";
 import { lessons } from "../lessons/index.mjs";
 import "../styles/home.css";
 
 const highlighter = await createHighlighter({
-  themes: ["github-light", "github-dark-dimmed"],
+  themes: [light, dark] as ThemeRegistration[],
   langs: [{...grammar, name:"lina"} as LanguageRegistration, "json", "xml", "yaml", "java", "sh", "text"],
 });
 const code = (text: string, lang: string, decorations: DecorationItem[] = []) => highlighter.codeToHtml(text.trimEnd(), {
   // The CSV grammar gives each column its own color, which means nothing here.
-  lang: lang === "csv" ? "text" : lang, themes: { light:"github-light", dark:"github-dark-dimmed" }, defaultColor: false, decorations,
-  colorReplacements: {
-    "github-light": { "#d73a49":"#4a3fc4", "#22863a":"#1c7a33" },
-    "github-dark-dimmed": { "#f47067":"#aaa5ff", "#f69d50":"#7fdfe8" },
-  },
+  lang: lang === "csv" ? "text" : lang, themes: { light:"lina-light", dark:"lina-dark" }, defaultColor: false, decorations,
 });
 /** Text with `code` in backticks. */
 const prose = (text: string) => text.replace(/`([^`]+)`/g,"<code>$1</code>");
@@ -63,185 +61,248 @@ const examples = Object.entries(mappings as unknown as Record<string,{ note: str
     input: code(input.text,from,source.list()), script: code(project.script,"lina",script.list()), output: code(output,to,target.list()) };
 });
 
+const lines = [["VLV-10","2"],["PMP-88","1"]];
+/** Names the values that every format shows, so that they can move from one format to the next. */
+function values(text: string) {
+  const found: DecorationItem[] = [];
+  const add = (start: number, length: number, name: string) => {
+    if (start >= 0) found.push({ start, end:start+length, properties:{ "data-value":name }, alwaysWrap:true });
+  };
+  for (let i=0, at=-1; i<2 && (at = text.indexOf("SO-1042",at+1)) >= 0; i++) add(at,7,`order${i}`);
+  const words = [...text.matchAll(/SO-1042|VLV-10|PMP-88|1\.[02]|[\w-]*@[\w-]*/g)].map(match => [match.index,match.index+match[0].length]);
+  for (const [sku,qty] of lines) {
+    const at = text.indexOf(sku);
+    if (at < 0) continue;
+    add(at,sku.length,sku);
+    // The quantity is the digit next to its product.
+    const near = [...text.matchAll(new RegExp(qty,"g"))].map(match => match.index)
+      .filter(place => !words.some(([start,end]) => place >= start && place < end) && Math.abs(place-at) < 24)
+      .sort((a,b) => Math.abs(a-at)-Math.abs(b-at))[0];
+    add(near ?? -1,1,`${sku} qty`);
+  }
+  return found;
+}
+const cell = (row: number, column: number) =>
+  row === 0 ? undefined : [`order${row-1}`,lines[row-1][0],`${lines[row-1][0]} qty`][column];
 const outputs = formats.map(({id, name, lang, project, expected}) => ({
   id, name, link: withBase(`/playground/#${pack(project)}`), script: code(project.script,"lina"),
-  output: typeof expected === "string" ? code(expected,lang!) : undefined, cells: expected as (string|number)[][],
+  output: typeof expected === "string" ? code(expected,lang!,values(expected)) : undefined, cells: expected as (string|number)[][],
 }));
 
-const wrong = (text: string, className: string) => {
-  const start = mistakes.script.indexOf(text);
-  return { start, end: start+text.length, properties: { class: className }, alwaysWrap: true };
+const spot = (source: string, text: string, name: string) => {
+  const start = source.indexOf(text);
+  return { start, end: start+text.length, properties: { "data-spot": name }, alwaysWrap: true };
 };
-const typed = code(mistakes.script,"lina",[wrong(mistakes.cause,"cause"),wrong(mistakes.flaw,"flaw")]);
+const script = code(mistakes.script,"lina",[spot(mistakes.script,mistakes.flaw,"script")]);
+const order = code(mistakes.order,"json",[spot(mistakes.order,'"one"',"data")]);
+const check = "lina check warehouse.lina", run = "lina run -f warehouse.lina -i payload=order.json";
+/** The two mistakes, one after the other, and what the terminal shows for each. */
+const states = [
+  { title: "A mistake in the script", text: `The price can be missing, so the multiplication is an error. \`${mistakes.repair}\` fixes it.`,
+    log: [[check,mistakes.check.error]], next: "Fix the script" },
+  { title: "A mistake in the data", text: "The second item in `order.json` has a quantity that isn’t a number.",
+    log: [[check,"ok: warehouse.lina"],[run,mistakes.run.error]], next: "Fix the data" },
+  { title: "The result", text: "With both mistakes fixed, `lina run` writes the CSV.",
+    log: [[run,mistakes.done.expected]], next: "Start over" },
+];
 const runs = hosts.map(([name,runtime,detail,page,lang,text]) => ({ name, runtime, detail, page, snippet: code(text,lang) }));
+// They are part of a link, so they can't have the focus themselves.
+const quick = [code("(payload.items\n  filter $.qty > 0).sku","lina"),code('["A1"]',"json")].map(html => html.replace(' tabindex="0"',""));
 highlighter.dispose();
 
-const { bench, version: measured } = reports[0];
-const stream = bench.workloads.find(item => item.id === "json-stream");
-if (!stream || !("rows" in stream) || typeof stream.rows !== "number") {
-  throw new Error("Missing JSON streaming workload or order count");
-}
-const orders = stream.rows.toLocaleString("en-US");
-const cases = streaming(bench);
-const slowest = Math.max(...cases.flatMap(item => item.rows.map(row => row.medianMs)));
+// Everyday jobs from the benchmarks. No tool streams its input in them, so they compare like with like.
+const { bench } = reports[0], languages = ["lina","dataweave","jq","jsonata","xsltproc"];
 const amount = (value: number) => value.toLocaleString("en-US",{maximumFractionDigits: value < 100 ? 1 : 0});
-const trials = bench.workloads.filter(item => cases.some(({id}) => id === item.id)).map(item => item.results.lina.runs.length);
-const benchmark = withBase(`/benchmarks/cli/?workload=${stream.id}#explorer`);
+const jobs = ([
+  ["json-filter", "Filter", "Keep the paid orders of at least 100 and return four fields of each."],
+  ["json-groupby", "Group and sum", "Count the orders of each region and add up their totals."],
+  ["json-join", "Join two files", "Add the name and tier of the customer to each order."],
+  ["json-sort", "Sort", "Return the 100 orders with the highest totals."],
+  ["xml-to-xml", "XML to XML", "Keep the paid orders and write them as a shorter XML file."],
+] as const).map(([id,title,text]) => {
+  const workload = bench.workloads.find(item => item.id === id);
+  if (!workload) throw new Error(`Missing benchmark ${id}`);
+  const tools = bench.engines.filter(item => !item.sharedJvm && item.id in workload.results);
+  const rows = tools.filter(item => languages.includes(item.id)).map(item => {
+    const { medianMs, rssMib, runs } = stats(workload.results,item.id);
+    return { id: item.id, name: item.name.split(" (")[0], ms: medianMs, mib: rssMib!, trials: runs.length };
+  }).sort((one,other) => one.ms-other.ms);
+  const time = (id: string) => rows.find(row => row.id === id)!.ms;
+  return { id, title, text, rows, tools: tools.length, longest: Math.max(...rows.map(row => row.ms)), lina: time("lina"),
+    ratio: amount(time("dataweave")/time("lina")), input: workload.inputLabel.replace(/(\d+)k/g,"$1,000") };
+});
+const trials = jobs.flatMap(job => job.rows.map(row => row.trials));
 
 const functions = catalogue.filter(item => !item.constant).length;
+const names = ["map","filter","groupBy","orderBy","joinBy","sum","distinctBy","match","flatten","replace","daysBetween","splitBy","partition","maxBy","reduce","sizeOf"];
+const missing = names.filter(name => !catalogue.some(item => item.name === name));
+if (missing.length) throw new Error(`Unknown functions: ${missing}`);
 const starts = [
   ["Quickstart", "The syntax, typed inputs, formats and tests on one page.", "/getting-started/quickstart/"],
-  ["Tutorial", `${lessons.length} short exercises in the browser that check your answers.`, "/tutorial/"],
+  ["Tutorial", `${lessons.length} short exercises, from basic expressions to mapping orders.`, "/tutorial/"],
   ["Functions", `All ${functions} functions, searchable by name or signature, each with an example.`, "/reference/"],
   ["Download", "The `lina` command for macOS, Linux and Windows.", "/download/"],
 ];
 ---
 <Site home title="Lina: a typed language for transforming data"
       description={`Convert between ${formats.length} data formats, including JSON, XML, CSV, Excel and Avro. Use Lina on the command line or in MuleSoft, Quarkus and Apache Camel.`}>
-  <section class="hero page-width" aria-labelledby="headline">
-    <div class="intro">
-      <p class="release"><a href={withBase("/reference/changelog/")}>Lina {version}</a> · Apache 2.0</p>
-      <h1 id="headline">{headline.map(line => <span>{line} </span>)}</h1>
-      <p class="lead">Lina is an open-source, typed language for transforming data. It converts between {formats.length} formats on the command line and in MuleSoft, Quarkus and Apache Camel.</p>
-      <div class="actions">
-        <a class="pill primary" href={withBase("/playground/")}>Open playground<Icon name="arrow-up-right" weight="bold" size={18}/></a>
-        <div class="install"><code>{brew}</code><Tool id="copy-install" icon="copy" label="Copy the Homebrew command"/></div>
+  <section class="hero" aria-labelledby="headline">
+    <canvas id="machine" aria-hidden="true"></canvas>
+    <div class="page-width">
+      <div class="intro">
+        <p class="release"><a href={withBase("/reference/changelog/")}>Lina {version}</a> · Apache 2.0</p>
+        <h1 id="headline">{headline.map(line => <span>{line} </span>)}</h1>
+        <p class="lead">Lina is an open-source, typed language for transforming data. It converts between {formats.length} formats on the command line and in MuleSoft, Quarkus and Apache Camel.</p>
+        <div class="actions">
+          <a class="pill primary" href={withBase("/playground/")}>Open Studio<Icon name="arrow-up-right" weight="bold" size={18}/></a>
+          <div class="install"><code>{brew}</code><Tool id="copy-install" icon="copy" label="Copy the Homebrew command"/></div>
+        </div>
       </div>
-    </div>
-    <div class="scene">
-      <button type="button" class="machine" id="machine" data-pictures={withBase("/cogs/")}>
-        <span class="sr-only">Speed up the machine: </span>
-        <img src={withBase(`/cogs/${examples[0].shapes}.webp`)} alt="" width="1360" height="920" fetchpriority="high"/>
-        <b data-label="from">{examples[0].from}</b> <b>Lina</b> <b data-label="to">{examples[0].to}</b>
-      </button>
-      <button type="button" class="icon-button" id="pause" title="Pause the machine" aria-label="Pause the machine"><Icon name="pause" weight="fill" size={16}/><Icon name="play" weight="fill" size={16}/></button>
+      <button type="button" id="again" aria-label="Play the animation" disabled><Mark id="mark"/><Icon name="play" weight="fill" size={16}/><Icon name="pause" weight="fill" size={16}/></button>
     </div>
   </section>
 
-  <section class="example page-width" aria-label="Example scripts" id="example">
-    <div class="bar">
+  <section class="page-width" aria-label="Example scripts" id="example">
+    <div class="tile rise">
       <div class="choices" role="group" aria-label="Example">
         {examples.map((item,i) => (
-          <button type="button" data-choice={item.id} aria-pressed={i===0?"true":"false"}>{item.from}<Icon name="arrow-right" size={14} weight="bold"/>{item.to}</button>
+          <button type="button" data-choice={item.id} aria-pressed={i===0?"true":"false"}>{item.from}<Icon name="arrow-right" size={20} weight="bold"/>{item.to}</button>
         ))}
       </div>
-    </div>
-    {examples.map((item,i) => (
-      <div data-example={item.id} data-from={item.from} data-to={item.to} data-shapes={item.shapes} data-route={JSON.stringify(item.route)} hidden={i!==0}>
-        <div class="panes">
-          <svg aria-hidden="true"></svg>
-          <figure class="pane"><figcaption>Input <span>{item.from}</span></figcaption><div class="code" set:html={item.input}/></figure>
-          <figure class="pane navy"><figcaption>{item.id}.lina <a href={withBase(`/playground/#example=${item.id}`)}>Open in playground<Icon name="arrow-up-right" size={14} weight="bold"/></a></figcaption><div class="code" set:html={item.script}/></figure>
-          <figure class="pane"><figcaption>Output <span>{item.to}</span></figcaption><div class="code" set:html={item.output}/></figure>
+      {examples.map((item,i) => (
+        <div data-example={item.id} data-route={JSON.stringify(item.route)} hidden={i!==0}>
+          <div class="panes">
+            <svg aria-hidden="true"></svg>
+            <figure class="sheet"><figcaption>Input <span>{item.from}</span></figcaption><div class="code" set:html={item.input}/></figure>
+            <figure class="sheet"><figcaption>{item.id}.lina <a href={withBase(`/playground/#example=${item.id}`)}>Open in Studio<Icon name="arrow-up-right" size={14} weight="bold"/></a></figcaption><div class="code" set:html={item.script}/></figure>
+            <figure class="sheet"><figcaption>Output <span>{item.to}</span></figcaption><div class="code" set:html={item.output}/></figure>
+          </div>
+          <ol class="notes">
+            {item.notes.map(note => <li><button type="button" aria-pressed="false"><span set:html={prose(note)}/></button></li>)}
+          </ol>
         </div>
-        <ol class="notes">
-          {item.notes.map(note => <li><button type="button" aria-pressed="false"><span set:html={prose(note)}/></button></li>)}
-        </ol>
-      </div>
-    ))}
-  </section>
-
-  <section class="part page-width" aria-labelledby="check-title" id="check">
-    <div class="about">
-      <h2 id="check-title">Check scripts and data</h2>
-      <p set:html={prose("Declare the types of the input. `lina check` validates the script against them, and every run validates the data.")}/>
-      <figure class="pane navy"><figcaption>warehouse.lina</figcaption><div class="code" set:html={typed}/></figure>
-    </div>
-    <div class="mistakes">
-      <h3>A mistake in the script</h3>
-      <p set:html={prose(`The price can be missing, so the multiplication is an error. \`${mistakes.repair}\` fixes it.`)}/>
-      <pre class="terminal" tabindex="0" role="region" aria-label="Output of lina check"><span>lina check warehouse.lina</span>{"\n"}{mistakes.check.error}</pre>
-      <div class="data-mistake">
-        <div>
-          <h3>A mistake in the data</h3>
-          <p set:html={prose("The second item in `order.json` has a quantity that isn’t a number.")}/>
-          <pre class="terminal" tabindex="0" role="region" aria-label="Output of lina run"><span>lina run -f warehouse.lina -i payload=order.json</span>{"\n"}{mistakes.run.error}</pre>
-        </div>
-        <img src={withBase("/cogs/misfit.webp")} alt="" width="900" height="640" loading="lazy"/>
-      </div>
+      ))}
     </div>
   </section>
 
-  <section class="part page-width" aria-labelledby="formats-title" id="formats">
+  <section class="page-width" aria-labelledby="formats-title" id="formats">
     <div class="about">
       <h2 id="formats-title">{formats.length} data formats</h2>
       <p set:html={prose("The `output` line of a script sets the format. Select a format to see the same two order lines in it.")}/>
-      <div class="shapes" aria-hidden="true">
-        {outputs.map((item,i) => <img data-shape={item.id} data-shown={i===0||undefined} src={withBase(`/cogs/${item.id}.webp`)} alt="" width="480" height="480" loading="lazy"/>)}
-      </div>
     </div>
-    <div class="formats">
-      <div class="names" role="group" aria-label="Data format" style={`--pieces:url(${withBase("/cogs/pieces.webp")});--count:${outputs.length}`}>
-        {outputs.map((item,i) => <button type="button" data-format={item.id} aria-pressed={i===0?"true":"false"}><i style={`--n:${i}`}></i>{item.name}</button>)}
-      </div>
-      <div class="views">
-        {outputs.map((item,i) => (
-          <div data-view={item.id} data-shown={i===0||undefined}>
-            <figure class="pane navy"><figcaption>Script <a href={item.link}>Open in playground<Icon name="arrow-up-right" size={14} weight="bold"/></a></figcaption><div class="code" set:html={item.script}/></figure>
-            <figure class="pane"><figcaption>Output <span>{item.name}</span></figcaption>
-              {item.output ? <div class="code" set:html={item.output}/> : (
-                <div class="code"><table class="cells"><tbody>{item.cells.map((row,n) => (
-                  <tr><th scope="row">{n+1}</th>{row.map(cell => <td data-number={typeof cell === "number"}>{cell}</td>)}</tr>
-                ))}</tbody></table></div>
-              )}
-            </figure>
-          </div>
+    <div class="names" role="group" aria-label="Data format">
+      {outputs.map((item,i) => <button type="button" data-format={item.id} aria-pressed={i===0?"true":"false"}>{item.name}</button>)}
+    </div>
+    <div class="tile rise views">
+      {outputs.map((item,i) => (
+        <div data-view={item.id} data-shown={i===0||undefined}>
+          <figure class="sheet"><figcaption>Script <a href={item.link}>Open in Studio<Icon name="arrow-up-right" size={14} weight="bold"/></a></figcaption><div class="code" set:html={item.script}/></figure>
+          <figure class="sheet"><figcaption>Output <span>{item.name}</span></figcaption>
+            {item.output ? <div class="code" set:html={item.output}/> : (
+              <div class="code"><table class="cells"><tbody>{item.cells.map((row,n) => (
+                <tr><th scope="row">{n+1}</th>{row.map((value,column) => <td data-number={typeof value === "number"}><span data-value={cell(n,column)}>{value}</span></td>)}</tr>
+              ))}</tbody></table></div>
+            )}
+          </figure>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="page-width" aria-labelledby="check-title" id="check">
+    <div class="about">
+      <h2 id="check-title">Check scripts and data</h2>
+      <p set:html={prose("Declare the types of the input. `lina check` validates the script against them, and every run validates the data.")}/>
+    </div>
+    <div class="tile rise check" data-state="0" data-flaw={mistakes.flaw} data-repair={mistakes.repair}>
+      <ol class="steps">
+        {states.map((state,i) => (
+          <li><button type="button" data-step={i} aria-pressed={i===0?"true":"false"}>
+            <i>{i < 2 && <Icon name="x" weight="bold" size={14}/>}<Icon name="check" weight="bold" size={14}/></i><span><strong>{state.title}</strong><span set:html={prose(state.text)}/></span>
+          </button></li>
         ))}
+      </ol>
+      <figure class="sheet"><figcaption>warehouse.lina</figcaption><div class="code" set:html={script}/></figure>
+      <figure class="sheet"><figcaption>order.json</figcaption><div class="code" set:html={order}/></figure>
+      <div class="terminal">
+        <div class="logs">
+          {states.map((state,i) => (
+            <pre data-log={i} data-shown={i===0||undefined} tabindex="0" role="region" aria-label={`Terminal: ${state.title.toLowerCase()}`}>{state.log.map(([command,output],n) => <>{n > 0 && "\n\n"}<b>{command}</b>{"\n"}<span>{output}</span></>)}</pre>
+          ))}
+        </div>
+        <button type="button" id="next" data-names={JSON.stringify(states.map(state => state.next))}><span>{states[0].next}</span><Icon name="wrench" weight="fill" size={18}/><Icon name="arrow-counter-clockwise" weight="bold" size={18}/></button>
       </div>
     </div>
   </section>
 
-  <section class="part page-width" aria-labelledby="hosts-title" id="hosts">
+  <section class="page-width" aria-labelledby="speed-title" id="speed">
+    <div class="about">
+      <h2 id="speed-title">{jobs[0].input.split(" (")[0]} in {Math.round(jobs[0].lina)} ms</h2>
+      <p>Lina is written in Rust. We ran five common jobs on the command line with Lina, DataWeave, jq, JSONata and XSLT.</p>
+    </div>
+    <div class="tile rise">
+      <div class="sheet race">
+        <div class="jobs" role="group" aria-labelledby="ratio">
+          <p id="ratio">Speed relative to DataWeave</p>
+          {jobs.map((job,i) => <button type="button" data-run={job.id} aria-pressed={i===0?"true":"false"}><span>{job.title}</span> <b>{job.ratio}×</b></button>)}
+        </div>
+        <div class="results">
+          {jobs.map((job,i) => (
+            <div data-case={job.id} data-longest={job.longest} hidden={i!==0}>
+              <p>{job.text} <span>{job.input}</span></p>
+              <table>
+                <thead><tr><th scope="col">Language</th><th scope="col">Time</th><th scope="col">Peak memory</th></tr></thead>
+                <tbody>
+                  {job.rows.map(row => (
+                    <tr data-tool={row.id} data-ms={row.ms}>
+                      <th scope="row">{row.name}</th>
+                      <td><div><i style={`--share:${row.ms/job.longest}`}></i><span><span data-time>{amount(row.ms)}</span> ms</span></div></td>
+                      <td>{amount(row.mib)} MiB</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <a class="inline-link" href={withBase(`/benchmarks/cli/?workload=${job.id}#explorer`)}>All {job.tools} tools and their scripts <Icon name="arrow-right" size={16}/></a>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="fine">The times include starting the program and are the median of {Math.min(...trials)} to {Math.max(...trials)} runs on an {bench.hardware.cpu}. None of these runs uses streaming.</p>
+    </div>
+  </section>
+
+  <section class="page-width" aria-labelledby="hosts-title" id="hosts">
     <div class="about">
       <h2 id="hosts-title">Where Lina runs</h2>
       <p>Use the same script file in your terminal, a Mule flow or a Java application.</p>
     </div>
     <ul class="hosts">
       {runs.map(run => (
-        <li>
-          <div>
-            <h3>{run.name}{run.runtime && <small> {run.runtime}</small>}</h3>
-            <p>{run.detail}</p>
-            <a class="inline-link" href={withBase(run.page)} aria-label={`${run.name} guide`}>Guide <Icon name="arrow-right" size={16}/></a>
+        <li class="tile">
+          <h3>{run.name}</h3>
+          <p>{run.runtime && `${run.runtime.startsWith("Mule") ? "" : `${run.name} `}${run.runtime} · `}{run.detail}</p>
+          <div class="sheet rise">
+            <div class="code" set:html={run.snippet}/>
+            <a class="pill primary" href={withBase(run.page)} aria-label={`${run.name} guide`}>Guide<Icon name="arrow-right" weight="bold" size={18}/></a>
           </div>
-          <div class="code" set:html={run.snippet}/>
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="part page-width" aria-labelledby="speed-title" id="speed">
-    <div class="about">
-      <h2 id="speed-title">{orders} orders in {Math.round(stream.results.lina.medianMs)} ms</h2>
-      <p>Lina is written in Rust. In streaming mode it processes one record at a time, so large files need little memory.</p>
-      <a href={benchmark} class="inline-link">Explore this benchmark <Icon name="arrow-right" size={16}/></a>
-    </div>
-    <div class="speed">
-      {cases.map(item => (
-        <table data-case={item.id}>
-          <caption>{item.title}{item.id === "ndjson-stream" && ", one record per line"}</caption>
-          <thead><tr><th scope="col">Tool</th><th scope="col">Time</th><th scope="col">Peak memory</th></tr></thead>
-          <tbody>
-            {item.rows.map(row => (
-              <tr data-tool={row.id} data-ms={row.medianMs}>
-                <th scope="row">{row.name}</th>
-                <td><div><i style={`--share:${row.medianMs/slowest}`}></i><Icon name="gear" weight="fill" size={22}/><span>{amount(row.medianMs)} ms</span></div></td>
-                <td>{amount(row.rssMib)} MiB</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ))}
-      <p class="replay"><button type="button" id="replay"><Icon name="arrow-counter-clockwise" weight="bold" size={16}/>Run again</button> The cogs roll for as long as each tool took.</p>
-      <p>Each tool filters {orders} orders ({stream.inputMib} MiB) and reads one record at a time. jaq, jq and Miller load a JSON array completely first, so they are compared on NDJSON, which the DataWeave command line doesn’t support. Median of {Math.min(...trials)} to {Math.max(...trials)} runs on an {bench.hardware.cpu} with Lina {measured}, including startup.</p>
-    </div>
-  </section>
-
-  <section class="part page-width" aria-labelledby="start-title" id="start">
+  <section class="page-width" aria-labelledby="start-title" id="start">
     <div class="about"><h2 id="start-title">Get started</h2></div>
     <ul class="starts">
-      {starts.map(([title,description,page]) => (
-        <li><a href={withBase(page)}><strong>{title}</strong><span set:html={prose(description)}/><Icon name="arrow-right" size={20}/></a></li>
+      {starts.map(([title,description,page],i) => (
+        <li><a class="tile" href={withBase(page)}>
+          <strong>{title}<Icon name="arrow-right" weight="bold" size={22}/></strong><span set:html={prose(description)}/>
+          <div aria-hidden="true">
+            {i === 0 && <div class="sheet">{quick.map(html => <div class="code" set:html={html}/>)}</div>}
+            {i === 1 && <div class="exercises">{lessons.map((_,n) => <i style={`--n:${n}`}></i>)}</div>}
+            {i === 2 && <div class="functions">{names.map(name => <code>{name}</code>)}</div>}
+            {i === 3 && <div class="systems">{["apple-logo","linux-logo","windows-logo"].map(name => <i><Icon name={name} weight="fill" size={34}/></i>)}</div>}
+          </div>
+        </a></li>
       ))}
     </ul>
   </section>

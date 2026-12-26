@@ -32,7 +32,7 @@
 .entry-title h2 { font:650 clamp(2.2rem,4vw,3.8rem)/1.16 var(--mono); letter-spacing:-.06em; overflow-wrap:anywhere; min-width:0; }
 .entry-title .icon-button { flex:none; }
 #entry-description { line-height:1.75; font-size:1.075rem; max-width:70ch; }
-.detail h3 { font:700 1.24rem/1.35 var(--display); letter-spacing:-.024em; margin:32px 0 14px; }
+.detail h3 { font:750 1.24rem/1.35 var(--sans); letter-spacing:-.024em; margin:32px 0 14px; }
 .detail pre { font-size:.91rem; line-height:1.75; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; }
 .detail pre:focus-visible { outline-offset:-3px; }
 #signature { padding:18px 22px; background:var(--soft); border:1px solid var(--line); border-radius:12px; }

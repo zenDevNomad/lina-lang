@@ -31,22 +31,22 @@
 }
 :root[data-theme="light"] {
   --sl-color-white: var(--ink);
-  --sl-color-gray-1: #1d2a3d;
-  --sl-color-gray-2: #33404f;
-  --sl-color-gray-3: #556170;
-  --sl-color-gray-4: #8a94a1;
-  --sl-color-gray-5: #c9ced6;
-  --sl-color-gray-6: #eef1f5;
-  --sl-color-gray-7: #f7f8fa;
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--body);
+  --sl-color-gray-3: var(--dim);
+  --sl-color-gray-4: var(--faint);
+  --sl-color-gray-5: var(--rule);
+  --sl-color-gray-6: var(--wash);
+  --sl-color-gray-7: var(--soft);
   --sl-color-black: var(--surface);
   --sl-color-text: var(--body);
   --sl-color-bg-nav: var(--surface);
   --sl-color-bg-sidebar: var(--surface);
   --sl-color-hairline: var(--line);
-  --sl-color-hairline-light: #e9ecf0;
-  --sl-color-hairline-shade: #c9ced6;
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline-shade: var(--rule);
 
-  --sl-color-accent-low: #e7f0fd;
+  --sl-color-accent-low: var(--wash);
   --sl-color-accent: var(--link);
   --sl-color-accent-high: var(--link);
 }
@@ -65,7 +65,7 @@ button.sl-menu-button {
   font-size: 22px;
 }
 button.sl-menu-button:is(:hover, :has(~ :popover-open)) { background:var(--wash); }
-h1, h2, h3 { font-family: var(--display); letter-spacing: -.035em; }
+:is(h1, h2, h3):is(#_top, .sl-markdown-content *) { font-weight: 750; letter-spacing: -.035em; }
 
 /* ---------- Sidebar ---------- */
 
@@ -195,7 +195,7 @@ site-search button[data-open-modal] kbd {
 h1#_top {
   margin-block-start: 1rem;
   color: var(--ink);
-  font-weight: 620;
+  font-weight: 750;
   letter-spacing: -0.025em;
   line-height: 1.12;
 }
@@ -205,7 +205,7 @@ h1#_top {
 }
 .sl-markdown-content :is(h2, h3, h4, h5) {
   color: var(--ink);
-  font-weight: 620;
+  font-weight: 750;
   letter-spacing: -0.02em;
 }
 .sl-markdown-content :is(h2, h3, h4, h5):not(:where(.not-content *)) {
@@ -263,7 +263,7 @@ h1#_top {
   }
   .sl-markdown-content table.stacked td:first-child {
     color: var(--ink);
-    font-weight: 620;
+    font-weight: 750;
   }
   .sl-markdown-content table.stacked td:empty {
     display: none;

@@ -8,6 +8,7 @@ import { projectFor, matches, target } from "../src/lessons/cases.mjs";
 import { data, pack, run, unpack, validate, workspace } from "../src/lib/workspace.mjs";
 import { examplesOfFile, projectFor as docProject } from "./examples-lib.mjs";
 import { library } from "./library.mjs";
+import { examples as cliExamples } from "../cli/examples.mjs";
 import { dump, formats, mappings, mistakes } from "../src/lib/home.mjs";
 
 const engine = await load(readFileSync("public/playground/lina.wasm"));
@@ -42,17 +43,23 @@ test("all starters run and each exercise distinguishes its solution from its sta
   t.diagnostic(`${ids.size} lessons, ${checks} answer checks`);
 });
 
-test("example library runs in the browser engine", t => {
-  const ids = new Set();
-  for (const sample of library()) {
-    assert.ok(!ids.has(sample.id),sample.id);
-    ids.add(sample.id);
+test("no lesson accepts the first answer for every input", () => {
+  for (const lesson of lessons) {
+    const fixed = execute(projectFor(lesson,lesson.solution),lesson.id);
+    assert.ok(lesson.cases.some((_,i) => !matches(lesson,fixed,i)),`${lesson.id} accepts a constant answer`);
+  }
+});
+
+test("Studio and CLI examples run in the browser engine", t => {
+  const studio = library();
+  assert.equal(new Set(studio.map(sample => sample.id)).size, studio.length);
+  for (const sample of new Set([...studio, ...cliExamples])) {
     const result = execute(sample.project,sample.id);
     if (sample.expected === undefined) continue;
     if (result.mime === "application/json") assert.deepEqual(JSON.parse(result.output),sample.expected,sample.id);
     else assert.equal(result.output.trimEnd(),sample.expected.trimEnd(),sample.id);
   }
-  t.diagnostic(`${ids.size} examples`);
+  t.diagnostic(`${studio.length} Studio examples and ${cliExamples.length} CLI examples`);
 });
 
 test("the home page shows what the engine writes", () => {
@@ -67,6 +74,7 @@ test("the home page shows what the engine writes", () => {
   }
   for (const id of Object.keys(mappings)) assert.ok(library().some(sample => sample.id === id && sample.expected),id);
   for (const { project, error } of [mistakes.check,mistakes.run]) assert.equal(run(engine,open(project)).error.rendered.trimEnd(),error);
+  assert.equal(execute(mistakes.done.project,"both mistakes fixed").output.trimEnd(),mistakes.done.expected);
 });
 
 test("every function has a distinct lookup key and its example runs as advertised", t => {
@@ -85,7 +93,7 @@ test("every function has a distinct lookup key and its example runs as advertise
   t.diagnostic(`${ids.size} entries, ${runnable} browser examples`);
 });
 
-test("all documentation playground links reconstruct complete runnable projects", t => {
+test("all documentation links to Studio reconstruct complete runnable projects", t => {
   let total = 0, diagnostics = 0;
   for (const path of readdirSync("src/content/docs",{recursive:true})) {
     if (!/\.mdx?$/.test(path)) continue;

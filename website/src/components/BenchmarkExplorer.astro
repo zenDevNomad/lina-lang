@@ -96,7 +96,6 @@ const categories = [...new Set(workloads.map(w => w.category))];
           data-series={eng.id}
           aria-pressed={eng.id === "yq" ? "false" : "true"}
         >
-          <span class="engine-dot" style={`background:light-dark(${eng.color},${eng.darkColor})`}></span>
           {eng.name}
         </button>
       ))}

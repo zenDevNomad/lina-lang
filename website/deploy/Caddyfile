@@ -24,13 +24,13 @@
 		query v=*
 	}
 	header @engine Cache-Control "public, max-age=31536000, immutable"
-	@media path /cogs/* /og.png /favicon.svg
+	@media path /og.png /favicon.svg
 	header @media Cache-Control "public, max-age=86400"
 	header /cli/* Content-Disposition attachment
 	header /cli/*.zip Content-Type application/zip
 	header /cli/*.tar.gz Content-Type application/gzip
 	header /playground/lina.wasm Content-Type application/wasm
-	header /playground/lina-playground.html Content-Disposition attachment
+	header /playground/lina-studio.html Content-Disposition attachment
 
 	file_server {
 		precompressed br gzip

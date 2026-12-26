@@ -1,8 +1,10 @@
-// The teaching notes of the playground examples. Their scripts and inputs are in library.md.
+// The teaching notes of the Studio examples. Their scripts and inputs are in library.md.
 import { readFileSync } from "node:fs";
 import { examplesOfFile, projectFor } from "./examples-lib.mjs";
 import { data, workspace } from "../src/lib/workspace.mjs";
 import { featured } from "../src/lib/samples.mjs";
+import { lessons } from "../src/lessons/index.mjs";
+import { projectFor as lessonProject } from "../src/lessons/cases.mjs";
 
 const recipes = [
   ["Formats","properties","Unpack a properties file",
@@ -137,5 +139,24 @@ read(bytes, "application/protobuf", props)`,
       [{name:"shop.desc",binary:true,text:descriptor.toString("base64")}],"order.lina"),
     expected: {id:12,customer:"Zoe",status:"NEW"},
   };
-  return [...featured, ...chapters, protobuf];
+  // Reuse the checked solutions and their inputs when learners open Studio directly.
+  const orders = [
+    ["map", "Change the first product code. Its material number changes in the result."],
+    ["join", "Add the missing account to the accounts input and give it a customer number. Check the second row."],
+    ["typed-csv", "Change customer to Number in the Account type. What happens to the leading zeros?"],
+    ["write-csv", "Enter a refund of 500 cents as a negative amount. Check the sign in the CSV."],
+    ["xml-selectors", "Remove the asterisk before item. How many lines do you get back?"],
+    ["modules", "Open lib/pricing.lina and change the discount factor to 0.9. Compare the totals."],
+    ["won-products", "Set IsWon to true on the gasket row. Where does its code appear?"],
+    ["reconcile", "Change the pump’s net amount to 46. The order now exceeds the quote by one euro."],
+  ].map(([id, challenge]) => {
+    const lesson = lessons.find(item => item.id === id);
+    if (!lesson) throw new Error(`Missing tutorial example: ${id}`);
+    const plain = text => text.replaceAll("`", "");
+    return {
+      id, title:lesson.title, category:"Orders", intro:plain(lesson.intro), why:plain(lesson.why), try:challenge,
+      project:lessonProject(lesson, lesson.solution), expected:lesson.cases[0].expected,
+    };
+  });
+  return [...featured, ...orders, ...chapters, protobuf];
 }

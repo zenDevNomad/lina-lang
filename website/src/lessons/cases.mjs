@@ -2,7 +2,8 @@
 import { data, json, workspace } from "../lib/workspace.mjs";
 
 export function check(expected, payload, more = {}, mime = json) {
-  const inputs = payload === undefined ? [] : [data("payload", payload, mime)];
+  const input = mime === json && typeof payload === "string" ? JSON.stringify(payload) : payload;
+  const inputs = [data("payload", input, mime)];
   for (const [name, value] of Object.entries(more)) inputs.push(data(name,value));
   return { inputs, expected };
 }

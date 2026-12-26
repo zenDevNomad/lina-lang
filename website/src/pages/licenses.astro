@@ -6,8 +6,8 @@ import { withBase } from "../site.mjs";
 
 const packages = [
   "@astrojs/starlight", "astro", "@phosphor-icons/core", "crelt", "diff", "style-mod", "w3c-keyname",
-  "@marijn/find-cluster-break", "@fontsource-variable/bricolage-grotesque",
-  "@fontsource-variable/dm-sans", "@fontsource-variable/jetbrains-mono",
+  "@marijn/find-cluster-break", "@fontsource-variable/jetbrains-mono",
+  "@fontsource-variable/mona-sans",
   ...["@codemirror","@lezer"].flatMap(scope => readdirSync(join("node_modules",scope)).filter(s=>!s.startsWith(".")).map(name=>scope+"/"+name)),
 ];
 const notices = new Map<string,string[]>();

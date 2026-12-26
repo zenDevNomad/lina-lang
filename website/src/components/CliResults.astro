@@ -52,18 +52,17 @@ const early = (id: string, tool: string) => (check!.rowsBeforeEnd as Record<stri
         </thead>
         <tbody>
           {item.rows.map(row => {
-            const { color, darkColor } = cli.find(e => e.id === row.id)!;
             const lina = item.rows.find(other => other.id === "lina")!;
             return (
               <tr data-stream-tool={row.id}>
                 <th scope="row">{row.name}</th>
                 <td>
                   <div><strong>{fmtMs(row.medianMs)}</strong> <span>{(row.medianMs / lina.medianMs).toFixed(1)}×</span></div>
-                  <div class="stream-track"><i style={`width:${row.medianMs / most.time * 100}%;background:light-dark(${color},${darkColor})`}></i></div>
+                  <div class="stream-track"><i style={`width:${row.medianMs / most.time * 100}%`}></i></div>
                 </td>
                 <td>
                   <div><strong>{row.rssMib} MiB</strong> <span>{(row.rssMib / lina.rssMib).toFixed(1)}×</span></div>
-                  <div class="stream-track"><i style={`width:${row.rssMib / most.rss * 100}%;background:light-dark(${color},${darkColor})`}></i></div>
+                  <div class="stream-track"><i style={`width:${row.rssMib / most.rss * 100}%`}></i></div>
                 </td>
               </tr>
             );

@@ -2,7 +2,7 @@
 
 Lina is an open-source language for transforming data between systems. Write a mapping in your browser and run the same `.lina` file from the command line or in an application.
 
-[Try Lina in the playground](https://lina.ralsr.de/playground/) · [Take the interactive tutorial](https://lina.ralsr.de/tutorial/) · [Look up a function](https://lina.ralsr.de/reference/) · [Download the CLI](https://lina.ralsr.de/download/)
+[Open Lina Studio](https://lina.ralsr.de/playground/) · [Take the interactive tutorial](https://lina.ralsr.de/tutorial/) · [Look up a function](https://lina.ralsr.de/reference/) · [Download the CLI](https://lina.ralsr.de/download/)
 
 [Maximilian Ralser](https://ralser.me/en/#lina) created Lina. The source is available under the [Apache License 2.0](LICENSE).
 
@@ -15,7 +15,7 @@ For local development, start with the [quickstart](website/src/content/docs/gett
 - **Many formats.** JSON, NDJSON, XML, CSV, YAML, properties, URL-encoded forms, multipart, plain text and binary, fixed-width and COBOL copybook flat files, Excel, Avro and Protobuf.
 - **Streaming.** Scripts that process their input record by record run in constant memory over large JSON, NDJSON, CSV, XML, flat-file and Avro inputs (`lina run --stream`, or `streaming=true` on the `payload` input).
 - **Embedding.** Compile a script once and reuse it across threads. Set [resource limits and privileges](SECURITY.md#running-untrusted-scripts) before running untrusted code.
-- **Tooling.** A formatter, a test runner, a REPL, a debugger, a language server, a VS Code extension, a tree-sitter grammar and a browser playground.
+- **Tooling.** A formatter, a test runner, a REPL, a debugger, a language server, a VS Code extension, a tree-sitter grammar and Lina Studio in the browser.
 
 ## Installing
 
@@ -31,7 +31,7 @@ To build both tools from this checkout, run `cargo install --locked --path crate
 
 ## A quick example
 
-This script converts CSV to JSON. [Open it in the playground](https://lina.ralsr.de/playground/#example=parcel).
+This script converts CSV to JSON. [Open it in Studio](https://lina.ralsr.de/playground/#example=parcel).
 
 **`parcels.csv`**
 
@@ -76,7 +76,7 @@ The CLI and all bindings use the same engine. [docs/hosts.md](docs/hosts.md) cov
 - `bindings/`: the Python, Node and Java bindings and the framework integrations.
 - `editors/`: the VS Code extension and editor queries.
 - `tree-sitter-lina/`: the tree-sitter grammar.
-- `website/` contains the interactive tutorial, playground, reference, documentation and download pages. The example tests use the CLI and the WebAssembly engine.
+- `website/` contains the interactive tutorial, Studio, reference, documentation and download pages. The example tests use the CLI and the WebAssembly engine.
 - `docs/`: the [language specification](docs/spec/README.md), the [CLI reference](docs/cli.md), [error codes](docs/error-codes.md), the [stability policy](docs/stability.md) and contributor notes.
 - `tests/`: the corpus of script cases, the conformance suite for the specification, and performance gates.
 

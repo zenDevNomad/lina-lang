@@ -45,7 +45,7 @@
 .practice { min-width:0; grid-column:2; grid-row:1 / 3; }
 .pad {
   overflow:hidden; border-radius:18px; border:1px solid var(--line); background:var(--surface);
-  box-shadow:0 6px 12px -9px #102e421c,0 20px 46px -13px #122e4017;
+  box-shadow:0 6px 12px -9px #0000001c,0 20px 46px -13px #00000017;
 }
 .pad-header { background:var(--soft); border-bottom:1px solid var(--line); padding-right:11px; gap:10px; }
 .pad-header .icon-button { flex:none; }
@@ -60,8 +60,8 @@
   content:""; height:3px; border-radius:3px 3px 0 0;
   background:var(--brand); position:absolute; inset:auto 13px 0;
 }
+#sources { flex-wrap:wrap; }
 #sources,#sources button { font:550 .866rem/1.35 var(--mono); }
-#sources:not(:has(button)) { padding-inline:20px; min-height:49px; color:var(--ink); }
 .editing {
   --code-size:.96rem; position:relative; height:clamp(216px,30vh,396px);
   border-bottom:1px solid var(--line);
@@ -123,7 +123,6 @@
   .editing { --code-size:.9rem; }
   .course-links { gap:14px; }
   .stages { display:none; }
-  .pilot { width:68px; }
 }
 @media (max-width:54rem) {
   .tour-width { width:min(92%,660px); }
@@ -147,7 +146,6 @@
   .directory-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .page-turn { gap:12px; }
   .editing { height:clamp(180px,27vh,300px); }
-  .pad-header:not(:has(#sources button)) + .editing { height:116px; }
   #result-panel { height:auto; min-height:86px; max-height:30vh; }
 }
 @media (max-width:40rem) {
@@ -156,7 +154,6 @@
   .page-turn button { width:40px; border-radius:8px; }
   .tour-bar .action { font-size:.82rem; gap:5px; padding-inline:10px; min-height:40px; }
   .advancement { font-size:.765rem; }
-  .pilot { width:64px; }
   .lesson-heading .eyebrow { font-size:.71rem; }
   #lesson-title { font-size:clamp(1.95rem,8vw,2.4rem); }
   #directory .dialog-top, #directory footer { padding:10px 16px; }
@@ -170,12 +167,13 @@
   .pad-header { gap:6px; padding-right:6px; }
   .pad-tabs button { font-size:.85rem; padding-inline:11px; min-height:44px; }
   #sources,#sources button { font-size:.82rem; }
-  #sources:not(:has(button)) { min-height:42px; }
+  #sources button { padding-inline:7px; }
+  #sources button[aria-pressed=true]::after { inset-inline:7px; }
   .pad-footer { flex-wrap:wrap; padding:12px 14px; font-size:.85rem; }
   .pad-footer .action { padding-inline:13px; font-size:.85rem; }
   .practice pre,.small-modal pre { font-size:.84rem; }
   #result-panel { padding:14px 16px; }
-  .course:has(#jump-lessons:not([hidden])) .editing { height:76px; }
+  .editing:has(#program.compact:not([hidden])) { height:76px; }
   .course:has(#jump-lessons:not([hidden])) #result-panel { min-height:58px; }
   .pad-footer { padding-block:8px; }
   .small-modal { padding:18px; }

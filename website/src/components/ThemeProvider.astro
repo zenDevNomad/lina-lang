@@ -8,7 +8,7 @@
   {
     let theme;
     try { theme = localStorage.getItem("starlight-theme"); } catch {}
-    document.documentElement.dataset.theme = theme === "light" || theme === "dark"
-      ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    // Every page is light until someone chooses dark.
+    document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
   }
 </script>

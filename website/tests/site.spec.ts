@@ -546,13 +546,15 @@ test("scaling and matrix benchmarks separate CLI tools from warm flows",async({p
   await expect(filter.locator("td").last()).toBeInViewport();
 });
 
-test("playground exposes single-file offline HTML download and runs directly over file://",async({page,browser})=>{
+test("Studio exposes single-file offline HTML download and runs directly over file://",async({page,browser})=>{
   await page.goto(url("playground/"));
   await done(page);
+  await expect(page).toHaveTitle("Studio · Lina");
+  await expect(page.locator('#primary-menu [aria-current="page"]')).toHaveText("Studio");
   await page.locator("#offline-info").click();
   const modal = page.locator("#offline-dialog");
   await expect(modal).toBeVisible();
-  await expect(modal.locator('a[download="lina-playground.html"]')).toHaveAttribute("href",/lina-playground\.html$/);
+  await expect(modal.locator('a[download="lina-studio.html"]')).toHaveAttribute("href",/lina-studio\.html$/);
   await page.locator("#close-offline").click();
   await expect(modal).toBeHidden();
 
@@ -564,11 +566,11 @@ test("playground exposes single-file offline HTML download and runs directly ove
     offlinePage.on("pageerror", e => errors.push(e.message));
     const requests: string[] = [];
     offlinePage.on("request", r => { if (/^https?:/.test(r.url())) requests.push(r.url()); });
-    const fileUrl = pathToFileURL(resolve("dist/playground/lina-playground.html")).href;
+    const fileUrl = pathToFileURL(resolve("dist/playground/lina-studio.html")).href;
     await offlinePage.goto(fileUrl);
     await done(offlinePage);
-    await expect(offlinePage.locator("#result-editor")).toContainText("007");
-    await expect(offlinePage.locator("#result-editor")).toContainText("0.75");
+    await expect(offlinePage.locator("#result-editor")).toContainText("SO-1042");
+    await expect(offlinePage.locator("#result-editor")).toContainText("VLV-10,25.5");
     await offlinePage.setViewportSize({width:390,height:844});
     await offlinePage.getByRole("button",{name:"Navigation"}).click();
     await expect(offlinePage.getByRole("navigation",{name:"Main"})).toBeVisible();
@@ -591,9 +593,9 @@ test("playground exposes single-file offline HTML download and runs directly ove
   }
 });
 
-test("documentation examples carry the named inputs into the playground",async({page})=>{
+test("documentation examples carry the named inputs into Studio",async({page})=>{
   await page.goto(url("getting-started/quickstart/"));
-  const link = page.getByRole("link",{name:"Try it in the playground"}).first();
+  const link = page.getByRole("link",{name:"Try it in Studio"}).first();
   await expect(link).toHaveAttribute("href",/#workspace=/);
   await link.click();
   await done(page);

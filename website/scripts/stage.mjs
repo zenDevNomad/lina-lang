@@ -59,7 +59,7 @@ for (const path of [engine, ...archives.map(item => join(downloads, item.file))]
 }
 
 // Compress once on the build machine. Keep originals for clients that
-// don't request compression and leave video intact for byte-range playback.
+// don't request compression.
 let count = 0;
 for (const file of readdirSync(site,{recursive:true})) {
   if (!/\.(css|js|mjs|html|txt|xml|md|json|svg|wasm|glb)$/.test(file)) continue;

@@ -1,9 +1,10 @@
 // Expressive Code: the Lina grammar for ```lina blocks, and a "Try it"
-// link under every runnable example that opens it in the playground.
+// link under every runnable example that opens it in Studio.
 import { readFileSync, statSync } from "node:fs";
 import { defineEcConfig } from "@astrojs/starlight/expressive-code";
 import { h, select } from "@astrojs/starlight/expressive-code/hast";
 import { examplesOf, playgroundHash } from "./scripts/examples-lib.mjs";
+import { dark, light } from "./src/mono-theme.mjs";
 import { withBase } from "./src/site.mjs";
 
 // The grammar the VS Code extension uses, so the site and the editor agree.
@@ -40,7 +41,7 @@ function tryIt() {
         if (!hash) return;
         renderData.blockAst.children.push(
           h("p", { class: "lina-try-it" }, [
-            h("a", { href: `${withBase("/playground/")}#${hash}` }, ["Try it in the playground"]),
+            h("a", { href: `${withBase("/playground/")}#${hash}` }, ["Try it in Studio"]),
           ]),
         );
       },
@@ -66,6 +67,7 @@ function languageLabel() {
 }
 
 export default defineEcConfig({
+  themes: [dark, light],
   // NDJSON is one JSON value per line, which the JSON grammar reads well;
   // the grammar rules of the specification stay plain text.
   shiki: { langs: [lina], langAlias: { ndjson: "json", ebnf: "txt" } },
@@ -73,9 +75,10 @@ export default defineEcConfig({
   // Shell commands look like any other code, not like a terminal window.
   defaultProps: { wrap: false, frame: "code" },
   styleOverrides: {
-    borderRadius: "0.25rem",
-    borderColor: "var(--lina-code-border)",
-    codeBackground: "var(--lina-code-bg)",
+    borderRadius: "1rem",
+    borderWidth: "0px",
+    borderColor: "var(--line)",
+    codeBackground: "var(--paper)",
     codeFontSize: "0.875rem",
     codeLineHeight: "1.65",
     codePaddingBlock: "1.1rem",
@@ -83,9 +86,9 @@ export default defineEcConfig({
     uiFontFamily: "var(--sl-font)",
     frames: {
       frameBoxShadowCssValue: "none",
-      editorTabBarBackground: "var(--lina-code-bg)",
-      editorTabBarBorderBottomColor: "var(--lina-code-border)",
-      editorActiveTabBackground: "var(--lina-code-bg)",
+      editorTabBarBackground: "var(--paper)",
+      editorTabBarBorderBottomColor: "var(--line)",
+      editorActiveTabBackground: "var(--paper)",
       editorActiveTabIndicatorTopColor: "transparent",
       editorActiveTabIndicatorBottomColor: "var(--sl-color-accent)",
       editorActiveTabForeground: "var(--sl-color-gray-2)",

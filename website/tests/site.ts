@@ -12,7 +12,7 @@ const origin = process.env.TEST_SITE || "http://localhost:4176"+basePath;
 export const url = (suffix = "") => origin + suffix;
 
 const types:Record<string,string> = {
-  wasm:"application/wasm",woff2:"font/woff2",mp4:"video/mp4",vtt:"text/vtt",js:"text/javascript",
+  wasm:"application/wasm",woff2:"font/woff2",js:"text/javascript",
 };
 
 export const test = base.extend({

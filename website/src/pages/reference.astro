@@ -1,6 +1,7 @@
 ---
 import Site from "../layouts/Site.astro";
 import Icon from "../components/Icon.astro";
+import Mark from "../components/Mark.astro";
 import Tool from "../components/Tool.astro";
 import catalogue from "../generated/functions.json";
 import { withBase } from "../site.mjs";
@@ -59,7 +60,7 @@ const description = `Search ${functionCount} functions and ${catalogue.length-fu
           <div class="example">
             <div class="example-inputs" id="entry-inputs"></div>
             <div class="example-heading">
-              <strong><img src={withBase("/favicon.svg")} width="24" height="24" alt=""/>Lina</strong>
+              <strong><Mark size={24}/>Lina</strong>
               <Tool id="copy-example" icon="copy" label="Copy example"/>
             </div>
             <pre id="entry-script" tabindex="0"></pre>
@@ -69,7 +70,7 @@ const description = `Search ${functionCount} functions and ${catalogue.length-fu
             </div>
           </div>
           <div class="example-actions">
-            <a class="action primary" id="try-function"><Icon name="play" weight="fill" size={15}/> Try in playground</a>
+            <a class="action primary" id="try-function"><Icon name="play" weight="fill" size={15}/> Try in Studio</a>
             <a class="inline-link" href={withBase("/download/")} id="use-cli" hidden><Icon name="terminal-window" size={18}/>Run with the CLI</a>
             <a class="inline-link" id="full-page">Parameters and examples <Icon name="arrow-right" size={17}/></a>
           </div>

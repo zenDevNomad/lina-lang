@@ -1,49 +1,78 @@
 import { copy } from "./feedback";
+import { start } from "./hero";
 
-const root = document.documentElement;
 const all = <T extends HTMLElement>(selector: string, within: ParentNode = document) => [...within.querySelectorAll<T>(selector)];
 const one = <T extends HTMLElement>(selector: string, within: ParentNode = document) => within.querySelector<T>(selector)!;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const press = (buttons: HTMLElement[], chosen: HTMLElement) => buttons.forEach(button => button.setAttribute("aria-pressed",String(button === chosen)));
+/** Calls `begin` once, when enough of the element is on the screen. */
+function arrival(element: Element, threshold: number, begin: () => void) {
+  new IntersectionObserver((entries,observer) => {
+    if (!entries.at(-1)!.isIntersecting) return;
+    observer.disconnect();
+    begin();
+  },{threshold}).observe(element);
+}
 
 one("#copy-install").addEventListener("click", () => copy(one(".install code").textContent!));
+if (document.readyState === "complete") start(); else addEventListener("load",start,{once:true});
+
+// ---------- The examples: values travel from the input through the script into the output ----------
 
 type Move = { from?: string; via: string; to?: string; refuse?: string };
+const STEP = 2600;
 
-/** One example: lines between its panes show where the values of each step come from and go to. */
 function example(box: HTMLElement) {
   const route: Move[][] = JSON.parse(box.dataset.route!);
   const panes = one(".panes",box), svg = panes.querySelector("svg")!;
-  const [input,script,output] = all(".pane",panes);
+  const [input,script,output] = all(".sheet",panes);
   const notes = all<HTMLButtonElement>(".notes button",box);
   const mark = (id: string) => one(`[data-mark="${id}"]`,panes);
   const wires = route.map(() => svg.appendChild(document.createElementNS(svg.namespaceURI!,"g")));
+  type Way = { path: string; text: string; second: boolean; ends: number[][] };
+  let ways: Way[][] = route.map(() => []);
 
   function draw() {
     const frame = panes.getBoundingClientRect();
     const [left,middle,right] = [input,script,output].map(pane => pane.getBoundingClientRect());
     const height = (id: string) => { const { top, bottom } = mark(id).getBoundingClientRect(); return (top+bottom)/2-frame.top; };
-    route.forEach((moves,i) => {
-      const lines = new Set<string>();
-      const line = (from: string, to: string, start: DOMRect, end: DOMRect, order: string) => {
+    ways = route.map((moves,i) => {
+      const lines = new Map<string,Way>();
+      const line = (from: string, to: string, start: DOMRect, end: DOMRect, second: boolean) => {
         const [x1,y1,x2,y2] = [start.right-frame.left,height(from),end.left-frame.left,height(to)], bend = (x2-x1)*.55;
-        const d = `M${x1} ${y1}C${x1+bend} ${y1} ${x2-bend} ${y2} ${x2} ${y2}`;
-        lines.add(`<path d="${d}"/><path class="flow ${order}" pathLength="1" d="${d}"/><circle cx="${x1}" cy="${y1}" r="3"/><circle cx="${x2}" cy="${y2}" r="3"/>`);
+        const path = `M${x1} ${y1}C${x1+bend} ${y1} ${x2-bend} ${y2} ${x2} ${y2}`;
+        lines.set(path,{ path, second, text:mark(second ? to : from).textContent!, ends:[[x1,y1],[x2,y2]] });
       };
       for (const { from, via, to } of moves) {
-        if (from) line(from,via,left,middle,"");
-        if (to) line(via,to,middle,right,from ? "second" : "");
+        if (from) line(from,via,left,middle,false);
+        if (to) line(via,to,middle,right,Boolean(from));
       }
-      wires[i].innerHTML = [...lines].join("");
+      wires[i].innerHTML = [...lines.values()].map(({ path, second, ends }) =>
+        `<path d="${path}"/><path class="flow ${second ? "second" : ""}" pathLength="1" d="${path}"/>`+ends.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")).join("");
+      return [...lines.values()];
     });
   }
 
-  function select(step: number) {
+  /** The values of a step, on their way along its lines. */
+  function send(step: number) {
+    for (const parcel of all(".parcel",panes)) parcel.remove();
+    if (calm.matches || !svg.clientWidth) return;
+    for (const { path, text, second } of ways[step]) {
+      const parcel = Object.assign(document.createElement("span"),{ className:"parcel", textContent:text, ariaHidden:"true" });
+      parcel.style.offsetPath = `path("${path}")`;
+      panes.append(parcel);
+      parcel.animate({ offsetDistance:["0%","100%"], opacity:[0,1,1,0], offset:[0,.15,.85,1] },{ duration:620, delay:second ? 480 : 0, easing:"cubic-bezier(.5,0,.3,1)", fill:"both" })
+        .finished.then(() => parcel.remove(),() => {});
+    }
+  }
+  function select(step: number, playing = false) {
     const marks = new Set(route[step].flatMap(move => Object.values(move)));
-    notes.forEach((note,i) => note.setAttribute("aria-pressed",String(i === step)));
+    notes.forEach((note,i) => { note.setAttribute("aria-pressed",String(i === step)); note.toggleAttribute("data-playing",playing && i === step); });
     wires.forEach((wire,i) => wire.toggleAttribute("data-on",i === step));
     // The lines of this step lie above the others.
     svg.append(wires[step]);
     for (const item of all("[data-mark]",panes)) item.toggleAttribute("data-on",marks.has(item.dataset.mark!));
+    send(step);
   }
 
   new ResizeObserver(draw).observe(panes);
@@ -52,96 +81,144 @@ function example(box: HTMLElement) {
 }
 
 const examples = all("[data-example]").map(example);
-let timers: number[] = [];
+let timers: number[] = [], touched = false;
 const stop = () => { timers.forEach(clearTimeout); timers = []; };
 
 /** Goes through the steps once. */
 function play(item: (typeof examples)[number]) {
   stop();
   if (calm.matches) return item.select(item.steps-1);
-  item.select(0);
-  for (let i=1; i<item.steps; i++) timers.push(window.setTimeout(() => item.select(i),i*1500));
+  item.select(0,true);
+  for (let i=1; i<item.steps; i++) timers.push(window.setTimeout(() => item.select(i,i < item.steps-1),i*STEP));
 }
-
 for (const item of examples) item.notes.forEach((note,i) => {
-  const choose = () => { stop(); item.select(i); };
+  const choose = () => { touched = true; stop(); item.select(i); };
   note.addEventListener("click",choose);
-  note.addEventListener("pointerenter",event => { if (event.pointerType === "mouse") choose(); });
+  note.addEventListener("pointerenter",event => { if (event.pointerType === "mouse" && note.ariaPressed !== "true") choose(); });
 });
 const choices = all<HTMLButtonElement>("[data-choice]");
 for (const button of choices) button.addEventListener("click", () => {
-  for (const option of choices) option.setAttribute("aria-pressed",String(option === button));
+  touched = true;
+  press(choices,button);
   for (const { box } of examples) box.hidden = box.dataset.example !== button.dataset.choice;
-  const item = examples.find(({box}) => !box.hidden)!;
-  for (const name of ["from","to"]) one(`[data-label="${name}"]`).textContent = item.box.dataset[name]!;
-  shapes = item.box.dataset.shapes!;
-  still.src = `${machine.dataset.pictures}${shapes}.webp`;
-  if (film) { load(); update(); }
-  play(item);
+  play(examples.find(({box}) => !box.hidden)!);
 });
+examples[0].select(calm.matches ? examples[0].steps-1 : 0);
+arrival(one("#example .panes"),.35,() => { if (!touched) play(examples[0]); });
 
-const formats = all<HTMLButtonElement>("[data-format]"), views = all("[data-view],[data-shape]");
-for (const button of formats) {
-  const show = () => {
-    for (const item of formats) item.setAttribute("aria-pressed",String(item === button));
-    for (const view of views) view.toggleAttribute("data-shown",(view.dataset.view ?? view.dataset.shape) === button.dataset.format);
-  };
-  button.addEventListener("click",show);
-  button.addEventListener("pointerenter",event => { if (event.pointerType === "mouse") show(); });
-}
+// ---------- The formats: the values fly from one format to the next ----------
 
-// The machine: a film that runs while it is on the screen, until someone pauses it.
-const machine = one("#machine"), still = one<HTMLImageElement>("img",machine), pause = one("#pause");
-let shapes = examples[0].box.dataset.shapes!, film: HTMLVideoElement | undefined;
-let running = !calm.matches, visible = false, push = 0;
-function load() {
-  const theme = root.dataset.theme === "dark" ? "dark" : "light";
-  film?.remove();
-  const own = film = Object.assign(document.createElement("video"),{ muted:true, playsInline:true, loop:true, preload:"auto", src:`${machine.dataset.pictures}${shapes}-${theme}.mp4` });
-  own.addEventListener("playing",() => { own.dataset.ready = ""; });
-  still.after(own);
+const formats = all<HTMLButtonElement>("[data-format]"), views = all("[data-view]"), board = one(".views");
+let format = 0, chosen = false;
+function show(next: number) {
+  if (next === format) return;
+  const places = new Map(all("[data-value]",views[format]).map(value => [value.dataset.value!,value.getBoundingClientRect()]));
+  press(formats,formats[next]);
+  views.forEach((view,i) => view.toggleAttribute("data-shown",i === next));
+  format = next;
+  for (const old of all(".flying",board)) old.remove();
+  if (calm.matches) return;
+  const frame = board.getBoundingClientRect();
+  one(".sheet:last-child .code",views[next]).animate({ opacity:[0,0,1] },{ duration:520 });
+  one(".code",views[next]).animate({ opacity:[0,1] },{ duration:320 });
+  all("[data-value]",views[next]).forEach((value,i) => {
+    const from = places.get(value.dataset.value!), to = value.getBoundingClientRect();
+    if (!from) return;
+    const flying = Object.assign(document.createElement("span"),{ className:"flying", textContent:value.textContent, ariaHidden:"true" });
+    Object.assign(flying.style,{ left:`${to.left-frame.left}px`, top:`${to.top-frame.top}px`, height:`${to.height}px` });
+    board.append(flying);
+    flying.animate({ translate:[`${from.left-to.left}px ${from.top-to.top}px`,"0 0"] },{ duration:460, delay:i*18, easing:"cubic-bezier(.3,1,.4,1)", fill:"backwards" })
+      .finished.then(() => flying.remove(),() => {});
+  });
 }
-function update() {
-  pause.toggleAttribute("data-paused",!running);
-  pause.title = running ? "Pause the machine" : "Run the machine";
-  pause.setAttribute("aria-label",pause.title);
-  if (!running || !visible) return film?.pause();
-  if (!film) load();
-  // Phones that save power only play films after a tap.
-  film!.play().catch((error: Error) => { if (error.name === "NotAllowedError") { running = false; update(); } });
-}
-pause.addEventListener("click",() => { running = !running; update(); });
-machine.addEventListener("click",() => {
-  running = true;
-  update();
-  if (!film) return;
-  // Safari drops most frames above twice the speed.
-  film.playbackRate = 2;
-  clearTimeout(push);
-  push = window.setTimeout(() => { film!.playbackRate = 1; },2500);
+formats.forEach((button,i) => {
+  const choose = () => { chosen = true; show(i); };
+  button.addEventListener("click",choose);
+  button.addEventListener("pointerenter",event => { if (event.pointerType === "mouse") choose(); });
 });
-const start = () => new IntersectionObserver(entries => { visible = entries.at(-1)!.isIntersecting; update(); }).observe(machine);
-if (document.readyState === "complete") start(); else addEventListener("load",start,{once:true});
-// Browsers pause films in hidden tabs, and not all of them go on by themselves.
-document.addEventListener("visibilitychange",() => { if (!document.hidden) update(); });
-new MutationObserver(() => { if (film) { load(); update(); } }).observe(root,{attributeFilter:["data-theme"]});
+// Until someone chooses a format, scrolling goes through the first ones.
+addEventListener("scroll",() => {
+  if (chosen || calm.matches) return;
+  const way = 1-(board.getBoundingClientRect().top/innerHeight-.05)/.65;
+  if (way > 0 && way < 1.2) show(Math.min(5,Math.floor(way*6)));
+},{ passive:true });
 
-play(examples[0]);
+// ---------- The check: two mistakes, and what the terminal says about them ----------
 
-// The benchmark takes as long as it took: one second on the page is one second of the measurement.
-const speeds = one("#speed .speed");
-function race() {
-  for (const row of all("tr[data-ms]",speeds)) {
-    for (const running of row.getAnimations({subtree:true})) running.cancel();
-    const bar = one("i",row), width = bar.getBoundingClientRect().width, duration = Number(row.dataset.ms);
-    bar.animate({ width:["0px",`${width}px`] },{ duration });
-    row.querySelector("svg")!.animate({ rotate:["0turn",`${width/(Math.PI*20)}turn`] },{ duration });
-    one("span",row).animate({ opacity:[0,0,1], offset:[0,.99,1] },{ duration:duration+120 });
+const check = one(".check"), steps = all<HTMLButtonElement>("[data-step]",check), logs = all("[data-log]",check), next = one("#next");
+const names: string[] = JSON.parse(next.dataset.names!), texts = logs.map(log => [...log.childNodes].map(node => node.textContent!));
+const spots = { script: one('[data-spot="script"]',check), data: one('[data-spot="data"]',check) };
+let turn = 0;
+const wait = (ms: number) => new Promise(done => setTimeout(done,ms));
+/** Deletes what differs and types the new text. */
+async function retype(spot: HTMLElement, text: string, mine: number) {
+  if (calm.matches) spot.textContent = text;
+  let same = 0;
+  const old = spot.textContent!;
+  while (old[same] === text[same] && same < text.length) same++;
+  for (let i=old.length-1; i>=same && turn === mine; i--) { spot.textContent = old.slice(0,i); await wait(12); }
+  for (let i=same+1; i<=text.length && turn === mine; i++) { spot.textContent = text.slice(0,i); await wait(26); }
+}
+/** Types the commands and shows their output after them. */
+async function type(log: HTMLElement, parts: string[], mine: number) {
+  const nodes = [...log.childNodes];
+  nodes.forEach((node,i) => { node.textContent = calm.matches ? parts[i] : ""; });
+  if (calm.matches) return;
+  for (const [i,node] of nodes.entries()) {
+    if (node.nodeName === "B") {
+      for (let n=1; n<=parts[i].length; n++) { if (turn !== mine) return; node.textContent = parts[i].slice(0,n); await wait(13); }
+      await wait(160);
+    }
+    if (turn !== mine) return;
+    node.textContent = parts[i];
+    if (node.nodeName === "SPAN") await wait(420);
   }
 }
-one("#replay").addEventListener("click",race);
-if (!calm.matches) new IntersectionObserver(([entry],observer) => {
-  if (!entry.isIntersecting) return;
-  observer.disconnect();
-  race();
-},{threshold:.6}).observe(speeds);
+async function go(step: number) {
+  const mine = ++turn;
+  check.dataset.state = String(step);
+  press(steps,steps[step]);
+  logs.forEach((log,i) => log.toggleAttribute("data-shown",i === step));
+  one("span",next).textContent = names[step];
+  if (!calm.matches) logs[step].childNodes.forEach(node => { node.textContent = ""; });
+  await Promise.all([
+    retype(spots.script,step > 0 ? check.dataset.repair! : check.dataset.flaw!,mine),
+    retype(spots.data,step > 1 ? "1" : '"one"',mine),
+  ]);
+  if (turn === mine) await type(logs[step],texts[step],mine);
+}
+steps.forEach((button,i) => button.addEventListener("click",() => go(i)));
+next.addEventListener("click",() => go((Number(check.dataset.state)+1)%logs.length));
+if (!calm.matches) arrival(one(".terminal",check),.6,() => { if (!turn) go(0); });
+
+// ---------- The benchmark: one second on the page is one second of the measurement ----------
+
+const cases = all("[data-case]"), jobs = all<HTMLButtonElement>("[data-run]");
+const amount = (value: number, final: number) => value.toLocaleString("en-US",{ minimumFractionDigits:final < 100 ? 1 : 0, maximumFractionDigits:final < 100 ? 1 : 0 });
+let running = 0;
+function race(box: HTMLElement) {
+  cancelAnimationFrame(running);
+  const longest = Number(box.dataset.longest), rows = all("tr[data-ms]",box).map(row => ({ row, ms:Number(row.dataset.ms), time:one("[data-time]",row) }));
+  for (const { row, ms } of rows) {
+    const bar = one("i",row);
+    for (const old of bar.getAnimations()) old.cancel();
+    bar.animate({ width:["0px",`${bar.offsetWidth}px`] },{ duration:ms });
+  }
+  const begin = performance.now();
+  function frame(now: number) {
+    const gone = Math.max(now-begin,0);
+    for (const { row, ms, time } of rows) {
+      time.textContent = amount(Math.min(gone,ms),ms);
+      row.toggleAttribute("data-running",gone < ms);
+    }
+    if (gone < longest) running = requestAnimationFrame(frame);
+  }
+  frame(begin);
+}
+const current = () => cases.find(box => !box.hidden)!;
+for (const button of jobs) button.addEventListener("click",() => {
+  press(jobs,button);
+  for (const box of cases) box.hidden = box.dataset.case !== button.dataset.run;
+  if (!calm.matches) race(current());
+});
+if (!calm.matches) arrival(one(".results table"),.8,() => race(current()));

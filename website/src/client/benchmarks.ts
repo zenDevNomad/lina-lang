@@ -15,8 +15,6 @@ interface Engine {
   runtime: string;
   formats: string[];
   streaming: boolean;
-  color: string;
-  darkColor: string;
 }
 
 interface Workload {
@@ -83,8 +81,6 @@ if (payloadEl?.textContent) {
   let matrixMetric: "time" | "rss" = "time";
   const hiddenSeries = new Set<string>(["yq"]);
 
-  const isDark = () => document.documentElement.dataset.theme === "dark";
-  const engineColor = (engine: Engine) => (isDark() ? engine.darkColor : engine.color);
 
   const fmtMs = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms.toFixed(ms < 2 ? 2 : 1)} ms`);
   const fmtRss = (mib: number | null) =>
@@ -181,14 +177,13 @@ if (payloadEl?.textContent) {
       const isHighlight = item.id === baselineId;
       const row = document.createElement("div");
       row.className = `bar-row${isHighlight ? " is-lina" : ""}`;
-      const col = engineColor(item.engine);
       row.innerHTML = `
         <div class="bar-engine">
-          <span class="bar-engine-name"><span class="engine-dot" style="background:${col}"></span>${item.engine.name}</span>
+          <span class="bar-engine-name">${item.engine.name}</span>
           <span class="bar-engine-rt">${item.engine.runtime}</span>
         </div>
         <div class="bar-track" role="img" aria-label="${item.engine.name}: ${primary}">
-          <div class="bar-fill" style="width:${pct.toFixed(2)}%;background:${col}"></div>
+          <div class="bar-fill" style="width:${pct.toFixed(2)}%"></div>
         </div>
         <div class="bar-nums">
           <span class="bar-primary">${primary}</span>
@@ -237,7 +232,8 @@ if (payloadEl?.textContent) {
     });
     const W = 760;
     const H = 310;
-    const pad = { top: 20, right: 28, bottom: 44, left: 68 };
+    const longest = Math.max(...seriesIds.map(id => engineMap.get(id)!.name.length));
+    const pad = { top: 20, right: longest * 7 + 24, bottom: 44, left: 68 };
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
 
@@ -277,9 +273,10 @@ if (payloadEl?.textContent) {
       svg += `<text x="${x.toFixed(1)}" y="${pad.top + plotH + 36}" text-anchor="middle" font-size="10">${(pt.rows / 1000).toFixed(0)}k rows</text>`;
     }
 
+    const names: { y: number; name: string; own: string }[] = [];
     for (const id of seriesIds) {
       const eng = engineMap.get(id)!;
-      const col = engineColor(eng);
+      const own = id === "lina" || id === "mule-lina" ? " is-lina" : "";
       const pts = data.scaling
         .map(pt => {
           const st = pt.results[id];
@@ -291,14 +288,23 @@ if (payloadEl?.textContent) {
         .filter((p): p is NonNullable<typeof p> => p !== null);
       if (!pts.length) continue;
       const d = pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-      svg += `<path class="series-line" d="${d}" stroke="${col}"/>`;
+      svg += `<path class="series-line${own}" d="${d}"/>`;
+      names.push({ y: pts.at(-1)!.y, name: eng.name, own });
       for (const p of pts) {
         const valText = scalingMetric === "time" ? fmtMs(p.v) : fmtRss(p.v);
         const memNote = p.st.rssMib === null ? "warm Mule 4 JVM" : fmtRss(p.st.rssMib);
         const info = `${eng.name} at ${p.pt.rows.toLocaleString()} orders (${p.pt.inputMib} MiB): ${fmtMs(p.st.medianMs)} · ${memNote}`;
-        svg += `<circle class="series-point" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${id === "lina" || id === "mule-lina" ? 5.5 : 4.5}" fill="${col}" tabindex="0" role="img" aria-label="${info}" data-info="${info}"><title>${eng.name}: ${valText}</title></circle>`;
+        svg += `<circle class="series-point${own}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${own ? 5.5 : 4}" tabindex="0" role="img" aria-label="${info}" data-info="${info}"><title>${eng.name}: ${valText}</title></circle>`;
       }
     }
+
+    // Each line has its name at its end. Names move apart where lines end close together.
+    names.sort((a, b) => a.y - b.y);
+    let free = -Infinity;
+    for (const item of names) free = item.y = Math.max(item.y, free + 14);
+    free = pad.top + plotH;
+    for (const item of names.toReversed()) { item.y = Math.min(item.y, free); free = item.y - 14; }
+    for (const { y, name, own } of names) svg += `<text class="series-name${own}" x="${W - pad.right + 12}" y="${(y + 4).toFixed(1)}" font-size="11.5">${name}</text>`;
 
     scalingSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     scalingSvg.innerHTML = svg;
@@ -405,12 +411,6 @@ if (payloadEl?.textContent) {
       if (el?.textContent) copy(el.textContent, "Copied");
     });
   }
-
-  // Re-render colors on theme switch
-  new MutationObserver(() => {
-    renderExplorer();
-    renderScaling();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   renderExplorer();
   renderScaling();

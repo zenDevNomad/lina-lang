@@ -1,22 +1,15 @@
 ---
+import Mark from "./Mark.astro";
 import { withBase } from "../site.mjs";
 ---
-<a class="lina-brand" href={withBase("/")} aria-label="Lina home">
-  <img src={withBase("/favicon.svg")} width="42" height="42" alt="" />
-  Lina
-</a>
+<a class="lina-brand" href={withBase("/")} aria-label="Lina home"><Mark/>Lina</a>
 
 <style>
   .lina-brand {
-    display: inline-flex;
-    gap: 5px;
-    align-items: center;
-    font: 800 2.125rem/.98 var(--display);
-    color: var(--ink);
-    letter-spacing: -.05em; font-variation-settings: 'opsz' 27;
-    text-decoration: none;
-    width: fit-content;
+    display: inline-flex; gap: 7px; align-items: center; width: fit-content;
+    font: 800 1.75rem/1 var(--sans); letter-spacing: -.05em; color: var(--ink); text-decoration: none;
   }
-  img { width: 1.24em; height: auto; transition: transform .24s; }
-  .lina-brand:hover img { transform: translateY(-2px) rotate(6deg); }
+  svg { width: 1.3em; height: 1.3em; overflow: visible; }
+  .lina-brand :global(rect) { transition: transform .32s cubic-bezier(.3,1.5,.5,1); }
+  .lina-brand:hover :global(rect) { transform: translateY(-9px) rotate(8deg); transform-origin: 43px 20px; }
 </style>

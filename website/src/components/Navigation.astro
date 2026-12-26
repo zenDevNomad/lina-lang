@@ -57,7 +57,7 @@ const { current, docs = false } = Astro.props;
   .source span, .menu-switch, .menu-switch[aria-expanded="false"] :global(svg:last-child),
   .menu-switch[aria-expanded="true"] :global(svg:first-child) { display:none; }
   .get-lina {
-    justify-content: center; gap: 8px; border-radius: 99px; height: 40px; padding: 0 18px;
+    justify-content: center; gap: 8px; border-radius: 12px; height: 40px; padding: 0 18px;
     font-weight: 650; font-size: .9rem; background: var(--ink); color: var(--surface);
     transition: background .18s;
   }
@@ -71,7 +71,7 @@ const { current, docs = false } = Astro.props;
       box-shadow: var(--shadow); border: 1px solid var(--line); gap: 0; flex-direction: column;
     }
     .lina-nav:has(nav.expanded)::before {
-      content:""; position:fixed; inset:0; z-index:-1; background:rgb(7 27 44 / .18);
+      content:""; position:fixed; inset:0; z-index:-1; background:#0003;
     }
     nav.expanded { display:flex; }
     .expanded a { flex:none; width: 100%; height: 46px; padding: 0 16px; border-radius: 10px; }
@@ -84,7 +84,7 @@ const { current, docs = false } = Astro.props;
     .nav-docs nav, .nav-docs nav.expanded, .nav-docs .menu-switch { display:none; }
     .nav-tools { gap: 4px; }
     .get-lina { height: 37px; padding: 0 14px; font-size: .875rem; gap: 6px; }
-    .lina-nav :global(.lina-brand) { font-size: 1.8rem; }
+    .lina-nav :global(.lina-brand) { font-size: 1.55rem; }
   }
   @media (width < 24rem) {
     .nav-tools { gap: 0; }

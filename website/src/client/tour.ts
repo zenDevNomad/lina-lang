@@ -1,3 +1,4 @@
+import basics from "../lessons/basics.mjs";
 import { lessons } from "../lessons/index.mjs";
 import { matches, projectFor, target } from "../lessons/cases.mjs";
 import { pack } from "../lib/workspace.mjs";
@@ -7,7 +8,9 @@ import { byId, click, dialog, format } from "./lab-ui";
 import { toast } from "./feedback";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const store = "lina.tour";
+const store = "lina.tour.orders";
+// The basics have new exercises at the same lesson URLs.
+const progressKey = (id: string) => basics.lessons.some(l => l.id === id) ? `basics/${id}` : id;
 const engine = new Engine();
 const directory = dialog("directory"), solution = dialog("solution"), erase = dialog("erase");
 const program = new Editor({parent:byId("program"), label:"Your Lina script", onEdit:edit});
@@ -30,8 +33,9 @@ function temporary() {
 try {
   const prior = JSON.parse(localStorage.getItem(store) || "{}");
   for (const {id} of lessons) {
-    if (Array.isArray(prior.done) && prior.done.includes(id)) completed.add(id);
-    if (typeof prior.drafts?.[id] === "string") drafts.set(id,prior.drafts[id]);
+    const key = progressKey(id);
+    if (Array.isArray(prior.done) && prior.done.includes(key)) completed.add(id);
+    if (typeof prior.drafts?.[key] === "string") drafts.set(id,prior.drafts[key]);
   }
   index = Math.max(0,lessonIndex(prior.last));
 } catch { temporary(); }
@@ -40,7 +44,9 @@ function save() {
   if (!durable) return;
   try {
     localStorage.setItem(store,JSON.stringify({
-      last:lesson.id, done:[...completed], drafts:Object.fromEntries(drafts),
+      last:lesson.id,
+      done:[...completed].map(progressKey),
+      drafts:Object.fromEntries([...drafts].map(([id,text]) => [progressKey(id),text])),
     }));
   } catch {
     temporary();
@@ -101,14 +107,9 @@ function selectTab(i:number, item?:Resource) {
 function tabs() {
   const box = byId("sources");
   box.replaceChildren();
-  if (!project.inputs.length && !project.files.length) {
-    box.textContent = project.name;
-    selectTab(0);
-    return;
-  }
   [undefined,...project.inputs,...project.files].forEach((item,i) => {
     const tab = document.createElement("button");
-    tab.textContent = item?.name ?? project.name;
+    tab.textContent = item?.name ?? "Script";
     tab.onclick = () => selectTab(i,item);
     box.append(tab);
   });
@@ -133,6 +134,7 @@ function show(i:number, navigate = true) {
     uses.querySelector("code")!.textContent = name;
   }
   byId("jump-lessons").hidden = index !== 0;
+  byId("program").classList.toggle("compact",lesson.unit === 0 && !lesson.starter.includes("\n"));
   rich("intro",lesson.intro);
   rich("concept",lesson.concept);
   rich("assignment",lesson.task);
@@ -155,6 +157,7 @@ function show(i:number, navigate = true) {
 
 function edit(text:string) {
   project.script = text;
+  if (completed.delete(lesson.id)) updateProgress();
   if (text === lesson.starter) drafts.delete(lesson.id);
   else drafts.set(lesson.id,text);
   save();
@@ -209,16 +212,26 @@ function failure(i:number,result:Result) {
     feedback(false,"Check the script","The result shows Lina’s diagnostic. Fix the marked line and check again, or open the hint.");
     return;
   }
-  const main = target(lesson).trim();
+  const expected = target(lesson,i).trim();
   const actual = output(result).trim();
-  const details = main.length+actual.length < 105 && !i && actual !== main
-    ? `The goal is \`${main}\`. Your script returned \`${actual}\`.`
-    : "Compare your result with the goal. Check the fields, their types and the output format.";
-  feedback(false,i ? `Check ${i+1} needs a change` : "Try one more change",
-    i ? "The first input passed. Open this check to see which data changed and what the script returned." : details);
-  byId("retry").hidden = false;
-  const inputs = projectFor(lesson,project.script,i).inputs as Resource[];
-  byId("other-case").textContent = inputs.map(item=>item.name+"\n"+item.text).join("\n\n") || "No inputs";
+  const inputs = lesson.cases[i].inputs as Resource[];
+  const repeated = i > 0 && matches(lesson,result);
+  const inline = repeated && inputs.length === 1 && inputs[0].text.length + actual.length + expected.length < 60;
+  let details = "Compare your result with the goal. Check the fields, their types and the output format.";
+  if (inline) {
+    details = `When \`payload\` changes to \`${inputs[0].text}\`, the result should be \`${expected}\`. Your script still returns \`${actual}\`.`;
+  } else if (repeated) {
+    details = "The input changed, but your script returned the same answer. Check which fields you read from the input.";
+  } else if (i) {
+    details = "The first input passed. Open this check to see what changed.";
+  } else if (expected.length+actual.length < 105 && actual !== expected) {
+    details = `The goal is \`${expected}\`. Your script returned \`${actual}\`.`;
+  }
+  feedback(false,i ? `Check ${i+1} of ${lesson.cases.length} failed` : "Try one more change",details);
+  const retry = byId<HTMLDetailsElement>("retry");
+  retry.hidden = false;
+  retry.open = repeated && !inline;
+  byId("other-case").textContent = inputs.map(item=>item.name+"\n"+item.text).join("\n\n");
   byId("other-goal").textContent = target(lesson,i);
   byId("other-result").textContent = output(result);
 }
@@ -252,9 +265,9 @@ async function evaluate(check:boolean) {
   save();
   const done = completed.size === lessons.length;
   const last = index === lessons.length-1;
-  byId("continue").querySelector("span")!.textContent = done ? "Open playground" : last ? "First unfinished lesson" : "Next lesson";
+  byId("continue").querySelector("span")!.textContent = done ? "Open Studio" : last ? "First unfinished lesson" : "Next lesson";
   const count = lesson.cases.length;
-  feedback(true, done ? "You finished the tutorial!" : count === 1 ? "That’s it!" : `All ${count} checks passed`, lesson.why);
+  feedback(true, done ? "You finished the tutorial!" : `All ${count} checks passed`, lesson.why);
 }
 
 click("continue", () => {

@@ -26,13 +26,13 @@ body:has(.lab) { background:var(--soft); }
 #editor-settings { display:flex; align-items:center; gap:6px; }
 #auto { padding:0 12px; height:40px; gap:8px; }
 .switch { display:inline-block; position:relative; width:32px; height:19px; border-radius:999px; background:var(--rule); transition:background .15s; }
-.switch::before { content:""; position:absolute; border-radius:50%; top:3px; left:3px; width:13px; height:13px; background:white; transition:transform .15s; }
-[aria-checked=true] .switch { background: #147c6c; }
+.switch::before { content:""; position:absolute; border-radius:50%; top:3px; left:3px; width:13px; height:13px; background:var(--surface); transition:transform .15s; }
+[aria-checked=true] .switch { background: var(--ink); }
 [aria-checked=true] .switch::before { transform:translateX(13px); }
-#run { background:light-dark(#0c50a4,#1f6fd6); color:white; border-color:transparent; min-width:112px; padding-inline:16px; font-size:.94rem; box-shadow:0 2px 3px #0a326812; }
-#run:hover { background:light-dark(#093f82,#1a62c0); }
-#run[data-running=true] svg { background:white; width:12px; height:12px; margin:0 2px; border-radius:2px; color:transparent; }
-#run kbd { border:0; color:white; background:#0002; padding:4px 6px; font-size:.73rem; font-weight:500; margin-left:6px; }
+#run { background:var(--ink); color:var(--surface); border-color:transparent; min-width:112px; padding-inline:16px; font-size:.94rem; }
+#run:hover { background:color-mix(in srgb,var(--ink) 86%,var(--surface)); }
+#run[data-running=true] svg { background:var(--surface); width:12px; height:12px; margin:0 2px; border-radius:2px; color:transparent; }
+#run kbd { border:0; color:inherit; background:color-mix(in srgb,currentColor 18%,transparent); padding:4px 6px; font-size:.73rem; font-weight:500; margin-left:6px; }
 .choose-pane { display:none; }
 .panels {
   --left:31%; --right:30%; display:grid; min-height:320px; flex:auto;
@@ -206,7 +206,7 @@ input[readonly] { user-select:all; }
   .run-tools { gap:6px; flex:none; }
   #show-settings { display:flex; width:42px; height:42px; anchor-name:--settings; }
   #editor-settings { display:none; }
-  #editor-settings:popover-open::backdrop { background:rgb(7 27 44 / .18); }
+  #editor-settings:popover-open::backdrop { background:#0003; }
   #editor-settings:popover-open {
     display:grid; gap:4px;
     position:absolute; position-anchor:--settings; margin:0;

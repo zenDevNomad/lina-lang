@@ -30,7 +30,7 @@
 }
 .editor .cm-editor .cm-content ::selection, .editor .cm-editor .cm-content::selection { background:transparent; }
 .editor .cm-editor .cm-content[aria-readonly] ::selection { background:var(--wash); }
-.editor .cm-searchMatch { background: #e8ab3961; }
+.editor .cm-searchMatch { background: color-mix(in srgb,var(--ink) 18%,transparent); }
 .editor .cm-editor .cm-matchingBracket { background:var(--wash); outline:1px solid var(--rule); }
 .editor .cm-editor .cm-tooltip, .cm-tooltip.cm-tooltip-autocomplete, .cm-tooltip.cm-tooltip-hover {
   border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink);

@@ -9,7 +9,7 @@ Install the command on macOS or Linux with Homebrew:
 brew install zendevnomad/tap/lina
 ```
 
-For Windows, [download the archive](/lina/download/#archive). To try Lina without installing it, open the [playground](/lina/playground/).
+For Windows, [download the archive](/lina/download/#archive). To try Lina without installing it, open [Studio](/lina/playground/).
 
 ## Run an expression
 
