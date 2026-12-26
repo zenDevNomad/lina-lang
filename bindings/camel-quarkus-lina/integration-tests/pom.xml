@@ -7,7 +7,7 @@
   <parent>
     <groupId>de.ralsr.lina</groupId>
     <artifactId>camel-quarkus-lina-parent</artifactId>
-    <version>0.2.0-SNAPSHOT</version>
+    <version>0.2.1-SNAPSHOT</version>
   </parent>
 
   <artifactId>camel-quarkus-lina-integration-tests</artifactId>

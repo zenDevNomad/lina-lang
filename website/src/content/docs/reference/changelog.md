@@ -10,6 +10,18 @@ editUrl: false
 
 [Download Lina](/lina/download/)
 
+## 0.2.1 (2026-12-27)
+
+Patch release adding a media-type alias for the literal format and updating the website and Spring Boot documentation. Existing scripts keep the same results and language level. Leave `%lina 0.1` in your scripts and upgrade `lina` and `lina-lsp` together.
+
+### Formats
+
+- The literal format (`application/lina`) now accepts its short two-letter media-type alias in `output` directives, `read`, `write` and `Runtime.dataFormatsDescriptor()`.
+
+### Website and documentation
+
+- Added the Spring Boot 4 starter guide and updated the homepage runtime cards and format showcase.
+
 ## 0.2.0 (2026-12-26)
 
 Repeated filters can now look up matching records by key. Existing scripts keep the same results and language level. Leave `%lina 0.1` in your scripts and upgrade `lina` and `lina-lsp` together.
