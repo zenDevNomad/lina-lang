@@ -3,21 +3,14 @@ import Site from "../layouts/Site.astro";
 import Icon from "../components/Icon.astro";
 import Tool from "../components/Tool.astro";
 import { production, withBase } from "../site.mjs";
-import { platforms, installer, verifyArgs } from "../lib/install.mjs";
+import { brew, platforms, installer, verifyArgs } from "../lib/install.mjs";
 import { version, downloads, revision, source } from "../generated/downloads.json";
 import "../styles/download.css";
 
 const options=downloads.map(item=>({...item,...installer(item)}));
-const guide="/getting-started/installation/";
 const release=`https://github.com/zenDevNomad/lina-lang/releases/tag/v${version}`;
-const methods=[
-  ["Homebrew", "macOS and Linux", "brew install zendevnomad/tap/lina", "homebrew"],
-  ["Scoop", "Windows with PowerShell", "scoop bucket add zendevnomad https://github.com/zenDevNomad/scoop-bucket\nscoop install zendevnomad/lina", "scoop"],
-  ["Cargo", "Build both tools from source", `cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag v${version} lina-cli lina-lsp`, "from-source-with-cargo"],
-  ["Nix", "macOS and Linux with flakes enabled", "nix profile add github:zenDevNomad/lina-lang/8e0a7430312daad9043441ed8d18f9b8d69d77fd", "nix-on-linux-and-macos"],
-];
 ---
-<Site title="Download the CLI" current="Download" description="Install the Lina command-line tool and language server for macOS, Linux and Windows. Get checksums and try your first transformation.">
+<Site title="Download the CLI" current="Download" description="Install the lina command on macOS and Linux with Homebrew, or download the signed archive for macOS, Linux or Windows.">
   <div class="read-width downloads">
     <div class="download-hero">
       <div>
@@ -26,14 +19,21 @@ const methods=[
           <a href={withBase("/reference/changelog/")}>What changed</a>
         </div>
         <h1>Download Lina</h1>
-        <p>Each download includes the command-line tool, the language server and three examples. You can also <a href="#terminal">install with a package manager</a>.</p>
+        <p>Install the <code>lina</code> command on macOS or Linux with Homebrew. This includes <code>lina-lsp</code>, the language server for editors.</p>
+        <div class="command line" id="homebrew">
+          <code>{brew}</code><Tool id="copy-homebrew" class="copy-code" icon="copy" label="Copy Homebrew command"/>
+        </div>
+        <a class="inline-link" href={withBase("/getting-started/quickstart/")}>Quickstart <Icon name="arrow-right" size={17}/></a>
       </div>
-      <div class="view" style={`--day:url(${withBase("/flight-day.webp")});--night:url(${withBase("/flight-night.webp")})`}></div>
     </div>
 
+    <div class="without" id="archive">
+      <h2>Without Homebrew</h2>
+      <p>Download the archive for Windows, macOS or Linux. It also contains example scripts.</p>
+    </div>
     <div class="installer">
       <aside class="select-build" aria-label="Choose a download">
-        <h2>Choose your system</h2>
+        <h3>Choose your system</h3>
         <div class="platforms" role="group" aria-label="Operating system">
           {platforms.map(([id,label,icon],i)=>
             <button type="button" aria-pressed={i===0?"true":"false"} data-os={id}>
@@ -42,7 +42,7 @@ const methods=[
           )}
         </div>
         <div class="arch-heading">
-          <h3>Processor</h3>
+          <h4>Processor</h4>
           <button type="button" aria-haspopup="dialog" id="arch-help">Which one?</button>
         </div>
         <div class="architectures" role="group" aria-label="Processor">
@@ -63,18 +63,18 @@ const methods=[
         <p class="note" data-system-note="mac">Both tools carry Maximilian Ralser’s Apple Developer ID signature. Apple has not notarized these executables.</p>
         <p class="note" data-system-note="windows" hidden>The executables have no Windows Authenticode signature. Windows may show an unknown publisher warning.</p>
         <noscript>
-          <h3>All builds</h3>
+          <h4>All archives</h4>
           {options.map(entry=><p><a href={`${production}/cli/${entry.file}`}>{entry.target}</a></p>)}
         </noscript>
       </aside>
 
       <div class="steps">
         <section>
-          <h2>Check and install</h2>
+          <h3>Check and install</h3>
           <p>Open a terminal in your download folder. These commands check the SHA-256 checksum before extracting the tools. Both should report <code>{version}</code> and commit <code>{revision.slice(0,12)}</code>.</p>
           <details class="signature">
             <summary>Verify the GitHub signature first (optional)</summary>
-            <p>To check who signed the archive, sign in with the <a href="https://cli.github.com/">GitHub CLI</a> and run this command before installing. <a href={withBase(guide+"#verify-a-download")}>How to read the result</a></p>
+            <p>To check who signed the archive, sign in with the <a href="https://cli.github.com/">GitHub CLI</a> and run this command before installing. If the command reports an error, do not install the archive.</p>
             {options.map((entry,i)=>
               <div class="command line verification" data-build={entry.target} hidden={i>0}>
                 <code>{["gh", ...verifyArgs(entry.file)].join(" ")}</code>
@@ -92,59 +92,10 @@ const methods=[
             </div>
           )}
         </section>
-        <section>
-          <h2>Run your first mapping</h2>
-          <p>Open the extracted folder and follow the <a href={withBase("/getting-started/quickstart/")}>parcel quickstart</a> to convert CSV to JSON and test the result.</p>
-          <p class="note">For scripts from others, use <code>--untrusted</code> and <a href={withBase("/tools/cli/#limits-and-time")}>set resource limits</a>.</p>
-          <div class="more-downloads">
-            <a class="inline-link" href={withBase("/tools/cli/")}>CLI reference <Icon name="arrow-right" size={17}/></a>
-            <a class="inline-link" href={withBase("/tools/editors/")}>Editor setup <Icon name="arrow-right" size={17}/></a>
-          </div>
-        </section>
       </div>
     </div>
 
-    <div class="channels">
-      <section aria-labelledby="terminal">
-        <h2 id="terminal">Other ways to install</h2>
-        <div class="methods" role="group" aria-label="Installation method">
-          {methods.map(([name],i)=>
-            <button type="button" aria-pressed={i===0?"true":"false"} aria-controls={`method-${name}`} data-method={name}>{name}</button>
-          )}
-        </div>
-        {methods.map(([name,platform,command,anchor],i)=>
-          <div id={`method-${name}`} data-instructions={name} hidden={i>0}>
-            <div class="command line">
-              <code>{command}</code><Tool id={`copy-${name}`} class="copy-code" icon="copy" label={`Copy ${name} command`}/>
-            </div>
-            <p class="note">{platform} · <a href={withBase(guide+"#"+anchor)}>{name} guide</a></p>
-          </div>
-        )}
-        <noscript><a href={withBase(guide)}>All installation commands</a></noscript>
-      </section>
-      <section aria-labelledby="more">
-        <h2 id="more">Editors and libraries</h2>
-        <dl>
-          <div><dt>Editors</dt><dd>
-            <a href={withBase("/tools/editors/#vs-code")}>VS Code</a>
-            <a href={withBase("/tools/editors/#tree-sitter-editors")}>Neovim, Helix and Zed</a>
-          </dd></div>
-          <div><dt>Libraries</dt><dd>
-            <a href={withBase("/embedding/python/")}>Python</a>
-            <a href={withBase("/embedding/nodejs/")}>Node.js</a>
-            <a href={withBase("/embedding/rust/")}>Rust</a>
-            <a href={withBase("/embedding/java/")}>Java</a>
-            <a href={withBase("/embedding/")}>All hosts</a>
-          </dd></div>
-        </dl>
-        <a class="inline-link" href={release}>Lina {version} on GitHub <Icon name="arrow-right" size={16}/></a>
-        <p><a class="inline-link" href={`${production}/cli/${source.file}`}>Rust source for this build <Icon name="download-simple" size={16}/></a></p>
-        <details>
-          <summary>Source archive SHA-256</summary>
-          <div><code>{source.sha256}</code><Tool id="source-sha" class="copy-code" icon="copy" label="Copy source checksum"/></div>
-        </details>
-      </section>
-    </div>
+    <p class="note sources"><a href={release}>All files of this release</a> · <a href={`${production}/cli/${source.file}`}>Source code of this build</a> (SHA-256: <code>{source.sha256}</code>)</p>
   </div>
   <dialog id="processor" aria-labelledby="processor-title">
     <div class="dialog-top">
@@ -185,12 +136,6 @@ const methods=[
     copy(source.textContent!, "Copied");
   });
   const os=/Win/.test(navigator.platform)?"windows":/Linux/.test(navigator.platform)?"linux":"mac";
-  const methods=document.querySelectorAll<HTMLButtonElement>("[data-method]");
-  function showMethod(name:string) {
-    methods.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.method===name)));
-    document.querySelectorAll<HTMLElement>("[data-instructions]").forEach(panel=>panel.hidden=panel.dataset.instructions!==name);
-  }
-  methods.forEach(button=>button.onclick=()=>showMethod(button.dataset.method!));
   function readTarget() {
     const target=options.find(item=>item.dataset.choice===location.hash.slice(1));
     if (target) choose(target,false);

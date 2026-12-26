@@ -1,11 +1,9 @@
 ---
 title: Command line
 description: Run, check, format and inspect Lina scripts with the lina command.
-sidebar:
-  order: 1
 ---
 
-The `lina` executable runs, checks and formats scripts. `lina <command> --help` lists every option of a command.
+To install the command, see [Download](/lina/download/). `lina <command> --help` lists every option of a command.
 
 | Command | What it does |
 | --- | --- |
@@ -14,13 +12,12 @@ The `lina` executable runs, checks and formats scripts. `lina <command> --help` 
 | `lina analyze` | Type-checks one script, optionally in strict mode. |
 | `lina fmt` | Formats a script in place. |
 | `lina stream-plan` | Tells whether a script streams its payload, and how. |
-| `lina repl` | An interactive session; see [REPL](/lina/tools/repl/). |
-| `lina unit` | Runs tests written with `lina::Test`; see [Testing](/lina/tools/testing/). |
-| `lina dap` | A debugger for editors; see [Debugger](/lina/tools/debugger/). |
+| `lina repl` | Starts an interactive session. `:help` lists its commands. |
+| `lina test` | Runs test cases that compare a script's result with a file, as in the [quickstart](/lina/getting-started/quickstart/#test-a-script). |
+| `lina unit` | Runs tests of single functions, written with [`lina::Test`](/lina/reference/stdlib/lina-test/). |
+| `lina dap` | Connects the debugger of an editor, over the Debug Adapter Protocol. |
 | `lina fetch` | Downloads the dependencies of a project. |
-| `lina serve` | A long-lived worker that hosts talk to over JSON-RPC. |
-
-`lina --version` prints the version and the git commit it was built from.
+| `lina serve` | Runs scripts for another program, over JSON-RPC. |
 
 ## `lina run`
 
@@ -87,7 +84,9 @@ lina run -f report.lina -i payload=orders.json -i rates=rates.csv -o report.csv
 
 ### Streaming
 
-`--stream` reads the payload record by record when the script's body is a pipeline over `payload` (`map`, `filter` and `flatMap` stages, optionally ending in an aggregate such as `sum` or `sizeOf`). Memory then stays flat however large the input is. A script can also ask for it in its header with `streaming=true` on its `payload` input. See [Streaming large inputs](/lina/guide/streaming/).
+`--stream` reads the payload record by record when the script's body is a pipeline over `payload` (`map`, `filter` and `flatMap` stages, optionally ending in an aggregate such as `sum` or `sizeOf`). Memory use then stays the same however large the input is. A script can also ask for it in its header with `streaming=true` on its `payload` input.
+
+JSON arrays, NDJSON, CSV, flat files, Avro files and repeated XML elements can stream. A script that sorts, or that uses `payload` in a second place, needs the whole input in memory.
 
 `lina stream-plan SCRIPT [--json]` shows whether a script streams, without running it:
 
@@ -104,14 +103,14 @@ output: application/json
 
 | Flag | Meaning |
 | --- | --- |
-| `--timeout DURATION` | Wall-clock limit: `500ms`, `10s`, `2m`, `1h`, or a number of seconds. No timeout by default. |
-| `--max-steps N` | Most evaluation steps (function calls and items processed by built-in functions). Default unlimited. |
-| `--max-depth N` | Deepest nesting of function calls, recursion included. Default 10 000. |
-| `--max-string-size SIZE` | Longest string a function may build, in bytes or with a `K`, `M` or `G` suffix. Default 256M. |
-| `--max-items N` | Most items an array or object may hold. Default 100 000 000. |
-| `--max-json-depth N` | Deepest nesting the JSON reader accepts. Default 1 000. |
-| `--max-output-size SIZE` | Most bytes the output may have. Default unlimited. |
-| `--max-memory SIZE` | Most heap memory a run may hold, its parsed inputs included. Default unlimited. |
+| `--timeout DURATION` | Time for a run: `500ms`, `10s`, `2m`, `1h` or a number of seconds. Default: unlimited. |
+| `--max-steps N` | Evaluation steps: function calls and items processed by built-in functions. Default: unlimited. |
+| `--max-depth N` | Nested function calls, recursion included. Default: 10,000. |
+| `--max-string-size SIZE` | Length of a string that a function builds, in bytes or with a `K`, `M` or `G` suffix. Default: 256M. |
+| `--max-items N` | Items in one array or object. Default: 100,000,000. |
+| `--max-json-depth N` | Nesting depth of JSON input. Default: 1,000. |
+| `--max-output-size SIZE` | Size of the output. Default: unlimited. |
+| `--max-memory SIZE` | Memory of a run, including its parsed inputs. Default: unlimited. |
 | `--time-zone ZONE` | The zone of `now()` and of conversions that need one: an IANA name such as `Europe/Berlin` or an offset such as `+02:00`. Default: the system zone. |
 
 A run that exceeds a limit ends with error `LR010`, or `LR011` for the timeout. Scripts cannot catch either.
@@ -182,7 +181,7 @@ The estimate is a degree in `n`, the size of the collections the script iterates
 lina analyze FILE [--strict]
 ```
 
-Type-checks one script and prints its errors and warnings. Problems in code without declared types are warnings; `--strict` turns them into errors, except `LC023` and `LC025`, which suits CI. See [Types and schemas](/lina/guide/types-and-schemas/).
+Type-checks one script and prints its errors and warnings. Problems in code without declared types are warnings; `--strict` turns them into errors, except `LC023` and `LC025`, which suits CI.
 
 ## `lina fmt`
 
@@ -190,7 +189,7 @@ Type-checks one script and prints its errors and warnings. Problems in code with
 lina fmt FILE [--check]
 ```
 
-Formats a script in place, keeping its comments. With `--check` it changes nothing and exits 1 when the file is not formatted. A script with a syntax error is left alone and reported as `lina check` reports it, with exit code 4. See [Formatter](/lina/tools/formatter/).
+Formats a script in place, keeping its comments. With `--check` it changes nothing and exits 1 when the file is not formatted. A script with a syntax error is left alone and reported as `lina check` reports it, with exit code 4.
 
 ## `lina fetch`
 
@@ -202,7 +201,7 @@ Downloads the dependencies listed in the project's `lina.toml` (in `DIR` or a di
 
 ## `lina serve`
 
-`lina serve` is a long-lived worker for hosts that keep the engine in a separate process. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output. The [Java client](/lina/embedding/java/#worker-processes) speaks this protocol; for a client of your own, see the [protocol description](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/serve.md).
+`lina serve` keeps running and executes scripts for another program. It reads length-prefixed JSON-RPC requests on standard input and answers on standard output, as the [protocol description](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/serve.md) explains.
 
 ## Error output
 
@@ -249,7 +248,7 @@ payload.items map (item) -> item.price * item.qty
 | Field | Meaning |
 | --- | --- |
 | `severity` | `error`, or `warning` for the warnings of `lina check`. |
-| `code` | The stable error code; see [Error codes](/lina/reference/error-codes/). |
+| `code` | The error code, listed in the [error reference](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/error-codes.md). A code keeps its meaning in later releases. |
 | `message` | The message. Its wording may improve between releases, so match on `code`. |
 | `file` | The script file, `main` for script text given on the command line, the module for errors inside an imported module, or `null`. |
 | `line`, `column` | The 1-based position in `file`, counted in characters, or `null`. |
@@ -258,8 +257,6 @@ payload.items map (item) -> item.price * item.qty
 
 ## Exit codes
 
-Exit codes are covered by the [stability promise](/lina/reference/stability/):
-
 | Code | Meaning | Typical error codes |
 | --- | --- | --- |
 | 0 | Success. | |
@@ -267,9 +264,3 @@ Exit codes are covered by the [stability promise](/lina/reference/stability/):
 | 2 | The command line is invalid: an unknown flag, a missing value, an unknown time zone or format. | `LI002`, `LI091` |
 | 3 | An input, output or properties file could not be read, written or parsed, or an input is missing or does not match its declared type. | `LI001`, `LI003` to `LI007`, `LR007` |
 | 4 | The script or a module it imports does not compile. | `LP…`, `LC…` |
-
-## Next steps
-
-- [Testing](/lina/tools/testing/): unit tests for your mappings.
-- [Editor support](/lina/tools/editors/): run scripts from VS Code.
-- [Error codes](/lina/reference/error-codes/): what each code means.

@@ -1,3 +1,9 @@
+<!-- Opt in before the destination's external stylesheets load. -->
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+</style>
 <script is:inline>
   {
     let theme;

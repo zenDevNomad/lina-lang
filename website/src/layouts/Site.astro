@@ -37,7 +37,7 @@ const headline = home ? title : `${title} · Lina`;
     <ThemeProvider/>
     <slot name="head"/>
   </head>
-  <body data-app={app ? "" : undefined} data-home={home ? "" : undefined}>
+  <body data-app={app ? "" : undefined}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-top">
       <div class="page-width"><Navigation current={current}/></div>

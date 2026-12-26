@@ -7,22 +7,7 @@ import { reports } from "../src/benchmarks.mjs";
 const { bench } = reports[0];
 import { installer, verifyArgs } from "../src/lib/install.mjs";
 import { production } from "../src/site.mjs";
-
-test("the homepage stays light and opens its example in the playground",async({page})=>{
-  const assets:string[] = [];
-  page.on("request",r=>assets.push(r.url()));
-  await page.goto(url());
-  await expect(page.getByRole("heading",{level:1})).toContainText("Give every system");
-  expect(assets.filter(link=>/\.(wasm|mp4|glb|relief)|lab-ui/.test(link))).toEqual([]);
-  await page.locator('[data-choice="erp"]').click();
-  const example = page.locator('[data-demo="erp"]');
-  await expect(example).toBeVisible();
-  await noOverflow(page);
-  await example.getByRole("link",{name:"Open in playground"}).click();
-  await done(page);
-  await expect(page.locator("#result-editor")).toContainText("SO-1042");
-  await noOverflow(page);
-});
+import { hosts } from "../src/lib/home.mjs";
 
 test("the opened phone menu is readable on the home page",async({page})=>{
   await page.setViewportSize({width:390,height:844});
@@ -30,10 +15,10 @@ test("the opened phone menu is readable on the home page",async({page})=>{
   for (const theme of ["light","dark"]) {
     await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
     await page.getByLabel("Navigation",{exact:true}).click();
-    await expect(page.getByRole("navigation",{name:"Main"}).getByRole("link")).toHaveCount(6);
+    await expect(page.getByRole("navigation",{name:"Main"}).getByRole("link")).toHaveCount(5);
     const {passes,violations} = await new AxeBuilder({page}).include("#primary-menu").withRules("color-contrast").analyze();
     expect(violations.flatMap(rule=>rule.nodes.map(node=>node.failureSummary))).toEqual([]);
-    expect(passes.flatMap(rule=>rule.nodes)).toHaveLength(6);
+    expect(passes.flatMap(rule=>rule.nodes)).toHaveLength(5);
     await page.keyboard.press("Escape");
     await page.getByLabel("Toggle dark mode").click();
   }
@@ -47,29 +32,22 @@ test("mobile navigation and the theme follow readers into the docs",async({page}
   await page.getByLabel("Navigation",{exact:true}).click();
   await page.getByRole("link",{name:"Docs",exact:true}).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
-  await expect(page.locator("h1")).toHaveText("Documentation");
+  await expect(page.locator("h1")).toHaveText("Quickstart");
   await expect(page.locator(".get-lina span")).toBeInViewport();
   await noOverflow(page);
   await page.locator("button[popovertarget='starlight__sidebar']").click();
   const menu = page.getByRole("navigation",{name:"Main"});
-  await expect(menu.getByRole("link",{name:"Benchmarks"})).toBeInViewport();
+  await expect(menu.getByRole("link",{name:"Functions"})).toBeInViewport();
   await menu.getByRole("link",{name:"Tutorial",exact:true}).click();
   await expect(page.locator("#live")).toContainText("Live");
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
   await noOverflow(page);
 });
 
-test("the docs have a single tutorial in main navigation, with no second course in the sidebar",async({page})=>{
-  await page.goto(url("guide/"));
-  const sidebar = page.locator("#starlight__sidebar");
-  await expect(sidebar).toBeVisible();
-  await expect(sidebar.getByRole("link",{name:/tutorial/i})).toHaveCount(0);
-  await expect(sidebar).not.toContainText("Order pipeline");
-  const link = page.getByRole("navigation",{name:"Main"}).getByRole("link",{name:"Tutorial",exact:true});
-  await expect(link).toHaveCount(1);
-  await link.click();
-  await expect(page.locator("#live")).toContainText("Live");
-  expect(page.url().split("#")[0]).toBe(url("tutorial/"));
+test("the documentation covers the command line and the runtimes",async({page})=>{
+  await page.goto(url("getting-started/quickstart/"));
+  const sidebar = page.locator("#starlight__sidebar").getByRole("navigation",{name:"Main"}).or(page.locator("#starlight__sidebar"));
+  await expect(sidebar.last().locator(".top-level > li")).toHaveText(["Quickstart",...hosts.map(([name])=>name),"Functions"].map(name=>new RegExp(`^\\s*${name}`)));
 });
 
 test("the function finder supports keyboard lookup, overloads and links to the correct editor",async({page})=>{
@@ -105,44 +83,29 @@ test("the phone reference opens, preserves a filter and identifies CLI examples"
   await expect(page.locator("#function-query")).toHaveValue("currentMilliseconds");
   await expect(page.locator("#function-list a").first()).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".see-also a").first()).toBeVisible();
   await page.locator("#go-back").click();
   await expect(page.locator("#function-query")).toHaveValue("currentMilliseconds");
 });
 
-test("download methods expose the right commands, copy actions and guides",async({page})=>{
+test("Homebrew comes first on the download page",async({page})=>{
   await page.goto(url("download/"));
   await page.setViewportSize({width:320,height:680});
-  const commands = {
-    Homebrew: "brew install zendevnomad/tap/lina",
-    Scoop: "scoop install zendevnomad/lina",
-    Nix: "nix profile add github:zenDevNomad/lina-lang/",
-    Cargo: `--tag v${builds.version} lina-cli lina-lsp`,
-  };
   await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{
     writeText: async(value:string)=>{ document.body.dataset.copied=value; },
   }}));
-  for (const [name,command] of Object.entries(commands)) {
-    await page.getByRole("button",{name,exact:true}).click();
-    const panel=page.locator("[data-instructions]:visible");
-    await expect(panel.locator("code")).toContainText(command);
-    await panel.getByRole("button",{name:`Copy ${name} command`}).click();
-    await expect(page.locator("body")).toHaveAttribute("data-copied",await panel.locator("code").innerText());
-    await expect(panel.getByRole("link")).toHaveAttribute("href",/installation\/#.+/);
-    await noOverflow(page);
-  }
-  await page.getByRole("link",{name:"Python",exact:true}).click();
-  await expect(page.locator("main")).toContainText("#subdirectory=bindings/python");
+  await expect(page.locator("#homebrew")).toBeInViewport();
+  await page.getByRole("button",{name:"Copy Homebrew command"}).click();
+  await expect(page.locator("body")).toHaveAttribute("data-copied","brew install zendevnomad/tap/lina");
+  await noOverflow(page);
 });
 
 test("download selectors always agree with the digest, archive and commands",async({page})=>{
   await page.goto(url("download/"));
   await expect(page.locator(".download-hero")).toContainText(builds.version);
-  await expect(page.locator(".steps").getByRole("link",{name:"parcel quickstart"})).toHaveAttribute("href",/getting-started\/quickstart\/$/);
   await expect(page.locator(".verification:visible")).toHaveCount(0);
   await page.locator(".signature summary").click();
   await expect(page.locator(".build-version code")).toHaveText(builds.revision.slice(0,12));
-  await expect(page.getByRole("link",{name:"Rust source for this build"})).toHaveAttribute("href",production+"/cli/"+builds.source.file);
+  await expect(page.getByRole("link",{name:"Source code of this build"})).toHaveAttribute("href",production+"/cli/"+builds.source.file);
   for (const item of builds.downloads) {
     const {os}=installer(item);
     await page.locator(`[data-os="${os}"]`).click();
@@ -165,7 +128,6 @@ test("download selectors always agree with the digest, archive and commands",asy
     await expect(page.locator("pre:visible")).toContainText(item.sha256);
     await noOverflow(page);
   }
-  await page.getByText("Source archive SHA-256").click();
   await expect(page.getByText(builds.source.sha256)).toBeVisible();
   await noOverflow(page);
   await page.setViewportSize({width:360,height:740});
@@ -181,9 +143,9 @@ test("a download link keeps the requested processor and matches the verification
   await expect(page.locator("a[download]:visible")).toHaveAttribute("download",item.file);
   await page.locator(".signature summary").click();
   await expect(page.locator(".verification:visible")).toContainText(item.file);
-  await page.goto(url("download/#terminal"));
-  await expect(page.locator("#terminal")).toBeInViewport();
-  await expect(page).toHaveURL(url("download/#terminal"));
+  await page.goto(url("download/#archive"));
+  await expect(page.locator("#archive")).toBeInViewport();
+  await expect(page).toHaveURL(url("download/#archive"));
 });
 
 test("the changelog’s phone menu jumps between releases",async({page})=>{
@@ -198,15 +160,16 @@ test("the changelog’s phone menu jumps between releases",async({page})=>{
   await expect(releases.first()).toContainText(builds.version);
   await releases.nth(1).click();
   await expect(page.locator("main h2").nth(1)).toBeInViewport();
-  await expect(page.locator("main").getByRole("link",{name:"Installation guide"})).toHaveAttribute("href",/getting-started\/installation\/$/);
+  await expect(page.locator("main").getByRole("link",{name:"Download Lina"})).toHaveAttribute("href",/\/download\/$/);
 });
 
-test("search the documentation for the playground guide",async({page})=>{
-  await page.goto(url("docs/"));
+test("the search finds a setting of the connector",async({page})=>{
+  await page.goto(url("getting-started/quickstart/"));
   await page.getByRole("button",{name:/^Search/}).click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("textbox").fill("Using the playground");
-  await expect(dialog.getByRole("link",{name:"Using the playground",exact:true}).first()).toHaveAttribute("href",/\/tools\/playground\//);
+  await dialog.getByRole("textbox").fill("servePoolSize");
+  const [name,,,path] = hosts[1];
+  await expect(dialog.getByRole("link",{name,exact:true}).first()).toHaveAttribute("href",new RegExp(path));
 });
 
 test("the benchmark archive switches the explorer and load report together",async({page})=>{
@@ -274,15 +237,11 @@ test("benchmark section links keep the release and clear the sticky navigation",
   const section = page.locator("section#streaming");
   await expect(section).toBeInViewport();
   await expect.poll(async()=> (await section.boundingBox())!.y - (await nav.boundingBox())!.height).toBeGreaterThanOrEqual(0);
-  await section.locator("summary").click();
-  await expect(section.locator("[data-stream-tool]")).toHaveCount(5);
-  const streamingPeer = section.locator("[data-stream-tool]").filter({hasText:"streaming=true"});
-  await expect(streamingPeer).toHaveCount(1);
-  const peerId = await streamingPeer.getAttribute("data-stream-tool");
+  // Only tools that stream the array are compared there.
+  await expect(section.locator('[data-stream-case="json-stream"] [data-stream-tool]')).toHaveCount(2);
   await noOverflow(page);
-  await section.getByRole("link",{name:"Compare the scripts"}).click();
+  await section.getByRole("link",{name:"Compare all tools on the array"}).click();
   await expect(page.locator("#workload")).toHaveValue("json-stream");
-  await expect(page.locator("#compare-engine")).toHaveValue(peerId!);
   await expect(page.locator("#code-other")).toContainText("streaming=true");
   await expect(page).toHaveURL(url(root+"cli/?workload=json-stream#explorer"));
   await nav.getByRole("link",{name:/flows/i}).click();
@@ -633,12 +592,12 @@ test("playground exposes single-file offline HTML download and runs directly ove
 });
 
 test("documentation examples carry the named inputs into the playground",async({page})=>{
-  await page.goto(url("cookbook/join-two-inputs/"));
+  await page.goto(url("getting-started/quickstart/"));
   const link = page.getByRole("link",{name:"Try it in the playground"}).first();
   await expect(link).toHaveAttribute("href",/#workspace=/);
   await link.click();
   await done(page);
-  await expect(page.locator("#result-editor")).toContainText("Ferreira & Filhos");
+  await expect(page.locator("#result-editor")).toContainText("SO-7");
   await noOverflow(page);
 });
 

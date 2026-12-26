@@ -1,5 +1,5 @@
-// Every page as Markdown, next to its HTML: /lina/guide/strings/ is also
-// /lina/guide/strings.md, and the home page is /lina/index.md. The "Copy as
+// Every page as Markdown, next to its HTML: /lina/tools/cli/ is also
+// /lina/tools/cli.md, and the home page is /lina/index.md. The "Copy as
 // Markdown" button on each page reads these.
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";

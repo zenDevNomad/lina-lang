@@ -16,15 +16,12 @@
 .function-list a span { font:500 .9rem/1.35 var(--mono); overflow-wrap:anywhere; }
 .function-list a small { font-size:.78rem; color:var(--dim); }
 .function-list a:hover { background:var(--wash); }
-.function-list a[aria-current] { background:var(--tint); color:var(--accent); }
+.function-list a[aria-current] { background:var(--tint); color:var(--link); }
 .function-list a[aria-current] span { font-weight:700; }
 .function-list a[aria-current] small { color:inherit; }
-.finder footer { border-top:1px solid var(--line); padding:16px 24px; font-size:.875rem; }
 .detail { overflow:auto; min-width:0; padding:24px clamp(36px,6.45vw,124px) 96px; }
 .detail>nav,.detail>article,.no-entry { max-width:860px; margin-inline:auto; }
 .see-also { display:flex; align-items:center; justify-content:end; gap:22px; font-size:.875rem; margin-bottom:36px; }
-.see-also a { display:flex; white-space:pre; align-items:center; min-height:40px; color:var(--dim); text-decoration:none; font-weight:550; }
-.see-also a:hover { color:var(--link); text-decoration:underline; }
 #go-back { display:none; }
 .entry-module,.entry-title,.example-heading,.example-heading strong,.example-actions { display:flex; align-items:center; }
 .entry-module { gap:14px; font-size:.84rem; flex-wrap:wrap; color:var(--dim); font-weight:550; }
@@ -86,8 +83,6 @@
   #go-back { display:flex; margin-right:auto; min-height:42px; gap:5px; }
   .find-function input,.module-picker select { font-size:1rem; }
   .finder kbd { display:none; }
-  .finder footer { padding-block:8px; }
-  .finder footer a { min-height:40px; }
   .see-also { justify-content:space-between; gap:clamp(10px,4vw,25px); font-size:.86rem; margin-bottom:20px; }
   .entry-module { gap:8px; }
   #entry-description { font-size:1rem; }
@@ -100,7 +95,5 @@
   .example .example-heading,.example-inputs strong { padding-inline:14px; }
 }
 @media (max-width:27rem) {
-  .see-also a:first-of-type { text-transform:capitalize; }
-  .see-also a span { display:none; }
 }
 .function-list[data-empty]::before { content:"No matches. Try another word or clear your filters."; padding:12px; color:var(--dim); }

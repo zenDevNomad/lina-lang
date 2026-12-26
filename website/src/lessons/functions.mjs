@@ -6,7 +6,7 @@ export default {
   title: "Tools you can reuse", icon: "function",
   lessons: [
     {
-      id: "functions", title: "Set a default rate", guide: "guide/variables-and-functions",
+      id: "functions", title: "Set a default rate",
       intro: "Most routes charge two coins per kilo. The island route charges three. One function can price both.",
       concept: "A function is a value you can name with `var`. The type after a parameter describes its input. The type before the arrow describes the return value. A default fills in a missing argument.",
       task: "Keep the standard quote. In the island call, pass 3 as the second argument to override the default rate.",
@@ -17,7 +17,7 @@ export default {
       cases: [check({standard:8,island:12},{kg:4}),check({standard:1,island:1.5},{kg:.5})],
     },
     {
-      id: "types", title: "Check a parcel’s shape", guide: "guide/types-and-schemas",
+      id: "types", title: "Check a parcel’s shape",
       intro: "One supplier puts weights in quotes. The loading calculation accepts only numbers. Separate the well-formed parcels before doing arithmetic.",
       concept: "A `type` alias names a shape. The test `value is Parcel` returns a Boolean. It checks the current type without converting the value.",
       task: "Tighten the Parcel type so kg must be a Number. Keep the existing id requirement.",
@@ -31,7 +31,7 @@ export default {
       ],
     },
     {
-      id: "generics", title: "Keep the item type", guide: "guide/types-and-schemas",
+      id: "generics", title: "Keep the item type",
       intro: "The desk picks the next city from a list of names and the next gate from a list of numbers. Both operations follow the same rule.",
       concept: "A type parameter like `T` stands for a type chosen at each call. In `Array<T>` it names the item type. Reusing `T` ties the fallback and the return value to that same type.",
       task: "Return the first entry if present and the fallback if the list is empty. The starter always chooses the fallback.",
@@ -45,7 +45,7 @@ export default {
       ],
     },
     {
-      id: "patterns", title: "Sort tracking numbers", guide: "guide/strings",
+      id: "patterns", title: "Sort tracking numbers", uses: "lina-core/matches",
       intro: "An old scanner accepts a label only when it has two capital letters, a hyphen and exactly three digits.",
       concept: "A regular expression lives between slashes. The class `[A-Z]` matches one capital letter. A count in braces repeats the preceding part. `matches` tests the entire string.",
       task: "The pattern already checks the letters. Change its digit count from two to three.",
@@ -59,7 +59,7 @@ export default {
       ],
     },
     {
-      id: "dates", title: "Cross a leap day", guide: "guide/numbers-dates-periods",
+      id: "dates", title: "Cross a leap day", uses: "lina-core-periods/days",
       intro: "The courier promises delivery two days after dispatch. February is almost over, and this year has an extra day.",
       concept: "An import gives a module a local name. `Periods.days(n)` builds a period. Convert the shipping string to a Date before adding the period so the calendar handles month boundaries.",
       task: "Add two days to the dispatch date. The result should land on March 1.",
@@ -70,7 +70,7 @@ export default {
       cases: [check("2024-03-01",{sent:"2024-02-28"}),check("2027-01-01",{sent:"2026-12-30"})],
     },
     {
-      id: "recovery", title: "Keep a faulty reading visible", guide: "guide/errors-and-debugging",
+      id: "recovery", title: "Keep a faulty reading visible", uses: "lina-runtime/orElse",
       intro: "A faulty scale sends the text n/a. Reporting a weight of zero would make a failed measurement look like a real reading.",
       concept: "`Runtime.try` takes a function with no arguments so it can run the conversion and catch a failure. `Runtime.orElse` takes another function to supply a value only on failure.",
       task: "Return null for an unreadable weight. Keep valid numbers, including an actual zero.",

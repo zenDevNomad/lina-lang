@@ -7,6 +7,8 @@
 :8080 {
 	root * /srv
 	respond /health "ok" 200
+	# The README in the published archives links to this page.
+	redir /getting-started/installation/ /download/ permanent
 
 	header {
 		Content-Security-Policy "{$LINA_CSP}"
@@ -22,7 +24,7 @@
 		query v=*
 	}
 	header @engine Cache-Control "public, max-age=31536000, immutable"
-	@media path /flight/* /flight-day.webp /flight-night.webp /og.png /favicon.svg
+	@media path /cogs/* /og.png /favicon.svg
 	header @media Cache-Control "public, max-age=86400"
 	header /cli/* Content-Disposition attachment
 	header /cli/*.zip Content-Type application/zip

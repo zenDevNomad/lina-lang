@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -17,7 +17,10 @@ import { reports } from "../src/benchmarks.mjs";
 import { benchmarkWorker, checksum } from "./benchmark-worker.mjs";
 import { production } from "../src/site.mjs";
 import formats from "../src/generated/formats.json" with {type:"json"};
-import { cases, formats as pages, hosts } from "../src/lib/voyage.mjs";
+import { formats as shown, hosts } from "../src/lib/home.mjs";
+
+// These cases only run on the command line.
+const cliOnly = new Set(["startup","ndjson-stream"]);
 
 const files = new Set(readdirSync("dist",{recursive:true}));
 const read = file => readFileSync("dist/"+file,"utf8");
@@ -45,8 +48,7 @@ for (const path of files) {
 }
 
 test("all built internal links, application routes, assets and sections exist", t => {
-  for (const lesson of lessons) links.push([lesson.id,at(lesson.guide)]);
-  for (const sample of samples) links.push([sample.id,at(sample.topic+"/")]);
+  for (const lesson of lessons) if (lesson.uses) links.push([lesson.id,at("reference/#"+lesson.uses)]);
   for (const entry of catalogue) links.push([entry.name,at(`reference/stdlib/${entry.page}/#${entry.anchor}`)]);
   const broken = new Set();
   for (const [page,url] of links) {
@@ -90,7 +92,6 @@ test("the homepage, reference and editor entry points have separate assets",()=>
   assert.doesNotMatch(home,/lina\.wasm|lab-ui\.|engine\.worker-/);
   assert.doesNotMatch(home, /\ssrc="[^"]*\.mp4"|\.wasm/);
   assert.doesNotMatch(home,/small-request tests|cases won|\b(?:JVM|JNI|FFM)\b/i);
-  assert.ok(home.includes(at("embedding/").pathname));
   assert.doesNotMatch(read("reference/index.html"),/lina\.wasm|lab-ui\./);
   assert.ok(files.has("playground/lina.wasm"));
   assert.ok(files.has("playground/lina-playground.html"));
@@ -121,29 +122,24 @@ test("the quickstart, archives and editor teach the same mapping",()=>{
   assert.ok(readme.includes(project.inputs[0].text));
 });
 
-test("the source installation guides use the release tag and package versions",()=>{
+test("the installation instructions use the current release",()=>{
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
-  const guide = slug => readFileSync(`src/content/docs/${slug}.md`, "utf8");
-  for (const host of ["java", "nodejs", "python", "rust"]) {
-    assert.ok(guide("embedding/"+host).includes(`v${manifest.version}`), host);
+  const docs = "src/content/docs/";
+  const guide = path => readFileSync(docs+path, "utf8");
+  for (const host of ["camel", "quarkus"]) {
+    const text = guide(`embedding/${host}.md`);
+    assert.ok(text.includes(`<version>${manifest.version}</version>`), host);
+    assert.ok(text.includes(`git clone --branch v${manifest.version} `), host);
+    assert.ok(text.includes(`maven-set-version ${manifest.version}`), host);
   }
-  for (const host of ["java", "camel", "quarkus", "spring-boot"]) {
-    assert.ok(guide("embedding/"+host).includes(`<version>${manifest.version}</version>`), host);
-  }
-  assert.ok(guide("embedding/java").includes(`maven-set-version ${manifest.version}`));
-  assert.ok(guide("embedding/nodejs").includes(`ralsr-lina-${manifest.version}.tgz`));
-  const installation = guide("getting-started/installation");
-  assert.ok(installation.includes(`--tag v${manifest.version}`));
-  const nixCommand = installation.match(/^nix profile add github:zenDevNomad\/lina-lang\/[a-f0-9]{40}$/m)?.[0];
   const download = read("download/index.html");
-  assert.ok(nixCommand && download.includes(nixCommand));
+  const homebrew = "brew install zendevnomad/tap/lina";
+  for (const text of [download, guide("getting-started/quickstart.md"), readFileSync("../README.md","utf8")]) assert.ok(text.includes(homebrew));
   assert.ok(download.includes(`/releases/tag/v${manifest.version}`));
-  assert.ok(guide("tools/editors").includes(`/releases/tag/v${manifest.version}`));
+  const embedding = readdirSync(docs+"embedding").map(name => "embedding/"+name);
+  assert.ok(guide(embedding.find(name => name.endsWith(".mdx"))).includes(`/releases/tag/v${manifest.version}`));
   assert.doesNotMatch(download, /· Preview|\/releases\/tag\/cli-/);
-  const docs = "src/content/docs/embedding";
-  const guides = readdirSync(docs).filter(name => /\.mdx?$/.test(name)).map(name => join(docs,name));
-  for (const path of ["../README.md", "dist/download/index.html", "src/content/docs/getting-started/installation.md",
-    "src/content/docs/tools/cli.md", "src/content/docs/tools/editors.md", ...guides]) {
+  for (const path of ["../README.md", "dist/download/index.html", ...["getting-started/quickstart.md", "tools/cli.md", ...embedding].map(page => docs+page)]) {
     assert.doesNotMatch(readFileSync(path,"utf8"), /\b\d+\.\d+\.\d+-rc\d+\b/, path);
   }
 });
@@ -186,7 +182,7 @@ for (const {version, path, bench, load} of reports) {
     for (const w of bench.workloads) {
       assert.deepEqual(Object.keys(w.scripts).sort(), Object.keys(w.results).sort(), w.id);
       for (const engine of flows) {
-        if (w.id === "startup") assert.ok(!(engine.id in w.results));
+        if (cliOnly.has(w.id)) assert.ok(!(engine.id in w.results));
         else assert.match(w.scripts[engine.id], engine.id.endsWith("lina") ? /^<lina:transform / : /^<ee:transform>/);
       }
     }
@@ -202,7 +198,7 @@ for (const {version, path, bench, load} of reports) {
         if (flows.some(e=>e.id===id)) assert.equal(stats.rssMib,null,label);
         else assert.ok(stats.rssMib>0,label);
       }
-      if (w.id !== "startup") {
+      if (!cliOnly.has(w.id)) {
         for (const {id} of flows) {
           assert.equal(w.results[id].warmups, w === small ? 20 : 5, label);
           assert.equal(w.results[id].runs.length, w === small ? 31 : 7, label);
@@ -217,13 +213,19 @@ for (const {version, path, bench, load} of reports) {
     const html = read(path.slice(1)+"flows/index.html");
     const cliPage = read(path.slice(1)+"cli/index.html");
     const check = bench.streamingCheck;
-    if (check) {
-      assert.equal(Object.keys(check.rowsBeforeEnd).length, 2);
-      for (const early of Object.values(check.rowsBeforeEnd)) {
-        assert.ok(early > 0 && early < check.matchingRows);
-        assert.ok(cliPage.includes(early.toLocaleString("en-US")));
+    const flows = bench.engines.filter(e=>e.sharedJvm);
+    const cases = [...cliPage.matchAll(/<table data-stream-case="([^"]+)".*?<\/table>/gs)]
+      .map(([table,id]) => [id,[...table.matchAll(/data-stream-tool="([^"]+)"/g)].map(([,tool]) => tool)]);
+    assert.deepEqual(cases.map(([id]) => id),["json-stream","ndjson-stream"].filter(id => bench.workloads.some(w => w.id === id)));
+    if (check) for (const [id,rows] of Object.entries(check.rowsBeforeEnd)) {
+      const shown = cases.find(([name]) => name === id)[1];
+      assert.deepEqual(Object.keys(rows).sort(),Object.keys(bench.workloads.find(w => w.id === id).results).filter(tool => !flows.some(e => e.id === tool)).sort());
+      // The comparison has exactly the tools that wrote records before the input ended.
+      assert.deepEqual(shown.toSorted(),Object.keys(rows).filter(tool => rows[tool] > 0).sort());
+      for (const tool of shown) {
+        assert.ok(rows[tool] < check.matchingRows);
+        assert.ok(cliPage.includes(rows[tool].toLocaleString("en-US")));
       }
-      assert.ok(cliPage.includes(check.matchingRows.toLocaleString("en-US")));
     }
     const folder = `benchmarks/${version}/`;
     assert.deepEqual(JSON.parse(read(folder+"benchmarks.json")),bench);
@@ -244,15 +246,14 @@ for (const {version, path, bench, load} of reports) {
         const engines = bench.engines.filter(e=>Boolean(e.sharedJvm)===(view==="flows"));
         const select = entries => Object.fromEntries(engines.filter(e=>e.id in entries).map(e=>[e.id, entries[e.id]]));
         assert.deepEqual(payload.engines, engines);
-        assert.deepEqual(payload.workloads, bench.workloads.filter(w=>view==="cli" || w.id!=="startup")
+        assert.deepEqual(payload.workloads, bench.workloads.filter(w=>view==="cli" || !cliOnly.has(w.id))
           .map(w=>({...w,results:select(w.results),scripts:select(w.scripts)})));
         assert.deepEqual(payload.scaling, bench.scaling.map(p=>({...p,results:select(p.results)})));
       }
     }
-    const flows = bench.engines.filter(e=>e.sharedJvm);
     const lina = flows.find(e=>e.id.endsWith("lina")).id;
     const peer = flows.find(e=>e.id!==lina).id;
-    const times = [bench.warmFlows.smallApiWorkload,...bench.workloads.filter(w=>w.id!=="startup")]
+    const times = [bench.warmFlows.smallApiWorkload,...bench.workloads.filter(w=>!cliOnly.has(w.id))]
       .map(w=>w.results[peer].medianMs/w.results[lina].medianMs).sort((a,b)=>a-b);
     const ratio = (times[Math.floor((times.length-1)/2)]+times[Math.floor(times.length/2)])/2;
     const warm = html.match(/<section[^>]*id="warm-flows"[^>]*>(.*?)<\/section>/s)[1];
@@ -418,19 +419,25 @@ test("every small request point has four paired rounds and a downloadable source
   }
 });
 
-test("the lists on the home page agree with their sources", t => {
-  assert.deepEqual(Object.keys(pages).sort(),formats.map(format => format.name).sort());
-  const overview = readFileSync("src/content/docs/embedding/index.md","utf8");
-  for (const [,,name,page] of hosts) {
-    assert.ok(overview.includes(`/lina/embedding/${page}/`),page);
-    assert.ok(overview.includes(name),name);
+test("the lists on the home page agree with their sources", () => {
+  assert.deepEqual(shown.map(item => item.id).sort(),formats.map(format => format.name).sort());
+  for (const [name,,,page] of hosts) assert.ok(read(page.slice(1)+"index.html").includes(`>${name}</h1>`),name);
+});
+
+test("the home page compares only tools that stream", () => {
+  const home = read("index.html");
+  const { bench } = reports[0];
+  const text = value => value.toLocaleString("en-US",{maximumFractionDigits: value < 100 ? 1 : 0});
+  for (const id of ["json-stream","ndjson-stream"]) {
+    const { results, rows } = bench.workloads.find(item => item.id === id);
+    const [table] = home.match(new RegExp(`<table data-case="${id}".*?</table>`,"s"));
+    const shownRows = [...table.matchAll(/<tr data-tool="([^"]+)".*?<\/tr>/gs)];
+    const early = bench.streamingCheck.rowsBeforeEnd[id];
+    assert.deepEqual(shownRows.map(([,tool]) => tool).sort(),Object.keys(early).filter(tool => early[tool] > 0).sort());
+    for (const [row,tool] of shownRows) {
+      assert.ok(row.includes(`>${text(results[tool].medianMs)} ms<`),tool);
+      assert.ok(row.includes(`>${text(results[tool].rssMib)} MiB<`),tool);
+    }
+    if (id === "json-stream") assert.ok(home.includes(`${rows.toLocaleString("en-US")} orders in ${Math.round(results.lina.medianMs)} ms`));
   }
-  // A partial checkout of the repository has no corpus.
-  if (!existsSync("../tests/corpus")) return t.diagnostic("tests/corpus is not checked out");
-  let count = 0;
-  for (const file of readdirSync("../tests/corpus",{recursive:true})) {
-    if (file.endsWith("script.lina")) count++;
-    if (file.endsWith("matrix.json")) count += JSON.parse(readFileSync(`../tests/corpus/${file}`,"utf8")).cases.length;
-  }
-  assert.ok(count >= cases && count < cases*1.1,`${count} cases`);
 });

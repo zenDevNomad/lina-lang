@@ -1,74 +1,77 @@
 ---
 import Icon from "./Icon.astro";
 import type { reports } from "../benchmarks.mjs";
-import { benchmarkSummary, fmtMs, stats } from "../lib/benchmark-summary";
+import { benchmarkSummary, fmtMs, streaming } from "../lib/benchmark-summary";
 
+type Bench = (typeof reports)[number]["bench"];
 interface Props {
   summary: ReturnType<typeof benchmarkSummary>;
-  cli: (typeof reports)[number]["bench"]["engines"];
-  count: number;
+  bench: Bench;
+  cli: Bench["engines"];
 }
-const {summary, cli, count} = Astro.props;
-const {streamCase, streamOrders, streamLina, streamingCheck: check} = summary;
-const cliStream = [
-  { id: "lina", name: "Lina", mode: "--stream" },
-  { id: "jaq", name: "jaq", mode: "Full array" },
-  { id: "jq", name: "jq", mode: "Full array" },
-  { id: "miller", name: "Miller (mlr)", mode: "JSON array input" },
-  { id: "dataweave", name: "DataWeave", mode: "streaming=true" },
-].map(card => ({ ...card, result: stats(streamCase.results, card.id) }));
-const streamMaxRss = Math.max(...cliStream.map(c => c.result.rssMib ?? 0));
-const streamMaxTime = Math.max(...cliStream.map(c => c.result.medianMs));
+const {summary, bench, cli} = Astro.props;
+const {streamCase, streamOrders} = summary;
+const cases = streaming(bench);
+const rows = cases.flatMap(item => item.rows);
+const most = { time: Math.max(...rows.map(row => row.medianMs)), rss: Math.max(...rows.map(row => row.rssMib)) };
+const check = "streamingCheck" in bench ? bench.streamingCheck : null;
+const early = (id: string, tool: string) => (check!.rowsBeforeEnd as Record<string, Record<string, number>>)[id][tool].toLocaleString("en-US");
 ---
 <section class="bench-section" id="streaming" aria-labelledby="streaming-heading">
   <div class="section-head">
     <div>
-      <span class="eyebrow"><Icon name="waves" weight="duotone" size={18}/> Streaming JSON</span>
+      <span class="eyebrow"><Icon name="waves" weight="duotone" size={18}/> Streaming</span>
       <h2 id="streaming-heading">{streamOrders} orders · {streamCase.inputMib} MiB</h2>
       <p>
-        All five commands filter the same JSON array and write a new array. Peak RSS covers the whole process.
-        Lina uses <code>--stream</code>. DataWeave uses <code>streaming=true</code> on the input with its default JSON writer.
-        Both write records before the input ends. <a href="?workload=json-stream#explorer">Compare the scripts</a>
+        These tools read one record at a time and write results before the input ends. Peak RSS covers the whole process.
+        jaq, jq and Miller load a JSON array completely first, so they {cases.length > 1
+          ? <>are compared on NDJSON, which the DataWeave command line doesn’t support.</>
+          : <>are missing here.</>}
+        {" "}<a href="?workload=json-stream#explorer">Compare all tools on the array</a>
       </p>
-      <details class="stream-check">
+      {check && <details class="stream-check">
         <summary>How to verify streaming</summary>
         <p>Run <code>python3 website/scripts/check-streaming.py</code> from the repository root.
-          The check pauses the input after 8 MB, counts complete rows and then verifies the full output.
+          It stops the input after 8 MB for {check.pauseSeconds} seconds and counts the rows that each tool has already written.
           Timed runs read a regular file without pauses.</p>
-        {check && <p>After {check.pauseSeconds} seconds with input paused, Lina had written {check.rowsBeforeEnd.lina.toLocaleString("en-US")} complete rows
-          and DataWeave had written {check.rowsBeforeEnd.dataweave.toLocaleString("en-US")}.
-          Both finished with the same {check.matchingRows.toLocaleString("en-US")} rows.</p>}
-      </details>
+        <p>In our run, every tool finished with the same {check.matchingRows.toLocaleString("en-US")} rows. During the pause, the output had</p>
+        <ul>
+          {cases.map(item => <li>{item.title}: {item.rows.map((row, i) => <>{i > 0 && ", "}{row.name} {early(item.id, row.id)}</>)}
+            {item.id === "json-stream" && <>, and 0 rows from jaq, jq and Miller</>}</li>)}
+        </ul>
+      </details>}
     </div>
   </div>
 
   <div class="stream-comparison" role="region" aria-label="Streaming time and memory by tool" tabindex="0">
-    <table>
-      <caption>Ratios compare each tool with Lina on the same input.</caption>
-      <thead>
-        <tr><th scope="col">Tool</th><th scope="col">Wall time</th><th scope="col">Peak RSS</th></tr>
-      </thead>
-      <tbody>
-        {cliStream.map(({id, name, mode, result}) => {
-          const color = cli.find(e => e.id === id)!.color;
-          const time = result.medianMs;
-          const rss = result.rssMib!;
-          return (
-            <tr data-stream-tool={id}>
-              <th scope="row">{name}<span>{mode}</span></th>
-              <td>
-                <div><strong>{fmtMs(time)}</strong> <span>{(time / streamLina.medianMs).toFixed(1)}×</span></div>
-                <div class="stream-track"><i style={`width:${time / streamMaxTime * 100}%;background:${color}`}></i></div>
-              </td>
-              <td>
-                <div><strong>{rss} MiB</strong> <span>{(rss / streamLina.rssMib!).toFixed(1)}×</span></div>
-                <div class="stream-track"><i style={`width:${rss / streamMaxRss * 100}%;background:${color}`}></i></div>
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    {cases.map(item => (
+      <table data-stream-case={item.id}>
+        <caption>{item.title}{item.id === "ndjson-stream" && ", one record per line"}</caption>
+        <thead>
+          <tr><th scope="col">Tool</th><th scope="col">Wall time</th><th scope="col">Peak RSS</th></tr>
+        </thead>
+        <tbody>
+          {item.rows.map(row => {
+            const { color, darkColor } = cli.find(e => e.id === row.id)!;
+            const lina = item.rows.find(other => other.id === "lina")!;
+            return (
+              <tr data-stream-tool={row.id}>
+                <th scope="row">{row.name}</th>
+                <td>
+                  <div><strong>{fmtMs(row.medianMs)}</strong> <span>{(row.medianMs / lina.medianMs).toFixed(1)}×</span></div>
+                  <div class="stream-track"><i style={`width:${row.medianMs / most.time * 100}%;background:light-dark(${color},${darkColor})`}></i></div>
+                </td>
+                <td>
+                  <div><strong>{row.rssMib} MiB</strong> <span>{(row.rssMib / lina.rssMib).toFixed(1)}×</span></div>
+                  <div class="stream-track"><i style={`width:${row.rssMib / most.rss * 100}%;background:light-dark(${color},${darkColor})`}></i></div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    ))}
+    <p>Ratios compare each tool with Lina on the same input.</p>
   </div>
 </section>
 
@@ -76,7 +79,7 @@ const streamMaxTime = Math.max(...cliStream.map(c => c.result.medianMs));
   <div class="section-head">
     <div>
       <span class="eyebrow"><Icon name="table" weight="duotone" size={18}/> Command line</span>
-      <h2 id="matrix-heading">{cli.length} tools across {count} workloads</h2>
+      <h2 id="matrix-heading">{cli.length} tools across {bench.workloads.length} workloads</h2>
       <p>Green marks the lowest value in each row. Ratios are relative to Lina.</p>
     </div>
     <div class="segmented" role="group" aria-label="Matrix metric">

@@ -1,13 +1,25 @@
 ---
 title: Quarkus
 description: Run Lina scripts in Quarkus applications, with scripts compiled and checked at build time.
-sidebar:
-  order: 4
 ---
 
 `quarkus-lina` compiles your Lina scripts during the build. A broken script fails the build, and the application loads the compiled scripts at startup.
 
-[Build the JVM bindings locally](/lina/embedding/java/#install-the-jvm-bindings) before adding this dependency to your application.
+## Install the extension
+
+You’ll need Git, JDK 25 or later, Maven 3.9 and Rust 1.95 or later installed with rustup.
+
+Build the Lina packages from source and install them in your local Maven repository.
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/zenDevNomad/lina-lang.git
+cd lina-lang
+rustup target add wasm32-wasip1
+cargo run --locked -q -p xtask -- maven-set-version 0.1.0
+mvn install -f bindings/pom.xml
+```
+
+Then add the extension to your application:
 
 ```xml title="pom.xml"
 <dependency>
@@ -17,9 +29,9 @@ sidebar:
 </dependency>
 ```
 
-For Camel routes, use `camel-quarkus-lina` instead; it builds on this extension (see [Camel](/lina/embedding/camel/)).
+For Camel routes, use [`camel-quarkus-lina`](/lina/embedding/camel/) instead. It includes this extension.
 
-## Running scripts
+## Run a script
 
 Put scripts under `src/main/resources` and inject `LinaScripts`:
 
@@ -38,7 +50,9 @@ public class Orders {
 }
 ```
 
-A script that fails at run time throws `LinaException`; see [Errors](/lina/embedding/java/#errors).
+- **Input:** `LinaInput.json(text)` passes JSON, `LinaInput.of(bytes, "application/csv")` any other format, and `LinaInput.value(object)` a Java object. For more than one input, pass a `Map` of names and inputs.
+- **Result:** `text()` or `bytes()` returns the output, and `mediaType()` its format.
+- **Errors:** a script that fails throws `LinaException`. `code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.1.0/docs/error-codes.md), and `line()` and `column()` the position in the script.
 
 The extension also provides `LinaEngine` and `LinaRunOptions` beans built from `quarkus.lina.*`; define your own to replace them.
 
@@ -63,11 +77,11 @@ The extension also provides `LinaEngine` and `LinaRunOptions` beans built from `
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `quarkus.lina.<limit>` | Lina's defaults | The [limits](/lina/reference/configuration/#limits) of each run: `max-call-depth`, `max-steps`, `max-string-bytes`, `max-collection-len`, `max-output-bytes`, `max-json-depth`, `max-memory-bytes` and `timeout`, such as `quarkus.lina.timeout=5s`. |
+| `quarkus.lina.<limit>` | Lina's defaults | Limits for each run, with the [defaults of the command line](/lina/tools/cli/#limits-and-time): `max-call-depth`, `max-steps`, `max-string-bytes`, `max-collection-len`, `max-output-bytes`, `max-json-depth`, `max-memory-bytes` and `timeout`, such as `quarkus.lina.timeout=5s`. |
 | `quarkus.lina.time-zone` | UTC | The zone of `now()`. |
 | `quarkus.lina.properties.<name>` | none | A property that scripts read with `prop(name)` from `lina::Runtime`. Scripts see no other application settings. |
 | `quarkus.lina.module-roots` | none | Directories scripts may import from, and `classpath:prefix` entries for modules in jars. |
-| `quarkus.lina.backend` | `ffm` | `ffm` or `wasm` (needs `lina-java-wasm`; then no native code is used). Fixed at build time. |
+| `quarkus.lina.backend` | `ffm` | `ffm` runs the native engine. `wasm` runs the engine as Java bytecode, 10 to 30 times slower, where native code is not allowed. It needs the `lina-java-wasm` package. Fixed at build time. |
 | `quarkus.lina.validation.enabled` | `true` | Compile scripts during the build. |
 | `quarkus.lina.validation.include` | `**.lina` | Globs of scripts to compile, relative to the resource root. |
 | `quarkus.lina.validation.exclude` | none | Globs of scripts to skip. |
@@ -81,8 +95,3 @@ quarkus.lina.module-roots=classpath:lina-modules
 quarkus.lina.properties."app.host"=${app.host}
 quarkus.lina.validation.include=transforms/**.lina
 ```
-
-## Next steps
-
-- [Camel](/lina/embedding/camel/): Lina in Camel Quarkus routes.
-- [Java](/lina/embedding/java/): `LinaInput`, `LinaResult` and the other types.

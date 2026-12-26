@@ -294,15 +294,11 @@ test("blocked draft storage keeps the editor usable and warns before leaving",as
   expect(await page.evaluate(()=>window.dispatchEvent(new Event("beforeunload",{cancelable:true})))).toBe(false);
 });
 
-test("locations use Unicode scalars and error links target the reference entry",async({page})=>{
+test("error locations use Unicode scalars",async({page})=>{
   await page.goto(url("playground/"));
   await done(page);
   await edit(page.locator("#script-editor"),'input p: { id: String }\n---\n["🦊", p.id / 1000]');
   await expect(page.locator("#script-editor .cm-lintRange-error")).toHaveText("p.id / 1000");
   await expect(page.locator("#issue-title")).toContainText("Number on the left");
-  const help = await page.locator("#error-help").getAttribute("href");
-  expect(help).toMatch(/#lc017$/);
-  await page.goto(new URL(help!, page.url()).href);
-  await expect(page.locator("#lc017:target")).toBeInViewport();
-  await expect(page.locator("#lc017:target")).toHaveText("LC017");
+  await expect(page.locator("#status")).toContainText("LC017");
 });

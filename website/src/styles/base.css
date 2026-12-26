@@ -75,7 +75,7 @@ body:has(dialog[open]) { overflow: hidden; }
   width: max-content; max-width: min(92vw,44rem);
 }
 .toast:empty { display: none; }
-::selection { color: var(--ink); background: color-mix(in srgb, var(--coral) 26%,var(--surface)); }
+::selection { color: var(--ink); background: color-mix(in srgb, var(--brand) 26%,var(--surface)); }
 @media(max-width: 45rem) {
   .page-width,.read-width { width: calc(100% - 40px); }
   .pill { font-size: .9375rem; padding: 0 20px; min-height: 48px; }

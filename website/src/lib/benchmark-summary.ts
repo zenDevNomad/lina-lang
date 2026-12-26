@@ -18,8 +18,27 @@ export function median(values: number[]) {
 
 export const fmtMs = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms.toFixed(ms < 2 ? 2 : 1)} ms`;
 
+/**
+ * The streaming cases with the command-line tools that read one record at a time in them. All of
+ * them do so with NDJSON. A JSON array needs a streaming reader, or it is loaded completely first.
+ */
+export function streaming({ workloads, engines }: (typeof reports)[number]["bench"]) {
+  return [{ id: "json-stream", title: "JSON array" }, { id: "ndjson-stream", title: "NDJSON" }].flatMap(({ id, title }) => {
+    const workload = workloads.find(w => w.id === id);
+    if (!workload) return [];
+    const scripts: Partial<Record<string, string>> = workload.scripts;
+    const rows = engines
+      .filter(e => !e.sharedJvm && (id === "ndjson-stream" ? e.id in scripts : scripts[e.id]?.includes("streaming=true")))
+      .map(e => {
+        const { medianMs, rssMib } = stats(workload.results, e.id);
+        return { id: e.id, name: e.name.split(" (")[0], medianMs, rssMib: rssMib! };
+      });
+    return [{ id, title, rows: rows.sort((a, b) => a.medianMs - b.medianMs) }];
+  });
+}
+
 export function benchmarkSummary({ bench, requests, load }: (typeof reports)[number], linaId: string, peerId: string) {
-  const transforms = bench.workloads.filter(w => w.id !== "startup");
+  const transforms = bench.workloads.filter(w => peerId in w.results);
   const runtime = bench.warmFlows;
   const flowRows = [runtime.smallApiWorkload, ...transforms].map(w => ({
     ...w, peer: stats(w.results, peerId), lina: stats(w.results, linaId),
@@ -31,7 +50,6 @@ export function benchmarkSummary({ bench, requests, load }: (typeof reports)[num
   return {
     transforms, runtime, flowRows, flowRatio, streamCase, streamLina: streamCase.results.lina,
     streamOrders: rows.toLocaleString("en-US"),
-    streamingCheck: "streamingCheck" in bench ? bench.streamingCheck : null,
     small: requests ? summarize(requests) : null,
   };
 }

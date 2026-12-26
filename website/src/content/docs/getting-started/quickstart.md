@@ -1,24 +1,142 @@
 ---
 title: Quickstart
-description: Convert a scale reading from CSV to JSON, check the script, diagnose a bad row and test the result.
-sidebar:
-  order: 2
+description: Install the lina command, then see the syntax, typed inputs, output formats, checks and tests on one page.
 ---
 
-A warehouse scale sends parcel IDs and weights as CSV. The carrier needs JSON. The ID has to keep its leading zeros, and the weight has to be in kilograms.
+Install the command on macOS or Linux with Homebrew:
 
-[Open the example in the playground](/lina/playground/#example=parcel) or [install the CLI](/lina/getting-started/installation/). The download includes the files below. Open a terminal in the extracted folder to run the commands.
+```sh
+brew install zendevnomad/tap/lina
+```
 
-## Your first script
+For Windows, [download the archive](/lina/download/#archive). To try Lina without installing it, open the [playground](/lina/playground/).
 
-The scale sends one row per parcel. The first column holds the ID, and the second holds the weight in grams.
+## Run an expression
+
+A Lina script is one expression. Its value is the output, as JSON unless you choose another format. The input is called `payload`:
+
+```sh
+echo '{"items": [{"sku": "A1", "qty": 2}, {"sku": "B2", "qty": 0}]}' |
+  lina run '(payload.items filter $.qty > 0).sku' -i payload=-
+```
+
+```json
+[
+  "A1"
+]
+```
+
+## Write a script
+
+A script file can start with a header, which ends with `---`. The header chooses the output format and defines variables, functions, types and imports. The next examples all read this file:
+
+```json title="order.json" test="shape edit csv xml" input
+{
+  "id": "SO-7",
+  "note": null,
+  "lines": [
+    { "sku": "A1", "qty": 2, "price": 12.5 },
+    { "sku": "B2", "qty": 0, "price": 4 },
+    { "sku": "C3", "qty": 1, "price": 9 }
+  ]
+}
+```
+
+```lina title="summary.lina" test="shape"
+output application/json
+var ordered = payload.lines filter (line) -> line.qty > 0
+var total = (line) -> line.qty * line.price
+---
+{
+  id: payload.id,
+  note: payload.note ?? "none",
+  skus: ordered.sku,
+  total: sum(ordered map total($))
+}
+```
+
+```sh
+lina run -f summary.lina -i payload=order.json
+```
+
+```json title="Output" test="shape" output
+{
+  "id": "SO-7",
+  "note": "none",
+  "skus": [
+    "A1",
+    "C3"
+  ],
+  "total": 34
+}
+```
+
+- **Select:** `.id` reads a field, and `.sku` on an array reads it from every item. `[0]`, `[-1]` and `[0 to 1]` select by position. `..sku` finds a field at any depth.
+- **Handle missing values:** a missing field is `null`. `??` gives it a default.
+- **Pass functions:** write `(line) -> line.qty`, or use `$` for the item and `$$` for its index.
+- **Calculate:** numbers are exact decimals, so `0.1 + 0.2` is `0.3`.
+
+To change an object and keep the rest of it, remove fields with `--` and set them with `with`:
+
+```lina title="edit.lina" test="edit"
+output application/json
+---
+(payload -- ["note"]) with { status: "open", lines: sizeOf(payload.lines) }
+```
+
+```json title="Output" test="edit" output
+{
+  "id": "SO-7",
+  "lines": 3,
+  "status": "open"
+}
+```
+
+## Change the format
+
+Lina takes the input format from the file extension. The `output` line sets the format of the result. For CSV, return an array of objects:
+
+```lina title="csv.lina" test="csv"
+output application/csv separator=";"
+---
+payload.lines map (line) -> { order: payload.id, sku: line.sku, qty: line.qty }
+```
+
+```csv title="Output" test="csv" output
+order;sku;qty
+SO-7;A1;2
+SO-7;B2;0
+SO-7;C3;1
+```
+
+For XML, return an object with one root element. `@(…)` writes attributes, and parentheses around an array repeat an element:
+
+```lina title="xml.lina" test="xml"
+output application/xml writeDeclaration=false
+---
+{
+  order @(id: payload.id): {
+    (payload.lines map (line) -> { line @(sku: line.sku): line.qty })
+  }
+}
+```
+
+```xml title="Output" test="xml" output
+<order id="SO-7">
+  <line sku="A1">2</line>
+  <line sku="B2">0</line>
+  <line sku="C3">1</line>
+</order>
+```
+
+## Declare the input type
+
+Every value in a CSV or XML file is text. If you declare a type, Lina converts the text and reports values that do not fit. The type also lets `lina check` find mistakes before you have any data.
 
 ```csv title="parcels.csv" test="first" input
 id,grams
 007,750
 ```
-
-Save the mapping as `parcel.lina`. The header above `---` describes the rows and chooses the output format. The expression below it maps each row to one JSON object.
 
 ```lina title="parcel.lina" test="first"
 type Parcel = {
@@ -32,8 +150,6 @@ payload map (p) -> {
   weightKg: p.grams / 1000
 }
 ```
-
-The first command checks the script without reading any data. The second binds the CSV file to the input named `payload`. Lina recognizes CSV from the file extension.
 
 ```sh
 lina check parcel.lina
@@ -49,17 +165,11 @@ lina run -f parcel.lina -i payload=parcels.csv
 ]
 ```
 
-Every value in a CSV file is text. Because the script declares `id: String`, the ID stays `007`. Because it declares `grams: Number`, Lina reads `750` as a number that the body can divide.
+The ID is a `String`, so it keeps its zeros. With `750g` in the CSV file, the run stops with error `LI006` and names the field, `payload[0].grams`. With `p.id / 1000` in the script, `lina check` reports `LC017`, because only numbers can be divided.
 
-## Check the data and the script
+## Test a script
 
-Change `750` to `750g` in the CSV file and run the script again. The input fails validation with [`LI006`](/lina/reference/error-codes/#li006) at `payload[0].grams`. The zero means the first data row. Restore `750`.
-
-Now change `p.grams / 1000` to `p.id / 1000` in the script. Run `lina check parcel.lina`. The checker reports [`LC017`](/lina/reference/error-codes/#lc017) because division requires a number. Undo the edit before continuing.
-
-## Test the mapping
-
-The archive includes this test. If you created the files yourself, save the JSON above as `expected.json` and the following file as `parcel.case.yaml`.
+A test case names the script, its input and the expected result:
 
 ```yaml title="parcel.case.yaml"
 command: eval
@@ -75,11 +185,10 @@ covers: [transforms]
 lina test parcel.case.yaml
 ```
 
-The test runs the script on `parcels.csv` and compares the result with `expected.json`. To see it fail, change the ID in `expected.json` to `7` and run the test again. To test single functions of a script, see [Testing](/lina/tools/testing/).
+The command exits with code 1 if the result differs. To test single functions, write assertions with [`lina::Test`](/lina/reference/stdlib/lina-test/) and run them with `lina unit`.
 
 ## Next steps
 
-- [Check the streaming plan](/lina/guide/streaming/) with `lina stream-plan parcel.lina`. Add `--stream` to the run command to read one row at a time.
-- [Add a second input](/lina/playground/#example=manifest) to look up each parcel’s destination and write an XML manifest.
-- Look up how to [write CSV](/lina/formats/csv/#writing-csv) or [read XML](/lina/formats/xml/#reading-xml).
-- [Practice with the interactive tutorial](/lina/tutorial/).
+- Look up a [function](/lina/reference/) or a [command-line option](/lina/tools/cli/).
+- Practice in the [tutorial](/lina/tutorial/). It checks your answers in the browser.
+- Use Lina in [MuleSoft](/lina/embedding/mulesoft/), [Quarkus](/lina/embedding/quarkus/) or [Apache Camel](/lina/embedding/camel/).

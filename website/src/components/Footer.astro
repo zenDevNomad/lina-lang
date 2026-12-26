@@ -2,9 +2,9 @@
 import Brand from "./Brand.astro";
 import { github, withBase } from "../site.mjs";
 const groups = [
-  ["Learn", ["Tutorial","/tutorial/"], ["Documentation","/docs/"], ["Cookbook","/cookbook/"]],
-  ["Build", ["Playground","/playground/"], ["Download the CLI","/download/"], ["Embed Lina","/embedding/"], ["Benchmarks","/benchmarks/"]],
-  ["Reference", ["Functions","/reference/"], ["Data formats","/formats/"], ["Language specification","/reference/spec/"]],
+  ["Learn", ["Quickstart","/getting-started/quickstart/"], ["Tutorial","/tutorial/"], ["Playground","/playground/"], ["Functions","/reference/"]],
+  ["Use", ["Command line","/tools/cli/"], ["MuleSoft","/embedding/mulesoft/"], ["Quarkus","/embedding/quarkus/"], ["Apache Camel","/embedding/camel/"]],
+  ["More", ["Download","/download/"], ["Benchmarks","/benchmarks/"], ["Changelog","/reference/changelog/"]],
 ] as const;
 ---
 <footer>
@@ -19,8 +19,7 @@ const groups = [
       ))}
     </div>
     <div class="fine">
-      <span>Created by <a href="https://ralser.me/en/#lina">Maximilian Ralser</a> · Apache-2.0</span>
-      <a href={withBase("/reference/changelog/")}>Changelog</a>
+      <span>Created by <a href="https://ralser.me/en/#lina">Maximilian Ralser</a> · Apache 2.0</span>
       <a href={withBase("/licenses/")}>Licenses</a>
       <a href="https://ralser.me/impressum/">Impressum</a>
       <a href={github}>GitHub</a>

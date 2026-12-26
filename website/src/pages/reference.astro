@@ -37,14 +37,10 @@ const description = `Search ${functionCount} functions and ${catalogue.length-fu
           </a>
         )}
       </nav>
-      <footer><a class="inline-link" href={withBase("/reference/overview/")}><Icon name="book-open" size={18}/> All reference docs <Icon name="arrow-up-right" size={15}/></a></footer>
     </aside>
     <div class="detail" id="detail">
       <nav class="see-also" aria-label="More reference material">
         <button class="inline-link" id="go-back"><Icon name="arrow-left" size={16}/> Functions</button>
-        <a href={withBase("/reference/spec/")} aria-label="Language spec"><span>Language </span>spec</a>
-        <a href={withBase("/reference/error-codes/")}>Errors</a>
-        <a href={withBase("/formats/")}>Formats</a>
       </nav>
       <article id="entry" hidden>
         <div class="entry-module"><a id="entry-module"></a><span id="access"></span></div>
@@ -63,7 +59,7 @@ const description = `Search ${functionCount} functions and ${catalogue.length-fu
           <div class="example">
             <div class="example-inputs" id="entry-inputs"></div>
             <div class="example-heading">
-              <strong><img src={withBase("/favicon.svg")} width="25" height="19" alt=""/>Lina</strong>
+              <strong><img src={withBase("/favicon.svg")} width="24" height="24" alt=""/>Lina</strong>
               <Tool id="copy-example" icon="copy" label="Copy example"/>
             </div>
             <pre id="entry-script" tabindex="0"></pre>

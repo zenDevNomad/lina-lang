@@ -51,7 +51,7 @@ const {flowRows, flowRatio, runtime, streamCase, streamOrders} = summary;
 
   <div class="backend-grid">
     <div class="backend-card">
-      <h3><span class="engine-dot" style="background:#c93822"></span> Where Lina runs</h3>
+      <h3><span class="engine-dot" style="background:light-dark(#1f74d1,#8cc4ff)"></span> Where Lina runs</h3>
       <p>
         {inlinePlans && "For eligible small JSON requests, the connector executes a worker-compiled plan inline in bounded, pure Java 17. "}
         {inlinePlans ? "General scripts, large payloads and streams" : "Transformations"} run in separate native
@@ -59,7 +59,7 @@ const {flowRows, flowRatio, runtime, streamCase, streamOrders} = summary;
       </p>
     </div>
     <div class="backend-card">
-      <h3><span class="engine-dot" style="background:#005a87"></span> Streaming in Mule</h3>
+      <h3><span class="engine-dot" style="background:light-dark(#955a00,#e0a050)"></span> Streaming in Mule</h3>
       <p>
         For {streamOrders} orders, the connector took <strong>{fmtMs(stats(streamCase.results, "mule-lina").medianMs)}</strong>
         and Transform Message took <strong>{fmtMs(stats(streamCase.results, "mule-dw").medianMs)}</strong>.

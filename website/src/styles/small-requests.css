@@ -43,7 +43,7 @@
   border: 1px solid var(--line);
   border-radius: 20px;
 }
-.request-lina { color: var(--accent); }
+.request-lina { color: var(--link); }
 .request-peer { color: var(--link); }
 .request-earlier { color: var(--dim); }
 .request-tools, .request-axes, .request-selector {
@@ -88,7 +88,7 @@
 #request-plot .request-focus { stroke: var(--surface); stroke-width: 1.5; }
 .request-selector { margin-top:12px; gap:16px; }
 #request-name { min-width: 4.7rem; font-size: .94rem; font-weight: 700; color: var(--ink); }
-#request-range { flex: 1; width: 100%; min-width: 0; height: 36px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+#request-range { flex: 1; width: 100%; min-width: 0; height: 36px; margin: 0; accent-color: var(--link); cursor: pointer; }
 #request-bytes { min-width: 8rem; text-align: right; }
 .request-stats {
   display: grid;
@@ -105,7 +105,7 @@
 #request-earlier-row, .request-baseline-toggle { margin-top: 10px; font-size: .85rem; color: var(--dim); }
 #request-earlier-row::before { content: ""; display: inline-block; vertical-align: middle; width: 1.3em; border-top: 2px dashed; margin-right: .4em; }
 .request-baseline-toggle { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; min-height: 28px; }
-.request-baseline-toggle input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+.request-baseline-toggle input { margin: 0; accent-color: var(--link); cursor: pointer; }
 .request-stats strong {
   display: block;
   margin-top: 4px;

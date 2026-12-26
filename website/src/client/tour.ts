@@ -125,7 +125,13 @@ function show(i:number, navigate = true) {
   byId("chapter").textContent = lesson.chapter;
   byId<HTMLButtonElement>("prev").disabled = index === 0;
   byId<HTMLButtonElement>("next").disabled = index === lessons.length-1;
-  byId<HTMLAnchorElement>("guide").href = base+lesson.guide;
+  const uses = byId<HTMLAnchorElement>("uses");
+  uses.hidden = !lesson.uses;
+  if (lesson.uses) {
+    const [module, name] = lesson.uses.split("/");
+    uses.hash = module+"/"+encodeURIComponent(name);
+    uses.querySelector("code")!.textContent = name;
+  }
   byId("jump-lessons").hidden = index !== 0;
   rich("intro",lesson.intro);
   rich("concept",lesson.concept);

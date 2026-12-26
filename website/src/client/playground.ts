@@ -8,7 +8,7 @@ import { toast, copy, saveFile } from "./feedback";
 import { data, pack, unpack, validate, workspace } from "../lib/workspace.mjs";
 
 type Example = {
-  id:string; title:string; category:string; topic:string; intro:string; why:string;
+  id:string; title:string; category:string; intro:string; why:string;
   try:string; project:Project;
 };
 interface Draft { project:Project; title:string; sample?:Example; dirty?:boolean }
@@ -80,7 +80,6 @@ function showExplanation() {
   byId("sample-intro").textContent = sample.intro;
   byId("sample-why").textContent = sample.why;
   byId("sample-try").textContent = sample.try;
-  byId<HTMLAnchorElement>("sample-link").href=`${base}/${sample.topic}/`;
 }
 function load(next:Draft, updateAddress=true) {
   cancel();
@@ -173,7 +172,7 @@ function search() {
   let count=0;
   rows.forEach((element,i)=>{
     const item=examples[i];
-    const haystack=`${item.title} ${item.intro} ${item.why} ${item.topic} ${item.project.script} ${item.project.inputs.map(i=>i.mime)}`.toLowerCase();
+    const haystack=`${item.title} ${item.intro} ${item.why} ${item.project.script} ${item.project.inputs.map(i=>i.mime)}`.toLowerCase();
     element.hidden = (category!=="All"&&category!==item.category) || !terms.every(term=>haystack.includes(term));
     if (!element.hidden) count++;
   });

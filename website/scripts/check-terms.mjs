@@ -47,29 +47,15 @@ function text(file) {
 // Lock-file integrity hashes are base64 and may spell anything.
 const IGNORED_LINE = /^\s*"integrity": "sha\d+-/;
 
-// The public 1-to-1 benchmarks page, its harness, the connector embedding page
-// (any .mdx page under src/content/docs/embedding/) and the list of runtimes on
-// the home page (src/lib/voyage.mjs) reference peer tools/runtimes by name, so
-// those specific files — and links to the connector page, such as Starlight's
-// generated sidebar/pagination/sitemap links — are exempt from the guard.
-const embeddingDir = join(site, "src/content/docs/embedding");
-const exemptEmbeddingSlugs = existsSync(embeddingDir)
-  ? readdirSync(embeddingDir)
-      .filter((entry) => entry.endsWith(".mdx"))
-      .map((entry) => entry.slice(0, -4))
-  : [];
-const exemptSlugPattern = exemptEmbeddingSlugs.length
-  ? exemptEmbeddingSlugs.map((slug) => slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")
-  : null;
-const BENCHMARK_EXEMPT = new RegExp(
-  `^(?:README\\.md|(?:website/)?(?:src/(?:pages/benchmarks/\\[\\.\\.\\.benchmarkVersion\\]\\.astro|client/benchmarks\\.ts|components/(?:LoadBenchmarks|SmallRequests|CliResults|FlowResults|BenchmarkExplorer)\\.astro|lib/voyage\\.mjs|generated/(?:benchmarks/[0-9][0-9a-z.-]*/)?(?:benchmarks|load-benchmarks|small-requests)\\.json|content/docs/embedding/(?:index\\.md${exemptSlugPattern ? `|(?:${exemptSlugPattern})\\.mdx` : ""}))|scripts/(?:(?:run-(?:load-)?benchmarks|import-small-requests)\\.mjs|check-streaming\\.py)|dist/(?:benchmarks/[0-9][0-9a-z.-]*/(?:benchmarks|load-benchmarks|small-requests)\\.json|(?:benchmarks(?:/[0-9][0-9a-z.-]*)?(?:/(?:cli|flows))?|embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""})/index\\.html)|dist/_astro/_\\.\\.\\.benchmarkVersion_\\.astro_astro_type_script_index_0_lang\\.[^/]+\\.js|dist/playground/lina-playground\\.html|dist/llms(?:-full|-small)?\\.txt|dist/embedding${exemptSlugPattern ? `(?:/(?:${exemptSlugPattern}))?` : ""}(?:\\.md|/index\\.md)))$`,
-);
-const EXEMPT_NAV_LINK = exemptSlugPattern
-  ? new RegExp(
-      `<a [^>]*href="[^"]*/embedding/(?:${exemptSlugPattern})/"[^>]*>.*?</a>|<loc>[^<]*/embedding/(?:${exemptSlugPattern})/</loc>`,
-      "g",
-    )
-  : null;
+// The benchmarks and the connector's page name the peer tools that they compare with
+// or run in. The files below may do so, and every page may link to the connector's
+// page. It is the only .mdx page in its folder, and its name is one of the terms.
+const connector = readdirSync(join(site, "src/content/docs/embedding")).find((name) => name.endsWith(".mdx")).slice(0, -4);
+const src = String.raw`pages/(?:benchmarks/\[\.\.\.benchmarkVersion\]|index)\.astro|client/benchmarks\.ts|components/(?:LoadBenchmarks|SmallRequests|CliResults|FlowResults|BenchmarkExplorer|Footer)\.astro|lib/home\.mjs|sidebar\.mjs|generated/(?:benchmarks/[0-9][0-9a-z.-]*/)?(?:benchmarks|load-benchmarks|small-requests)\.json|content/docs/(?:embedding/${connector}\.mdx|getting-started/quickstart\.md)`;
+const dist = String.raw`(?:index|embedding/${connector}|embedding/${connector}/index|getting-started/quickstart|getting-started/quickstart/index)\.(?:html|md)|benchmarks/[0-9][0-9a-z.-]*/(?:benchmarks|load-benchmarks|small-requests)\.json|benchmarks(?:/[0-9][0-9a-z.-]*)?(?:/(?:cli|flows))?/index\.html|_astro/_\.\.\.benchmarkVersion_\.astro_astro_type_script_index_0_lang\.[^/]+\.js|playground/lina-playground\.html|llms(?:-full|-small)?\.txt`;
+const EXEMPT = new RegExp(String.raw`^(?:README\.md|(?:website/)?(?:src/(?:${src})|deprecated/(?:content/embedding/index\.md|flight/(?:pages/index\.astro|lib/voyage\.mjs))|scripts/(?:(?:run-(?:load-)?benchmarks|import-small-requests)\.mjs|check-streaming\.py)|dist/(?:${dist})))$`);
+const page = String.raw`/embedding/${connector}/`;
+const EXEMPT_LINK = new RegExp(String.raw`<a [^>]*href="[^"]*${page}"[^>]*>.*?</a>|<loc>[^<]*${page}</loc>`, "g");
 
 // Lezer stores the YAML parser automaton as packed bytes in a JS string.
 // In built bundles, treat only an exact copy of the installed parser's
@@ -98,7 +84,7 @@ let read = 0;
 for (const file of scanned) {
   // File and directory names count too, not only file contents.
   const name = relative(base, file);
-  if (BENCHMARK_EXEMPT.test(name)) continue;
+  if (EXEMPT.test(name)) continue;
   const named = firstMatch(name);
   if (named) hits.push(`${name}: a forbidden term in the path, at column ${named.index + 1}`);
   const content = text(file);
@@ -109,8 +95,8 @@ for (const file of scanned) {
     if (yamlStates && name.startsWith("dist/") && name.endsWith(".js") && line.includes("states:")) {
       line = line.replaceAll(yamlStates, "x".repeat(yamlStates.length));
     }
-    if (EXEMPT_NAV_LINK && !repoMode && name.startsWith("dist/") && (name.endsWith(".html") || name.endsWith(".xml"))) {
-      line = line.replace(EXEMPT_NAV_LINK, "");
+    if (!repoMode && name.startsWith("dist/") && (name.endsWith(".html") || name.endsWith(".xml"))) {
+      line = line.replace(EXEMPT_LINK, "");
     }
     const found = firstMatch(line);
     if (found) hits.push(`${relative(base, file)}:${index + 1}:${found.index + 1}: a forbidden term (${found.length} characters)`);

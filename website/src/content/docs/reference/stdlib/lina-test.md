@@ -18,8 +18,8 @@ import Test from "lina::Test"
 
 The module provides the assertions and the `test` function that unit tests
 are written with. A test script imports it, calls `test` once per test and
-returns the records; `lina unit` runs such scripts and reports the results.
-[Testing](/lina/tools/testing/) shows the whole workflow.
+returns the records. `lina unit` runs such scripts, named `*.test.lina`, and
+reports the results.
 
 Every assertion returns `true` when it holds and fails otherwise, with an
 error whose message starts with `assertion failed`. Inside `test`, the

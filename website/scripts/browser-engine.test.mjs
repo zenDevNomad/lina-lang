@@ -8,7 +8,7 @@ import { projectFor, matches, target } from "../src/lessons/cases.mjs";
 import { data, pack, run, unpack, validate, workspace } from "../src/lib/workspace.mjs";
 import { examplesOfFile, projectFor as docProject } from "./examples-lib.mjs";
 import { library } from "./library.mjs";
-import { journeys, shapes } from "../src/lib/voyage.mjs";
+import { dump, formats, mappings, mistakes } from "../src/lib/home.mjs";
 
 const engine = await load(readFileSync("public/playground/lina.wasm"));
 
@@ -56,8 +56,17 @@ test("example library runs in the browser engine", t => {
 });
 
 test("the home page shows what the engine writes", () => {
-  for (const {id, project, expected} of shapes) assert.equal(execute(project,id).output.trimEnd(),expected,id);
-  for (const id of Object.keys(journeys)) assert.ok(library().some(sample => sample.id === id && sample.expected),id);
+  for (const {id, project, expected, rows, sheet} of formats) {
+    const { output, outputBase64 } = execute(project,id);
+    if (rows) assert.equal(dump(outputBase64 ? Buffer.from(outputBase64,"base64") : Buffer.from(output),rows),expected,id);
+    else if (sheet) {
+      const book = { name:"payload", text:outputBase64, binary:true, mime:"application/xlsx" };
+      const cells = JSON.parse(execute(workspace("output application/json\n---\npayload",[book]),id).output)[sheet];
+      assert.deepEqual([Object.keys(cells[0]),...cells.map(row => Object.values(row))],expected,id);
+    } else assert.equal(output.replaceAll("\r","").trimEnd(),expected,id);
+  }
+  for (const id of Object.keys(mappings)) assert.ok(library().some(sample => sample.id === id && sample.expected),id);
+  for (const { project, error } of [mistakes.check,mistakes.run]) assert.equal(run(engine,open(project)).error.rendered.trimEnd(),error);
 });
 
 test("every function has a distinct lookup key and its example runs as advertised", t => {

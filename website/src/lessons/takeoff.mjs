@@ -4,7 +4,7 @@ export default {
   title: "First flight", icon: "paper-plane-tilt",
   lessons: [
     {
-      id: "hello", title: "Hello, Lina!", guide: "guide/script-structure",
+      id: "hello", title: "Hello, Lina!",
       intro: "The lessons use shipping data, such as parcels, routes and postage. Start with a greeting.",
       concept: 'Text in quotes is a string.',
       task: 'Change `world` to `Lina`.',
@@ -15,7 +15,7 @@ export default {
       cases: [check("Hello, Lina!")],
     },
     {
-      id: "arithmetic", title: "Weigh the mail", guide: "guide/values-and-types",
+      id: "arithmetic", title: "Weigh the mail",
       intro: "Two postcards weigh 0.1 and 0.2 ounces. Look at the sum. Lina uses decimal arithmetic, so you get exactly 0.3 here.",
       concept: 'Numbers have no quotes. Use `+` to add and `*` to multiply. Multiplication happens first unless you put parentheses around the sum.',
       task: "Pack four identical pairs of postcards. Multiply the combined weight by four.",
@@ -26,7 +26,7 @@ export default {
       cases: [check(1.2)],
     },
     {
-      id: "strings", title: "Clean up a label", guide: "guide/strings",
+      id: "strings", title: "Clean up a label", uses: "lina-core/upper",
       intro: "A smudged label has a lowercase airport code and two stray spaces. The sorter expects three capital letters.",
       concept: "A function takes a value and returns another value. `trim` removes spaces at the edges. `upper` turns letters into capitals. You can put one call inside another.",
       task: "Keep the call to `trim` and pass its result to `upper`.",
@@ -37,7 +37,7 @@ export default {
       cases: [check("OSL")],
     },
     {
-      id: "variables", title: "Name a value", guide: "guide/variables-and-functions",
+      id: "variables", title: "Name a value",
       intro: "The postage board lists the rate once, even though dozens of parcels use it.",
       concept: "The header above `---` gives values names with `var`. The expression below the dashes produces the result. A name keeps the same value throughout its scope.",
       task: "A parcel weighs three kilos. Use both names to calculate the postage at 2.5 per kilo.",
@@ -48,7 +48,7 @@ export default {
       cases: [check(7.5)],
     },
     {
-      id: "objects", title: "Make a boarding pass", guide: "guide/objects-and-arrays",
+      id: "objects", title: "Make a boarding pass",
       intro: "A boarding pass needs a flight number, a gate and a signal that boarding is open. An object keeps those different values together.",
       concept: "Inside braces, give each field a name and a value. Separate fields with commas. The Boolean values `true` and `false` are written without quotes.",
       task: "Add a field named `boarding` whose value is true. Keep the two existing fields.",
@@ -59,7 +59,7 @@ export default {
       cases: [check({flight:"LN-204", gate:7, boarding:true})],
     },
     {
-      id: "arrays", title: "Find the last stop", guide: "guide/selectors",
+      id: "arrays", title: "Find the last stop",
       intro: "A delivery route visits three cities in order. A list in square brackets is an array, and each position has a number called an index.",
       concept: "`route[0]` selects the first stop. Counting from the end starts at `-1`. A range like `[0 to 1]` includes both ends.",
       task: "Return the last stop. Use an index that would still work if the route grew.",

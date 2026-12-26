@@ -7,10 +7,9 @@ type Report = (typeof reports)[number];
 interface Props { report: Report; mule: boolean; engines: Report["bench"]["engines"] }
 const {report, mule, engines} = Astro.props;
 const {bench} = report;
-const transforms = bench.workloads.filter(w => w.id !== "startup");
 const ids = new Set(engines.map(e => e.id));
 const select = (values: object) => Object.fromEntries(Object.entries(values).filter(([id]) => ids.has(id)));
-const workloads = (mule ? transforms : bench.workloads).map(w => ({
+const workloads = bench.workloads.filter(w => engines.some(e => e.id in w.results)).map(w => ({
   ...w,
   results: select(w.results),
   scripts: select(w.scripts),
@@ -97,7 +96,7 @@ const categories = [...new Set(workloads.map(w => w.category))];
           data-series={eng.id}
           aria-pressed={eng.id === "yq" ? "false" : "true"}
         >
-          <span class="engine-dot" style={`background:${eng.color}`}></span>
+          <span class="engine-dot" style={`background:light-dark(${eng.color},${eng.darkColor})`}></span>
           {eng.name}
         </button>
       ))}

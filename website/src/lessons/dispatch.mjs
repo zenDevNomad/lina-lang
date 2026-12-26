@@ -14,7 +14,7 @@ export default {
   title: "Putting it together", icon: "package",
   lessons: [
     {
-      id: "metadata", title: "Remember the scale", guide: "guide/metadata",
+      id: "metadata", title: "Remember the scale",
       intro: "Two scales can report the same number. When you need to trace a surprising reading, the source matters too.",
       concept: "`<~` attaches an object of metadata to a value. The value still behaves like a number. `.^` reads all its metadata and `.^key` reads one piece.",
       task: "Keep the numeric weight and replace the null placeholder with the scale name stored on the weight.",
@@ -28,7 +28,7 @@ export default {
       ],
     },
     {
-      id: "modules", title: "Share a price list", guide: "guide/modules",
+      id: "modules", title: "Share a price list",
       intro: "Two depots need exactly the same postage rules. Putting the rules in a separate file gives both depots a place to import them from.",
       concept: "Open `lib/rates.lina`. An `export` makes a name available outside that module. The main script imports the file as `rates` and uses a dot to select a function.",
       task: "Apply the express rate to each weight in the payload. The starter currently applies the standard rate.",
@@ -40,7 +40,7 @@ export default {
       cases: [check([5,9],[1,3]),check([4,13],[.5,5])],
     },
     {
-      id: "schemas", title: "Agree on a contract", guide: "guide/types-and-schemas",
+      id: "schemas", title: "Agree on a contract",
       intro: "A partner has sent a JSON Schema along with the mail. Open the schema file and compare the required list with the available properties.",
       concept: "A `schema` declaration loads the contract. The `input` line applies it to the incoming payload. An optional field can still be absent in a valid message.",
       task: "Return the id and a Boolean named rush. Use the optional express field when present and default to false when it’s missing.",
@@ -52,7 +52,7 @@ export default {
       cases: [check({id:"P7",rush:false},{id:"P7",kg:4}),check({id:"P9",rush:true},{id:"P9",kg:2,express:true})],
     },
     {
-      id: "debugging", title: "Follow a number", guide: "guide/errors-and-debugging",
+      id: "debugging", title: "Follow a number", uses: "lina-core/log",
       intro: "Someone has quoted postage in grams as if they were kilos. The total is a thousand times too high. Look at the log under the result.",
       concept: "`log(label, value)` records a value and returns it unchanged. You can place it around an intermediate calculation while keeping the result usable.",
       task: "Convert the total grams to kilos inside the logged expression. Charge two coins per kilo. Check that the log now reports kilos.",
@@ -63,7 +63,7 @@ export default {
       cases: [check(3,[{grams:500},{grams:1000}]),check(1.5,[{grams:750}])],
     },
     {
-      id: "departure-board", title: "Build a departure board", guide: "guide/objects-and-arrays",
+      id: "departure-board", title: "Build a departure board", uses: "lina-core/distinctBy",
       intro: "You’re on your own for the last two flights. The board needs a sorted list of destinations. Some parcels are still waiting for clearance.",
       concept: "Decide what each step should return before writing the next one. First keep eligible parcels, then collect names. Work on those names until they’re ready for the display.",
       task: "Show only cleared destinations. Convert names to uppercase, remove duplicates and sort alphabetically. Two spellings of Oslo should become one stop.",
@@ -78,7 +78,7 @@ export default {
       ],
     },
     {
-      id: "manifest", title: "Build the flight manifest", guide: "guide/script-structure",
+      id: "manifest", title: "Build the flight manifest", uses: "lina-core/sum",
       intro: "One last message, three inputs. The pilot needs a manifest that works for this flight and the next one, even if the plane leaves empty.",
       concept: "Inspect each tab and decide which input owns each fact. Name the cleared parcels so the number of items and the total weight refer to the same group.",
       task: "Return the flight number from Attributes, the count of cleared parcels, and their postage at the rate in Variables. An empty flight costs zero.",

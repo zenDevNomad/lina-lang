@@ -112,7 +112,7 @@ const runtimes = [
           {load && <LoadBenchmarks load={load}/>}
         </>}
         <BenchmarkExplorer report={report} mule={mule} engines={engines}/>
-        {!mule && <CliResults summary={summary} cli={engines} count={bench.workloads.length}/>}
+        {!mule && <CliResults summary={summary} bench={bench} cli={engines}/>}
         <section class="bench-section" id="methodology" aria-labelledby="method-heading">
           <div class="section-head">
             <div>

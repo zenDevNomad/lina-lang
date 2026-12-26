@@ -1,41 +1,27 @@
-# The plane and the valley
+# The machine
 
-The flight on the home page draws a model of a biplane over a real valley.
-The finished files are in [src/assets](../src/assets). The commands below
-are only for making new ones.
+The pictures and films on the home page are rendered in Blender. The finished files are in [public/cogs](../public/cogs). You only need the commands below to change them.
 
-Start in `website` with Node and a Python 3.13 environment. Keep
-intermediate files outside the checkout.
+Every data format has its own shape. A ball stands for JSON, a cube for CSV and a triangle for XML. Pieces ride in on the first cog, the open letter changes their shape, and the last cog carries them away in pockets that fit. The icon in [favicon.svg](../public/favicon.svg) shows the same letter.
+
+- `toy.py` has the materials, the light and the parts that all pictures share.
+- `cogs.py` draws the machine. One film shows one step, in which every piece takes the place of the one before it, so it can repeat without a visible seam.
+- `pieces.py` draws one piece for each of the 15 formats, and the cube that does not fit into a round pocket.
+- `film.py` turns the frames into the files for the page. `repeat.py` lets each film repeat its step 100 times without growing much, because browsers hold a frame for a moment whenever a film starts over.
+
+Start in `website` with Python 3.13 and FFmpeg. Keep the frames outside the checkout.
 
 ```sh
-npm ci
 work=$(mktemp -d)
 python3.13 -m venv "$work/venv"
 . "$work/venv/bin/activate"
 python -m pip install -r scene/requirements.txt
+mkdir "$work"/{json-csv,json-xml,csv-json,pieces}
+python scene/cogs.py "$work/json-csv" json csv
+python scene/cogs.py "$work/json-xml" json xml
+python scene/cogs.py "$work/csv-json" csv json
+python scene/pieces.py "$work/pieces"
+python scene/film.py "$work" public/cogs
 ```
 
-## Build the plane
-
-`biplane.py` builds the plane in Blender and measures its surface, and
-`paint.py` paints the textures.
-
-```sh
-python -B scene/font.py "$work/display.ttf"
-python -B scene/biplane.py "$work"
-python -B scene/paint.py "$work" src/assets "$work/display.ttf"
-npx @gltf-transform/cli optimize "$work/biplane.glb" src/assets/biplane.glb --compress meshopt \
-  --join false --flatten false --simplify false --instance false --palette false --prune-attributes false
-```
-
-## Build the valley
-
-`valley.py` downloads the aerial images, the elevation and the building
-positions, about 1 GB in memory, and cuts them to the area of the flight.
-
-```sh
-python -B scene/valley.py "$work" src/assets/valley
-```
-
-The data is from swisstopo, OpenStreetMap and Terrain Tiles on AWS. The
-[licenses page](../src/pages/licenses.astro) has the required credits.
+A Mac draws one frame in about 8 seconds, and each film has 40. `python scene/cogs.py "$work/json-csv" json csv 0 9` draws only the first 10, so several machines can share the work. `SCALE=0.4` draws small pictures for a quick look.

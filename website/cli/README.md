@@ -3,7 +3,7 @@
 This folder includes the Lina command, the Lina language server, three
 examples with their input files, and license notices.
 
-[Verify the signature](https://lina.ralsr.de/getting-started/installation/#verify-a-download)
+[Verify the signature](https://lina.ralsr.de/download/)
 before running either tool. The Lina project signs the archive and each
 executable with GitHub artifact attestations. The macOS executables also
 carry Maximilian Ralser’s Apple Developer ID signature. See the
@@ -29,7 +29,7 @@ lina run 'sum([2, 5, 8])'
 
 You should see `15`. The number is the value of the expression.
 
-## Convert a scale reading
+## Convert CSV to JSON
 
 ```sh
 lina check parcel.lina
@@ -46,7 +46,7 @@ The second is a number. The mapping divides the weight by 1,000.
 Run `lina test parcel.case.yaml` to compare the result with `expected.json`.
 
 Change `750` to `750g` in `parcels.csv` and run the script again.
-Lina points to `[0].grams` in the input.
+Lina points to `payload[0].grams` in the input.
 
 ## Turn JSON into CSV
 

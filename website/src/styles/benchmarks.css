@@ -273,7 +273,7 @@
   transition: width .32s cubic-bezier(.22, 1, .36, 1);
 }
 .bar-row.is-lina .bar-track {
-  border-color: color-mix(in srgb, var(--coral) 45%, var(--line));
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
 }
 .bar-nums {
   display: flex;
@@ -313,7 +313,7 @@
 
 .outlier-callout {
   background: var(--surface);
-  border-left: 3px solid var(--coral);
+  border-left: 3px solid var(--brand);
   border-radius: 0 10px 10px 0;
   padding: 10px 14px;
   font-size: .87rem;
@@ -450,12 +450,13 @@
 
 .stream-comparison { overflow-x:auto; }
 .stream-comparison table { width:100%; min-width:17rem; table-layout:fixed; border-collapse:collapse; text-align:left; }
-.stream-comparison caption { text-align:left; caption-side:bottom; color:var(--dim); font-size:.875rem; padding-top:14px; }
+.stream-comparison table + table { margin-top:32px; }
+.stream-comparison caption { text-align:left; color:var(--ink); font-weight:650; padding-bottom:4px; }
+.stream-comparison > p { color:var(--dim); font-size:.875rem; padding-top:14px; }
 .stream-comparison th, .stream-comparison td { padding:14px 0; border-bottom:1px solid var(--line); }
 .stream-comparison :is(th,td) + :is(th,td) { padding-left:clamp(24px, 5vw, 72px); }
 .stream-comparison th { color:var(--ink); font-size:1rem; }
 .stream-comparison th:first-child { width:24%; }
-.stream-comparison th span { display:block; font-size:.84rem; font-weight:500; color:var(--dim); }
 .stream-comparison td { font:500 .94rem/1.5 var(--mono); color:var(--ink); }
 .stream-comparison td div:first-child { display:flex; flex-wrap:wrap; gap:0 12px; align-items:baseline; justify-content:space-between; }
 .stream-comparison td span { font-size:.84rem; color:var(--dim); }
@@ -464,7 +465,6 @@
 @container reports (width < 38rem) {
   .stream-comparison th:first-child { width:35%; }
   .stream-comparison th { font-size:.875rem; }
-  .stream-comparison th span { font-size:.765rem; overflow-wrap:anywhere; }
   .stream-comparison td { font-size:clamp(.77rem,3.55vw,.9rem); }
   .stream-comparison td div:first-child { flex-direction:column; }
   .stream-comparison td span { font-size:.76rem; }

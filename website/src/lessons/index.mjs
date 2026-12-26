@@ -9,5 +9,6 @@ import dispatch from "./dispatch.mjs";
 export const chapters = [takeoff,inputs,collections,reports,formats,functions,dispatch];
 export const lessons = chapters.flatMap((chapter, unit) => chapter.lessons.map(lesson => ({
   ...lesson, unit, chapter: chapter.title,
-  guide: "/"+lesson.guide+(lesson.guide.includes("#") ? "" : "/"),
+  /** The function to look up, as "module/name". @type {string | undefined} */
+  uses: "uses" in lesson ? lesson.uses : undefined,
 })));

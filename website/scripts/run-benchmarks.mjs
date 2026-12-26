@@ -82,18 +82,18 @@ function getEngineMeta() {
       runtime: "Rust native",
       formats: ["JSON", "XML", "CSV", "YAML", "NDJSON", "10+ more"],
       streaming: true,
-      color: "#ef4b30",
-      darkColor: "#ff745c",
+      color: "#0c50a4",
+      darkColor: "#58a6ff",
     },
     {
       id: "dataweave",
       name: "DataWeave",
       version: `CLI ${dwCli} (RT ${dwRt})`,
       runtime: "GraalVM native",
-      formats: ["JSON", "XML", "CSV", "YAML", "NDJSON", "more"],
+      formats: ["JSON", "XML", "CSV", "YAML", "more"],
       streaming: true,
-      color: "#0073a8",
-      darkColor: "#4fc3f7",
+      color: "#c27400",
+      darkColor: "#f3b15c",
     },
     {
       id: "jaq",
@@ -112,8 +112,8 @@ function getEngineMeta() {
       runtime: "Rust native",
       formats: ["JSON"],
       streaming: false,
-      color: "#2b6cb0",
-      darkColor: "#7ab8ff",
+      color: "#7a5238",
+      darkColor: "#cfa78a",
     },
     {
       id: "bloblang",
@@ -162,8 +162,8 @@ function getEngineMeta() {
       runtime: "JavaScript (V8)",
       formats: ["JSON"],
       streaming: false,
-      color: "#c97a16",
-      darkColor: "#f3b15c",
+      color: "#c2452d",
+      darkColor: "#ff8a70",
     },
     {
       id: "xsltproc",
@@ -385,6 +385,8 @@ process.stdout.write(JSON.stringify(result));
   const streamOrders = 250000;
   const streamJsonPath = join(work, "orders-250k.json");
   writeFileSync(streamJsonPath, JSON.stringify(generateOrders(streamOrders)) + "\n");
+  const streamLinesPath = join(work, "orders-250k.ndjson");
+  writeFileSync(streamLinesPath, generateOrders(streamOrders).map(order => JSON.stringify(order) + "\n").join(""));
   const streamJsonMib = Number((statSync(streamJsonPath).size / 1048576).toFixed(2));
 
   console.log(`Datasets: orders25k=${orders25kMib} MiB, orders50k=${orders50kMib} MiB, customers=${customersMib} MiB, csv100k=${csvMib} MiB, xml25k=${xmlMib} MiB, stream250k=${streamJsonMib} MiB`);
@@ -416,7 +418,7 @@ process.stdout.write(JSON.stringify(result));
   // 1. Cold CLI Startup (all 10 engines)
   // ---------------------------------------------------------------------------
   {
-    console.log("\n[1/9] Cold CLI startup");
+    console.log("\n[1/10] Cold CLI startup");
     const scripts = {
       lina: `%lina 0.1\noutput application/json indent=false\n---\npayload`,
       dataweave: `%dw 2.0\noutput application/json indent=false\n---\npayload`,
@@ -470,7 +472,7 @@ process.stdout.write(JSON.stringify(result));
   // 2. JSON Filter & Reshape (50k orders ~8.5 MiB) — 9-way!
   // ---------------------------------------------------------------------------
   {
-    console.log("\n[2/9] JSON filter & reshape (50,000 orders)");
+    console.log("\n[2/10] JSON filter & reshape (50,000 orders)");
     const scripts = {
       lina: `%lina 0.1
 output application/json indent=false
@@ -550,7 +552,7 @@ map_values(filtered) -> |o| {
   // 3. JSON Group & Aggregate (50k orders ~8.5 MiB) — 8-way!
   // ---------------------------------------------------------------------------
   {
-    console.log("\n[3/9] JSON groupBy & aggregate (50,000 orders)");
+    console.log("\n[3/10] JSON groupBy & aggregate (50,000 orders)");
     const scripts = {
       lina: `%lina 0.1
 output application/json indent=false
@@ -632,7 +634,7 @@ acc`,
   // 4. JSON Sort & Top 100 (25k orders ~4.2 MiB) — 8-way!
   // ---------------------------------------------------------------------------
   {
-    console.log(`\n[4/9] JSON sort & top 100 (25,000 orders, ${orders25kMib} MiB)`);
+    console.log(`\n[4/10] JSON sort & top 100 (25,000 orders, ${orders25kMib} MiB)`);
     const scripts = {
       lina: `%lina 0.1
 output application/json indent=false
@@ -695,7 +697,7 @@ output application/json indent=false
   // 5. Multi-Input Join / Enrichment (25k orders + 2k customers) — 7-way!
   // ---------------------------------------------------------------------------
   {
-    console.log("\n[5/9] Multi-input join / enrichment (25k orders + 2k customers)");
+    console.log("\n[5/10] Multi-input join / enrichment (25k orders + 2k customers)");
     const scripts = {
       lina: `%lina 0.1
 output application/json indent=false
@@ -759,7 +761,7 @@ payload map (o) -> do {
   // 6. CSV -> JSON Transform (100k rows ~2.8 MiB) — 4-way!
   // ---------------------------------------------------------------------------
   {
-    console.log("\n[6/9] CSV -> JSON transform (100,000 rows)");
+    console.log("\n[6/10] CSV -> JSON transform (100,000 rows)");
     const scripts = {
       lina: `%lina 0.1
 input payload application/csv streaming=true
@@ -809,7 +811,7 @@ output application/json indent=false
   // 7. XML -> JSON Transform (25k orders ~3.7 MiB) — 3-way
   // ---------------------------------------------------------------------------
   {
-    console.log("\n[7/9] XML -> JSON transform (25,000 XML orders)");
+    console.log("\n[7/10] XML -> JSON transform (25,000 XML orders)");
     const scripts = {
       lina: `%lina 0.1
 output application/json indent=false
@@ -862,7 +864,7 @@ output application/json indent=false
   // 8. XML -> XML Reshape (25k XML orders, 4-way with xsltproc!)
   // ---------------------------------------------------------------------------
   {
-    console.log("\n[8/9] XML -> XML reshape (25,000 XML orders)");
+    console.log("\n[8/10] XML -> XML reshape (25,000 XML orders)");
     const scripts = {
       lina: `%lina 0.1
 output application/xml indent=false
@@ -936,7 +938,7 @@ summary: {
   // 9. Large JSON Streaming (250k orders ~42 MiB) — 5-way Time & Peak RSS!
   // ---------------------------------------------------------------------------
   {
-    console.log(`\n[9/9] Large JSON array (250,000 orders, ${streamJsonMib} MiB)`);
+    console.log(`\n[9/10] Large JSON array (250,000 orders, ${streamJsonMib} MiB)`);
     const scripts = {
       lina: `%lina 0.1
 input payload application/json streaming=true
@@ -978,7 +980,57 @@ output application/json indent=false
       inputMib: streamJsonMib,
       rows: streamOrders,
       inputLabel: `250k orders (${streamJsonMib} MiB)`,
-      description: "Filter a JSON array of 250,000 orders and return the ID, region and total for each paid order with a total of at least 100.",
+      description: "Filter a JSON array of 250,000 orders and return the ID, region and total for each paid order with a total of at least 100. Lina and DataWeave stream the array. jaq, jq and Miller load it first.",
+      scripts,
+      results,
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 10. The same orders with one record per line, which every tool here streams.
+  // The DataWeave CLI has no NDJSON format.
+  // ---------------------------------------------------------------------------
+  {
+    console.log(`\n[10/10] NDJSON (250,000 orders, ${streamJsonMib} MiB)`);
+    const filter = `select(.status == "paid" and .total >= 100) | {id, region, total}`;
+    const scripts = {
+      lina: `%lina 0.1
+input payload application/x-ndjson streaming=true
+output application/x-ndjson
+---
+(payload filter (o) -> o.status == "paid" && o.total >= 100)
+  map (o) -> { id: o.id, region: o.region, total: o.total }`,
+      miller: `mlr --ijsonl --ojsonl \\
+  filter '$status == "paid" && $total >= 100' \\
+  then cut -f id,region,total orders.ndjson`,
+      jaq: filter,
+      jq: filter,
+    };
+    const fLina = scriptFile("stream-lines.lina", scripts.lina);
+    const out = (e) => join(work, `out-stream-lines-${e}.ndjson`);
+
+    const results = {};
+    results.lina = benchmark("lina", "lina", ["run", "--stream", "-f", fLina, "-i", `payload=${streamLinesPath}`], out("lina"));
+    results.miller = benchmark("miller", "mlr", ["--ijsonl", "--ojsonl", "filter", '$status == "paid" && $total >= 100', "then", "cut", "-f", "id,region,total", streamLinesPath], out("miller"));
+    results.jaq = benchmark("jaq", "jaq", ["-c", filter, streamLinesPath], out("jaq"));
+    results.jq = benchmark("jq", "jq", ["-c", filter, streamLinesPath], out("jq"));
+
+    for (const e of ["lina", "miller", "jaq", "jq"]) {
+      const records = readFileSync(out(e), "utf8").trimEnd().split("\n");
+      writeFileSync(out(e) + ".json", `[${records.join(",")}]`);
+    }
+    for (const e of ["miller", "jaq", "jq"]) verifyJsonParity(out("lina") + ".json", out(e) + ".json", e);
+
+    workloads.push({
+      id: "ndjson-stream",
+      name: "NDJSON stream",
+      category: "Streaming",
+      inputFormat: "NDJSON",
+      outputFormat: "NDJSON",
+      inputMib: streamJsonMib,
+      rows: streamOrders,
+      inputLabel: `250k orders (${streamJsonMib} MiB)`,
+      description: "Filter 250,000 orders, one JSON record per line, and return the ID, region and total for each paid order with a total of at least 100. All four tools read one record at a time.",
       scripts,
       results,
     });
@@ -1100,14 +1152,14 @@ function measureMule(snapshot, xml, { revision, ...worker }) {
       version: `Connector ${mule.connectorVersion} (Lina ${worker.workerVersion})`,
       runtime: "Mule 4 · isolated native workers (warm)",
       formats: ["JSON", "XML", "CSV", "YAML", "NDJSON", "10+ more"],
-      streaming: true, sharedJvm: true, color: "#c93822", darkColor: "#ff967a",
+      streaming: true, sharedJvm: true, color: "#1f74d1", darkColor: "#8cc4ff",
     },
     {
       id: "mule-dw", name: "Mule Transform Message",
       version: `Mule ${mule.muleRuntimeVersion} (DW ${mule.dataWeaveVersion})`,
       runtime: "Mule 4 · in-JVM DataWeave (warm)",
       formats: ["JSON", "XML", "CSV", "YAML", "NDJSON", "more"],
-      streaming: true, sharedJvm: true, color: "#005a87", darkColor: "#38bdf8",
+      streaming: true, sharedJvm: true, color: "#955a00", darkColor: "#e0a050",
     }
   );
 

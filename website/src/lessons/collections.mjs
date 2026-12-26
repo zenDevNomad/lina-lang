@@ -7,7 +7,7 @@ export default {
   title: "Filter and sort", icon: "tray",
   lessons: [
     {
-      id: "projection", title: "Read a column", guide: "guide/selectors",
+      id: "projection", title: "Read a column",
       intro: "The manifest is an array of parcel objects. The pilot only needs the itinerary.",
       concept: "A field selector on one object picks one value. On an array, it collects that field from the objects that have it. This is called a projection.",
       task: "Return an array of cities in the original order. Keep repeated stops.",
@@ -18,7 +18,7 @@ export default {
       cases: [check(["Lima","Oslo","Kyoto"],parcels),check(["Bern","Bern"],night)],
     },
     {
-      id: "map", title: "Print one label each", guide: "guide/variables-and-functions",
+      id: "map", title: "Print one label each", uses: "lina-core/map",
       intro: "The label maker accepts capital letters. A projection gives you the cities, but it can’t change their case.",
       concept: "`map` visits each item. The function `(p) -> p.city` names the current item `p` and returns its city. Every returned value gets a place in a new array.",
       task: "Wrap the city selection in `upper` to print one uppercase label per parcel.",
@@ -29,7 +29,7 @@ export default {
       cases: [check(["LIMA","OSLO","KYOTO"],parcels),check(["BERN","BERN"],night)],
     },
     {
-      id: "filter", title: "Reserve the small bags", guide: "guide/objects-and-arrays",
+      id: "filter", title: "Reserve the small bags", uses: "lina-core/filter",
       intro: "There’s a two-kilo limit on the rack. Heavier parcels travel below the cabin.",
       concept: "`filter` calls a function that returns true or false. It keeps the original items that passed the test. A projection with no matches yields `null`, so `?? []` gives the board an empty array.",
       task: "Show cities for parcels of at most two kilos. A flight with no small parcels should return an empty array.",
@@ -40,7 +40,7 @@ export default {
       cases: [check(["Oslo","Kyoto"],parcels),check([],night)],
     },
     {
-      id: "shorthand", title: "Number the stops", guide: "guide/variables-and-functions",
+      id: "shorthand", title: "Number the stops", uses: "lina-core/map",
       intro: "The pilot numbers stops from one. The computer numbers positions from zero. Let’s translate between the two.",
       concept: "In a short `map` expression, `$` is the item and `$$` is its index. Inside a quoted string, `$(…)` inserts the value of an expression into the text.",
       task: "Add one to each index inside the first interpolation. Keep the city after the dot.",
@@ -51,7 +51,7 @@ export default {
       cases: [check(["1. Lima","2. Oslo","3. Kyoto"],parcels),check(["1. Bern","2. Bern"],night)],
     },
     {
-      id: "ordering", title: "Plan one stop per city", guide: "guide/objects-and-arrays",
+      id: "ordering", title: "Plan one stop per city", uses: "lina-core/orderBy",
       intro: "The route board needs a single entry for each city, in alphabetical order. Two deliveries to the same city share a stop.",
       concept: "`orderBy` sorts by the value you return. `distinctBy` keeps the first item for each distinct key. The key can be a selected field like `$.city` or the whole item `$`.",
       task: "Keep the alphabetical ordering, then drop repeated city names from the projected array.",
@@ -65,7 +65,7 @@ export default {
       ],
     },
     {
-      id: "flat-map", title: "Unpack the sacks", guide: "reference/stdlib/lina-core/#flatmap",
+      id: "flat-map", title: "Unpack the sacks", uses: "lina-core/flatMap",
       intro: "Each sack contains an array of tracking numbers. The scanner accepts one long list, even when some sacks are empty.",
       concept: "`map` returns an array for each sack here. `flatMap` expects an array from each call and concatenates those results into one array. It removes one level of nesting.",
       task: "Replace the operation that builds an array of arrays. Return the tracking numbers in sack order.",

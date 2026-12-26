@@ -1,3 +1,5 @@
+export const brew = "brew install zendevnomad/tap/lina";
+
 // The install commands name the same files and checksums as the download links.
 export const platforms = [
   ["mac","macOS","apple-logo"],

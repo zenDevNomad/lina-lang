@@ -23,8 +23,8 @@
         "10+ more"
       ],
       "streaming": true,
-      "color": "#ef4b30",
-      "darkColor": "#ff745c"
+      "color": "#0c50a4",
+      "darkColor": "#58a6ff"
     },
     {
       "id": "dataweave",
@@ -40,8 +40,8 @@
         "more"
       ],
       "streaming": true,
-      "color": "#0073a8",
-      "darkColor": "#4fc3f7"
+      "color": "#c27400",
+      "darkColor": "#f3b15c"
     },
     {
       "id": "mule-lina",
@@ -58,8 +58,8 @@
       ],
       "streaming": true,
       "sharedJvm": true,
-      "color": "#c93822",
-      "darkColor": "#ff967a"
+      "color": "#1f74d1",
+      "darkColor": "#8cc4ff"
     },
     {
       "id": "mule-dw",
@@ -76,8 +76,8 @@
       ],
       "streaming": true,
       "sharedJvm": true,
-      "color": "#005a87",
-      "darkColor": "#38bdf8"
+      "color": "#955a00",
+      "darkColor": "#e0a050"
     },
     {
       "id": "jaq",
@@ -100,8 +100,8 @@
         "JSON"
       ],
       "streaming": false,
-      "color": "#2b6cb0",
-      "darkColor": "#7ab8ff"
+      "color": "#7a5238",
+      "darkColor": "#cfa78a"
     },
     {
       "id": "bloblang",
@@ -169,8 +169,8 @@
         "JSON"
       ],
       "streaming": false,
-      "color": "#c97a16",
-      "darkColor": "#f3b15c"
+      "color": "#c2452d",
+      "darkColor": "#ff8a70"
     },
     {
       "id": "xsltproc",

@@ -4,7 +4,7 @@ export default {
   title: "Incoming messages", icon: "envelope-open",
   lessons: [
     {
-      id: "payload", title: "Open the envelope", guide: "guide/selectors",
+      id: "payload", title: "Open the envelope",
       intro: "Until now, the data lived inside your script. A real mailroom sends a new message for each parcel. Open the payload tab to see this one.",
       concept: "`payload` is the main input. A dot selects a field by name. When that field contains another object, a second dot takes you one level deeper.",
       task: "Return only the recipient’s city. We’ll run the same code again with a different address.",
@@ -18,7 +18,7 @@ export default {
       ],
     },
     {
-      id: "context", title: "Use all three inputs", guide: "tools/playground",
+      id: "context", title: "Use all three inputs",
       intro: "One message tells you what to carry. Two more tell you the price and which flight to use. Switch between the input tabs to inspect them.",
       concept: "`vars` holds values supplied by the caller. `attributes` carries details about the message. These are named inputs. A `var` in your script is a local binding.",
       task: "Keep the flight number. Replace the zero with the parcel’s weight times the current rate.",
@@ -32,7 +32,7 @@ export default {
       ],
     },
     {
-      id: "defaults", title: "Fill in a missing name", guide: "guide/null-handling",
+      id: "defaults", title: "Fill in a missing name",
       intro: "Someone sent a postcard without signing it. Selecting the absent field gives you `null`.",
       concept: '`left ?? right` keeps the left value unless it is null. An empty string, zero and `false` are real values. Use `payload.sender?` to ask whether a field exists.',
       task: 'Show `"Anonymous"` when the sender is missing or null. Keep a supplied name as it is.',
@@ -46,7 +46,7 @@ export default {
       ],
     },
     {
-      id: "branches", title: "Pick the right bag", guide: "guide/conditionals-and-matching",
+      id: "branches", title: "Pick the right bag",
       intro: "Letters up to and including 100 grams go into a canvas bag. Anything heavier needs a box.",
       concept: "An `if` expression chooses between two values. Its test must be a Boolean. Only the chosen branch runs, and the `else` covers the other possibility.",
       task: "The starter sends a 100 gram letter to the wrong place. Fix the boundary and keep heavier parcels in boxes.",
@@ -57,7 +57,7 @@ export default {
       cases: [check("bag",{grams:100}), check("box",{grams:101}), check("bag",{grams:7})],
     },
     {
-      id: "matching", title: "Read a service code", guide: "guide/conditionals-and-matching",
+      id: "matching", title: "Read a service code",
       intro: "The depot prints a one-letter service code. A sticker printer needs the full name.",
       concept: "`match` compares a value with patterns, from top to bottom. The first matching arm supplies the result. The wildcard `_` accepts anything left over.",
       task: "Add an arm for E that returns Express. Keep S for Standard and send unknown codes to the desk.",
@@ -68,7 +68,7 @@ export default {
       cases: [check("Express",{code:"E"}),check("Standard",{code:"S"}),check("Ask the desk",{code:"?"})],
     },
     {
-      id: "with", title: "Forward a parcel", guide: "guide/objects-and-arrays",
+      id: "with", title: "Forward a parcel",
       intro: "A recipient has moved. You have the new city in Variables, but the depot still needs the old parcel number and recipient name.",
       concept: "`with` produces a new object. A path inside the braces says which value to replace. Everything outside that path survives, and the original payload stays available.",
       task: "Replace only `to.city` with `vars.city`. Remove the hard-coded destination.",

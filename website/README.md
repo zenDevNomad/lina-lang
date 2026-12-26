@@ -2,7 +2,7 @@
 
 [Main site](https://lina.ralsr.de/) · [Playground](https://lina.ralsr.de/playground/) · [Tutorial](https://lina.ralsr.de/tutorial/) · [Reference](https://lina.ralsr.de/reference/) · [Downloads](https://lina.ralsr.de/download/)
 
-Astro builds the application pages and Starlight builds the documentation. Caddy serves the static output on Railway. No application server, database or server-side script evaluation is required. Each editor starts a dedicated Web Worker running the Rust engine compiled to WebAssembly. The home page never starts that worker, and its 3D flight loads after the text is on screen.
+Astro builds the application pages and Starlight builds the documentation. Caddy serves the static output on Railway. No application server, database or server-side script evaluation is required. Each editor starts a dedicated Web Worker running the Rust engine compiled to WebAssembly. The home page never starts that worker.
 
 ## Build and test
 
@@ -20,19 +20,19 @@ Open `http://localhost:4321/lina/`. The website task installs locked dependencie
 
 | Command in `website/` | Purpose |
 | --- | --- |
-| `npm run generate` | Rebuild generated reference data, standard library pages and the specification. |
+| `npm run generate` | Rebuild the function pages, the changelog and the data behind them. |
 | `npm run build` | Build `dist` for the local documentation base `/lina/`. |
 | `npm run build:railway` | Build the root paths and canonical links for Railway. |
 | `npm run preview` | Serve the last Pages build locally. |
-| `npm run check` | Verify generated content, project terminology, built links, examples and the reference index. |
+| `npm run check` | Verify the generated pages, the project terms, the built links and the examples. |
 | `npm run typecheck` | Check Astro components and TypeScript. |
-| `npm run test:examples` | Compare documentation examples with the native CLI. Pass `-- guide/` to select a section. |
+| `npm run test:examples` | Compare the examples of the pages and the playground with the native CLI. Pass `-- tools/` to select pages. |
 | `npm run test:engine` | Run the course, examples, browser links and reference against WebAssembly. |
-| `npm run test:browser` | Exercise the last build in Chrome. Includes keyboard, small-screen, accessibility, editor and 3D flight tests. |
+| `npm run test:browser` | Exercise the last build in Chrome. Includes keyboard, small-screen, accessibility and editor tests. |
 
 For commands that run Lina, export `LINA_BIN="$PWD/../target/release/lina"` or put `lina` on PATH.
 
-`npm run test:browser` uses the system Chrome channel, which can play the H.264 clips of the flight. For coverage in all three engines, run `npx playwright install firefox webkit` once and then `npx playwright test`. The suite fulfills requests from `dist` without a dev server. To test a deployed build, set `TEST_SITE` to its full root URL including the trailing slash. The build in `dist` must match the target site.
+`npm run test:browser` uses the system Chrome channel, which can play the H.264 film on the home page. For coverage in all three engines, run `npx playwright install firefox webkit` once and then `npx playwright test`. The suite fulfills requests from `dist` without a dev server. To test a deployed build, set `TEST_SITE` to its full root URL including the trailing slash. The build in `dist` must match the target site.
 
 ## Refresh the benchmark reports
 
@@ -94,22 +94,19 @@ The load runner writes to a partial file until all eight runs finish. Use
 `--smoke` with a separate output path for a quick check. A smoke run cannot
 supply a published report.
 
-## The flight on the home page
+## The home page
 
-The home page is one flight along Lake Brienz in Switzerland. `src/pages/index.astro` holds the sections, and each one marked `data-beat` is a stop for the camera. Scrolling moves the camera from stop to stop.
+- `src/lib/home.mjs` holds the content that has to be correct: which value of an input ends up where in the output, the two mistakes with their error messages, the outputs in every format and the runtimes. The engine test runs all of it. The speed comparison comes from the current [benchmark report](#refresh-the-benchmark-reports) and only has tools that read one record at a time.
+- `src/client/home.ts` draws the lines between input, script and output, runs the machine while it is on the screen, and replays the benchmark in real time. Readers can pause the machine. Those who prefer reduced motion see still pictures until they start something themselves.
+- [scene/README.md](scene/README.md) explains how to render the machine and the pieces in `public/cogs/`.
+- `node scripts/preview-image.mjs` renews `public/og.png`, the preview image for links. Build with `SITE_BASE=/` and serve the result with `npx astro preview` first.
 
-- `src/client/flight/index.ts` lists the camera position and time of day for each stop, in `shots`. `compact` and `tablet` adjust them for smaller screens. `route` is the path of the plane in metres.
-- `src/client/flight/` also holds the light and the air (`sky.ts`), the terrain and the water (`valley.ts`), the clouds (`clouds.ts`) and the plane (`plane.ts`). `world.ts` draws the background from these parts. The dark theme flies the same route by moonlight.
-- `src/client/courier.ts` carries values from the input through the script to the output. `src/client/stops.ts` places the company systems along the lake. `src/client/cockpit.ts` drives the instruments and the split-flap board.
-- `src/lib/voyage.mjs` holds the content of these sections. The tests run its scripts and compare its lists with their sources. The two gauges read the current [benchmark report](#refresh-the-benchmark-reports).
-- [scene/README.md](scene/README.md) explains how to rebuild the plane and the valley in `src/assets/`.
-
-Drawing the flight is too much for phones, so they play recordings of it, one per section and theme. `src/client/clips.ts` plays them and keeps at most the current and the next one loaded. Readers who prefer reduced motion, or whose browser has no WebGL, get the same sections with still pictures, and so do computers that are too slow. The browser tests cover all versions. After a change to the plane, the light or the first stop, build with `SITE_BASE=/`, serve the result with `npx astro preview` and take the pictures again with `node scripts/stills.mjs`. That also renews the preview image for links, `public/og.png`. After a change to any stop, record the films for phones with `node scripts/clips.mjs`, which needs FFmpeg. Add names such as `hero-light` to record only some of them.
+Earlier versions of the home page are in [`deprecated/`](deprecated/README.md).
 
 ## Change an exercise or example
 
 - `src/lessons/` contains the chapter sequence, explanations, starter scripts, solutions and fixed inputs. Each lesson needs a stable ID, an unsolved starter that runs, and an expected output for each case. Use the same concept with another input to check that a solution generalizes. Inline backticks display code.
-- `src/lib/samples.mjs` contains the introductory projects. `scripts/library.mjs` adds curated examples from the documentation. The home page follows one order through the `warehouse`, `erp` and `stock` projects. The playground, quickstart and CLI downloads share `parcel.lina`.
+- `src/lib/samples.mjs` contains the introductory projects. `scripts/library.mjs` adds more examples for the playground. Their scripts and inputs are in `scripts/library.md`. The home page explains the `warehouse`, `erp` and `stock` projects. The playground, quickstart and CLI downloads share `parcel.lina`.
 - `src/lib/workspace.mjs` defines the project and its link format. A `#workspace=` fragment is a base64url-encoded UTF-8 project. Anyone with the link can read the entire project.
 - `src/client/engine.ts` handles worker startup, cancellation and timeouts. `src/client/engine.worker.ts` loads the engine. An edit supersedes any pending calculation.
 
@@ -198,7 +195,7 @@ python3 website/scripts/package-downloads.py --package-only
 ```
 
 Test the archives and commit `src/generated/downloads.json`
-with any download or installation page changes. Keep the archives under
+with any changes to the download page. Keep the archives under
 `target/downloads/`. The source archive contains the Rust workspace from the same commit, without Git history.
 To rebuild the tools from the extracted directory, run `cargo build --locked --profile dist -p lina-cli -p lina-lsp`.
 Set `LINA_GIT_COMMIT` to the manifest revision to include the original version stamp.
@@ -219,8 +216,8 @@ gh workflow run sign-downloads.yml --ref main
 ```
 
 After the run succeeds, follow [Publish the site](#publish-the-site).
-The [verification instructions](src/content/docs/getting-started/installation.md#verify-a-download)
-apply to both archived and extracted files. Check the notarization and
+The command on the [download page](https://lina.ralsr.de/download/) to verify the signature
+applies to both archived and extracted files. Check the notarization and
 Authenticode status on the download page for each release.
 
 Run `node website/scripts/check-download.mjs target/downloads` on a matching
@@ -234,7 +231,7 @@ then runs the conformance suite in `tests/conformance/cli`.
 
 ## Writing pages
 
-Pages are Markdown (or MDX) files under `src/content/docs/`. The sidebar in `src/sidebar.mjs` orders pages by `sidebar.order` in their front matter. Link to other pages with absolute paths that include the base and a trailing slash, such as `/lina/guide/selectors/`.
+Pages are Markdown (or MDX) files under `src/content/docs/`. `src/sidebar.mjs` lists them. The site covers the command line, the connector, Quarkus and Camel; pages on other topics are in [`deprecated/`](deprecated/README.md). Link to other pages with absolute paths that include the base and a trailing slash, such as `/lina/tools/cli/`.
 
 The site teaches the Lina language only. `scripts/check-terms.mjs` fails when a page names one of the terms that `scripts/terms.mjs` keeps as hashes (`node --test scripts/terms.test.mjs` tests the guard).
 
@@ -278,7 +275,6 @@ payload.orders map (order) -> order.total
 | Page | Source |
 | --- | --- |
 | `reference/stdlib/*.md` | `docs/reference/stdlib.md`, itself generated from the builtin registry by `cargo run -p xtask -- stdlib-docs`. Each example is rewritten as a Lina script and run to record its output. |
-| `reference/error-codes.md` | `docs/error-codes.md` |
 | `reference/changelog.md` | `CHANGELOG.md` |
-| `src/generated/formats.json` | `dataFormatsDescriptor()` of the binary. `npm run check` also checks that each format page documents every property in it |
+| `src/generated/formats.json` | `dataFormatsDescriptor()` of the binary |
 | `src/generated/functions.json` | Standard library docs, signatures, runnable projects and the CLI results linked to each entry |

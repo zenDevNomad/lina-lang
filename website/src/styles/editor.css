@@ -39,7 +39,7 @@
 .editor .cm-editor .cm-tooltip-autocomplete > ul { font-family:var(--mono); max-height:15rem; padding:4px; }
 .editor .cm-editor .cm-tooltip-autocomplete > ul > li { padding:4px 8px; border-radius:5px; }
 .editor .cm-editor .cm-tooltip-autocomplete > ul > li[aria-selected] { background:var(--wash); color:var(--ink); }
-.editor .cm-completionMatchedText { color:var(--accent); text-decoration:none; font-weight:700; }
+.editor .cm-completionMatchedText { color:var(--link); text-decoration:none; font-weight:700; }
 .editor .cm-completionDetail { color:var(--dim); font-size:.85em; }
 .editor .cm-tooltip.cm-completionInfo { padding: 12px; max-width: min(390px,80vw); white-space: pre-wrap; font-size:.8125rem; }
 .function-help { max-width:min(410px,82vw); padding:14px 16px; max-height:18rem; overflow:auto; }

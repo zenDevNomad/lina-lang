@@ -7,7 +7,7 @@ export default {
   title: "The dispatch desk", icon: "chart-bar",
   lessons: [
     {
-      id: "reduce", title: "Balance the load", guide: "guide/variables-and-functions",
+      id: "reduce", title: "Balance the load", uses: "lina-core/reduce",
       intro: "There’s one number the crew needs before takeoff. How many kilos are aboard?",
       concept: "`reduce` carries a value from one item to the next. In `(p, total = 0)`, the first argument is a parcel. The second holds the running total and starts at zero.",
       task: "The starter counts parcels. Accumulate their weights instead. An empty flight should weigh zero.",
@@ -18,7 +18,7 @@ export default {
       cases: [check(9,parcels),check(4,extra),check(0,[])],
     },
     {
-      id: "group", title: "A pile for each city", guide: "guide/variables-and-functions",
+      id: "group", title: "A pile for each city", uses: "lina-core/groupBy",
       intro: "There are two parcels for Oslo. The ground crew wants one pile per destination, with each parcel’s details intact.",
       concept: "`groupBy` turns an array into an object. Each distinct string key returned by the function becomes a field. Its value is an array of all the original items with that key.",
       task: "Group the parcels by city. At present the script makes a pile for each weight.",
@@ -29,7 +29,7 @@ export default {
       cases: [check({Oslo:[parcels[0],parcels[2]],Lima:[parcels[1]]},parcels),check({Linz:[extra[0]],Bern:[extra[1]]},extra)],
     },
     {
-      id: "map-object", title: "Weigh each pile", guide: "guide/objects-and-arrays",
+      id: "map-object", title: "Weigh each pile", uses: "lina-core/mapObject",
       intro: "The crew has grouped the mail by city. The loading sheet needs the same city names, each paired with a total weight.",
       concept: "`mapObject` receives a field’s value and key. Its function returns an object. The parentheses in `(city)` use the value of the variable as a field name.",
       task: "Replace each parcel count with the sum of the weights for that city.",
@@ -40,7 +40,7 @@ export default {
       cases: [check({Oslo:5,Lima:4},parcels),check({Linz:1,Bern:3},extra)],
     },
     {
-      id: "pluck", title: "Turn keys into rows", guide: "reference/stdlib/lina-core/#pluck",
+      id: "pluck", title: "Turn keys into rows", uses: "lina-core/pluck",
       intro: "A spreadsheet wants one row per city. The city names currently live in field names, so there’s no city column to export.",
       concept: "`pluck` visits object fields in order. Like `mapObject` it gets the value first and the key second. It collects each returned value in an array.",
       task: "Add the key to each row as a field named city. Keep the weight in kg.",
@@ -51,7 +51,7 @@ export default {
       cases: [check([{city:"Oslo",kg:5},{city:"Lima",kg:4}],{Oslo:5,Lima:4}),check([{city:"Bern",kg:3}],{Bern:3})],
     },
     {
-      id: "join", title: "Look up a destination", guide: "cookbook/join-two-inputs",
+      id: "join", title: "Look up a destination", uses: "lina-prelude/indexBy",
       intro: "Your manifest contains airport codes. Another input, airports, contains the corresponding city names. One airport has yet to join the directory.",
       concept: "`indexBy` builds a lookup object from an array. Its function chooses the key for each record. `directory[code]` uses a variable as a key and returns null for an unknown code.",
       task: 'Replace the raw codes with city names. Print `"Unknown"` for any missing airport.',
@@ -65,7 +65,7 @@ export default {
       ],
     },
     {
-      id: "pipeline", title: "The last two spaces", guide: "guide/objects-and-arrays",
+      id: "pipeline", title: "The last two spaces", uses: "lina-core/orderBy",
       intro: "The rack has room for two more parcels. Among those cleared to travel, take the two lightest.",
       concept: "The output of each operation becomes the input to the next one. Use the header to name intermediate results. You can temporarily return any name below `---` to inspect it.",
       task: "The starter filters and sorts correctly. After sorting, return just the first two tracking numbers in order.",

@@ -82,10 +82,6 @@ export function createOutput(jump: (problem: Problem) => void) {
       const diagnostic = byId("diagnostic");
       diagnostic.textContent = details === error.message ? "" : details.trimEnd();
       diagnostic.hidden = !diagnostic.textContent;
-      const help = byId<HTMLAnchorElement>("error-help");
-      help.hidden = !/^L[A-Z]\d{3}$/.test(error.code);
-      help.hash = error.code.toLowerCase();
-      help.querySelector("span")!.textContent = "About " + error.code;
       byId("jump").hidden = !error.line;
       if (error.line) {
         byId("jump").textContent = "Go to line " + error.line;

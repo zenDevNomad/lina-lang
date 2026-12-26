@@ -3,7 +3,6 @@
 //
 //   docs/reference/stdlib.md  →  src/content/docs/reference/stdlib/*.md
 //                           →  src/generated/functions.json (browser index)
-//   docs/error-codes.md       →  src/content/docs/reference/error-codes.md (links as doc-links.mjs maps them)
 //   CHANGELOG.md              →  src/content/docs/reference/changelog.md
 //   dataFormatsDescriptor()   →  src/generated/formats.json
 //
@@ -31,9 +30,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { siteLink } from "./doc-links.mjs";
 import { codeBlocks, examplesOf, projectFor } from "./examples-lib.mjs";
 import { workspace } from "../src/lib/workspace.mjs";
+import { github } from "../src/site.mjs";
 import { forbidden } from "./terms.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -492,7 +491,7 @@ function generateStdlib() {
       "editUrl: false",
       "---",
       "",
-      `The standard library has ${total} functions in ${modules.length} modules. \`lina::Core\` and the common modules are available in every script without an import; the others are imported by name:`,
+      `The standard library has ${total} functions in ${modules.length} modules. \`lina::Core\` and the common modules are available in every script without an import; the others are imported by name. To search by name or description, use the [function finder](/lina/reference/).`,
       "",
       fence("lina", 'test="import"', 'import Tree from "lina::util::Tree"\n---\nTree.nodeExists({ order: { id: 7 } }, (value, path) -> value == 7)'),
       "",
@@ -502,7 +501,7 @@ function generateStdlib() {
       "",
       "- **Null first argument**: what the function does when its first argument is `null` (propagates it, accepts it, or fails).",
       "- **Effects**: `none` for a pure function; otherwise what it reads or changes, such as the clock or the host's log.",
-      "- **Streams**: whether the function can run record by record on a streamed input (see [Streaming](/lina/guide/streaming/)).",
+      "- **Streams**: whether the function can run record by record on a streamed input (see [Streaming](/lina/tools/cli/#streaming)).",
       "",
       "| Module | Functions | Use |",
       "| --- | ---: | --- |",
@@ -514,40 +513,6 @@ function generateStdlib() {
     rmSync(work, { recursive: true, force: true });
   }
   return { pages, catalogue };
-}
-
-// ---------------------------------------------------------------------------
-// Error codes
-
-function generateErrorCodes() {
-  const text = readFileSync(join(repo, "docs", "error-codes.md"), "utf8");
-  const out = [
-    "---",
-    "title: Error codes",
-    "description: Every error Lina reports has a stable code. This page lists them all with their meaning.",
-    "editUrl: false",
-    "---",
-    "",
-  ];
-  for (const line of text.split("\n").slice(1)) {
-    if (/^`cargo run/.test(line)) continue;
-    const row = /^\| `(L[A-Z]\d{3})` \|/.exec(line);
-    if (line.startsWith("|")) {
-      const cells = line.split(/(?<!\\)\|/).slice(1, -1).map((cell) => scrub(cell.trim()));
-      if (row && !cells[cells.length - 1]) continue;
-      if (row) cells[0] = `<code id="${row[1].toLowerCase()}">${row[1]}</code>`;
-      out.push(`|${cells.map((cell) => ` ${cell} `).join("|")}|`);
-    } else if (line.startsWith("#")) {
-      out.push(line);
-    } else {
-      out.push(scrub(line));
-    }
-  }
-  const page = out
-    .join("\n")
-    .replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, (_, text, url) => siteLink(text, url, join(repo, "docs"), "docs/error-codes.md"))
-    .replace(/\n{3,}/g, "\n\n");
-  return `${page.trim()}\n`;
 }
 
 // ---------------------------------------------------------------------------
@@ -564,12 +529,15 @@ function generateChangelog() {
     "editUrl: false",
     "---",
     "",
-    "[Installation guide](/lina/getting-started/installation/) · [Version policy](/lina/reference/stability/)",
+    "[Download Lina](/lina/download/)",
     "",
   ];
   const link = (line) =>
     line.replace(/\[([^\]]*)\]\(((?:docs|crates|bindings|editors|playground)\/[^)]*)\)/g,
-      (_, label, path) => siteLink(label, path, repo, "CHANGELOG.md"));
+      (_, label, path) => {
+        if (!existsSync(join(repo, path.split("#")[0]))) throw new Error(`CHANGELOG.md: cannot map the link ${path}`);
+        return `[${label}](${github}/blob/main/${path})`;
+      });
   // The site has its own introduction. Keep every release and subsection.
   const releases = text.slice(text.search(/^## /m));
   for (const line of releases.split("\n")) {
@@ -609,46 +577,6 @@ function generateFormats(work) {
   return `${JSON.stringify(JSON.parse(result.out), null, 2)}\n`;
 }
 
-// The format page that documents each format.
-const FORMAT_PAGES = {
-  json: "json",
-  xml: "xml",
-  csv: "csv",
-  yaml: "yaml",
-  text: "text",
-  binary: "binary",
-  urlencoded: "url-encoded",
-  multipart: "multipart",
-  properties: "properties",
-  ndjson: "ndjson",
-  excel: "excel",
-  flatfile: "flat-files",
-  avro: "avro",
-  protobuf: "protobuf",
-  lina: "lina-literals",
-};
-
-function checkFormatPages(formatsJson) {
-  const problems = [];
-  for (const format of JSON.parse(formatsJson)) {
-    const page = FORMAT_PAGES[format.name];
-    if (!page) {
-      problems.push(`format ${format.name} has no page in FORMAT_PAGES`);
-      continue;
-    }
-    const path = join(docs, "formats", `${page}.md`);
-    if (!existsSync(path)) {
-      problems.push(`formats/${page}.md is missing`);
-      continue;
-    }
-    const text = readFileSync(path, "utf8");
-    for (const property of [...format.readerProperties, ...format.writerProperties]) {
-      if (!text.includes(property.name)) problems.push(`formats/${page}.md does not document the property ${property.name}`);
-    }
-  }
-  return problems;
-}
-
 // ---------------------------------------------------------------------------
 
 const work = mkdtempSync(join(tmpdir(), "lina-reference-"));
@@ -666,7 +594,6 @@ try {
     pages.get(indexPath).replace("\nOUTPUT\n", `\n${importResult.out.trim()}\n`),
   );
   files = new Map([...pages].map(([path, text]) => [join(docs, path), text]));
-  files.set(join(docs, "reference", "error-codes.md"), generateErrorCodes());
   files.set(join(docs, "reference", "changelog.md"), generateChangelog());
   files.set(join(site, "src", "generated", "functions.json"), `[\n${catalogue.map((entry) => JSON.stringify(entry)).join(",\n")}\n]\n`);
   files.set(join(site, "src", "generated", "formats.json"), generateFormats(work));
@@ -677,7 +604,7 @@ try {
 // Every generated page says where it comes from, right after its front matter.
 for (const [path, text] of files) {
   if (!path.endsWith(".md")) continue;
-  const source = path.includes("stdlib") ? "docs/reference/stdlib.md" : path.endsWith("error-codes.md") ? "docs/error-codes.md" : "CHANGELOG.md";
+  const source = path.includes("stdlib") ? "docs/reference/stdlib.md" : "CHANGELOG.md";
   const end = text.indexOf("\n---\n", 4) + 5;
   files.set(
     path,
@@ -704,10 +631,8 @@ if (check) {
     .filter(([path, text]) => !existsSync(path) || readFileSync(path, "utf8") !== text)
     .map(([path]) => relative(site, path));
   outdated.push(...stale.map((path) => `${relative(site, path)} (stale)`));
-  const formatProblems = checkFormatPages(files.get(join(site, "src", "generated", "formats.json")));
-  if (outdated.length || formatProblems.length) {
-    if (outdated.length) console.error(`out of date: ${outdated.join(", ")}\nrun \`npm run generate\``);
-    if (formatProblems.length) console.error(formatProblems.join("\n"));
+  if (outdated.length) {
+    console.error(`out of date: ${outdated.join(", ")}\nrun \`npm run generate\``);
     process.exit(1);
   }
   console.log(`reference: ${files.size} generated files up to date`);
@@ -729,5 +654,4 @@ if (check) {
   console.log(
     `left out: ${excluded.sentences} sentences naming a forbidden term; ${excluded.changelog} changelog entries; examples without a verified output: ${excluded.examples.length ? excluded.examples.join(", ") : "none"}`,
   );
-  for (const problem of checkFormatPages(files.get(join(site, "src", "generated", "formats.json")))) console.warn(`note: ${problem}`);
 }

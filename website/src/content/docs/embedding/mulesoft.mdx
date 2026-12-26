@@ -1,8 +1,6 @@
 ---
 title: MuleSoft
 description: Install the Lina connector in a Mule 4 app, transform and validate payloads, handle errors and configure the connector.
-sidebar:
-  order: 6
 ---
 
 import ThemeScreenshot from "../../../components/ThemeScreenshot.astro";
@@ -22,9 +20,7 @@ The connector includes the Lina engine, so you don't need to install anything el
 
 ## Install the connector
 
-The connector is not on Maven Central yet. Build it once and install it in your local Maven repository:
-
-1. Clone the connector and build it. The Maven wrapper downloads the right Maven version. On Windows, use `mvnw.cmd`.
+1. Build the connector from source and install it in your local Maven repository. The Maven wrapper downloads the right Maven version. On Windows, use `mvnw.cmd`.
 
    ```sh
    git clone https://github.com/zenDevNomad/mule-lina-connector.git
@@ -179,7 +175,7 @@ output application/json
   map (item) -> { id: item.id, doubled: item.amount * 2 }
 ```
 
-This works for steps that need one record at a time, such as `filter` and `map`. Sorting needs the whole input in memory. [Streaming large inputs](/lina/guide/streaming/) lists what can stream. After a transform, `#[attributes.streamed]` tells you whether it did.
+This works for steps that need one record at a time, such as `filter` and `map`. Sorting needs the whole input in memory. To check a script, run [`lina stream-plan`](/lina/tools/cli/#streaming). After a transform, `#[attributes.streamed]` tells you whether it did.
 
 The next processor starts when the transform has finished. Results above 2 MiB are written to a temporary file, which is deleted when the result stream is closed.
 
@@ -197,7 +193,7 @@ In Studio, drag **Transform** from the Lina module in the Mule Palette. Write th
   The orders example in Anypoint Studio. The screenshot shows an earlier build with a third operation, Stream Transform, which is now part of Transform.
 </ThemeScreenshot>
 
-In Code Builder, keep scripts in `.lina` files and install the [Lina extension for VS Code](/lina/tools/editors/). It adds highlighting, completion and error messages while you type.
+In Code Builder, keep scripts in `.lina` files. The Lina extension adds highlighting, completion and error messages while you type. To install it, download the `.vsix` file for your system from the [0.1.0 release](https://github.com/zenDevNomad/lina-lang/releases/tag/v0.1.0) and choose **Extensions: Install from VSIX…** in the command palette.
 
 ## Worker processes
 

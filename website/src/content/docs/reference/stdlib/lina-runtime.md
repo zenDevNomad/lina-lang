@@ -928,8 +928,7 @@ error }`, where `error` has these fields:
 
 - `kind`: the name of the kind of error, such as `"UserFailure"` for
   `fail`, `"InvalidNumber"` for a text that is not a number, or
-  `"DivisionByZero"`. The [error codes](/lina/reference/error-codes/#error-kinds)
-  list every kind.
+  `"DivisionByZero"`.
 - `message`: the error message.
 - `location`: a string that shows the source line with the failing
   expression marked, as `locationString` in a `Location` does.

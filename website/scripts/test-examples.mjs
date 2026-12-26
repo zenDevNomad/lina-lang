@@ -3,8 +3,8 @@
 // its output with the page. See examples-lib.mjs for how pages mark
 // examples.
 //
-//   npm run test:examples                     every page
-//   npm run test:examples -- guide/selectors  pages whose path contains the text
+//   npm run test:examples                     every page and the playground examples
+//   npm run test:examples -- tools/cli        pages whose path contains the text
 //   LINA_BIN=/path/to/lina npm run test:examples
 //
 // Exits 1 when an example fails, 2 when the binary cannot be run.
@@ -18,6 +18,7 @@ import { examplesOfFile, fileText } from "./examples-lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const docs = join(root, "src", "content", "docs");
+const library = join(root, "scripts", "library.md");
 const bin = process.env.LINA_BIN || "lina";
 const filters = process.argv.slice(2);
 const jobs = Number(process.env.EXAMPLE_JOBS || 4);
@@ -130,7 +131,7 @@ async function check(example) {
 
 const examples = [];
 let pageCount = 0;
-for (const page of pages(docs)) {
+for (const page of [...pages(docs), library]) {
   const rel = relative(docs, page);
   if (filters.length && !filters.some((filter) => rel.includes(filter))) continue;
   let found;

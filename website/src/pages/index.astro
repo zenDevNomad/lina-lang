@@ -3,28 +3,33 @@ import grammar from "../../../editors/vscode/syntaxes/lina.tmLanguage.json";
 import { createHighlighter, type DecorationItem, type LanguageRegistration } from "shiki";
 import Site from "../layouts/Site.astro";
 import Icon from "../components/Icon.astro";
-import Gauge from "../components/Gauge.astro";
-import Odometer from "../components/Odometer.astro";
-import { withBase } from "../site.mjs";
+import Tool from "../components/Tool.astro";
+import { headline, withBase } from "../site.mjs";
 import { version } from "../generated/downloads.json";
 import { reports } from "../benchmarks.mjs";
+import { streaming } from "../lib/benchmark-summary";
+import { brew } from "../lib/install.mjs";
 import { featured } from "../lib/samples.mjs";
-import { cases, formats as pages, hosts, journeys, shapes } from "../lib/voyage.mjs";
+import { formats, hosts, mappings, mistakes } from "../lib/home.mjs";
+import { pack } from "../lib/workspace.mjs";
 import catalogue from "../generated/functions.json";
-import formats from "../generated/formats.json";
 import { lessons } from "../lessons/index.mjs";
-import "@fontsource/instrument-serif/latin-400-italic.css";
 import "../styles/home.css";
-import "../styles/voyage.css";
 
 const highlighter = await createHighlighter({
   themes: ["github-light", "github-dark-dimmed"],
-  langs: [{...grammar, name:"lina"} as LanguageRegistration, "json", "xml", "csv", "yaml"],
+  langs: [{...grammar, name:"lina"} as LanguageRegistration, "json", "xml", "yaml", "java", "sh", "text"],
 });
 const code = (text: string, lang: string, decorations: DecorationItem[] = []) => highlighter.codeToHtml(text.trimEnd(), {
-  lang, themes: { light:"github-light", dark:"github-dark-dimmed" }, defaultColor: false, decorations,
-  colorReplacements: { "github-light": { "#d73a49":"#ad3021" } },
+  // The CSV grammar gives each column its own color, which means nothing here.
+  lang: lang === "csv" ? "text" : lang, themes: { light:"github-light", dark:"github-dark-dimmed" }, defaultColor: false, decorations,
+  colorReplacements: {
+    "github-light": { "#d73a49":"#4a3fc4", "#22863a":"#1c7a33" },
+    "github-dark-dimmed": { "#f47067":"#aaa5ff", "#f69d50":"#7fdfe8" },
+  },
 });
+/** Text with `code` in backticks. */
+const prose = (text: string) => text.replace(/`([^`]+)`/g,"<code>$1</code>");
 
 type Mark = [text: string, nth?: number];
 type Move = { from?: Mark; via: Mark; to?: Mark; refuse?: Mark };
@@ -38,203 +43,208 @@ function marks(source: string) {
     for (let i=0; i<=nth; i++) start = source.indexOf(text,start+1);
     if (start < 0) throw new Error(`The home page example has no “${text}” (${nth})`);
     const id = `${kind}${start}`;
-    found.set(id,{ start, end:start+text.length, properties:{ [`data-${kind}`]:id }, alwaysWrap:true });
+    found.set(id,{ start, end:start+text.length, properties:{ "data-mark":id }, alwaysWrap:true });
     return id;
   } };
 }
 
-const samples = Object.keys(journeys).map(key => {
-  const {id, project, expected} = featured.find(sample => sample.id === key)!;
+const examples = Object.entries(mappings as unknown as Record<string,{ note: string; moves: Move[] }[]>).map(([id,steps]) => {
+  const { project, expected } = featured.find(sample => sample.id === id)!;
   const input = project.inputs[0];
   const from = input.mime.split("/")[1];
   const to = project.script.match(/^output application\/(\w+)/)![1];
   const output = (typeof expected === "string" ? expected : JSON.stringify(expected,null,2)).trimEnd();
   const [source,script,target] = [input.text,project.script,output].map(marks);
-  const { from: sender, to: receiver, steps } = journeys[id as keyof typeof journeys] as { from: string; to: string; steps: { note: string; moves: Move[] }[] };
   const route = steps.map(({moves}) => moves.map(move => ({
     from: source.add(move.from,"from"), refuse: source.add(move.refuse,"refuse"),
     via: script.add(move.via,"via"), to: target.add(move.to,"to"),
   })));
-  return { id, from, to, sender, receiver, route, notes: steps.map(step => step.note), script: code(project.script,"lina",script.list()),
-    input: code(input.text,from,source.list()), result: code(output,to,target.list()) };
+  return { id, from: from.toUpperCase(), to: to.toUpperCase(), shapes: `${from}-${to}`, route, notes: steps.map(step => step.note),
+    input: code(input.text,from,source.list()), script: code(project.script,"lina",script.list()), output: code(output,to,target.list()) };
 });
-const manifests = shapes.map(({id, system, lang, project, expected}) => ({
-  id, system, name: pages[id as keyof typeof pages][0], script: code(project.script,"lina"), output: code(expected,lang),
+
+const outputs = formats.map(({id, name, lang, project, expected}) => ({
+  id, name, link: withBase(`/playground/#${pack(project)}`), script: code(project.script,"lina"),
+  output: typeof expected === "string" ? code(expected,lang!) : undefined, cells: expected as (string|number)[][],
 }));
+
+const wrong = (text: string, className: string) => {
+  const start = mistakes.script.indexOf(text);
+  return { start, end: start+text.length, properties: { class: className }, alwaysWrap: true };
+};
+const typed = code(mistakes.script,"lina",[wrong(mistakes.cause,"cause"),wrong(mistakes.flaw,"flaw")]);
+const runs = hosts.map(([name,runtime,detail,page,lang,text]) => ({ name, runtime, detail, page, snippet: code(text,lang) }));
 highlighter.dispose();
 
+const { bench, version: measured } = reports[0];
+const stream = bench.workloads.find(item => item.id === "json-stream");
+if (!stream || !("rows" in stream) || typeof stream.rows !== "number") {
+  throw new Error("Missing JSON streaming workload or order count");
+}
+const orders = stream.rows.toLocaleString("en-US");
+const cases = streaming(bench);
+const slowest = Math.max(...cases.flatMap(item => item.rows.map(row => row.medianMs)));
+const amount = (value: number) => value.toLocaleString("en-US",{maximumFractionDigits: value < 100 ? 1 : 0});
+const trials = bench.workloads.filter(item => cases.some(({id}) => id === item.id)).map(item => item.results.lina.runs.length);
+const benchmark = withBase(`/benchmarks/cli/?workload=${stream.id}#explorer`);
+
 const functions = catalogue.filter(item => !item.constant).length;
-const cards = [
-  ["compass", "Interactive tutorial", `${lessons.length} short exercises in the browser that check your answers.`, "/tutorial/"],
-  ["function", "Function reference", `All ${functions} functions, searchable by name or signature, each with an example.`, "/reference/"],
-  ["book-open-text", "Documentation", "The language, the data formats, schema validation and embedding.", "/docs/"],
-  ["terminal-window", "Command line", "The lina command and the language server for macOS, Linux and Windows.", "/download/"],
+const starts = [
+  ["Quickstart", "The syntax, typed inputs, formats and tests on one page.", "/getting-started/quickstart/"],
+  ["Tutorial", `${lessons.length} short exercises in the browser that check your answers.`, "/tutorial/"],
+  ["Functions", `All ${functions} functions, searchable by name or signature, each with an example.`, "/reference/"],
+  ["Download", "The `lina` command for macOS, Linux and Windows.", "/download/"],
 ];
-const plan = [["hero","Overview"],["manifest","Script"],["formats","Formats"],["cockpit","Engine"],["hosts","Runtimes"],["landing","Start"]];
-const { bench } = reports[0];
-const stream = bench.workloads.find(item => item.id === "json-stream")!;
-const { medianMs, rssMib } = stream.results.lina;
-const speed = Math.round(stream.inputMib/medianMs*1000);
 ---
 <Site home title="Lina: a typed language for transforming data"
-      description={`Convert between ${formats.length} data formats, including JSON, XML, CSV, Excel and Avro. Use Lina from the command line or in Java, Node.js and Python applications.`}>
-  <script is:inline slot="head">
-    // The live flight needs motion and WebGL. Phones play films of it, and everyone else gets the illustrated page.
-    // The recorder of these films (scripts/clips.mjs) asks for the live flight with ?live.
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && window.WebGL2RenderingContext) {
-      document.documentElement.dataset.flight = "boarding";
-      if (matchMedia("(pointer: coarse)").matches && Math.min(screen.width,screen.height) < 700 && location.search !== "?live") document.documentElement.dataset.film = "";
-    }
-  </script>
-  <canvas id="flight" aria-hidden="true"></canvas>
-  <div id="clips" data-films={withBase("/flight/")} aria-hidden="true"></div>
-
-  <section class="sky" aria-labelledby="headline" data-beat="hero" id="hero">
-    <div class="landscape" style={`--day:url(${withBase("/flight-day.webp")});--night:url(${withBase("/flight-night.webp")})`}></div>
-    <div class="hero-content page-width">
-      <div class="hero-copy">
-        <p class="status"><a href={withBase("/reference/changelog/")}>Lina {version}</a> · Apache 2.0</p>
-        <h1 id="headline"><span class="title-line"><span>Give every system</span></span> <span class="title-line"><span>the data it <em>expects.</em></span></span></h1>
-        <p>Lina is an open-source, typed language for transforming data. Convert between {formats.length} formats from the command line or in your Java, Node.js and Python applications.</p>
-        <div class="hero-actions">
-          <a class="pill primary" href={withBase("/playground/")}>Open playground<Icon name="arrow-up-right" weight="bold" size={18}/></a>
-          <a class="pill quiet" href="#hosts">See where it runs</a>
-        </div>
-      </div>
-      <button type="button" id="barrel-roll" aria-label="Make the plane roll"></button>
-    </div>
-    <a class="descend" href="#manifest"><span>See a script</span><Icon name="arrow-down" weight="bold" size={18}/></a>
-  </section>
-
-  <section class="leg manifest" aria-labelledby="showcase-title" data-beat="manifest" id="manifest">
-    <div class="stop read-width">
-      <div class="showcase-top">
-        <h2 id="showcase-title">One small <em>script.</em></h2>
-        <div class="format-switch" role="group" aria-label="Example transformation">
-          {samples.map((sample,i) => (
-            <button type="button" data-choice={sample.id} aria-pressed={i===0?"true":"false"}>
-              {sample.from.toUpperCase()} <Icon name="arrow-right" size={16} weight="bold"/> {sample.to.toUpperCase()}
-            </button>
-          ))}
-        </div>
-      </div>
-      {samples.map((sample,i) => (
-        <div class="desk" data-demo={sample.id} data-route={JSON.stringify(sample.route)} hidden={i!==0}>
-          <div class="sheet in">
-            <strong>{sample.sender} <span>{sample.from.toUpperCase()}</span></strong>
-            <div set:html={sample.input}/>
-          </div>
-          <div class="sheet script">
-            <strong><img src={withBase("/favicon.svg")} alt="" width="29" height="22"/>{sample.id}.lina</strong>
-            <div set:html={sample.script}/>
-          </div>
-          <div class="sheet out">
-            <strong>{sample.receiver} <span>{sample.to.toUpperCase()}</span></strong>
-            <div set:html={sample.result}/>
-          </div>
-          <div class="log">
-            <ol>{sample.notes.map(note => <li>{note}</li>)}</ol>
-            <a class="action" href={withBase(`/playground/#example=${sample.id}`)}>Open in playground <Icon name="arrow-up-right" size={16} weight="bold"/></a>
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="leg formats" aria-labelledby="formats-title" data-beat="formats" id="formats">
-    <div class="stops" aria-hidden="true">
-      <svg><path/></svg>
-      {manifests.map(item => <span data-system={item.id}><b>{item.system}</b> {item.name}</span>)}
-    </div>
-    <div class="stop page-width">
-      <div class="formats-copy">
-        <h2 id="formats-title">One order,<br/>every <em>system.</em></h2>
-        <p>Lina reads and writes {formats.length} formats. The output line picks the one that the receiving system reads.</p>
-        <div class="proofs">
-          {manifests.map((item,i) => (
-            <div class="sheet proof" data-shape={item.id} hidden={i!==0}>
-              <strong>{item.system} <span>{item.name}</span></strong>
-              <div set:html={item.script}/>
-              <div set:html={item.output}/>
-            </div>
-          ))}
-        </div>
-      </div>
-      <ul class="rack" aria-label="Data formats">
-        {Object.entries(pages).map(([id,[name,page]]) => (
-          <li><a href={withBase(`/formats/${page}/`)} data-format={id}>{name}</a></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="leg cockpit" aria-labelledby="cockpit-title" data-beat="cockpit" id="cockpit">
-    <div class="stop">
-      <div class="cockpit-copy read-width">
-        <h2 id="cockpit-title">Small language. Serious <em>engine.</em></h2>
-        <p>Lina is written in Rust. Every run has limits, a deadline and a sandbox. Large inputs stream through in constant memory.</p>
-      </div>
-      <div class="dashboard">
-        <div class="instruments">
-          <Gauge value={speed} max={600} major={100} unit="MiB/s" name="JSON throughput" caption={`${Math.round(stream.inputMib)} MiB of JSON orders filtered in ${Math.round(medianMs)} ms, start-up included.`}/>
-          <Gauge value={rssMib!} max={50} major={10} unit="MiB" name="Peak memory" caption="In the same run. The input streams through."/>
-          <Odometer value={cases} unit="test cases" name="Test corpus" caption="Each case compares a script with its expected result or error."/>
-          <Odometer value={functions} unit="functions" name="Standard library" caption="Every function is documented with an example."/>
-        </div>
-        <p class="calibration">Lina {reports[0].version} on an {bench.hardware.cpu}. <a href={withBase("/benchmarks/")}>All benchmarks</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="departures" id="hosts" aria-labelledby="departures-title" data-cover>
-    <div class="read-width">
-      <div class="departures-top">
-        <h2 id="departures-title">One engine, every <em>runtime.</em></h2>
-        <p>Compile a script once and reuse it for every request, from the application you already have.</p>
-      </div>
-      <div class="board">
-        <div class="board-head" aria-hidden="true"><span>Runtime</span><span>Requires</span><span>Package</span></div>
-        <ul>
-          {hosts.map(([name,needs,packageName,page]) => (
-            <li><a href={withBase(`/embedding/${page}/`)}>
-              <span class="sr-only">{name}{needs === "any" ? "" : ` ${needs}`}, package {packageName}</span>
-              <span class="flaps" aria-hidden="true">{[...name.toUpperCase().padEnd(12)].map(char => <i>{char}</i>)}</span>
-              <span class="flaps small" aria-hidden="true">{[...needs.toUpperCase().padEnd(5)].map(char => <i>{char}</i>)}</span>
-              <span class="package" aria-hidden="true">{packageName}</span>
-              <Icon name="arrow-right" size={20} weight="bold"/>
-            </a></li>
-          ))}
-        </ul>
-      </div>
-      <p class="notice">The packages are not in the public registries yet. Each guide shows how to build its package from source. <a href={withBase("/embedding/")}>All hosts and connectors</a></p>
-    </div>
-  </section>
-
-  <section class="leg landing" aria-labelledby="explore-title" data-beat="landing" id="landing">
-    <div class="page-width landing-grid">
-      <div class="learn-intro">
-        <h2 id="explore-title">Try <em>Lina.</em></h2>
+      description={`Convert between ${formats.length} data formats, including JSON, XML, CSV, Excel and Avro. Use Lina on the command line or in MuleSoft, Quarkus and Apache Camel.`}>
+  <section class="hero page-width" aria-labelledby="headline">
+    <div class="intro">
+      <p class="release"><a href={withBase("/reference/changelog/")}>Lina {version}</a> · Apache 2.0</p>
+      <h1 id="headline">{headline.map(line => <span>{line} </span>)}</h1>
+      <p class="lead">Lina is an open-source, typed language for transforming data. It converts between {formats.length} formats on the command line and in MuleSoft, Quarkus and Apache Camel.</p>
+      <div class="actions">
         <a class="pill primary" href={withBase("/playground/")}>Open playground<Icon name="arrow-up-right" weight="bold" size={18}/></a>
+        <div class="install"><code>{brew}</code><Tool id="copy-install" icon="copy" label="Copy the Homebrew command"/></div>
       </div>
-      <div class="destinations">
-        {cards.map(([icon,title,description,link])=>
-          <a href={withBase(link)}>
-            <Icon name={icon} size={30} weight="duotone"/>
-            <span><strong>{title}</strong>{description}</span>
-            <Icon name="arrow-right" size={22} weight="bold"/>
-          </a>
-        )}
-      </div>
-      <p class="credit"><a href={withBase("/licenses/")}>Landscape data</a>: © swisstopo, © OpenStreetMap contributors</p>
+    </div>
+    <div class="scene">
+      <button type="button" class="machine" id="machine" data-pictures={withBase("/cogs/")}>
+        <span class="sr-only">Speed up the machine: </span>
+        <img src={withBase(`/cogs/${examples[0].shapes}.webp`)} alt="" width="1360" height="920" fetchpriority="high"/>
+        <b data-label="from">{examples[0].from}</b> <b>Lina</b> <b data-label="to">{examples[0].to}</b>
+      </button>
+      <button type="button" class="icon-button" id="pause" title="Pause the machine" aria-label="Pause the machine"><Icon name="pause" weight="fill" size={16}/><Icon name="play" weight="fill" size={16}/></button>
     </div>
   </section>
 
-  <div class="flight-plan">
-    <nav aria-label="Sections">
-      {plan.map(([id,label]) => <a href={`#${id}`} data-stop={id}><span>{label}</span></a>)}
-    </nav>
-    <button type="button" id="hold" aria-pressed="false" aria-label="Pause the animation" title="Pause the animation"><Icon name="pause" weight="fill" size={15}/><Icon name="play" weight="fill" size={15}/></button>
-  </div>
+  <section class="example page-width" aria-label="Example scripts" id="example">
+    <div class="bar">
+      <div class="choices" role="group" aria-label="Example">
+        {examples.map((item,i) => (
+          <button type="button" data-choice={item.id} aria-pressed={i===0?"true":"false"}>{item.from}<Icon name="arrow-right" size={14} weight="bold"/>{item.to}</button>
+        ))}
+      </div>
+    </div>
+    {examples.map((item,i) => (
+      <div data-example={item.id} data-from={item.from} data-to={item.to} data-shapes={item.shapes} data-route={JSON.stringify(item.route)} hidden={i!==0}>
+        <div class="panes">
+          <svg aria-hidden="true"></svg>
+          <figure class="pane"><figcaption>Input <span>{item.from}</span></figcaption><div class="code" set:html={item.input}/></figure>
+          <figure class="pane navy"><figcaption>{item.id}.lina <a href={withBase(`/playground/#example=${item.id}`)}>Open in playground<Icon name="arrow-up-right" size={14} weight="bold"/></a></figcaption><div class="code" set:html={item.script}/></figure>
+          <figure class="pane"><figcaption>Output <span>{item.to}</span></figcaption><div class="code" set:html={item.output}/></figure>
+        </div>
+        <ol class="notes">
+          {item.notes.map(note => <li><button type="button" aria-pressed="false"><span set:html={prose(note)}/></button></li>)}
+        </ol>
+      </div>
+    ))}
+  </section>
+
+  <section class="part page-width" aria-labelledby="check-title" id="check">
+    <div class="about">
+      <h2 id="check-title">Check scripts and data</h2>
+      <p set:html={prose("Declare the types of the input. `lina check` validates the script against them, and every run validates the data.")}/>
+      <figure class="pane navy"><figcaption>warehouse.lina</figcaption><div class="code" set:html={typed}/></figure>
+    </div>
+    <div class="mistakes">
+      <h3>A mistake in the script</h3>
+      <p set:html={prose(`The price can be missing, so the multiplication is an error. \`${mistakes.repair}\` fixes it.`)}/>
+      <pre class="terminal" tabindex="0" role="region" aria-label="Output of lina check"><span>lina check warehouse.lina</span>{"\n"}{mistakes.check.error}</pre>
+      <div class="data-mistake">
+        <div>
+          <h3>A mistake in the data</h3>
+          <p set:html={prose("The second item in `order.json` has a quantity that isn’t a number.")}/>
+          <pre class="terminal" tabindex="0" role="region" aria-label="Output of lina run"><span>lina run -f warehouse.lina -i payload=order.json</span>{"\n"}{mistakes.run.error}</pre>
+        </div>
+        <img src={withBase("/cogs/misfit.webp")} alt="" width="900" height="640" loading="lazy"/>
+      </div>
+    </div>
+  </section>
+
+  <section class="part page-width" aria-labelledby="formats-title" id="formats">
+    <div class="about">
+      <h2 id="formats-title">{formats.length} data formats</h2>
+      <p set:html={prose("The `output` line of a script sets the format. Select a format to see the same two order lines in it.")}/>
+      <div class="shapes" aria-hidden="true">
+        {outputs.map((item,i) => <img data-shape={item.id} data-shown={i===0||undefined} src={withBase(`/cogs/${item.id}.webp`)} alt="" width="480" height="480" loading="lazy"/>)}
+      </div>
+    </div>
+    <div class="formats">
+      <div class="names" role="group" aria-label="Data format" style={`--pieces:url(${withBase("/cogs/pieces.webp")});--count:${outputs.length}`}>
+        {outputs.map((item,i) => <button type="button" data-format={item.id} aria-pressed={i===0?"true":"false"}><i style={`--n:${i}`}></i>{item.name}</button>)}
+      </div>
+      <div class="views">
+        {outputs.map((item,i) => (
+          <div data-view={item.id} data-shown={i===0||undefined}>
+            <figure class="pane navy"><figcaption>Script <a href={item.link}>Open in playground<Icon name="arrow-up-right" size={14} weight="bold"/></a></figcaption><div class="code" set:html={item.script}/></figure>
+            <figure class="pane"><figcaption>Output <span>{item.name}</span></figcaption>
+              {item.output ? <div class="code" set:html={item.output}/> : (
+                <div class="code"><table class="cells"><tbody>{item.cells.map((row,n) => (
+                  <tr><th scope="row">{n+1}</th>{row.map(cell => <td data-number={typeof cell === "number"}>{cell}</td>)}</tr>
+                ))}</tbody></table></div>
+              )}
+            </figure>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="part page-width" aria-labelledby="hosts-title" id="hosts">
+    <div class="about">
+      <h2 id="hosts-title">Where Lina runs</h2>
+      <p>Use the same script file in your terminal, a Mule flow or a Java application.</p>
+    </div>
+    <ul class="hosts">
+      {runs.map(run => (
+        <li>
+          <div>
+            <h3>{run.name}{run.runtime && <small> {run.runtime}</small>}</h3>
+            <p>{run.detail}</p>
+            <a class="inline-link" href={withBase(run.page)} aria-label={`${run.name} guide`}>Guide <Icon name="arrow-right" size={16}/></a>
+          </div>
+          <div class="code" set:html={run.snippet}/>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="part page-width" aria-labelledby="speed-title" id="speed">
+    <div class="about">
+      <h2 id="speed-title">{orders} orders in {Math.round(stream.results.lina.medianMs)} ms</h2>
+      <p>Lina is written in Rust. In streaming mode it processes one record at a time, so large files need little memory.</p>
+      <a href={benchmark} class="inline-link">Explore this benchmark <Icon name="arrow-right" size={16}/></a>
+    </div>
+    <div class="speed">
+      {cases.map(item => (
+        <table data-case={item.id}>
+          <caption>{item.title}{item.id === "ndjson-stream" && ", one record per line"}</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Time</th><th scope="col">Peak memory</th></tr></thead>
+          <tbody>
+            {item.rows.map(row => (
+              <tr data-tool={row.id} data-ms={row.medianMs}>
+                <th scope="row">{row.name}</th>
+                <td><div><i style={`--share:${row.medianMs/slowest}`}></i><Icon name="gear" weight="fill" size={22}/><span>{amount(row.medianMs)} ms</span></div></td>
+                <td>{amount(row.rssMib)} MiB</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+      <p class="replay"><button type="button" id="replay"><Icon name="arrow-counter-clockwise" weight="bold" size={16}/>Run again</button> The cogs roll for as long as each tool took.</p>
+      <p>Each tool filters {orders} orders ({stream.inputMib} MiB) and reads one record at a time. jaq, jq and Miller load a JSON array completely first, so they are compared on NDJSON, which the DataWeave command line doesn’t support. Median of {Math.min(...trials)} to {Math.max(...trials)} runs on an {bench.hardware.cpu} with Lina {measured}, including startup.</p>
+    </div>
+  </section>
+
+  <section class="part page-width" aria-labelledby="start-title" id="start">
+    <div class="about"><h2 id="start-title">Get started</h2></div>
+    <ul class="starts">
+      {starts.map(([title,description,page]) => (
+        <li><a href={withBase(page)}><strong>{title}</strong><span set:html={prose(description)}/><Icon name="arrow-right" size={20}/></a></li>
+      ))}
+    </ul>
+  </section>
 </Site>
 
 <script>

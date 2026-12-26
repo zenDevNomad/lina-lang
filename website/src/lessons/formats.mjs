@@ -7,7 +7,7 @@ export default {
   title: "Crossing formats", icon: "arrows-left-right",
   lessons: [
     {
-      id: "read-csv", title: "Read a CSV scale", guide: "formats/csv",
+      id: "read-csv", title: "Read a CSV scale",
       intro: "The warehouse scale exports a CSV file. Open the payload to see the column names on the first line and a reading on each later line.",
       concept: "The CSV reader makes an array of objects. Without a type declaration, even digits arrive as strings. The expression `text as Number` converts a numeric string for arithmetic.",
       task: "Return an array of weights as numbers. The JSON result should show digits without quotes.",
@@ -21,7 +21,7 @@ export default {
       ],
     },
     {
-      id: "typed-csv", title: "Keep the parcel ID", guide: "guide/script-structure/#typed-text-inputs",
+      id: "typed-csv", title: "Keep the parcel ID",
       intro: "The carrier rejects parcel 7. The label says 007. The scale sends the ID and the weight as CSV.",
       concept: "A declared input type tells the CSV reader how to read each column. A String keeps every digit. A Number lets you calculate the weight in kilograms.",
       task: "Change the type of id so the result keeps its leading zeros. Leave grams as a number.",
@@ -35,7 +35,7 @@ export default {
       ],
     },
     {
-      id: "write-csv", title: "Write a CSV manifest", guide: "formats/csv", mime: "application/csv",
+      id: "write-csv", title: "Write a CSV manifest", mime: "application/csv",
       intro: "Two parcels arrive as JSON. The dispatch desk needs a CSV file with uppercase cities and weights in kilograms.",
       concept: "The `output` line chooses a writer. With `application/csv`, each object becomes a row and its field names supply the column headings. The body still works with Lina values.",
       task: "Keep the column named kg and convert grams to kilos. There are 1,000 grams in one kilogram.",
@@ -49,7 +49,7 @@ export default {
       ],
     },
     {
-      id: "xml-selectors", title: "Read repeated XML tags", guide: "formats/xml",
+      id: "xml-selectors", title: "Read repeated XML tags",
       intro: "The old sorting machine sends XML. Its manifest has two parcel elements with the same name and a tracking number on each.",
       concept: "`.parcel` picks one element. `.*parcel` picks all siblings with that name. An attribute is a value inside a start tag, selected with `.@id`.",
       task: "Return the id attributes of every parcel under bag as an array of strings.",
@@ -63,7 +63,7 @@ export default {
       ],
     },
     {
-      id: "write-xml", title: "Write a luggage tag", guide: "formats/xml", mime: "application/xml",
+      id: "write-xml", title: "Write a luggage tag", mime: "application/xml",
       intro: "The printer wants one tag element. Its text is the city and its id attribute holds the tracking number.",
       concept: "An XML document needs one root element. In the output object, `tag @(id: value)` puts an attribute on that element. The value after the final colon supplies its content.",
       task: "Replace the placeholder id with the incoming tracking number. Leave the city as the text of the tag.",
@@ -77,7 +77,7 @@ export default {
       ],
     },
     {
-      id: "read", title: "Unwrap JSON inside JSON", guide: "reference/stdlib/lina-core/#read",
+      id: "read", title: "Unwrap JSON inside JSON", uses: "lina-core/read",
       intro: "Look closely at the backslashes in the payload. The sensor has placed a complete JSON document inside a string field.",
       concept: "`read(text, mime)` parses text using a named format. Its partner `write(value, mime)` produces encoded content. The MIME type tells Lina which format to use.",
       task: "The header has already parsed the inner document. Return only its temperature field, `celsius`.",
@@ -88,7 +88,7 @@ export default {
       cases: [check(8,{detail:'{"celsius":8,"hour":7}'}),check(-3,{detail:'{"celsius":-3}'})],
     },
     {
-      id: "ndjson", title: "Send one event per line", guide: "formats/ndjson", mime: "application/x-ndjson",
+      id: "ndjson", title: "Send one event per line", mime: "application/x-ndjson",
       intro: "The station sends a YAML list once an hour. A log viewer expects newline-delimited JSON, with a complete JSON object on each line.",
       concept: "The input tab’s format chooses the reader. A YAML list becomes an array. The NDJSON writer takes that array and emits one record per line, without surrounding brackets.",
       task: "Change only the output format. Send the two YAML records as NDJSON.",

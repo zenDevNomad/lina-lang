@@ -19,19 +19,19 @@ For local development, start with the [quickstart](website/src/content/docs/gett
 
 ## Installing
 
-[Download Lina 0.1.0](https://lina.ralsr.de/download/) for macOS, Linux or Windows. Each archive includes the CLI, language server, examples and license notices. [Verify the download](https://lina.ralsr.de/getting-started/installation/#verify-a-download) before running the tools.
-
-With Rust 1.95 or newer, you can build both tools from the tagged source.
+Install the `lina` command and `lina-lsp`, the language server for editors, with Homebrew on macOS or Linux:
 
 ```sh
-cargo install --locked --git https://github.com/zenDevNomad/lina-lang.git --tag v0.1.0 lina-cli lina-lsp
+brew install zendevnomad/tap/lina
 ```
 
-If you already have this checkout, use `cargo install --locked --path crates/lina-cli` and `cargo install --locked --path crates/lina-lsp`.
+For Windows, or without Homebrew, [download a signed archive](https://lina.ralsr.de/download/).
+
+To build both tools from this checkout, run `cargo install --locked --path crates/lina-cli` and `cargo install --locked --path crates/lina-lsp` with Rust 1.95 or newer.
 
 ## A quick example
 
-A warehouse scale sends parcel IDs and weights as CSV. The carrier needs JSON with the original ID and the weight in kilograms. [Try the example](https://lina.ralsr.de/playground/#example=parcel) or open the extracted download folder.
+This script converts CSV to JSON. [Open it in the playground](https://lina.ralsr.de/playground/#example=parcel).
 
 **`parcels.csv`**
 
@@ -68,7 +68,7 @@ The ID stays a string, so `007` keeps both leading zeros. The weight is a number
 
 ## Embedding
 
-The CLI and all bindings use the same engine. The [embedding guide](https://lina.ralsr.de/embedding/) (and [docs/hosts.md](docs/hosts.md)) covers the C ABI, Java, Spring Boot, Quarkus, Apache Camel, [MuleSoft](https://lina.ralsr.de/embedding/mulesoft/) ([mule-lina-connector](https://github.com/zenDevNomad/mule-lina-connector), bundled native `lina serve` workers for Anypoint Studio and Anypoint Code Builder), Node.js, Python and WebAssembly. Rust applications can use the [`lina` crate](crates/lina) directly.
+The CLI and all bindings use the same engine. [docs/hosts.md](docs/hosts.md) covers the C ABI, Java, Spring Boot, Quarkus, Apache Camel, [MuleSoft](https://lina.ralsr.de/embedding/mulesoft/) ([mule-lina-connector](https://github.com/zenDevNomad/mule-lina-connector), bundled native `lina serve` workers for Anypoint Studio and Anypoint Code Builder), Node.js, Python and WebAssembly. Rust applications can use the [`lina` crate](crates/lina) directly.
 
 ## Repository layout
 
