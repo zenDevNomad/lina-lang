@@ -34,12 +34,12 @@ fn prompt_bound() -> Duration {
 }
 
 /// The tests of this file run at once, but
-/// [`stopped_runs_end_within_the_bound_on_every_path`] and
+/// [`stopped_runs_end_within_the_bound_on_every_path`], [`deadlines_hold_under_contention`] and
 /// [`cancellation_at_random_moments_ends_runs_promptly`] measure runs alone
 /// on the machine: the others, many of which run 16 threads, would hold
 /// their runs up for hundreds of milliseconds (a debug build on 4 vCPUs,
 /// and a release build reading 64 MiB on 8). Every other test shares this
-/// lock, and those two hold it alone.
+/// lock, and the timing tests hold it alone.
 static TURNS: std::sync::RwLock<()> = std::sync::RwLock::new(());
 
 /// A test that runs alone among this file's tests.
@@ -605,7 +605,9 @@ fn a_raised_token_stops_every_run_that_shares_it() {
 /// same script finish.
 #[test]
 fn deadlines_hold_under_contention() {
-    let _heavy = heavy();
+    // The 16 workers supply the contention. Unrelated tests can otherwise
+    // stall them long enough to measure the scheduler instead of the deadline.
+    let _turn = alone();
     let timeout = Duration::from_millis(60);
     for phase in phases() {
         on_threads(THREADS, |thread| {
