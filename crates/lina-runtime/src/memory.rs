@@ -83,6 +83,11 @@ impl MemoryLimit {
         u64::try_from(now.wrapping_sub(self.start) as i64).unwrap_or(0)
     }
 
+    /// The bytes the run may still allocate.
+    pub(crate) fn left(&self) -> u64 {
+        self.max.saturating_sub(self.used())
+    }
+
     /// Fails with `LR010` once the run holds more than the limit. The
     /// values the run then drops are dropped on another thread
     /// ([`lina_value::DropScope`]).

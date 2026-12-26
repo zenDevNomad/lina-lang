@@ -302,6 +302,8 @@ pub struct Interp<'p> {
     /// Reuse the last dynamic pattern across rows, without retaining every distinct input.
     pub(crate) last_regex: std::cell::RefCell<Option<lina_value::RegexValue>>,
     trace: Vec<TraceFrame>,
+    /// The arrays that conditions look items up in (see `lookup`).
+    pub(crate) lookups: crate::lookup::Lookups,
 }
 
 /// Only defaults and locals require a private, writable frame.
@@ -377,6 +379,42 @@ fn operand_work(value: &Value) -> u64 {
         Value::Binary(bytes) => bytes.len() as u64,
         Value::Number(number) => number.heap_bytes(),
         _ => 0,
+    }
+}
+
+/// How many fields [`field_place`] follows. Each selector of a longer chain
+/// tries again from its end, so this also bounds that work and the nesting.
+const MAX_PLACE_FIELDS: u32 = 8;
+
+/// The value of a local or captured variable, or of a field in it
+/// (`item.meta.score`), where it is: evaluating the selectors one by one
+/// copies and drops every value on the way. `None` for any other node, and
+/// for a field of anything but an object or null or under a key with
+/// attributes, which the value would carry.
+fn field_place<'f>(node: &Node, frame: &'f Frame<'_>, fields: u32) -> Option<&'f Value> {
+    match node {
+        Node::Local(slot) => frame.slots.get(*slot as usize),
+        Node::Capture(index) => frame.captures.get(*index as usize),
+        Node::Select {
+            target,
+            selector: SelectorNode::Field(name),
+            modifier: lina_tree::SelectorModifier::None,
+            ..
+        } if fields > 0 => match field_place(target, frame, fields - 1)?.plain() {
+            Value::Null => Some(&lina_value::NULL),
+            Value::Object(object) => {
+                match object.get_entry(&name.name, name.namespace_uri.as_deref()) {
+                    None => Some(&lina_value::NULL),
+                    Some((key, value)) => key
+                        .attributes
+                        .as_ref()
+                        .is_none_or(|attributes| attributes.is_empty())
+                        .then_some(value),
+                }
+            }
+            _ => None,
+        },
+        _ => None,
     }
 }
 
@@ -467,6 +505,7 @@ impl<'p> Interp<'p> {
             random: None,
             last_regex: Default::default(),
             trace: Vec::new(),
+            lookups: Default::default(),
         }
     }
 
@@ -588,6 +627,7 @@ impl<'p> Interp<'p> {
             random: self.random.clone(),
             last_regex: Default::default(),
             trace: Vec::new(),
+            lookups: Default::default(),
             ..*self
         };
         let result = call(&mut child);
@@ -676,6 +716,25 @@ impl<'p> Interp<'p> {
         } else {
             self.tick(steps)
         }
+    }
+
+    /// Counts the callbacks for `items` items that a builtin answered
+    /// without making them (see `lookup`), as [`Interp::tick`] and the calls
+    /// would. Returns false, and counts nothing, when making them would
+    /// reach the step or the depth limit.
+    pub(crate) fn count_skipped_calls(&mut self, items: usize) -> Result<bool> {
+        let limits = &self.options.limits;
+        // One step for the item and one for the call.
+        let steps = (items as u64).saturating_mul(2);
+        if self.depth >= limits.max_call_depth
+            || self.steps.saturating_add(steps) > limits.max_steps
+        {
+            return Ok(false);
+        }
+        self.peak_depth = self.peak_depth.max(self.depth + 1);
+        self.calls += items as u64;
+        self.tick(steps)?;
+        Ok(true)
     }
 
     /// Counts the size of a builtin's arguments (bytes of text and binary,
@@ -1924,6 +1983,11 @@ impl<'p> Interp<'p> {
                 modifier,
                 span,
             } => {
+                if self.options.probe.is_none()
+                    && let Some(value) = field_place(node, frame, MAX_PLACE_FIELDS)
+                {
+                    return Ok(value.clone());
+                }
                 let value_only = matches!(modifier, lina_tree::SelectorModifier::None);
                 let result = self.select(target, selector, frame, *span, value_only);
                 select::apply_modifier(result, *modifier, *span)
@@ -2430,12 +2494,52 @@ impl<'p> Interp<'p> {
             other => match other.items() {
                 Some(items) => {
                     let mut kept = Vec::new();
-                    for (index, item) in items.iter().enumerate() {
-                        self.tick(1)?;
-                        frame.slots[slot as usize] = item.clone();
-                        frame.slots[slot as usize + 1] = Value::from(index);
-                        if self.filter_condition(condition, frame, span)? {
+                    let array = match other {
+                        Value::Array(items) => Some(items),
+                        _ => None,
+                    };
+                    let hits = match array {
+                        Some(items) => crate::lookup::hits(
+                            self,
+                            frame.template,
+                            condition,
+                            slot,
+                            |node| match node {
+                                Node::Local(local) => frame.slots.get(*local as usize),
+                                Node::Capture(index) => frame.captures.get(*index as usize),
+                                _ => None,
+                            },
+                            items,
+                        )?,
+                        None => None,
+                    };
+                    if let (Some(items), Some(hits)) = (array, hits) {
+                        // The items before `next` are done.
+                        let mut next = 0;
+                        for (index, item) in hits.items(items) {
+                            self.tick_range(index + 1 - next)?;
+                            next = index + 1;
+                            if hits.more() {
+                                frame.slots[slot as usize] = item.clone();
+                                frame.slots[slot as usize + 1] = Value::from(index);
+                                if !self.filter_condition(condition, frame, span)? {
+                                    continue;
+                                }
+                            }
                             kept.push(item.clone());
+                        }
+                        self.tick_range(items.len() - next)?;
+                    } else {
+                        for (index, item) in items.iter().enumerate() {
+                            self.tick(1)?;
+                            frame.slots[slot as usize] = item.clone();
+                            frame.slots[slot as usize + 1] = Value::from(index);
+                            if self.filter_condition(condition, frame, span)? {
+                                kept.push(item.clone());
+                            }
+                        }
+                        if let Some(items) = array {
+                            crate::lookup::scanned(self, condition, items, items.len());
                         }
                     }
                     Ok(if kept.is_empty() {

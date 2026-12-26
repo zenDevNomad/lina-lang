@@ -1,0 +1,177 @@
+{
+  "wanted": [
+    {
+      "id": 1,
+      "region": "eu"
+    },
+    {
+      "id": 1.0,
+      "region": "us"
+    },
+    {
+      "id": "1",
+      "region": "eu"
+    },
+    {
+      "id": null
+    },
+    {
+      "id": 2,
+      "region": null
+    }
+  ],
+  "items": [
+    {
+      "ref": 1,
+      "region": "eu",
+      "active": false,
+      "qty": 1,
+      "n": 1
+    },
+    {
+      "ref": 2,
+      "region": "us",
+      "active": true,
+      "qty": 2,
+      "n": 2
+    },
+    {
+      "ref": "1",
+      "region": "eu",
+      "active": true,
+      "qty": 3,
+      "n": 3
+    },
+    {
+      "ref": null,
+      "region": "us",
+      "active": true,
+      "qty": 4,
+      "n": 4
+    },
+    {
+      "ref": 4,
+      "region": "eu",
+      "active": false,
+      "qty": 5,
+      "n": 5
+    },
+    {
+      "ref": 1,
+      "region": "us",
+      "active": true,
+      "qty": 6,
+      "n": 6
+    },
+    {
+      "ref": 1,
+      "region": "eu",
+      "active": true,
+      "qty": 7,
+      "n": 7
+    },
+    {
+      "ref": 2,
+      "region": "us",
+      "active": true,
+      "qty": 8,
+      "n": 8
+    },
+    {
+      "ref": "1",
+      "region": "eu",
+      "active": false,
+      "qty": 9,
+      "n": 9
+    },
+    {
+      "ref": null,
+      "region": "us",
+      "active": true,
+      "qty": 10,
+      "n": 10
+    },
+    {
+      "ref": 4,
+      "region": "eu",
+      "active": true,
+      "qty": 11,
+      "n": 11
+    },
+    {
+      "ref": 1,
+      "region": "us",
+      "active": true,
+      "qty": 12,
+      "n": 12
+    },
+    {
+      "ref": 1,
+      "region": "eu",
+      "active": false,
+      "qty": 13,
+      "n": 13
+    },
+    {
+      "ref": 2,
+      "region": "us",
+      "active": true,
+      "qty": 14,
+      "n": 14
+    },
+    {
+      "ref": "1",
+      "region": "eu",
+      "active": true,
+      "qty": 15,
+      "n": 15
+    },
+    {
+      "ref": null,
+      "region": "us",
+      "active": true,
+      "qty": 16,
+      "n": 16
+    },
+    {
+      "ref": 4,
+      "region": "eu",
+      "active": false,
+      "qty": 17,
+      "n": 17
+    },
+    {
+      "ref": 1,
+      "region": "us",
+      "active": true,
+      "qty": 18,
+      "n": 18
+    },
+    {
+      "ref": 1,
+      "region": "eu",
+      "active": true,
+      "qty": 19,
+      "n": 19
+    },
+    {
+      "ref": 2,
+      "region": "us",
+      "active": true,
+      "qty": 20,
+      "n": 20
+    },
+    {
+      "ref": 7,
+      "active": true,
+      "qty": 0,
+      "n": 21
+    },
+    {
+      "ref": 2,
+      "active": false,
+      "qty": 3,
+      "n": 22
+    }
+  ]
+}

@@ -381,3 +381,33 @@ fn the_limit_counts_from_the_start_of_each_run() {
     assert_eq!(output.bytes, b"1000");
     drop(held);
 }
+
+#[test]
+fn a_leaking_run_keeps_its_input_only_where_that_costs_no_memory() {
+    let rows = r#"{"id":1,"name":"a longer name than fits inline"},"#.repeat(20_000);
+    let payload = format!("[{}]", rows.trim_end_matches(','));
+    let held = |output: &str, options: &RunOptions, leak: bool| {
+        let script = Engine::new()
+            .compile(&format!("output {output}\n---\n{{n: sizeOf(payload)}}"))
+            .unwrap();
+        let inputs = Inputs::new().payload_bytes(payload.as_bytes(), "application/json");
+        let inputs = if leak { inputs.leak() } else { inputs };
+        let before = lina::CountingAllocator::current();
+        let mut out = Vec::new();
+        script.run_to(inputs, &mut out, options).unwrap();
+        assert!(String::from_utf8(out).unwrap().contains("20000"));
+        let after = lina::CountingAllocator::current();
+        (after.allocated_bytes - before.allocated_bytes)
+            .saturating_sub(after.freed_bytes - before.freed_bytes)
+    };
+    let free = RunOptions::default();
+    assert!(held("application/json", &free, true) > MIB);
+    for (output, options, leak) in [
+        ("application/json", &free, false),
+        ("application/xml", &free, true),
+        ("application/json", &limited(64 * MIB), true),
+    ] {
+        let held = held(output, options, leak);
+        assert!(held < MIB / 4, "{output} kept {held} bytes");
+    }
+}

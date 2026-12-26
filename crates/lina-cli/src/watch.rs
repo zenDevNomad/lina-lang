@@ -54,7 +54,7 @@ pub fn main(args: RunArgs) -> Exit {
         once.watch = false;
         // `--trace` has no effect with `--watch`.
         once.trace = false;
-        let exit = crate::run::main(once);
+        let exit = crate::run::once(once, false);
         if args
             .output
             .as_deref()

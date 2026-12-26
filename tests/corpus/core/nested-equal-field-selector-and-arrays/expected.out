@@ -1,0 +1,109 @@
+[
+  {
+    "want": 9,
+    "selected": null,
+    "later": null,
+    "position": null,
+    "first": null,
+    "some": false,
+    "at": -1,
+    "count": 0,
+    "before": 19
+  },
+  {
+    "want": 3,
+    "selected": [
+      3,
+      9,
+      15
+    ],
+    "later": [
+      15
+    ],
+    "position": [
+      3
+    ],
+    "first": 3,
+    "some": true,
+    "at": 3,
+    "count": 3,
+    "before": 3
+  },
+  {
+    "want": 3.0,
+    "selected": [
+      3,
+      9,
+      15
+    ],
+    "later": [
+      15
+    ],
+    "position": [
+      3
+    ],
+    "first": 3,
+    "some": true,
+    "at": 3,
+    "count": 3,
+    "before": 3
+  },
+  {
+    "want": "3",
+    "selected": [
+      4,
+      10,
+      16
+    ],
+    "later": [
+      10,
+      16
+    ],
+    "position": null,
+    "first": 4,
+    "some": true,
+    "at": 4,
+    "count": 3,
+    "before": 4
+  },
+  {
+    "want": null,
+    "selected": [
+      5,
+      11,
+      17,
+      18
+    ],
+    "later": [
+      11,
+      17,
+      18
+    ],
+    "position": null,
+    "first": 5,
+    "some": true,
+    "at": 5,
+    "count": 4,
+    "before": 5
+  },
+  {
+    "want": null,
+    "selected": [
+      5,
+      11,
+      17,
+      18
+    ],
+    "later": [
+      11,
+      17,
+      18
+    ],
+    "position": null,
+    "first": 5,
+    "some": true,
+    "at": 5,
+    "count": 4,
+    "before": 5
+  }
+]

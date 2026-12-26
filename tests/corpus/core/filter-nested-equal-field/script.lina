@@ -1,0 +1,7 @@
+%lina 0.1
+output application/json
+---
+payload.wanted map (want) -> {
+  want: want.id,
+  found: (payload.items filter (item) -> item.ref == want.id) map $.n
+}

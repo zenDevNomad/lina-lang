@@ -13,6 +13,7 @@ use lina_value::{Items, Key, Number, Object, Range, Value};
 use crate::error::{Result, RuntimeError};
 use crate::eval::{Interp, expected};
 use crate::grow;
+use crate::lookup;
 use crate::registry::Effects;
 use crate::registry::Streaming;
 use crate::registry::{CORE, RegistryBuilder};
@@ -336,17 +337,15 @@ fn filter(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> 
             Ok(Value::string(out))
         }
         other => {
-            let Some(items) = other.items() else {
+            if other.items().is_none() {
                 return Err(no_overload("filter", args));
-            };
-            let mut out = grow::Items::new(interp);
-            for (index, item) in items.iter().enumerate() {
-                interp.tick(1)?;
-                let keep = interp.call(criteria, &[item.clone(), index_value(index)], span)?;
-                if truthy(&keep, "filter")? {
-                    out.push(item)?;
-                }
             }
+            let mut out = grow::Items::new(interp);
+            let test = |keep: &Value| truthy(keep, "filter");
+            lookup::matches(interp, criteria, other, 2, span, test, |_, item| {
+                out.push(item)?;
+                Ok(true)
+            })?;
             Ok(Value::array(out.into_vec()))
         }
     }

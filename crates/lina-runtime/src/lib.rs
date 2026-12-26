@@ -32,6 +32,7 @@ mod eval;
 pub mod grow;
 mod inputs;
 pub mod levels;
+mod lookup;
 pub mod memory;
 pub mod message;
 mod node;

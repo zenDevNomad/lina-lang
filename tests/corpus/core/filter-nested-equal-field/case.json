@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "filter",
+    "edge"
+  ],
+  "notes": "One criteria filters the same array repeatedly, which looks the items up in an index: the result is that of `==`, so 1 matches 1.0 but not \"1\", and null matches a missing field."
+}

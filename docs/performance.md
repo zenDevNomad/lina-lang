@@ -77,9 +77,13 @@ Before and after the fixes below, on the full-size inputs (fastest time, peak RS
 5. **String and number parsing byte by byte.** The JSON reader built each string in a fresh buffer, copied it into a `String` and again into the value. It reads an unescaped string directly from the input buffer when the whole string fits. Escapes and strings split across buffers use a shared scratch buffer. The reader also parses integers of up to 18 digits in place when it can see the delimiter.
 6. **Whole output buffered.** `lina run` built the complete output text in memory and then wrote it, which added about 1.5 times the output size to peak RSS: 38 MiB for a 20 MiB result. JSON output in UTF-8 now goes to stdout or the `-o` file in 64 KiB chunks (`lina_formats::write_to`, `Script::run_to`). The first MiB is held back, so a run that fails while writing a small output still writes nothing, as before. The JSON writer shares each key name and takes the next field, array item or range value as it writes. Only `duplicateKeyAsArray=true` needs to group fields before writing an object. The input values are dropped before writing starts, so whatever the result does not reference is freed.
 7. **Short calls in loops.** Each call to `contains(item.tags, "vip")` used to allocate a vector for the arguments. Builtins now borrow one or two arguments directly. A callback can also borrow the arguments for its local variables when the caller supplies every parameter and the body needs no extra slots.
+8. **Nested equality filters.** `users flatMap (user) -> products filter (product) -> product.ownerId == user.id` compared every product with every user. When a condition compares a field of the item with an outer value, a hash index of the array answers it (`crates/lina-runtime/src/lookup.rs`). It is built once the condition has tested as many items as the array has, in scans of at least 16 items on average. `filter`, the selector `[?(…)]`, `firstWith`, `some`, `indexWhere`, `countBy` and `splitWhere` use it. Of several conditions joined by `&&`, the index answers those the condition starts with: comparisons with outer values or constants, and Boolean fields. The conditions after them run for the matching items only. Any other condition, item or key takes the ordinary path, and results, errors, step counts and call depth do not change. See [Joins written as nested filters](#joins-written-as-nested-filters).
+9. **Copies of whole records to read a field.** `item.meta.score` took a counted reference to `item`, then to `meta`, and dropped both after reading `score`. A chain of plain field names on a parameter or local variable is now followed where the values are, and only the last one is copied (`field_place` in `crates/lina-runtime/src/eval.rs`). The 100 MB rollup takes about 7 % less time (890 to 833 ms).
+10. **Freeing the input before exiting.** `lina run` freed every record of the input and the result one by one, then ended. It now leaves them to the system (`Inputs::leak`), which takes another 16 % off that rollup (833 to 703 ms) and 10 to 15 % off runs on 4 to 9 MiB. The input is still freed before writing under `--max-memory` and for output formats that are built in memory (see finding 6), so peak memory does not change; `--watch` and hosts, whose process goes on, free everything.
 
 ## What remains
 
+- **Other quadratic lookups.** Only the comparisons a condition starts with use the index: `$.price > 50 && $.ownerId == user.id` tests every item, `$.ownerId == user.id && $.price > 50` does not. `every`, `partition`, `find`, `contains` and a function in a selector (`[? (p) -> …]`) still visit every item on each call.
 - **Memory per record.** Lina's peak RSS is about 4.5 times a materialized 100 MB JSON input (8.8 before the layout work below, 11.5 before that), 4.6 times an NDJSON input, 9.7 times an XML input and 12.8 times a CSV input. A target of 3× is not reachable with this layout; see [where the bytes go](#where-the-bytes-go).
 - **Single-use inputs are materialized unless the script streams.** Lina streams scripts the streaming planner recognizes (`lina stream-plan`; see [cli.md](cli.md#streaming)): `lina run` does so when the script declares `streaming=true` or `deferred=true` or with `--stream`, and hosts do so for stream inputs. Other scripts hold the whole input, even one they read only once.
 - **Materialized output.** A materialized run streams JSON output; XML, CSV and the other writers still build their whole output before writing it. Streamed runs write JSON, NDJSON, CSV and XML records as they go.
@@ -142,6 +146,47 @@ Memory does not grow with the payload: the 4 and 9 MB streaming gates use 7 MiB 
 Until 2026-10-29 `stream_ndjson_to_xml_100mb` ran at 1.26 to 1.29 times its baseline of 2,320 ms, close to the gate's 1.3. The baseline was right: the commit it was recorded on (`c295d4bd`) still runs in 2,325 ms, and the layout work of 2026-10-22 had taken the case to 1.9 s. Release builds of the commits between them, each timed as the fastest of 3 runs on the same payload, put the regression on `743331fb` (2026-10-27, "Remove no-op format options and silent conversions"): 1,907 ms on its parent, 2,908 ms on it.
 
 That commit made the XML writer check that every prefixed name is bound, and the check took the data path of its error as an argument: every start tag built that path (`key_segment` and `format!` for the element and its ancestors) and threw it away. It also made every encoded chunk test each character for the output charset, which the Unicode charsets never need. The writer now builds the path only for an error, and `Charset::first_unencodable` skips Unicode charsets and ASCII text. The case went from 2,971 to 1,965 ms with byte-identical output (fastest of 5, two interleaved rounds against the unchanged build, within 3 %), back below the 1.9 s it had reached; the gates were re-recorded afterwards, so the baselines name today's times.
+
+## Joins written as nested filters
+
+Measured on 2026-12-23 on the same machine, release build, fastest of 3 runs of `lina run`, start-up (about 9 ms) included. The payload holds as many users as the row count and nearly as many products; each case joins them on `product.ownerId == user.id` with nested `filter` calls. Every output is byte-identical to the earlier build's.
+
+| Case | Rows | Before | After |
+| --- | ---: | ---: | ---: |
+| Inner join | 500 | 44 ms | 13 ms |
+| Inner join | 2,000 | 480 ms | 17 ms |
+| Inner join | 4,000 | 1,883 ms | 18 ms |
+| Left join | 500 | 96 ms | 12 ms |
+| Left join | 2,000 | 1,304 ms | 20 ms |
+| Left join | 4,000 | 5,148 ms | 25 ms |
+| Outer join | 500 | 124 ms | 13 ms |
+| Outer join | 2,000 | 1,787 ms | 19 ms |
+| Outer join | 4,000 | 7,224 ms | 28 ms |
+
+With several conditions, on a payload of as many users as products (`p` is the product, `u` the user):
+
+| Criteria | Rows | Before | After |
+| --- | ---: | ---: | ---: |
+| `p.region == u.region && p.ownerId == u.id` | 1,000 | 167 ms | 15 ms |
+| `p.region == u.region && p.ownerId == u.id` | 4,000 | 2,452 ms | 19 ms |
+| `p.active && p.ownerId == u.id` | 4,000 | 2,315 ms | 16 ms |
+| `p.ownerId == u.id && p.price > 50` | 4,000 | 2,110 ms | 16 ms |
+| `p.region == u.region && p.price > u.min` (4 regions) | 4,000 | 3,229 ms | 1,673 ms |
+| `p.price > 50 && p.ownerId == u.id` (no index) | 4,000 | 2,550 ms | 2,557 ms |
+
+The other forms, with `p.ownerId == u.id` for each of 4,000 users over 4,000 products:
+
+| Form | Before | After |
+| --- | ---: | ---: |
+| `products[?($.ownerId == u.id)]` | 1,689 ms | 15 ms |
+| `products[?($.ownerId == u.id && $.price > 50)]` | 1,799 ms | 19 ms |
+| `firstWith` | 1,238 ms | 17 ms |
+| `some` | 1,215 ms | 18 ms |
+| `countBy` | 1,920 ms | 17 ms |
+
+Searches that stop at the first item build no index: 200,000 calls of `firstWith` that match at once took 98 ms before and 102 ms after.
+
+An array that is filtered twice takes as long as before, and one that is filtered once builds no index. The index takes up to about 129 bytes per item with a distinct key: filtering 300,000 items twice peaked at 96 instead of 59 MiB. Each criteria keeps one index, until it filters another array or the run ends. Under a memory limit, `filter` builds an index only when it fits in half of the memory left.
 
 ## CSV and XML readers
 

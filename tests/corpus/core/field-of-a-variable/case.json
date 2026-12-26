@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "selector",
+    "xml",
+    "edge"
+  ],
+  "notes": "Fields of a lambda's parameter are read where they are: a missing field or a field of null is null, a field of an array selects from its items, dates and periods have fields, a namespace restricts the name, the first of repeated names wins, and a value selected from XML keeps the attributes of its element."
+}

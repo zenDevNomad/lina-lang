@@ -519,6 +519,7 @@ version = "0.1.0"
 dependencies = [
  "digest",
  "encoding_rs",
+ "foldhash 0.1.5",
  "hmac",
  "jiff",
  "libm",

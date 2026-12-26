@@ -1,0 +1,9 @@
+%lina 0.1
+output application/json
+---
+payload.wanted map (want) -> {
+  want: want,
+  both: (payload.items filter (item) -> item.ref == want.id && item.region == want.region) map $.n,
+  active: (payload.items filter (item) -> item.active && item.ref == want.id) map $.n,
+  later: (payload.items filter (item) -> item.ref == want.id && 100 / item.qty > 20) map $.n
+}

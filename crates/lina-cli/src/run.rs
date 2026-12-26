@@ -38,8 +38,14 @@ pub fn main(args: RunArgs) -> Exit {
     if args.watch {
         return crate::watch::main(args);
     }
+    once(args, true)
+}
+
+/// Runs the script once. `ends` says that the process ends after the run,
+/// which then leaves its values to the system ([`Inputs::leak`]).
+pub(crate) fn once(args: RunArgs, ends: bool) -> Exit {
     let format = args.diagnostics.diagnostics;
-    match run(args) {
+    match run(args, ends) {
         Ok(()) => Exit::Ok,
         Err(diagnostic) => {
             diagnostic.eprint(format);
@@ -405,7 +411,7 @@ pub(crate) fn read_properties(paths: &[PathBuf]) -> Result<HashMap<String, Strin
     Ok(properties)
 }
 
-fn run(args: RunArgs) -> Result<(), Diagnostic> {
+fn run(args: RunArgs, ends: bool) -> Result<(), Diagnostic> {
     let script = match (args.file, args.script) {
         (Some(path), _) => ScriptSource::File(path),
         (None, Some(text)) => ScriptSource::Text(text),
@@ -473,6 +479,7 @@ fn run(args: RunArgs) -> Result<(), Diagnostic> {
         trace.phase("read", prepare_time);
         trace.stats(&lina::RunStats::default(), false, false);
     })?;
+    let inputs = if ends { inputs.leak() } else { inputs };
     let mut out = DeferredOutput::new(args.output.as_deref());
     let mut stats = lina::RunStats::default();
     let ran = if trace.on() {

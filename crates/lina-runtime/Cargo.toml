@@ -13,6 +13,7 @@ lina-tree = { path = "../lina-tree" }
 lina-value = { path = "../lina-value" }
 digest.workspace = true
 encoding_rs.workspace = true
+foldhash.workspace = true
 hmac.workspace = true
 jiff.workspace = true
 libm.workspace = true

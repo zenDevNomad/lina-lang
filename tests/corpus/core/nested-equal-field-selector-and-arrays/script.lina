@@ -1,0 +1,16 @@
+%lina 0.1
+import * from lina::core::Arrays
+output application/json
+var items = payload.items
+---
+payload.wanted map (want) -> {
+  want: want.id,
+  selected: items[?($.ref == want.id)].n,
+  later: items[?($.ref == want.id && $$ > 9)].n,
+  position: items[?($.ref == $$ && $.ref == want.id)].n,
+  first: (items firstWith (item, index) -> item.ref == want.id).n,
+  some: items some (item) -> item.ref == want.id,
+  at: items indexWhere (item) -> item.ref == want.id,
+  count: items countBy (item) -> item.ref == want.id,
+  before: sizeOf((items splitWhere (item) -> item.ref == want.id).l)
+}

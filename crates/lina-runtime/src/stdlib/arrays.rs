@@ -19,6 +19,7 @@ use lina_value::{Items, Key, Number, Object, Value};
 use crate::coerce;
 use crate::error::{Result, RuntimeError};
 use crate::eval::Interp;
+use crate::lookup;
 use crate::registry::RegistryBuilder;
 use crate::registry::Streaming;
 use crate::stdlib::util::arg_at;
@@ -250,19 +251,43 @@ fn required_items(
     }
 }
 
-/// Calls a one-parameter criteria on every item until `stop` matches its
-/// result, returning the index where it stopped.
-fn scan(
+/// The first item for which `criteria`, called with `given` arguments,
+/// returns true, and its index.
+fn first_match(
+    interp: &mut Interp<'_>,
+    criteria: &Value,
+    list: &Value,
+    given: usize,
+    span: Span,
+) -> Result<Option<(usize, Value)>> {
+    let mut first = None;
+    lookup::matches(
+        interp,
+        criteria,
+        list,
+        given,
+        span,
+        criterion,
+        |index, item| {
+            first = Some((index, item));
+            Ok(false)
+        },
+    )?;
+    Ok(first)
+}
+
+/// The index of the first item for which a one-parameter criteria returns
+/// false.
+fn first_failure(
     interp: &mut Interp<'_>,
     items: Items<'_>,
     criteria: &Value,
-    stop: bool,
     span: Span,
 ) -> Result<Option<usize>> {
     for (index, item) in items.iter().enumerate() {
         interp.tick(1)?;
         let result = interp.call(criteria, std::slice::from_ref(&item), span)?;
-        if criterion(&result)? == stop {
+        if !criterion(&result)? {
             return Ok(Some(index));
         }
     }
@@ -271,17 +296,14 @@ fn scan(
 
 fn count_by(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
     let criteria = callback("countBy", args, 1, 1)?;
-    let Some(items) = lazy_items(args, 0, "Array<T>")? else {
+    if lazy_items(args, 0, "Array<T>")?.is_none() {
         return Ok(Value::Null);
-    };
-    let mut count = 0usize;
-    for item in items.iter() {
-        interp.tick(1)?;
-        let result = interp.call(criteria, std::slice::from_ref(&item), span)?;
-        if criterion(&result)? {
-            count = count.saturating_add(1);
-        }
     }
+    let mut count = 0usize;
+    lookup::matches(interp, criteria, &args[0], 1, span, criterion, |_, _| {
+        count = count.saturating_add(1);
+        Ok(true)
+    })?;
     Ok(index_value(count))
 }
 
@@ -409,7 +431,7 @@ fn drop_while(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Val
     let Some(items) = slice_source(interp, args)? else {
         return Ok(Value::Null);
     };
-    let start = scan(interp, items, criteria, false, span)?.unwrap_or(items.len());
+    let start = first_failure(interp, items, criteria, span)?.unwrap_or(items.len());
     slice_result(interp, items, start, items.len())
 }
 
@@ -418,7 +440,7 @@ fn take_while(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Val
     let Some(items) = slice_source(interp, args)? else {
         return Ok(Value::Null);
     };
-    let end = scan(interp, items, criteria, false, span)?.unwrap_or(items.len());
+    let end = first_failure(interp, items, criteria, span)?.unwrap_or(items.len());
     slice_result(interp, items, 0, end)
 }
 
@@ -427,26 +449,26 @@ fn every(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
     let Some(items) = lazy_items(args, 0, "Array<T>")? else {
         return Ok(Value::Bool(true));
     };
-    let failed = scan(interp, items, criteria, false, span)?;
+    let failed = first_failure(interp, items, criteria, span)?;
     Ok(Value::Bool(failed.is_none()))
 }
 
 fn some(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
     let criteria = callback("some", args, 1, 1)?;
-    let Some(items) = lazy_items(args, 0, "Array<T>")? else {
+    if lazy_items(args, 0, "Array<T>")?.is_none() {
         return Ok(Value::Bool(false));
-    };
-    let found = scan(interp, items, criteria, true, span)?;
+    }
+    let found = first_match(interp, criteria, &args[0], 1, span)?;
     Ok(Value::Bool(found.is_some()))
 }
 
 fn index_where(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {
     let criteria = callback("indexWhere", args, 1, 1)?;
-    let Some(items) = lazy_items(args, 0, "Array<T>")? else {
+    if lazy_items(args, 0, "Array<T>")?.is_none() {
         return Ok(Value::Null);
-    };
-    Ok(match scan(interp, items, criteria, true, span)? {
-        Some(index) => index_value(index),
+    }
+    Ok(match first_match(interp, criteria, &args[0], 1, span)? {
+        Some((index, _)) => index_value(index),
         None => Value::Number(Number::from_i64(-1)),
     })
 }
@@ -458,7 +480,8 @@ fn split_where(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Va
     };
     // Without a match there is nothing to split before: everything stays
     // on the left, as with `splitAt` past the end.
-    let at = scan(interp, Items::Array(&items), criteria, true, span)?.unwrap_or(items.len());
+    let at = first_match(interp, criteria, &Value::Array(items.clone()), 1, span)?
+        .map_or(items.len(), |(index, _)| index);
     Ok(pair(
         "l",
         Value::array(items[..at].to_vec()),
@@ -472,14 +495,8 @@ fn first_with(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Val
     let Some(items) = items(interp, args, 0, "Array<T>")? else {
         return Ok(Value::Null);
     };
-    for (index, item) in items.iter().enumerate() {
-        interp.tick(1)?;
-        let result = interp.call(criteria, &[item.clone(), index_value(index)], span)?;
-        if criterion(&result)? {
-            return Ok(item.clone());
-        }
-    }
-    Ok(Value::Null)
+    let first = first_match(interp, criteria, &Value::Array(items), 2, span)?;
+    Ok(first.map_or(Value::Null, |(_, item)| item))
 }
 
 fn partition(interp: &mut Interp<'_>, args: &[Value], span: Span) -> Result<Value> {

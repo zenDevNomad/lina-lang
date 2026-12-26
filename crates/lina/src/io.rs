@@ -52,11 +52,23 @@ enum InputData<'a> {
 #[derive(Default)]
 pub struct Inputs<'a> {
     inputs: Vec<(String, InputData<'a>)>,
+    leak: bool,
 }
 
 impl<'a> Inputs<'a> {
     pub fn new() -> Inputs<'a> {
-        Inputs { inputs: Vec::new() }
+        Inputs::default()
+    }
+
+    /// Leaves the run's values allocated, for a process that ends after the
+    /// run: the system takes back a large input at once, and freeing it
+    /// value by value takes a noticeable part of the run. The input is
+    /// still freed before the output is written where that keeps the peak
+    /// memory down: under a memory limit, and for a format whose output is
+    /// built in memory.
+    pub fn leak(mut self) -> Inputs<'a> {
+        self.leak = true;
+        self
     }
 
     /// An input that is already a value.
@@ -355,6 +367,7 @@ impl Script {
         out: &mut dyn std::io::Write,
         mut stats: Option<&mut RunStats>,
     ) -> Result<String, Error> {
+        let leak = inputs.leak;
         let values = timed(
             &mut stats,
             |stats| &mut stats.read,
@@ -369,32 +382,35 @@ impl Script {
             Some(stats) => self.evaluate_with_stats(&values, options, stats),
             None => self.evaluate(&values, options),
         }?;
-        drop(values);
-        timed(
+        let (mime, props) = self.output_format();
+        if leak
+            && options.limits.max_memory_bytes == u64::MAX
+            && lina_formats::writes_as_it_goes(&mime, &props)
+        {
+            std::mem::forget(values);
+        } else {
+            drop(values);
+        }
+        let written = timed(
             &mut stats,
             |stats| &mut stats.write,
-            |_| self.write_result(&result, options, &watch, out),
-        )
+            |_| self.write_bounded(&result, &mime, props, options, &watch, out),
+        );
+        if leak {
+            std::mem::forget(result);
+        }
+        written.map(|()| mime)
     }
 
-    /// Writes a run's result in the output format, within the run's
-    /// output limits, deadline and cancellation.
-    fn write_result(
-        &self,
-        result: &Value,
-        options: &RunOptions,
-        watch: &lina_runtime::Watch,
-        out: &mut dyn std::io::Write,
-    ) -> Result<String, Error> {
-        let (mime, props) = match self.output() {
-            Some(output) => (
-                output.mime,
-                self.with_resources(properties(&output.properties)),
-            ),
+    /// The media type and writer properties of the script's output.
+    fn output_format(&self) -> (String, Properties) {
+        match self.output() {
+            Some(output) => {
+                let props = self.with_resources(properties(&output.properties));
+                (output.mime, props)
+            }
             None => (DEFAULT_OUTPUT.to_owned(), Properties::new()),
-        };
-        self.write_bounded(result, &mime, props, options, watch, out)?;
-        Ok(mime)
+        }
     }
 
     /// Writes a result in `mime` to `out`, within the output limits of

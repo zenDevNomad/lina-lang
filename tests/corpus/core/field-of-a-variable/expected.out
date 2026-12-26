@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "score": 9,
+      "year": 2024,
+      "keys": [
+        "x",
+        "y"
+      ],
+      "deep": null,
+      "captured": [
+        2
+      ]
+    },
+    {
+      "score": null,
+      "year": null,
+      "keys": null,
+      "deep": null,
+      "captured": [
+        3
+      ]
+    },
+    {
+      "score": null,
+      "year": null,
+      "keys": null,
+      "deep": null,
+      "captured": [
+        4
+      ]
+    }
+  ],
+  "xml": [
+    {
+      "first": "4",
+      "namespaced": "6",
+      "other": "7",
+      "attribute": "kg",
+      "carried": [
+        "kg",
+        null,
+        "1"
+      ]
+    }
+  ],
+  "repeated": 1,
+  "scalar": false
+}

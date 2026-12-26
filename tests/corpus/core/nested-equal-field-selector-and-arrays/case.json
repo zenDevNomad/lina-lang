@@ -1,0 +1,8 @@
+{
+  "tags": [
+    "filter",
+    "selector",
+    "edge"
+  ],
+  "notes": "One condition tests the same array repeatedly, which looks the items up in an index: `[?(…)]`, firstWith, some, indexWhere, countBy and splitWhere give what testing each item gives. `$$` is the position of the item, not an outer value."
+}

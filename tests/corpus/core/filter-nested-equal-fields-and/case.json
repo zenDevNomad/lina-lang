@@ -1,0 +1,7 @@
+{
+  "tags": [
+    "filter",
+    "edge"
+  ],
+  "notes": "Conditions joined by `&&` in a criteria that filters the same array repeatedly: the comparisons it starts with use an index, and the division after them runs for the matching items only, so the item with qty 0 never divides by zero."
+}

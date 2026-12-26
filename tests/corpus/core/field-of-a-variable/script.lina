@@ -1,0 +1,32 @@
+%lina 0.1
+import try from lina::Runtime
+ns n urn:n
+var doc = read("<r xmlns:n='urn:n'><a id='1'><b u='kg'>4</b><b u='g'>5</b><n:b>6</n:b></a><c><b>7</b></c></r>", "application/xml")
+var rows = [
+  { id: 1, meta: { score: 9, at: |2024-02-03| }, tags: [{ k: "x" }, { k: "y" }, { l: 1 }] },
+  { id: 2, meta: null, tags: null },
+  { id: 3 }
+]
+---
+{
+  rows: rows map ((row) -> {
+    score: row.meta.score,
+    year: row.meta.at.year,
+    keys: row.tags.k,
+    deep: row.meta.score2.a.b.c.d.e.f.g.h.i.j,
+    captured: [1] map ((one) -> row.id + one)
+  }),
+  xml: [doc.r] map ((r) -> {
+    first: r.a.b,
+    namespaced: r.a.n#b,
+    other: r.c.b,
+    attribute: r.a.b.@u,
+    carried: do {
+      var b = r.a.b
+      ---
+      [b.@u, b.@v, (r.a).@id]
+    }
+  }),
+  repeated: ((v) -> v.k)({ k: 1, k: 2 }),
+  scalar: try(() -> ((v) -> v.a.b)({ a: "text" })).success
+}
