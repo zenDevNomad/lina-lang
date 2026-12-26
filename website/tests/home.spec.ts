@@ -99,7 +99,7 @@ test("guides, benchmark and install command",async({page,context})=>{
 });
 
 test.describe.serial("with motion",()=>{
-  test.use({reducedMotion:"no-preference"});
+  test.use({reducedMotion:"no-preference",deviceScaleFactor:0.25});
   test("the hero goes through its shapes once and can be paused",async({page})=>{
     test.setTimeout(120000);
     await page.goto(url());
