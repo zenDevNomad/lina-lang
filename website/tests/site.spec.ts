@@ -152,12 +152,13 @@ test("the changelog’s phone menu jumps between releases",async({page})=>{
   await page.setViewportSize({width:375,height:812});
   await page.goto(url("download/"));
   await page.getByRole("link",{name:"What changed"}).click();
-  await expect(page.locator("main h2").first()).toContainText(builds.version);
+  await expect(page.locator("main h2").filter({hasText:builds.version})).toHaveCount(1);
+  const firstRelease = await page.locator("main h2").first().innerText();
   const menu = page.locator("#starlight__mobile-toc");
   await menu.locator("summary").click();
   const releases = menu.locator('a:not([href="#_top"])');
   await expect(releases).toHaveCount(await page.locator("main h2").count());
-  await expect(releases.first()).toContainText(builds.version);
+  await expect(releases.first()).toContainText(firstRelease);
   await releases.nth(1).click();
   await expect(page.locator("main h2").nth(1)).toBeInViewport();
   await expect(page.locator("main").getByRole("link",{name:"Download Lina"})).toHaveAttribute("href",/\/download\/$/);

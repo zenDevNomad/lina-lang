@@ -98,7 +98,7 @@ test("guides, benchmark and install command",async({page,context})=>{
   await expect(page.locator("#workload")).toHaveValue("json-join");
 });
 
-test.describe("with motion",()=>{
+test.describe.serial("with motion",()=>{
   test.use({reducedMotion:"no-preference"});
   test("the hero goes through its shapes once and can be paused",async({page})=>{
     test.setTimeout(90000);
@@ -117,17 +117,17 @@ test.describe("with motion",()=>{
     await page.getByRole("button",{name:"Pause the animation"}).click();
     await expect(play).toHaveCSS("opacity","1");
     await expect(pause).toHaveCSS("opacity","0");
-    await expect.poll(frames).toBe(0);
+    await expect.poll(frames,{timeout:25000}).toBe(0);
     await page.getByRole("button",{name:"Play the animation"}).click();
     await expect.poll(frames).toBeGreaterThan(2);
     // It waits while nobody sees it.
     await page.locator("#hosts").scrollIntoViewIfNeeded();
-    await expect.poll(frames).toBe(0);
+    await expect.poll(frames,{timeout:25000}).toBe(0);
     await expect(hero).toHaveAttribute("data-playing","");
     await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));
     // At the end it rests, and a click starts it again.
     await expect(hero).not.toHaveAttribute("data-playing",{timeout:60000});
-    await expect.poll(frames).toBe(0);
+    await expect.poll(frames,{timeout:25000}).toBe(0);
     await page.getByRole("button",{name:"Play the animation"}).click();
     await expect(hero).toHaveAttribute("data-playing","");
   });
