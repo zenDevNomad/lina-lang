@@ -10,6 +10,20 @@ editUrl: false
 
 [Download Lina](/lina/download/)
 
+## 0.2.0 (2026-12-26)
+
+Repeated filters can now look up matching records by key. Existing scripts keep the same results and language level. Leave `%lina 0.1` in your scripts and upgrade `lina` and `lina-lsp` together.
+
+### Faster joins and field access
+
+- A filter such as `products filter $.ownerId == user.id` inside a loop over users can build one index for the products. Filter selectors, `firstWith`, `some`, `indexWhere`, `countBy` and `splitWhere` share this optimization. Conditions joined by `&&` can narrow the matches further.
+- Reading a field such as `item.meta.score` from a local variable or parameter avoids copying the intermediate records.
+- A single `lina run` invocation can let the operating system reclaim values at exit. Watch mode and long-running hosts continue to free values between runs.
+
+### Rust embedding
+
+- `Inputs::leak` opts into retaining values until process exit. Use it only for a process that ends after one run.
+
 ## 0.1.0 (2026-12-22)
 
 Lina 0.1.0 is the first regular release. [Try a CSV to JSON mapping](https://lina.ralsr.de/playground/#example=parcel) or [download the CLI and language server](https://lina.ralsr.de/download/).

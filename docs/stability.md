@@ -4,7 +4,7 @@
 
 Lina follows [Semantic Versioning](https://semver.org/). A version such as `0.1.0` is a regular release. Before 1.0, patches such as `0.1.1` are for compatible fixes. A new minor version such as `0.2.0` can add features or break compatibility. The changelog lists each breaking change.
 
-A release candidate is a preview for testing a specific release. For example, `0.1.0-rc4` was the fourth preview of `0.1.0`. Use the regular release when it is available. The `%lina 0.1` line in a script selects a language level and stays the same across patch releases.
+Lina ships regular releases with three numeric version components. The `%lina 0.1` line in a script selects a language level and stays the same across patch releases.
 
 From 1.0:
 

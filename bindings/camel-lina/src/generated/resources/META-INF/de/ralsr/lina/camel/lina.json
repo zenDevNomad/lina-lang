@@ -11,7 +11,7 @@
     "supportLevel": "Preview",
     "groupId": "de.ralsr.lina",
     "artifactId": "camel-lina",
-    "version": "0.1.0-SNAPSHOT",
+    "version": "0.2.0-SNAPSHOT",
     "scheme": "lina",
     "extendsScheme": "",
     "syntax": "lina:resourceUri",

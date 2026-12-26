@@ -940,14 +940,14 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "lina-ast"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "lina-diagnostics",
 ]
 
 [[package]]
 name = "lina-capi"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "jiff",
  "lina-runtime",
@@ -959,7 +959,7 @@ dependencies = [
 
 [[package]]
 name = "lina-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "base64",
@@ -982,11 +982,11 @@ dependencies = [
 
 [[package]]
 name = "lina-diagnostics"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "lina-formats"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64",
  "encoding_rs",
@@ -1005,7 +1005,7 @@ dependencies = [
 
 [[package]]
 name = "lina-formatter"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "lina-ast",
  "lina-diagnostics",
@@ -1021,7 +1021,7 @@ dependencies = [
 
 [[package]]
 name = "lina-lexer"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "lina-diagnostics",
  "lina-syntax",
@@ -1029,7 +1029,7 @@ dependencies = [
 
 [[package]]
 name = "lina-lower"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "lina-ast",
  "lina-diagnostics",
@@ -1039,7 +1039,7 @@ dependencies = [
 
 [[package]]
 name = "lina-lsp"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "lina-ast",
@@ -1061,7 +1061,7 @@ dependencies = [
 
 [[package]]
 name = "lina-packages"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "sha2",
@@ -1072,7 +1072,7 @@ dependencies = [
 
 [[package]]
 name = "lina-parser"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "lina-ast",
  "lina-diagnostics",
@@ -1085,7 +1085,7 @@ dependencies = [
 
 [[package]]
 name = "lina-runtime"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "digest",
  "encoding_rs",
@@ -1114,7 +1114,7 @@ dependencies = [
 
 [[package]]
 name = "lina-schema"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "lina-tree",
  "regex",
@@ -1125,7 +1125,7 @@ dependencies = [
 
 [[package]]
 name = "lina-syntax"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "lina-diagnostics",
  "rowan",
@@ -1133,11 +1133,11 @@ dependencies = [
 
 [[package]]
 name = "lina-tree"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "lina-value"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bigdecimal",
  "fancy-regex",
@@ -1153,7 +1153,7 @@ dependencies = [
 
 [[package]]
 name = "lina-wasm"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64",
  "jiff",
@@ -1471,7 +1471,7 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "ralsr-lina"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cap-std",
  "jiff",
@@ -2534,7 +2534,7 @@ checksum = "9edde0db4769d2dc68579893f2306b26c6ecfbe0ef499b013d731b7b9247e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "base64",
