@@ -25,7 +25,7 @@ Add the following entry to `<dependencies>`.
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>lina-spring-boot-starter</artifactId>
-  <version>0.2.0</version>
+  <version>0.2.1</version>
 </dependency>
 ```
 
@@ -57,7 +57,7 @@ public class Orders {
 - **Input:** `LinaInput.json(text)` passes JSON, `LinaInput.of(bytes, "application/csv")` any other format, and `LinaInput.value(object)` a Java object. For more than one input, pass a `Map` of names and inputs, or call `evaluate(location, inputs)` to get Java objects back.
 - **Result:** `text()` or `bytes()` returns the output, and `mediaType()` its format.
 - **Caching:** each script is compiled on first use from any Spring resource location (`classpath:`, `file:`, …), cached and shared across threads. Call `evict(location)` to drop a cached script, or `script(location)` to access the compiled `LinaScript`. A missing resource throws `IllegalArgumentException`.
-- **Errors:** a script that fails to compile or run throws `LinaException`. `code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.2.0/docs/error-codes.md), and `line()` and `column()` the position in the script. Scripts that fail to compile are not cached.
+- **Errors:** a script that fails to compile or run throws `LinaException`. `code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.2.1/docs/error-codes.md), and `line()` and `column()` the position in the script. Scripts that fail to compile are not cached.
 
 The starter also provides `LinaEngine` and `LinaRunOptions` beans built from `lina.*`; define your own bean of the same type to replace any of them.
 

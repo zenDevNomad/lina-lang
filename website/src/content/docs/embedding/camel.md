@@ -25,7 +25,7 @@ For Camel Quarkus, add this dependency. For plain Apache Camel, change the artif
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>camel-quarkus-lina</artifactId>
-  <version>0.2.0</version>
+  <version>0.2.1</version>
 </dependency>
 ```
 
@@ -94,7 +94,7 @@ sets the body to:
 
 ### Compilation and errors
 
-Each endpoint compiles its script when it starts, so a broken script stops the route from starting. Failures at run time arrive as `de.ralsr.lina.LinaException` on the exchange, so `onException(LinaException.class)` handles them, and `e.code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.2.0/docs/error-codes.md).
+Each endpoint compiles its script when it starts, so a broken script stops the route from starting. Failures at run time arrive as `de.ralsr.lina.LinaException` on the exchange, so `onException(LinaException.class)` handles them, and `e.code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.2.1/docs/error-codes.md).
 
 ### Options
 

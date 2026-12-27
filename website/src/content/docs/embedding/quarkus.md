@@ -25,7 +25,7 @@ Add the following entry to `<dependencies>`.
 <dependency>
   <groupId>de.ralsr.lina</groupId>
   <artifactId>quarkus-lina</artifactId>
-  <version>0.2.0</version>
+  <version>0.2.1</version>
 </dependency>
 ```
 
@@ -52,7 +52,7 @@ public class Orders {
 
 - **Input:** `LinaInput.json(text)` passes JSON, `LinaInput.of(bytes, "application/csv")` any other format, and `LinaInput.value(object)` a Java object. For more than one input, pass a `Map` of names and inputs.
 - **Result:** `text()` or `bytes()` returns the output, and `mediaType()` its format.
-- **Errors:** a script that fails throws `LinaException`. `code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.2.0/docs/error-codes.md), and `line()` and `column()` the position in the script.
+- **Errors:** a script that fails throws `LinaException`. `code()` returns the [error code](https://github.com/zenDevNomad/lina-lang/blob/v0.2.1/docs/error-codes.md), and `line()` and `column()` the position in the script.
 
 The extension also provides `LinaEngine` and `LinaRunOptions` beans built from `quarkus.lina.*`; define your own to replace them.
 

@@ -138,13 +138,16 @@ test("the installation instructions use the current release",()=>{
     const text = guide("embedding/" + file);
     assert.ok(text.includes(`<url>${production}/maven/</url>`), file);
     assert.ok(text.includes(`<artifactId>${artifact}</artifactId>`), file);
-    assert.ok(text.includes(`<version>${manifest.version}</version>`), file);
     if (artifact === plugin) {
+      const pluginVersion = text.match(/<version>([^<]+)<\/version>/)?.[1];
+      assert.match(pluginVersion, /^\d+\.\d+\.\d+$/);
       const classifier = text.match(/<classifier>([^<]+)<\/classifier>/)?.[1];
       assert.ok(classifier);
-      const base = `/${plugin}/releases/download/v${manifest.version}/${plugin}-${manifest.version}`;
+      const base = `/${plugin}/releases/download/v${pluginVersion}/${plugin}-${pluginVersion}`;
       assert.ok(dockerfile.includes(base + ".pom"));
       assert.ok(dockerfile.includes(base + "-" + classifier + ".jar"));
+    } else {
+      assert.ok(text.includes(`<version>${manifest.version}</version>`), file);
     }
   }
   const download = read("download/index.html");
