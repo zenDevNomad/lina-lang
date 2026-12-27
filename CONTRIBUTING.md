@@ -10,7 +10,7 @@ Thank you for helping. Most work starts from a failing case, so write one first.
 
 ## Building and testing
 
-Rustup reads the workspace toolchain from `rust-toolchain.toml`. For the full local CI run you also need Node.js 22.23.4 or newer and npm, Python 3 with pytest and PyYAML, JDK 25 or newer, Maven 3.9 and Wasmtime. Install the extra Rust targets and tools once.
+Rustup reads the workspace toolchain from `rust-toolchain.toml`. For the full local CI run you also need Node.js 22.23.4 or newer and npm, Google Chrome, Python 3 with pytest and PyYAML, JDK 25 or newer, Maven 3.9 and Wasmtime. Install the extra Rust targets and tools once.
 
 ```sh
 rustup toolchain install

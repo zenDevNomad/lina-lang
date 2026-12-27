@@ -1,4 +1,5 @@
 import { AxeBuilder } from "@axe-core/playwright";
+import type { Page } from "@playwright/test";
 import { formats, hosts, mistakes } from "../src/lib/home.mjs";
 import { test, expect, url, noOverflow, done } from "./site";
 
@@ -98,18 +99,31 @@ test("guides, benchmark and install command",async({page,context})=>{
   await expect(page.locator("#workload")).toHaveValue("json-join");
 });
 
+// Keep timers paused until the section's IntersectionObserver starts the animation.
+async function openWithPausedClock(page:Page) {
+  await page.clock.install({time:0});
+  await page.clock.pauseAt(60_000);
+  await page.goto(url());
+}
+
 test.describe.serial("with motion",()=>{
   test.use({reducedMotion:"no-preference",deviceScaleFactor:0.25});
   test("the hero goes through its shapes once and can be paused",async({page})=>{
     test.setTimeout(120000);
     await page.goto(url());
     const hero = page.locator(".hero");
-    const frames = ()=>page.evaluate(()=>new Promise<number>(done=>{
+    // Sample actual frame opportunities, even on a slow software renderer.
+    const draws = ()=>page.evaluate(async()=>{
       const draw = WebGL2RenderingContext.prototype.drawArrays;
       let count = 0;
       WebGL2RenderingContext.prototype.drawArrays = function(...input) { count++; return draw.apply(this,input); };
-      setTimeout(()=>{ WebGL2RenderingContext.prototype.drawArrays = draw; done(count); },400);
-    }));
+      try {
+        for (let i=0; i<6; i++) await new Promise(requestAnimationFrame);
+        return count;
+      } finally {
+        WebGL2RenderingContext.prototype.drawArrays = draw;
+      }
+    });
     const [play,pause] = [page.locator("#again .glyph").first(),page.locator("#again .glyph").last()];
     await expect(hero).toHaveAttribute("data-live","");
     await expect(pause).toHaveCSS("opacity","1");
@@ -117,58 +131,64 @@ test.describe.serial("with motion",()=>{
     await page.getByRole("button",{name:"Pause the animation"}).click();
     await expect(play).toHaveCSS("opacity","1");
     await expect(pause).toHaveCSS("opacity","0");
-    await expect.poll(frames,{timeout:25000}).toBe(0);
+    await expect.poll(draws,{timeout:25000}).toBe(0);
     await page.getByRole("button",{name:"Play the animation"}).click();
-    await expect.poll(frames).toBeGreaterThan(0);
+    await expect.poll(draws).toBeGreaterThan(0);
     // It waits while nobody sees it.
     await page.locator("#hosts").scrollIntoViewIfNeeded();
-    await expect.poll(frames,{timeout:25000}).toBe(0);
+    await expect.poll(draws,{timeout:25000}).toBe(0);
     await expect(hero).toHaveAttribute("data-playing","");
     await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));
     // At the end it rests, and a click starts it again.
     await expect(hero).not.toHaveAttribute("data-playing",{timeout:90000});
-    await expect.poll(frames,{timeout:25000}).toBe(0);
+    await expect.poll(draws,{timeout:25000}).toBe(0);
     await page.getByRole("button",{name:"Play the animation"}).click();
     await expect(hero).toHaveAttribute("data-playing","");
   });
   test("goes through the example once",async({page})=>{
-    await page.goto(url());
+    await openWithPausedClock(page);
+    const stepMs = 2600;
     const notes = page.locator('[data-example="warehouse"] .notes button');
     await expect(notes.first()).toHaveAttribute("aria-pressed","true");
     await page.locator("#example .panes").first().scrollIntoViewIfNeeded();
+    await expect(notes.first()).toHaveAttribute("data-playing","");
+    await page.clock.fastForward(stepMs);
+    await expect(notes.nth(1)).toHaveAttribute("aria-pressed","true");
     await expect(page.locator(".parcel").first()).toBeVisible();
-    await expect(notes.last()).toHaveAttribute("aria-pressed","true",{timeout:12000});
+    await page.clock.fastForward(stepMs);
+    await expect(notes.last()).toHaveAttribute("aria-pressed","true");
+    await page.clock.fastForward(stepMs);
+    await expect(notes.last()).toHaveAttribute("aria-pressed","true");
     await expect(page.locator(".parcel")).toHaveCount(0);
   });
   test("scrolling shows the first formats until someone chooses one",async({page})=>{
     await page.goto(url());
-    const view = page.locator("[data-view][data-shown]"), place = (share:number)=>page.evaluate(share=>
-      scrollBy({top:document.querySelector(".views")!.getBoundingClientRect().top-innerHeight*share,behavior:"instant"}),share);
+    const view = page.locator("[data-view][data-shown]"), place = (share:number)=>page.evaluate(share=>{
+      scrollBy({top:document.querySelector(".views")!.getBoundingClientRect().top-innerHeight*share,behavior:"instant"});
+      return new Promise(requestAnimationFrame);
+    },share);
     await place(.5);
     await expect(view).not.toHaveAttribute("data-view",formats[0].id);
     await page.getByRole("button",{name:"Avro",exact:true}).click();
     await place(.1);
-    await page.waitForTimeout(200);
     await expect(view).toHaveAttribute("data-view","avro");
     await expect(page.locator(".flying")).toHaveCount(0);
   });
   test("the benchmark runs for the measured time",async({page})=>{
-    await page.goto(url());
+    await openWithPausedClock(page);
     await page.locator(".results").scrollIntoViewIfNeeded();
     const rows = page.locator("[data-case]:not([hidden]) tr[data-ms]"), busy = page.locator("[data-case]:not([hidden]) tr[data-running]");
     const measured = await rows.evaluateAll(list=>list.map(row=>Number((row as HTMLElement).dataset.ms))), longest = Math.max(...measured);
-    await expect(busy).toHaveCount(0,{timeout:longest+4000});
-    const gone = await page.evaluate(()=>new Promise<number>(done=>{
-      const box = document.querySelector("[data-case]:not([hidden])")!, begin = performance.now();
-      new MutationObserver((_,watch)=>{
-        if (box.querySelector("tr[data-running]")) return;
-        watch.disconnect();
-        done(performance.now()-begin);
-      }).observe(box,{subtree:true,attributeFilter:["data-running"]});
-      document.querySelector<HTMLElement>('[data-run][aria-pressed="true"]')!.click();
-    }));
-    expect(gone).toBeGreaterThan(longest-50);
-    expect(gone).toBeLessThan(longest+500);
+    await expect(busy).toHaveCount(measured.length);
+    await page.clock.fastForward(Math.ceil(longest)+16);
+    await expect(busy).toHaveCount(0);
+    await page.locator('[data-run][aria-pressed="true"]').click();
+    await expect(busy).toHaveCount(measured.length);
+    // The slowest row finishes on the first frame at or after its measured time.
+    await page.clock.runFor(Math.ceil(longest)-1);
+    await expect(rows.nth(measured.indexOf(longest))).toHaveAttribute("data-running","");
+    await page.clock.runFor(16);
+    await expect(busy).toHaveCount(0);
     // In the end, the table shows the measured times again.
     expect(await rows.locator("[data-time]").allInnerTexts()).toEqual(measured.map(ms=>ms < 100 ? ms.toFixed(1) : ms.toFixed(0)));
   });
@@ -180,7 +200,12 @@ test.describe("on a phone with motion",()=>{
     await page.goto(url());
     const hero = page.locator(".hero");
     await expect(hero).toHaveAttribute("data-live","");
-    for (const top of [40,90,20,60]) { await page.evaluate(top=>scrollTo({top,behavior:"instant"}),top); await page.waitForTimeout(120); }
+    for (const top of [40,90,20,60]) {
+      await page.evaluate(top=>{
+        scrollTo({top,behavior:"instant"});
+        return new Promise(requestAnimationFrame);
+      },top);
+    }
     await expect(hero).toHaveAttribute("data-playing","");
     await page.locator("#again").tap();
     await expect(hero).not.toHaveAttribute("data-playing");

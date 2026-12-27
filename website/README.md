@@ -6,7 +6,7 @@ Astro builds the application pages and Starlight builds the documentation. Caddy
 
 ## Build and test
 
-Start at the repository root with the pinned Rust toolchain, Node.js 22.23.4 or newer and npm. Install `cargo-about` to include third-party notices when building for publication.
+Start at the repository root with the pinned Rust toolchain, Node.js 22.23.4 or newer, npm and Google Chrome. Install `cargo-about` to include third-party notices when building for publication.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -16,7 +16,7 @@ cd website
 npm run dev
 ```
 
-Open `http://localhost:4321/lina/`. The website task installs locked dependencies, builds the CLI and the site, checks generated pages, links and browser examples, and runs the documentation examples with the CLI. For a first documentation-only edit you can run `npm ci` and `npm run dev` without building the engine.
+Open `http://localhost:4321/lina/`. The website task installs locked dependencies, builds the CLI and the site, checks generated pages, links and browser examples, and runs the documentation examples with the CLI. It then runs `npm run typecheck` and `npm run test:browser` in Chrome. Local CI and GitHub Actions use this same task. For a first documentation-only edit you can run `npm ci` and `npm run dev` without building the engine.
 
 | Command in `website/` | Purpose |
 | --- | --- |

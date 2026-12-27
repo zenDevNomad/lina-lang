@@ -308,7 +308,7 @@ fn audit_npm() -> Result<()> {
 }
 
 /// Build the same site that Pages publishes. The build validates the
-/// links. Check the generated pages and run every example against the CLI.
+/// links. Check the generated pages, CLI examples, types and Chrome tests.
 fn website() -> Result<()> {
     stdlib_docs::stdlib_docs(repo_root(), true)?;
     if !tool_available("npm", "--version") {
@@ -318,7 +318,7 @@ fn website() -> Result<()> {
     let site = repo_root().join("website");
     run(&site, "npm", &["ci"])?;
     run(&site, "npm", &["run", "build"])?;
-    for script in ["check", "test:examples"] {
+    for script in ["check", "test:examples", "typecheck", "test:browser"] {
         eprintln!(
             "xtask> (cd website && LINA_BIN={} npm run {script})",
             lina.display()
@@ -908,7 +908,7 @@ Commands:
   perf-check     Run the release CLI perf gate: peak RSS limits and wall time against the baseline
   perf-baseline  Record this platform's wall-time baselines in tests/perf/baselines.json
   website        Check docs/reference/stdlib.md, build the release binary, then build the documentation site
-                 (website/) and run its checks and example tests
+                 (website/) and check its pages, examples, types and browser behaviour (requires Chrome)
   stdlib-docs [--check]  Write (or check) docs/reference/stdlib.md, which the website's stdlib pages are generated from
   playground [--engine-only] [--smoke]  Build the playground. --engine-only skips Monaco. --smoke runs the Node tests.
   dist-prep [--out DIR]  Check the release targets agree, then write THIRD-PARTY-LICENSES.html (cargo-about) and
