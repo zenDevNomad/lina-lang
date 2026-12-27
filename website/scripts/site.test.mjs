@@ -461,6 +461,13 @@ test("every small request point has four paired rounds and a downloadable source
 test("the lists on the home page agree with their sources", () => {
   assert.deepEqual(shown.map(item => item.id).sort(),formats.map(format => format.name).sort());
   for (const [name,,,page] of hosts) assert.ok(read(page.slice(1)+"index.html").includes(`>${name}</h1>`),name);
+  const home = read("index.html");
+  const lead = home.match(/<p class="lead">([^<]+)<\/p>/)[1];
+  const description = home.match(/<meta name="description" content="([^"]+)"/)[1];
+  for (const [name] of hosts.slice(1)) {
+    assert.ok(lead.includes(name), name);
+    assert.ok(description.includes(name), name);
+  }
 });
 
 test("the home page shows the measured times of jobs without streaming", () => {

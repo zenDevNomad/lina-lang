@@ -106,6 +106,7 @@ const states = [
     log: [[run,mistakes.done.expected]], next: "Start over" },
 ];
 const runs = hosts.map(([name,runtime,detail,page,lang,text]) => ({ name, runtime, detail, page, snippet: code(text,lang) }));
+const integrations = new Intl.ListFormat("en-GB").format(runs.slice(1).map(run => run.name));
 // They are part of a link, so they can't have the focus themselves.
 const quick = [code("(payload.items\n  filter $.qty > 0).sku","lina"),code('["A1"]',"json")].map(html => html.replace(' tabindex="0"',""));
 highlighter.dispose();
@@ -145,14 +146,14 @@ const starts = [
 ];
 ---
 <Site home title="Lina: a typed language for transforming data"
-      description={`Convert between ${formats.length} data formats, including JSON, XML, CSV, Excel and Avro. Use Lina on the command line or in MuleSoft, Quarkus and Apache Camel.`}>
+      description={`Convert between ${formats.length} data formats, including JSON, XML, CSV, Excel and Avro. Use Lina on the command line or in ${integrations}.`}>
   <section class="hero" aria-labelledby="headline">
     <canvas id="machine" aria-hidden="true"></canvas>
     <div class="page-width">
       <div class="intro">
         <p class="release"><a href={withBase("/reference/changelog/")}>Lina {version}</a> · Apache 2.0</p>
         <h1 id="headline">{headline.map(line => <span>{line} </span>)}</h1>
-        <p class="lead">Lina is an open-source, typed language for transforming data. It converts between {formats.length} formats on the command line and in MuleSoft, Quarkus and Apache Camel.</p>
+        <p class="lead">Lina is an open-source, typed language for transforming data. Convert between {formats.length} formats on the command line or in {integrations}.</p>
         <div class="actions">
           <a class="pill primary" href={withBase("/playground/")}>Open Studio<Icon name="arrow-up-right" weight="bold" size={18}/></a>
           <div class="install"><code>{brew}</code><Tool id="copy-install" icon="copy" label="Copy the Homebrew command"/></div>
