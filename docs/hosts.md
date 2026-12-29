@@ -742,6 +742,10 @@ script.evaluate({"payload": {"items": [{"price": Decimal("1.50")}, {"price": 2}]
 - Errors are `lina.LinaError` with `code`, `kind`, `line`, `column`, `module`, `help`, `data_path` and `rendered`; the subclasses `LinaSyntaxError`, `LinaCompileError`, `LinaFormatError`, `LinaRuntimeError`, `LinaLimitError` (`LR010`) and `LinaTimeoutError` (`LR011`) follow the kind and code.
 - Compiling and running release the GIL; a script can be run from many threads at once.
 
+## Self-hosted n8n (`bindings/n8n`)
+
+The [Lina Transform community node](../bindings/n8n/) runs the WebAssembly engine in a Node.js worker. It accepts a JSON item, a batch or a file and returns linked n8n items or a binary file. The [example workflow](../bindings/n8n/examples/sap-order.json) prepares an SAP sales order locally.
+
 ## Node.js (`bindings/node`)
 
 A Node-API addon built with napi-rs on the facade, also a separate Cargo workspace, checked and tested (`node --test`) by `cargo run -p xtask -- bindings`, which the `bindings` job of CI and `xtask ci` run. [Its README](https://github.com/zenDevNomad/lina-lang/blob/main/bindings/node/README.md) has the full API.

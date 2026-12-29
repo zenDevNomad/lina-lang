@@ -1,0 +1,43 @@
+{
+  "name": "n8n-nodes-lina",
+  "version": "0.1.0",
+  "description": "Transform and validate items and files with Lina in self-hosted n8n",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zenDevNomad/lina-lang.git",
+    "directory": "bindings/n8n"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "lina",
+    "data-transformation"
+  ],
+  "files": [
+    "dist",
+    "examples"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/Lina.node.js"
+    ]
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "2.x"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "esbuild": "0.28.2",
+    "n8n-workflow": "2.50.15",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  }
+}

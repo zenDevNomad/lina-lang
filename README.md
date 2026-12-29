@@ -74,7 +74,7 @@ The ID stays a string, so `007` keeps both leading zeros. The weight is a number
 
 ## Embedding
 
-The CLI and all bindings use the same engine. [docs/hosts.md](docs/hosts.md) covers the C ABI, Java, Spring Boot, Quarkus, Apache Camel, [MuleSoft](https://lina.ralsr.de/embedding/mulesoft/) ([mule-lina-connector](https://github.com/zenDevNomad/mule-lina-connector), bundled native `lina serve` workers for Anypoint Studio and Anypoint Code Builder), Node.js, Python and WebAssembly. Rust applications can use the [`lina` crate](crates/lina) directly.
+The CLI and all bindings use the same engine. [docs/hosts.md](docs/hosts.md) covers the C ABI, Java, Spring Boot, Quarkus, Apache Camel, [MuleSoft](https://lina.ralsr.de/embedding/mulesoft/) ([mule-lina-connector](https://github.com/zenDevNomad/mule-lina-connector), bundled native `lina serve` workers for Anypoint Studio and Anypoint Code Builder), [self-hosted n8n](bindings/n8n), Node.js, Python and WebAssembly. Rust applications can use the [`lina` crate](crates/lina) directly.
 
 ## Repository layout
 

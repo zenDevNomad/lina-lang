@@ -295,6 +295,7 @@ fn audit_npm() -> Result<()> {
     for dir in [
         "website",
         "playground",
+        "bindings/n8n",
         "editors/vscode",
         "tree-sitter-lina",
     ] {

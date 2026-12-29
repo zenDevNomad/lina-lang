@@ -1,0 +1,74 @@
+{
+  "name": "Prepare an SAP sales order",
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "b99ec809-fb51-46f4-befc-6001163257eb",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Sample order",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"id\": \"SO-1042\",\n  \"customerId\": \"10100001\",\n  \"items\": [\n    { \"sku\": \"VLV-10\", \"qty\": 2 },\n    { \"sku\": \"PMP-88\", \"qty\": 1 }\n  ]\n}",
+        "options": {}
+      },
+      "id": "ac466e30-29f9-4ee4-b825-cf48624644a5",
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "name": "Lina Transform",
+      "type": "n8n-nodes-lina.lina",
+      "typeVersion": 1,
+      "parameters": {
+        "input": "each",
+        "script": "type Line = { sku: String, qty: Number }\ninput payload: { id: String, customerId: String, items: Array<Line> }\noutput application/json\n---\n{\n  SalesOrderType: \"OR\",\n  SalesOrganization: \"1010\",\n  DistributionChannel: \"10\",\n  OrganizationDivision: \"00\",\n  SoldToParty: payload.customerId,\n  PurchaseOrderByCustomer: payload.id,\n  _Item: payload.items map (line) -> {\n    Product: line.sku,\n    RequestedQuantity: line.qty,\n    RequestedQuantityISOUnit: \"PCE\"\n  }\n}",
+        "output": "items"
+      },
+      "id": "1717a5c2-53a8-4d33-80a9-59a093cb07dd",
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample order": {
+      "main": [
+        [
+          {
+            "node": "Lina Transform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
