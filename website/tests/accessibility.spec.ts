@@ -1,8 +1,8 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import { hosts } from "../src/lib/home.mjs";
+import { guides } from "../src/lib/home.mjs";
 import { test, expect, url, done, noOverflow } from "./site";
 
-for (const path of ["","playground/","tutorial/","reference/","benchmarks/","benchmarks/cli/","benchmarks/flows/","download/","getting-started/quickstart/",...hosts.map(([,,,path])=>path.slice(1)),"licenses/"]) {
+for (const path of ["","playground/","tutorial/","reference/","benchmarks/","benchmarks/cli/","benchmarks/flows/","download/","getting-started/quickstart/","examples/n8n-sap/","examples/kafka-camel/",...guides.map(({page})=>page.slice(1)),"licenses/"]) {
   test(`WCAG checks on /${path}`,async({page})=>{
     await page.goto(url(path));
     if (path === "playground/") await done(page);

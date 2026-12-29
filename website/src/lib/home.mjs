@@ -217,14 +217,24 @@ SO-1042,PMP-88,1
 }` },
 ];
 
-/** Where Lina runs: the name, the runtime version, the platforms or package, the guide and how to run a script there. */
-export const hosts = [
-  ["Command line", "", "macOS, Linux, Windows", "/tools/cli/", "sh", "lina run -f order.lina -i payload=order.json"],
-  ["MuleSoft", "Mule 4.9+", "mule-lina-connector", "/embedding/mulesoft/", "xml", `<lina:transform
+export const localScript = '["SO", "1042"] joinBy "-"';
+export const cli = { name: "Command line", page: "/tools/cli/" };
+
+export const platforms = [
+  { name: "MuleSoft", runtime: "Mule 4.9+", detail: "mule-lina-connector", page: "/embedding/mulesoft/",
+    lang: "xml", text: `<lina:transform
   config-ref="Lina_Config"
-  scriptResource="lina/order.lina"/>`],
-  ["Apache Camel", "4", "camel-lina, camel-quarkus-lina", "/embedding/camel/", "java", `from("direct:order")
-  .to("lina:classpath:transforms/order.lina");`],
-  ["Spring Boot", "4", "lina-spring-boot-starter", "/embedding/spring-boot/", "java", `scripts.run("classpath:transforms/order.lina",
-  LinaInput.json(body)).text();`],
+  scriptResource="lina/order.lina"/>` },
+  { name: "Apache Camel", runtime: "Apache Camel 4", detail: "camel-lina, camel-quarkus-lina", page: "/embedding/camel/",
+    lang: "java", text: `from("direct:order")
+  .to("lina:classpath:transforms/order.lina");` },
+  { name: "Spring Boot", runtime: "Spring Boot 4", detail: "lina-spring-boot-starter", page: "/embedding/spring-boot/",
+    lang: "java", text: `scripts.run("classpath:transforms/order.lina",
+  LinaInput.json(body)).text();` },
+  { name: "n8n", runtime: "Self-hosted n8n 2", detail: "Lina Transform", page: "/embedding/n8n/",
+    lang: "lina", text: `payload.items map (line) -> {
+  Product: line.sku, RequestedQuantity: line.qty
+}` },
 ];
+
+export const guides = [cli, ...platforms];

@@ -11,8 +11,8 @@ import { reports } from "../benchmarks.mjs";
 import { stats } from "../lib/benchmark-summary";
 import { brew } from "../lib/install.mjs";
 import { featured } from "../lib/samples.mjs";
-import { formats, hosts, mappings, mistakes } from "../lib/home.mjs";
-import { pack } from "../lib/workspace.mjs";
+import { cli, formats, localScript, mappings, mistakes, platforms } from "../lib/home.mjs";
+import { pack, workspace } from "../lib/workspace.mjs";
 import { dark, light } from "../mono-theme.mjs";
 import catalogue from "../generated/functions.json";
 import { lessons } from "../lessons/index.mjs";
@@ -105,8 +105,21 @@ const states = [
   { title: "The result", text: "With both mistakes fixed, `lina run` writes the CSV.",
     log: [[run,mistakes.done.expected]], next: "Start over" },
 ];
-const runs = hosts.map(([name,runtime,detail,page,lang,text]) => ({ name, runtime, detail, page, snippet: code(text,lang) }));
-const integrations = new Intl.ListFormat("en-GB").format(runs.slice(1).map(run => run.name));
+const command = `lina run '${localScript}'`;
+const platformGuides = platforms.map(({lang,text,...guide}) => ({...guide, snippet:code(text,lang)}));
+const integrations = new Intl.ListFormat("en-GB").format(platforms.map(({name}) => name));
+const walkthroughs = [
+  {
+    name: "SAP S/4HANA", host: "n8n", page: "/examples/n8n-sap/",
+    description: "Map a shop order to an SAP sales order request. Run the sample workflow without SAP credentials.",
+    icon: "receipt", fields: [["sku", "Product"], ["qty", "RequestedQuantity"]],
+  },
+  {
+    name: "Apache Kafka", host: "Camel Quarkus", page: "/examples/kafka-camel/",
+    description: "Turn an order event into a warehouse pick list. Publish it to a second topic with the original record key.",
+    icon: "broadcast", fields: [["sku", "product"], ["qty", "units"]],
+  },
+];
 // They are part of a link, so they can't have the focus themselves.
 const quick = [code("(payload.items\n  filter $.qty > 0).sku","lina"),code('["A1"]',"json")].map(html => html.replace(' tabindex="0"',""));
 highlighter.dispose();
@@ -146,14 +159,14 @@ const starts = [
 ];
 ---
 <Site home title="Lina: a typed language for transforming data"
-      description={`Convert between ${formats.length} data formats, including JSON, XML, CSV, Excel and Avro. Use Lina on the command line or in ${integrations}.`}>
+      description={`Convert between ${formats.length} data formats, including JSON, XML, CSV, Excel and Avro. Use Lina in your browser, on the command line or in ${integrations}.`}>
   <section class="hero" aria-labelledby="headline">
     <canvas id="machine" aria-hidden="true"></canvas>
     <div class="page-width">
       <div class="intro">
         <p class="release"><a href={withBase("/reference/changelog/")}>Lina {version}</a> · Apache 2.0</p>
         <h1 id="headline">{headline.map(line => <span>{line} </span>)}</h1>
-        <p class="lead">Lina is an open-source, typed language for transforming data. Convert between {formats.length} formats on the command line or in {integrations}.</p>
+        <p class="lead">Lina is an open-source, typed language for transforming data. Convert between {formats.length} formats in your browser, on the command line or in {integrations}.</p>
         <div class="actions">
           <a class="pill primary" href={withBase("/playground/")}>Open Studio<Icon name="arrow-up-right" weight="bold" size={18}/></a>
           <div class="install"><code>{brew}</code><Tool id="copy-install" icon="copy" label="Copy the Homebrew command"/></div>
@@ -275,20 +288,75 @@ const starts = [
   <section class="page-width" aria-labelledby="hosts-title" id="hosts">
     <div class="about">
       <h2 id="hosts-title">Where Lina runs</h2>
-      <p>Use the same script file in your terminal, a Mule flow or a Java application.</p>
+      <p>The same Rust engine runs in your terminal and your browser. Try building an order ID in both. Your data stays on your device.</p>
+    </div>
+    <div class="local-runs">
+      <div class="shell">
+        <Icon name="terminal-window" size={38}/>
+        <h3>{cli.name}</h3>
+        <p>Run a script on macOS, Linux or Windows.</p>
+        <div class="local-code">
+          <div><code id="local-command">{command}</code><Tool id="copy-command" icon="copy" label="Copy the Lina command"/></div>
+          <pre>"SO-1042"</pre>
+        </div>
+        <a class="pill primary" href={withBase(cli.page)}>Command line guide<Icon name="arrow-right" weight="bold" size={18}/></a>
+      </div>
+      <form class="browser" id="wasm-demo">
+        <Icon name="browser" size={38}/>
+        <h3>WebAssembly</h3>
+        <p>Edit the expression and run it in this browser.</p>
+        <div class="local-code">
+          <label>
+            <input id="local-script" aria-label="Lina expression" required maxlength="512" value={localScript} autocomplete="off" spellcheck="false" autocapitalize="off"/>
+            <Icon name="pencil-simple" size={18}/>
+          </label>
+          <pre id="local-result" aria-live="polite"></pre>
+        </div>
+        <div class="local-actions">
+          <button type="submit" class="pill primary" disabled>Run here<Icon name="play" weight="fill" size={17}/></button>
+          <a class="inline-link" href={withBase(`/playground/#${pack(workspace(localScript))}`)}>Open Studio<Icon name="arrow-up-right" weight="bold" size={16}/></a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="page-width" aria-labelledby="platforms-title" id="platforms">
+    <div class="about">
+      <h2 id="platforms-title">Integration platforms</h2>
+      <p>Use Lina in a Mule flow, a Camel route, a Spring Boot service or a self-hosted n8n workflow.</p>
     </div>
     <ul class="hosts">
-      {runs.map(run => (
+      {platformGuides.map(({name,runtime,detail,page,snippet}) => (
         <li class="tile">
-          <h3>{run.name}</h3>
-          <p>{run.runtime && `${run.runtime.startsWith("Mule") ? "" : `${run.name} `}${run.runtime} · `}{run.detail}</p>
+          <h3>{name}</h3>
+          <p>{runtime} · {detail}</p>
           <div class="sheet rise">
-            <div class="code" set:html={run.snippet}/>
-            <a class="pill primary" href={withBase(run.page)} aria-label={`${run.name} guide`}>Guide<Icon name="arrow-right" weight="bold" size={18}/></a>
+            <div class="code" set:html={snippet}/>
+            <a class="pill primary" href={withBase(page)} aria-label={`${name} guide`}>Guide<Icon name="arrow-right" weight="bold" size={18}/></a>
           </div>
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="page-width" aria-labelledby="integrations-title" id="integration-examples">
+    <div class="about">
+      <h2 id="integrations-title">Integration examples</h2>
+      <p>Follow order <code>SO-1042</code> from the shop to sales and the warehouse. Open either mapping in Studio and try it with your own data.</p>
+    </div>
+    {walkthroughs.map(({ name, host, page, icon, description, fields }) => (
+      <a class="walkthrough" href={withBase(page)}>
+        <div>
+          <span><Icon name={icon} weight="bold" size={22}/>{host}</span>
+          <h3>{name}</h3>
+        </div>
+        <p>{description}</p>
+        <div class="field-map" aria-hidden="true">
+          {fields.map(([from,to]) => <><code>{from}</code><Icon name="arrow-right" size={18}/><code>{to}</code></>)}
+        </div>
+        <Icon name="arrow-up-right" weight="bold" size={28}/>
+      </a>
+    ))}
   </section>
 
   <section class="page-width" aria-labelledby="start-title" id="start">

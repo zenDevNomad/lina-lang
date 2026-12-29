@@ -1,6 +1,6 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { formats, hosts, mistakes } from "../src/lib/home.mjs";
+import { formats, guides, mistakes, platforms } from "../src/lib/home.mjs";
 import { test, expect, url, noOverflow, done } from "./site";
 
 test("the home page stays light and opens its example in Studio",async({page})=>{
@@ -90,7 +90,7 @@ test("guides, benchmark and install command",async({page,context})=>{
   await page.goto(url());
   await page.getByRole("button",{name:"Copy the Homebrew command"}).click();
   await expect(page.getByRole("status")).toHaveText("Copied");
-  for (const [name,,,path] of hosts) {
+  for (const {name, page:path} of guides) {
     await expect(page.getByRole("link",{name:`${name} guide`})).toHaveAttribute("href",new URL(url(path.slice(1))).pathname);
   }
   await page.getByRole("button",{name:"Join two files"}).click();
@@ -243,4 +243,58 @@ test("WCAG checks on the home page",async({page})=>{
       expect(violations.map(rule=>({theme,width,rule:rule.id,nodes:rule.nodes.slice(0,8).map(n=>[n.target,n.failureSummary])}))).toEqual([]);
     }
   }
+});
+
+for (const [platform, path, field] of [
+  ["SAP S/4HANA", "examples/n8n-sap/", "RequestedQuantity"],
+  ["Apache Kafka", "examples/kafka-camel/", "picks"],
+]) {
+  test(`the ${platform} example opens a runnable Studio project`,async({page})=>{
+    await page.goto(url());
+    const section = page.getByRole("region",{name:"Integration examples"});
+    await section.getByRole("link",{name:new RegExp(platform)}).click();
+    await expect(page).toHaveURL(url(path));
+    await page.getByRole("link",{name:"Try it in Studio"}).click();
+    await done(page);
+    await expect(page.locator("#result-editor")).toContainText(field);
+    await expect(page.locator("#result-editor")).toContainText("SO-1042");
+  });
+}
+
+test("the SAP example downloads a workflow ready to import",async({page})=>{
+  await page.goto(url("examples/n8n-sap/"));
+  const link = page.getByRole("link",{name:"Download the n8n workflow"});
+  await expect(link).toHaveAttribute("download","sap-order.json");
+  // Chrome's download manager bypasses the static build's request interception.
+  const workflow = await link.evaluate(async (a:HTMLAnchorElement) => (await fetch(a.href)).json());
+  expect(workflow.nodes.map((node:{type:string})=>node.type)).toEqual([
+    "n8n-nodes-base.manualTrigger", "n8n-nodes-base.set", "n8n-nodes-lina.lina",
+  ]);
+});
+
+test("the browser runs the CLI example locally and carries edits into Studio",async({page,context})=>{
+  await context.grantPermissions(["clipboard-read","clipboard-write"]);
+  await page.goto(url());
+  const local = page.getByRole("region",{name:"Where Lina runs"});
+  const script = local.getByRole("textbox",{name:"Lina expression"});
+  const output = local.locator("#local-result");
+  await local.getByRole("button",{name:"Copy the Lina command"}).click();
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(`lina run '${await script.inputValue()}'`);
+  await local.getByRole("button",{name:"Run here"}).click();
+  await expect(output).toHaveText('"SO-1042"');
+  await context.setOffline(true);
+  try {
+    await script.fill('["DE", "123"] joinBy "/"');
+    await expect(output).toBeEmpty();
+    await script.press("Enter");
+    await expect(output).toHaveText('"DE/123"');
+  } finally {
+    await context.setOffline(false);
+  }
+  const cards = page.getByRole("region",{name:"Integration platforms"}).getByRole("heading",{level:3});
+  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveText(platforms.map(({name})=>name));
+  await local.getByRole("link",{name:"Open Studio"}).click();
+  await done(page);
+  await expect(page.locator("#result-editor")).toContainText("DE/123");
 });

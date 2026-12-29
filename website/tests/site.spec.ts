@@ -7,7 +7,7 @@ import { reports } from "../src/benchmarks.mjs";
 const { bench } = reports[0];
 import { installer, verifyArgs } from "../src/lib/install.mjs";
 import { production } from "../src/site.mjs";
-import { hosts } from "../src/lib/home.mjs";
+import { guides } from "../src/lib/home.mjs";
 
 test("the opened phone menu is readable on the home page",async({page})=>{
   await page.setViewportSize({width:390,height:844});
@@ -47,7 +47,7 @@ test("mobile navigation and the theme follow readers into the docs",async({page}
 test("the documentation covers the command line and the runtimes",async({page})=>{
   await page.goto(url("getting-started/quickstart/"));
   const sidebar = page.locator("#starlight__sidebar").getByRole("navigation",{name:"Main"}).or(page.locator("#starlight__sidebar"));
-  await expect(sidebar.last().locator(".top-level > li")).toHaveText(["Quickstart",...hosts.map(([name])=>name),"Quarkus","Functions"].map(name=>new RegExp(`^\\s*${name}`)));
+  await expect(sidebar.last().locator(".top-level > li")).toHaveText(["Quickstart",...guides.map(({name})=>name),"Quarkus","Examples","Functions"].map(name=>new RegExp(`^\\s*${name}`)));
 });
 
 test("the function finder supports keyboard lookup, overloads and links to the correct editor",async({page})=>{
@@ -169,7 +169,7 @@ test("the search finds a setting of the connector",async({page})=>{
   await page.getByRole("button",{name:/^Search/}).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("textbox").fill("servePoolSize");
-  const [name,,,path] = hosts[1];
+  const {name, page:path} = guides[1];
   await expect(dialog.getByRole("link",{name,exact:true}).first()).toHaveAttribute("href",new RegExp(path));
 });
 

@@ -1,5 +1,7 @@
 import { copy } from "./feedback";
 import { start } from "./hero";
+import { Engine } from "./engine";
+import { pack, workspace } from "../lib/workspace.mjs";
 
 const all = <T extends HTMLElement>(selector: string, within: ParentNode = document) => [...within.querySelectorAll<T>(selector)];
 const one = <T extends HTMLElement>(selector: string, within: ParentNode = document) => within.querySelector<T>(selector)!;
@@ -16,6 +18,31 @@ function arrival(element: Element, threshold: number, begin: () => void) {
 
 one("#copy-install").addEventListener("click", () => copy(one(".install code").textContent!));
 if (document.readyState === "complete") start(); else addEventListener("load",start,{once:true});
+
+// Engine starts its worker and fetches WebAssembly only on the first run.
+function localDemo(form: HTMLFormElement) {
+  const engine = new Engine();
+  const script = one<HTMLInputElement>("input",form);
+  const run = one<HTMLButtonElement>("button",form);
+  const studio = one<HTMLAnchorElement>("a",form);
+  const result = one("#local-result",form);
+  run.disabled = false;
+  script.addEventListener("input", () => {
+    engine.cancel();
+    result.textContent = "";
+    studio.hash = pack(workspace(script.value));
+  });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    run.disabled = true;
+    result.textContent = "Running…";
+    const response = await engine.evaluate(workspace(script.value));
+    run.disabled = false;
+    if (response) result.textContent = response.ok ? response.output ?? "Binary output" : response.error.message;
+  });
+}
+localDemo(one("#wasm-demo"));
+one("#copy-command").addEventListener("click", () => copy(one("#local-command").textContent!));
 
 // ---------- The examples: values travel from the input through the script into the output ----------
 

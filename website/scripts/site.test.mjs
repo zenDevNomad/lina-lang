@@ -18,7 +18,7 @@ import { reports } from "../src/benchmarks.mjs";
 import { benchmarkWorker, checksum, connectorRevision } from "./benchmark-worker.mjs";
 import { production } from "../src/site.mjs";
 import formats from "../src/generated/formats.json" with {type:"json"};
-import { formats as shown, hosts } from "../src/lib/home.mjs";
+import { formats as shown, guides, platforms } from "../src/lib/home.mjs";
 
 // These cases only run on the command line.
 const cliOnly = new Set(["startup","ndjson-stream"]);
@@ -128,7 +128,7 @@ test("the installation instructions use the current release",()=>{
   const docs = "src/content/docs/";
   const guide = path => readFileSync(docs+path, "utf8");
   const dockerfile = readFileSync("deploy/Dockerfile", "utf8");
-  const [, , plugin, path] = hosts[1];
+  const {detail: plugin, page: path} = platforms[0];
   const pluginGuide = path.split("/").at(-2) + ".mdx";
   assert.ok(dockerfile.includes(`/releases/download/v${manifest.version}/lina-jvm-${manifest.version}.zip`));
   for (const [file, artifact] of Object.entries({
@@ -460,11 +460,11 @@ test("every small request point has four paired rounds and a downloadable source
 
 test("the lists on the home page agree with their sources", () => {
   assert.deepEqual(shown.map(item => item.id).sort(),formats.map(format => format.name).sort());
-  for (const [name,,,page] of hosts) assert.ok(read(page.slice(1)+"index.html").includes(`>${name}</h1>`),name);
+  for (const {name,page} of guides) assert.ok(read(page.slice(1)+"index.html").includes(`>${name}</h1>`),name);
   const home = read("index.html");
   const lead = home.match(/<p class="lead">([^<]+)<\/p>/)[1];
   const description = home.match(/<meta name="description" content="([^"]+)"/)[1];
-  for (const [name] of hosts.slice(1)) {
+  for (const {name} of platforms) {
     assert.ok(lead.includes(name), name);
     assert.ok(description.includes(name), name);
   }
@@ -489,4 +489,16 @@ test("the home page shows the measured times of jobs without streaming", () => {
     assert.equal(home.match(new RegExp(`data-run="${id}".*?<b[^>]*>([^<]+)</b>`,"s"))[1],`${ratio}×`);
   }
   assert.ok(home.includes(`50,000 orders in ${Math.round(bench.workloads.find(item => item.id === "json-filter").results.lina.medianMs)} ms`));
+});
+
+test("the n8n workflow runs the order and script shown in the SAP walkthrough", () => {
+  const sales = examplesOfFile("src/content/docs/examples/n8n-sap.md").get("sales");
+  const picks = examplesOfFile("src/content/docs/examples/kafka-camel.md").get("picks");
+  const workflow = JSON.parse(read("examples/sap-order.json"));
+  const [trigger, order, transform] = workflow.nodes;
+  assert.equal(trigger.type, "n8n-nodes-base.manualTrigger");
+  assert.equal(order.parameters.jsonOutput, sales.inputs[0].code);
+  assert.equal(picks.inputs[0].code, sales.inputs[0].code);
+  assert.equal(transform.type, "n8n-nodes-lina.lina");
+  assert.equal(transform.parameters.script, sales.script.code);
 });
