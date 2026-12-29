@@ -1,3 +1,4 @@
+import { arrival } from "./arrival";
 import { copy } from "./feedback";
 import { start } from "./hero";
 import { Engine } from "./engine";
@@ -7,14 +8,6 @@ const all = <T extends HTMLElement>(selector: string, within: ParentNode = docum
 const one = <T extends HTMLElement>(selector: string, within: ParentNode = document) => within.querySelector<T>(selector)!;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const press = (buttons: HTMLElement[], chosen: HTMLElement) => buttons.forEach(button => button.setAttribute("aria-pressed",String(button === chosen)));
-/** Calls `begin` once, when enough of the element is on the screen. */
-function arrival(element: Element, threshold: number, begin: () => void) {
-  new IntersectionObserver((entries,observer) => {
-    if (!entries.at(-1)!.isIntersecting) return;
-    observer.disconnect();
-    begin();
-  },{threshold}).observe(element);
-}
 
 one("#copy-install").addEventListener("click", () => copy(one(".install code").textContent!));
 if (document.readyState === "complete") start(); else addEventListener("load",start,{once:true});

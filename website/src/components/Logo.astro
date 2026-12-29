@@ -1,0 +1,11 @@
+---
+// The logo of another product, in the color of the text around it.
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+
+interface Props { name: string; size?: number; class?: string }
+const { name, size = 24, class: className } = Astro.props;
+const source = readFileSync(createRequire(import.meta.url).resolve(`simple-icons/icons/${name}.svg`), "utf8");
+---
+<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor"
+  aria-hidden="true" focusable="false"><path d={source.match(/ d="([^"]+)"/)![1]}/></svg>

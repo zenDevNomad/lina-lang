@@ -491,14 +491,12 @@ test("the home page shows the measured times of jobs without streaming", () => {
   assert.ok(home.includes(`50,000 orders in ${Math.round(bench.workloads.find(item => item.id === "json-filter").results.lina.medianMs)} ms`));
 });
 
-test("the n8n workflow runs the order and script shown in the SAP walkthrough", () => {
-  const sales = examplesOfFile("src/content/docs/examples/n8n-sap.md").get("sales");
-  const picks = examplesOfFile("src/content/docs/examples/kafka-camel.md").get("picks");
-  const workflow = JSON.parse(read("examples/sap-order.json"));
+test("the n8n workflow runs the order and script shown in the SAP showcase", () => {
+  const sales = examplesOfFile("src/content/docs/showcases/n8n-sap.mdx").get("sales");
+  const workflow = JSON.parse(read("showcases/sap-order.json"));
   const [trigger, order, transform] = workflow.nodes;
   assert.equal(trigger.type, "n8n-nodes-base.manualTrigger");
   assert.equal(order.parameters.jsonOutput, sales.inputs[0].code);
-  assert.equal(picks.inputs[0].code, sales.inputs[0].code);
   assert.equal(transform.type, "n8n-nodes-lina.lina");
   assert.equal(transform.parameters.script, sales.script.code);
 });

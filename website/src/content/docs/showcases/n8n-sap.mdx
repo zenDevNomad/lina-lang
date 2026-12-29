@@ -1,0 +1,86 @@
+---
+title: SAP S/4HANA with n8n
+description: Receive shop orders in an n8n workflow, turn them into Sales Order A2X requests with Lina and post them to SAP S/4HANA.
+---
+
+import SapCanvas from "../../../components/SapCanvas.astro";
+
+An online shop sends each new order to an n8n workflow. SAP S/4HANA expects a sales area, a sold-to party and an array of items, so **Lina Transform** turns the order into that request before n8n posts it.
+
+<SapCanvas labelled/>
+
+## Run the sample workflow
+
+[Install Lina in your self-hosted n8n](/lina/embedding/n8n/), then <a href="/lina/showcases/sap-order.json" download="sap-order.json">download the n8n workflow</a> and import it. Select **Execute workflow** and open the output of **Lina Transform**.
+
+The sample starts with a fixed order in place of the webhook and stops after Lina. It needs no credentials and sends nothing to SAP.
+
+## The order from the shop
+
+The shop already knows the SAP customer and product IDs. They are strings, so leading zeros survive.
+
+```json title="order.json" test="sales" input
+{
+  "id": "SO-1042",
+  "customerId": "10100001",
+  "items": [
+    { "sku": "VLV-10", "qty": 2 },
+    { "sku": "PMP-88", "qty": 1 }
+  ]
+}
+```
+
+## The Lina Transform node
+
+Choose **Each Item** as input and **Items** as output. The script runs once per order and keeps all its lines together in `_Item`.
+
+```lina title="sales-order.lina" test="sales"
+type Line = { sku: String, qty: Number }
+input payload: { id: String, customerId: String, items: Array<Line> }
+output application/json
+---
+{
+  SalesOrderType: "OR",
+  SalesOrganization: "1010",
+  DistributionChannel: "10",
+  OrganizationDivision: "00",
+  SoldToParty: payload.customerId,
+  PurchaseOrderByCustomer: payload.id,
+  _Item: payload.items map (line) -> {
+    Product: line.sku,
+    RequestedQuantity: line.qty,
+    RequestedQuantityISOUnit: "PCE"
+  }
+}
+```
+
+```json title="Request body" test="sales" output loose
+{
+  "SalesOrderType": "OR",
+  "SalesOrganization": "1010",
+  "DistributionChannel": "10",
+  "OrganizationDivision": "00",
+  "SoldToParty": "10100001",
+  "PurchaseOrderByCustomer": "SO-1042",
+  "_Item": [
+    { "Product": "VLV-10", "RequestedQuantity": 2, "RequestedQuantityISOUnit": "PCE" },
+    { "Product": "PMP-88", "RequestedQuantity": 1, "RequestedQuantityISOUnit": "PCE" }
+  ]
+}
+```
+
+The script declares the types it accepts. If a quantity arrives as `"one"`, the workflow stops with an error that names `payload.items[1].qty`, and SAP never sees the order.
+
+## Connect the shop and SAP
+
+Replace **Manual Trigger** and **Sample order** with a **Webhook** node that accepts `POST` requests. The Webhook node puts the order under `body`, so add an **Edit Fields** node in JSON mode with the expression `{{ $json.body }}` before Lina.
+
+Replace the sample sales area, order type and unit in the script with values from your SAP system. If the shop uses its own customer or product IDs, look up their SAP equivalents first.
+
+After **Lina Transform**, add an **HTTP Request** node. Set the method to `POST`, choose JSON for the body and use the expression `{{ $json }}`. Append this path to your SAP host.
+
+```text
+/sap/opu/odata4/sap/api_salesorder/srvd_a2x/sap/salesorder/0001/SalesOrder
+```
+
+Configure authentication and CSRF handling in n8n. Check [SAP’s Sales Order A2X create examples](https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/9c75cb47849149ca8a5c644c98965ff1.html) for the headers and fields your tenant accepts. A successful POST creates an order. Check for an existing order before retrying an ambiguous response.

@@ -120,7 +120,7 @@ export default defineConfig({
                 errorOnLocalLinks: true,
                 errorOnFallbackPages: false,
                 // Application routes are checked against the built site by the browser tests.
-                exclude: ["/", "/examples/sap-order.json", "/playground/", "/playground/#*", "/tutorial/", "/tutorial/#*", "/download/", "/download/#archive", "/reference/", "/reference/#*", "/benchmarks/", "/benchmarks/flows/", "/benchmarks/flows/#warm-flows", "/benchmarks/flows/#small-requests", "/licenses/"].map(withBase),
+                exclude: ["/", "/showcases/sap-order.json", "/playground/", "/playground/#*", "/tutorial/", "/tutorial/#*", "/download/", "/download/#archive", "/reference/", "/reference/#*", "/benchmarks/", "/benchmarks/flows/", "/benchmarks/flows/#warm-flows", "/benchmarks/flows/#small-requests", "/licenses/"].map(withBase),
               }),
             ]),
         starlightLlmsTxt({

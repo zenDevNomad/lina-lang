@@ -1,0 +1,95 @@
+---
+title: Apache Kafka with Camel Quarkus
+description: Read shop orders from a Kafka topic with Apache Camel on Quarkus, turn them into pick lists with Lina and publish them to another topic.
+---
+
+import KafkaRoute from "../../../components/KafkaRoute.astro";
+
+A shop publishes its orders to the Kafka topic `orders`. The warehouse reads `warehouse.picks` and needs only a reference and the quantities to pick. A **Camel route in a Quarkus app** connects the two topics, and **Lina** runs inside the route.
+
+<KafkaRoute labelled/>
+
+## The Camel route
+
+Install [camel-quarkus-lina](/lina/embedding/camel/#install-the-component) and add the Kafka extension to the same Camel Quarkus application. The Camel Quarkus BOM supplies its version.
+
+```xml title="pom.xml"
+<dependency>
+  <groupId>org.apache.camel.quarkus</groupId>
+  <artifactId>camel-quarkus-kafka</artifactId>
+</dependency>
+```
+
+Point Camel at your development broker and create both topics before starting the application.
+
+```properties title="src/main/resources/application.properties"
+camel.component.kafka.brokers=localhost:9092
+```
+
+```java title="WarehouseRoute.java"
+import jakarta.enterprise.context.ApplicationScoped;
+import org.apache.camel.builder.RouteBuilder;
+import org.apache.camel.component.kafka.KafkaConstants;
+
+@ApplicationScoped
+public class WarehouseRoute extends RouteBuilder {
+    @Override
+    public void configure() {
+        from("kafka:orders?groupId=warehouse-mapper&autoOffsetReset=earliest")
+            .setProperty("orderKey", header(KafkaConstants.KEY))
+            .to("lina:classpath:transforms/picks.lina?inputMediaType=application/json")
+            .convertBodyTo(String.class, "UTF-8")
+            .setHeader(KafkaConstants.KEY, exchangeProperty("orderKey"))
+            .to("kafka:warehouse.picks");
+    }
+}
+```
+
+The [Camel Kafka component](https://camel.apache.org/components/latest/kafka-component.html) reads the key into a header. The route saves it, converts Lina’s output bytes back to a JSON string and publishes under the original key, so each pick list has the key of its order.
+
+## The order from Kafka
+
+The record key is `SO-1042`, and the value is the order as JSON.
+
+```json title="order.json" test="picks" input
+{
+  "id": "SO-1042",
+  "customerId": "10100001",
+  "items": [
+    { "sku": "VLV-10", "qty": 2 },
+    { "sku": "PMP-88", "qty": 1 }
+  ]
+}
+```
+
+## The Lina script
+
+Save the script as `src/main/resources/transforms/picks.lina`. The warehouse gets one record per order, even when the order has several products. Lines without a positive quantity are left out.
+
+```lina title="picks.lina" test="picks"
+type Line = { sku: String, qty: Number }
+input payload: { id: String, items: Array<Line> }
+output application/json
+---
+{
+  reference: payload.id,
+  picks: (payload.items filter $.qty > 0) map (line) -> {
+    product: line.sku,
+    units: line.qty
+  }
+}
+```
+
+```json title="warehouse.picks value" test="picks" output loose
+{
+  "reference": "SO-1042",
+  "picks": [
+    { "product": "VLV-10", "units": 2 },
+    { "product": "PMP-88", "units": 1 }
+  ]
+}
+```
+
+## Before production
+
+Kafka retains records for replay. A new consumer group can read the retained orders again. Before connecting a warehouse, decide how to handle invalid records and duplicate deliveries. The order key alone does not prevent a second pick.

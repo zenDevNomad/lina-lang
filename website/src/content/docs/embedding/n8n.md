@@ -28,7 +28,7 @@ cd ~/.n8n/nodes
 npm install --ignore-scripts --legacy-peer-deps /path/to/n8n-nodes-lina-0.1.0.tgz
 ```
 
-Restart n8n and search for **Lina Transform**. In queue mode, install the package on the workers too. For a first run, [import the sample sales order workflow](/lina/examples/n8n-sap/).
+Restart n8n and search for **Lina Transform**. In queue mode, install the package on the workers too. For a first run, [import the sample sales order workflow](/lina/showcases/n8n-sap/).
 
 ## Choose the input
 

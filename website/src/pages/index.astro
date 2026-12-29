@@ -3,6 +3,8 @@ import grammar from "../../../editors/vscode/syntaxes/lina.tmLanguage.json";
 import { createHighlighter, type DecorationItem, type LanguageRegistration, type ThemeRegistration } from "shiki";
 import Site from "../layouts/Site.astro";
 import Icon from "../components/Icon.astro";
+import SapCanvas from "../components/SapCanvas.astro";
+import KafkaRoute from "../components/KafkaRoute.astro";
 import Mark from "../components/Mark.astro";
 import Tool from "../components/Tool.astro";
 import { headline, withBase } from "../site.mjs";
@@ -12,6 +14,7 @@ import { stats } from "../lib/benchmark-summary";
 import { brew } from "../lib/install.mjs";
 import { featured } from "../lib/samples.mjs";
 import { cli, formats, localScript, mappings, mistakes, platforms } from "../lib/home.mjs";
+import { showcases } from "../lib/showcases.mjs";
 import { pack, workspace } from "../lib/workspace.mjs";
 import { dark, light } from "../mono-theme.mjs";
 import catalogue from "../generated/functions.json";
@@ -108,18 +111,6 @@ const states = [
 const command = `lina run '${localScript}'`;
 const platformGuides = platforms.map(({lang,text,...guide}) => ({...guide, snippet:code(text,lang)}));
 const integrations = new Intl.ListFormat("en-GB").format(platforms.map(({name}) => name));
-const walkthroughs = [
-  {
-    name: "SAP S/4HANA", host: "n8n", page: "/examples/n8n-sap/",
-    description: "Map a shop order to an SAP sales order request. Run the sample workflow without SAP credentials.",
-    icon: "receipt", fields: [["sku", "Product"], ["qty", "RequestedQuantity"]],
-  },
-  {
-    name: "Apache Kafka", host: "Camel Quarkus", page: "/examples/kafka-camel/",
-    description: "Turn an order event into a warehouse pick list. Publish it to a second topic with the original record key.",
-    icon: "broadcast", fields: [["sku", "product"], ["qty", "units"]],
-  },
-];
 // They are part of a link, so they can't have the focus themselves.
 const quick = [code("(payload.items\n  filter $.qty > 0).sku","lina"),code('["A1"]',"json")].map(html => html.replace(' tabindex="0"',""));
 highlighter.dispose();
@@ -288,7 +279,7 @@ const starts = [
   <section class="page-width" aria-labelledby="hosts-title" id="hosts">
     <div class="about">
       <h2 id="hosts-title">Where Lina runs</h2>
-      <p>The same Rust engine runs in your terminal and your browser. Try building an order ID in both. Your data stays on your device.</p>
+      <p>WebAssembly lets browsers run compiled programs, not just JavaScript. So the engine from the command line also runs inside a web page, with no install and no server.</p>
     </div>
     <div class="local-runs">
       <div class="shell">
@@ -321,10 +312,7 @@ const starts = [
   </section>
 
   <section class="page-width" aria-labelledby="platforms-title" id="platforms">
-    <div class="about">
-      <h2 id="platforms-title">Integration platforms</h2>
-      <p>Use Lina in a Mule flow, a Camel route, a Spring Boot service or a self-hosted n8n workflow.</p>
-    </div>
+    <div class="about"><h2 id="platforms-title">Supported platforms</h2></div>
     <ul class="hosts">
       {platformGuides.map(({name,runtime,detail,page,snippet}) => (
         <li class="tile">
@@ -339,22 +327,14 @@ const starts = [
     </ul>
   </section>
 
-  <section class="page-width" aria-labelledby="integrations-title" id="integration-examples">
-    <div class="about">
-      <h2 id="integrations-title">Integration examples</h2>
-      <p>Follow order <code>SO-1042</code> from the shop to sales and the warehouse. Open either mapping in Studio and try it with your own data.</p>
-    </div>
-    {walkthroughs.map(({ name, host, page, icon, description, fields }) => (
-      <a class="walkthrough" href={withBase(page)}>
-        <div>
-          <span><Icon name={icon} weight="bold" size={22}/>{host}</span>
-          <h3>{name}</h3>
-        </div>
-        <p>{description}</p>
-        <div class="field-map" aria-hidden="true">
-          {fields.map(([from,to]) => <><code>{from}</code><Icon name="arrow-right" size={18}/><code>{to}</code></>)}
-        </div>
+  <section class="page-width" aria-labelledby="showcases-title" id="showcases">
+    <div class="about"><h2 id="showcases-title">Showcases</h2></div>
+    {[{ ...showcases.sap, Picture: SapCanvas }, { ...showcases.kafka, Picture: KafkaRoute }].map(({ name, page, text, Picture }) => (
+      <a class="tile showcase" href={withBase(page)}>
+        <h3>{name}</h3>
+        <p>{text}</p>
         <Icon name="arrow-up-right" weight="bold" size={28}/>
+        <Picture/>
       </a>
     ))}
   </section>

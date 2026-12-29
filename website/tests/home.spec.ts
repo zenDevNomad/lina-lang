@@ -246,12 +246,12 @@ test("WCAG checks on the home page",async({page})=>{
 });
 
 for (const [platform, path, field] of [
-  ["SAP S/4HANA", "examples/n8n-sap/", "RequestedQuantity"],
-  ["Apache Kafka", "examples/kafka-camel/", "picks"],
+  ["SAP S/4HANA", "showcases/n8n-sap/", "RequestedQuantity"],
+  ["Apache Kafka", "showcases/kafka-camel/", "picks"],
 ]) {
-  test(`the ${platform} example opens a runnable Studio project`,async({page})=>{
+  test(`the ${platform} showcase opens a runnable Studio project`,async({page})=>{
     await page.goto(url());
-    const section = page.getByRole("region",{name:"Integration examples"});
+    const section = page.getByRole("region",{name:"Showcases"});
     await section.getByRole("link",{name:new RegExp(platform)}).click();
     await expect(page).toHaveURL(url(path));
     await page.getByRole("link",{name:"Try it in Studio"}).click();
@@ -261,8 +261,8 @@ for (const [platform, path, field] of [
   });
 }
 
-test("the SAP example downloads a workflow ready to import",async({page})=>{
-  await page.goto(url("examples/n8n-sap/"));
+test("the SAP showcase downloads a workflow ready to import",async({page})=>{
+  await page.goto(url("showcases/n8n-sap/"));
   const link = page.getByRole("link",{name:"Download the n8n workflow"});
   await expect(link).toHaveAttribute("download","sap-order.json");
   // Chrome's download manager bypasses the static build's request interception.
@@ -291,7 +291,7 @@ test("the browser runs the CLI example locally and carries edits into Studio",as
   } finally {
     await context.setOffline(false);
   }
-  const cards = page.getByRole("region",{name:"Integration platforms"}).getByRole("heading",{level:3});
+  const cards = page.getByRole("region",{name:"Supported platforms"}).getByRole("heading",{level:3});
   await expect(cards).toHaveCount(4);
   await expect(cards).toHaveText(platforms.map(({name})=>name));
   await local.getByRole("link",{name:"Open Studio"}).click();
